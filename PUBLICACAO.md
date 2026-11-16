@@ -41,6 +41,6 @@
 ## 5. Transferir para a conta do Matheus (quando ele tiver as contas)
 
 1. GitHub: repositório → **Settings** → **Transfer ownership** → conta do Matheus.
-2. Edite `public/admin/config.yml`, linha `repo:`, para `conta-do-matheus/the-summit`.
+2. Edite `public/admin/config.yml`, linha `repo:`, para `Thesummitodos/the-summit`.
 3. Na Cloudflare da conta do Matheus, refaça os passos 1, 2 e 4 apontando para o repositório transferido. Crie o OAuth App na conta dele.
 4. No registro.br, o domínio já fica no CPF ou CNPJ dele desde o início.

@@ -1,7 +1,7 @@
 # Painel do The Summit (Decap CMS). Cada "Publicar" salva no GitHub e o Cloudflare Pages atualiza o site em 1 a 2 minutos.
 backend:
   name: github
-  repo: henriqueneves2311/the-summit   # trocar para a conta do Matheus na transferência
+  repo: Thesummitodos/the-summit   # trocar para a conta do Matheus na transferência
   branch: main
   commit_messages:
     create: 'Novo: {{collection}} "{{slug}}"'
