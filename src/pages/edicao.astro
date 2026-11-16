@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Leitor from '../components/Leitor.astro';
+import { getEdicaoVigente, fmtDia } from '../lib/site';
+const ed = await getEdicaoVigente();
+---
+<Base title={ed ? `Edição Nº ${ed.numeroCalc}` : 'Edição de hoje'} description="A revista completa do dia, em PDF." active="edicoes">
+  <div class="pagev">
+    {ed ? (
+      <>
+        <div class="edh"><div class="tag">Edição de hoje</div><h1 class="h">Edição Nº {ed.numeroCalc} · {fmtDia(ed.data.data)}</h1><p>A revista completa do dia. Navegue pelas páginas ou baixe o PDF para ler depois.</p></div>
+        <Leitor ed={ed} />
+      </>
+    ) : <div class="empty">A primeira edição ainda não foi publicada.</div>}
+  </div>
+</Base>

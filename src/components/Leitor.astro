@@ -1,0 +1,20 @@
+---
+import type { Edicao } from '../lib/site';
+interface Props { ed: Edicao }
+const { ed } = Astro.props;
+const mapa = Object.fromEntries((ed.data.paginas || []).map((p) => [p.pagina, { titulo: p.titulo, materia: p.materia || '' }]));
+const nome = `The-Summit-Edicao-${String(ed.numeroCalc).padStart(2, '0')}-${ed.id}.pdf`;
+---
+<div class="rd" id="leitor" data-pdf={ed.data.pdf} data-mapa={JSON.stringify(mapa)}>
+  <div class="rd-th" id="rdth" aria-label="Miniaturas das páginas"></div>
+  <div class="rd-main">
+    <div class="rd-bar">
+      <div class="rd-nav"><button type="button" id="rdp" aria-label="Página anterior">←</button><span id="rdl" aria-live="polite">Carregando a edição…</span><button type="button" id="rdn" aria-label="Próxima página">→</button></div>
+      <a class="bt" href={ed.data.pdf} download={nome}>Baixar PDF</a>
+    </div>
+    <div class="rd-pg"><canvas class="rd-canvas" id="rdcv" aria-label="Página da edição"></canvas></div>
+    <div class="rd-lk" id="rdlk"></div>
+    <noscript><p class="aviso">Para ler aqui, ative o JavaScript. Você pode <a href={ed.data.pdf}>abrir o PDF diretamente</a>.</p></noscript>
+  </div>
+</div>
+<script>import '../scripts/leitor.ts';</script>

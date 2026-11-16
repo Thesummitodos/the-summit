@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { MERCADO } from '../../lib/mercado';
+export function getStaticPaths() { return MERCADO.map((x) => ({ params: { id: x.id }, props: { x } })); }
+const { x } = Astro.props;
+const outros = MERCADO.filter((y) => y.id !== x.id);
+---
+<Base title={x.nome} description={x.desc} active="mercado">
+  <div class="pagev" id="cdet" data-id={x.id}>
+    <a class="back" href="/cotacoes">← Cotações</a>
+    <div class="tag">{x.grupo}</div>
+    <h1 class="h" style="font-size:clamp(32px,5vw,48px)">{x.nome}</h1>
+    <div class="cv" id="cv"><b>—</b><span class="indisp">Carregando…</span></div>
+    <div class="rgs">{['1M', '6M', '1A'].map((r) => <button type="button" data-r={r} class={r === '1M' ? 'on' : ''}>{r}</button>)}</div>
+    <div class="big-ch" id="bch"><svg viewBox="0 0 700 300" preserveAspectRatio="none" role="img" aria-label={`Gráfico de ${x.nome}`}></svg></div>
+    <div class="stats" id="cst"></div>
+    <p class="fina" style="font-size:17px">{x.desc}</p>
+    <div class="pnote" id="cnota">Fonte: Banco Central do Brasil (SGS), série {x.serie}.</div>
+    <section class="rel"><h3>Veja também</h3><div class="ct">{outros.map((y) => <a class="cr" href={`/cotacoes/${y.id}`} data-mkt={y.id}><span class="n">{y.nome}<small>{y.grupo}</small></span><span class="sp spk"></span><span class="v">—</span><span class="c indisp">Carregando…</span></a>)}</div></section>
+  </div>
+  <script>import '../../scripts/cotacao.ts';</script>
+</Base>

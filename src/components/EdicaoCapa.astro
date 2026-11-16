@@ -1,0 +1,8 @@
+---
+import type { Edicao } from '../lib/site';
+interface Props { ed: Edicao; cls?: string; href?: string }
+const { ed, cls = 'edcover', href = '/edicao' } = Astro.props;
+---
+<a class={cls} href={href} aria-label={`Abrir a Edição Nº ${ed.numeroCalc}`}>
+  {ed.data.capa ? <img src={ed.data.capa} alt={`Capa da Edição Nº ${ed.numeroCalc}`} loading="lazy" /> : <div class="ph pdf-capa" data-pdf={ed.data.pdf}>Capa da edição</div>}
+</a>

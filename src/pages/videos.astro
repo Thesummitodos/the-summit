@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Reel from '../components/Reel.astro';
+import { getVideos } from '../lib/site';
+const vs = await getVideos();
+const lista = vs.map((v) => ({ src: v.data.arquivo, titulo: v.data.titulo, ed: v.data.editoria || 'Reels', link: v.data.materia ? `/materia/${v.data.materia}` : '' }));
+---
+<Base title="Vídeos" description="Reels do The Summit: o dia em menos de um minuto." active="reels">
+  <div class="pagev">
+    <div class="edh"><div class="tag">Vídeos</div><h1 class="h">Reels do The Summit</h1><p>O dia em menos de um minuto. Toque em um vídeo para ver em tela cheia.</p></div>
+    {vs.length ? (
+      <div class="vgrid" id="vgrid" data-lista={JSON.stringify(lista)}>
+        {vs.map((v, i) => <Reel src={v.data.arquivo} cls={`tall${i % 4 ? ' tone' + ((i % 4) + 1) : ''}`} cap={v.data.titulo} titulo={v.data.editoria || 'Reels'} dur={v.data.duracao || ''} segs={4} vi={i} link={v.data.materia ? `/materia/${v.data.materia}` : ''} />)}
+      </div>
+    ) : <div class="empty">Os primeiros Reels aparecem aqui assim que forem publicados.</div>}
+  </div>
+</Base>

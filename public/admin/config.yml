@@ -1,0 +1,207 @@
+# Painel do The Summit (Decap CMS). Cada "Publicar" salva no GitHub e o Cloudflare Pages atualiza o site em 1 a 2 minutos.
+backend:
+  name: github
+  repo: henriqueneves2311/the-summit   # trocar para a conta do Matheus na transferência
+  branch: main
+  commit_messages:
+    create: 'Novo: {{collection}} "{{slug}}"'
+    update: 'Atualiza: {{collection}} "{{slug}}"'
+    delete: 'Remove: {{collection}} "{{slug}}"'
+    uploadMedia: 'Envia arquivo "{{path}}"'
+    deleteMedia: 'Remove arquivo "{{path}}"'
+
+locale: pt
+publish_mode: simple
+site_url: https://thesummitbrasil.com.br
+display_url: https://thesummitbrasil.com.br
+logo_url: /favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+media_library:
+  name: default
+  config:
+    max_file_size: 24000000   # 24 MB (limite do Cloudflare Pages é 25 MiB por arquivo)
+
+collections:
+  - name: materias
+    label: Matérias
+    label_singular: Matéria
+    description: 'Matérias do site. Só as marcadas como "Publicado" vão ao ar.'
+    folder: content/materias
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    identifier_field: titulo
+    summary: '{{titulo}} ({{status}})'
+    sortable_fields: ['data_publicacao', 'titulo', 'editoria', 'status']
+    view_filters:
+      - { label: Publicadas, field: status, pattern: publicado }
+      - { label: Rascunhos, field: status, pattern: rascunho }
+    view_groups:
+      - { label: Editoria, field: editoria }
+    fields:
+      - { label: Título, name: titulo, widget: string }
+      - { label: Endereço (slug), name: slug, widget: string, required: false, hint: 'Opcional. Palavras em minúsculas separadas por hífen, sem acento. Se ficar vazio, o endereço sai do nome do arquivo.', pattern: ['^[a-z0-9-]*$', 'Use só letras minúsculas sem acento, números e hífen.'] }
+      - { label: Linha fina, name: linha_fina, widget: text, hint: 'Uma ou duas frases que resumem a matéria.' }
+      - label: Editoria
+        name: editoria
+        widget: select
+        options:
+          - { label: Política, value: politica }
+          - { label: Economia, value: economia }
+          - { label: Direito, value: direito }
+          - { label: Religião, value: religiao }
+          - { label: Mundo, value: mundo }
+          - { label: Rio, value: rio }
+          - { label: Colunas e convidados, value: colunas }
+      - { label: Etiqueta, name: tag, widget: string, required: false, hint: 'Ex.: "Política · Direito". Aparece em vermelho acima do título.' }
+      - { label: Data e hora de publicação, name: data_publicacao, widget: datetime, default: '{{now}}' }
+      - { label: Edição a que pertence, name: edicao, widget: datetime, required: false, date_format: 'DD/MM/YYYY', time_format: false, format: 'YYYY-MM-DD', picker_utc: true }
+      - { label: Autor, name: autor, widget: string, default: 'Redação The Summit' }
+      - { label: Tempo de leitura (min), name: tempo_leitura, widget: number, required: false, value_type: int, min: 1, hint: 'Opcional. Se ficar vazio, é calculado pelo tamanho do texto.' }
+      - label: Status
+        name: status
+        widget: select
+        default: rascunho
+        options:
+          - { label: Rascunho (não aparece no site), value: rascunho }
+          - { label: Publicado, value: publicado }
+      - { label: Candidata à manchete, name: destaque, widget: boolean, default: false, hint: 'Ligue para esta matéria poder virar a manchete da home.' }
+      - { label: Ordem na manchete, name: ordem_destaque, widget: number, default: 0, value_type: int, hint: 'Menor número fica mais acima. Só vale para candidatas à manchete.' }
+      - { label: Ao vivo, name: ao_vivo, widget: boolean, default: false }
+      - label: Foto
+        name: imagem
+        widget: object
+        collapsed: false
+        fields:
+          - { label: Arquivo da foto, name: arquivo, widget: image, required: false, hint: 'Sem foto, o site mostra "Foto a enviar".' }
+          - { label: Crédito, name: credito, widget: string, default: 'Foto a enviar', hint: 'Obrigatório quando houver foto. Ex.: "Imagem: Reprodução/Agência Brasil" ou "Divulgação/[órgão]".' }
+          - { label: Descrição da foto (para acessibilidade), name: alt, widget: string, required: false }
+      - { label: Vídeo (.mp4), name: video, widget: file, required: false, hint: 'Opcional. MP4 (H.264), até 24 MB. Formato 16:9 para matérias.' }
+      - { label: Legenda do vídeo, name: legenda_video, widget: string, required: false }
+      - label: Fontes
+        name: fontes
+        widget: list
+        min: 2
+        hint: 'Pelo menos 2 fontes. Ex.: Agência Brasil, Folha.'
+        field: { label: Fonte, name: fonte, widget: string }
+      - { label: Por que importa, name: por_que_importa, widget: text, hint: 'Uma ou duas frases.' }
+      - { label: Texto da matéria, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [] , hint: 'Use "Título 2" para os subtítulos. Não use travessão.' }
+      - label: Em números (opcional)
+        name: numeros
+        widget: list
+        required: false
+        summary: '{{fields.valor}}: {{fields.legenda}}'
+        fields:
+          - { label: Valor, name: valor, widget: string }
+          - { label: Legenda, name: legenda, widget: string }
+      - label: Citação em destaque (opcional)
+        name: citacao
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Texto, name: texto, widget: text, required: false }
+          - { label: Autor ou contexto, name: autor, widget: string, required: false }
+      - label: Linha do tempo (opcional)
+        name: linha_do_tempo
+        widget: list
+        required: false
+        summary: '{{fields.data}}: {{fields.texto}}'
+        fields:
+          - { label: Data (ex. 08/10), name: data, widget: string }
+          - { label: O que aconteceu, name: texto, widget: string }
+      - { label: Matérias relacionadas (endereços), name: relacionadas, widget: list, required: false, hint: 'Opcional. Endereços (slug) de outras matérias, separados por vírgula.' }
+
+  - name: edicoes
+    label: Edições
+    label_singular: Edição
+    description: 'Envie o PDF e escolha a data. Capa, número, leitor e botão de baixar aparecem sozinhos.'
+    folder: content/edicoes
+    create: true
+    slug: '{{fields.data}}'
+    identifier_field: data
+    summary: 'Edição de {{fields.data}}'
+    media_folder: /public/uploads/edicoes
+    public_folder: /uploads/edicoes
+    fields:
+      - { label: Data da edição, name: data, widget: datetime, date_format: 'DD/MM/YYYY', time_format: false, format: 'YYYY-MM-DD', picker_utc: true }
+      - { label: PDF da edição, name: pdf, widget: file, hint: 'Até 24 MB. Se o PDF for maior, reduza o tamanho antes (veja o manual).' }
+      - { label: Número da edição, name: numero, widget: number, required: false, value_type: int, hint: 'Opcional. Se ficar vazio, é calculado pela ordem das edições.' }
+      - { label: Capa (opcional), name: capa, widget: image, required: false, hint: 'Opcional. Se ficar vazio, a capa é a página 1 do PDF.' }
+      - label: Status
+        name: status
+        widget: select
+        default: publicado
+        options:
+          - { label: Publicado, value: publicado }
+          - { label: Rascunho (não aparece no site), value: rascunho }
+      - label: Páginas ligadas a matérias (opcional)
+        name: paginas
+        widget: list
+        required: false
+        summary: 'Página {{fields.pagina}}: {{fields.titulo}}'
+        fields:
+          - { label: Página, name: pagina, widget: number, value_type: int }
+          - { label: Título da página, name: titulo, widget: string }
+          - { label: Endereço da matéria (slug), name: materia, widget: string, required: false }
+
+  - name: videos
+    label: Vídeos
+    label_singular: Vídeo
+    folder: content/videos
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    identifier_field: titulo
+    fields:
+      - { label: Título, name: titulo, widget: string }
+      - { label: Arquivo (.mp4), name: arquivo, widget: file, hint: 'MP4 (H.264), formato 9:16, até 24 MB.' }
+      - { label: Legenda, name: legenda, widget: text, required: false }
+      - { label: Editoria (rótulo), name: editoria, widget: string, required: false, hint: 'Ex.: Política, Economia.' }
+      - { label: Duração, name: duracao, widget: string, required: false, hint: 'Ex.: 0:45' }
+      - { label: Data, name: data, widget: datetime, default: '{{now}}' }
+      - { label: Matéria ligada (slug), name: materia, widget: string, required: false }
+      - { label: Crédito, name: credito, widget: string }
+      - label: Status
+        name: status
+        widget: select
+        default: publicado
+        options:
+          - { label: Publicado, value: publicado }
+          - { label: Rascunho, value: rascunho }
+
+  - name: configuracoes
+    label: Configurações
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Configurações do site
+        file: content/config/site.yml
+        fields:
+          - label: Site
+            name: site
+            widget: object
+            collapsed: false
+            fields:
+              - { label: Link do canal do WhatsApp, name: whatsapp, widget: string, required: false }
+              - { label: Link do Instagram, name: instagram, widget: string, required: false }
+              - { label: E-mail de contato, name: email_contato, widget: string, required: false }
+              - { label: Janela de frescor dos destaques (dias), name: janela_frescor_dias, widget: number, value_type: int, default: 2, min: 1 }
+              - { label: Título do Quem somos, name: quem_somos_titulo, widget: string }
+              - { label: Lema, name: lema, widget: string }
+              - { label: Texto do Quem somos, name: quem_somos_texto, widget: text, hint: 'Separe os parágrafos com uma linha em branco.' }
+              - { label: Responsável editorial, name: responsavel, widget: string }
+              - { label: Ligação institucional, name: ligacao, widget: string }
+              - { label: Compromisso, name: compromisso, widget: string }
+              - label: Tópicos da home (chips)
+                name: topicos
+                widget: list
+                fields:
+                  - { label: Rótulo, name: rotulo, widget: string }
+                  - { label: Link, name: link, widget: string, hint: 'Ex.: /editoria/politica ou /busca?q=STF' }
+              - label: Sobremesa (o que olhar amanhã)
+                name: sobremesa
+                widget: list
+                fields:
+                  - { label: Título, name: titulo, widget: string }
+                  - { label: Texto, name: texto, widget: string }

@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import Reel from '../../components/Reel.astro';
+import Card from '../../components/Card.astro';
+import { getMaterias, ED, url, tempoLeitura, fmtDataHora, type Materia } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const ms = await getMaterias();
+  return ms.map((m) => ({ params: { slug: m.id }, props: { m, todas: ms } }));
+}
+interface Props { m: Materia; todas: Materia[] }
+const { m, todas } = Astro.props;
+const { Content } = await render(m);
+const d = m.data;
+const e = ED[d.editoria];
+const lista = todas.filter((x) => x.data.editoria === d.editoria);
+const i = lista.findIndex((x) => x.id === m.id);
+const pv = lista.length > 1 ? lista[(i + 1) % lista.length] : null; // mais antiga
+const nx = lista.length > 1 ? lista[(i - 1 + lista.length) % lista.length] : null; // mais nova
+let rel = (d.relacionadas || []).map((s) => todas.find((x) => x.id === s)).filter(Boolean) as Materia[];
+if (rel.length < 4) rel = rel.concat(todas.filter((x) => x.id !== m.id && !rel.includes(x) && x.data.editoria === d.editoria)).slice(0, 4);
+if (rel.length < 4) rel = rel.concat(todas.filter((x) => x.id !== m.id && !rel.includes(x))).slice(0, 4);
+const pageUrl = new URL(url(m), Astro.site).href;
+const wa = 'https://wa.me/?text=' + encodeURIComponent(`${d.titulo} | The Summit ${pageUrl}`);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'NewsArticle', headline: d.titulo, description: d.linha_fina,
+  datePublished: d.data_publicacao.toISOString(), author: { '@type': 'Organization', name: d.autor },
+  publisher: { '@type': 'Organization', name: 'The Summit' }, mainEntityOfPage: pageUrl,
+  ...(d.imagem?.arquivo ? { image: [new URL(d.imagem.arquivo, Astro.site).href] } : {}),
+};
+---
+<Base title={d.titulo} description={d.linha_fina} type="article" image={d.imagem?.arquivo || undefined} active={d.editoria}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <meta slot="head" property="article:published_time" content={d.data_publicacao.toISOString()} />
+  <div class="pagev">
+    <article class="art">
+      <a class="back" href={`/editoria/${d.editoria}`}>← {e.nome}</a>
+      <div class="tag">{d.ao_vivo && <span class="live-dot"></span>}{d.tag}</div>
+      <h1 class="h">{d.titulo}</h1>
+      <p class="fina">{d.linha_fina}</p>
+      <div class="by"><span>Por {d.autor}</span><span>·</span><time datetime={d.data_publicacao.toISOString()}>{fmtDataHora(d.data_publicacao)}</time><span>·</span><span>{tempoLeitura(m)} min de leitura</span></div>
+      <div class="tools"><a href={wa} target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" id="cpl">Copiar link</button><button type="button" id="fm" aria-label="Diminuir fonte">A−</button><button type="button" id="fp" aria-label="Aumentar fonte">A+</button></div>
+      <div class="hero">{d.video ? <Reel src={d.video} cap={d.legenda_video || ''} /> : <Foto m={m} cls="r169" eager />}</div>
+      <div class="credito" style="margin-top:6px">{d.video ? (d.legenda_video || 'Vídeo') : (d.imagem?.arquivo ? d.imagem.credito : 'Foto a enviar')}</div>
+      <div class="abody" id="abody">
+        <Content />
+        {(d.numeros?.length || 0) > 0 && <div class="numbox">{d.numeros!.map((n) => <div><b>{n.valor}</b><span>{n.legenda}</span></div>)}</div>}
+        {d.citacao?.texto && <div class="olho"><p>{d.citacao.texto}</p>{d.citacao.autor && <span>{d.citacao.autor}</span>}</div>}
+        {(d.linha_do_tempo?.length || 0) > 0 && <><h2>Linha do tempo</h2><div class="tl" style="margin-bottom:24px">{d.linha_do_tempo!.map((t, k, arr) => <div class={k === arr.length - 1 ? 'fim' : ''}><b>{t.data}</b><span>{t.texto}</span></div>)}</div></>}
+      </div>
+      {d.por_que_importa && <div class="why"><b>Por que importa</b>{d.por_que_importa}</div>}
+      {d.fontes.length > 0 && <div class="fontes"><b>Fontes</b><br>{d.fontes.join(' · ')}</div>}
+      {pv && nx && (
+        <nav class="pn" aria-label="Outras matérias da editoria">
+          <a href={url(pv)}><small>← Anterior</small><span class="h">{pv.data.titulo}</span></a>
+          <a href={url(nx)}><small>Próxima →</small><span class="h">{nx.data.titulo}</span></a>
+        </nav>
+      )}
+    </article>
+    {rel.length > 0 && <section class="rel"><h3>Leia também</h3><div class="c4">{rel.map((r) => <Card m={r} />)}</div></section>}
+  </div>
+</Base>

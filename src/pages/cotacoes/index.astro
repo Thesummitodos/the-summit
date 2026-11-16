@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { MERCADO, SEM_FONTE } from '../../lib/mercado';
+---
+<Base title="Cotações" description="Dólar, euro, Selic, CDI e IPCA com dados oficiais do Banco Central." active="mercado">
+  <div class="pagev">
+    <div class="edh"><div class="tag">Mercado</div><h1 class="h">Cotações e índices</h1><p>Moedas, juros e inflação com dados oficiais do Banco Central. Verde sobe, vermelho cai. Toque em um item para ver o detalhe.</p></div>
+    <div class="ct" id="ctab">
+      {MERCADO.map((x) => (
+        <a class="cr" href={`/cotacoes/${x.id}`} data-mkt={x.id}><span class="n">{x.nome}<small>{x.grupo}</small></span><span class="sp spk"></span><span class="v">—</span><span class="c indisp">Carregando…</span></a>
+      ))}
+    </div>
+    <div class="pnote" id="ct-nota">Fonte: Banco Central do Brasil (SGS). Valores do último dia útil divulgado.</div>
+    <section class="rel"><h3>Aguardando fonte de dados</h3>
+      <p class="fina" style="font-size:17px;margin-bottom:10px">Estes itens entram assim que for aprovada uma fonte gratuita e com termos que permitam o uso. Até lá, não mostramos números.</p>
+      <ul class="pgs">{SEM_FONTE.map((s) => <li>{s}: dados indisponíveis</li>)}</ul>
+    </section>
+  </div>
+</Base>

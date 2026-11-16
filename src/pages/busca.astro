@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Busca" description="Busque matérias do The Summit." noindex>
+  <div class="pagev">
+    <div class="edh"><div class="tag">Busca</div><h1 class="h" id="bq-t">Buscar no The Summit</h1><p id="bq-n">Digite um termo para buscar em títulos, linhas finas, tags e textos.</p></div>
+    <form class="busca-f" action="/busca" method="get" role="search"><input type="search" name="q" id="bq" aria-label="Termo de busca" placeholder="Ex.: Zanin, dólar, Nvidia"><button class="bt" type="submit">Buscar</button></form>
+    <div id="bres"></div>
+  </div>
+  <script>import '../scripts/busca.ts';</script>
+</Base>

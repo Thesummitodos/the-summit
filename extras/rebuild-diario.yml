@@ -1,0 +1,18 @@
+# Reconstrói o site todo dia às 6h05 (horário de Brasília), para a edição do dia,
+# a data do topo e a janela de frescor dos destaques virarem sozinhas.
+# Usa 1 build por dia (cerca de 30 por mês, dentro do limite de 500 do plano grátis).
+name: Rebuild diário
+on:
+  schedule:
+    - cron: '5 9 * * *'
+  workflow_dispatch: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispara o deploy no Cloudflare Pages
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Secret CF_DEPLOY_HOOK não configurado."; exit 1; fi
+          curl -fsS -X POST "$HOOK"

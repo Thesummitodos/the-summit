@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import EdicaoCapa from '../../components/EdicaoCapa.astro';
+import { getEdicoes, getMaterias, fmtDia } from '../../lib/site';
+const eds = await getEdicoes();
+const slugs = new Set((await getMaterias()).map((m) => m.id));
+---
+<Base title="Arquivo de edições" description="Todas as edições do The Summit, em PDF." active="edicoes">
+  <div class="pagev">
+    <div class="edh"><div class="tag">Revista</div><h1 class="h">Arquivo de edições</h1><p>Uma edição por dia, às 6h, sempre no mesmo layout.</p></div>
+    {eds.length ? (
+      <div class="edcards">
+        {eds.map((ed, i) => {
+          const link = i === 0 ? '/edicao' : `/edicoes/${ed.id}`;
+          const nome = `The-Summit-Edicao-${String(ed.numeroCalc).padStart(2, '0')}-${ed.id}.pdf`;
+          return (
+            <div class="edcard">
+              <div class="tag">{i === 0 ? 'Edição de hoje' : 'Arquivo'}</div>
+              <h3 class="h">Nº {ed.numeroCalc} · {fmtDia(ed.data.data)}</h3>
+              <div class="min"><span class="pdf-npag" data-pdf={ed.data.pdf} data-fmt="solo"></span></div>
+              {(ed.data.paginas?.length || 0) > 0 && <ol class="pgs">{ed.data.paginas!.map((p) => <li>{p.materia && slugs.has(p.materia) ? <a href={`/materia/${p.materia}`}>{p.titulo}</a> : p.titulo}</li>)}</ol>}
+              <EdicaoCapa ed={ed} cls="edcov" href={link} />
+              <div class="edbtns"><a class="bt" href={link}>Ler a edição completa</a><a class="bt o" href={ed.data.pdf} download={nome}>Baixar PDF</a></div>
+            </div>
+          );
+        })}
+      </div>
+    ) : <div class="empty">Nenhuma edição publicada ainda.</div>}
+  </div>
+</Base>

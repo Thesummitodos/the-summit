@@ -1,0 +1,13 @@
+---
+import type { Materia } from '../lib/site';
+interface Props { m: Materia; cls?: string; eager?: boolean; credito?: boolean }
+const { m, cls = 'r43', eager = false, credito = false } = Astro.props;
+const img = m.data.imagem;
+const arq = img?.arquivo || '';
+---
+{arq ? (
+  <div class={`foto ${cls}`}><img src={arq} alt={img?.alt || m.data.titulo} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+) : (
+  <div class={`foto ${cls} vazia`} role="img" aria-label="Foto a enviar"><span>Foto a enviar</span></div>
+)}
+{credito && arq && <div class="credito">{img?.credito}</div>}

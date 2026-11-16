@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel | The Summit</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.CMS_MANUAL_INIT = true;</script>
+</head>
+<body>
+<script src="https://unpkg.com/decap-cms@3.17.3/dist/decap-cms.js"></script>
+<script>
+  // O login com o GitHub passa pelas funções /api/auth e /api/callback deste mesmo site.
+  CMS.init({ config: { backend: { name: 'github', base_url: location.origin, auth_endpoint: 'api/auth' } } });
+
+  // Avisos editoriais antes de salvar: fontes (mínimo 2), crédito de foto e travessão.
+  CMS.registerEventListener({
+    name: 'preSave',
+    handler: ({ entry }) => {
+      const col = entry.get('collection');
+      const d = entry.get('data');
+      if (col === 'materias') {
+        const fontes = (d.get('fontes') || []).filter((f) => String(f || '').trim());
+        if (fontes.size < 2 && d.get('status') === 'publicado') {
+          throw new Error('Toda matéria publicada precisa de pelo menos 2 fontes. Adicione as fontes ou salve como Rascunho.');
+        }
+        const img = d.get('imagem');
+        if (img && img.get('arquivo') && (!img.get('credito') || /foto a enviar/i.test(img.get('credito')))) {
+          throw new Error('A foto precisa de crédito (ex.: "Imagem: Reprodução/Agência Brasil" ou "Divulgação/[órgão]").');
+        }
+        const texto = [d.get('titulo'), d.get('linha_fina'), d.get('por_que_importa'), d.get('body')].join(' ');
+        if (/[–—]/.test(texto)) {
+          throw new Error('O texto tem travessão (— ou –). Troque por vírgula, ponto, dois-pontos ou parênteses.');
+        }
+      }
+      if (col === 'videos' && !String(d.get('credito') || '').trim()) {
+        throw new Error('Informe o crédito do vídeo.');
+      }
+    },
+  });
+</script>
+</body>
+</html>

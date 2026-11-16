@@ -1,0 +1,38 @@
+site:
+  whatsapp: ""
+  instagram: ""
+  email_contato: ""
+  janela_frescor_dias: 2
+  quem_somos_titulo: "Um jornal diário para quem quer entender, não só ler a manchete"
+  lema: "Política, economia, religião e direito, temas juntos e misturados."
+  quem_somos_texto: |-
+    O The Summit é uma revista informativa diária de política, economia, religião e direito, com notícias do Brasil e do mundo. Toda manhã, às 6h, a edição chega com o resumo do que aconteceu no dia anterior, escrita para ser lida com calma e entendida de ponta a ponta.
+
+    Nascemos com um objetivo claro: ter um diferencial e não ser mais um veículo. Isso significa apuração mais rigorosa que a média, contexto e o "por que importa" em cada matéria, e atenção às fontes primárias, como Câmara, Senado, STF, TSE, Banco Central, IBGE e CVM, além da imprensa internacional com impacto no Brasil e no Rio, antes de o assunto virar notícia comum.
+
+    Cada matéria traz o fato, o número principal, quem decidiu, o outro lado quando houver e o que muda a partir dali. Números, nomes, cargos e datas são conferidos em pelo menos duas fontes, e as fontes ficam listadas no fim de cada entrega.
+
+    Além da edição, publicamos notícias avulsas e reels ao longo do dia, no Instagram do The Summit e no canal de WhatsApp "The Summit - Notícias".
+  responsavel: "Matheus Senra, fundador e editor, autor da coluna."
+  ligacao: "O The Summit é ligado ao Instituto Direito de Todos (IDT)."
+  compromisso: "Frescor, precisão e contexto. Se não há nada novo, preferimos dizer isso a vender notícia velha como nova."
+  topicos:
+    - rotulo: "Eleição no Rio"
+      link: "/busca?q=Rio"
+    - rotulo: "STF e TSE"
+      link: "/editoria/direito"
+    - rotulo: "Dólar e juros"
+      link: "/cotacoes"
+    - rotulo: "Inteligência artificial"
+      link: "/busca?q=Nvidia"
+    - rotulo: "Edições"
+      link: "/edicoes"
+  sobremesa:
+    - titulo: "Congresso"
+      texto: "Pauta do plenário e votações previstas."
+    - titulo: "STF e TSE"
+      texto: "Julgamentos e decisões que podem sair."
+    - titulo: "Mercado"
+      texto: "Balanços e indicadores do dia."
+    - titulo: "Mundo"
+      texto: "Os desdobramentos dos principais fatos internacionais."

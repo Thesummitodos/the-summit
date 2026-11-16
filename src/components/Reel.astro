@@ -1,0 +1,16 @@
+---
+interface Props { src: string; cls?: string; cap?: string; titulo?: string; dur?: string; segs?: number; vi?: number; link?: string }
+const { src, cls = 'wide', cap = '', titulo = '', dur = '', segs = 3, vi, link = '' } = Astro.props;
+const tall = cls.includes('tall');
+---
+<div class={`reel ${cls}${vi !== undefined ? ' openv' : ''}`} data-src={src} data-vi={vi} data-cap={cap} data-title={titulo} data-dur={dur} data-link={link} role="button" tabindex="0" aria-label={`Vídeo: ${cap || titulo}`}>
+  <video muted loop playsinline preload="metadata" disablepictureinpicture></video>
+  <div class="shade"></div>
+  {!tall && cap && <div class="loc">{cap}</div>}
+  <div class="brand">THE SUMMIT</div>
+  <div class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div>
+  {tall ? <div class="cap"><small>{titulo}</small>{cap}</div> : (titulo && <div class="cap"><small>Reels</small>{titulo}</div>)}
+  {dur && <div class="dur">{dur}</div>}
+  <button class="exp" aria-label="Tela cheia" type="button"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <div class="seg">{Array.from({ length: segs }).map(() => <i><b></b></i>)}</div>
+</div>

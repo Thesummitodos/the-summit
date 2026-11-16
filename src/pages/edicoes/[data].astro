@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Leitor from '../../components/Leitor.astro';
+import { getEdicoes, fmtDia } from '../../lib/site';
+export async function getStaticPaths() { return (await getEdicoes()).map((ed) => ({ params: { data: ed.id }, props: { ed } })); }
+const { ed } = Astro.props;
+---
+<Base title={`Edição Nº ${ed.numeroCalc}`} description={`Edição Nº ${ed.numeroCalc} do The Summit, de ${fmtDia(ed.data.data)}.`} active="edicoes">
+  <div class="pagev">
+    <a class="back" href="/edicoes">← Arquivo de edições</a>
+    <div class="edh"><div class="tag">Edição</div><h1 class="h">Edição Nº {ed.numeroCalc} · {fmtDia(ed.data.data)}</h1><p>Navegue pelas páginas ou baixe o PDF.</p></div>
+    <Leitor ed={ed} />
+  </div>
+</Base>

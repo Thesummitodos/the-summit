@@ -1,0 +1,13 @@
+---
+import Foto from './Foto.astro';
+import { url, tempoLeitura, type Materia } from '../lib/site';
+interface Props { m: Materia; resumo?: boolean }
+const { m, resumo = false } = Astro.props;
+---
+<a href={url(m)}><div class="card">
+  <Foto m={m} />
+  <div class="tag" style="margin-top:10px">{m.data.tag}</div>
+  <h3 class="h" style="font-size:19px;margin:5px 0">{m.data.titulo}</h3>
+  {resumo && <p>{m.data.linha_fina}</p>}
+  <div class="min">{tempoLeitura(m)} min de leitura</div>
+</div></a>

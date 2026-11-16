@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/Foto.astro';
+import Row from '../../components/Row.astro';
+import { getMaterias, ED, url, tempoLeitura } from '../../lib/site';
+export async function getStaticPaths() { return Object.keys(ED).map((slug) => ({ params: { slug } })); }
+const { slug } = Astro.params as { slug: string };
+const e = ED[slug];
+const lista = (await getMaterias()).filter((m) => m.data.editoria === slug);
+const [f, ...rest] = lista;
+---
+<Base title={e.nome} description={e.desc} active={slug}>
+  <div class="pagev">
+    <div class="edh"><div class="tag">Editoria</div><h1 class="h">{e.nome}</h1><p>{e.desc}</p></div>
+    {f ? (
+      <div class="edl">
+        <div class="big"><a href={url(f)}><Foto m={f} cls="r169" eager /><div class="tag" style="margin-top:12px">{f.data.tag}</div><h2 class="h">{f.data.titulo}</h2><p class="fina" style="font-size:20px">{f.data.linha_fina}</p><div class="min">{tempoLeitura(f)} min de leitura</div></a></div>
+        <div>{rest.map((m) => <Row m={m} />)}{rest.length === 0 && <p class="empty" style="padding-top:0">Mais matérias desta editoria aparecem aqui conforme forem publicadas.</p>}</div>
+      </div>
+    ) : <div class="empty">Sem matérias nesta editoria ainda. <a href="/" style="text-decoration:underline">Voltar à página inicial</a></div>}
+  </div>
+</Base>

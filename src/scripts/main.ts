@@ -1,0 +1,196 @@
+import { carregar, fmtValor, fmtVar, dir, spark, dataBR, type Item } from './mkt';
+
+const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } })();
+const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T | null;
+const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll(s)) as T[];
+
+/* ===== abertura (uma vez por sessão) ===== */
+(() => {
+  const it = $('#intro'); if (!it) return;
+  let foi = false;
+  const fim = () => { if (foi) return; foi = true; try { sessionStorage.setItem('sm_intro', '1'); } catch {} it.classList.add('out'); setTimeout(() => it.remove(), 1000); };
+  it.addEventListener('click', fim); setTimeout(fim, 2700);
+})();
+
+/* ===== barra dourada ao navegar ===== */
+const NB = $('#nbar');
+function navBar() {
+  if (RM || !NB) return;
+  NB.style.transition = 'none'; NB.style.width = '0'; NB.style.opacity = '1'; void NB.offsetWidth;
+  NB.style.transition = 'width 1.2s cubic-bezier(.3,.7,.2,1)'; NB.style.width = '85%';
+}
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element).closest?.('a') as HTMLAnchorElement | null;
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target || a.hasAttribute('download')) return;
+  const u = new URL(a.href, location.href);
+  if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+  navBar();
+});
+addEventListener('pageshow', () => { if (NB) { NB.style.transition = 'none'; NB.style.width = '0'; NB.style.opacity = '0'; } });
+
+/* ===== reveal ao rolar ===== */
+(() => {
+  if (RM || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('rvd'); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+  $$('.c4 .card,.row,.bloco .bh,.pc,.edcard,.opiniao,.convidado,.sobremesa .g>div,.edhoje .in>*,.pn a,.rel h3').forEach((el, i) => {
+    const r = el.getBoundingClientRect(); if (r.height === 0 || r.top < innerHeight * 0.92) return;
+    el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el);
+  });
+})();
+
+/* ===== menu e busca ===== */
+(() => {
+  const ov = $('#ov'); if (!ov) return;
+  const abrir = (foco = false) => { ov.classList.add('on'); document.body.style.overflow = 'hidden'; if (foco) ($('input', ov) as HTMLInputElement)?.focus(); else ($('#ovx') as HTMLElement)?.focus(); };
+  const fechar = () => { ov.classList.remove('on'); document.body.style.overflow = ''; };
+  $('#menu')?.addEventListener('click', () => abrir());
+  $('#user')?.addEventListener('click', () => abrir(true));
+  $('#ovx')?.addEventListener('click', fechar);
+  $$('a', ov).forEach((a) => a.addEventListener('click', fechar));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && ov.classList.contains('on')) fechar(); });
+})();
+
+/* ===== voltar ao topo ===== */
+(() => {
+  const tt = $('#tt'); if (!tt) return;
+  addEventListener('scroll', () => tt.classList.toggle('on', scrollY > 900), { passive: true });
+  tt.addEventListener('click', () => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }));
+})();
+
+/* ===== matéria: fonte, copiar link, progresso ===== */
+(() => {
+  const ab = $('#abody'); if (!ab) return;
+  let fs = 20;
+  try { const s = +(localStorage.getItem('ts_fs') || 0); if (s >= 16 && s <= 28) { fs = s; ab.style.setProperty('--fs', fs + 'px'); } } catch {}
+  const set = (n: number) => { fs = Math.max(16, Math.min(28, n)); ab.style.setProperty('--fs', fs + 'px'); try { localStorage.setItem('ts_fs', String(fs)); } catch {} };
+  $('#fm')?.addEventListener('click', () => set(fs - 2));
+  $('#fp')?.addEventListener('click', () => set(fs + 2));
+  const cp = $('#cpl');
+  cp?.addEventListener('click', () => {
+    const ok = () => (cp.textContent = 'Link copiado'), no = () => (cp.textContent = 'Copie o endereço da página');
+    try { navigator.clipboard.writeText(location.href).then(ok, no); } catch { no(); }
+  });
+  const rp = $('#rp');
+  const upd = () => { const r = ab.getBoundingClientRect(), t = ab.offsetHeight - innerHeight * 0.6; if (rp) rp.style.width = Math.max(0, Math.min(100, ((-r.top + innerHeight * 0.2) / Math.max(1, t)) * 100)) + '%'; };
+  addEventListener('scroll', upd, { passive: true }); upd();
+})();
+
+/* ===== vídeos: tocam ao entrar na tela, toque pausa ===== */
+type R = { el: HTMLElement; v: HTMLVideoElement; user: boolean; ok: boolean };
+const reels: R[] = [];
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => {
+  const r = (e.target as any)._r as R; if (!r) return;
+  if (e.isIntersecting) { if (!r.ok) { r.v.src = r.el.dataset.src || ''; r.ok = true; } if (!r.user) r.v.play().catch(() => {}); } else r.v.pause();
+}), { threshold: 0.55 }) : null;
+
+function setupReel(el: HTMLElement) {
+  if ((el as any)._r) return;
+  const v = $('video', el) as HTMLVideoElement; if (!v) return;
+  v.muted = true;
+  const r: R = { el, v, user: false, ok: false }; (el as any)._r = r; reels.push(r);
+  if (RM || !io) { r.user = true; el.classList.add('paused'); v.src = el.dataset.src || ''; r.ok = true; v.preload = 'metadata'; }
+  const bars = $$('.seg b', el), n = bars.length || 1;
+  v.addEventListener('timeupdate', () => { if (!v.duration) return; const p = (v.currentTime / v.duration) * n * 100; bars.forEach((b, i) => (b.style.width = Math.max(0, Math.min(100, p - i * 100)) + '%')); });
+  const toggle = () => { r.user = !r.user; el.classList.toggle('paused', r.user); if (r.user) v.pause(); else v.play().catch(() => {}); };
+  el.addEventListener('click', (e) => {
+    const abre = el.classList.contains('openv') || (e.target as Element).closest('.exp');
+    if (abre) { v.pause(); const irmaos = el.classList.contains('openv') ? $$<HTMLElement>('.reel.openv', el.parentElement!) : [el]; openV(irmaos.map(lerReel), Math.max(0, irmaos.indexOf(el))); return; }
+    toggle();
+  });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+  io?.observe(el);
+}
+const lerReel = (el: HTMLElement) => ({ src: el.dataset.src || '', titulo: el.dataset.cap || el.dataset.title || '', ed: el.dataset.title || 'Vídeo', link: el.dataset.link || '' });
+$$('.reel').forEach(setupReel);
+
+/* ===== visualizador em tela cheia ===== */
+type V = ReturnType<typeof lerReel>;
+let VW: HTMLElement | null = null, VI = 0, VL: V[] = [], VU = false, voltarFoco: HTMLElement | null = null;
+function buildVW() {
+  const d = document.createElement('div'); d.className = 'vw'; d.id = 'vw'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Vídeo em tela cheia');
+  d.innerHTML = '<div class="vw-in"><video muted loop playsinline></video><div class="vw-top"><div class="vw-seg"></div><div class="vw-bar"><span class="br">THE SUMMIT</span><span><button class="ic" id="vfs" aria-label="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="ic" id="vx" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></span></div></div><button class="ic vw-nav p" id="vp" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ic vw-nav n" id="vn" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="vw-pause" id="vpz"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></div><div class="vw-cap"><small></small><h3></h3><a href="/">Ler a matéria</a></div></div>';
+  document.body.appendChild(d); VW = d;
+  const v = $('video', d) as HTMLVideoElement;
+  $('#vx', d)!.onclick = closeV;
+  $('#vp', d)!.onclick = (e) => { e.stopPropagation(); showV(VI - 1); };
+  $('#vn', d)!.onclick = (e) => { e.stopPropagation(); showV(VI + 1); };
+  $('#vfs', d)!.onclick = (e) => { e.stopPropagation(); try { if (document.fullscreenElement) document.exitFullscreen(); else d.requestFullscreen().catch(() => {}); } catch {} };
+  v.addEventListener('click', () => { VU = !VU; $('#vpz', d)!.classList.toggle('on', VU); if (VU) v.pause(); else v.play().catch(() => {}); });
+  v.addEventListener('timeupdate', () => { if (!v.duration) return; const segs = $$('.vw-seg i b', d), n = segs.length, p = (v.currentTime / v.duration) * n * 100; segs.forEach((b, i) => (b.style.width = Math.max(0, Math.min(100, p - i * 100)) + '%')); });
+  let sx = 0, sy = 0;
+  d.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  d.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dy) > 60 && Math.abs(dy) > Math.abs(dx)) showV(VI + (dy < 0 ? 1 : -1)); else if (Math.abs(dx) > 60) showV(VI + (dx < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener('keydown', (e) => { if (!VW?.classList.contains('on')) return; if (e.key === 'Escape') closeV(); else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') showV(VI + 1); else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') showV(VI - 1); else if (e.key === ' ') { e.preventDefault(); v.click(); } });
+}
+function showV(i: number) {
+  if (!VW || !VL.length) return;
+  VI = (i + VL.length) % VL.length; const r = VL[VI], v = $('video', VW) as HTMLVideoElement;
+  VU = false; $('#vpz', VW)!.classList.remove('on');
+  v.src = r.src; v.currentTime = 0; v.play().catch(() => {});
+  $('.vw-seg', VW)!.innerHTML = '<i><b></b></i>'.repeat(4);
+  $('.vw-cap small', VW)!.textContent = r.ed; $('.vw-cap h3', VW)!.textContent = r.titulo;
+  const a = $('.vw-cap a', VW) as HTMLAnchorElement; a.style.display = r.link ? '' : 'none'; if (r.link) a.href = r.link;
+  const multi = VL.length > 1 ? '' : 'none'; ($('#vp', VW) as HTMLElement).style.display = multi; ($('#vn', VW) as HTMLElement).style.display = multi;
+}
+function openV(list: V[], i: number) {
+  voltarFoco = document.activeElement as HTMLElement;
+  if (!VW) buildVW(); VL = list; VW!.classList.add('on'); document.body.style.overflow = 'hidden'; showV(i);
+  ($('#vx', VW!) as HTMLElement).focus();
+}
+function closeV() {
+  if (!VW) return; VW.classList.remove('on'); ($('video', VW) as HTMLVideoElement).pause(); document.body.style.overflow = '';
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
+  voltarFoco?.focus();
+}
+
+/* ===== PDF: número de páginas e capas ===== */
+(() => {
+  const capas = $$('.pdf-capa'), npag = $$('.pdf-npag');
+  if (!capas.length && !npag.length) return;
+  const go = () => import('./pdf').then(({ capa, paginas }) => {
+    capas.forEach((el) => capa(el.dataset.pdf!, el));
+    npag.forEach((el) => paginas(el.dataset.pdf!).then((n) => {
+      if (!n) return; const f = el.dataset.fmt;
+      el.textContent = f === 'sep' ? ` · ${n} páginas` : f === 'solo' ? `${n} páginas` : `, com ${n} páginas`;
+    }));
+  });
+  if ('IntersectionObserver' in window && capas.length) {
+    const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); go(); } }, { rootMargin: '400px' });
+    capas.forEach((c) => o.observe(c)); npag.forEach((c) => o.observe(c));
+  } else go();
+})();
+
+/* ===== cotações: ticker, painel e tabelas ===== */
+(() => {
+  const trk = $('#trk');
+  const alvos = $$('[data-mkt]');
+  if (!trk && !alvos.length) return;
+  carregar().then((d) => {
+    const itens = new Map<string, Item>((d?.itens || []).filter((i) => i.ok).map((i) => [i.id, i]));
+    const atraso = d?.atrasado ? ' · último valor disponível, pode estar desatualizado' : '';
+    if (trk) {
+      if (!itens.size) { trk.innerHTML = '<span class="nt">Cotações indisponíveis no momento.</span>'; trk.style.animation = 'none'; }
+      else {
+        let s = '';
+        itens.forEach((x) => { const dd = dir(x); s += `<a class="ti" href="/cotacoes/${x.id}"><b>${x.nome}</b>${fmtValor(x)}${x.variacao != null && dd ? ` <span class="${dd === 'up' ? 'u' : 'd'}">${dd === 'up' ? '▲' : '▼'} ${Math.abs(x.variacao).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${x.unidade === '%' ? '%' : ' p.p.'}</span>` : ''}</a>`; });
+        s += '<a class="ti" href="/cotacoes"><b>Todas as cotações →</b></a>';
+        s += `<span class="nt">Fonte: Banco Central do Brasil${atraso}</span>`;
+        trk.innerHTML = s + s;
+      }
+    }
+    alvos.forEach((el) => {
+      const x = itens.get(el.dataset.mkt!);
+      const v = $('.v', el), c = $('.c', el), sp = $('.spk', el), fo = $('.fonte', el), ic = $('.t i', el);
+      if (!x) { if (el.dataset.mkt !== 'ibovespa') { if (c) c.textContent = 'Dados indisponíveis'; } return; }
+      const dd = dir(x);
+      el.classList.remove('up', 'dn'); if (dd) el.classList.add(dd);
+      if (v) { v.textContent = fmtValor(x); v.classList.remove('carregando'); }
+      if (c) { c.textContent = fmtVar(x); c.classList.remove('indisp'); }
+      if (ic) ic.textContent = dd === 'up' ? '▲' : dd === 'dn' ? '▼' : '';
+      if (sp) sp.innerHTML = el.classList.contains('cr') ? spark(x.serie, dd, 100, 32, false) : spark(x.serie, dd);
+      if (fo) fo.textContent = `BCB · ${dataBR(x.data)}${d?.atrasado ? ' · pode estar desatualizado' : ''}`;
+      el.classList.add('in');
+    });
+    const nota = $('#ct-nota'); if (nota && d?.atrasado) nota.textContent += ' Atenção: a fonte não respondeu; exibindo o último valor disponível.';
+  });
+})();
