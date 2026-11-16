@@ -18,10 +18,6 @@ logo_url: /favicon.svg
 
 media_folder: public/uploads
 public_folder: /uploads
-media_library:
-  name: default
-  config:
-    max_file_size: 24000000   # 24 MB (limite do Cloudflare Pages é 25 MiB por arquivo)
 
 collections:
   - name: materias
@@ -74,10 +70,10 @@ collections:
         widget: object
         collapsed: false
         fields:
-          - { label: Arquivo da foto, name: arquivo, widget: image, required: false, hint: 'Sem foto, o site mostra "Foto a enviar".' }
+          - { label: Arquivo da foto, name: arquivo, widget: image, required: false, hint: 'Sem foto, o site mostra "Foto a enviar".', media_library: { config: { max_file_size: 24000000 } } }
           - { label: Crédito, name: credito, widget: string, default: 'Foto a enviar', hint: 'Obrigatório quando houver foto. Ex.: "Imagem: Reprodução/Agência Brasil" ou "Divulgação/[órgão]".' }
           - { label: Descrição da foto (para acessibilidade), name: alt, widget: string, required: false }
-      - { label: Vídeo (.mp4), name: video, widget: file, required: false, hint: 'Opcional. MP4 (H.264), até 24 MB. Formato 16:9 para matérias.' }
+      - { label: Vídeo (.mp4), name: video, widget: file, required: false, hint: 'Opcional. MP4 (H.264), até 24 MB. Formato 16:9 para matérias.', media_library: { config: { max_file_size: 24000000 } } }
       - { label: Legenda do vídeo, name: legenda_video, widget: string, required: false }
       - label: Fontes
         name: fontes
@@ -126,9 +122,9 @@ collections:
     public_folder: /uploads/edicoes
     fields:
       - { label: Data da edição, name: data, widget: datetime, date_format: 'DD/MM/YYYY', time_format: false, format: 'YYYY-MM-DD', picker_utc: true }
-      - { label: PDF da edição, name: pdf, widget: file, hint: 'Até 24 MB. Se o PDF for maior, reduza o tamanho antes (veja o manual).' }
+      - { label: PDF da edição, name: pdf, widget: file, hint: 'Até 24 MB. Se o PDF for maior, reduza o tamanho antes (veja o manual).', media_library: { config: { max_file_size: 24000000 } } }
       - { label: Número da edição, name: numero, widget: number, required: false, value_type: int, hint: 'Opcional. Se ficar vazio, é calculado pela ordem das edições.' }
-      - { label: Capa (opcional), name: capa, widget: image, required: false, hint: 'Opcional. Se ficar vazio, a capa é a página 1 do PDF.' }
+      - { label: Capa (opcional), name: capa, widget: image, required: false, hint: 'Opcional. Se ficar vazio, a capa é a página 1 do PDF.', media_library: { config: { max_file_size: 24000000 } } }
       - label: Status
         name: status
         widget: select
@@ -155,7 +151,7 @@ collections:
     identifier_field: titulo
     fields:
       - { label: Título, name: titulo, widget: string }
-      - { label: Arquivo (.mp4), name: arquivo, widget: file, hint: 'MP4 (H.264), formato 9:16, até 24 MB.' }
+      - { label: Arquivo (.mp4), name: arquivo, widget: file, hint: 'MP4 (H.264), formato 9:16, até 24 MB.', media_library: { config: { max_file_size: 24000000 } } }
       - { label: Legenda, name: legenda, widget: text, required: false }
       - { label: Editoria (rótulo), name: editoria, widget: string, required: false, hint: 'Ex.: Política, Economia.' }
       - { label: Duração, name: duracao, widget: string, required: false, hint: 'Ex.: 0:45' }
