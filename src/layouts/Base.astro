@@ -53,7 +53,7 @@ const instagram = cfg.instagram;
   <div class="tg">Política · Economia · Religião · Direito</div>
   <div class="wm">{'THE SUMMIT'.split('').map((c, i) => c === ' ' ? <span class="sp"></span> : <span class="l"><i style={`animation-delay:${350 + i * 65}ms`}>{c}</i></span>)}</div>
   <div class="ln"></div>
-  {ed && <div class="sb">Edição Nº {ed.numeroCalc} · {fmtDia(ed.data.data)}</div>}
+  {ed && <div class="sb">Edição Nº {ed.numeroCalc}</div>}
   <div class="sk">Toque para entrar</div>
 </div>
 <script is:inline>try{if(sessionStorage.getItem('sm_intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){var _i=document.getElementById('intro');_i&&_i.remove()}}catch(e){}</script>
