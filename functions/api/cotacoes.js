@@ -3,7 +3,7 @@
 // devolve o último valor conhecido marcado como atrasado. Nunca devolve número inventado.
 
 const SERIES = {
-  dolar: { serie: 1, tipo: 'moeda', nome: 'Dólar', pre: 'R$ ', casas: 4 },
+  dolar: { serie: 1, tipo: 'moeda', nome: 'Dólar Ptax', pre: 'R$ ', casas: 4 },
   euro: { serie: 21619, tipo: 'moeda', nome: 'Euro', pre: 'R$ ', casas: 4 },
   selic: { serie: 432, tipo: 'taxa', nome: 'Selic', suf: '% a.a.', casas: 2 },
   cdi: { serie: 4389, tipo: 'taxa', nome: 'CDI', suf: '% a.a.', casas: 2 },
