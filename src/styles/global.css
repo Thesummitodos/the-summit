@@ -136,9 +136,14 @@ nav.sec a:hover,nav.sec a.on{color:var(--verm);border-color:var(--verm)}
 .c4 .card p{font-size:14.5px;color:#3a352f}
 .colunas{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .opiniao{display:flex;gap:16px}
-.opiniao .av{width:92px;height:92px;border-radius:50%;background:#e4dccd;flex:none}
+.opiniao .av{width:92px;height:92px;border-radius:50%;background:#e4dccd;flex:none;overflow:hidden}
+.opiniao .av img{width:100%;height:100%;object-fit:cover;display:block}
 .opiniao .h{font-size:23px;margin:4px 0 6px}
-.convidado{background:#ebe5d9;padding:22px;border-left:4px solid var(--verm)}
+.convidado{background:#ebe5d9;padding:22px;border-left:4px solid var(--verm);display:flex;gap:20px;align-items:flex-start}
+.convidado .cvfoto{margin:0;flex:none;width:140px}
+.convidado .cvfoto img{width:140px;height:186px;object-fit:cover;object-position:top;display:block}
+.convidado .cvfoto figcaption{font-size:11px;color:#6b645a;margin-top:4px}
+@media(max-width:600px){.convidado{flex-direction:column}}
 .convidado .h{font-size:26px;margin:6px 0}
 .sobremesa{background:var(--ouro);padding:28px 0;margin-top:26px}
 .sobremesa h2{font-size:30px}

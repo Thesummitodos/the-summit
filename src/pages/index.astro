@@ -28,7 +28,11 @@ const stories = ms.filter((m) => m.id !== manchete?.id && !m.data.ao_vivo && ((m
 const tl = ms.find((m) => (m.data.linha_do_tempo?.length || 0) > 0);
 const economia = ms.filter((m) => m.data.editoria === 'economia').slice(0, 4);
 const dirRelRio = ms.filter((m) => ['direito', 'religiao', 'rio'].includes(m.data.editoria)).slice(0, 4);
-const colunas = ms.filter((m) => m.data.editoria === 'colunas').slice(0, 2);
+const colunasTodas = ms.filter((m) => m.data.editoria === 'colunas');
+const FOTO_AUTOR: Record<string, string> = { 'Matheus Senra': '/uploads/autores/matheus-senra.jpg' };
+const opiniao = colunasTodas.find((m) => m.data.tag.toLowerCase().startsWith('coluna'));
+const convidado = colunasTodas.find((m) => m.data.tag.toLowerCase().includes('convidado'));
+const colunas = [opiniao, convidado].filter(Boolean);
 const paragrafos = cfg.quem_somos_texto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const wa = cfg.whatsapp;
 const cards = [
@@ -167,9 +171,10 @@ const cards = [
 {colunas.length > 0 && (
   <section class="bloco" id="colunas">
     <div class="bh"><h2>Colunas e convidados</h2><a href="/editoria/colunas">Ver todas →</a></div>
-    <div class="colunas">{colunas.map((m, i) => i === 0
-      ? <div class="opiniao"><div class="av"></div><div><div class="tag">{m.data.tag}</div><a href={url(m)}><h3 class="h">{m.data.titulo}</h3></a><div class="meta">{tempoLeitura(m)} min de leitura</div></div></div>
-      : <div class="convidado"><div class="tag">{m.data.tag}</div><a href={url(m)}><h3 class="h">{m.data.titulo}</h3></a><div class="meta">{m.data.linha_fina}</div></div>)}</div>
+    <div class="colunas">
+      {opiniao && <div class="opiniao"><div class="av">{FOTO_AUTOR[opiniao.data.autor] && <img src={FOTO_AUTOR[opiniao.data.autor]} alt={opiniao.data.autor} loading="lazy" />}</div><div><div class="tag">{opiniao.data.tag}</div><a href={url(opiniao)}><h3 class="h">{opiniao.data.titulo}</h3></a><div class="meta">{tempoLeitura(opiniao)} min de leitura</div></div></div>}
+      {convidado && <div class="convidado">{convidado.data.imagem?.arquivo && <figure class="cvfoto"><img src={convidado.data.imagem.arquivo} alt={convidado.data.imagem.alt || ''} loading="lazy" /><figcaption>{convidado.data.imagem.credito}</figcaption></figure>}<div><div class="tag">{convidado.data.tag}</div><a href={url(convidado)}><h3 class="h">{convidado.data.titulo}</h3></a><div class="meta">{convidado.data.linha_fina}</div></div></div>}
+    </div>
   </section>
 )}
 </main>
