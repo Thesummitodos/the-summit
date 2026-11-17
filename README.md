@@ -66,4 +66,4 @@ Login: GitHub OAuth App próprio. As funções `functions/api/auth.js` e `callba
 
 ## Integração futura com o fluxo do Matheus
 
-O conteúdo é Markdown com front-matter. Qualquer automação futura (o Claude do Matheus, um bot) pode publicar criando um arquivo em `content/materias/` pela API do GitHub; o Cloudflare Pages reconstrói o site sozinho. Ver `INSTRUCOES-CLAUDE-DO-MATHEUS.md`.
+O conteúdo é Markdown com front-matter. Qualquer automação futura (o Claude do Matheus, um bot) pode publicar criando um arquivo em `content/materias/` pela API do GitHub; o Cloudflare Pages reconstrói o site sozinho. Ver `GUIA-DO-AGENTE-THE-SUMMIT.md`.
