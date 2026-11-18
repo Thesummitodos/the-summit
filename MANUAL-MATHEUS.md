@@ -2,8 +2,8 @@
 
 1. Abra **thesummitbrasil.com.br/admin** e clique em **Entrar com GitHub**.
 2. **Para publicar uma matéria:** clique em *Matérias* e depois em *Nova Matéria*. Preencha título, linha fina, editoria, texto, fontes (pelo menos 2) e "Por que importa". Se tiver foto, envie o arquivo e escreva o crédito. Deixe *Status* como **Publicado** e clique em **Publicar**.
-3. **Para colar uma matéria pronta do Claude:** copie os campos que o Claude entregou para os campos do painel com o mesmo nome. O texto vai em *Texto da matéria*.
-4. **Para publicar a edição do dia:** clique em *Edições* e depois em *Nova Edição*. Escolha a data e envie o PDF. Só isso: a capa, o número, o leitor e o botão de baixar aparecem sozinhos, e a edição anterior vai para o arquivo.
+3. **Para publicar a edição do dia:** clique em *Edições* e depois em *Nova Edição*. Escolha a data e envie o PDF. A capa, o número, o leitor e o botão de baixar aparecem sozinhos, e a edição anterior vai para o arquivo.
+4. **As matérias da edição se criam sozinhas.** De 1 a 3 minutos depois de publicar o PDF, todas as matérias aparecem em *Matérias* como **Rascunho**, e chega um aviso no grupo do Telegram "Radar The Summit" dizendo o que conferir. Para cada matéria: abra, envie a foto (o crédito já vem preenchido), confira o texto, mude *Status* para **Publicado** e clique em **Publicar**. Não precisa mais copiar e colar fichas do Claude.
 5. **Para subir um vídeo:** *Vídeos*, depois *Novo Vídeo*. Envie o arquivo .mp4 (até 24 MB, de preferência em pé, 9:16) e escreva o título e o crédito.
 6. Espere de 1 a 2 minutos e atualize o site para ver a mudança.
 7. **Para corrigir algo publicado:** abra o item no painel, edite e clique em **Publicar** de novo.

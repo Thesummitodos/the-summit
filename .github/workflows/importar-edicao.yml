@@ -1,0 +1,65 @@
+# Quando o Matheus publica uma edição (PDF) no painel, este robô lê o PDF
+# e cria as matérias no site (como Rascunho), sem IA. Depois avisa no Telegram.
+name: Importar edição do PDF
+
+on:
+  push:
+    branches: [main]
+    paths: ['content/edicoes/**']
+  workflow_dispatch:
+    inputs:
+      edicao:
+        description: 'Data da edição para importar de novo (ex.: 2026-11-18)'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: importar-edicao
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar o leitor de PDF
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Ler o PDF e criar as matérias
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "${{ inputs.edicao }}" ]; then
+            arquivos="content/edicoes/${{ inputs.edicao }}.md"
+          else
+            arquivos=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'content/edicoes/*.md')
+          fi
+          for f in $arquivos; do
+            echo "== $f"
+            node scripts/importar-edicao.mjs "$f" || echo "::warning::Não consegui importar $f"
+          done
+
+      - name: Salvar as matérias no site
+        run: |
+          git add content/materias content/edicoes
+          if git diff --cached --quiet; then
+            echo "Nenhuma matéria nova."
+            exit 0
+          fi
+          git config user.name "Importador The Summit"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Matérias da edição importadas do PDF (rascunho)"
+          git pull --rebase
+          git push
