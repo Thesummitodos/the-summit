@@ -4,3 +4,5 @@ dist/
 .astro/
 .env
 .dev.vars
+
+radar/estado.json

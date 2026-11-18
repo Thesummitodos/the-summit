@@ -1,0 +1,48 @@
+# Radar de notícias: roda sozinho e manda as novidades no grupo do Telegram.
+# Horários em UTC (Brasília = UTC-3): de hora em hora das 7h às 22h, mais 0h59 e 3h59.
+# O GitHub pode atrasar alguns minutos em horário de pico; é normal.
+name: Radar de notícias
+
+on:
+  schedule:
+    - cron: '0 10-23 * * *'
+    - cron: '0 0,1 * * *'
+    - cron: '59 3,6 * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: radar
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lembrar o que já foi enviado
+        uses: actions/cache/restore@v4
+        with:
+          path: radar/estado.json
+          key: radar-estado-${{ github.run_id }}
+          restore-keys: radar-estado-
+
+      - name: Rodar o radar
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node radar/radar.mjs
+
+      - name: Guardar o que foi enviado
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: radar/estado.json
+          key: radar-estado-${{ github.run_id }}

@@ -1,0 +1,279 @@
+{
+  "_leia": "Lista de fontes do radar. tipo: primaria, nacional ou internacional. filtrar: true quer dizer que a fonte fala de tudo (esporte, novela...) e só entram notícias com palavras da pauta do The Summit. Em pauta e fora: palavra com * no fim vale como começo de palavra (deputad* pega deputado, deputada, deputados); sem *, só a palavra inteira. Escreva com acento.",
+  "fontes": [
+    {
+      "nome": "Agência Câmara",
+      "tipo": "primaria",
+      "filtrar": false,
+      "url": "https://www.camara.leg.br/noticias/rss/ultimas-noticias"
+    },
+    {
+      "nome": "Agência Senado",
+      "tipo": "primaria",
+      "filtrar": false,
+      "url": "https://www12.senado.leg.br/noticias/feed/todasnoticias/RSS"
+    },
+    {
+      "nome": "Agência Brasil",
+      "tipo": "primaria",
+      "filtrar": true,
+      "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"
+    },
+    {
+      "nome": "Vatican News",
+      "tipo": "primaria",
+      "filtrar": false,
+      "url": "https://www.vaticannews.va/pt.rss.xml"
+    },
+    {
+      "nome": "G1",
+      "tipo": "nacional",
+      "filtrar": false,
+      "url": "https://g1.globo.com/rss/g1/politica/"
+    },
+    {
+      "nome": "G1",
+      "tipo": "nacional",
+      "filtrar": false,
+      "url": "https://g1.globo.com/rss/g1/economia/"
+    },
+    {
+      "nome": "G1",
+      "tipo": "nacional",
+      "filtrar": true,
+      "url": "https://g1.globo.com/rss/g1/mundo/"
+    },
+    {
+      "nome": "G1 Rio",
+      "tipo": "nacional",
+      "filtrar": true,
+      "url": "https://g1.globo.com/rss/g1/rj/rio-de-janeiro/"
+    },
+    {
+      "nome": "Folha",
+      "tipo": "nacional",
+      "filtrar": false,
+      "url": "https://feeds.folha.uol.com.br/poder/rss091.xml"
+    },
+    {
+      "nome": "Folha",
+      "tipo": "nacional",
+      "filtrar": false,
+      "url": "https://feeds.folha.uol.com.br/mercado/rss091.xml"
+    },
+    {
+      "nome": "Folha",
+      "tipo": "nacional",
+      "filtrar": true,
+      "url": "https://feeds.folha.uol.com.br/mundo/rss091.xml"
+    },
+    {
+      "nome": "Estadão",
+      "tipo": "nacional",
+      "filtrar": false,
+      "url": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/politica/"
+    },
+    {
+      "nome": "Valor",
+      "tipo": "nacional",
+      "filtrar": false,
+      "url": "https://valor.globo.com/rss/valor/"
+    },
+    {
+      "nome": "Poder360",
+      "tipo": "nacional",
+      "filtrar": true,
+      "url": "https://www.poder360.com.br/feed/"
+    },
+    {
+      "nome": "CNN Brasil",
+      "tipo": "nacional",
+      "filtrar": true,
+      "url": "https://www.cnnbrasil.com.br/feed/"
+    },
+    {
+      "nome": "Metrópoles",
+      "tipo": "nacional",
+      "filtrar": true,
+      "url": "https://www.metropoles.com/feed"
+    },
+    {
+      "nome": "JOTA",
+      "tipo": "nacional",
+      "filtrar": false,
+      "url": "https://www.jota.info/feed"
+    },
+    {
+      "nome": "InfoMoney",
+      "tipo": "nacional",
+      "filtrar": false,
+      "url": "https://www.infomoney.com.br/feed/"
+    },
+    {
+      "nome": "BBC Brasil",
+      "tipo": "nacional",
+      "filtrar": true,
+      "url": "https://feeds.bbci.co.uk/portuguese/rss.xml"
+    },
+    {
+      "nome": "Reuters",
+      "tipo": "internacional",
+      "filtrar": true,
+      "url": "https://news.google.com/rss/search?q=site:reuters.com+when:1d&hl=en-US&gl=US&ceid=US:en"
+    },
+    {
+      "nome": "BBC",
+      "tipo": "internacional",
+      "filtrar": true,
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+      "nome": "The Guardian",
+      "tipo": "internacional",
+      "filtrar": true,
+      "url": "https://www.theguardian.com/world/rss"
+    },
+    {
+      "nome": "NYT",
+      "tipo": "internacional",
+      "filtrar": true,
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+    },
+    {
+      "nome": "Al Jazeera",
+      "tipo": "internacional",
+      "filtrar": true,
+      "url": "https://www.aljazeera.com/xml/rss/all.xml"
+    },
+    {
+      "nome": "Le Monde",
+      "tipo": "internacional",
+      "filtrar": true,
+      "url": "https://www.lemonde.fr/international/rss_full.xml"
+    }
+  ],
+  "pauta": [
+    "stf",
+    "supremo",
+    "tse",
+    "stj",
+    "pgr",
+    "moraes",
+    "zanin",
+    "dino",
+    "fachin",
+    "barroso",
+    "mendonça",
+    "gilmar",
+    "congresso",
+    "câmara",
+    "senado",
+    "pec",
+    "deputad*",
+    "senador*",
+    "plenário",
+    "motta",
+    "alcolumbre",
+    "cpi",
+    "lula",
+    "planalto",
+    "ministr*",
+    "governo federal",
+    "bolsonaro",
+    "eleiç*",
+    "eleitora*",
+    "partido*",
+    "fazenda",
+    "haddad",
+    "fiscal",
+    "orçamento",
+    "arcabouço",
+    "imposto*",
+    "tribut*",
+    "copom",
+    "selic",
+    "juros",
+    "banco central",
+    "galípolo",
+    "inflação",
+    "ipca",
+    "pib",
+    "ibge",
+    "desemprego",
+    "dólar",
+    "câmbio",
+    "ibovespa",
+    "bolsa",
+    "b3",
+    "petrobras",
+    "banco do brasil",
+    "balanço",
+    "lucro",
+    "cvm",
+    "papa",
+    "leão xiv",
+    "vaticano",
+    "igreja",
+    "cnbb",
+    "rio de janeiro",
+    "prefeitura do rio",
+    "governo do rio",
+    "alerj",
+    "eduardo paes",
+    "trump",
+    "casa branca",
+    "xi jinping",
+    "china",
+    "putin",
+    "rússia",
+    "ucrânia",
+    "irã",
+    "israel",
+    "gaza",
+    "otan",
+    "tarifa*",
+    "brazil*",
+    "white house",
+    "tariff*",
+    "iran*",
+    "ukrain*",
+    "russia*",
+    "china",
+    "chinese",
+    "pope",
+    "vatican",
+    "federal reserve",
+    "oil",
+    "israel*",
+    "brésil",
+    "pape",
+    "iran"
+  ],
+  "fora": [
+    "futebol",
+    "flamengo",
+    "vasco",
+    "fluminense",
+    "botafogo",
+    "corinthians",
+    "palmeiras",
+    "brasileirão",
+    "libertadores",
+    "copa do mundo",
+    "bbb",
+    "novela*",
+    "horóscopo",
+    "receita*",
+    "celebridade*",
+    "reality",
+    "mega-sena",
+    "loteria*",
+    "quina",
+    "lotofácil",
+    "football",
+    "soccer",
+    "premier league",
+    "nfl",
+    "nba"
+  ]
+}
