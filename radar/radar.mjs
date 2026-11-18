@@ -288,7 +288,8 @@ async function main() {
     console.log('TELEGRAM_TOKEN ainda não foi cadastrado nos Secrets do GitHub. Nada enviado.');
     return;
   }
-  let chatId = process.env.TELEGRAM_CHAT_ID || estado.chatId;
+  const procurar = process.env.DESCOBRIR === "true";
+  let chatId = procurar ? null : process.env.TELEGRAM_CHAT_ID || estado.chatId;
   if (!chatId) {
     chatId = await descobrirGrupo();
     if (!chatId)

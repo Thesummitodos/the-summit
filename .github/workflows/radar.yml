@@ -8,7 +8,12 @@ on:
     - cron: '0 10-23 * * *'
     - cron: '0 0,1 * * *'
     - cron: '59 3,6 * * *'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      descobrir:
+        description: 'Procurar de novo o grupo do Telegram (marque se trocou de grupo)'
+        type: boolean
+        default: false
 
 concurrency:
   group: radar
@@ -38,6 +43,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DESCOBRIR: ${{ inputs.descobrir }}
         run: node radar/radar.mjs
 
       - name: Guardar o que foi enviado
