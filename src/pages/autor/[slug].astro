@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Row from '../../components/Row.astro';
+import { existsSync } from 'node:fs';
 import { getMaterias, getConfig, autorSlug } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -15,16 +16,18 @@ const { nome, lista } = Astro.props;
 const cfg = await getConfig();
 const ehResponsavel = (cfg.responsavel || '').startsWith(nome);
 const bio = ehResponsavel ? `${cfg.responsavel} ${cfg.ligacao || ''}`.trim() : `Autor no The Summit.`;
+const { slug } = Astro.params as { slug: string };
+const foto = existsSync(`public/uploads/autores/${slug}.jpg`) ? `/uploads/autores/${slug}.jpg` : '';
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ld = {
   '@context': 'https://schema.org', '@type': 'ProfilePage', url: pageUrl,
-  mainEntity: { '@type': 'Person', name: nome, description: bio, url: pageUrl, ...(ehResponsavel ? { jobTitle: 'Fundador e editor', worksFor: { '@id': 'https://thesummitbrasil.com.br/#organizacao' } } : {}) },
+  mainEntity: { '@type': 'Person', name: nome, description: bio, url: pageUrl, ...(foto ? { image: new URL(foto, Astro.site).href } : {}), ...(ehResponsavel ? { jobTitle: 'Fundador e editor', worksFor: { '@id': 'https://thesummitbrasil.com.br/#organizacao' } } : {}) },
 };
 ---
-<Base title={nome} description={`${nome}: ${bio}`} type="profile">
+<Base title={nome} description={`${nome}: ${bio}`} type="profile" image={foto || undefined}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <div class="pagev">
-    <div class="edh"><div class="tag">Autor</div><h1 class="h">{nome}</h1><p>{bio}</p></div>
+    <div class="edh">{foto && <img src={foto} alt={nome} width="120" height="120" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:14px" />}<div class="tag">Autor</div><h1 class="h">{nome}</h1><p>{bio}</p></div>
     <div style="max-width:820px">
       <h2 class="h" style="font-size:22px;margin:8px 0 4px">Textos de {nome}</h2>
       {lista.map((m) => <Row m={m} />)}
