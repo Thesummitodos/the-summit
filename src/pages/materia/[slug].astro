@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Reel from '../../components/Reel.astro';
 import Card from '../../components/Card.astro';
-import { getMaterias, ED, url, tempoLeitura, fmtDataHora, type Materia } from '../../lib/site';
+import { getMaterias, ED, url, tempoLeitura, fmtDataHora, autorSlug, type Materia } from '../../lib/site';
 
 export async function getStaticPaths() {
   const ms = await getMaterias();
@@ -23,11 +23,14 @@ let rel = (d.relacionadas || []).map((s) => todas.find((x) => x.id === s)).filte
 if (rel.length < 4) rel = rel.concat(todas.filter((x) => x.id !== m.id && !rel.includes(x) && x.data.editoria === d.editoria)).slice(0, 4);
 if (rel.length < 4) rel = rel.concat(todas.filter((x) => x.id !== m.id && !rel.includes(x))).slice(0, 4);
 const pageUrl = new URL(url(m), Astro.site).href;
+const aSlug = autorSlug(d.autor);
+const aUrl = aSlug ? `/autor/${aSlug}` : '';
 const wa = 'https://wa.me/?text=' + encodeURIComponent(`${d.titulo} | The Summit ${pageUrl}`);
 const ld = {
   '@context': 'https://schema.org', '@type': 'NewsArticle', headline: d.titulo, description: d.linha_fina,
-  datePublished: d.data_publicacao.toISOString(), author: { '@type': 'Organization', name: d.autor },
-  publisher: { '@type': 'Organization', name: 'The Summit' }, mainEntityOfPage: pageUrl,
+  datePublished: d.data_publicacao.toISOString(), author: aSlug ? { '@type': 'Person', name: d.autor, url: new URL(aUrl, Astro.site).href } : { '@type': 'Organization', name: d.autor === 'Redação The Summit' ? 'The Summit' : d.autor, url: 'https://thesummitbrasil.com.br/' },
+  dateModified: d.data_publicacao.toISOString(), inLanguage: 'pt-BR', articleSection: e.nome,
+  publisher: { '@id': 'https://thesummitbrasil.com.br/#organizacao' }, mainEntityOfPage: pageUrl,
   ...(d.imagem?.arquivo ? { image: [new URL(d.imagem.arquivo, Astro.site).href] } : {}),
 };
 ---
@@ -40,7 +43,7 @@ const ld = {
       <div class="tag">{d.ao_vivo && <span class="live-dot"></span>}{d.tag}</div>
       <h1 class="h">{d.titulo}</h1>
       <p class="fina">{d.linha_fina}</p>
-      <div class="by"><span>Por {d.autor}</span><span>·</span><time datetime={d.data_publicacao.toISOString()}>{fmtDataHora(d.data_publicacao)}</time><span>·</span><span>{tempoLeitura(m)} min de leitura</span></div>
+      <div class="by"><span>Por {aUrl ? <a href={aUrl} rel="author" style="text-decoration:underline;text-underline-offset:3px">{d.autor}</a> : d.autor}</span><span>·</span><time datetime={d.data_publicacao.toISOString()}>{fmtDataHora(d.data_publicacao)}</time><span>·</span><span>{tempoLeitura(m)} min de leitura</span></div>
       <div class="tools"><a href={wa} target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" id="cpl">Copiar link</button><button type="button" id="fm" aria-label="Diminuir fonte">A−</button><button type="button" id="fp" aria-label="Aumentar fonte">A+</button></div>
       <div class="hero">{d.video ? <Reel src={d.video} cap={d.legenda_video || ''} /> : <Foto m={m} cls="r169" eager />}</div>
       <div class="credito" style="margin-top:6px">{d.video ? (d.legenda_video || 'Vídeo') : (d.imagem?.arquivo ? d.imagem.credito : 'Foto a enviar')}</div>

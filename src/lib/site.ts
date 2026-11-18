@@ -97,3 +97,11 @@ export function escolherManchete(ms: Materia[]) {
   const d = ms.filter((m) => m.data.destaque).sort((a, b) => a.data.ordem_destaque - b.data.ordem_destaque || b.data.data_publicacao.getTime() - a.data.data_publicacao.getTime());
   return d[0] || ms[0] || null;
 }
+
+/** Autores com página própria (pessoas). Redação e "The Summit" não têm. */
+const SEM_PAGINA = ['redacao the summit', 'the summit', 'redacao'];
+export function autorSlug(nome: string): string | null {
+  const s = (nome || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  if (!s || SEM_PAGINA.includes(s)) return null;
+  return s.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}

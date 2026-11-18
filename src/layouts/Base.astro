@@ -19,6 +19,26 @@ const nav: [string, string, string][] = [
 ];
 const whatsapp = cfg.whatsapp || '/#whatsapp';
 const instagram = cfg.instagram;
+const ORG = 'https://thesummitbrasil.com.br/#organizacao';
+const ldSite = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'NewsMediaOrganization', '@id': ORG, name: 'The Summit', url: 'https://thesummitbrasil.com.br/',
+      logo: { '@type': 'ImageObject', url: 'https://thesummitbrasil.com.br/favicon.svg' },
+      description: 'Revista informativa diária brasileira de política, economia, religião e direito, com notícias do Brasil e do mundo. A edição sai toda manhã, às 6h, com contexto, o "por que importa" de cada fato e as fontes listadas em cada matéria.',
+      inLanguage: 'pt-BR', areaServed: 'BR',
+      founder: { '@type': 'Person', name: 'Matheus Senra', url: 'https://thesummitbrasil.com.br/autor/matheus-senra' },
+      parentOrganization: { '@type': 'Organization', name: 'Instituto Direito de Todos' },
+      sameAs: [instagram, cfg.whatsapp].filter(Boolean),
+      ...(cfg.email_contato ? { email: cfg.email_contato } : {}),
+    },
+    {
+      '@type': 'WebSite', '@id': 'https://thesummitbrasil.com.br/#site', name: 'The Summit', url: 'https://thesummitbrasil.com.br/', inLanguage: 'pt-BR', publisher: { '@id': ORG },
+      potentialAction: { '@type': 'SearchAction', target: 'https://thesummitbrasil.com.br/busca?q={q}', 'query-input': 'required name=q' },
+    },
+  ],
+};
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -46,6 +66,7 @@ const instagram = cfg.instagram;
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json" set:html={JSON.stringify(ldSite)} />
 <slot name="head" />
 </head>
 <body>
