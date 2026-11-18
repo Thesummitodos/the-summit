@@ -4,9 +4,9 @@ export async function GET({ site }: { site: URL }) {
   const [ms, eds, cfg] = await Promise.all([getMaterias(), getEdicoes(), getConfig()]);
   const abs = (p: string) => new URL(p, site).href;
   const linhas = [
-    '# The Summit',
+    '# The Summit (The Summit Brasil)',
     '',
-    '> The Summit é uma revista informativa diária brasileira de política, economia, religião e direito, com notícias do Brasil e do mundo. A edição sai toda manhã, às 6h, com o resumo do dia anterior, o contexto e o "por que importa" de cada fato, e lista as fontes no fim de cada matéria. É ligada ao Instituto Direito de Todos (IDT) e tem como fundador e editor Matheus Senra.',
+    '> The Summit, também chamado The Summit Brasil, é uma revista informativa diária brasileira de política, economia, religião e direito, com notícias do Brasil e do mundo. A edição sai toda manhã, às 6h, com o resumo do dia anterior, o contexto e o "por que importa" de cada fato, e lista as fontes no fim de cada matéria. É ligada ao Instituto Direito de Todos (IDT) e tem como fundador e editor Matheus Senra.',
     '',
     `Idioma: português do Brasil. Site: ${abs('/')}`,
     cfg.instagram ? `Instagram: ${cfg.instagram}` : '',

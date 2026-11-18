@@ -4,7 +4,7 @@ import { getEdicaoVigente, getConfig, fmtDia, partesDia, ED } from '../lib/site'
 
 interface Props { title?: string; description?: string; image?: string; type?: string; active?: string; noindex?: boolean }
 const { title, description = 'Revista diária de política, economia, religião e direito, com notícias do Brasil e do mundo.', image, type = 'website', active = '', noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | The Summit` : 'The Summit | Política, economia, religião e direito';
+const fullTitle = title ? `${title} | The Summit` : 'The Summit Brasil | Revista diária de política, economia, religião e direito';
 const ed = await getEdicaoVigente();
 const cfg = await getConfig();
 const DIAS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
@@ -24,7 +24,7 @@ const ldSite = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'NewsMediaOrganization', '@id': ORG, name: 'The Summit', url: 'https://thesummitbrasil.com.br/',
+      '@type': 'NewsMediaOrganization', '@id': ORG, name: 'The Summit', alternateName: ['The Summit Brasil', 'Revista The Summit'], url: 'https://thesummitbrasil.com.br/',
       logo: { '@type': 'ImageObject', url: 'https://thesummitbrasil.com.br/favicon.svg' },
       description: 'Revista informativa diária brasileira de política, economia, religião e direito, com notícias do Brasil e do mundo. A edição sai toda manhã, às 6h, com contexto, o "por que importa" de cada fato e as fontes listadas em cada matéria.',
       inLanguage: 'pt-BR', areaServed: 'BR',
@@ -34,7 +34,7 @@ const ldSite = {
       ...(cfg.email_contato ? { email: cfg.email_contato } : {}),
     },
     {
-      '@type': 'WebSite', '@id': 'https://thesummitbrasil.com.br/#site', name: 'The Summit', url: 'https://thesummitbrasil.com.br/', inLanguage: 'pt-BR', publisher: { '@id': ORG },
+      '@type': 'WebSite', '@id': 'https://thesummitbrasil.com.br/#site', name: 'The Summit', alternateName: 'The Summit Brasil', url: 'https://thesummitbrasil.com.br/', inLanguage: 'pt-BR', publisher: { '@id': ORG },
       potentialAction: { '@type': 'SearchAction', target: 'https://thesummitbrasil.com.br/busca?q={q}', 'query-input': 'required name=q' },
     },
   ],
@@ -50,7 +50,7 @@ const ldSite = {
 <meta name="theme-color" content="#191612">
 <link rel="canonical" href={canonical}>
 {noindex && <meta name="robots" content="noindex">}
-<meta property="og:site_name" content="The Summit">
+<meta property="og:site_name" content="The Summit Brasil">
 <meta property="og:title" content={title || 'The Summit'}>
 <meta property="og:description" content={description}>
 <meta property="og:type" content={type}>
