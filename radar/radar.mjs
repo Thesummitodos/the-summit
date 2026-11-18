@@ -155,10 +155,13 @@ async function telegram(metodo, corpo) {
 
 async function descobrirGrupo() {
   const atualizacoes = await telegram('getUpdates', { allowed_updates: ['message', 'my_chat_member', 'channel_post'] });
-  const chats = atualizacoes
-    .map((u) => (u.my_chat_member || u.message || u.channel_post)?.chat)
-    .filter((c) => c && ['group', 'supergroup', 'channel'].includes(c.type));
-  return chats.length ? chats[chats.length - 1].id : null;
+  const todos = atualizacoes.map((u) => (u.my_chat_member || u.message || u.channel_post)?.chat).filter(Boolean);
+  console.log(`Conversas que o robô enxerga: ${todos.map((c) => `${c.type} "${c.title || c.first_name || ''}" (${c.id})`).join(', ') || 'nenhuma'}`);
+  // prefere o grupo; se não houver, usa a conversa no privado com o robô
+  const grupos = todos.filter((c) => ['group', 'supergroup', 'channel'].includes(c.type));
+  const privados = todos.filter((c) => c.type === 'private');
+  const escolhido = grupos.at(-1) || privados.at(-1);
+  return escolhido ? escolhido.id : null;
 }
 
 // ---------- rodada ----------
@@ -290,7 +293,7 @@ async function main() {
     chatId = await descobrirGrupo();
     if (!chatId)
       throw new Error(
-        'Não achei o grupo. Coloque o robô no grupo do Telegram, mande "/start" no grupo e rode de novo.',
+        'Não achei nenhuma conversa. Mande "/start" para o robô (no grupo ou no privado) e rode de novo.',
       );
     console.log(`Grupo encontrado: ${chatId}`);
   }
