@@ -4,7 +4,7 @@ import { getEdicaoVigente, getConfig, fmtDia, partesDia, ED } from '../lib/site'
 
 interface Props { title?: string; description?: string; image?: string; type?: string; active?: string; noindex?: boolean }
 const { title, description = 'Revista diária de política, economia, religião e direito, com notícias do Brasil e do mundo.', image, type = 'website', active = '', noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | The Summit` : 'The Summit Brasil | Revista diária de política, economia, religião e direito';
+const fullTitle = title ? `${title} | The Summit` : 'The Summit | Política, economia, religião e direito';
 const ed = await getEdicaoVigente();
 const cfg = await getConfig();
 const DIAS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
@@ -50,7 +50,7 @@ const ldSite = {
 <meta name="theme-color" content="#191612">
 <link rel="canonical" href={canonical}>
 {noindex && <meta name="robots" content="noindex">}
-<meta property="og:site_name" content="The Summit Brasil">
+<meta property="og:site_name" content="The Summit">
 <meta property="og:title" content={title || 'The Summit'}>
 <meta property="og:description" content={description}>
 <meta property="og:type" content={type}>
