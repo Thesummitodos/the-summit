@@ -1,13 +1,12 @@
 # Radar de notícias: roda sozinho e manda as novidades no grupo do Telegram.
-# Horários em UTC (Brasília = UTC-3): de hora em hora das 7h às 22h, mais 0h59 e 3h59.
+# Três vezes ao dia: 8h (manhã), 13h (tarde) e 20h (noite) de Brasília.
+# Horários em UTC (Brasília = UTC-3): 11h, 16h e 23h.
 # O GitHub pode atrasar alguns minutos em horário de pico; é normal.
 name: Radar de notícias
 
 on:
   schedule:
-    - cron: '0 10-23 * * *'
-    - cron: '0 0,1 * * *'
-    - cron: '59 3,6 * * *'
+    - cron: '0 11,16,23 * * *'
   workflow_dispatch:
     inputs:
       descobrir:

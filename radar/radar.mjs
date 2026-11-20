@@ -15,9 +15,11 @@ const CONFIG = JSON.parse(readFileSync(join(AQUI, 'fontes.json'), 'utf8'));
 const ARQ_ESTADO = join(AQUI, 'estado.json');
 const SECO = process.argv.includes('--seco');
 
-const MAX_ITENS = 5;
-const JANELA_PRIMEIRA_VEZ_MIN = 60; // na primeira rodada, só o que saiu na última hora
-const IDADE_MAX_H = 3; // nunca trata como novo algo publicado há mais de 3 horas
+// Roda 3 vezes ao dia (manhã, tarde e noite): cada rodada cobre tudo desde a anterior.
+const MAX_ITENS = 10;
+const JANELA_PRIMEIRA_VEZ_MIN = 6 * 60; // na primeira rodada, só o que saiu nas últimas 6 horas
+const IDADE_MAX_H = 14; // nunca trata como novo algo publicado há mais de 14 horas (noite → manhã)
+const FOLGA_MIN = 30; // pega também o que saiu um pouco antes da rodada anterior (feeds atrasam)
 const HISTORICO_H = 36; // quanto tempo lembra do que já viu
 const PESO = { primaria: 3, nacional: 2, internacional: 2 };
 const FUSO = 'America/Sao_Paulo';
@@ -107,7 +109,9 @@ function tokens(titulo) {
         .replace(/[^a-z0-9,% ]/g, ' ')
         .split(/\s+/)
         .map((w) => w.replace(/^,+|,+$/g, ''))
-        .filter((w) => w && !VAZIAS.has(w) && (w.length >= 4 || /\d/.test(w))),
+        .filter((w) => w && !VAZIAS.has(w) && (w.length >= 4 || /\d/.test(w)))
+        // compara só o começo da palavra: "abdominal" = "abdominais", "internado" = "internada"
+        .map((w) => (/\d/.test(w) ? w : w.slice(0, 6))),
     ),
   ];
 }
@@ -172,7 +176,9 @@ async function main() {
   const corte = agora - HISTORICO_H * 3600e3;
   const vistos = (estado.vistos || []).filter((v) => v.t >= corte);
   const jaVisto = new Set(vistos.map((v) => v.link));
-  const limiteNovo = estado.ultimaRodada ? agora - IDADE_MAX_H * 3600e3 : agora - JANELA_PRIMEIRA_VEZ_MIN * 60e3;
+  const limiteNovo = estado.ultimaRodada
+    ? Math.max(estado.ultimaRodada - FOLGA_MIN * 60e3, agora - IDADE_MAX_H * 3600e3)
+    : agora - JANELA_PRIMEIRA_VEZ_MIN * 60e3;
 
   // 1. baixar todos os feeds ao mesmo tempo
   const falhas = [];
@@ -255,25 +261,33 @@ async function main() {
     .sort((a, b) => b.pontos - a.pontos || b.primeiro.t - a.primeiro.t)
     .slice(0, MAX_ITENS);
 
-  // 5. montar a mensagem
+  // 5. montar a mensagem (o Telegram aceita até 4096 letras: divide em partes se precisar)
   const inicio = estado.ultimaRodada || limiteNovo;
-  let msg = `<b>Radar The Summit</b> · ${dia(agora)}, ${hora(agora)}\n<i>Novidades desde ${hora(inicio)}</i>\n`;
+  const turno = (() => {
+    const h = +new Date(agora).toLocaleString('en-US', { timeZone: FUSO, hour: 'numeric', hour12: false });
+    return h < 12 ? 'manhã' : h < 18 ? 'tarde' : 'noite';
+  })();
+  const cabeca = `<b>Radar The Summit · ${turno}</b> · ${dia(agora)}, ${hora(agora)}\n<i>Novidades desde ${hora(inicio)} de ${dia(inicio)}</i>\n`;
+  const partes = [cabeca];
   if (!escolhidos.length) {
-    msg += '\nNada novo nesta rodada. O radar está funcionando.';
+    partes[0] += '\nNada novo nesta rodada. O radar está funcionando.';
   } else {
     escolhidos.forEach((g, n) => {
       const p = g.principal;
       const outras = g.fontes.filter((f) => f !== p.fonte);
-      msg += `\n<b>${n + 1}. ${esc(p.titulo)}</b>\n`;
+      let item = `\n<b>${n + 1}. ${esc(p.titulo)}</b>\n`;
       const resumo = cortar(p.resumo.replace(p.titulo, '').trim(), 230);
-      if (resumo) msg += `${esc(resumo)}\n`;
-      msg += `${esc(g.primeiro.fonte)}, ${hora(g.primeiro.t)}`;
-      if (outras.length) msg += ` · também em ${esc(outras.join(', '))}`;
-      msg += '\n';
-      if (g.atualizacao) msg += `<i>Atualização: o assunto circula desde ${hora(g.desde)} de ${dia(g.desde)}</i>\n`;
-      msg += `<a href="${esc(p.link)}">Abrir em ${esc(p.fonte)}</a>\n`;
+      if (resumo) item += `${esc(resumo)}\n`;
+      item += `${esc(g.primeiro.fonte)}, ${hora(g.primeiro.t)}`;
+      if (outras.length) item += ` · também em ${esc(cortar(outras.join(', '), 160))}`;
+      item += '\n';
+      if (g.atualizacao) item += `<i>Atualização: o assunto circula desde ${hora(g.desde)} de ${dia(g.desde)}</i>\n`;
+      item += `<a href="${esc(p.link)}">Abrir em ${esc(p.fonte)}</a>\n`;
+      if (partes.at(-1).length + item.length > 3900) partes.push('');
+      partes[partes.length - 1] += item;
     });
   }
+  const msg = partes.join('');
   if (falhas.length) console.log('Fontes que falharam nesta rodada:\n  ' + falhas.join('\n  '));
   console.log(`Itens lidos: ${todos.length} · novos na pauta: ${novos.length} · grupos: ${grupos.length}\n`);
 
@@ -298,7 +312,8 @@ async function main() {
       );
     console.log(`Grupo encontrado: ${chatId}`);
   }
-  await telegram('sendMessage', { chat_id: chatId, text: msg, parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
+  for (const texto of partes)
+    await telegram('sendMessage', { chat_id: chatId, text: texto, parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
   console.log('Mensagem enviada.');
 
   for (const i of novos) vistos.push(registro(i));
