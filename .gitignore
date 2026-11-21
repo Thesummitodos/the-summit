@@ -6,3 +6,6 @@ dist/
 .dev.vars
 
 radar/estado.json
+
+radar/insta/saida/
+radar/insta/cache-fotos/
