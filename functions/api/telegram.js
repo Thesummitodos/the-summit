@@ -48,7 +48,9 @@ const AVISO = {
 };
 
 export async function onRequestPost(context) {
-  const { request, env } = context;
+  const { request } = context;
+  // segredos sem espaço ou quebra de linha sobrando no fim (colados no terminal às vezes vêm com "\r\n")
+  const env = Object.fromEntries(Object.entries(context.env).map(([k, v]) => [k, typeof v === 'string' ? v.trim() : v]));
   if (!env.ROBO_SEGREDO || request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.ROBO_SEGREDO) return new Response('não autorizado', { status: 403 });
   const u = await request.json().catch(() => null);
   if (!u) return new Response('ok');
