@@ -29,7 +29,7 @@ const tl = ms.find((m) => (m.data.linha_do_tempo?.length || 0) > 0);
 const economia = ms.filter((m) => m.data.editoria === 'economia').slice(0, 4);
 const dirRelRio = ms.filter((m) => ['direito', 'religiao', 'rio'].includes(m.data.editoria)).slice(0, 4);
 const colunasTodas = ms.filter((m) => m.data.editoria === 'colunas');
-const FOTO_AUTOR: Record<string, string> = { 'Matheus Senra': '/uploads/autores/matheus-senra.jpg' };
+const FOTO_AUTOR: Record<string, string> = { 'Matheus Senra': '/uploads/autores/matheus-senra.jpg', 'Lennon Romão': '/uploads/autores/lennon-romao.jpg' };
 const opiniao = colunasTodas.find((m) => m.data.tag.toLowerCase().startsWith('coluna'));
 const convidado = colunasTodas.find((m) => m.data.tag.toLowerCase().includes('convidado'));
 const colunas = [opiniao, convidado].filter(Boolean);

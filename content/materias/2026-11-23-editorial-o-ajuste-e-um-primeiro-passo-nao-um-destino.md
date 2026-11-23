@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: ""
-  credito: "Foto a enviar"
-  alt: ""
+  arquivo: "/uploads/2026-11-23/camara-anexo.jpg"
+  credito: "Imagem: Saulo Cruz / Wikimedia Commons (CC BY 3.0)"
+  alt: "Câmara dos Deputados do Brasil vista do 10º andar do Anexo IV"
 fontes: ["G1: texto da reportagem sobre a votação na Câmara e declarações de Lula", "Agência Câmara: números do projeto e tramitação", "Poder360: entrevista de José Roberto Mendonça de Barros e situação do Ministério da Fazenda", "Folha: fala de Gabriel Galípolo sobre regras fiscais"]
 por_que_importa: "O ajuste deve ser aprovado sem demora, mas só convence o mercado se vier com um programa de despesas e um ministro da Fazenda com poder para conduzi-lo."
 numeros:

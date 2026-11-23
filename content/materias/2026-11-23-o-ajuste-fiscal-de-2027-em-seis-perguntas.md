@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: ""
-  credito: "Foto a enviar"
-  alt: ""
+  arquivo: "/uploads/2026-11-23/congresso-nacional.jpg"
+  credito: "Imagem: Leandro Ciuffo / Wikimedia Commons (CC BY 2.0)"
+  alt: "Congresso Nacional, em Brasília"
 fontes: ["Agência Câmara: números do projeto e tramitação (23/11/2026)", "G1: medidas do pacote, créditos tributários e manifestações de entidades (23/11/2026)", "Poder360: entrevista de José Roberto Mendonça de Barros e situação da Fazenda (23/11/2026)", "Folha: fala de Galípolo sobre regras fiscais (23/11/2026)", "JOTA: título e resumo de artigo de análise sobre a meta fiscal de 2027"]
 por_que_importa: "O ajuste de 2027 reúne medidas de contenção, mas o mercado e economistas dizem que falta um programa de despesas de prazo mais longo."
 numeros:
