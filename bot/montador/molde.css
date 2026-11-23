@@ -142,6 +142,10 @@ h1.grande { font-size: 40pt; line-height: 42pt; margin-bottom: 8pt; }
 .sum-pag.compacto .linha-fina { font-size: 12.5pt; margin-bottom: 4pt; }
 .sum-pag.compacto .sum-item { font-size: 11pt; line-height: 13pt; padding: 1.5pt 0 2pt; }
 .sum-pag.compacto .sum-secao { margin: 3pt 0 0; }
+/* edição grande: sumário em duas colunas (cabe numa página só) */
+.sum-pag.duas .sumario { display: block; column-count: 2; column-gap: 26pt; column-fill: balance; }
+.sum-pag.duas .sum-grupo { break-inside: avoid; margin-bottom: 8pt; }
+.sum-pag.duas .sum-item { font-size: 11pt; line-height: 13.5pt; gap: 10pt; }
 /* fontes logo depois da agenda, na mesma página */
 .agenda .fontes { margin-top: 26pt; break-inside: auto; }
 /* fileira de fotos lado a lado */
@@ -191,3 +195,12 @@ h1.grande { font-size: 40pt; line-height: 42pt; margin-bottom: 8pt; }
 /* as artes crescem para ocupar a sobra; o texto fica centralizado entre as linhas */
 .arte-fim { justify-content: flex-start; gap: 14pt; }
 .arte-fim .arte { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+/* segurança: arte nunca invade o rodapé, mesmo se a letra ficar maior que o previsto */
+.arte .a-txt { overflow-wrap: break-word; }
+/* número em destaque no fim da coluna mais curta */
+.arte-num { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; box-sizing: border-box; border-top: 3pt solid var(--vermelho); border-bottom: .75pt solid var(--preto); padding: 8pt 4pt; margin-top: 6pt; gap: 6pt; overflow: hidden; }
+.arte-num .n-val { font-family: 'PT Serif', serif; font-weight: 700; line-height: 1; color: var(--vermelho); }
+.arte-num .n-rot { font: 700 8.2pt 'PT Sans Narrow', sans-serif; letter-spacing: 2pt; color: var(--preto); }
+/* sobra sem arte: só o sinal de fim de matéria */
+.fim-vazio { display: block; break-inside: avoid; margin-top: 10pt; overflow: hidden; }
+.fim-vazio span { display: block; font: 400 8.2pt 'PT Sans Narrow', sans-serif; color: var(--vermelho); text-align: right; }

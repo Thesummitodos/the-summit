@@ -178,11 +178,15 @@ export function termosOrdenados(m) {
   // termo sem nada a ver com a matéria sai (se algum outro tiver); empate fica na ordem pedida
   return notas.filter((x) => x.nota > 0).sort((a, b) => b.nota - a.nota || a.k - b.k).map((x) => x.t);
 }
+const BICHO = /(^|[^a-z])(bird|birds|vulture|passaro|urubu|zoo|zoologico|vogelpark|tierpark|wildlife|animal|animais|insect|inseto|beetle|butterfly|borboleta|moth|spider|aranha|fish|peixe|parrot|papagaio|cat|gato|dog|cachorro|horse|cavalo|snake|cobra|frog|sapo|lizard|flower|flor|orchid|orquidea|fungus|mushroom|cogumelo|specimen|sarcoramphus|koenigsgeier|konigsgeier|te papa|tongarewa|maori|montage|collage|montagem)([^a-z]|$)/;
 // a foto é do termo? o nome ou a descrição da foto têm as palavras dele (nome de pessoa: basta o sobrenome)
 export function relevante(f, termo) {
   const pal = palavrasDe(termo);
   if (!pal.length) return false;
   const texto = norm(`${f.titulo} ${f.desc} ${f.descLonga || ''}`);
+  // bicho e planta com o mesmo nome do assunto (ex.: "papa" = urubu-rei, Sarcoramphus papa) não servem,
+  // a não ser que o próprio termo fale de bicho
+  if (BICHO.test(texto) && !BICHO.test(norm(termo))) return false;
   // a foto pode estar em português ("Plenário do Senado") e o termo em inglês ("Federal Senate"), ou o contrário
   const tem = (w) => variantes(w).some((x) => new RegExp(`(^|[^a-z0-9])${x}`).test(texto));
   if (ehPessoa(termo)) return tem(pal.at(-1));

@@ -37,7 +37,7 @@ const diaSemana = (d) => new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, week
 
 // ------------------------------------------------------------ leitura de RSS (igual ao radar)
 
-const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', atilde: 'ã', otilde: 'õ', acirc: 'â', ecirc: 'ê', ocirc: 'ô', agrave: 'à', ccedil: 'ç', uuml: 'ü', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', ndash: '–', mdash: '—', hellip: '…', ordm: 'º', ordf: 'ª' };
 const limpar = (t = '') =>
   t
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')

@@ -27,8 +27,14 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 
 // ------------------------------------------------------------ leitura do texto
 
+// códigos de acento que às vezes vêm dos sites (ex.: "&eacute;") viram a letra certa
+const ACENTOS = { aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', atilde: 'ã', otilde: 'õ', Atilde: 'Ã', Otilde: 'Õ', acirc: 'â', ecirc: 'ê', ocirc: 'ô', Acirc: 'Â', Ecirc: 'Ê', Ocirc: 'Ô', agrave: 'à', Agrave: 'À', ccedil: 'ç', Ccedil: 'Ç', uuml: 'ü', ntilde: 'ñ', nbsp: ' ', quot: '"', apos: "'", ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', ndash: '–', mdash: '—', hellip: '…', ordm: 'º', ordf: 'ª', deg: '°', euro: '€' };
+const tirarCodigos = (t) =>
+  t.replace(/&(?:amp;)?(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, n) =>
+    n[0] === '#' ? String.fromCodePoint(n[1].toLowerCase() === 'x' ? parseInt(n.slice(2), 16) : +n.slice(1)) : ACENTOS[n] ?? m);
+
 function lerEdicao(txt) {
-  const blocos = txt.replace(/\r/g, '').split(/^=== (EDIÇÃO|MATÉRIA|AGENDA) ===\s*$/m).slice(1);
+  const blocos = tirarCodigos(txt.replace(/\r/g, '')).split(/^=== (EDIÇÃO|MATÉRIA|AGENDA) ===\s*$/m).slice(1);
   const out = { edicao: {}, materias: [], agenda: '' };
   for (let i = 0; i < blocos.length; i += 2) {
     const tipo = blocos[i];
@@ -251,8 +257,10 @@ function foto(m) {
 // foto feita só de <span> (pode entrar no meio de um parágrafo sem quebrar o HTML)
 function figura(m, w, estilo = '', maxH = 0) {
   const legenda = legendaDe(m);
-  const img = maxH ? `width:auto;height:auto;max-width:${w}pt;max-height:${Math.max(60, maxH)}pt;margin:0 auto` : `width:${w}pt`;
-  return `<span class="fig" style="width:${w}pt;${estilo}"><img src="${pathToFileURL(arquivoFoto(m)).href}" style="${img}">${legenda ? `<span class="cap">${legenda}</span>` : ''}</span>`;
+  const img = maxH ? `width:auto;height:auto;max-width:${w}pt;max-height:${Math.max(60, maxH)}pt;margin:0 auto` : `width:${w}pt;margin:0 auto`;
+  // foto em pé estreita: a legenda usa a largura da coluna (senão quebra em 3 linhas e o fim pula de coluna)
+  const larg = !estilo && w < COLUNA ? Math.min(COLUNA, Math.max(w, 210)) : w;
+  return `<span class="fig" style="width:${larg}pt;${estilo}"><img src="${pathToFileURL(arquivoFoto(m)).href}" style="${img}">${legenda ? `<span class="cap">${legenda}</span>` : ''}</span>`;
 }
 
 // painel da revista que preenche a sobra no fim da matéria (altura exata, em pt)
@@ -313,7 +321,9 @@ function combinacoes(lista, k, ini = 0, atual = [], out = []) {
 // Os textos das artes usam 17 pt ou mais (ou 8,2 pt): a medição da sobra só olha 8,4 a 16,5 pt.
 const semMd = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 // frases fortes do texto (sem IA): 70 a 190 letras, fora do 1º parágrafo; com número ou aspas valem mais
-const VEICULOS = /\b(G1|Folha|Valor|CNN|Estadão|Estado de|Agência|JOTA|Reuters|Poder360|Metrópoles|Globo|UOL|InfoMoney|Bloomberg|segundo (o|a|os|as)|de acordo com|informou|afirmou ao|disse ao|não veio|pedido)\b/i;
+// uma frase termina em . ! ? seguido de espaço e maiúscula (ou fim): o ponto de "1.300" ou "22.nov" não corta
+const FRASE = /\S.*?[.!?]+[”"]?(?=\s+[“"\p{Lu}]|\s*$)/gsu;
+const VEICULOS =/\b(G1|Folha|Valor|CNN|Estadão|Estado de|Agência|JOTA|Reuters|Poder360|Metrópoles|Globo|UOL|InfoMoney|Bloomberg|segundo (o|a|os|as)|de acordo com|informou|afirmou ao|disse ao|não veio|pedido)\b/i;
 function frasesDestaque(m) {
   const out = [];
   let secao = '';
@@ -328,7 +338,7 @@ function frasesDestaque(m) {
     if (/^(:::|-\s|\d+\.\s)/.test(bloco) || k++ === 0) continue; // pula quadro, lista e o 1º parágrafo
     // frases do "O que muda agora" / "Por que importa" fecham a matéria: são as melhores para destaque
     const conclusao = /muda|importa|próxim|vem agora|o que fica|o que esperar/i.test(secao) ? 3 : 0;
-    for (const f of semMd(bloco.replace(/^##.*\n?/, '')).match(/[^.!?]+[.!?]+[”"]?/g) || []) {
+    for (const f of semMd(bloco.replace(/^##.*\n?/, '')).match(FRASE) || []) {
       const s = f.trim();
       if (s.length < 70 || s.length > 190 || !/^[“"\p{Lu}]/u.test(s) || VEICULOS.test(s)) continue;
       if (/^(Em \d{4},|Ele |Ela |Eles |Elas |Isso |Mas |E |O texto |A medida )/.test(s)) continue; // não se sustenta sozinha
@@ -338,16 +348,64 @@ function frasesDestaque(m) {
       out.push({ s, nota });
     }
   }
-  return out.sort((a, b) => b.nota - a.nota).map((x) => x.s);
+  return out
+    .filter((x) => !CLICHE.test(x.s) && !noQuadro(m, x.s))
+    .sort((a, b) => b.nota - a.nota)
+    .map((x) => x.s);
 }
-// a maior letra (entre 17 pt e "max") em que o texto cabe na caixa. PT Serif: ~0,52 em por letra
-function letraQueCabe(txt, larg, alt, max = 34, min = 17) {
+// frases que não servem de destaque (frase de praxe, igual em toda matéria)
+const CLICHE = /revista segue acompanhando|próximas edições|ao longo do dia|veículos? (noticiaram|noticiou|deram)|entre eles/i;
+// a frase já está num quadro ou lista da matéria? (destaque repetindo o quadro logo acima fica feio)
+const soLetras = (s) => semMd(s).toLowerCase().replace(/[^\p{L}\d]/gu, '');
+function noQuadro(m, s) {
+  const listas = (m.corpo || '').split(/\n\s*\n/).filter((b) => /^(:::|-\s|\d+\.\s)/m.test(b.trim())).map(soLetras).join('|');
+  return listas.includes(soLetras(s).slice(0, 50));
+}
+// reserva (quando nenhuma frase forte cabe): qualquer frase inteira do texto, inclusive do 1º parágrafo
+function frasesReserva(m) {
+  const fortes = frasesDestaque(m);
+  const out = [];
+  for (const bloco of (m.corpo || '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)) {
+    if (/^(:::|-\s|\d+\.\s)/.test(bloco)) continue;
+    for (const f of semMd(bloco.replace(/^##.*\n?/, '')).match(FRASE) || []) {
+      const s = f.trim().replace(/^(Na imprensa|O que muda agora|Por que importa|Contexto)\.\s*/i, '');
+      if (s.length < 45 || s.length > 200 || !/^[“"\p{Lu}]/u.test(s) || CLICHE.test(s) || fortes.includes(s)) continue;
+      if (/^(Ele |Ela |Eles |Elas |Isso |Mas |E )/.test(s) || noQuadro(m, s)) continue;
+      if (m.citacao && s.includes(par(m.citacao, 0).slice(0, 30))) continue;
+      out.push(s);
+    }
+  }
+  return [...fortes, ...out];
+}
+// o "Em uma linha" que só repete o começo do texto não vira arte (o leitor acabou de ler a mesma frase)
+function repeteAbertura(m, t) {
+  const ini = semMd((m.corpo || '').split(/\n\s*\n/).find((p) => p.trim() && !/^(##|:::|-\s)/.test(p.trim())) || '');
+  const so = (s) => s.toLowerCase().replace(/[^\p{L}\d]/gu, '');
+  return t && so(ini).includes(so(t).slice(0, 60));
+}
+// a maior letra (entre 17 pt e "max") em que o texto cabe na caixa. PT Serif: ~0,52 em por letra no itálico,
+// ~0,58 no negrito; mais uma folga de 8% porque a palavra que não cabe desce inteira para a linha de baixo
+function letraQueCabe(txt, larg, alt, max = 34, min = 17, negrito = false) {
   for (let s = max; s >= min; s -= 0.5) {
-    const porLinha = Math.max(1, Math.floor(larg / (s * 0.52)));
+    const porLinha = Math.max(1, Math.floor((larg / (s * (negrito ? 0.58 : 0.53))) * 0.92));
     const linhas = Math.ceil(txt.length / porLinha);
     if (linhas * s * 1.28 <= alt) return { s, alt: Math.ceil(linhas * s * 1.28) };
   }
   return null;
+}
+// sem nada que caiba: só o sinal de fim de matéria e o branco (nada de anúncio da revista no meio das matérias)
+const fimVazio = (h) => `<aside class="fim-vazio" style="height:${Math.floor(h)}pt"><span>■</span></aside>`;
+// número em destaque no fim de uma coluna: cifra grande em vermelho + o que ela mede
+function numeroDestaque(m, larg, h) {
+  for (const n of m.numeros || []) {
+    const v = par(n, 0);
+    const r = par(n, 1);
+    if (!v || !r) continue;
+    const s = Math.min(54, Math.floor(larg / (v.length * 0.6)), Math.floor((h - 50) / 1.1));
+    if (s < 26) continue;
+    return `<span class="n-val" style="font-size:${s}pt">${esc(v)}</span><span class="n-rot">${esc(r.toUpperCase())}</span>`;
+  }
+  return '';
 }
 // arte no fim da matéria, na altura exata da sobra: frase em destaque + "Em uma linha" em letra grande,
 // com linhas vermelhas; uma foto só se a matéria ainda não tem foto extra e sobra muito espaço
@@ -358,9 +416,9 @@ function arteFim(m, i, alt) {
   const larg = LARG_TOTAL - 40;
   const VAO = 14;
   // 1. quais peças entram (cada uma precisa caber pelo menos em 17 pt)
-  const tLinha = aj.emFim && m.em_uma_linha ? semMd(m.em_uma_linha) : '';
+  const tLinha = aj.emFim && m.em_uma_linha && !repeteAbertura(m, semMd(m.em_uma_linha)) ? semMd(m.em_uma_linha) : '';
   const tFrase = frasesDestaque(m)[0] || '';
-  const minLinha = tLinha ? (letraQueCabe(tLinha, larg, 1e4, 17, 17)?.alt || 0) + 50 : 0;
+  const minLinha = tLinha ? (letraQueCabe(tLinha, larg, 1e4, 17, 17, true)?.alt || 0) + 50 : 0;
   const minFrase = tFrase ? (letraQueCabe(tFrase, larg - 40, 1e4, 17, 17)?.alt || 0) + 36 : 0;
   const usaLinha = tLinha && minLinha <= H - 8;
   // sobra muito grande: uma foto (única, de assunto diferente) e o texto fica com o resto
@@ -378,7 +436,13 @@ function arteFim(m, i, alt) {
   const sobraTxt = H - 8 - altFoto;
   // frase do texto só se couber junto, e sem deixar as duas artes apertadas
   const usaFrase = tFrase && (usaLinha ? minLinha + minFrase + VAO <= sobraTxt && sobraTxt >= 240 : minFrase <= sobraTxt);
-  if (!usaLinha && !usaFrase && !foto) return faixaCasa(H, i);
+  if (!usaLinha && !usaFrase && !foto) {
+    // nenhuma frase forte coube: uma frase do próprio texto em destaque; senão, só o branco com o sinal de fim
+    const fr = frasesReserva(m).find((s) => letraQueCabe(s, larg - 40, H - 44, 30));
+    if (!fr || H < 70) return fimVazio(H);
+    const f = letraQueCabe(fr, larg - 40, H - 44, 30);
+    return `<aside class="arte-fim" style="height:${H}pt"><div class="arte arte-frase" style="flex:1"><span class="a-aspas">“</span><span class="a-txt" style="font-size:${f.s}pt">${esc(fr)}</span></div></aside>`;
+  }
   // 2. peças de texto: frase(s) do texto e o "Em uma linha". Cada peça comporta ~240 pt; se a sobra
   // for maior, entra mais uma frase (nunca uma arte esticada com buraco dentro)
   const frasesTodas = frasesDestaque(m);
@@ -392,7 +456,7 @@ function arteFim(m, i, alt) {
   const html = pecas.map((p) => {
     const parte = Math.floor((livreTxt * (p.tipo === 'linha' ? 1.2 : 1)) / (pecas.length + (usaLinha && pecas.length > 1 ? 0.2 : 0)));
     if (p.tipo === 'linha') {
-      const f = letraQueCabe(p.t, larg, parte - 50, max);
+      const f = letraQueCabe(p.t, larg, parte - 50, max, 17, true);
       return f ? `<div class="arte arte-linha" style="flex:1.2"><span class="a-rot">EM UMA LINHA</span><span class="a-txt" style="font-size:${f.s}pt">${esc(p.t)}</span></div>` : '';
     }
     const f = letraQueCabe(p.t, larg - 40, parte - 36, max);
@@ -428,7 +492,7 @@ function escolherExtra(i, alt) {
 // Sem foto que caiba (sobra pequena ou matéria sem foto): entra uma faixa da revista (Instagram, site...).
 function fotoExtra(i, alt) {
   const e = escolherExtra(i, alt);
-  if (!e) return faixaCasa(alt, i);
+  if (!e) return fimVazio(alt);
   const figs = e.fotos
     .map((f) => `<span class="ex-fig" style="width:${e.modo === 'linha' ? f.w : Math.max(f.w, 230)}pt"><img src="${pathToFileURL(f.arq).href}" style="width:${f.w}pt;height:${f.h}pt"><span class="ex-cap">${esc(f.legenda)}</span></span>`)
     .join('');
@@ -437,7 +501,8 @@ function fotoExtra(i, alt) {
   const capAlt = (f) => Math.ceil((f.legenda.length * 3.7) / Math.max(f.w, 230)) * 11 + 6;
   const usado = e.modo === 'linha' ? e.alt + Math.max(...e.fotos.map((f) => Math.min(44, Math.ceil((f.legenda.length * 3.7) / f.w) * 11) + 6)) : e.fotos.reduce((s, f) => s + f.h + capAlt(f), 0) + (e.fotos.length - 1) * 12;
   const resto = Math.floor(alt - usado - 12);
-  const faixa = resto >= 44 ? faixaCasa(Math.min(resto - 4, 110), i + 2) : '';
+  const faixa = ''; // sem faixa da revista no meio das matérias (pedido do Henrique, 23/11)
+  void resto;
   if (e.modo === 'linha') return `<aside class="extra" style="height:${Math.floor(alt)}pt"><span class="ex-linha">${figs}</span>${faixa}</aside>`;
   return `<aside class="extra" style="height:${Math.floor(alt)}pt">${figs}${faixa}</aside>`;
 }
@@ -475,11 +540,13 @@ function fimDeColuna(m, i, alt) {
   const h = Math.floor(alt);
   const frases = frasesDestaque(m);
   const fr = frases[1] || (!estadoGlobal?.ajustes[i]?.preenche ? frases[0] : null); // não repete a frase do fim
-  const cabe = fr && h >= 70 ? letraQueCabe(fr, COLUNA - 8, h - 34, 24) : null;
-  if (cabe) return `<aside class="col-fim arte arte-col" style="height:${h}pt"><span class="a-txt" style="font-size:${cabe.s}pt">${esc(fr)}</span></aside>`;
-  const f = FAIXAS[(i + 1) % FAIXAS.length];
-  const tam = Math.min(h - 80, 90);
-  return `<aside class="col-fim casa cartao" style="height:${h}pt"><span class="c-t">${esc(h >= 110 ? f.t : f.curto)}</span>${h >= 100 ? `<span class="c-s">${esc(f.s)}</span>` : ''}${tam >= 40 ? qr(f.link, tam) : ''}</aside>`;
+  const usadaNoFim = estadoGlobal?.ajustes[i]?.preenche ? frases[0] : null;
+  const opcoes = [fr, ...frasesReserva(m).filter((s) => s !== usadaNoFim && s !== fr)].filter(Boolean);
+  const achou = h >= 70 && opcoes.map((s) => ({ s, c: letraQueCabe(s, COLUNA - 8, h - 34, 24) })).find((o) => o.c);
+  if (achou) return `<aside class="col-fim arte arte-col" style="height:${h}pt"><span class="a-txt" style="font-size:${achou.c.s}pt">${esc(achou.s)}</span></aside>`;
+  // nenhuma frase cabe: fica em branco. (Número em destaque desligado: os rótulos dos números ainda saem
+  // fracos do redator; ligar quando melhorarem trocando a linha abaixo por numeroDestaque(m, COLUNA - 16, h).)
+  return `<aside class="col-fim" style="height:${h}pt"></aside>`;
 }
 
 // bloco grande (sobra alta sem foto, e o fechamento depois das Fontes)
@@ -667,7 +734,7 @@ function sumario(e, materias, paginas) {
     `<div class="sum-item"><span>Fontes</span><b>${paginas.fontes ?? 0}</b></div>`,
   ]);
   return `
-<section class="servico sum-pag${estadoGlobal?.sumCompacto ? ' compacto' : ''}">
+<section class="servico sum-pag${estadoGlobal?.sumCompacto ? ' compacto' : ''}${estadoGlobal?.sumCompacto >= 2 ? ' duas' : ''}">
   <div class="etiqueta">NESTA EDIÇÃO</div>
   <h1 class="grande">Sumário</h1>
   <p class="linha-fina">Edição Nº ${esc(e.numero)} · ${esc(e.data)}. As notícias de ${esc(e.dia_coberto || 'ontem')}, explicadas.${CREDITO_CAPA && !/a definir|reprodu/i.test(CREDITO_CAPA) ? ` <span style="font-size:8pt;opacity:.7">Foto da capa: ${esc(CREDITO_CAPA)}.</span>` : ''}</p>
@@ -1211,8 +1278,9 @@ for (voltas = 1; voltas <= 40; voltas++) {
   const mudouLayout = ajustar(estado, medida, ed);
   if (process.env.DEBUG) estado.ajustes.forEach((a, i) => { const b = JSON.parse(antes)[i]; if (JSON.stringify(a) !== JSON.stringify(b)) console.log(`  volta ${voltas} · matéria ${i}:`, JSON.stringify(b), '->', JSON.stringify(a)); });
   // sumário passou de uma página (a 1ª matéria não começou na pág. 3): usa a versão compacta
-  if (medida.pags[0] > 3 && !estado.sumCompacto) {
-    estado.sumCompacto = true;
+  // (1ª vez: letra menor; se ainda passar: sumário em duas colunas)
+  if (medida.pags[0] > 3 && (estado.sumCompacto || 0) < 2) {
+    estado.sumCompacto = (estado.sumCompacto || 0) + 1;
     estado.pags = medida.pags;
     continue;
   }
