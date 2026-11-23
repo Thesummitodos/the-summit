@@ -4,15 +4,15 @@ slug: leao-xiv-ve-no-ciclismo-uma-metafora-da-vida-e-agradece
 linha_fina: "Em duas audiências nesta segunda, o Papa recebeu a União Ciclística Internacional e os apoiadores do novo quartel da Guarda Suíça Pontifícia"
 editoria: religiao
 tag: "Religião · Vaticano"
-data_publicacao: 2026-11-24T06:19:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:19:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/leao-xiv.jpg"
+  arquivo: "/uploads/2026-11-23/leao-xiv.jpg"
   credito: "Imagem: Edgar Beltrán / The Pillar / Wikimedia Commons (CC BY-SA 4.0)"
   alt: "O papa Leão XIV, em maio de 2025"
 fontes: ["Vatican News: \"Papa: ciclismo reforça a espiritualidade e o respeito pelo meio ambiente\" (23/11/2026)", "Vatican News: \"Leão XIV: novo quartel da Guarda Suíça nasce de uma história de solidariedade\" (23/11/2026)"]

@@ -4,15 +4,15 @@ slug: o-brasil-dos-brasileiros
 linha_fina: ""
 editoria: colunas
 tag: "Coluna · Lennon Romão"
-data_publicacao: 2026-11-24T06:17:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:17:00-03:00
+edicao: 2026-11-23
 autor: "Lennon Romão"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/lennon-romao.jpg"
+  arquivo: "/uploads/2026-11-23/lennon-romao.jpg"
   credito: "Imagem: Reprodução"
   alt: "Lennon Romão, colunista do The Summit"
 fontes: ["Coluna de opinião de Lennon Romão"]

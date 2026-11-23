@@ -4,8 +4,8 @@ slug: o-ajuste-fiscal-de-2027-em-seis-perguntas
 linha_fina: "O que o PLP 299/2026 muda, quanto ele economiza, por que há duas estimativas, quem critica e o que o mercado quer ver depois dele"
 editoria: economia
 tag: "Briefing · Ajuste fiscal"
-data_publicacao: 2026-11-24T06:18:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:18:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false

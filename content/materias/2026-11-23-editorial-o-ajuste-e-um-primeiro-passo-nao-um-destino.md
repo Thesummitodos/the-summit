@@ -4,8 +4,8 @@ slug: editorial-o-ajuste-e-um-primeiro-passo-nao-um-destino
 linha_fina: "Com o dólar tocando R$ 6, a Câmara deve aprovar o texto do Senado sem demora. O que o país precisa em seguida é de um programa de despesas e de um comando claro na Fazenda"
 editoria: colunas
 tag: "Editorial · Ajuste fiscal"
-data_publicacao: 2026-11-24T06:30:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:30:00-03:00
+edicao: 2026-11-23
 autor: "The Summit"
 status: publicado
 destaque: false

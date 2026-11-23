@@ -4,15 +4,15 @@ slug: relatorio-da-oxfam-diz-que-a-guerra-deixou-gaza
 linha_fina: "Estudo com a ONG Conflict and Environment Observatory aponta água, solo e ar contaminados e riscos à saúde \"por gerações\". Israel rejeita as conclusões da comissão da ONU sobre genocídio, mas não há resposta ao relatório nos textos recebidos"
 editoria: mundo
 tag: "Mundo · Gaza"
-data_publicacao: 2026-11-24T06:20:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:20:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/gaza.jpg"
+  arquivo: "/uploads/2026-11-23/gaza.jpg"
   credito: "Imagem: WAFA / Wikimedia Commons (CC BY-SA 3.0)"
   alt: "Destruição na Faixa de Gaza durante a guerra"
 fontes: ["The Guardian: relatório da Oxfam e do CEOBS, declarações de Amitabh Behar e Lama Abdul Samad (23/11/2026)", "Al Jazeera: números do relatório e contexto jurídico (23/11/2026)", "BBC: título da cobertura do relatório"]

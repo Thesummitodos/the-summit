@@ -4,15 +4,15 @@ slug: senado-pode-votar-o-estatuto-do-aprendiz-e-o-plano-nacional
 linha_fina: "O Plenário se reúne às 14h e analisa também regras para veículos de motoristas profissionais; na Comissão de Meio Ambiente, projeto sobre lixo eletrônico está pronto para votação"
 editoria: politica
 tag: "Brasil · Senado"
-data_publicacao: 2026-11-24T06:27:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:27:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/senado.jpg"
+  arquivo: "/uploads/2026-11-23/senado.jpg"
   credito: "Imagem: Senado Federal / Wikimedia Commons (CC BY 2.0)"
   alt: "Senado Federal do Brasil, em 12/11/2024"
 fontes: ["Agência Senado: \"Estatuto do Aprendiz está na pauta do Plenário nesta terça\" (23/11/2026)", "Agência Senado: \"CMA avalia criação da Semana de Conscientização sobre Lixo Eletrônico\" (11/2026)"]

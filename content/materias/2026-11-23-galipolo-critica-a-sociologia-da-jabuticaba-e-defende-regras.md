@@ -4,15 +4,15 @@ slug: galipolo-critica-a-sociologia-da-jabuticaba-e-defende-regras
 linha_fina: "Em evento do Itaú, o presidente do Banco Central descarta risco sistêmico, estuda medidas para conter o endividamento das famílias e diz que é possível preservar programas sociais e rever regras fiscais"
 editoria: politica
 tag: "Brasil · Banco Central"
-data_publicacao: 2026-11-24T06:28:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:28:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/banco-central.jpg"
+  arquivo: "/uploads/2026-11-23/banco-central.jpg"
   credito: "Imagem: Алексей Крашенинников / Wikimedia Commons (CC BY-SA 3.0)"
   alt: "Sede do Banco Central, em Brasília"
 fontes: ["CNN Brasil: \"Galípolo critica tese da 'jabuticaba' e defende novas regras para o crédito\" (23/11/2026)", "Folha: fala de Galípolo sobre regras fiscais, meta de inflação e reforma tributária (23/11/2026)"]

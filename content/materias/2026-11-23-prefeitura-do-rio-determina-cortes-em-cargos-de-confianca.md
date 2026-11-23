@@ -4,15 +4,15 @@ slug: prefeitura-do-rio-determina-cortes-em-cargos-de-confianca
 linha_fina: "Três decretos do prefeito Eduardo Cavaliere reduzem em 30% os gastos com cargos comissionados, em 50% as gratificações especiais e em ao menos 25% os contratos e convênios"
 editoria: rio
 tag: "Rio · Prefeitura"
-data_publicacao: 2026-11-24T06:26:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:26:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/palacio-da-cidade.jpg"
+  arquivo: "/uploads/2026-11-23/palacio-da-cidade.jpg"
   credito: "Imagem: Almanaque Lusofonista / Wikimedia Commons (CC BY 3.0 br)"
   alt: "Palácio da Cidade, sede da Prefeitura do Rio"
 fontes: ["G1 Rio: \"Prefeitura do Rio determina cortes em cargos de confiança, gratificações e contratos\" (23/11/2026)", "Agência Senado: visita da Comissão de Direitos Humanos ao Rio (20/11/2026)"]

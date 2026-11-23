@@ -4,15 +4,15 @@ slug: nvidia-reconduz-jensen-huang-ao-comando-e-as-acoes-disparam
 linha_fina: "Conselho votou por unanimidade, segundo a empresa, um dia depois de Donald Trump pedir a volta do executivo, que renunciou em meio a suposto escândalo de espionagem"
 editoria: economia
 tag: "Mercados · Tecnologia"
-data_publicacao: 2026-11-24T06:22:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:22:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/nvidia.jpg"
+  arquivo: "/uploads/2026-11-23/nvidia.jpg"
   credito: "Imagem: Kevin McCarthy / Wikimedia Commons (CC BY 2.0)"
   alt: "Sede da Nvidia"
 fontes: ["Folha: \"Nvidia reconduz Jensen Huang ao cargo de CEO\" (23/11/2026)", "G1: \"Trump pede que Nvidia recontrate Jensen Huang...\" (23/11/2026)", "Valor e InfoMoney: títulos das reportagens sobre a recondução"]

@@ -4,15 +4,15 @@ slug: centrao-deve-questionar-no-stf-a-soma-de-votos-de-avante
 linha_fina: "Partidos não contestam a entrada do Avante na federação, mas os efeitos da mudança sobre o cálculo da barreira, segundo apurou o Valor"
 editoria: direito
 tag: "STF · Partidos"
-data_publicacao: 2026-11-24T06:25:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:25:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/stf-estatua.jpg"
+  arquivo: "/uploads/2026-11-23/stf-estatua.jpg"
   credito: "Imagem: Dasfour2022 / Wikimedia Commons (CC BY-SA 4.0)"
   alt: "Estátua diante do Supremo Tribunal Federal, em Brasília"
 fontes: ["Valor: \"Centrão deve questionar no STF tática de partidos para superar barreira\" (23/11/2026)"]

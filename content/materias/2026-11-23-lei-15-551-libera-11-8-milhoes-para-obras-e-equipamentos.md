@@ -4,15 +4,15 @@ slug: lei-15-551-libera-11-8-milhoes-para-obras-e-equipamentos
 linha_fina: "STJ, Justiça Federal e Justiça Militar da União recebem crédito suplementar financiado pelo cancelamento de outras dotações, sem alterar o total das despesas discricionárias da União"
 editoria: direito
 tag: "Judiciário · Orçamento"
-data_publicacao: 2026-11-24T06:24:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:24:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/avenida-paulista.jpg"
+  arquivo: "/uploads/2026-11-23/avenida-paulista.jpg"
   credito: "Imagem: PProdonoff / Wikimedia Commons (CC0)"
   alt: "Avenida Paulista, em São Paulo, à tarde"
 fontes: ["Agência Senado: \"Lei autoriza crédito de R$ 11,8 milhões para obras e equipamentos no Judiciário\" (23/11/2026)"]

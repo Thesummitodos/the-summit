@@ -4,15 +4,15 @@ slug: dolar-toca-6-pela-primeira-vez-desde-abril-de-2025-e-a-bolsa
 linha_fina: "A moeda chegou a R$ 6,0055 na máxima do dia, e o mercado ainda duvida de que o pacote estabilize a dívida pública"
 editoria: economia
 tag: "Mercados · Câmbio"
-data_publicacao: 2026-11-24T06:23:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:23:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: true
 ordem_destaque: 1
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/bolsa-sao-paulo.jpg"
+  arquivo: "/uploads/2026-11-23/bolsa-sao-paulo.jpg"
   credito: "Imagem: Rockmysock at English Wikipedia / Wikimedia Commons (Public domain)"
   alt: "Prédio da Bolsa de Valores de São Paulo"
 fontes: ["G1: \"Dólar chega a R$ 6...\" e cotações da manhã (23/11/2026)", "Valor e InfoMoney: acompanhamento de mercado, horários e variações do dólar e do Ibovespa", "Poder360: \"Se nada for feito, vamos para uma recessão, diz Mendonça de Barros\" (23/11/2026)", "JOTA: título e resumo do artigo \"A meta fiscal de 2027 é uma aposta na tese de Lara Resende\" (texto completo não consultado)", "Banco Central e Yahoo Finanças: indicadores do mercado no pedido"]

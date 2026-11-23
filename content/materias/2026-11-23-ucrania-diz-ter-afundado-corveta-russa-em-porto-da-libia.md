@@ -4,15 +4,15 @@ slug: ucrania-diz-ter-afundado-corveta-russa-em-porto-da-libia
 linha_fina: "Kiev afirma ter usado sete drones navais contra dois navios russos em Bengasi, enquanto um ataque a prédio residencial em Dymer deixou 11 mortos"
 editoria: mundo
 tag: "Mundo · Ucrânia"
-data_publicacao: 2026-11-24T06:21:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:21:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/zelensky.jpg"
+  arquivo: "/uploads/2026-11-23/zelensky.jpg"
   credito: "Imagem: president.gov.ua / Wikimedia Commons (CC BY 4.0)"
   alt: "Retrato oficial do presidente da Ucrânia, Volodymyr Zelensky"
 fontes: ["The Guardian: texto sobre a operação ucraniana na Líbia e a reação da ONU (23/11/2026)", "BBC: Zelensky divulga vídeo dos ataques e ataque russo em Dymer (23/11/2026)", "Reuters e Al Jazeera: títulos sobre os ataques a navios russos na Líbia"]

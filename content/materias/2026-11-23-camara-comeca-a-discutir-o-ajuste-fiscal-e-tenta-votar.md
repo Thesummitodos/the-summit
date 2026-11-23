@@ -4,15 +4,15 @@ slug: camara-comeca-a-discutir-o-ajuste-fiscal-e-tenta-votar
 linha_fina: "O relator Mauro Benevides não proporá alterações ao PLP 299/2026, e Hugo Motta acelera a tramitação para dar sinal positivo ao mercado"
 editoria: politica
 tag: "Brasil · Câmara"
-data_publicacao: 2026-11-24T06:29:00-03:00
-edicao: 2026-11-24
+data_publicacao: 2026-11-23T06:29:00-03:00
+edicao: 2026-11-23
 autor: "Redação The Summit"
 status: publicado
 destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-11-24/hugo-motta.jpg"
+  arquivo: "/uploads/2026-11-23/hugo-motta.jpg"
   credito: "Imagem: Gilclécio Lucena / Wikimedia Commons (CC BY 4.0)"
   alt: "O deputado federal Hugo Motta, presidente da Câmara"
 fontes: ["Agência Câmara: \"Câmara deve votar ajuste fiscal; proposta do governo pretende economizar R$ 70 bilhões\" (23/11/2026)", "G1: votação do ajuste, créditos tributários e declarações de Lula", "Poder360: data de aprovação no Senado", "Valor: reação do mercado e avaliação de analistas"]
