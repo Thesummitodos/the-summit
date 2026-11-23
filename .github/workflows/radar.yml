@@ -36,12 +36,10 @@ jobs:
           cache: npm
           cache-dependency-path: radar/insta/package-lock.json
 
-      # baixar direto é bem mais rápido que o apt (o repositório é privado: cada minuto conta)
+      # tenta instalar sem atualizar a lista de pacotes (mais rápido); se falhar, não derruba a rodada
       - name: Fonte de emoji (para o selo 🚨 nas imagens)
-        run: |
-          mkdir -p ~/.local/share/fonts
-          curl -sSfL -o ~/.local/share/fonts/NotoColorEmoji.ttf https://github.com/googlefonts/noto-emoji/raw/main/fonts/NotoColorEmoji.ttf
-          fc-cache -f > /dev/null
+        continue-on-error: true
+        run: sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null)
 
       - name: Ferramentas das imagens e dos vídeos (puppeteer, ffmpeg, leitores de foto)
         run: cd radar/insta && npm ci --no-audit --no-fund

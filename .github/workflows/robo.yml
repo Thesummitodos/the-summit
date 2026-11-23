@@ -33,10 +33,8 @@ jobs:
             bot/package-lock.json
 
       - name: Fonte de emoji (para o selo 🚨 nas imagens)
-        run: |
-          mkdir -p ~/.local/share/fonts
-          curl -sSfL -o ~/.local/share/fonts/NotoColorEmoji.ttf https://github.com/googlefonts/noto-emoji/raw/main/fonts/NotoColorEmoji.ttf
-          fc-cache -f > /dev/null
+        continue-on-error: true
+        run: sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null)
 
       - name: Ferramentas (imagens, vídeos, revista)
         run: |
