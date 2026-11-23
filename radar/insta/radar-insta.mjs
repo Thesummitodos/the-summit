@@ -153,19 +153,35 @@ export function botoesRadar(r) {
 }
 
 // ------------------------------------------------------------ envio ao Telegram (rodadas do GitHub)
+// tenta até 4 vezes: a conexão às vezes cai no meio do envio de fotos e vídeos (ECONNRESET), e o
+// Telegram pede para esperar quando chegam muitas mensagens seguidas (erro 429 com retry_after)
 async function tg(metodo, corpo, arquivos = []) {
   const url = `https://api.telegram.org/bot${process.env.TELEGRAM_TOKEN}/${metodo}`;
-  let r;
-  if (!arquivos.length) r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
-  else {
-    const fd = new FormData();
-    for (const [k, v] of Object.entries(corpo)) fd.append(k, typeof v === 'string' ? v : JSON.stringify(v));
-    for (const [campo, arq] of arquivos) fd.append(campo, new Blob([readFileSync(arq)]), basename(arq));
-    r = await fetch(url, { method: 'POST', body: fd });
+  for (let tentativa = 1; ; tentativa++) {
+    let j;
+    try {
+      let r;
+      if (!arquivos.length) r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(60000) });
+      else {
+        const fd = new FormData();
+        for (const [k, v] of Object.entries(corpo)) fd.append(k, typeof v === 'string' ? v : JSON.stringify(v));
+        for (const [campo, arq] of arquivos) fd.append(campo, new Blob([readFileSync(arq)]), basename(arq));
+        r = await fetch(url, { method: 'POST', body: fd, signal: AbortSignal.timeout(180000) });
+      }
+      j = await r.json();
+    } catch (e) {
+      if (tentativa >= 4) throw e;
+      console.log(`Telegram (${metodo}): conexão caiu (${e.cause?.code || e.message}), tentando de novo...`);
+      await new Promise((ok) => setTimeout(ok, 3000 * tentativa));
+      continue;
+    }
+    if (j.ok) return j.result;
+    if (j.error_code === 429 && tentativa < 4) {
+      await new Promise((ok) => setTimeout(ok, ((j.parameters?.retry_after || 5) + 1) * 1000));
+      continue;
+    }
+    throw new Error(`Telegram recusou (${metodo}): ${j.description}`);
   }
-  const j = await r.json();
-  if (!j.ok) throw new Error(`Telegram recusou (${metodo}): ${j.description}`);
-  return j.result;
 }
 // manda a rodada: lista, carrossel (álbum + legenda) e o arquivo com os botões dos posts
 export async function enviarRodada(r, chat) {
