@@ -1,6 +1,7 @@
 # Radar de notícias com posts do Instagram: roda sozinho (mesmo com o computador desligado) e manda no
 # grupo do Telegram a lista das 10 notícias mais importantes, o carrossel pronto (álbum + legenda) e os
-# botões de post único (as 8 versões saem quando o robô está ligado no computador).
+# botões de post único (as 8 versões saem quando o robô está ligado no computador). Depois, os vídeos:
+# o Radar (5 notícias) e o Plantão das urgentes, com a descrição pronta (radar/insta/video.mjs, sem IA).
 # Três vezes ao dia: 8h (manhã), 13h (tarde) e 20h (noite) de Brasília = 11h, 16h e 23h UTC.
 # O GitHub pode atrasar alguns minutos em horário de pico; é normal.
 # Rodar na mão: Actions → Radar de notícias → Run workflow.
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   radar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +36,11 @@ jobs:
 
       - name: Fonte de emoji (para o selo 🚨 nas imagens)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+
+      - name: Ferramentas dos vídeos (Chrome controlado pelo puppeteer + ffmpeg)
+        run: |
+          cd radar/insta && npm install --omit=optional --no-audit --no-fund
+          command -v ffmpeg || sudo apt-get install -y -qq ffmpeg > /dev/null
 
       - name: Lembrar as fotos já baixadas
         uses: actions/cache/restore@v4

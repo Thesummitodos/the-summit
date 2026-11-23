@@ -139,13 +139,15 @@ export function mensagemRadar(r) {
   r.noticias.forEach((m, k) => {
     msg += `\n<b>${k + 1}. ${m.urgente === 'sim' ? '🚨 ' : ''}${esc(m.titulo)}</b>\n<i>${esc(m.fonte_txt.replace(/^Fonte: /, ''))}</i>\n<a href="${esc(m.link)}">Abrir</a>\n`;
   });
-  msg += `\n📱 Toque no número para receber o post pronto (imagem + legenda). 🎠 O carrossel da rodada junta as principais.`;
+  msg += `\n📱 Toque no número para receber o post pronto (imagem + legenda). 🎬 = os vídeos daquela notícia. 🎠 O carrossel da rodada junta as principais.`;
   return msg;
 }
 export function botoesRadar(r) {
   const n = r.noticias.map((_, k) => ({ text: `📱 ${k + 1}`, callback_data: `rp:${k}` }));
+  const v = r.noticias.map((_, k) => ({ text: `🎬 ${k + 1}`, callback_data: `lv:${k}` }));
   const linhas = [];
   for (let k = 0; k < n.length; k += 5) linhas.push(n.slice(k, k + 5));
+  for (let k = 0; k < v.length; k += 5) linhas.push(v.slice(k, k + 5));
   linhas.push([{ text: '🎠 Carrossel da rodada', callback_data: 'rc' }]);
   return { inline_keyboard: linhas };
 }
@@ -174,9 +176,26 @@ export async function enviarRodada(r, chat) {
 
 ${r.insta.carrossel.legenda}` });
   const teclado = botoesRadar(r);
-  teclado.inline_keyboard = teclado.inline_keyboard.filter((l) => l[0].callback_data !== 'rc').map((l) => l.map((b) => ({ ...b, callback_data: b.callback_data.replace('rp:', 'rq:') })));
+  teclado.inline_keyboard = teclado.inline_keyboard.filter((l) => l[0].callback_data !== 'rc').map((l) => l.map((b) => ({ ...b, callback_data: b.callback_data.replace('rp:', 'rq:').replace('lv:', 'rv:') })));
   teclado.inline_keyboard.push([{ text: '🏠 Menu', callback_data: 'menu' }]);
-  await tg('sendDocument', { chat_id: chat, caption: '📱 Post único: toque no número e o robô manda as 8 versões daquela notícia, com a legenda (funciona quando o robô está ligado no computador).', reply_markup: teclado }, [['document', r.arqJson]]);
+  await tg('sendDocument', { chat_id: chat, caption: '📱 Post único: toque no número e o robô manda as 8 versões daquela notícia, com a legenda.\n🎬 Vídeos: o robô manda o Plantão e o Entenda daquela notícia, com a descrição.\n(Os botões funcionam quando o robô está ligado no computador.)', reply_markup: teclado }, [['document', r.arqJson]]);
+}
+
+// VÍDEOS da rodada (sem IA): o Radar com as 5 principais e o Plantão das urgentes (até 2), cada um com a
+// descrição pronta. Se der problema, os posts já foram e só os vídeos ficam de fora.
+export async function enviarVideosRodada(r, chat) {
+  const { pedidosDaRodada, gerarVideos } = await import(pathToFileURL(join(AQUI, 'video.mjs')).href);
+  const pedidos = pedidosDaRodada(r.noticias);
+  if (!pedidos.length) return [];
+  const feitos = await gerarVideos(pedidos, r.insta.ed, join(dirname(r.arqJson), `videos-${r.id}`));
+  for (const p of pedidos) {
+    const v = feitos.find((x) => x.nome === p.nome);
+    if (!v) continue;
+    const rotulo = v.tipo === 'radar' ? '🎬 Vídeo RADAR da rodada' : `🎬 Vídeo PLANTÃO${p.materias[0].urgente === 'sim' ? ' 🚨' : ''}: ${p.materias[0].titulo}`;
+    await tg('sendVideo', { chat_id: chat, caption: `${rotulo}\n(Reels, Stories e TikTok; a descrição vem logo abaixo)`.slice(0, 1000), width: '1080', height: '1920', duration: String(Math.round(v.dur)), supports_streaming: 'true' }, [['video', v.mp4]]);
+    await tg('sendMessage', { chat_id: chat, text: v.legenda });
+  }
+  return feitos;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -192,5 +211,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (!process.env.TELEGRAM_TOKEN || !process.env.TELEGRAM_CHAT_ID) throw new Error('Faltam TELEGRAM_TOKEN e TELEGRAM_CHAT_ID.');
     await enviarRodada(r, process.env.TELEGRAM_CHAT_ID);
     console.log('Rodada enviada ao Telegram.');
+    if (!args.includes('--sem-video')) {
+      try {
+        const t1 = Date.now();
+        const v = await enviarVideosRodada(r, process.env.TELEGRAM_CHAT_ID);
+        console.log(`Vídeos enviados: ${v.length} (${((Date.now() - t1) / 1000).toFixed(0)} s).`);
+      } catch (e) {
+        console.log(`Vídeos ficaram de fora: ${e.message}`);
+      }
+    }
   }
 }
