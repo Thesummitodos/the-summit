@@ -69,13 +69,22 @@ const salvar = () => writeFileSync(ARQ_ESTADO, JSON.stringify(estado, null, 1));
 // só vão as partes que ESTA rodada mudou; o resto fica como está lá (não apaga o que foi tocado no meio tempo).
 const GIST = process.env.ROBO_GIST_ID;
 async function gist(corpo) {
-  const r = await fetch(`https://api.github.com/gists/${GIST}`, {
-    method: corpo ? 'PATCH' : 'GET',
-    headers: { authorization: `Bearer ${process.env.ROBO_GIST_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', ...(corpo ? { 'content-type': 'application/json' } : {}) },
-    body: corpo ? JSON.stringify(corpo) : undefined,
-  });
-  if (!r.ok) throw new Error(`Gist respondeu ${r.status}`);
-  return r.json();
+  for (let tentativa = 1; ; tentativa++) {
+    try {
+      const r = await fetch(`https://api.github.com/gists/${GIST}`, {
+        method: corpo ? 'PATCH' : 'GET',
+        headers: { authorization: `Bearer ${process.env.ROBO_GIST_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', ...(corpo ? { 'content-type': 'application/json' } : {}) },
+        body: corpo ? JSON.stringify(corpo) : undefined,
+        signal: AbortSignal.timeout(30000),
+      });
+      if (r.status >= 500 && tentativa < 4) throw new Error(`Gist respondeu ${r.status}`);
+      if (!r.ok) throw Object.assign(new Error(`Gist respondeu ${r.status}`), { final: true });
+      return r.json();
+    } catch (e) {
+      if (e.final || tentativa >= 4) throw e;
+      await new Promise((ok) => setTimeout(ok, 2000 * tentativa)); // conexão caiu: tenta de novo
+    }
+  }
 }
 const conteudo = async (f) => (!f ? null : f.truncated ? (await fetch(f.raw_url)).text() : f.content);
 let base = null; // o estado como estava quando esta rodada começou
@@ -137,52 +146,72 @@ function comMenu(teclado) {
   if (teclado === MENU || linhas.flat().some((b) => b.callback_data === 'menu' || b.callback_data === 'radar')) return teclado;
   return { ...teclado, inline_keyboard: [...linhas, [{ text: '🏠 Menu', callback_data: 'menu' }]] };
 }
+// chamada ao Telegram com até 5 tentativas: a conexão às vezes cai no meio (ECONNRESET, "fetch failed") e o
+// Telegram pede para esperar quando chegam muitas mensagens seguidas (erro 429). corpo: objeto (vira JSON) ou
+// função que monta o FormData (arquivos), refeito a cada tentativa.
+async function telegram(metodo, corpo) {
+  for (let tentativa = 1; ; tentativa++) {
+    let j;
+    try {
+      const opcoes = typeof corpo === 'function' ? { method: 'POST', body: corpo() } : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) };
+      const r = await fetch(`https://api.telegram.org/bot${TOKEN}/${metodo}`, { ...opcoes, signal: AbortSignal.timeout(typeof corpo === 'function' ? 180000 : 60000) });
+      j = await r.json();
+    } catch (e) {
+      if (tentativa >= 5) throw new Error(`a conexão com o Telegram caiu ${tentativa} vezes (${e.cause?.code || e.message})`);
+      console.log(`Telegram (${metodo}): conexão caiu (${e.cause?.code || e.message}), tentando de novo...`);
+      await new Promise((ok) => setTimeout(ok, 2000 * tentativa));
+      continue;
+    }
+    if (j.ok) return j.result;
+    if (j.error_code === 429 && tentativa < 5) {
+      await new Promise((ok) => setTimeout(ok, ((j.parameters?.retry_after || 3) + 1) * 1000));
+      continue;
+    }
+    throw new Error(`${metodo}: ${j.description}`);
+  }
+}
 async function tg(metodo, params = {}) {
   if (COM_BOTAO.has(metodo)) params = { ...params, reply_markup: comMenu(params.reply_markup) };
   if (SECO) return console.log(`[telegram:${metodo}]`, (params.text || params.caption || '').slice(0, 300)), { message_id: 0 };
-  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/${metodo}`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(params),
-  });
-  const j = await r.json();
-  if (!j.ok) throw new Error(`${metodo}: ${j.description}`);
-  return j.result;
+  return telegram(metodo, params);
 }
 async function enviarArquivo(chat, arquivo, legenda, teclado) {
   if (SECO) return console.log(`[telegram:sendDocument] ${arquivo}\n${legenda}`);
-  const fd = new FormData();
-  fd.append('chat_id', chat);
-  fd.append('caption', legenda.slice(0, 1024));
-  fd.append('parse_mode', 'HTML');
-  fd.append('reply_markup', JSON.stringify(comMenu(teclado)));
-  fd.append('document', new Blob([readFileSync(arquivo)]), basename(arquivo));
-  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendDocument`, { method: 'POST', body: fd });
-  const j = await r.json();
-  if (!j.ok) throw new Error(`sendDocument: ${j.description}`);
-  return j.result; // tem o file_id: o mesmo arquivo pode ser mandado de novo sem ter o PDF guardado
+  const dados = readFileSync(arquivo);
+  // devolve o file_id: o mesmo arquivo pode ser mandado de novo sem ter o PDF guardado
+  return telegram('sendDocument', () => {
+    const fd = new FormData();
+    fd.append('chat_id', chat);
+    fd.append('caption', legenda.slice(0, 1024));
+    fd.append('parse_mode', 'HTML');
+    fd.append('reply_markup', JSON.stringify(comMenu(teclado)));
+    fd.append('document', new Blob([dados]), basename(arquivo));
+    return fd;
+  });
 }
 // carrossel: álbum de até 10 fotos numa mensagem só (o Matheus salva todas de uma vez)
 async function enviarAlbum(chat, imagens) {
   if (SECO) return console.log(`[telegram:sendMediaGroup] ${imagens.length} fotos`);
-  const fd = new FormData();
-  fd.append('chat_id', chat);
-  fd.append('media', JSON.stringify(imagens.slice(0, 10).map((_, i) => ({ type: 'photo', media: `attach://f${i}` }))));
-  imagens.slice(0, 10).forEach((img, i) => fd.append(`f${i}`, new Blob([readFileSync(img)]), basename(img)));
-  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMediaGroup`, { method: 'POST', body: fd });
-  const j = await r.json();
-  if (!j.ok) throw new Error(`sendMediaGroup: ${j.description}`);
+  const fotos = imagens.slice(0, 10).map((img) => [readFileSync(img), basename(img)]);
+  return telegram('sendMediaGroup', () => {
+    const fd = new FormData();
+    fd.append('chat_id', chat);
+    fd.append('media', JSON.stringify(fotos.map((_, i) => ({ type: 'photo', media: `attach://f${i}` }))));
+    fotos.forEach(([d, nome], i) => fd.append(`f${i}`, new Blob([d]), nome));
+    return fd;
+  });
 }
 async function enviarFoto(chat, img, legenda) {
   if (SECO) return console.log(`[telegram:sendPhoto] ${basename(img)} · ${legenda}`);
-  const fd = new FormData();
-  fd.append('chat_id', chat);
-  fd.append('caption', legenda.slice(0, 1024));
-  fd.append('reply_markup', JSON.stringify(comMenu()));
-  fd.append('photo', new Blob([readFileSync(img)]), basename(img));
-  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: 'POST', body: fd });
-  const j = await r.json();
-  if (!j.ok) throw new Error(`sendPhoto: ${j.description}`);
+  const dados = readFileSync(img);
+  return telegram('sendPhoto', () => {
+    const fd = new FormData();
+    fd.append('chat_id', chat);
+    fd.append('caption', legenda.slice(0, 1024));
+    fd.append('reply_markup', JSON.stringify(comMenu()));
+    fd.append('photo', new Blob([dados]), basename(img));
+    return fd;
+  });
 }
 const enviar = (chat, texto, teclado) =>
   tg('sendMessage', { chat_id: chat, text: texto, parse_mode: 'HTML', disable_web_page_preview: true, ...(teclado ? { reply_markup: teclado } : {}) });
@@ -571,15 +600,16 @@ async function postDaRodadaRemota(chat, q, k) {
 // VÍDEOS de uma notícia (botões 🎬): Plantão e Entenda, cada um com a descrição pronta. Sem IA, ~1 a 2 min.
 async function enviarVideo(chat, mp4, legenda, dur) {
   if (SECO) return console.log(`[telegram:sendVideo] ${basename(mp4)} · ${legenda}`);
-  const fd = new FormData();
-  fd.append('chat_id', chat);
-  fd.append('caption', legenda.slice(0, 1024));
-  for (const [k, v] of Object.entries({ width: 1080, height: 1920, duration: Math.round(dur), supports_streaming: true })) fd.append(k, String(v));
-  fd.append('reply_markup', JSON.stringify(comMenu()));
-  fd.append('video', new Blob([readFileSync(mp4)]), basename(mp4));
-  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendVideo`, { method: 'POST', body: fd });
-  const j = await r.json();
-  if (!j.ok) throw new Error(`sendVideo: ${j.description}`);
+  const dados = readFileSync(mp4);
+  return telegram('sendVideo', () => {
+    const fd = new FormData();
+    fd.append('chat_id', chat);
+    fd.append('caption', legenda.slice(0, 1024));
+    for (const [k, v] of Object.entries({ width: 1080, height: 1920, duration: Math.round(dur), supports_streaming: true })) fd.append(k, String(v));
+    fd.append('reply_markup', JSON.stringify(comMenu()));
+    fd.append('video', new Blob([dados]), basename(mp4));
+    return fd;
+  });
 }
 async function videosDaNoticia(chat, m, ed, pasta, k) {
   if (!m.foto_arquivo || !existsSync(m.foto_arquivo)) return enviar(chat, 'Essa notícia ficou sem foto, então não dá para fazer o vídeo.', VOLTAR);
