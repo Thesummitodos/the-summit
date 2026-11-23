@@ -30,7 +30,7 @@ const INSTITUICOES = [
   [/\bSenado\b/, 'Federal Senate of Brazil plenary'],
   [/\bC[âa]mara(?! (Municipal|de Vereadores|do Rio))/, 'Chamber of Deputies of Brazil plenary'],
   [/\bBanco Central\b|\bCopom\b/, 'Banco Central do Brasil'],
-  [/\bIbovespa\b|\bB3\b/, 'B3 stock exchange São Paulo'],
+  [/\bIbovespa\b|\bB3\b/, 'Bolsa de Valores de São Paulo'],
   [/\bPal[áa]cio do Planalto\b|\bPlanalto\b/, 'Palácio do Planalto'],
   [/\bPetrobras\b/, 'Petrobras headquarters'],
   [/\bVaticano\b|\bPapa\b|\bLe[ãa]o XIV\b/, 'Pope Leo XIV'],
@@ -53,7 +53,9 @@ const dia = (t) => new Date(t).toLocaleDateString('pt-BR', { timeZone: FUSO, day
 const frase1 = (s = '') => (s.match(/^.{30,}?[.!?](\s|$)/) || [s.slice(0, 200)])[0].trim();
 
 // nomes próprios do título (para buscar a foto de quem aparece na notícia)
-const COMUNS = new Set(['O', 'A', 'Os', 'As', 'Em', 'No', 'Na', 'De', 'Do', 'Da', 'Por', 'Para', 'Com', 'Após', 'Sem', 'Um', 'Uma', 'E', 'Mas', 'Se', 'The', 'Não', 'Caso', 'Veja', 'Entenda', 'Saiba', 'Quem', 'Como', 'Temporal', 'Governo', 'Justiça', 'Polícia']);
+const COMUNS = new Set(['O', 'A', 'Os', 'As', 'Em', 'No', 'Na', 'De', 'Do', 'Da', 'Por', 'Para', 'Com', 'Após', 'Sem', 'Um', 'Uma', 'E', 'Mas', 'Se', 'The', 'Não', 'Caso', 'Veja', 'Entenda', 'Saiba', 'Quem', 'Como', 'Temporal', 'Governo', 'Justiça', 'Polícia',
+  // instituição não é nome de pessoa (a foto dela vem pela lista INSTITUICOES, com o nome certo para a busca)
+  'Câmara', 'Senado', 'Congresso', 'Supremo', 'Prefeitura', 'Prefeitura do Rio', 'Planalto', 'Ministério', 'Tribunal', 'Assembleia', 'Plenário', 'Comissão', 'Exército', 'Marinha']);
 // sobrenome solto no título -> nome completo (a busca de foto acerta a pessoa)
 const COMPLETO = { Gilmar: 'Gilmar Mendes', Moraes: 'Alexandre de Moraes', Dino: 'Flávio Dino', Zanin: 'Cristiano Zanin', Mendonça: 'André Mendonça', Fachin: 'Edson Fachin', Barroso: 'Luís Roberto Barroso', Fux: 'Luiz Fux', Motta: 'Hugo Motta', Alcolumbre: 'Davi Alcolumbre', Haddad: 'Fernando Haddad', Lula: 'Luiz Inácio Lula da Silva', Bolsonaro: 'Jair Bolsonaro', Trump: 'Donald Trump', Putin: 'Vladimir Putin', Xi: 'Xi Jinping', Galípolo: 'Gabriel Galípolo', Tarcísio: 'Tarcísio de Freitas' };
 const PAISES = /^(Brasil|Rússia|Russia|Ucrânia|Ucrania|Líbia|Libia|Israel|Irã|Ira|Iraque|Síria|Líbano|China|Japão|Índia|Coreia( do (Norte|Sul))?|Taiwan|Estados Unidos|Argentina|Venezuela|Chile|Colômbia|Peru|Bolívia|Paraguai|Uruguai|México|Canadá|Cuba|França|Alemanha|Itália|Espanha|Portugal|Reino Unido|Inglaterra|Polônia|Turquia|Egito|África( do Sul)?|Europa|Ásia|América( Latina)?|Oriente Médio|Brasília|São Paulo|Rio( de Janeiro)?|Nordeste|Amazônia|Pequim|Moscou|Kiev|Washington|Londres|Paris|Roma|Bruxelas|Genebra|Nova York)$/;

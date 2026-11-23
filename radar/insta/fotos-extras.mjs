@@ -57,6 +57,8 @@ async function buscar(termo) {
   const r = await pedir(`${API}?${q}`);
   if (!r.ok) throw new Error(`Commons respondeu ${r.status}`);
   const j = await r.json();
+  // às vezes o Commons responde "espere" (erro dentro de uma resposta normal): não guardar como "sem foto"
+  if (j.error) throw new Error(`Commons: ${j.error.code || 'erro'}`);
   return Object.values(j.query?.pages || {})
     .sort((a, b) => a.index - b.index)
     .map((p) => {
@@ -77,7 +79,9 @@ async function buscar(termo) {
     .filter((f) => f.url && /jpe?g|png/.test(f.mime) && /\.(jpe?g|png)$/i.test(f.url))
     .filter((f) => LICENCA_OK.test(f.licenca) && !/\b(nc|nd)\b/i.test(f.licenca))
     .filter((f) => f.w >= 800 && f.h / f.w > 0.45 && f.h / f.w < 1.6) // nem tira panorâmica nem muito comprida
-    .filter((f) => !/\b(logo|map|mapa|flag|bandeira|coat of arms|brasão|diagram|chart|gr[aá]fico|screenshot|seal|selo)\b/i.test(f.titulo));
+    .filter((f) => !/\b(logo\w*|logomarca|logotipo|map|mapa|flag|bandeira|coat of arms|brasão|diagram|chart|gr[aá]fico|screenshot|seal|selo|drawing|desenho|painting|pintura|engraving|gravura|sketch|plan|planta|elevation)\b/i.test(f.titulo))
+    // nada de imagem antiga (foto ou desenho de antes de 1950) para notícia de hoje
+    .filter((f) => !/\b(1[0-8]\d\d|19[0-4]\d)\b/.test(f.titulo));
 }
 
 // ------------------------------------------------------------ 1. foto certa
@@ -115,10 +119,59 @@ function notaDoTermo(termo, m) {
   const pessoa = ehPessoa(termo);
   if (!naManchete && !(pessoa && naMateria(pal.at(-1), fotoPedida))) return 0;
   let nota = (naManchete * 3 + pal.filter((w) => !naMateria(w, tit) && naMateria(w, fotoPedida)).length * 2) / pal.length;
-  if (pessoa && naMateria(pal.at(-1), tit)) nota = 3; // sobrenome na manchete ("diz Galípolo") vale o nome inteiro
+  // sobrenome ou apelido na manchete ("diz Galípolo", "Lula exonera") vale o nome inteiro
+  if (pessoa && pal.slice(1).some((w) => naMateria(w, tit))) nota = 3;
   if (pessoa || /\b(pope|papa)\b/i.test(termo)) nota += 1.5; // retrato de quem é a notícia vem antes do prédio
   return nota;
 }
+// 2ª TENTATIVA (pedido do Henrique, 23/11: "tem que ter sempre imagem, mas nunca fora do assunto"): quando
+// não há foto do fato em si, vale a foto do protagonista ou do lugar do assunto. Ex.: ataque na Ucrânia sem
+// foto do ataque -> o presidente da Ucrânia -> a guerra na Ucrânia -> Kiev. Nunca foto genérica da editoria.
+// (Só líderes com mandato certo até 2027; nos outros países, o lugar.)
+const TEMAS = [
+  [/ucr[âa]nia|ucraniano|kiev|zelensk/i, ['Volodymyr Zelenskyy', 'Russian invasion of Ukraine', 'Kyiv']],
+  [/r[úu]ssia|russo|russa|putin|kremlin|moscou/i, ['Vladimir Putin', 'Moscow Kremlin']],
+  [/\bgaza\b|palestin|hamas/i, ['Gaza Strip destruction', 'Gaza City']],
+  [/israel|israelense|netanyahu/i, ['Knesset', 'Jerusalem']],
+  [/\bira\b|iranian|teera/i, ['Tehran', 'Azadi Tower']],
+  [/l[íi]bano|hezbollah/i, ['Beirut']],
+  [/s[íi]ria|s[íi]rio/i, ['Damascus']],
+  [/l[íi]bia|l[íi]bio|bengasi|tr[íi]poli/i, ['Tripoli Libya', 'Benghazi']],
+  [/\beua\b|estados unidos|americano|trump|casa branca|washington/i, ['Donald Trump', 'White House']],
+  [/china|chin[êe]s|xi jinping|pequim/i, ['Xi Jinping', 'Great Hall of the People']],
+  [/argentin|milei|buenos aires/i, ['Javier Milei', 'Casa Rosada']],
+  [/fran[çc]a|franc[êe]s|macron|paris/i, ['Emmanuel Macron', 'Élysée Palace']],
+  [/venezuel|caracas/i, ['Caracas']],
+  [/alemanha|alem[ãa]o|berlim/i, ['Reichstag building']],
+  [/reino unido|brit[âa]nic|londres/i, ['Palace of Westminster']],
+  [/\botan\b|\bnato\b/i, ['NATO headquarters']],
+  [/\bonu\b|na[çc][õo]es unidas/i, ['United Nations General Assembly hall']],
+  [/papa|vaticano|le[ãa]o xiv|igreja cat[óo]lica/i, ['Pope Leo XIV', "St. Peter's Basilica"]],
+  [/infla[çc][ãa]o|juros|selic|copom|boletim focus|banco central|galípolo|galipolo/i, ['Banco Central do Brasil', 'Gabriel Galípolo']],
+  [/d[óo]lar|c[âa]mbio|moeda/i, ['Brazilian real banknotes', 'Banco Central do Brasil']],
+  [/ibovespa|\bbolsa\b(?! familia)|\bacoes\b|\bb3\b/i, ['Bolsa de Valores de São Paulo']],
+  [/petr[óo]leo|petrobras/i, ['Petrobras headquarters', 'oil platform Petrobras']],
+  [/ajuste fiscal|or[çc]amento|arcabou[çc]o|meta fiscal|haddad|fazenda/i, ['Ministério da Fazenda Brasília', 'Fernando Haddad']],
+  [/\bstf\b|supremo|moraes|fachin|flavio dino|gilmar/i, ['Supreme Federal Court of Brazil']],
+  [/\btse\b|elei[çc][ãa]o|eleitoral|urna/i, ['Tribunal Superior Eleitoral', 'Brazilian electronic voting machine']],
+  [/senado|senador/i, ['Federal Senate of Brazil plenary']],
+  [/c[âa]mara dos deputados|deputad|hugo motta/i, ['Chamber of Deputies of Brazil plenary', 'Hugo Motta']],
+  [/congresso/i, ['National Congress of Brazil']],
+  [/\blula\b|planalto|governo federal|presidente da rep[úu]blica/i, ['Luiz Inácio Lula da Silva', 'Palácio do Planalto']],
+  [/bolsonaro/i, ['Jair Bolsonaro']],
+  [/prefeitura do rio|cavaliere|rio de janeiro|carioca/i, ['Eduardo Cavaliere', 'Palácio da Cidade Rio de Janeiro']],
+  [/pol[íi]cia federal|\bpf\b/i, ['Polícia Federal do Brasil']],
+  [/temporal|enchente|chuva|inunda/i, ['Brazil flood']],
+];
+export function termosDeTema(m) {
+  // compara sem acento ("Irã" vira "ira"): assim as palavras inteiras funcionam ("gratificações" não é "ações")
+  const texto = norm(`${m.titulo} ${m.linha_fina || ''} ${m.subtitulo || ''} ${String(m.foto || '').split('|')[0]}`);
+  // o que aparece na MANCHETE vem primeiro; depois o que só aparece no resumo
+  const daManchete = TEMAS.filter(([re]) => re.test(norm(m.titulo || ''))).flatMap(([, t]) => t);
+  const doResto = TEMAS.filter(([re]) => re.test(texto)).flatMap(([, t]) => t);
+  return [...new Set([...daManchete, ...doResto])];
+}
+
 export function termosOrdenados(m) {
   const termos = [...new Set(String(m.busca_foto || '').split('|').map((t) => t.trim()).filter(Boolean))];
   const notas = termos.map((t, k) => ({ t, nota: notaDoTermo(t, m), k }));
@@ -133,6 +186,9 @@ export function relevante(f, termo) {
   // a foto pode estar em português ("Plenário do Senado") e o termo em inglês ("Federal Senate"), ou o contrário
   const tem = (w) => variantes(w).some((x) => new RegExp(`(^|[^a-z0-9])${x}`).test(texto));
   if (ehPessoa(termo)) return tem(pal.at(-1));
+  // a palavra principal ("Palácio" em "Palácio da Cidade Rio de Janeiro") tem que estar: "Museu da Cidade do Rio" não serve
+  const principal = pal.find((w) => !LUGARES.has(w));
+  if (principal && !tem(principal)) return false;
   const achadas = pal.filter(tem).length;
   return pal.length <= 2 ? achadas === pal.length : achadas / pal.length >= 0.6;
 }
@@ -221,14 +277,11 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
   const reg = usadas || new FotosUsadas(pasta);
   if (!reg.arqHashes) Object.assign(reg, { arqHashes: join(pasta, 'hashes.json') });
 
-  // candidatas de cada matéria: termos na ordem da nota, alternando (1ª de cada, depois 2ª...), só as do termo
-  const candidatas = materias.map((m) => {
-    const termos = termosOrdenados(m);
-    return { termos, lista: [] };
-  });
-  for (const [i, c] of candidatas.entries()) {
-    for (const termo of c.termos) {
-      if (!cache[termo]) {
+  // candidatas de uma lista de termos (só as fotos que são mesmo do termo). alternar = 1ª de cada termo, depois
+  // 2ª de cada... (variedade nas extras); sem alternar = todas do 1º termo, depois do 2º (ordem de preferência)
+  async function montarLista(termos, alternar = true) {
+    for (const termo of termos) {
+      if (!cache[termo]?.length) {
         try {
           cache[termo] = await buscar(termo);
           writeFileSync(arqCache, JSON.stringify(cache, null, 1)); // salva a cada busca
@@ -237,10 +290,18 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
         }
       }
     }
-    const porTermo = c.termos.map((t) => (cache[t] || []).filter((f) => relevante(f, t)).map((f) => ({ ...f, termo: t })));
-    for (let k = 0; k < Math.max(0, ...porTermo.map((l) => l.length)); k++)
-      for (const l of porTermo) if (l[k] && !c.lista.some((x) => x.url === l[k].url)) c.lista.push(l[k]);
-    if (!c.lista.length && c.termos.length) console.log(`Aviso: nenhuma foto certa para "${materias[i].titulo.slice(0, 60)}" (fica sem foto do Commons).`);
+    const porTermo = termos.map((t) => (cache[t] || []).filter((f) => relevante(f, t)).map((f) => ({ ...f, termo: t })));
+    const lista = [];
+    const por = (f) => !lista.some((x) => x.url === f.url) && lista.push(f);
+    if (alternar) for (let k = 0; k < Math.max(0, ...porTermo.map((l) => l.length)); k++) for (const l of porTermo) l[k] && por(l[k]);
+    else porTermo.flat().forEach(por);
+    return lista;
+  }
+  // 1ª tentativa: termos que estão na manchete (o fato em si)
+  const candidatas = [];
+  for (const m of materias) {
+    const termos = termosOrdenados(m);
+    candidatas.push({ termos, lista: await montarLista(termos) });
   }
 
   async function baixar(f) {
@@ -291,6 +352,21 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
       out[i].push(p);
       termosPrincipais.add(norm(p.termo));
     }
+  }
+  // 2ª tentativa, só para quem ficou sem foto: protagonista ou lugar do assunto (termosDeTema) e os outros
+  // termos pedidos, nessa ordem. A foto ainda precisa ser do termo, e nunca repetida nem parecida.
+  for (const i of ordem) {
+    if (out[i].length || pular.has(i)) continue;
+    const m = materias[i];
+    const termos = [...new Set([...termosDeTema(m), ...String(m.busca_foto || '').split('|').map((t) => t.trim()).filter(Boolean)])];
+    if (!termos.length) continue;
+    const c = { termos, lista: await montarLista(termos, false) };
+    const p = await proxima(c, true);
+    if (p) {
+      out[i].push(p);
+      termosPrincipais.add(norm(p.termo));
+      candidatas[i] = c; // as extras continuam do mesmo assunto
+    } else console.log(`Aviso: nenhuma foto do assunto para "${m.titulo.slice(0, 60)}".`);
   }
   // extras só para quem tem foto principal (a do Commons ou a própria): matéria sem foto certa fica sem foto
   for (let volta = 1; volta < porMateria; volta++)
