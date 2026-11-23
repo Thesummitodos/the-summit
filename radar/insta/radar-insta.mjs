@@ -232,7 +232,16 @@ async function tg(metodo, corpo, arquivos = []) {
 export async function enviarRodada(r, chat) {
   await tg('sendMessage', { chat_id: chat, text: mensagemRadar(r).replace(/\n📱 Toque.*$/s, ''), parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
   const imgs = r.insta.carrossel.imagens.slice(0, 10);
-  await tg('sendMediaGroup', { chat_id: chat, media: imgs.map((_, i) => ({ type: 'photo', media: `attach://f${i}` })) }, imgs.map((a, i) => [`f${i}`, a]));
+  const album = await tg('sendMediaGroup', { chat_id: chat, media: imgs.map((_, i) => ({ type: 'photo', media: `attach://f${i}` })) }, imgs.map((a, i) => [`f${i}`, a]));
+  // guarda o carrossel da rodada para o botão "🎠 Carrossel do último radar" (o robô copia as mesmas fotos)
+  if (process.env.ROBO_GIST_ID && process.env.ROBO_GIST_TOKEN) {
+    const radar = { chat, album: album.map((m) => m.message_id), legenda: r.insta.carrossel.legenda, quando: `${r.turno}, ${r.quando}` };
+    await fetch(`https://api.github.com/gists/${process.env.ROBO_GIST_ID}`, {
+      method: 'PATCH',
+      headers: { authorization: `Bearer ${process.env.ROBO_GIST_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', 'content-type': 'application/json' },
+      body: JSON.stringify({ files: { 'radar.json': { content: JSON.stringify(radar) } } }),
+    }).catch((e) => console.log(`Não guardei o carrossel no Gist: ${e.message}`));
+  }
   await tg('sendMessage', { chat_id: chat, text: `🎠 Legenda do carrossel:
 
 ${r.insta.carrossel.legenda}` });

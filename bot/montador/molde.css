@@ -1,0 +1,193 @@
+/* Molde fixo da revista The Summit (A4). Medidas em pt para casar com o PDF. */
+:root {
+  --creme: #F2EEE7;
+  --preto: #191612;
+  --vermelho: #B3321F;
+  --dourado: #E2A23B;
+  --cinza: #5E574F;
+  --bege: #D6CDBF;
+  --verde: #2F6B3A;
+}
+@page {
+  size: A4;
+  margin: 58pt 43pt 50pt 43pt;
+  background: var(--creme);
+  @top-left { content: 'THE SUMMIT'; font: 700 10pt 'PT Serif', serif; color: var(--preto); vertical-align: middle; }
+  @top-right { content: '__CABECALHO__'; font: 400 9pt 'PT Sans Narrow', sans-serif; letter-spacing: .6pt; color: var(--cinza); vertical-align: middle; }
+  @bottom-left { content: 'THE SUMMIT · POLÍTICA, ECONOMIA, RELIGIÃO E DIREITO'; font: 400 8pt 'PT Sans Narrow', sans-serif; letter-spacing: .5pt; color: var(--cinza); vertical-align: middle; }
+  @bottom-right { content: counter(page); font: 700 10pt 'PT Serif', serif; color: var(--preto); vertical-align: middle; }
+}
+@page cheia {
+  margin: 0;
+  @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--creme); color: var(--preto); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 11pt/15.6pt 'PT Serif', serif; }
+p { margin: 0 0 7.5pt; }
+strong, b { font-weight: 700; }
+
+/* ---------- capa ---------- */
+.capa { page: cheia; position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; background: var(--preto); color: var(--creme); }
+.capa-foto { position: absolute; inset: 0; }
+.capa-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.capa-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,22,18,.78) 0%, rgba(25,22,18,.15) 30%, rgba(25,22,18,.2) 55%, rgba(25,22,18,.92) 82%); }
+.capa .sem-foto { position: absolute; inset: 0; background: var(--bege); color: var(--cinza); display: flex; align-items: center; justify-content: center; font: 400 12pt 'PT Sans Narrow', sans-serif; letter-spacing: 1pt; text-transform: uppercase; }
+.capa-topo { position: absolute; top: 34pt; left: 37pt; right: 37pt; display: flex; justify-content: space-between; font: 400 10pt 'PT Sans Narrow', sans-serif; letter-spacing: 3pt; z-index: 2; }
+.capa-marca { position: absolute; top: 72pt; left: 36pt; font: 700 82pt/1 'PT Serif', serif; letter-spacing: -1pt; z-index: 2; }
+.capa-lema { position: absolute; top: 158pt; left: 129pt; font: italic 400 12pt 'PT Serif', serif; z-index: 2; }
+.capa-credito { position: absolute; top: 610pt; right: 37pt; font: 400 8pt 'PT Sans Narrow', sans-serif; z-index: 2; opacity: .85; }
+.capa-manchete { position: absolute; left: 37pt; right: 37pt; bottom: 118pt; display: flex; align-items: flex-end; gap: 22pt; z-index: 2; }
+.capa-manchete .destaque { font: 700 86pt/0.9 'PT Serif', serif; color: var(--dourado); white-space: nowrap; }
+.capa-manchete .frase { font: 400 30pt/1.05 'PT Serif', serif; }
+.chamadas { position: absolute; left: 37pt; right: 37pt; bottom: 28pt; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16pt; z-index: 2; border-top: 1px solid rgba(242,238,231,.4); padding-top: 10pt; }
+.chamadas span { display: block; font: 700 9pt 'PT Sans Narrow', sans-serif; letter-spacing: 2pt; color: var(--dourado); margin-bottom: 3pt; }
+.chamadas b { font: 700 11pt/14pt 'PT Serif', serif; }
+
+/* ---------- elementos comuns ---------- */
+.etiqueta { font: 400 10pt 'PT Sans Narrow', sans-serif; letter-spacing: .25pt; color: var(--vermelho); margin-bottom: 14pt; }
+h1 { font: 700 31pt/33pt 'PT Serif', serif; margin: 0 0 12pt; letter-spacing: -.3pt; }
+h1.grande { font-size: 40pt; line-height: 42pt; margin-bottom: 8pt; }
+.servico > .linha-fina { margin-bottom: 8pt; }
+.linha-fina { font: italic 400 14pt/18.5pt 'PT Serif', serif; color: var(--preto); margin: 0 0 18pt; }
+
+/* ---------- matéria ---------- */
+.materia { break-before: page; }
+.materia header { margin-bottom: 16pt; }
+.numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 20pt; border-top: 1.5pt solid var(--preto); border-bottom: .75pt solid var(--preto); padding: 9pt 0 10pt; margin-bottom: 16pt; }
+.numeros b { display: block; font: 700 15pt/18pt 'PT Serif', serif; }
+.numeros span { display: block; font: 400 8.5pt/11pt 'PT Sans Narrow', sans-serif; letter-spacing: .25pt; color: var(--cinza); margin-top: 2pt; }
+.foto { margin: 0 auto; width: fit-content; max-width: 100%; }
+/* foto sem corte e sem distorção: mantém a proporção, só diminui (nunca estica além do tamanho original); foto em pé tem altura máxima e fica centralizada */
+.foto img { display: block; width: auto; height: auto; max-width: 100%; max-height: 330pt; margin: 0 auto; }
+.foto .sem-foto { height: 215pt; background: var(--bege); color: var(--cinza); display: flex; align-items: center; justify-content: center; text-align: center; padding: 20pt; font: 400 10pt 'PT Sans Narrow', sans-serif; letter-spacing: .8pt; text-transform: uppercase; }
+.foto figcaption { font: 400 8.5pt/11pt 'PT Sans Narrow', sans-serif; color: var(--cinza); margin-top: 5pt; }
+.corpo { column-count: 2; column-gap: 20pt; text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 2; widows: 2; }
+.corpo > p.abre::first-letter { float: left; font: 700 44pt/36pt 'PT Serif', serif; padding: 3pt 6pt 0 0; color: var(--preto); }
+.corpo p.pergunta { margin-top: 10pt; }
+.corpo ul, .corpo ol { margin: 0 0 8pt; padding-left: 14pt; }
+.olho { break-inside: avoid; margin: 10pt 0 14pt; padding: 10pt 0; border-top: 1.5pt solid var(--vermelho); border-bottom: .75pt solid var(--vermelho); text-align: left; }
+.olho p { font: italic 400 14pt/19pt 'PT Serif', serif; margin: 0 0 6pt; }
+.olho cite { display: block; font: 400 9pt 'PT Sans Narrow', sans-serif; letter-spacing: .25pt; color: var(--vermelho); font-style: normal; }
+.quadro { break-inside: avoid; background: #E8E1D6; padding: 12pt 14pt 6pt; margin: 6pt 0 14pt; text-align: left; }
+.quadro h4 { font: 700 10pt 'PT Sans Narrow', sans-serif; letter-spacing: .25pt; color: var(--vermelho); margin: 0 0 8pt; }
+.quadro p, .quadro li { font: 400 10.5pt/14pt 'PT Sans Narrow', sans-serif; }
+.quadro ul, .quadro ol { padding-left: 14pt; margin: 0 0 6pt; }
+.quadro li { margin-bottom: 5pt; }
+.coluna .selo { display: inline-block; font: 700 10pt 'PT Sans Narrow', sans-serif; letter-spacing: .25pt; color: var(--creme); background: var(--vermelho); padding: 3pt 8pt; margin-bottom: 14pt; }
+
+/* ---------- serviço: sumário, agenda, fontes ---------- */
+.servico { break-before: page; }
+.sumario { margin-top: 6pt; }
+.sum-secao { font: 400 9.5pt 'PT Sans Narrow', sans-serif; letter-spacing: .25pt; color: var(--vermelho); margin: 7pt 0 1pt; }
+.sum-item { display: flex; justify-content: space-between; align-items: baseline; gap: 20pt; font: 700 12pt/14.5pt 'PT Serif', serif; border-bottom: .5pt solid #CFC6B8; padding: 2pt 0 3pt; }
+.sum-item span { max-width: 430pt; }
+.sum-item b { font: 400 11pt 'PT Serif', serif; }
+.fontes-colunas { column-count: 2; column-gap: 22pt; }
+.fonte-grupo { break-inside: avoid-column; margin-bottom: 12pt; }
+.fonte-rotulo { font: 700 10pt 'PT Sans Narrow', sans-serif; letter-spacing: .25pt; color: var(--vermelho); margin-bottom: 4pt; }
+.fonte-grupo p { font: 400 9pt/12pt 'PT Sans Narrow', sans-serif; margin: 0 0 4pt 11pt; text-align: left; }
+
+/* ---------- contracapa ---------- */
+.contracapa { page: cheia; break-before: page; width: 210mm; height: 297mm; background: var(--preto); color: var(--creme); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.contracapa .marca { font: 700 72pt/1 'PT Serif', serif; margin-bottom: 30pt; }
+.contracapa .lema { font: italic 400 22pt/28pt 'PT Serif', serif; color: var(--dourado); margin-bottom: 30pt; }
+.contracapa .salve { font: 400 13pt 'PT Sans Narrow', sans-serif; letter-spacing: 4pt; }
+.nq { white-space: nowrap; }
+
+/* ---------- posições da foto na página de abertura ---------- */
+.fig { display: block; margin: 0 auto; }
+.fig img { display: block; height: auto; }
+.fig .cap { display: block; font: 400 8.5pt/11pt 'PT Sans Narrow', sans-serif; color: var(--cinza); margin-top: 5pt; text-align: left; text-indent: 0; }
+/* canto (uma coluna): no alto ou no pé */
+.flt { float: left; width: 100%; display: block; text-align: center; }
+.flt.alto { margin: 2pt 0 12pt; }
+.flt.pe { margin: 12pt 0 0; }
+/* meio: um buraco em cada coluna; a foto fica por cima do vão entre as colunas */
+.buraco { display: block; position: relative; }
+.buraco.b1 { float: right; margin-left: 9pt; }
+.buraco.b2 { float: left; margin-right: 9pt; }
+
+/* ---------- painel que preenche a sobra no fim da matéria ---------- */
+.preenche { break-inside: avoid; margin-top: 14pt; background: var(--preto); color: var(--creme); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8pt; padding: 0 30pt; overflow: hidden; }
+.preenche .p-marca { font: 700 30pt/1 'PT Serif', serif; }
+.preenche .p-lema { font: italic 400 18pt/23pt 'PT Serif', serif; color: var(--dourado); }
+.preenche .p-canais { font: 400 8pt 'PT Sans Narrow', sans-serif; letter-spacing: 1.5pt; }
+.preenche:not(.medio):not(.grande) .p-lema { font-size: 17pt; }
+.preenche.grande .p-marca { font-size: 44pt; }
+.preenche.grande .p-lema { font-size: 21pt; line-height: 27pt; }
+/* foto no pé: o espaço vai até o fim da coluna e a foto encosta embaixo */
+.flt.pe { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; margin-top: 0; }
+.buraco.pe { display: flex; flex-direction: column; justify-content: flex-end; }
+.buraco .fig { margin: 0; }
+/* painel mais leve que o preto chapado */
+.preenche { background: #E8E1D6; color: var(--preto); border-top: 2pt solid var(--vermelho); }
+.preenche .p-lema { color: var(--vermelho); }
+.preenche .p-canais { color: var(--cinza); }
+
+/* ---------- fotos extras do assunto: preenchem a sobra no fim da matéria ---------- */
+.extra { break-inside: avoid; margin-top: 14pt; display: flex; flex-direction: column; align-items: center; gap: 12pt; overflow: hidden; }
+.extra .ex-fig { display: block; max-width: 100%; }
+.extra img { display: block; margin: 0 auto; }
+/* 8,3 pt de propósito (ver fotoExtra em montar.mjs) */
+.extra .ex-cap { display: block; font: 400 8.3pt/11pt 'PT Sans Narrow', sans-serif; color: var(--cinza); margin-top: 5pt; text-align: left; }
+
+/* ---------- sem branco (pedido do Matheus, 20/11) ---------- */
+/* sumário: as seções se espalham até o pé da página */
+.sum-pag { min-height: 728pt; display: flex; flex-direction: column; }
+.sum-pag .sumario { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.sum-pag .sum-grupo > .sum-secao:first-child { margin-top: 4pt; }
+/* sumário comprido (muitos títulos de 2 linhas): letra e espaços menores para caber numa página */
+.sum-pag.compacto h1.grande { font-size: 34pt; line-height: 36pt; margin-bottom: 4pt; }
+.sum-pag.compacto .linha-fina { font-size: 12.5pt; margin-bottom: 4pt; }
+.sum-pag.compacto .sum-item { font-size: 11pt; line-height: 13pt; padding: 1.5pt 0 2pt; }
+.sum-pag.compacto .sum-secao { margin: 3pt 0 0; }
+/* fontes logo depois da agenda, na mesma página */
+.agenda .fontes { margin-top: 26pt; break-inside: auto; }
+/* fileira de fotos lado a lado */
+.extra .ex-linha { display: flex; flex-direction: row; justify-content: center; align-items: flex-start; gap: 12pt; }
+.extra .ex-linha .ex-cap { max-height: 44pt; overflow: hidden; }
+/* faixa fina embaixo da foto do fim (completa a sobra) */
+.extra .casa { margin-top: 0; width: 100%; flex: none; }
+/* faixas e blocos da revista. Textos em 8,2 pt ou 17 pt+ de propósito (a medição da sobra ignora) */
+.casa { break-inside: avoid; margin-top: 14pt; background: var(--preto); color: var(--creme); overflow: hidden; box-sizing: border-box; }
+.casa.faixa { display: flex; align-items: center; justify-content: space-between; gap: 18pt; padding: 0 18pt 0 22pt; border-left: 5pt solid var(--vermelho); }
+.casa .c-txt { display: flex; flex-direction: column; gap: 5pt; }
+.casa .c-t { font: 700 17pt/20pt 'PT Serif', serif; }
+.casa .c-s { font: 400 8.2pt 'PT Sans Narrow', sans-serif; letter-spacing: 2pt; color: var(--dourado); }
+.casa .qr { display: block; flex: none; background: var(--creme); padding: 3pt; box-sizing: border-box; }
+.casa .qr svg { display: block; width: 100%; height: 100%; }
+.casa.bloco { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14pt; padding: 0 30pt; }
+.casa .c-marca { font: 700 40pt/1 'PT Serif', serif; }
+.casa.grande .c-marca { font-size: 58pt; }
+.casa .c-lema { font: italic 400 18pt/23pt 'PT Serif', serif; color: var(--dourado); max-width: 420pt; }
+.casa.grande .c-lema { font-size: 21pt; line-height: 27pt; }
+.casa .c-qrs { display: flex; gap: 34pt; justify-content: center; }
+.casa .c-qr { display: flex; flex-direction: column; align-items: center; gap: 7pt; }
+/* fim da coluna da direita (foto ou cartão estreito) */
+.col-fim { display: block; break-inside: avoid; margin: 0; overflow: hidden; }
+.col-fim .fig { margin: 0 auto; }
+.col-fim.casa.cartao { margin-top: 0; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10pt; text-align: center; padding: 0 16pt; border-top: 4pt solid var(--vermelho); }
+
+/* ---------- artes com o próprio texto (pedido do Henrique, 20/11): menos foto, mais tipografia ----------
+   Letras de 17 pt para cima ou 8,2 pt de propósito (a medição da sobra só olha 8,4 a 16,5 pt) */
+.arte-fim { break-inside: avoid; margin-top: 14pt; display: flex; flex-direction: column; justify-content: space-evenly; align-items: stretch; overflow: hidden; }
+.arte-fim .ex-fig { display: block; align-self: center; max-width: 100%; }
+.arte-fim .ex-fig img { display: block; margin: 0 auto; }
+.arte-fim .ex-cap { display: block; font: 400 8.3pt/11pt 'PT Sans Narrow', sans-serif; color: var(--cinza); margin-top: 5pt; text-align: left; }
+.arte-fim .casa { margin-top: 0; }
+.arte .a-txt { display: block; font-family: 'PT Serif', serif; line-height: 1.22; text-align: left; hyphens: none; }
+/* "Em uma linha" em letra grande, entre duas linhas vermelhas grossas */
+.arte-linha { border-top: 3pt solid var(--vermelho); border-bottom: 1pt solid var(--vermelho); padding: 12pt 20pt 16pt; }
+.arte-linha .a-rot { display: block; font: 700 8.2pt 'PT Sans Narrow', sans-serif; letter-spacing: 2.5pt; color: var(--vermelho); margin-bottom: 8pt; }
+.arte-linha .a-txt { font-weight: 700; color: var(--preto); }
+/* frase forte do texto: aspas grandes e itálico, com fio fino em cima e embaixo */
+.arte-frase { position: relative; border-top: .75pt solid var(--preto); border-bottom: .75pt solid var(--preto); padding: 14pt 20pt 14pt 58pt; }
+.arte-frase .a-aspas { position: absolute; left: 12pt; top: 2pt; font: 700 64pt/1 'PT Serif', serif; color: var(--vermelho); }
+.arte-frase .a-txt { font-style: italic; color: var(--preto); }
+/* frase no fim da coluna mais curta */
+.arte-col { display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; border-top: 3pt solid var(--vermelho); border-bottom: 1pt solid var(--vermelho); padding: 10pt 4pt; margin-top: 6pt; }
+.arte-col .a-txt { font-style: italic; color: var(--preto); }
+/* as artes crescem para ocupar a sobra; o texto fica centralizado entre as linhas */
+.arte-fim { justify-content: flex-start; gap: 14pt; }
+.arte-fim .arte { display: flex; flex-direction: column; justify-content: center; min-height: 0; }

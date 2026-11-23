@@ -1,0 +1,71 @@
+# Robô do Telegram na nuvem: faz o trabalho pesado de UM toque ou mensagem (seleção do dia, pedido para o
+# Claude, montar a revista, posts, vídeos). Quem chama é a Cloudflare (functions/api/telegram.js), que recebe
+# tudo o que chega no Telegram e responde na hora o que é simples. Funciona com o computador desligado.
+# Não precisa rodar na mão.
+name: Robô do Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      update:
+        description: 'Mensagem ou toque do Telegram (preenchido pela Cloudflare)'
+        required: true
+
+jobs:
+  robo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            radar
+            bot
+            public/uploads/autores
+            content/config
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            radar/insta/package-lock.json
+            bot/package-lock.json
+
+      - name: Fonte de emoji (para o selo 🚨 nas imagens)
+        run: |
+          mkdir -p ~/.local/share/fonts
+          curl -sSfL -o ~/.local/share/fonts/NotoColorEmoji.ttf https://github.com/googlefonts/noto-emoji/raw/main/fonts/NotoColorEmoji.ttf
+          fc-cache -f > /dev/null
+
+      - name: Ferramentas (imagens, vídeos, revista)
+        run: |
+          (cd radar/insta && npm ci --no-audit --no-fund)
+          (cd bot && npm ci --no-audit --no-fund)
+
+      - name: Lembrar as fotos já baixadas
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bot/montador/fotos-extras
+            radar/insta/cache-fotos
+          key: robo-fotos-${{ github.run_id }}
+          restore-keys: robo-fotos-
+
+      - name: Fazer o que foi pedido no Telegram
+        env:
+          UPDATE: ${{ inputs.update }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ROBO_GIST_ID: ${{ secrets.ROBO_GIST_ID }}
+          ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
+        run: node bot/robo/robo.mjs --nuvem
+
+      - name: Guardar as fotos baixadas
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            bot/montador/fotos-extras
+            radar/insta/cache-fotos
+          key: robo-fotos-${{ github.run_id }}

@@ -1,0 +1,863 @@
+// ROBÔ DA EDIÇÃO (não sobe nada no site ainda)
+//
+// NA NUVEM (24h, sem depender do PC): o Telegram chama a Cloudflare (functions/api/telegram.js), que responde
+// na hora os toques simples (Menu, ✅/❌, colar coluna, PDF de novo) e repassa o trabalho pesado ao GitHub
+// (workflow robo.yml), que roda este arquivo com --nuvem para UMA mensagem ou toque. O que o robô precisa
+// lembrar fica num Gist privado da conta da marca (estado.json, numero.json, radar.json).
+//
+// Fluxo, tudo pelo Telegram:
+//  1. Seleção do dia: as notícias mais importantes por editoria, com botões ✅ Entra / ❌ Fora.
+//  2. O Matheus adiciona notícias (link) e cola as colunas que recebeu dos colunistas.
+//  3. "Gerar pedido": o robô manda um arquivo com tudo para o Matheus encaminhar ao Claude dele
+//     (projeto "The Summit · Redação", com a RECEITA-REDACAO.md).
+//  4. O Matheus manda de volta o arquivo que o Claude escreveu; o robô junta as colunas,
+//     monta a revista (testes/montador) e manda o PDF com os botões Publicar / Coluna / Corrigir.
+//
+// Uso:  node testes/robo/robo.mjs          (liga o robô; precisa de testes/robo/.env)
+//       node testes/robo/robo.mjs --seco   (sem Telegram: gera seleção + pedido e monta uma edição de exemplo)
+//
+// testes/robo/.env (o Henrique cria; nunca colar o token no chat):
+//   TELEGRAM_TOKEN=123456:ABC...
+//   TELEGRAM_CHAT_ID=-1004327842907        (opcional; pode ter vários separados por vírgula)
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { join, dirname, basename } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+
+const AQUI = dirname(fileURLToPath(import.meta.url));
+const MONTADOR = join(AQUI, '..', 'montador');
+const INSTA = join(AQUI, '..', '..', 'radar', 'insta'); // posts, vídeos, fotos e tradução (os mesmos do radar)
+const NUVEM = process.argv.includes('--nuvem');
+const { noticias, mercado, agendaSenado, agendaCamara, limpar, baixar, editoriaDoItem } = await import(
+  pathToFileURL(join(AQUI, '..', 'pauta-do-dia', 'pauta.mjs')).href
+);
+// no PC, as fotos baixadas ficam no cache do montador e as rodadas em testes/robo/saida/radar
+process.env.PASTA_FOTOS ||= join(MONTADOR, 'fotos-extras');
+process.env.PASTA_SAIDA ||= join(AQUI, 'saida', 'radar');
+const { gerarInstagram, gerarVariantes } = await import(pathToFileURL(join(AQUI, 'instagram.mjs')).href);
+const { radarInstagram, mensagemRadar, botoesRadar, inicioDoDia } = await import(pathToFileURL(join(AQUI, 'radar-insta.mjs')).href);
+// as rodadas das 8h, 13h e 20h rodam no GitHub (mesmo com o PC desligado). Só com --agenda o PC também faz
+const HORAS_RADAR = process.argv.includes('--agenda') ? [8, 13, 20] : [];
+const SECO = process.argv.includes('--seco');
+const FUSO = 'America/Sao_Paulo';
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const NOME_ED = { politica: 'Brasil', economia: 'Economia e Mercados', direito: 'Direito', rio: 'Rio de Janeiro', mundo: 'Mundo', religiao: 'Religião' };
+const QUANTAS = { politica: 4, economia: 3, direito: 3, rio: 2, mundo: 3, religiao: 2 };
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// ------------------------------------------------------------ configuração e estado
+
+const env = {};
+if (existsSync(join(AQUI, '.env')))
+  for (const l of readFileSync(join(AQUI, '.env'), 'utf8').split(/\r?\n/)) {
+    const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/);
+    if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+  }
+const TOKEN = env.TELEGRAM_TOKEN || process.env.TELEGRAM_TOKEN;
+const CHATS = (env.TELEGRAM_CHAT_ID || process.env.TELEGRAM_CHAT_ID || '-1004327842907').split(',').map((s) => s.trim());
+
+const SAIDA = join(AQUI, 'saida');
+mkdirSync(SAIDA, { recursive: true });
+const ARQ_ESTADO = join(SAIDA, 'estado.json');
+const novoEstado = () => ({ noticias: [], colunas: [], obs: [], aguardando: null, mensagens: {}, edicaoBruta: null });
+let estado = existsSync(ARQ_ESTADO) ? JSON.parse(readFileSync(ARQ_ESTADO, 'utf8')) : novoEstado();
+const salvar = () => writeFileSync(ARQ_ESTADO, JSON.stringify(estado, null, 1));
+
+// ---------- estado na nuvem (Gist privado). A Cloudflare também mexe nele (✅/❌, colunas), então ao gravar
+// só vão as partes que ESTA rodada mudou; o resto fica como está lá (não apaga o que foi tocado no meio tempo).
+const GIST = process.env.ROBO_GIST_ID;
+async function gist(corpo) {
+  const r = await fetch(`https://api.github.com/gists/${GIST}`, {
+    method: corpo ? 'PATCH' : 'GET',
+    headers: { authorization: `Bearer ${process.env.ROBO_GIST_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', ...(corpo ? { 'content-type': 'application/json' } : {}) },
+    body: corpo ? JSON.stringify(corpo) : undefined,
+  });
+  if (!r.ok) throw new Error(`Gist respondeu ${r.status}`);
+  return r.json();
+}
+const conteudo = async (f) => (!f ? null : f.truncated ? (await fetch(f.raw_url)).text() : f.content);
+let base = null; // o estado como estava quando esta rodada começou
+async function carregarNuvem() {
+  if (!NUVEM || !GIST) return;
+  const g = await gist();
+  const e = await conteudo(g.files['estado.json']);
+  estado = { ...novoEstado(), ...(e ? JSON.parse(e) : {}) };
+  base = JSON.parse(JSON.stringify(estado));
+  const n = await conteudo(g.files['numero.json']);
+  if (n) writeFileSync(join(SAIDA, 'numero.json'), n);
+  salvar();
+}
+async function salvarNuvem() {
+  if (!NUVEM || !GIST || !base) return;
+  const g = await gist();
+  const remoto = JSON.parse((await conteudo(g.files['estado.json'])) || '{}');
+  for (const k of new Set([...Object.keys(estado), ...Object.keys(base)]))
+    if (JSON.stringify(estado[k]) !== JSON.stringify(base[k])) {
+      if (k in estado) remoto[k] = estado[k];
+      else delete remoto[k];
+    }
+  const files = { 'estado.json': { content: JSON.stringify(remoto) } };
+  if (existsSync(join(SAIDA, 'numero.json'))) files['numero.json'] = { content: readFileSync(join(SAIDA, 'numero.json'), 'utf8') };
+  await gist({ files });
+  estado = remoto;
+  base = JSON.parse(JSON.stringify(remoto));
+}
+
+// número e data da próxima edição: a edição sai na manhã seguinte e leva a data de amanhã
+function proximaEdicao() {
+  const arq = join(SAIDA, 'numero.json');
+  const n = existsSync(arq) ? JSON.parse(readFileSync(arq, 'utf8')) : { ultimo: 7, data: '17/11/2026' };
+  const agora = new Date();
+  const hojeYmd = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(agora);
+  const am = new Date(Date.parse(`${hojeYmd}T12:00:00-03:00`) + 24 * 3600e3);
+  const data = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO }).format(am);
+  const hoje = new Date(Date.parse(`${hojeYmd}T12:00:00-03:00`));
+  const dia = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, weekday: 'long' }).format(hoje);
+  return {
+    numero: n.data === data ? n.ultimo : n.ultimo + 1,
+    data,
+    dia_coberto: `${dia}, ${hoje.getUTCDate()} de ${MESES[hoje.getUTCMonth()]}`,
+    hojeYmd,
+    registrar() {
+      writeFileSync(arq, JSON.stringify({ ultimo: this.numero, data }));
+    },
+  };
+}
+
+// ------------------------------------------------------------ Telegram
+
+// TODA resposta do robô tem o botão 🏠 Menu (pedido do Henrique, 23/11): se a mensagem não tem botões, ganha
+// só o Menu; se tem, ganha uma linha a mais com o Menu (menos o próprio menu principal).
+const COM_BOTAO = new Set(['sendMessage', 'editMessageText', 'sendDocument', 'sendPhoto', 'sendVideo']);
+function comMenu(teclado) {
+  if (!teclado) return { inline_keyboard: [[{ text: '🏠 Menu', callback_data: 'menu' }]] };
+  const linhas = teclado.inline_keyboard || [];
+  if (teclado === MENU || linhas.flat().some((b) => b.callback_data === 'menu' || b.callback_data === 'radar')) return teclado;
+  return { ...teclado, inline_keyboard: [...linhas, [{ text: '🏠 Menu', callback_data: 'menu' }]] };
+}
+async function tg(metodo, params = {}) {
+  if (COM_BOTAO.has(metodo)) params = { ...params, reply_markup: comMenu(params.reply_markup) };
+  if (SECO) return console.log(`[telegram:${metodo}]`, (params.text || params.caption || '').slice(0, 300)), { message_id: 0 };
+  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/${metodo}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(params),
+  });
+  const j = await r.json();
+  if (!j.ok) throw new Error(`${metodo}: ${j.description}`);
+  return j.result;
+}
+async function enviarArquivo(chat, arquivo, legenda, teclado) {
+  if (SECO) return console.log(`[telegram:sendDocument] ${arquivo}\n${legenda}`);
+  const fd = new FormData();
+  fd.append('chat_id', chat);
+  fd.append('caption', legenda.slice(0, 1024));
+  fd.append('parse_mode', 'HTML');
+  fd.append('reply_markup', JSON.stringify(comMenu(teclado)));
+  fd.append('document', new Blob([readFileSync(arquivo)]), basename(arquivo));
+  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendDocument`, { method: 'POST', body: fd });
+  const j = await r.json();
+  if (!j.ok) throw new Error(`sendDocument: ${j.description}`);
+  return j.result; // tem o file_id: o mesmo arquivo pode ser mandado de novo sem ter o PDF guardado
+}
+// carrossel: álbum de até 10 fotos numa mensagem só (o Matheus salva todas de uma vez)
+async function enviarAlbum(chat, imagens) {
+  if (SECO) return console.log(`[telegram:sendMediaGroup] ${imagens.length} fotos`);
+  const fd = new FormData();
+  fd.append('chat_id', chat);
+  fd.append('media', JSON.stringify(imagens.slice(0, 10).map((_, i) => ({ type: 'photo', media: `attach://f${i}` }))));
+  imagens.slice(0, 10).forEach((img, i) => fd.append(`f${i}`, new Blob([readFileSync(img)]), basename(img)));
+  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMediaGroup`, { method: 'POST', body: fd });
+  const j = await r.json();
+  if (!j.ok) throw new Error(`sendMediaGroup: ${j.description}`);
+}
+async function enviarFoto(chat, img, legenda) {
+  if (SECO) return console.log(`[telegram:sendPhoto] ${basename(img)} · ${legenda}`);
+  const fd = new FormData();
+  fd.append('chat_id', chat);
+  fd.append('caption', legenda.slice(0, 1024));
+  fd.append('reply_markup', JSON.stringify(comMenu()));
+  fd.append('photo', new Blob([readFileSync(img)]), basename(img));
+  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: 'POST', body: fd });
+  const j = await r.json();
+  if (!j.ok) throw new Error(`sendPhoto: ${j.description}`);
+}
+const enviar = (chat, texto, teclado) =>
+  tg('sendMessage', { chat_id: chat, text: texto, parse_mode: 'HTML', disable_web_page_preview: true, ...(teclado ? { reply_markup: teclado } : {}) });
+const botoes = (...linhas) => ({ inline_keyboard: linhas.map((l) => l.map(([text, callback_data]) => ({ text, callback_data }))) });
+const CONTROLE = botoes([['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['📝 Observação para o Claude', 'obs']], [['📨 Gerar pedido para o Claude', 'ped']]);
+// menu principal: aparece com /menu, /start ou escrevendo "menu", "robô", "oi"... e no fim de cada entrega
+const MENU = botoes(
+  [['📡 Radar agora (com posts)', 'radar']],
+  [['📰 Seleção do dia (edição)', 'sel'], ['✍️ Adicionar coluna', 'addc']],
+  [['📕 Última revista (PDF)', 'pdf'], ['📱 Posts da última revista', 'insta']],
+  [['🎠 Carrossel do último radar', 'rc']],
+);
+const VOLTAR = botoes([['🏠 Menu', 'menu']]);
+const menu = (chat) => enviar(chat, '🏠 <b>Menu</b> · o que você quer fazer agora?', MENU);
+const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✍️ Adicionar coluna', 'addc'], ['✏️ Corrigir', 'cor']], [['🏠 Menu', 'menu']]);
+
+// ------------------------------------------------------------ 1. seleção do dia
+
+async function selecao(chat) {
+  const ed = proximaEdicao();
+  // colunas coladas antes da seleção continuam, e a última revista (PDF e posts) também
+  const { colunas = [], ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost } = estado;
+  estado = { ...novoEstado(), colunas, ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost };
+  await enviar(chat, `🔎 Procurando as notícias mais importantes de hoje...`);
+  const desde = Date.parse(`${ed.hojeYmd}T00:00:00-03:00`);
+  const { grupos } = await noticias({ desde, ate: Date.now() });
+  let id = 0;
+  for (const e of Object.keys(QUANTAS)) {
+    // notícia só de veículo estrangeiro aparece traduzida (se a tradução falhar, fica de fora)
+    const { traduzirGrupos } = await import(pathToFileURL(join(INSTA, 'traduzir.mjs')).href);
+    const lista = (
+      await traduzirGrupos(
+        grupos
+          .filter((g) => g.editoria === e)
+          .sort((a, b) => b.pontos - a.pontos || b.primeiro.t - a.primeiro.t)
+          .slice(0, QUANTAS[e] + 2),
+      )
+    ).slice(0, QUANTAS[e]);
+    for (const g of lista)
+      estado.noticias.push({
+        id: ++id,
+        editoria: e,
+        titulo: g.principal.titulo,
+        resumo: g.principal.resumo,
+        fontes: g.fontes,
+        links: g.links.map((i) => ({ fonte: i.fonte, link: i.link })),
+        entra: true,
+      });
+  }
+  // grava antes de mandar a lista: os toques ✅/❌ (feitos na Cloudflare) já acham as notícias guardadas
+  await salvarNuvem();
+  await enviar(
+    chat,
+    `📰 <b>Seleção do dia · Edição Nº ${ed.numero} (${ed.data})</b>\n\n` +
+      `Toque no número para tirar (❌) ou devolver (✅) uma notícia. Quanto mais veículos deram, mais importante.\n` +
+      `As colunas você cola em "✍️ Adicionar coluna".`,
+  );
+  for (const e of Object.keys(QUANTAS)) {
+    if (!estado.noticias.some((n) => n.editoria === e)) continue;
+    const m = await enviar(chat, textoEditoria(e), tecladoEditoria(e));
+    estado.mensagens[e] = m.message_id;
+  }
+  await enviar(chat, resumoControle(), CONTROLE);
+  salvar();
+}
+function textoEditoria(e) {
+  const lista = estado.noticias.filter((n) => n.editoria === e);
+  return (
+    `<b>${NOME_ED[e].toUpperCase()}</b>\n\n` +
+    lista
+      .map((n) => `${n.entra ? '✅' : '❌'} <b>${n.id}.</b> ${n.entra ? '' : '<s>'}${esc(n.titulo)}${n.entra ? '' : '</s>'}\n<i>${n.fontes.length} ${n.fontes.length === 1 ? 'veículo' : 'veículos'}: ${esc(n.fontes.slice(0, 4).join(', '))}</i>`)
+      .join('\n\n')
+  );
+}
+function tecladoEditoria(e) {
+  const lista = estado.noticias.filter((n) => n.editoria === e);
+  return { inline_keyboard: [lista.map((n) => ({ text: `${n.entra ? '✅' : '❌'} ${n.id}`, callback_data: `t:${n.id}` }))] };
+}
+function resumoControle() {
+  const entram = estado.noticias.filter((n) => n.entra).length;
+  const cols = estado.colunas.map((c) => `• ${esc(c.autor)}: “${esc(c.titulo)}”`).join('\n');
+  return (
+    `<b>Resumo</b>\n${entram} notícias entram.\n` +
+    `Colunas: ${estado.colunas.length ? `\n${cols}` : 'nenhuma ainda.'}\n` +
+    (estado.obs.length ? `Observações: ${estado.obs.length}\n` : '') +
+    `\nQuando estiver tudo certo, toque em <b>Gerar pedido</b>.`
+  );
+}
+
+// ------------------------------------------------------------ 2. pedido para o Claude
+
+// texto da reportagem: os parágrafos da página (sem IA). Site com paywall entrega só o começo.
+async function textoDaPagina(url) {
+  if (/news\.google\.com/.test(url)) return '';
+  try {
+    const html = await baixar(url);
+    const pars = [...html.matchAll(/<p[\s>][\s\S]*?<\/p>/gi)]
+      .map((m) => limpar(m[0]))
+      .filter((p) => p.length > 70 && !/cookie|assine|newsletter|todos os direitos|leia também|clique aqui/i.test(p));
+    let txt = '';
+    for (const p of pars) {
+      if (txt.length + p.length > 6000) break;
+      txt += p + '\n\n';
+    }
+    return txt.trim();
+  } catch {
+    return '';
+  }
+}
+async function comLimite(itens, n, f) {
+  const out = [];
+  let i = 0;
+  await Promise.all(Array.from({ length: n }, async () => {
+    while (i < itens.length) {
+      const k = i++;
+      out[k] = await f(itens[k]);
+    }
+  }));
+  return out;
+}
+
+async function gerarPedido(chat) {
+  const ed = proximaEdicao();
+  const lista = estado.noticias.filter((n) => n.entra);
+  if (!lista.length) return enviar(chat, 'Nenhuma notícia marcada com ✅. Faça a seleção primeiro.');
+  await enviar(chat, `⏳ Lendo as reportagens das ${lista.length} notícias e montando o pedido...`);
+  const textos = await comLimite(lista, 4, async (n) => {
+    const partes = [];
+    for (const l of n.links.slice(0, 3)) {
+      if (partes.length >= 2) break;
+      const t = await textoDaPagina(l.link);
+      if (t.length > 300) partes.push({ fonte: l.fonte, texto: t });
+    }
+    return partes;
+  });
+  const [merc, sen, cam] = await Promise.all([
+    mercado().catch(() => []),
+    agendaSenado().catch(() => ['- Agenda do Senado indisponível']),
+    agendaCamara().catch(() => ['- Agenda da Câmara indisponível']),
+  ]);
+
+  // a receita vai dentro de todo pedido: qualquer conversa nova do Claude entende sozinha, sem Projeto
+  const receita = readFileSync(join(AQUI, 'RECEITA-REDACAO.md'), 'utf8');
+  let p = `PEDIDO DA EDIÇÃO · The Summit\n\n`;
+  p += `INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.\n`;
+  p += `Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".\n`;
+  p += `NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.\n\n`;
+  p += `########## PARTE 1 · RECEITA DE REDAÇÃO ##########\n\n${receita}\n\n`;
+  p += `########## PARTE 2 · MATERIAL DE HOJE ##########\n\n`;
+  p += `numero: ${ed.numero}\ndata: ${ed.data}\ndia_coberto: ${ed.dia_coberto}\n\n`;
+  if (estado.obs.length) p += `OBSERVAÇÕES DO MATHEUS (siga):\n${estado.obs.map((o) => `- ${o}`).join('\n')}\n\n`;
+  if (estado.colunas.length)
+    p += `COLUNAS DESTA EDIÇÃO (já prontas, NÃO escreva; só para você saber e não repetir o assunto):\n${estado.colunas.map((c) => `- ${c.autor}: "${c.titulo}"`).join('\n')}\n\n`;
+  p += `=== MERCADO (fechamento de hoje) ===\n| Indicador | Valor | Variação | Fonte |\n|---|---|---|---|\n${merc.join('\n')}\n\n`;
+  lista.forEach((n, k) => {
+    p += `=== NOTÍCIA ${k + 1} · editoria sugerida: ${NOME_ED[n.editoria]} ===\n`;
+    p += `Título: ${n.titulo}\n`;
+    p += `Deram: ${n.fontes.join(', ')} (${n.fontes.length} ${n.fontes.length === 1 ? 'veículo' : 'veículos'})\n`;
+    if (n.resumo) p += `Resumo: ${n.resumo.length > 600 ? n.resumo.slice(0, n.resumo.lastIndexOf(' ', 600)) + '...' : n.resumo}\n`; // o texto completo vem abaixo
+    p += `Links: ${n.links.map((l) => `${l.fonte}: ${l.link}`).join(' | ')}\n`;
+    for (const t of textos[k]) p += `\n--- Texto da reportagem (${t.fonte}) ---\n${t.texto}\n`;
+    if (!textos[k].length) p += `(Não consegui ler o texto completo; use o resumo e, se puder, abra os links.)\n`;
+    p += '\n';
+  });
+  p += `=== AGENDA DE AMANHÃ ===\nSenado e Congresso:\n${sen.join('\n') || '- Sem sessão marcada.'}\nCâmara:\n${cam.join('\n') || '- Sem evento principal.'}\n`;
+
+  const pasta = join(SAIDA, ed.hojeYmd);
+  mkdirSync(pasta, { recursive: true });
+  const arq = join(pasta, `pedido-edicao-${ed.numero}.txt`);
+  writeFileSync(arq, p);
+  const lidas = textos.filter((t) => t.length).length;
+  await enviarArquivo(
+    chat,
+    arq,
+    `📨 <b>Pedido da Edição Nº ${ed.numero}</b>\n${lista.length} notícias (${lidas} com texto completo), mercado e agenda.\n\n` +
+      `1. Abra uma conversa nova no Claude, mande este arquivo e escreva: <b>Escreva a edição</b>.\n` +
+      `2. Quando o Claude devolver a edição, mande o arquivo dele aqui.`,
+  );
+  estado.aguardando = 'edicao';
+  salvar();
+  return arq;
+}
+
+// ------------------------------------------------------------ 3. edição do Claude -> revista
+
+function juntarColunas(bruto, ed) {
+  let txt = bruto.replace(/\r/g, '').replace(/^```[a-z]*\n?/gm, '').replace(/^```\s*$/gm, '').trim();
+  const i = txt.indexOf('=== EDIÇÃO ===');
+  if (i < 0) throw new Error('não achei a linha "=== EDIÇÃO ===" no arquivo do Claude');
+  txt = txt.slice(i);
+  // número e data sempre os do robô
+  txt = txt.replace(/^numero:.*$/m, `numero: ${ed.numero}`).replace(/^data:.*$/m, `data: ${ed.data}`);
+  const blocos = estado.colunas
+    .map(
+      (c) =>
+        `=== MATÉRIA ===\nsecao: Coluna\netiqueta: Coluna · ${c.autor}\ntitulo: ${c.titulo}\nlinha_fina: ${c.linhaFina}\nautor: ${c.autor}\nrevisada: sim\nfontes:\n- Coluna de opinião de ${c.autor}\n---\n${c.texto}\n\n`,
+    )
+    .join('');
+  const a = txt.indexOf('=== AGENDA ===');
+  return a >= 0 ? txt.slice(0, a) + blocos + txt.slice(a) : txt + '\n\n' + blocos;
+}
+
+function rodar(arquivo) {
+  return new Promise((ok, falha) => {
+    const p = spawn(process.execPath, ['montar.mjs', arquivo], { cwd: MONTADOR });
+    let out = '';
+    p.stdout.on('data', (d) => (out += d));
+    p.stderr.on('data', (d) => (out += d));
+    p.on('close', (c) => (c === 0 ? ok(out) : falha(new Error(out.slice(-800)))));
+  });
+}
+
+async function montarEdicao(chat) {
+  const ed = proximaEdicao();
+  const pasta = join(SAIDA, ed.hojeYmd);
+  mkdirSync(pasta, { recursive: true });
+  const arq = join(pasta, `edicao-${ed.hojeYmd}.txt`);
+  writeFileSync(arq, juntarColunas(estado.edicaoBruta, ed));
+  await enviar(chat, `🛠️ Montando a revista (fotos, páginas, capa). Leva 1 a 3 minutos...`);
+  const out = await rodar(arq);
+  const pdf = out.match(/PDF pronto.*?: (.*?\.pdf) \((\d+) páginas\)/);
+  if (!pdf) throw new Error('o montador não informou o PDF:\n' + out.slice(-500));
+  const avisos = [...out.matchAll(/^Aviso: (.*)$/gm)].map((m) => `• ${esc(m[1])}`);
+  const ed2 = ed;
+  ed2.registrar();
+  const enviado = await enviarArquivo(
+    chat,
+    pdf[1],
+    `📕 <b>Edição Nº ${ed.numero} pronta</b> (${pdf[2]} páginas, ${estado.colunas.length} ${estado.colunas.length === 1 ? 'coluna' : 'colunas'}).\n` +
+      (avisos.length ? `\nAvisos:\n${avisos.slice(0, 5).join('\n')}\n` : '') +
+      `\nConfira e escolha:`,
+    DEPOIS_PDF,
+  );
+  estado.aguardando = null;
+  estado.ultimoPdf = pdf[1];
+  // na nuvem o PDF some quando a rodada acaba: guarda o número do arquivo no Telegram e o resumo da edição
+  estado.ultimoPdfId = enviado?.document?.file_id || null;
+  estado.ultimoPdfNome = basename(pdf[1], '.pdf');
+  const resumo = pdf[1].replace(/\.pdf$/, '.json');
+  if (existsSync(resumo)) estado.edicaoResumo = JSON.parse(readFileSync(resumo, 'utf8'));
+  salvar();
+  return pdf[1];
+}
+
+// ------------------------------------------------------------ 4. posts do Instagram (prontos para copiar e postar)
+
+async function postsInstagram(chat) {
+  let json = estado.ultimoPdf?.replace(/\.pdf$/, '.json');
+  // na nuvem: o resumo da edição vem do estado guardado (as fotos voltam do cache do GitHub)
+  if ((!json || !existsSync(json)) && estado.edicaoResumo) {
+    json = join(SAIDA, 'ultima-edicao', 'edicao.json');
+    mkdirSync(dirname(json), { recursive: true });
+    writeFileSync(json, JSON.stringify(estado.edicaoResumo));
+  }
+  if (!json || !existsSync(json)) return enviar(chat, 'Ainda não tenho uma revista montada nesta rodada. Monte a edição primeiro.');
+  await enviar(chat, '📱 Preparando o carrossel e os posts do Instagram. Leva uns 30 segundos...');
+  const r = await gerarInstagram(json);
+  // carrossel: álbum + legenda numa mensagem separada (toque e segure para copiar)
+  await enviar(chat, `🎠 <b>CARROSSEL DA EDIÇÃO</b> (${r.carrossel.imagens.length} slides)\nSalve as fotos na ordem e poste juntas. A legenda vem logo abaixo.`);
+  await enviarAlbum(chat, r.carrossel.imagens);
+  await tg('sendMessage', { chat_id: chat, text: r.carrossel.legenda });
+  // posts avulsos: lista com botões; cada botão manda as 8 versões daquela matéria + a legenda
+  estado.edicaoInsta = { ed: r.ed, pasta: r.pasta, posts: r.posts };
+  salvar();
+  const lista = r.posts.map((p, k) => `<b>${k + 1}.</b> ${p.urgente ? '🚨 ' : ''}${esc(p.titulo)}`).join('\n');
+  const nums = r.posts.map((_, k) => ({ text: `📱 ${k + 1}`, callback_data: `ep:${k}` }));
+  const linhas = [];
+  for (let k = 0; k < nums.length; k += 5) linhas.push(nums.slice(k, k + 5));
+  linhas.push([{ text: '🏠 Menu', callback_data: 'menu' }]);
+  await enviar(chat, `🖼️ <b>POSTS AVULSOS</b> (${r.posts.length})\nToque no número: mando as 8 versões daquele post para você escolher, com a legenda pronta.\n\n${lista}`, { inline_keyboard: linhas });
+  return r;
+}
+
+async function receberEdicao(chat, texto) {
+  estado.edicaoBruta = texto;
+  salvar();
+  try {
+    await montarEdicao(chat);
+  } catch (e) {
+    console.error(e);
+    await enviar(chat, `⚠️ Não consegui montar: ${esc(e.message.slice(0, 600))}\nConfira se é o arquivo que o Claude devolveu e mande de novo.`);
+  }
+}
+
+// ------------------------------------------------------------ 5. radar ao longo do dia, com posts prontos
+
+// lista de notícias da rodada + botões "📱 N" (post pronto daquela notícia) e "🎠 Carrossel da rodada".
+// As imagens já ficam prontas na hora da rodada, para o botão responder na hora.
+async function rodadaRadar(chat) {
+  await enviar(chat, '📡 Rodando o radar: as 10 notícias mais importantes de hoje até agora, com os posts do Instagram (leva cerca de 1 minuto)...');
+  // "Radar agora": tudo o que saiu hoje até este momento (de madrugada, as últimas 12 horas)
+  const h = +new Date().toLocaleString('en-US', { timeZone: FUSO, hour: 'numeric', hour12: false });
+  const r = await radarInstagram(h < 6 ? { horas: 12 } : { desde: inicioDoDia() });
+  estado.radar = { id: r.id, titulos: r.noticias.map((m) => m.titulo), posts: r.insta.posts, carrossel: r.insta.carrossel, ed: r.insta.ed, pasta: r.insta.pasta };
+  salvar();
+  const teclado = botoesRadar(r);
+  teclado.inline_keyboard.push([{ text: '🏠 Menu', callback_data: 'menu' }]);
+  await enviar(chat, mensagemRadar(r), teclado);
+  return r;
+}
+// post único: as 8 versões (uma por modelo) num álbum + a legenda pronta. O Matheus escolhe uma.
+async function enviarVariantes(chat, p, ed, pastaBase, k) {
+  await enviar(chat, `🖼️ Montando as 8 versões do post ${k + 1}...`);
+  const imgs = await gerarVariantes(p.materia, ed, join(pastaBase, `versoes-post-${k + 1}`));
+  await enviarAlbum(chat, imgs);
+  await tg('sendMessage', { chat_id: chat, text: `☝️ ${imgs.length} versões do post ${k + 1}${p.urgente ? ' (🚨 URGENTE)' : ''}. Escolha uma, salve e poste com a legenda abaixo.` });
+  // guarda a notícia para o botão "🎬 Gerar os vídeos" (vale para radar do PC, rodada do GitHub e revista)
+  estado.ultimoPost = { materia: p.materia, ed, pasta: pastaBase, k };
+  salvar();
+  await tg('sendMessage', { chat_id: chat, text: p.legenda, reply_markup: botoes([['🎬 Gerar os vídeos desta notícia', 'vp']], [['🏠 Menu', 'menu']]) });
+}
+async function videosDoUltimoPost(chat) {
+  const u = estado.ultimoPost;
+  if (!u?.materia) return enviar(chat, 'Não achei a notícia. Toque de novo no número do post e depois em 🎬.', VOLTAR);
+  return videosDaNoticia(chat, u.materia, u.ed, join(u.pasta, `videos-${u.k + 1}`), u.k);
+}
+async function postDoRadar(chat, k) {
+  const titulo = estado.radar?.titulos?.[k];
+  const p = estado.radar?.posts?.find((x) => x.titulo === titulo);
+  if (!p?.materia) return enviar(chat, 'Esse radar já passou. Toque em 📡 Radar agora para uma rodada nova.', VOLTAR);
+  return enviarVariantes(chat, p, estado.radar.ed, estado.radar.pasta, k);
+}
+// botão de uma rodada feita no GitHub: os dados vêm no arquivo .json da própria mensagem do botão
+async function postDaRodadaRemota(chat, q, k) {
+  const doc = q.message?.document;
+  if (!doc) return enviar(chat, 'Não achei os dados dessa rodada. Toque em 📡 Radar agora.', VOLTAR);
+  const f = await tg('getFile', { file_id: doc.file_id });
+  const dados = await (await fetch(`https://api.telegram.org/file/bot${TOKEN}/${f.file_path}`)).json();
+  const m = dados.materias?.[k];
+  if (!m) return enviar(chat, 'Não achei essa notícia na rodada.', VOLTAR);
+  // baixa a mesma foto que a rodada usou (fica no cache)
+  if (m.foto_url) {
+    const arq = join(process.env.PASTA_FOTOS, 'r-' + createHash('md5').update(m.foto_url).digest('hex').slice(0, 12) + '.jpg');
+    if (!existsSync(arq)) {
+      const r = await fetch(m.foto_url, { headers: { 'User-Agent': 'TheSummitMontador/0.1 (teste local)' }, signal: AbortSignal.timeout(20000) }).catch(() => null);
+      if (r?.ok) writeFileSync(arq, Buffer.from(await r.arrayBuffer()));
+    }
+    if (existsSync(arq)) m.foto_arquivo = arq;
+  }
+  const p = { materia: m, legenda: m.legenda, urgente: m.urgente === 'sim' };
+  return enviarVariantes(chat, p, dados.edicao, join(SAIDA, 'radar', `remoto-${dados.edicao?.radar?.id || 'rodada'}`), k);
+}
+// VÍDEOS de uma notícia (botões 🎬): Plantão e Entenda, cada um com a descrição pronta. Sem IA, ~1 a 2 min.
+async function enviarVideo(chat, mp4, legenda, dur) {
+  if (SECO) return console.log(`[telegram:sendVideo] ${basename(mp4)} · ${legenda}`);
+  const fd = new FormData();
+  fd.append('chat_id', chat);
+  fd.append('caption', legenda.slice(0, 1024));
+  for (const [k, v] of Object.entries({ width: 1080, height: 1920, duration: Math.round(dur), supports_streaming: true })) fd.append(k, String(v));
+  fd.append('reply_markup', JSON.stringify(comMenu()));
+  fd.append('video', new Blob([readFileSync(mp4)]), basename(mp4));
+  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendVideo`, { method: 'POST', body: fd });
+  const j = await r.json();
+  if (!j.ok) throw new Error(`sendVideo: ${j.description}`);
+}
+async function videosDaNoticia(chat, m, ed, pasta, k) {
+  if (!m.foto_arquivo || !existsSync(m.foto_arquivo)) return enviar(chat, 'Essa notícia ficou sem foto, então não dá para fazer o vídeo.', VOLTAR);
+  await enviar(chat, `🎬 Montando os vídeos da notícia ${k + 1} (leva 1 a 2 minutos)...`);
+  const { gerarVideos, pedidosDaNoticia } = await import(pathToFileURL(join(INSTA, 'video.mjs')).href);
+  const pedidos = pedidosDaNoticia(m, k);
+  const feitos = await gerarVideos(pedidos, ed, pasta);
+  for (const p of pedidos) {
+    const v = feitos.find((x) => x.nome === p.nome);
+    await enviarVideo(chat, v.mp4, `🎬 ${v.tipo === 'plantao' ? 'PLANTÃO (10 s)' : 'ENTENDA (18 s)'} · notícia ${k + 1}. A descrição vem logo abaixo.`, v.dur);
+    await tg('sendMessage', { chat_id: chat, text: v.legenda, ...(p === pedidos.at(-1) ? { reply_markup: VOLTAR } : {}) });
+  }
+}
+async function videosDoRadar(chat, k) {
+  const titulo = estado.radar?.titulos?.[k];
+  const p = estado.radar?.posts?.find((x) => x.titulo === titulo);
+  if (!p?.materia) return enviar(chat, 'Esse radar já passou. Toque em 📡 Radar agora para uma rodada nova.', VOLTAR);
+  return videosDaNoticia(chat, p.materia, estado.radar.ed, join(estado.radar.pasta, `videos-${k + 1}`), k);
+}
+async function videosDaRodadaRemota(chat, q, k) {
+  const doc = q.message?.document;
+  if (!doc) return enviar(chat, 'Não achei os dados dessa rodada. Toque em 📡 Radar agora.', VOLTAR);
+  const f = await tg('getFile', { file_id: doc.file_id });
+  const dados = await (await fetch(`https://api.telegram.org/file/bot${TOKEN}/${f.file_path}`)).json();
+  const m = dados.materias?.[k];
+  if (!m) return enviar(chat, 'Não achei essa notícia na rodada.', VOLTAR);
+  if (m.foto_url) {
+    const arq = join(process.env.PASTA_FOTOS, 'r-' + createHash('md5').update(m.foto_url).digest('hex').slice(0, 12) + '.jpg');
+    if (!existsSync(arq)) {
+      const r = await fetch(m.foto_url, { headers: { 'User-Agent': 'TheSummitMontador/0.1 (teste local)' }, signal: AbortSignal.timeout(20000) }).catch(() => null);
+      if (r?.ok) writeFileSync(arq, Buffer.from(await r.arrayBuffer()));
+    }
+    if (existsSync(arq)) m.foto_arquivo = arq;
+  }
+  return videosDaNoticia(chat, m, dados.edicao, join(SAIDA, 'radar', `remoto-${dados.edicao?.radar?.id || 'rodada'}`, `videos-${k + 1}`), k);
+}
+async function postDaEdicao(chat, k) {
+  const e = estado.edicaoInsta;
+  const p = e?.posts?.[k];
+  if (!p?.materia) return enviar(chat, 'Não achei esse post. Toque em 📱 Posts da última revista de novo.', VOLTAR);
+  return enviarVariantes(chat, p, e.ed, e.pasta, k);
+}
+async function carrosselDoRadar(chat) {
+  const c = estado.radar?.carrossel;
+  if (!c) return enviar(chat, 'Esse radar já passou. Toque em 📡 Radar agora para uma rodada nova.');
+  await enviar(chat, `🎠 <b>CARROSSEL DA RODADA</b> (${c.imagens.length} slides). Salve na ordem e poste juntas; a legenda vem abaixo.`);
+  await enviarAlbum(chat, c.imagens);
+  await tg('sendMessage', { chat_id: chat, text: c.legenda, reply_markup: VOLTAR });
+}
+// rodadas automáticas enquanto o robô está ligado (no teste, ele roda no computador)
+const rodadasFeitas = new Set();
+async function conferirAgenda() {
+  const agora = new Date();
+  const h = +agora.toLocaleString('en-US', { timeZone: FUSO, hour: 'numeric', hour12: false });
+  const chave = `${new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(agora)}-${h}`;
+  if (!HORAS_RADAR.includes(h) || rodadasFeitas.has(chave)) return;
+  rodadasFeitas.add(chave);
+  for (const c of CHATS) await rodadaRadar(c).catch((e) => console.log(`Radar: ${e.message}`));
+}
+
+// ------------------------------------------------------------ mensagens e botões
+
+let bufferEdicao = null;
+let timerEdicao = null;
+
+async function aoTexto(msg) {
+  const chat = msg.chat.id;
+  const texto = (msg.text || '').trim();
+  if (/^\/(start|ajuda)/.test(texto)) return boasVindas(chat);
+  // chamar o robô a qualquer momento: /menu, "menu", "robô", "oi"... (quando ele não está esperando um texto)
+  if (/^\/menu/.test(texto) || (!estado.aguardando && bufferEdicao === null && /^(menu|rob[ôo]|bot|oi+|ol[áa]|e a[íi]|eai|bom dia|boa tarde|boa noite|voltar|in[íi]cio)(\b|$)/i.test(texto))) return menu(chat);
+  if (/^\/selecao/.test(texto)) return selecao(chat);
+  if (/^\/pedido/.test(texto)) return gerarPedido(chat);
+  if (/^\/radar/.test(texto)) return rodadaRadar(chat);
+
+  // edição colada como texto (o Telegram corta em pedaços de 4.096 caracteres): junta os pedaços
+  if (texto.startsWith('=== EDIÇÃO ===') || bufferEdicao !== null) {
+    bufferEdicao = (bufferEdicao ? bufferEdicao + '\n' : '') + texto;
+    clearTimeout(timerEdicao);
+    timerEdicao = setTimeout(async () => {
+      const t = bufferEdicao;
+      bufferEdicao = null;
+      if (!t.includes('=== AGENDA ===')) return enviar(chat, 'Recebi a edição, mas parece incompleta (falta o bloco "=== AGENDA ==="). Cole o resto ou mande como arquivo.');
+      await receberEdicao(chat, t);
+    }, 8000);
+    return;
+  }
+
+  const ag = estado.aguardando;
+  if (ag === 'link') {
+    const url = texto.match(/https?:\/\/\S+/)?.[0];
+    if (!url) return enviar(chat, 'Mande o link da notícia (começando com http).');
+    let titulo = url;
+    try {
+      const html = await baixar(url);
+      titulo = limpar(html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)/i)?.[1] || html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || url);
+    } catch {}
+    const n = { id: estado.noticias.length + 1, titulo, resumo: '', fontes: [new URL(url).hostname.replace(/^www\./, '')], links: [{ fonte: new URL(url).hostname.replace(/^www\./, ''), link: url }], entra: true };
+    n.editoria = editoriaDoItem({ titulo, resumo: '', tipo: 'nacional', editoriaFeed: 'geral' });
+    estado.noticias.push(n);
+    estado.aguardando = null;
+    salvar();
+    return enviar(chat, `✅ Adicionada em ${NOME_ED[n.editoria]}: <b>${esc(titulo)}</b>`, CONTROLE);
+  }
+  if (ag === 'obs') {
+    estado.obs.push(texto);
+    estado.aguardando = null;
+    salvar();
+    return enviar(chat, `📝 Observação anotada. Vai junto no pedido.`, CONTROLE);
+  }
+  if (ag === 'coluna-autor') {
+    estado.colunaAutor = texto.replace(/^(por|de)\s+/i, '').trim();
+    estado.colunaPartes = [];
+    estado.aguardando = 'coluna-texto';
+    salvar();
+    return enviar(chat, `Agora cole a coluna de <b>${esc(estado.colunaAutor)}</b>.\n<b>A primeira linha é o título.</b> Se o Telegram dividir em várias mensagens, cole todas e depois toque em Terminei.`, botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]));
+  }
+  if (ag === 'coluna-texto') {
+    estado.colunaPartes.push(texto);
+    salvar();
+    return enviar(chat, `Recebi ${estado.colunaPartes.length} ${estado.colunaPartes.length === 1 ? 'parte' : 'partes'}. Tem mais? Cole. Se acabou, toque em Terminei.`, botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]));
+  }
+}
+
+async function aoArquivo(msg) {
+  const chat = msg.chat.id;
+  const doc = msg.document;
+  if (!/\.(txt|md)$/i.test(doc.file_name || '')) return enviar(chat, 'Mande o arquivo de texto (.txt ou .md) que o Claude devolveu.');
+  const f = await tg('getFile', { file_id: doc.file_id });
+  const r = await fetch(`https://api.telegram.org/file/bot${TOKEN}/${f.file_path}`);
+  await receberEdicao(chat, new TextDecoder('utf-8').decode(await r.arrayBuffer()));
+}
+
+async function aoBotao(q) {
+  const chat = q.message.chat.id;
+  const d = q.data;
+  await tg('answerCallbackQuery', { callback_query_id: q.id }).catch(() => {});
+  if (d.startsWith('t:')) {
+    const n = estado.noticias.find((x) => x.id === +d.slice(2));
+    if (!n) return;
+    n.entra = !n.entra;
+    salvar();
+    return tg('editMessageText', { chat_id: chat, message_id: q.message.message_id, text: textoEditoria(n.editoria), parse_mode: 'HTML', reply_markup: tecladoEditoria(n.editoria) }).catch(() => {});
+  }
+  if (d === 'sel') return selecao(chat);
+  if (d === 'addn') return (estado.aguardando = 'link'), salvar(), enviar(chat, 'Mande o <b>link</b> da notícia que você quer incluir.');
+  if (d === 'obs') return (estado.aguardando = 'obs'), salvar(), enviar(chat, 'Escreva a observação para o Claude (ex.: "dar destaque ao Senado na capa").');
+  if (d === 'addc') return (estado.aguardando = 'coluna-autor'), salvar(), enviar(chat, '✍️ De quem é a coluna? Escreva o <b>nome do colunista</b>.');
+  if (d === 'colx') return (estado.aguardando = null), salvar(), enviar(chat, 'Coluna cancelada.');
+  if (d === 'colok') {
+    const texto = (estado.colunaPartes || []).join('\n').trim();
+    if (!texto) return enviar(chat, 'Ainda não recebi o texto da coluna. Cole e depois toque em Terminei.');
+    const [titulo, ...resto] = texto.split('\n');
+    const corpo = resto.join('\n').trim().replace(/[—–]/g, ',');
+    if (!corpo) return enviar(chat, 'Recebi só o título. Cole também o texto da coluna (a primeira linha é o título, o resto é o texto) e toque em Terminei.', botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]));
+    const primeira = (corpo.match(/^[^\n]*?[.!?](\s|$)/) || [corpo.slice(0, 160)])[0].trim();
+    estado.colunas = estado.colunas.filter((c) => !(c.autor === estado.colunaAutor && c.titulo === titulo.trim()));
+    estado.colunas.push({ autor: estado.colunaAutor, titulo: titulo.trim().replace(/^#+\s*/, ''), linhaFina: '', texto: corpo.replace(/\n{2,}/g, '\n\n').replace(/(?<!\n)\n(?!\n)/g, '\n\n') });
+    estado.aguardando = estado.edicaoBruta ? null : null;
+    salvar();
+    const palavras = corpo.split(/\s+/).length;
+    await enviar(chat, `✅ Coluna de <b>${esc(estado.colunaAutor)}</b> guardada: “${esc(titulo.trim())}” (${palavras} palavras).`);
+    // se a revista já foi montada nesta rodada, remonta com a coluna nova (sem passar pelo Claude de novo)
+    if (estado.edicaoBruta && estado.noticias.length) return receberEdicao(chat, estado.edicaoBruta);
+    return enviar(chat, resumoControle(), CONTROLE);
+  }
+  if (d === 'ped') return gerarPedido(chat);
+  if (d === 'menu') return menu(chat);
+  if (d === 'pdf') {
+    if (estado.ultimoPdfId) return tg('sendDocument', { chat_id: chat, document: estado.ultimoPdfId, caption: `📕 ${esc(estado.ultimoPdfNome || 'Última revista')}`, parse_mode: 'HTML', reply_markup: DEPOIS_PDF });
+    if (!estado.ultimoPdf || !existsSync(estado.ultimoPdf)) return enviar(chat, 'Ainda não montei nenhuma revista nesta rodada.', VOLTAR);
+    return enviarArquivo(chat, estado.ultimoPdf, `📕 ${esc(basename(estado.ultimoPdf, '.pdf'))}`, DEPOIS_PDF);
+  }
+  // edição colada em várias mensagens (a Cloudflare juntou os pedaços): monta a revista
+  if (d === 'edok') {
+    const texto = (estado.edicaoPartes || []).join('\n');
+    estado.edicaoPartes = [];
+    if (!texto.includes('=== EDIÇÃO ===')) return enviar(chat, 'Não achei a edição no que foi colado. Mande o arquivo que o Claude devolveu.', VOLTAR);
+    return receberEdicao(chat, texto);
+  }
+  // coluna nova depois da revista pronta: monta de novo, sem passar pelo Claude
+  if (d === 'remontar') return estado.edicaoBruta ? receberEdicao(chat, estado.edicaoBruta) : enviar(chat, 'Ainda não tenho a edição do Claude para montar.', VOLTAR);
+  if (d === 'insta') return postsInstagram(chat);
+  if (d === 'radar') return rodadaRadar(chat);
+  if (d.startsWith('rp:')) return postDoRadar(chat, +d.slice(3));
+  if (d.startsWith('ep:')) return postDaEdicao(chat, +d.slice(3));
+  if (d.startsWith('rq:')) return postDaRodadaRemota(chat, q, +d.slice(3));
+  if (d === 'vp') return videosDoUltimoPost(chat).catch((e) => enviar(chat, `⚠️ Não consegui fazer o vídeo: ${esc(e.message.slice(0, 300))}`, VOLTAR));
+  if (d.startsWith('lv:')) return videosDoRadar(chat, +d.slice(3)).catch((e) => enviar(chat, `⚠️ Não consegui fazer o vídeo: ${esc(e.message.slice(0, 300))}`, VOLTAR));
+  if (d.startsWith('rv:')) return videosDaRodadaRemota(chat, q, +d.slice(3)).catch((e) => enviar(chat, `⚠️ Não consegui fazer o vídeo: ${esc(e.message.slice(0, 300))}`, VOLTAR));
+  if (d === 'rc') return carrosselDoRadar(chat);
+  if (d === 'pub')
+    return enviar(chat, '🌐 <b>Teste:</b> nesta versão o robô ainda não sobe no site.\nNa versão final, aqui as matérias e as colunas entram no site e o robô responde "Publicado ✅" com o link.');
+  if (d === 'cor')
+    return enviar(chat, '✏️ Peça a correção ao Claude, no mesmo chat da edição (ex.: "na matéria do Senado, troque o título para..."), e mande aqui o arquivo novo. A revista é montada de novo.\nPara trocar ou incluir coluna, use ✍️ Adicionar coluna.');
+}
+
+async function boasVindas(chat) {
+  return enviar(
+    chat,
+    `🤖 <b>Robô da edição · versão de teste</b>\n\n` +
+      `Às 21h (no teste, quando você tocar o botão) eu mando as notícias mais importantes do dia para você escolher. ` +
+      `Você cola as colunas, gera o pedido, encaminha ao Claude e me manda a edição de volta. Eu monto a revista.\n` +
+      `Às 8h, 13h e 20h mando o radar com os posts do Instagram prontos.\n\n` +
+      `Para me chamar a qualquer hora, escreva <b>menu</b> (ou /menu).`,
+    MENU,
+  );
+}
+
+// ------------------------------------------------------------ laço principal
+
+// quem é membro do grupo pode falar com o robô no privado (guardado por 1 hora)
+const membros = new Map();
+async function membroDoGrupo(id) {
+  if (!id) return false;
+  const c = membros.get(id);
+  if (c && Date.now() - c.t < 3600e3) return c.ok;
+  const r = await tg('getChatMember', { chat_id: CHATS[0], user_id: id }).catch(() => null);
+  const ok = !!r && ['creator', 'administrator', 'member', 'restricted'].includes(r.status);
+  membros.set(id, { ok, t: Date.now() });
+  return ok;
+}
+
+async function principal() {
+  if (!TOKEN) {
+    console.log('Falta o token. Crie o arquivo testes/robo/.env com a linha TELEGRAM_TOKEN=... (o token do @BotFather).');
+    process.exit(1);
+  }
+  const eu = await tg('getMe');
+  // lista de comandos que aparece ao digitar "/" no Telegram
+  await tg('setMyCommands', {
+    commands: [
+      { command: 'menu', description: 'Abrir o menu' },
+      { command: 'radar', description: 'Radar agora, com posts do Instagram' },
+      { command: 'selecao', description: 'Seleção do dia para a edição' },
+      { command: 'pedido', description: 'Gerar o pedido para o Claude' },
+    ],
+  }).catch(() => {});
+  console.log(`Robô @${eu.username} ligado. Conversas aceitas: ${CHATS.join(', ')}. Ctrl+C para desligar.`);
+  for (const c of CHATS) await boasVindas(c).catch((e) => console.log(`Não consegui escrever em ${c}: ${e.message}`));
+  // --radar: já faz uma rodada do radar com posts ao ligar (para testar os botões)
+  if (process.argv.includes('--radar')) for (const c of CHATS) await rodadaRadar(c).catch((e) => console.log(`Radar: ${e.message}`));
+  let offset = 0;
+  for (;;) {
+    await conferirAgenda(); // 8h, 13h e 20h: rodada do radar com posts
+    let ups = [];
+    try {
+      ups = await tg('getUpdates', { offset, timeout: 30, allowed_updates: ['message', 'callback_query'] });
+    } catch (e) {
+      console.log('Telegram:', e.message);
+      await new Promise((r) => setTimeout(r, 5000));
+      continue;
+    }
+    for (const u of ups) {
+      offset = u.update_id + 1;
+      const chat = String(u.message?.chat.id ?? u.callback_query?.message.chat.id);
+      // no privado: só quem é membro do grupo do robô
+      const deQuem = u.message?.from?.id ?? u.callback_query?.from?.id;
+      const privado = (u.message?.chat.type ?? u.callback_query?.message.chat.type) === 'private';
+      if (!CHATS.includes(chat) && privado && (await membroDoGrupo(deQuem))) {
+        // responde normalmente no privado
+      } else if (!CHATS.includes(chat)) {
+        console.log(`Ignorei mensagem da conversa ${chat} (não está em TELEGRAM_CHAT_ID).`);
+        continue;
+      }
+      try {
+        if (u.callback_query) await aoBotao(u.callback_query);
+        else if (u.message?.document) await aoArquivo(u.message);
+        else if (u.message?.text) await aoTexto(u.message);
+      } catch (e) {
+        console.error(e);
+        await enviar(chat, `⚠️ Erro: ${esc(e.message.slice(0, 300))}`).catch(() => {});
+      }
+    }
+  }
+}
+
+// teste sem Telegram: seleção real + pedido real + monta a edição de exemplo de 17/11 com uma coluna colada
+async function testeSeco() {
+  const chat = 'seco';
+  await selecao(chat);
+  estado.noticias.forEach((n, i) => (n.entra = i % 5 !== 4)); // simula o Matheus tirando algumas
+  estado.colunas = [
+    {
+      autor: 'Henrique Neves',
+      titulo: 'Coluna de teste do robô',
+      linhaFina: 'Texto curto só para conferir como a coluna colada no Telegram entra na revista.',
+      texto: 'Texto curto só para conferir como a coluna colada no Telegram entra na revista.\n\nNa versão real, aqui vem a coluna inteira que o colunista mandou ao Matheus pelo WhatsApp e que ele colou no robô. O texto entra do jeito que o autor escreveu, sem passar pelo Claude.',
+    },
+  ];
+  const pedido = await gerarPedido(chat);
+  console.log(`\nPedido salvo em ${pedido}`);
+  const exemplo = readFileSync(join(MONTADOR, 'exemplo', 'edicao-2026-11-17.txt'), 'utf8').replace(/^foto:.*\n/gm, ''); // sem as fotos do site: testa a foto automática
+  const pdf = await (async () => {
+    estado.edicaoBruta = exemplo;
+    return montarEdicao(chat);
+  })();
+  console.log(`\nPDF de teste: ${pdf}`);
+  const insta = await postsInstagram(chat);
+  console.log(`\nInstagram de teste: ${insta.pasta}`);
+  writeFileSync(join(SAIDA, 'numero.json'), JSON.stringify({ ultimo: 7, data: '17/11/2026' })); // o teste não gasta número
+  estado = novoEstado(); // o teste não deixa nada guardado para o robô de verdade
+  salvar();
+}
+
+// NA NUVEM: trata UMA mensagem ou toque (que a Cloudflare mandou ao GitHub na variável UPDATE) e termina
+async function umaAtualizacao() {
+  const u = JSON.parse(process.env.UPDATE || '{}');
+  const chat = String(u.message?.chat?.id ?? u.callback_query?.message?.chat?.id ?? CHATS[0]);
+  await carregarNuvem();
+  try {
+    if (u.callback_query) await aoBotao(u.callback_query);
+    else if (u.message?.document) await aoArquivo(u.message);
+    else if (u.message?.text) await aoTexto(u.message);
+  } catch (e) {
+    console.error(e);
+    await enviar(chat, `⚠️ Erro: ${esc(e.message.slice(0, 300))}`, VOLTAR).catch(() => {});
+  }
+  await salvarNuvem();
+}
+
+if (SECO) await testeSeco();
+else if (NUVEM) await umaAtualizacao();
+else await principal();

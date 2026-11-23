@@ -1,0 +1,11 @@
+{
+  "name": "the-summit-bot",
+  "private": true,
+  "type": "module",
+  "description": "Robô do Telegram e montador da revista. Roda no GitHub (workflow robo.yml), chamado pela Cloudflare (functions/api/telegram.js). Instalar: cd bot && npm install",
+  "dependencies": {
+    "hyphen": "1.14.1",
+    "pdfjs-dist": "6.5.438",
+    "qrcode": "1.5.4"
+  }
+}

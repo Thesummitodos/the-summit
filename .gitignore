@@ -9,3 +9,9 @@ radar/estado.json
 
 radar/insta/saida/
 radar/insta/cache-fotos/
+
+# robô e montador da revista: arquivos gerados e fotos baixadas
+bot/robo/saida/
+bot/montador/saida/
+bot/montador/fotos-extras/
+bot/robo/.env
