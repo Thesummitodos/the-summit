@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Foto from '../../components/Foto.astro';
 import Reel from '../../components/Reel.astro';
 import Card from '../../components/Card.astro';
-import { getMaterias, ED, url, tempoLeitura, fmtDataHora, autorSlug, type Materia } from '../../lib/site';
+import { getMaterias, ED, url, tempoLeitura, fmtDataHora, autorSlug, fotoDe, type Materia } from '../../lib/site';
 
 export async function getStaticPaths() {
   const ms = await getMaterias();
@@ -15,6 +15,7 @@ const { m, todas } = Astro.props;
 const { Content } = await render(m);
 const d = m.data;
 const e = ED[d.editoria];
+const foto = fotoDe(m); // null = matéria sem foto: abre direto no texto, sem buraco
 const lista = todas.filter((x) => x.data.editoria === d.editoria);
 const i = lista.findIndex((x) => x.id === m.id);
 const pv = lista.length > 1 ? lista[(i + 1) % lista.length] : null; // mais antiga
@@ -31,10 +32,10 @@ const ld = {
   datePublished: d.data_publicacao.toISOString(), author: aSlug ? { '@type': 'Person', name: d.autor, url: new URL(aUrl, Astro.site).href } : { '@type': 'Organization', name: d.autor === 'Redação The Summit' ? 'The Summit' : d.autor, url: 'https://thesummitbrasil.com.br/' },
   dateModified: d.data_publicacao.toISOString(), inLanguage: 'pt-BR', articleSection: e.nome,
   publisher: { '@id': 'https://thesummitbrasil.com.br/#organizacao' }, mainEntityOfPage: pageUrl,
-  ...(d.imagem?.arquivo ? { image: [new URL(d.imagem.arquivo, Astro.site).href] } : {}),
+  ...(foto ? { image: [new URL(foto.arquivo, Astro.site).href] } : {}),
 };
 ---
-<Base title={d.titulo} description={d.linha_fina} type="article" image={d.imagem?.arquivo || undefined} active={d.editoria}>
+<Base title={d.titulo} description={d.linha_fina} type="article" image={foto?.arquivo || undefined} active={d.editoria}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <meta slot="head" property="article:published_time" content={d.data_publicacao.toISOString()} />
   <div class="pagev">
@@ -45,8 +46,8 @@ const ld = {
       <p class="fina">{d.linha_fina}</p>
       <div class="by"><span>Por {aUrl ? <a href={aUrl} rel="author" style="text-decoration:underline;text-underline-offset:3px">{d.autor}</a> : d.autor}</span><span>·</span><time datetime={d.data_publicacao.toISOString()}>{fmtDataHora(d.data_publicacao)}</time><span>·</span><span>{tempoLeitura(m)} min de leitura</span></div>
       <div class="tools"><a href={wa} target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" id="cpl">Copiar link</button><button type="button" id="fm" aria-label="Diminuir fonte">A−</button><button type="button" id="fp" aria-label="Aumentar fonte">A+</button></div>
-      <div class="hero">{d.video ? <Reel src={d.video} cap={d.legenda_video || ''} /> : <Foto m={m} cls="r169" eager />}</div>
-      <div class="credito" style="margin-top:6px">{d.video ? (d.legenda_video || 'Vídeo') : (d.imagem?.arquivo ? d.imagem.credito : 'Foto a enviar')}</div>
+      {(d.video || foto) && <div class="hero">{d.video ? <Reel src={d.video} cap={d.legenda_video || ''} /> : <Foto m={m} cls="r169" eager />}</div>}
+      {(d.video || foto?.credito) && <div class="credito" style="margin-top:6px">{d.video ? (d.legenda_video || 'Vídeo') : foto?.credito}</div>}
       <div class="abody" id="abody">
         <Content />
         {(d.numeros?.length || 0) > 0 && <div class="numbox">{d.numeros!.map((n) => <div><b>{n.valor}</b><span>{n.legenda}</span></div>)}</div>}

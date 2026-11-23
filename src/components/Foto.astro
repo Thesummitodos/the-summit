@@ -1,13 +1,13 @@
 ---
-import type { Materia } from '../lib/site';
+import { fotoDe, type Materia } from '../lib/site';
 interface Props { m: Materia; cls?: string; eager?: boolean; credito?: boolean }
 const { m, cls = 'r43', eager = false, credito = false } = Astro.props;
-const img = m.data.imagem;
-const arq = img?.arquivo || '';
+// sem foto (ou foto que não chegou ao site): painel da revista com a editoria, nunca um buraco "Foto a enviar"
+const f = fotoDe(m);
 ---
-{arq ? (
-  <div class={`foto ${cls}`}><img src={arq} alt={img?.alt || m.data.titulo} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+{f ? (
+  <div class={`foto ${cls}`}><img src={f.arquivo} alt={f.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
 ) : (
-  <div class={`foto ${cls} vazia`} role="img" aria-label="Foto a enviar"><span>Foto a enviar</span></div>
+  <div class={`foto ${cls} semfoto`} role="img" aria-label={m.data.titulo}><b>THE SUMMIT</b><i>{m.data.tag}</i></div>
 )}
-{credito && arq && <div class="credito">{img?.credito}</div>}
+{credito && f?.credito && <div class="credito">{f.credito}</div>}

@@ -4,6 +4,8 @@
   "type": "module",
   "description": "Posts e vídeos do radar. Instalar: cd radar/insta && npm install (no GitHub com --omit=optional, que usa o ffmpeg do sistema).",
   "dependencies": {
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0",
     "puppeteer-core": "23.11.1"
   },
   "optionalDependencies": {

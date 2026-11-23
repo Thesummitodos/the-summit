@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { existsSync } from 'node:fs';
 
 export type Materia = CollectionEntry<'materias'>;
 export type Edicao = CollectionEntry<'edicoes'> & { numeroCalc: number };
@@ -48,7 +49,24 @@ export function tempoLeitura(m: Materia) {
 }
 
 export const url = (m: Materia) => `/materia/${m.id}`;
-export const temFoto = (m: Materia) => !!m.data.imagem?.arquivo;
+
+/** Retrato do autor em public/uploads/autores/nome-do-autor.jpg (ou '' se não houver). */
+export const slugNome = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export function fotoAutor(nome?: string | null) {
+  if (!nome) return '';
+  const s = slugNome(nome);
+  for (const x of ['jpg', 'jpeg', 'png', 'webp']) if (existsSync(`public/uploads/autores/${s}.${x}`)) return `/uploads/autores/${s}.${x}`;
+  return '';
+}
+/** Foto da matéria. Coluna sem foto usa o retrato do colunista. Nunca aponta para arquivo que não existe. */
+export function fotoDe(m: Materia): { arquivo: string; credito: string; alt: string } | null {
+  const img = m.data.imagem;
+  const arq = img?.arquivo || '';
+  if (arq && (!arq.startsWith('/') || existsSync(`public${decodeURI(arq)}`))) return { arquivo: arq, credito: img?.credito && !/a enviar|a definir/i.test(img.credito) ? img.credito : '', alt: img?.alt || m.data.titulo };
+  const retrato = m.data.editoria === 'colunas' ? fotoAutor(m.data.autor) : '';
+  return retrato ? { arquivo: retrato, credito: '', alt: m.data.autor || '' } : null;
+}
+export const temFoto = (m: Materia) => !!fotoDe(m);
 
 /** Todas as matérias publicadas, mais recentes primeiro. */
 export async function getMaterias(): Promise<Materia[]> {

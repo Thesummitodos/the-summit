@@ -191,7 +191,8 @@ export async function noticias(janela = { desde, ate: agora.getTime() }) {
   for (const g of grupos) {
     g.fontes = [...new Set(g.itens.map((i) => i.fonte))];
     g.primeiro = g.itens[0];
-    g.principal = g.itens.find((i) => i.tipo === 'primaria') || g.itens.find((i) => i.tipo === 'nacional' && i.resumo) || g.primeiro;
+    // principal em português sempre que algum veículo brasileiro deu; só estrangeiro = traduzir depois (traduzir.mjs)
+    g.principal = g.itens.find((i) => i.tipo === 'primaria') || g.itens.find((i) => i.tipo === 'nacional' && i.resumo) || g.itens.find((i) => i.tipo !== 'internacional') || g.primeiro;
     const votos = {};
     for (const i of g.itens) votos[i.editoria] = (votos[i.editoria] || 0) + 1;
     g.editoria = Object.entries(votos).sort((a, b) => b[1] - a[1])[0][0];

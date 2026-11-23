@@ -1,16 +1,27 @@
-// FOTOS EXTRAS (versão de TESTE): fotos do assunto para preencher o espaço em branco no fim das matérias.
+// FOTOS DO ASSUNTO (sem IA): escolhe a foto principal e as fotos extras de cada matéria no Wikimedia Commons
+// (só licenças livres: CC0, domínio público, CC BY, CC BY-SA), usando o campo `busca_foto` (termos separados por "|").
+// Usado pela revista (montador) e pelos posts/vídeos do radar.
 //
-// Busca no Wikimedia Commons (só licenças livres: CC0, domínio público, CC BY, CC BY-SA) usando o campo
-// `busca_foto` da matéria (um ou mais termos separados por "|"). Baixa até 6 candidatas por matéria
-// e guarda tudo em fotos-extras/ (cache.json + arquivos), para não baixar de novo a cada montagem.
-// Na versão final, a ideia é somar bancos oficiais (Agência Brasil, Senado, STF etc.).
+// Regras (pedido do Henrique, 23/11):
+//  1. FOTO CERTA: a foto precisa ter no nome ou na descrição as palavras do termo buscado (o Commons devolve
+//     muita coisa solta), e os termos são ordenados pelo que aparece na manchete e na descrição da foto
+//     pedida: "Galípolo critica..." pega o retrato do Galípolo antes do prédio do Banco Central.
+//     Termo que não tem nada a ver com a matéria não vira foto principal. Sem foto certa = sem foto.
+//  2. SEM REPETIDA na edição: uma foto só aparece uma vez, e fotos da mesma série ("Plenário 01" e
+//     "Plenário 02", ou a mesma foto "cropped") contam como repetidas.
+//  3. SEM PARECIDA: cada foto tem uma impressão digital visual (dHash); a mesma imagem em outra resolução
+//     ou quase igual é descartada.
+//
+// Guarda tudo na pasta dada (cache.json com as buscas, hashes.json com as impressões digitais, e os JPGs).
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import jpeg from 'jpeg-js';
+import { PNG } from 'pngjs';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
-const UA = { 'User-Agent': 'TheSummitMontador/0.1 (teste local)' };
+const UA = { 'User-Agent': 'TheSummitMontador/0.2 (thesummitbrasil.com.br)' };
 const LICENCA_OK = /^(cc0|public domain|pd|cc by(-sa)? [\d.]+)/i;
 const POR_MATERIA = 6;
 
@@ -36,11 +47,12 @@ async function pedir(url, tentativas = 5) {
 }
 
 const limparHTML = (s = '') => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/\s+/g, ' ').trim();
+const norm = (s = '') => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
 async function buscar(termo) {
   const q = new URLSearchParams({
-    action: 'query', format: 'json', generator: 'search', gsrsearch: `${termo} filetype:bitmap`, gsrnamespace: '6', gsrlimit: '12',
-    prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1280', iiextmetadatafilter: 'Artist|LicenseShortName|ObjectName',
+    action: 'query', format: 'json', generator: 'search', gsrsearch: `${termo} filetype:bitmap`, gsrnamespace: '6', gsrlimit: '20',
+    prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '1280', iiextmetadatafilter: 'Artist|LicenseShortName|ObjectName|ImageDescription',
   });
   const r = await pedir(`${API}?${q}`);
   if (!r.ok) throw new Error(`Commons respondeu ${r.status}`);
@@ -59,58 +71,235 @@ async function buscar(termo) {
         licenca: limparHTML(md.LicenseShortName?.value),
         autor: limparHTML(md.Artist?.value).slice(0, 45),
         desc: limparHTML(md.ObjectName?.value) || p.title.replace(/^File:/, '').replace(/\.\w+$/, ''),
+        descLonga: limparHTML(md.ImageDescription?.value).slice(0, 400),
       };
     })
     .filter((f) => f.url && /jpe?g|png/.test(f.mime) && /\.(jpe?g|png)$/i.test(f.url))
     .filter((f) => LICENCA_OK.test(f.licenca) && !/\b(nc|nd)\b/i.test(f.licenca))
-    .filter((f) => f.w >= 800 && f.h / f.w > 0.45 && f.h / f.w < 1.6); // nem tira panorâmica nem muito comprida
+    .filter((f) => f.w >= 800 && f.h / f.w > 0.45 && f.h / f.w < 1.6) // nem tira panorâmica nem muito comprida
+    .filter((f) => !/\b(logo|map|mapa|flag|bandeira|coat of arms|brasão|diagram|chart|gr[aá]fico|screenshot|seal|selo)\b/i.test(f.titulo));
 }
 
-// devolve { índice da matéria: [{ arq, w, h, legenda }] }
-export async function buscarFotosExtras(materias, pasta) {
+// ------------------------------------------------------------ 1. foto certa
+
+const GENERICAS = new Set(['of', 'the', 'and', 'in', 'at', 'de', 'da', 'do', 'dos', 'das', 'e', 'em', 'no', 'na', 'a', 'o', 'brazil', 'brasil', 'brazilian', 'brasileiro', 'brasileira', 'federal', 'national', 'nacional', 'city', 'cidade', 'photo', 'foto', 'file']);
+const palavrasDe = (s) => norm(s).split(/[^a-z0-9]+/).filter((w) => (w.length >= 3 || /\d/.test(w)) && !GENERICAS.has(w));
+// termo em inglês (como o Commons chama) <-> palavra em português (como a matéria fala)
+const SINONIMOS = {
+  senate: ['senado', 'senador', 'senadores'], chamber: ['camara'], deputies: ['deputados', 'deputado', 'camara'], supreme: ['supremo', 'stf'],
+  court: ['tribunal', 'corte', 'stf', 'stj', 'tse'], central: ['central'], bank: ['banco'], congress: ['congresso'], stock: ['bolsa', 'ibovespa', 'acoes'],
+  exchange: ['bolsa', 'cambio', 'dolar'], pope: ['papa', 'leao', 'pontifice'], leo: ['leao'], swiss: ['suica'], guard: ['guarda'], vatican: ['vaticano', 'papa'], white: ['branca'], house: ['casa', 'camara'],
+  headquarters: ['sede'], palace: ['palacio'], president: ['presidente'], minister: ['ministro', 'ministra'], ministry: ['ministerio'], city: ['prefeitura'],
+  hall: ['prefeitura', 'plenario'], plenary: ['plenario'], electoral: ['eleitoral', 'tse'], justice: ['justica'], finance: ['fazenda'], treasury: ['tesouro', 'fazenda'],
+};
+// o inverso (português -> inglês), para o termo em português achar foto com nome em inglês
+const REVERSO = {};
+for (const [en, pts] of Object.entries(SINONIMOS)) for (const pt of pts) (REVERSO[pt] ||= []).push(en);
+const variantes = (w) => [w, ...(SINONIMOS[w] || []), ...(REVERSO[w] || [])];
+const naMateria = (w, texto) => texto.includes(w) || (SINONIMOS[w] || []).some((s) => texto.includes(s));
+// nota do termo para esta matéria: palavras do termo que aparecem na manchete (3), na descrição da foto pedida (2)
+// ou no resumo (1). Nome de pessoa que está na manchete ganha um extra.
+// nome de lugar sozinho não é assunto ("Rio de Janeiro" trazia foto de sala de apartamento)
+const LUGARES = new Set(['rio', 'janeiro', 'sao', 'paulo', 'brasilia', 'df', 'mundo', 'world']);
+// nome de pessoa: 2 a 4 palavras com maiúscula e nenhuma palavra de instituição ou lugar
+const NAO_PESSOA = /\b(guard|guarda|court|corte|senate|senado|palace|pal[áa]cio|bank|banco|house|casa|chamber|c[âa]mara|congress|congresso|stock|exchange|bolsa|headquarters|sede|city|cidade|strip|faixa|federal|national|nacional|ministry|minist[ée]rio|tribunal|supremo|supreme|square|pra[çc]a|cathedral|catedral|bas[íi]lica|church|igreja|university|universidade|hall|tower|torre|bridge|ponte|airport|aeroporto|port|porto|river|island|ilha|street|avenue|avenida|building|edif[íi]cio|assembly|council|conselho|union|uni[ãa]o|party|partido|company|empresa|group|grupo)\b/i;
+const ehPessoa = (termo) => /^\p{Lu}[\p{Ll}'-]+(\s(de |da |do |dos )?\p{Lu}[\p{Ll}'-]+){1,3}$/u.test(termo.trim()) && !NAO_PESSOA.test(termo);
+// Só vale termo que está NA MANCHETE, ou a PESSOA da foto pedida ("O prefeito do Rio, Eduardo Cavaliere").
+// Termo que só aparece no resumo (Guarda Suíça, Bengasi) não é o foco da notícia: nota 0, não vira foto.
+function notaDoTermo(termo, m) {
+  const pal = palavrasDe(termo).filter((w) => !LUGARES.has(w));
+  if (!pal.length) return 0;
+  const tit = norm(m.titulo);
+  const fotoPedida = norm(String(m.foto || '').split('|')[0]);
+  const naManchete = pal.filter((w) => naMateria(w, tit)).length;
+  const pessoa = ehPessoa(termo);
+  if (!naManchete && !(pessoa && naMateria(pal.at(-1), fotoPedida))) return 0;
+  let nota = (naManchete * 3 + pal.filter((w) => !naMateria(w, tit) && naMateria(w, fotoPedida)).length * 2) / pal.length;
+  if (pessoa && naMateria(pal.at(-1), tit)) nota = 3; // sobrenome na manchete ("diz Galípolo") vale o nome inteiro
+  if (pessoa || /\b(pope|papa)\b/i.test(termo)) nota += 1.5; // retrato de quem é a notícia vem antes do prédio
+  return nota;
+}
+export function termosOrdenados(m) {
+  const termos = [...new Set(String(m.busca_foto || '').split('|').map((t) => t.trim()).filter(Boolean))];
+  const notas = termos.map((t, k) => ({ t, nota: notaDoTermo(t, m), k }));
+  // termo sem nada a ver com a matéria sai (se algum outro tiver); empate fica na ordem pedida
+  return notas.filter((x) => x.nota > 0).sort((a, b) => b.nota - a.nota || a.k - b.k).map((x) => x.t);
+}
+// a foto é do termo? o nome ou a descrição da foto têm as palavras dele (nome de pessoa: basta o sobrenome)
+export function relevante(f, termo) {
+  const pal = palavrasDe(termo);
+  if (!pal.length) return false;
+  const texto = norm(`${f.titulo} ${f.desc} ${f.descLonga || ''}`);
+  // a foto pode estar em português ("Plenário do Senado") e o termo em inglês ("Federal Senate"), ou o contrário
+  const tem = (w) => variantes(w).some((x) => new RegExp(`(^|[^a-z0-9])${x}`).test(texto));
+  if (ehPessoa(termo)) return tem(pal.at(-1));
+  const achadas = pal.filter(tem).length;
+  return pal.length <= 2 ? achadas === pal.length : achadas / pal.length >= 0.6;
+}
+
+// ------------------------------------------------------------ 2 e 3. sem repetida, sem parecida
+
+// nome da foto sem extensão, "(cropped)", números, datas e pontuação: fotos da mesma série ficam iguais
+export const chaveNome = (f) =>
+  norm(String(f.titulo || f.desc || '').replace(/^File:/, '').replace(/\.\w+$/, ''))
+    .replace(/\((cropped|crop|recorte|editada?|edited|\d+)\)/g, ' ')
+    .replace(/\d+/g, ' ')
+    .replace(/[^a-z]+/g, ' ')
+    .trim();
+
+// impressão digital visual (dHash 64 bits): a imagem reduzida a 9x8 tons de cinza; cada bit diz se o
+// ponto é mais claro que o vizinho da direita. Mesma foto em outra resolução = mesma impressão.
+export function impressao(arq) {
+  try {
+    const buf = readFileSync(arq);
+    const png = buf[0] === 0x89 && buf[1] === 0x50;
+    const img = png ? PNG.sync.read(buf) : jpeg.decode(buf, { useTArray: true, formatAsRGBA: true, maxMemoryUsageInMB: 1024 });
+    const { width: W, height: H, data } = img;
+    const cinza = new Float64Array(9 * 8);
+    const cont = new Uint32Array(9 * 8);
+    const passo = Math.max(1, Math.floor(Math.min(W, H) / 300)); // não precisa ler todos os pontos
+    for (let y = 0; y < H; y += passo)
+      for (let x = 0; x < W; x += passo) {
+        const i = (y * W + x) * 4;
+        const c = Math.min(8, Math.floor((x * 9) / W)) + Math.min(7, Math.floor((y * 8) / H)) * 9;
+        cinza[c] += data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+        cont[c]++;
+      }
+    let bits = '';
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits += cinza[y * 9 + x] / cont[y * 9 + x] > cinza[y * 9 + x + 1] / cont[y * 9 + x + 1] ? '1' : '0';
+    return bits;
+  } catch {
+    return null;
+  }
+}
+const distancia = (a, b) => {
+  let d = 0;
+  for (let i = 0; i < 64; i++) if (a[i] !== b[i]) d++;
+  return d;
+};
+
+// registro das fotos já usadas (na edição ou na rodada): url, nome da série e impressão digital
+export class FotosUsadas {
+  constructor(pasta) {
+    this.urls = new Set();
+    this.nomes = new Set();
+    this.hashes = [];
+    this.arqHashes = pasta ? join(pasta, 'hashes.json') : null;
+    this.cacheHash = this.arqHashes && existsSync(this.arqHashes) ? JSON.parse(readFileSync(this.arqHashes, 'utf8')) : {};
+  }
+  hash(arq) {
+    if (!(arq in this.cacheHash)) this.cacheHash[arq] = impressao(arq);
+    return this.cacheHash[arq];
+  }
+  repetida(f) {
+    if (f.url && this.urls.has(f.url)) return true;
+    const nome = f.titulo ? chaveNome(f) : '';
+    if (nome.length >= 6 && this.nomes.has(nome)) return true;
+    const h = f.arq && this.hash(f.arq);
+    return !!h && this.hashes.some((x) => distancia(x, h) <= 10);
+  }
+  usar(f) {
+    if (f.url) this.urls.add(f.url);
+    if (f.titulo) this.nomes.add(chaveNome(f));
+    const h = f.arq && this.hash(f.arq);
+    if (h) this.hashes.push(h);
+  }
+  salvar() {
+    if (this.arqHashes) writeFileSync(this.arqHashes, JSON.stringify(this.cacheHash));
+  }
+}
+
+// ------------------------------------------------------------ principal
+
+// devolve { índice da matéria: [principal, ...extras] } com { arq, url, w, h, termo, desc, legenda }.
+// opções: usadas = FotosUsadas já com as fotos da edição (ex.: as do site); pular = Set de índices que já têm
+// foto principal (só recebem extras).
+export async function buscarFotosExtras(materias, pasta, { usadas = null, pular = new Set(), porMateria = POR_MATERIA } = {}) {
   mkdirSync(pasta, { recursive: true });
   const arqCache = join(pasta, 'cache.json');
   const cache = existsSync(arqCache) ? JSON.parse(readFileSync(arqCache, 'utf8')) : {};
-  const out = {};
-  for (const [i, m] of materias.entries()) {
-    const termos = (m.busca_foto || '').split('|').map((t) => t.trim()).filter(Boolean);
-    if (!termos.length) continue;
-    const lista = [];
-    for (const termo of termos) {
+  const reg = usadas || new FotosUsadas(pasta);
+  if (!reg.arqHashes) Object.assign(reg, { arqHashes: join(pasta, 'hashes.json') });
+
+  // candidatas de cada matéria: termos na ordem da nota, alternando (1ª de cada, depois 2ª...), só as do termo
+  const candidatas = materias.map((m) => {
+    const termos = termosOrdenados(m);
+    return { termos, lista: [] };
+  });
+  for (const [i, c] of candidatas.entries()) {
+    for (const termo of c.termos) {
       if (!cache[termo]) {
         try {
           cache[termo] = await buscar(termo);
           writeFileSync(arqCache, JSON.stringify(cache, null, 1)); // salva a cada busca
         } catch (e) {
           console.log(`Aviso: não consegui buscar foto para "${termo}" (${e.message}).`);
-          continue;
         }
       }
     }
-    // alterna entre os termos (1ª de cada, depois 2ª de cada...): candidatas de assuntos diferentes
-    const porTermo = termos.map((t) => (cache[t] || []).map((f) => ({ ...f, termo: t })));
+    const porTermo = c.termos.map((t) => (cache[t] || []).filter((f) => relevante(f, t)).map((f) => ({ ...f, termo: t })));
     for (let k = 0; k < Math.max(0, ...porTermo.map((l) => l.length)); k++)
-      for (const l of porTermo) if (l[k] && !lista.some((x) => x.url === l[k].url)) lista.push(l[k]);
-    out[i] = [];
-    for (const f of lista) {
-      if (out[i].length >= POR_MATERIA) break;
-      const arq = join(pasta, createHash('md5').update(f.url).digest('hex').slice(0, 12) + (/\.png$/i.test(f.url) ? '.png' : '.jpg'));
-      if (!existsSync(arq)) {
-        try {
-          const r = await pedir(f.url, 1); // foto recusada: pula para a próxima candidata, sem esperar
-          if (!r.ok) continue;
-          const dados = Buffer.from(await r.arrayBuffer());
-          if (dados.length < 5000) continue; // resposta de erro, não é foto
-          writeFileSync(arq, dados);
-        } catch {
-          continue;
-        }
+      for (const l of porTermo) if (l[k] && !c.lista.some((x) => x.url === l[k].url)) c.lista.push(l[k]);
+    if (!c.lista.length && c.termos.length) console.log(`Aviso: nenhuma foto certa para "${materias[i].titulo.slice(0, 60)}" (fica sem foto do Commons).`);
+  }
+
+  async function baixar(f) {
+    const arq = join(pasta, createHash('md5').update(f.url).digest('hex').slice(0, 12) + (/\.png$/i.test(f.url) ? '.png' : '.jpg'));
+    if (!existsSync(arq)) {
+      try {
+        const r = await pedir(f.url, 1); // foto recusada: pula para a próxima candidata, sem esperar
+        if (!r.ok) return null;
+        const dados = Buffer.from(await r.arrayBuffer());
+        if (dados.length < 5000) return null; // resposta de erro, não é foto
+        writeFileSync(arq, dados);
+      } catch {
+        return null;
       }
-      // nome do arquivo vira legenda: tira "_", "(cropped)", números soltos no fim e datas
-      const desc = f.desc.replace(/_/g, ' ').replace(/\((cropped|crop|\d+)\)/gi, '').replace(/([\s-]+\d{1,4})+\s*$/, '').replace(/\s+/g, ' ').trim().slice(0, 90);
-      out[i].push({ arq, url: f.url, w: f.w, h: f.h, termo: f.termo, desc, legenda: `${desc}${/[.!?]$/.test(desc) ? '' : '.'} Imagem: ${f.autor || 'autor desconhecido'} / Wikimedia Commons (${f.licenca})` });
+    }
+    // nome do arquivo vira legenda: tira "_", "(cropped)", números soltos no fim e datas
+    const desc = f.desc.replace(/_/g, ' ').replace(/\((cropped|crop|\d+)\)/gi, '').replace(/([\s-]+\d{1,4})+\s*$/, '').replace(/\s+/g, ' ').trim().slice(0, 90);
+    return { arq, url: f.url, titulo: f.titulo, w: f.w, h: f.h, termo: f.termo, desc, legenda: `${desc}${/[.!?]$/.test(desc) ? '' : '.'} Imagem: ${f.autor || 'autor desconhecido'} / Wikimedia Commons (${f.licenca})` };
+  }
+  // pega a próxima candidata da lista que não seja repetida nem parecida com nada já usado.
+  // Foto principal: cada assunto (termo) dá foto principal a uma matéria só (Câmara 3 vezes = 3 fotos parecidas)
+  const termosPrincipais = new Set();
+  async function proxima(c, principal = false) {
+    while (c.lista.length) {
+      const f = c.lista.shift();
+      if (principal && termosPrincipais.has(norm(f.termo))) continue;
+      if (reg.repetida(f)) continue;
+      const b = await baixar(f);
+      if (!b || reg.repetida(b)) continue;
+      reg.usar(b);
+      return b;
+    }
+    return null;
+  }
+
+  const out = {};
+  // 1º a foto principal de cada matéria (notícias antes de editorial, briefing e coluna, que repetem o assunto),
+  // depois as extras: assim uma extra nunca "rouba" a foto principal de outra matéria
+  const ordem = materias.map((m, i) => i).sort((a, b) => /editorial|briefing|coluna|convidado/i.test(materias[a].secao || '') - /editorial|briefing|coluna|convidado/i.test(materias[b].secao || ''));
+  for (const i of ordem) {
+    out[i] = [];
+    if (pular.has(i)) continue;
+    // a foto principal não sai da lista de candidatas de assunto já usado; as extras ainda podem usar as que sobraram
+    const guardadas = candidatas[i].lista.filter((f) => termosPrincipais.has(norm(f.termo)));
+    const p = await proxima(candidatas[i], true);
+    candidatas[i].lista.push(...guardadas.filter((f) => !candidatas[i].lista.includes(f)));
+    if (p) {
+      out[i].push(p);
+      termosPrincipais.add(norm(p.termo));
     }
   }
+  // extras só para quem tem foto principal (a do Commons ou a própria): matéria sem foto certa fica sem foto
+  for (let volta = 1; volta < porMateria; volta++)
+    for (const i of ordem) {
+      if (!out[i].length && !pular.has(i)) continue;
+      const e = await proxima(candidatas[i]);
+      if (e) out[i].push(e);
+    }
   writeFileSync(arqCache, JSON.stringify(cache, null, 1));
+  reg.salvar();
   return out;
 }

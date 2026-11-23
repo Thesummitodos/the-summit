@@ -4,7 +4,7 @@ import Foto from '../components/Foto.astro';
 import Card from '../components/Card.astro';
 import Reel from '../components/Reel.astro';
 import EdicaoCapa from '../components/EdicaoCapa.astro';
-import { getMaterias, getConfig, getEdicaoVigente, getVideos, frescas, escolherManchete, url, tempoLeitura, fmtDia, fmtDiaCurto, fmtDataHora, type Materia } from '../lib/site';
+import { getMaterias, getConfig, getEdicaoVigente, getVideos, frescas, escolherManchete, url, tempoLeitura, fmtDia, fmtDiaCurto, fmtDataHora, fotoDe, fotoAutor, type Materia } from '../lib/site';
 
 const ms = await getMaterias();
 const cfg = await getConfig();
@@ -29,7 +29,10 @@ const tl = ms.find((m) => (m.data.linha_do_tempo?.length || 0) > 0);
 const economia = ms.filter((m) => m.data.editoria === 'economia').slice(0, 4);
 const dirRelRio = ms.filter((m) => ['direito', 'religiao', 'rio'].includes(m.data.editoria)).slice(0, 4);
 const colunasTodas = ms.filter((m) => m.data.editoria === 'colunas');
-const FOTO_AUTOR: Record<string, string> = { 'Matheus Senra': '/uploads/autores/matheus-senra.jpg', 'Lennon Romão': '/uploads/autores/lennon-romao.jpg' };
+// retrato do colunista: o arquivo public/uploads/autores/nome-do-autor.jpg (qualquer colunista, sem mexer no código);
+// sem retrato, a foto da coluna; sem nada, as iniciais (nunca um círculo vazio)
+const fotoColunista = (m: Materia) => fotoAutor(m.data.autor) || fotoDe(m)?.arquivo || '';
+const iniciais = (s = '') => s.split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 const opiniao = colunasTodas.find((m) => m.data.tag.toLowerCase().startsWith('coluna'));
 const convidado = colunasTodas.find((m) => m.data.tag.toLowerCase().includes('convidado'));
 const colunas = [opiniao, convidado].filter(Boolean);
@@ -61,7 +64,7 @@ const cards = [
             ? <Reel src={manchete.data.video} cap={manchete.data.legenda_video || ''} link={url(manchete)} />
             : <a href={url(manchete)}><Foto m={manchete} cls="r169" eager /></a>}
         </div>
-        <div class="credito">{manchete.data.video ? (manchete.data.legenda_video || 'Vídeo') : (manchete.data.imagem?.arquivo ? manchete.data.imagem?.credito : 'Foto a enviar')}</div>
+        <div class="credito">{manchete.data.video ? (manchete.data.legenda_video || 'Vídeo') : fotoDe(manchete)?.credito || ''}</div>
       </article>
     ) : <p class="empty">Nenhuma matéria publicada ainda.</p>}
 
@@ -130,7 +133,7 @@ const cards = [
       </div>
       <div>
         {m.data.video ? <Reel src={m.data.video} cap={m.data.legenda_video || ''} link={url(m)} /> : <a href={url(m)}><Foto m={m} cls="full" /></a>}
-        <div class="credito" style="margin-bottom:0">{m.data.video ? 'Toque para pausar' : (m.data.imagem?.arquivo ? m.data.imagem?.credito : 'Foto a enviar')}</div>
+        <div class="credito" style="margin-bottom:0">{m.data.video ? 'Toque para pausar' : fotoDe(m)?.credito || ''}</div>
       </div>
     </div>
   </section>
@@ -172,8 +175,8 @@ const cards = [
   <section class="bloco" id="colunas">
     <div class="bh"><h2>Colunas e convidados</h2><a href="/editoria/colunas">Ver todas →</a></div>
     <div class="colunas">
-      {opiniao && <div class="opiniao"><div class="av">{FOTO_AUTOR[opiniao.data.autor] && <img src={FOTO_AUTOR[opiniao.data.autor]} alt={opiniao.data.autor} loading="lazy" />}</div><div><div class="tag">{opiniao.data.tag}</div><a href={url(opiniao)}><h3 class="h">{opiniao.data.titulo}</h3></a><div class="meta">{tempoLeitura(opiniao)} min de leitura</div></div></div>}
-      {convidado && <div class="convidado">{convidado.data.imagem?.arquivo && <figure class="cvfoto"><img src={convidado.data.imagem.arquivo} alt={convidado.data.imagem.alt || ''} loading="lazy" /><figcaption>{convidado.data.imagem.credito}</figcaption></figure>}<div><div class="tag">{convidado.data.tag}</div><a href={url(convidado)}><h3 class="h">{convidado.data.titulo}</h3></a><div class="meta">{convidado.data.linha_fina}</div></div></div>}
+      {opiniao && <div class="opiniao"><div class="av">{fotoColunista(opiniao) ? <img src={fotoColunista(opiniao)} alt={opiniao.data.autor} loading="lazy" /> : <span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:var(--preto);color:var(--creme);font:700 30px 'PT Serif',serif">{iniciais(opiniao.data.autor)}</span>}</div><div><div class="tag">{opiniao.data.tag}</div><a href={url(opiniao)}><h3 class="h">{opiniao.data.titulo}</h3></a><div class="meta">{tempoLeitura(opiniao)} min de leitura</div></div></div>}
+      {convidado && <div class="convidado">{fotoDe(convidado) && <figure class="cvfoto"><img src={fotoDe(convidado)!.arquivo} alt={fotoDe(convidado)!.alt} loading="lazy" />{fotoDe(convidado)!.credito && <figcaption>{fotoDe(convidado)!.credito}</figcaption>}</figure>}<div><div class="tag">{convidado.data.tag}</div><a href={url(convidado)}><h3 class="h">{convidado.data.titulo}</h3></a><div class="meta">{convidado.data.linha_fina}</div></div></div>}
     </div>
   </section>
 )}

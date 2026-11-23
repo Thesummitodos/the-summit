@@ -21,7 +21,7 @@ if (q) {
     tn.textContent = ok.length === 1 ? '1 matéria encontrada.' : `${ok.length} matérias encontradas.`;
     res.innerHTML = ok.length
       ? ok.map((x) => {
-          const foto = x.i ? `<div class="foto r43"><img src="${esc(x.i)}" alt="" loading="lazy"></div>` : '<div class="foto r43 vazia"><span>Foto a enviar</span></div>';
+          const foto = x.i ? `<div class="foto r43"><img src="${esc(x.i)}" alt="" loading="lazy"></div>` : '<div class="foto r43 semfoto"><b>THE SUMMIT</b><i></i></div>';
           return `<a href="${x.u}" class="row">${foto}<div><div class="tag">${esc(x.g)}</div><h3 class="h">${esc(x.t)}</h3><p>${esc(x.f)}</p></div></a>`;
         }).join('')
       : '<div class="empty">Nada encontrado. Tente outro termo, como Zanin, Nvidia ou dólar.</div>';

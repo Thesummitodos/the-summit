@@ -15,12 +15,36 @@ import { createHash } from 'node:crypto';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const { noticias, baixar } = await import(pathToFileURL(join(AQUI, 'pauta.mjs')).href);
-const { buscarFotosExtras } = await import(pathToFileURL(join(AQUI, 'fotos-extras.mjs')).href);
+const { buscarFotosExtras, FotosUsadas } = await import(pathToFileURL(join(AQUI, 'fotos-extras.mjs')).href);
 const { gerarInstagram } = await import(pathToFileURL(join(AQUI, 'instagram.mjs')).href);
+const { traduzirGrupos } = await import(pathToFileURL(join(AQUI, 'traduzir.mjs')).href);
 
 const FUSO = 'America/Sao_Paulo';
 const NOME_ED = { politica: 'Brasil', economia: 'Economia e Mercados', direito: 'Direito', rio: 'Rio de Janeiro', mundo: 'Mundo', religiao: 'Religião' };
-const FOTO_ED = { politica: 'Congresso Nacional Brasília', economia: 'Banco Central do Brasil', direito: 'Supremo Tribunal Federal', rio: 'Rio de Janeiro cityscape', mundo: 'United Nations General Assembly hall', religiao: 'Basílica de São Pedro' };
+// instituição citada na manchete -> como o Commons chama (foto da instituição só quando ela é o assunto;
+// nada de foto genérica da editoria, que não tem a ver com a notícia)
+const INSTITUICOES = [
+  [/\b(STF|Supremo)\b/, 'Supreme Federal Court of Brazil'],
+  [/\bSTJ\b/, 'Superior Tribunal de Justiça'],
+  [/\bTSE\b/, 'Tribunal Superior Eleitoral'],
+  [/\bSenado\b/, 'Federal Senate of Brazil plenary'],
+  [/\bC[âa]mara(?! (Municipal|de Vereadores|do Rio))/, 'Chamber of Deputies of Brazil plenary'],
+  [/\bBanco Central\b|\bCopom\b/, 'Banco Central do Brasil'],
+  [/\bIbovespa\b|\bB3\b/, 'B3 stock exchange São Paulo'],
+  [/\bPal[áa]cio do Planalto\b|\bPlanalto\b/, 'Palácio do Planalto'],
+  [/\bPetrobras\b/, 'Petrobras headquarters'],
+  [/\bVaticano\b|\bPapa\b|\bLe[ãa]o XIV\b/, 'Pope Leo XIV'],
+  [/\bCasa Branca\b/, 'White House'],
+  [/\bOTAN\b|\bNato\b/i, 'NATO headquarters'],
+  [/\bONU\b/, 'United Nations General Assembly hall'],
+  [/\bPrefeitura do Rio\b/, 'Palácio da Cidade Rio de Janeiro'],
+];
+// agências oficiais com foto de uso livre (com crédito): a foto da própria notícia é a mais certa
+const AGENCIAS = [
+  [/agenciabrasil\.ebc\.com\.br/, 'Agência Brasil (CC BY 3.0 BR)'],
+  [/senado\.leg\.br/, 'Agência Senado'],
+  [/camara\.leg\.br/, 'Agência Câmara'],
+];
 const URGENTE_RE = /\b(morre|morreu|morte de|preso|presa|prisão de|internad|atentado|ataque a|renuncia|renúncia|terremoto|explos|tiroteio|acidente aéreo|urgente)/i;
 // fotos baixadas ficam guardadas aqui (no PC, a pasta do montador; no GitHub, uma pasta temporária)
 const PASTA_FOTOS = process.env.PASTA_FOTOS || join(AQUI, 'cache-fotos');
@@ -32,6 +56,7 @@ const frase1 = (s = '') => (s.match(/^.{30,}?[.!?](\s|$)/) || [s.slice(0, 200)])
 const COMUNS = new Set(['O', 'A', 'Os', 'As', 'Em', 'No', 'Na', 'De', 'Do', 'Da', 'Por', 'Para', 'Com', 'Após', 'Sem', 'Um', 'Uma', 'E', 'Mas', 'Se', 'The', 'Não', 'Caso', 'Veja', 'Entenda', 'Saiba', 'Quem', 'Como', 'Temporal', 'Governo', 'Justiça', 'Polícia']);
 // sobrenome solto no título -> nome completo (a busca de foto acerta a pessoa)
 const COMPLETO = { Gilmar: 'Gilmar Mendes', Moraes: 'Alexandre de Moraes', Dino: 'Flávio Dino', Zanin: 'Cristiano Zanin', Mendonça: 'André Mendonça', Fachin: 'Edson Fachin', Barroso: 'Luís Roberto Barroso', Fux: 'Luiz Fux', Motta: 'Hugo Motta', Alcolumbre: 'Davi Alcolumbre', Haddad: 'Fernando Haddad', Lula: 'Luiz Inácio Lula da Silva', Bolsonaro: 'Jair Bolsonaro', Trump: 'Donald Trump', Putin: 'Vladimir Putin', Xi: 'Xi Jinping', Galípolo: 'Gabriel Galípolo', Tarcísio: 'Tarcísio de Freitas' };
+const PAISES = /^(Brasil|Rússia|Russia|Ucrânia|Ucrania|Líbia|Libia|Israel|Irã|Ira|Iraque|Síria|Líbano|China|Japão|Índia|Coreia( do (Norte|Sul))?|Taiwan|Estados Unidos|Argentina|Venezuela|Chile|Colômbia|Peru|Bolívia|Paraguai|Uruguai|México|Canadá|Cuba|França|Alemanha|Itália|Espanha|Portugal|Reino Unido|Inglaterra|Polônia|Turquia|Egito|África( do Sul)?|Europa|Ásia|América( Latina)?|Oriente Médio|Brasília|São Paulo|Rio( de Janeiro)?|Nordeste|Amazônia|Pequim|Moscou|Kiev|Washington|Londres|Paris|Roma|Bruxelas|Genebra|Nova York)$/;
 function nomesDoTitulo(t) {
   const nomes = [];
   for (const m of t.matchAll(/\p{Lu}[\p{L}'-]+(?:\s+(?:de|da|do|dos)?\s*\p{Lu}[\p{L}'-]+)*/gu)) {
@@ -39,27 +64,42 @@ function nomesDoTitulo(t) {
     // 1ª palavra do título só vale se for nome conhecido ou nome composto (ex.: "Flávio Bolsonaro")
     if (m.index === 0 && !COMPLETO[n] && !n.includes(' ')) continue;
     if (COMUNS.has(n) || n.length < 3 || /^(EUA|PIB|STF|STJ|TSE|PL|PT|PF|IPCA|RS|RJ|SP)$/.test(n)) continue;
+    // país, continente ou cidade sozinho não é o foco ("Rússia" trazia foto de camponesas russas do século 19)
+    if (PAISES.test(n)) continue;
     nomes.push(COMPLETO[n] || n);
   }
   return [...new Set(nomes)].slice(0, 2);
 }
 
-async function fotoAgenciaBrasil(link) {
-  if (!/agenciabrasil\.ebc\.com\.br/.test(link)) return null;
+async function fotoAgencia(link) {
+  const ag = AGENCIAS.find(([re]) => re.test(link || ''));
+  if (!ag) return null;
   try {
     const html = await baixar(link);
-    const url = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i)?.[1];
-    if (!url) return null;
+    const url = (html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)/i) || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i))?.[1];
+    if (!url || /logo|default|padrao|placeholder|share/i.test(url)) return null; // sem foto: a página usa o logotipo
     const arq = join(PASTA_FOTOS, 'ab-' + createHash('md5').update(url).digest('hex').slice(0, 12) + '.jpg');
     if (!existsSync(arq)) {
       const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
       if (!r.ok) return null;
-      writeFileSync(arq, Buffer.from(await r.arrayBuffer()));
+      const dados = Buffer.from(await r.arrayBuffer());
+      if (dados.length < 20000) return null; // ícone ou imagem pequena demais
+      writeFileSync(arq, dados);
     }
-    return { arq, url, legenda: 'Imagem: Agência Brasil (CC BY 3.0 BR)' };
+    return { arq, url, legenda: `Imagem: ${ag[1]}` };
   } catch {
     return null;
   }
+}
+// mesma notícia com outro título (ex.: "Dólar atinge R$ 6..." e "Dólar chega a R$ 6..."): fica só a 1ª
+const chave = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9$]+/).filter((w) => w.length >= 4 || /\d/.test(w)));
+function semRepetidas(grupos) {
+  const ok = [];
+  for (const g of grupos) {
+    const a = chave(g.principal.titulo);
+    if (!ok.some((o) => { const b = chave(o.principal.titulo); const c = [...a].filter((w) => b.has(w)).length; return c >= 3 && c / Math.min(a.size, b.size) >= 0.25; })) ok.push(g);
+  }
+  return ok;
 }
 
 // meia-noite de hoje no horário de Brasília (para o "Radar agora": as notícias do dia até o momento)
@@ -74,17 +114,11 @@ export async function radarInstagram({ horas = 6, desde = null, max = 10 } = {})
   const h = +new Date(agora).toLocaleString('en-US', { timeZone: FUSO, hour: 'numeric', hour12: false });
   const turno = h < 12 ? 'manhã' : h < 18 ? 'tarde' : 'noite';
   const { grupos } = await noticias({ desde: desde ?? agora - horas * 3600e3, ate: agora });
-  // post em português: usa a versão de um veículo brasileiro da mesma notícia; só estrangeiro = fica fora
-  // estrangeiro = sem nenhuma marca do português (acento, cedilha, "de", "que", "o", "a"...)
-  const ingles = (s = '') => !/[ãõçáéíóúâêôà]|\b(de|do|da|dos|das|que|os|em|na|nos|nas|para|com|por|um|uma|ao|diz|após|sobre)\b/i.test(s); // sem "a", "o", "e", "as", "no": existem no inglês
-  for (const g of grupos) {
-    const pt = g.itens.find((i) => !ingles(i.titulo) && i.tipo === 'primaria') || g.itens.find((i) => !ingles(i.titulo) && i.resumo) || g.itens.find((i) => !ingles(i.titulo));
-    if (pt) g.principal = pt;
-    else g.soEstrangeiro = true;
-  }
-  const top = grupos.filter((g) => !g.soEstrangeiro).sort((a, b) => b.pontos - a.pontos || b.primeiro.t - a.primeiro.t).slice(0, max);
+  // notícia só de veículo estrangeiro entra traduzida para o português (traduzir.mjs); se não der, fica fora.
+  // Também sai a mesma notícia repetida com outro título.
+  const ordenados = grupos.sort((a, b) => b.pontos - a.pontos || b.primeiro.t - a.primeiro.t);
+  const top = semRepetidas(await traduzirGrupos(semRepetidas(ordenados).slice(0, max + 4))).slice(0, max);
 
-  // fotos: Agência Brasil quando der; senão Commons pelo nome de quem está no título; nunca repetida
   const materias = top.map((g) => {
     const p = g.principal;
     const outras = g.fontes.filter((f) => f !== p.fonte);
@@ -96,26 +130,35 @@ export async function radarInstagram({ horas = 6, desde = null, max = 10 } = {})
       etiqueta: `${NOME_ED[g.editoria] || 'Brasil'} · ${g.fontes.length} ${g.fontes.length === 1 ? 'veículo' : 'veículos'}`,
       linha_fina: resumo && resumo.length >= 40 ? `${p.fonte}: “${resumo.replace(/[.]$/, '')}”` : '',
       subtitulo: resumo && resumo.length >= 40 ? resumo : '', // texto curto embaixo da frase, na imagem
-      fonte_txt: `Fonte: ${p.fonte}, ${hora(g.primeiro.t)}${outras.length ? ` · também em ${outras.slice(0, 4).join(', ')}${outras.length > 4 ? ` e mais ${outras.length - 4}` : ''}` : ''}`,
+      fonte_txt: `Fonte: ${p.fonte}${p.traduzida ? ' (traduzido)' : ''}, ${hora(g.primeiro.t)}${outras.length ? ` · também em ${outras.slice(0, 4).join(', ')}${outras.length > 4 ? ` e mais ${outras.length - 4}` : ''}` : ''}`,
       urgente: urg ? 'sim' : 'não',
-      busca_foto: [...nomesDoTitulo(p.titulo), FOTO_ED[g.editoria] || FOTO_ED.politica].join(' | '),
+      // foto: quem aparece na manchete; senão a instituição citada nela. Nada de foto genérica da editoria.
+      busca_foto: [...nomesDoTitulo(p.titulo), ...INSTITUICOES.filter(([re]) => re.test(p.titulo)).map(([, t]) => t)].slice(0, 3).join(' | '),
       link: p.link,
+      links_agencia: g.itens.filter((i) => AGENCIAS.some(([re]) => re.test(i.link || ''))).map((i) => i.link),
       veiculos: g.fontes,
     };
   });
   // urgentes primeiro, na lista e nos posts (assim o botão "📱 N" é sempre a notícia N da lista)
   materias.sort((a, b) => (b.urgente === 'sim') - (a.urgente === 'sim'));
-  const extras = await buscarFotosExtras(materias, PASTA_FOTOS);
-  const usadas = new Set();
+  // fotos: 1º a da própria notícia numa agência oficial; senão o Commons (foto certa, nunca repetida nem parecida)
+  const usadas = new FotosUsadas(PASTA_FOTOS);
+  const pular = new Set();
   for (const [i, m] of materias.entries()) {
-    const ab = await fotoAgenciaBrasil(m.link);
-    const f = ab || (extras[i] || []).find((x) => !usadas.has(x.arq));
-    if (f) {
-      usadas.add(f.arq);
-      m.foto_arquivo = f.arq;
-      m.foto_legenda = f.legenda;
-      m.foto_url = f.url || null; // para o robô do PC baixar a mesma foto depois
+    for (const link of m.links_agencia) {
+      const f = await fotoAgencia(link);
+      if (!f || usadas.repetida(f)) continue;
+      usadas.usar(f);
+      Object.assign(m, { foto_arquivo: f.arq, foto_legenda: f.legenda, foto_url: f.url });
+      pular.add(i);
+      break;
     }
+    delete m.links_agencia;
+  }
+  const extras = await buscarFotosExtras(materias, PASTA_FOTOS, { usadas, pular, porMateria: 1 });
+  for (const [i, m] of materias.entries()) {
+    const f = !pular.has(i) && extras[i]?.[0];
+    if (f) Object.assign(m, { foto_arquivo: f.arq, foto_legenda: f.legenda, foto_url: f.url || null }); // url: o robô do PC baixa a mesma foto
   }
 
   const id = `${new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(agora)}-${turno.replace('ã', 'a')}`;
