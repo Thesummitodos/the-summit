@@ -20,7 +20,7 @@ const MENU = botoes(
   [['📕 Última revista (PDF)', 'pdf'], ['📱 Posts da última revista', 'insta']],
   [['🎠 Carrossel do último radar', 'rc']],
 );
-const CONTROLE = botoes([['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['📝 Observação para o Claude', 'obs']], [['📨 Gerar pedido para o Claude', 'ped']]);
+const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['📝 Observação para o Claude', 'obs'], ['📨 Pedido para o Claude', 'ped']]);
 const COLUNA = botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]);
 const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✍️ Adicionar coluna', 'addc'], ['✏️ Corrigir', 'cor']]);
 // toda resposta tem o botão 🏠 Menu (menos o próprio menu)
@@ -31,11 +31,12 @@ function comMenu(t) {
   return { ...t, inline_keyboard: [...l, [{ text: '🏠 Menu', callback_data: 'menu' }]] };
 }
 // o que vai para o GitHub (trabalho pesado)
-const PESADOS = new Set(['sel', 'ped', 'insta', 'vp', 'edok', 'remontar']);
+const PESADOS = new Set(['sel', 'ped', 'auto', 'insta', 'vp', 'edok', 'remontar']);
 const PESADO_PREFIXO = /^(rq|rv|lv|rp|ep):/;
 const AVISO = {
   sel: '🔎 Buscando as notícias mais importantes de hoje. A seleção chega em 1 a 2 minutos...',
   ped: '⏳ Montando o pedido para o Claude (lendo as reportagens). Chega em 1 a 3 minutos...',
+  auto: '🤖 Fazendo a revista sozinho: leio as agências, escrevo as matérias e monto o PDF. Chega em 4 a 6 minutos...',
   insta: '📱 Preparando o carrossel e os posts da revista. Chega em 1 a 2 minutos...',
   vp: '🎬 Fazendo os vídeos desta notícia. Chegam em 2 a 3 minutos...',
   edok: '🛠️ Recebi a edição. Montando a revista, chega em 2 a 4 minutos...',

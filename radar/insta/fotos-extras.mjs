@@ -149,7 +149,7 @@ const TEMAS = [
   [/papa|vaticano|le[ãa]o xiv|igreja cat[óo]lica/i, ['Pope Leo XIV', "St. Peter's Basilica"]],
   [/infla[çc][ãa]o|juros|selic|copom|boletim focus|banco central|galípolo|galipolo/i, ['Banco Central do Brasil', 'Gabriel Galípolo']],
   [/d[óo]lar|c[âa]mbio|moeda/i, ['Brazilian real banknotes', 'Banco Central do Brasil']],
-  [/ibovespa|\bbolsa\b(?! familia)|\bacoes\b|\bb3\b/i, ['Bolsa de Valores de São Paulo']],
+  [/ibovespa|bolsa de valores|\bbolsa (sobe|cai|fecha|recua|avanca)|\bacoes (da|do|de empresas|sobem|caem|dispar|recu|subi)|\bb3\b/i, ['Bolsa de Valores de São Paulo']],
   [/petr[óo]leo|petrobras/i, ['Petrobras headquarters', 'oil platform Petrobras']],
   [/ajuste fiscal|or[çc]amento|arcabou[çc]o|meta fiscal|haddad|fazenda/i, ['Ministério da Fazenda Brasília', 'Fernando Haddad']],
   [/\bstf\b|supremo|moraes|fachin|flavio dino|gilmar/i, ['Supreme Federal Court of Brazil']],

@@ -187,7 +187,7 @@ async function enviarFoto(chat, img, legenda) {
 const enviar = (chat, texto, teclado) =>
   tg('sendMessage', { chat_id: chat, text: texto, parse_mode: 'HTML', disable_web_page_preview: true, ...(teclado ? { reply_markup: teclado } : {}) });
 const botoes = (...linhas) => ({ inline_keyboard: linhas.map((l) => l.map(([text, callback_data]) => ({ text, callback_data }))) });
-const CONTROLE = botoes([['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['📝 Observação para o Claude', 'obs']], [['📨 Gerar pedido para o Claude', 'ped']]);
+const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['📝 Observação para o Claude', 'obs'], ['📨 Pedido para o Claude', 'ped']]);
 // menu principal: aparece com /menu, /start ou escrevendo "menu", "robô", "oi"... e no fim de cada entrega
 const MENU = botoes(
   [['📡 Radar agora (com posts)', 'radar']],
@@ -208,7 +208,10 @@ async function selecao(chat) {
   estado = { ...novoEstado(), colunas, ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost };
   await enviar(chat, `🔎 Procurando as notícias mais importantes de hoje...`);
   const desde = Date.parse(`${ed.hojeYmd}T00:00:00-03:00`);
-  const { grupos } = await noticias({ desde, ate: Date.now() });
+  const { grupos: todosGrupos } = await noticias({ desde, ate: Date.now() });
+  // a mesma notícia com outro título (ex.: duas sobre Trump e Huang) aparece uma vez só
+  const { semRepetidas } = await import(pathToFileURL(join(INSTA, 'radar-insta.mjs')).href);
+  const grupos = semRepetidas([...todosGrupos].sort((a, b) => b.pontos - a.pontos));
   let id = 0;
   for (const e of Object.keys(QUANTAS)) {
     // notícia só de veículo estrangeiro aparece traduzida (se a tradução falhar, fica de fora)
@@ -302,6 +305,46 @@ async function comLimite(itens, n, f) {
     }
   }));
   return out;
+}
+
+// REVISTA AUTOMÁTICA (sem Claude, sem IA): lê as agências, reescreve com variáveis (redator.mjs) e monta
+async function revistaAutomatica(chat) {
+  const ed = proximaEdicao();
+  const lista = estado.noticias.filter((n) => n.entra);
+  if (!lista.length) return enviar(chat, 'Nenhuma notícia marcada com ✅. Faça a seleção primeiro.');
+  await enviar(chat, `🤖 Escrevendo a Edição Nº ${ed.numero} sozinho: lendo as agências e reescrevendo as ${lista.length} notícias. Depois monto a revista (3 a 5 minutos)...`);
+  const { escreverEdicao, fonteLivre } = await import(pathToFileURL(join(AQUI, 'redator.mjs')).href);
+  const { termosFotoDaManchete } = await import(pathToFileURL(join(INSTA, 'radar-insta.mjs')).href);
+  // texto das agências livres (base) e de até 2 outros veículos (só para citações curtas)
+  const textos = await comLimite(lista, 4, async (n) => {
+    const livres = n.links.filter((l) => fonteLivre(l.link));
+    const outros = n.links.filter((l) => !fonteLivre(l.link));
+    const out = [];
+    for (const l of [...livres.slice(0, 2), ...outros.slice(0, 2)]) {
+      const t = await textoDaPagina(l.link);
+      if (t.length > 200) out.push({ fonte: l.fonte, link: l.link, texto: t });
+    }
+    return out;
+  });
+  const [merc, sen, cam] = await Promise.all([mercado().catch(() => []), agendaSenado().catch(() => []), agendaCamara().catch(() => [])]);
+  // agenda: os itens de dentro de cada sessão viram linhas próprias (no máximo 3 por sessão)
+  const agenda = [];
+  let dentro = 0;
+  for (const l of [...sen, ...cam]) {
+    if (/^\s+-/.test(l)) {
+      if (dentro++ < 3) agenda.push(l.replace(/^\s+-\s*/, '- '));
+    } else {
+      dentro = 0;
+      agenda.push(l);
+    }
+  }
+  const txt = escreverEdicao({ ed, noticias: lista, textos, mercado: merc, agenda: agenda.slice(0, 18), termosFoto: termosFotoDaManchete });
+  const pasta = join(SAIDA, ed.hojeYmd);
+  mkdirSync(pasta, { recursive: true });
+  writeFileSync(join(pasta, `edicao-automatica-${ed.numero}.txt`), txt);
+  const comBase = textos.filter((t) => t.some((x) => fonteLivre(x.link))).length;
+  await enviar(chat, `✍️ Texto pronto: ${lista.length} matérias (${comBase} com texto de agência oficial como base; as outras como nota curta), mais Mercado e Briefing.`);
+  return receberEdicao(chat, txt);
 }
 
 async function gerarPedido(chat) {
@@ -704,6 +747,7 @@ async function aoBotao(q) {
     return enviar(chat, resumoControle(), CONTROLE);
   }
   if (d === 'ped') return gerarPedido(chat);
+  if (d === 'auto') return revistaAutomatica(chat);
   if (d === 'menu') return menu(chat);
   if (d === 'pdf') {
     if (estado.ultimoPdfId) return tg('sendDocument', { chat_id: chat, document: estado.ultimoPdfId, caption: `📕 ${esc(estado.ultimoPdfNome || 'Última revista')}`, parse_mode: 'HTML', reply_markup: DEPOIS_PDF });

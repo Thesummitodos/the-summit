@@ -59,7 +59,9 @@ const COMUNS = new Set(['O', 'A', 'Os', 'As', 'Em', 'No', 'Na', 'De', 'Do', 'Da'
 // sobrenome solto no título -> nome completo (a busca de foto acerta a pessoa)
 const COMPLETO = { Gilmar: 'Gilmar Mendes', Moraes: 'Alexandre de Moraes', Dino: 'Flávio Dino', Zanin: 'Cristiano Zanin', Mendonça: 'André Mendonça', Fachin: 'Edson Fachin', Barroso: 'Luís Roberto Barroso', Fux: 'Luiz Fux', Motta: 'Hugo Motta', Alcolumbre: 'Davi Alcolumbre', Haddad: 'Fernando Haddad', Lula: 'Luiz Inácio Lula da Silva', Bolsonaro: 'Jair Bolsonaro', Trump: 'Donald Trump', Putin: 'Vladimir Putin', Xi: 'Xi Jinping', Galípolo: 'Gabriel Galípolo', Tarcísio: 'Tarcísio de Freitas' };
 const PAISES = /^(Brasil|Rússia|Russia|Ucrânia|Ucrania|Líbia|Libia|Israel|Irã|Ira|Iraque|Síria|Líbano|China|Japão|Índia|Coreia( do (Norte|Sul))?|Taiwan|Estados Unidos|Argentina|Venezuela|Chile|Colômbia|Peru|Bolívia|Paraguai|Uruguai|México|Canadá|Cuba|França|Alemanha|Itália|Espanha|Portugal|Reino Unido|Inglaterra|Polônia|Turquia|Egito|África( do Sul)?|Europa|Ásia|América( Latina)?|Oriente Médio|Brasília|São Paulo|Rio( de Janeiro)?|Nordeste|Amazônia|Pequim|Moscou|Kiev|Washington|Londres|Paris|Roma|Bruxelas|Genebra|Nova York)$/;
-function nomesDoTitulo(t) {
+// termos de foto de uma manchete: quem aparece nela e a instituição citada (usado também pelo redator da revista)
+export const termosFotoDaManchete = (t) => [...nomesDoTitulo(t), ...INSTITUICOES.filter(([re]) => re.test(t)).map(([, x]) => x)].slice(0, 3);
+export function nomesDoTitulo(t) {
   const nomes = [];
   for (const m of t.matchAll(/\p{Lu}[\p{L}'-]+(?:\s+(?:de|da|do|dos)?\s*\p{Lu}[\p{L}'-]+)*/gu)) {
     const n = m[0];
@@ -95,7 +97,7 @@ async function fotoAgencia(link) {
 }
 // mesma notícia com outro título (ex.: "Dólar atinge R$ 6..." e "Dólar chega a R$ 6..."): fica só a 1ª
 const chave = (t) => new Set(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9$]+/).filter((w) => w.length >= 4 || /\d/.test(w)));
-function semRepetidas(grupos) {
+export function semRepetidas(grupos) {
   const ok = [];
   for (const g of grupos) {
     const a = chave(g.principal.titulo);
