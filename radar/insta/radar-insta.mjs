@@ -156,6 +156,8 @@ export function botoesRadar(r) {
 // tenta até 4 vezes: a conexão às vezes cai no meio do envio de fotos e vídeos (ECONNRESET), e o
 // Telegram pede para esperar quando chegam muitas mensagens seguidas (erro 429 com retry_after)
 async function tg(metodo, corpo, arquivos = []) {
+  // toda mensagem da rodada tem o botão 🏠 Menu (quem atende é o robô ligado no computador)
+  if (['sendMessage', 'sendDocument', 'sendVideo', 'sendPhoto'].includes(metodo) && !corpo.reply_markup) corpo = { ...corpo, reply_markup: { inline_keyboard: [[{ text: '🏠 Menu', callback_data: 'menu' }]] } };
   const url = `https://api.telegram.org/bot${process.env.TELEGRAM_TOKEN}/${metodo}`;
   for (let tentativa = 1; ; tentativa++) {
     let j;

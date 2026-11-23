@@ -48,6 +48,8 @@ function limparResumo(s = '') {
   const frase = (t.match(/^.{40,}?[.!?](\s|$)/)?.[0] || t).trim();
   return frase.length <= 230 ? frase : frase.slice(0, frase.lastIndexOf(' ', 225)).replace(/[,;:]$/, '') + '...';
 }
+// resumo da notícia: o do radar (subtitulo) ou, nos posts da revista, a linha fina
+const resumoDe = (m) => (m.subtitulo || m.linha_fina || m.em_uma_linha || '').replace(/\*+/g, '');
 const creditoDe = (m) => (m.foto_legenda && /Imagem:/.test(m.foto_legenda) ? m.foto_legenda.slice(m.foto_legenda.indexOf('Imagem:')).replace(/^Imagem:\s*/, 'Foto: ') : '');
 const editoria = (m) => (m.secao || 'Brasil').toUpperCase();
 const nVeic = (m) => (m.veiculos || []).length || 1;
@@ -85,10 +87,11 @@ export function descricao(tipo, lista, ed) {
     L.push('', '🗞️ Amanhã, às 6h, a análise completa na edição do The Summit. Link na bio.');
   } else {
     L.push(tipo === 'plantao' && m.urgente === 'sim' ? `🚨 URGENTE | ${m.titulo}` : m.titulo, '');
-    const r = limparResumo(m.subtitulo || '');
+    const r = limparResumo(resumoDe(m));
     if (r) L.push(`${r}`, '');
-    L.push(`📰 ${nVeic(m) > 1 ? `Noticiado por ${nVeic(m)} veículos.` : ''} ${m.fonte_txt || ''}`.replace(/\s+/g, ' ').trim());
-    L.push('🗞️ Amanhã, às 6h, a análise completa na edição do The Summit. Link na bio.');
+    const fonte = `${nVeic(m) > 1 ? `Noticiado por ${nVeic(m)} veículos.` : ''} ${m.fonte_txt || ''}`.replace(/\s+/g, ' ').trim();
+    if (fonte) L.push(`📰 ${fonte}`);
+    L.push(ed?.radar ? '🗞️ Amanhã, às 6h, a análise completa na edição do The Summit. Link na bio.' : `📰 Leia completo na Edição Nº ${ed?.numero || ''} do The Summit. Link na bio.`);
   }
   L.push(`👉 Siga ${INSTAGRAM} e entenda as notícias do dia sem perder tempo.`, '🔁 Mande para quem precisa saber disso.', '');
   if (creditos.length) L.push(`📷 ${creditos.join(' · ')}`, '');
@@ -125,7 +128,7 @@ const FIM = `
     <div class="fi" style="font:700 132px/1 'PT Serif',serif;letter-spacing:-2px">THE SUMMIT</div>
     <div class="fi" style="font:italic 400 38px/1.3 'PT Serif',serif;color:var(--vermelho);margin-top:26px">Política, economia, religião e direito,<br>temas juntos e misturados.</div>
     <div class="fi" style="width:140px;height:7px;background:var(--vermelho);margin:70px auto"></div>
-    <div class="fi" style="font:400 50px/1.3 'PT Serif',serif">A análise completa sai<br><b>amanhã, às 6h</b>, na edição.</div>
+    <div class="fi" style="font:400 50px/1.3 'PT Serif',serif">{{CHAMADA}}</div>
     <div class="fi" style="display:inline-block;margin-top:70px;background:var(--preto);color:var(--creme);font:700 50px/1 'PT Sans Narrow',sans-serif;letter-spacing:3px;padding:30px 50px">SIGA ${INSTAGRAM}</div>
     <div class="fi sans" style="margin-top:40px;font-size:30px;letter-spacing:6px;color:#6b665e">${SITE.toUpperCase()}</div>
   </div>
@@ -150,7 +153,7 @@ ${img(m, 'foto')}
   <div id="etq" class="etq">${esc(editoria(m))}</div>
   <h1 id="h" style="font-size:${tamPor(t, 100, 68)}px;line-height:1.07;margin-top:22px">${palavras(t)}</h1>
   <div id="linha" style="height:7px;width:130px;background:var(--vermelho);margin:44px 0 30px;transform-origin:left"></div>
-  <div id="fonte" class="sans" style="font-size:38px;line-height:1.35;color:rgba(242,238,231,.88)">${nVeic(m) > 1 ? `Noticiado por <b style="color:#fff">${nVeic(m)} veículos</b>: ${esc(veic)}${nVeic(m) > 4 ? '...' : ''}` : `Fonte: <b style="color:#fff">${esc(fonteNome(m))}</b>`}</div>
+  <div id="fonte" class="sans" style="font-size:38px;line-height:1.35;color:rgba(242,238,231,.88)">${nVeic(m) > 1 ? `Noticiado por <b style="color:#fff">${nVeic(m)} veículos</b>: ${esc(veic)}${nVeic(m) > 4 ? '...' : ''}` : fonteNome(m) ? `Fonte: <b style="color:#fff">${esc(fonteNome(m))}</b>` : `Leia completo no <b style="color:#fff">${SITE}</b>`}</div>
 </div>
 <div id="barra" class="a" style="left:0;bottom:0;height:10px;width:0;background:var(--vermelho)"></div>`;
   return pagina(corpo, { tipo: 'plantao', dur: 10, nPal: t.split(' ').length });
@@ -159,7 +162,7 @@ ${img(m, 'foto')}
 // ---------- 2. ENTENDA
 function htmlEntenda(m) {
   const t = m.titulo;
-  const r = limparResumo(m.subtitulo || '') || `${fonteNome(m)} publicou a notícia${nVeic(m) > 1 ? ` e ${nVeic(m) - 1} outros veículos repercutiram` : ''}.`;
+  const r = limparResumo(resumoDe(m)) || `${fonteNome(m)} publicou a notícia${nVeic(m) > 1 ? ` e ${nVeic(m) - 1} outros veículos repercutiram` : ''}.`;
   const nomes = (m.veiculos || [fonteNome(m)]).slice(0, 8);
   const corpo = `
 ${img(m, 'foto')}
@@ -362,7 +365,9 @@ export async function gerarVideos(pedidos, ed, pasta) {
     try {
       while (i < pedidos.length) {
         const p = pedidos[i++];
-        const html = p.tipo === 'plantao' ? htmlPlantao(p.materias[0]) : p.tipo === 'entenda' ? htmlEntenda(p.materias[0]) : htmlRadar(p.materias, ed);
+        // cartão final: notícia do radar = "amanhã, às 6h"; matéria da revista = já está publicada
+        const chamada = ed?.radar ? 'A análise completa sai<br><b>amanhã, às 6h</b>, na edição.' : `Leia completo na<br><b>Edição Nº ${esc(String(ed?.numero || ''))}</b>, link na bio.`;
+        const html = (p.tipo === 'plantao' ? htmlPlantao(p.materias[0]) : p.tipo === 'entenda' ? htmlEntenda(p.materias[0]) : htmlRadar(p.materias, ed)).replace('{{CHAMADA}}', chamada);
         const mp4 = join(pasta, `${p.nome}.mp4`);
         const t0 = Date.now();
         const r = await gravar(navegador, html, mp4);
@@ -403,7 +408,8 @@ export function pedidosDaRodada(materias) {
 // vídeos de uma notícia (botão 🎬 do robô): Plantão e, se tiver resumo, Entenda
 export function pedidosDaNoticia(m, k = 0) {
   const p = [{ tipo: 'plantao', materias: [m], nome: `video-${k + 1}-plantao` }];
-  if (limparResumo(m.subtitulo || '').length >= 60 || (m.veiculos || []).length >= 2) p.push({ tipo: 'entenda', materias: [m], nome: `video-${k + 1}-entenda` });
+  // o Entenda termina em "quem noticiou": só para notícia do radar (matéria da revista não tem a lista de veículos)
+  if ((m.veiculos || []).length && (limparResumo(resumoDe(m)).length >= 60 || m.veiculos.length >= 2)) p.push({ tipo: 'entenda', materias: [m], nome: `video-${k + 1}-entenda` });
   return p;
 }
 
@@ -448,7 +454,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   // escolhas do teste: plantão = urgentes (ou as primeiras); entenda = as com resumo melhor e mais veículos
   const urg = comFoto.filter((m) => m.urgente === 'sim');
   const plantao = [...urg, ...comFoto.filter((m) => m.urgente !== 'sim')].slice(0, 2);
-  const entenda = comFoto.filter((m) => !plantao.includes(m) && limparResumo(m.subtitulo || '').length >= 60).sort((a, b) => nVeic(b) - nVeic(a)).slice(0, 2);
+  const entenda = comFoto.filter((m) => !plantao.includes(m) && limparResumo(resumoDe(m)).length >= 60).sort((a, b) => nVeic(b) - nVeic(a)).slice(0, 2);
   const pedidos = [
     ...plantao.map((m, i) => ({ tipo: 'plantao', materias: [m], nome: `1-plantao-${i + 1}` })),
     ...entenda.map((m, i) => ({ tipo: 'entenda', materias: [m], nome: `2-entenda-${i + 1}` })),
