@@ -510,3 +510,9 @@ a.pc:hover{background:#ebe5d9}
 .nl-nao:hover{color:var(--verm)}
 @media(max-width:600px){.nl-pop{padding:12px}.nl-topo{grid-template-columns:1fr;padding:30px 22px 24px}.nl-capa{display:none}.nl-form{padding:22px 22px 14px}.nl-campos{flex-direction:column}.nl-campos button{padding:15px}}
 @media(prefers-reduced-motion:reduce){.nl-fundo,.nl-cx{transition:none}}
+/* ===== abertura: só o S e o nome THE SUMMIT (logo oficial, 24/11/2026) ===== */
+#intro{gap:0;--h:clamp(120px,26vh,220px)}
+#intro .is{display:block;height:var(--h);width:auto;opacity:0;transform:scale(.9);animation:inS .9s .15s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .in{display:block;height:calc(var(--h) * .166);width:auto;max-width:86vw;object-fit:contain;margin-top:calc(var(--h) * .17);opacity:0;clip-path:inset(0 50% 0 50%);animation:inNome 1s .75s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes inS{to{opacity:1;transform:none}}
+@keyframes inNome{to{opacity:1;clip-path:inset(0 0 0 0)}}
