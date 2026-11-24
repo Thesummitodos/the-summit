@@ -476,3 +476,5 @@ a.pc:hover{background:#ebe5d9}
 .c3 .card p{font-size:15px;color:#3a352f}
 @media(max-width:900px){.c3{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.c3{grid-template-columns:1fr}}
+/* barra de cotações na mesma largura do conteúdo (não mais de ponta a ponta da tela) */
+.mkt{max-width:1140px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
