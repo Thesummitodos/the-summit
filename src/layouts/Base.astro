@@ -31,7 +31,7 @@ const ldSite = {
       inLanguage: 'pt-BR', areaServed: 'BR',
       founder: { '@type': 'Person', name: 'Matheus Senra', url: 'https://thesummitbrasil.com.br/autor/matheus-senra' },
       parentOrganization: { '@type': 'Organization', name: 'Instituto Direito de Todos' },
-      sameAs: [instagram, cfg.whatsapp].filter(Boolean),
+      sameAs: [instagram, cfg.newsletter].filter(Boolean),
       ...(cfg.email_contato ? { email: cfg.email_contato } : {}),
     },
     {
@@ -125,7 +125,6 @@ const ldSite = {
       <div><h4>Siga</h4>
         {instagram && <a href={instagram} target="_blank" rel="noopener">Instagram</a>}
         <a href={newsletter} {...nlExt}>Newsletter</a>
-        {cfg.whatsapp && <a href={cfg.whatsapp} target="_blank" rel="noopener">Canal de WhatsApp</a>}
         <a href="/rss.xml">RSS</a>
         <a href="/busca">Busca</a>
       </div>

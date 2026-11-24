@@ -512,7 +512,7 @@ function fotoExtra(i, alt) {
 const LINKS = (() => {
   const yml = existsSync(join(SITE, 'content', 'config', 'site.yml')) ? readFileSync(join(SITE, 'content', 'config', 'site.yml'), 'utf8') : '';
   const pega = (k) => yml.match(new RegExp(`^\\s*${k}:\\s*"?([^"\\n]*)"?`, 'm'))?.[1]?.trim() || '';
-  return { instagram: pega('instagram') || 'https://www.instagram.com/thesummitodos/', whatsapp: pega('whatsapp'), site: 'https://thesummitbrasil.com.br' };
+  return { instagram: pega('instagram') || 'https://www.instagram.com/thesummitodos/', newsletter: pega('newsletter') || 'https://thesummitbrasil.com.br/#newsletter', site: 'https://thesummitbrasil.com.br' };
 })();
 const QR = {}; // link -> SVG (preenchido no começo da montagem)
 async function prepararQR() {
@@ -523,7 +523,7 @@ const qr = (link, tam) => (QR[link] ? `<span class="qr" style="width:${tam}pt;he
 const FAIXAS = [
   { t: 'Siga o The Summit no Instagram', curto: 'Siga @thesummitodos', s: '@THESUMMITODOS · NOTÍCIAS E REELS AO LONGO DO DIA', link: LINKS.instagram },
   { t: 'Todas as matérias em thesummitbrasil.com.br', curto: 'thesummitbrasil.com.br', s: 'LEIA, PESQUISE E COMPARTILHE', link: LINKS.site },
-  { t: 'Receba a edição todo dia no WhatsApp', curto: 'A edição no WhatsApp', s: 'CANAL THE SUMMIT - NOTÍCIAS', link: LINKS.whatsapp },
+  { t: 'Receba o The Summit no seu e-mail', curto: 'Assine a newsletter', s: 'NEWSLETTER DO THE SUMMIT', link: LINKS.newsletter },
   { t: 'Gostou? Mande esta edição para um amigo.', curto: 'Compartilhe a edição', s: 'THE SUMMIT · POLÍTICA, ECONOMIA, RELIGIÃO E DIREITO', link: LINKS.site },
 ];
 function faixaCasa(alt, k = 0) {
@@ -556,7 +556,7 @@ function blocoCasa(h) {
   const canais = [
     { link: LINKS.instagram, r: 'INSTAGRAM @THESUMMITODOS' },
     { link: LINKS.site, r: 'THESUMMITBRASIL.COM.BR' },
-    { link: LINKS.whatsapp, r: 'CANAL NO WHATSAPP' },
+    { link: LINKS.newsletter, r: 'NEWSLETTER' },
   ].filter((c) => QR[c.link]);
   return `<aside class="casa bloco${grande ? ' grande' : ''}" style="height:${h}pt">
     <span class="c-marca">THE SUMMIT</span>
@@ -574,7 +574,7 @@ function painelPreenche(alt) {
     ${medio ? '<div class="p-marca">THE SUMMIT</div>' : ''}
     <div class="p-lema">Política, economia, religião e direito, temas juntos e misturados.</div>
     ${medio ? '<div class="p-canais">INSTAGRAM @THESUMMITODOS · THESUMMITBRASIL.COM.BR</div>' : ''}
-    ${grande ? '<div class="p-canais">RECEBA A EDIÇÃO TODO DIA NO CANAL DO WHATSAPP THE SUMMIT - NOTÍCIAS</div>' : ''}
+    ${grande ? '<div class="p-canais">RECEBA O THE SUMMIT NO SEU E-MAIL: ASSINE A NEWSLETTER EM THESUMMITBRASIL.COM.BR</div>' : ''}
   </aside>`;
 }
 

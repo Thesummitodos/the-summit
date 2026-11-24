@@ -180,7 +180,6 @@ collections:
             collapsed: false
             fields:
               - { label: Link da newsletter (página de inscrição), name: newsletter, widget: string, required: false, hint: 'Endereço da página de inscrição no serviço de newsletter. Vazio: o site mostra "Newsletter em breve".' }
-              - { label: Link do canal do WhatsApp, name: whatsapp, widget: string, required: false }
               - { label: Link do Instagram, name: instagram, widget: string, required: false }
               - { label: E-mail de contato, name: email_contato, widget: string, required: false }
               - { label: Janela de frescor dos destaques (dias), name: janela_frescor_dias, widget: number, value_type: int, default: 2, min: 1 }

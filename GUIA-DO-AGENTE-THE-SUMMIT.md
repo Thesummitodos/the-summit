@@ -48,7 +48,7 @@ O Matheus envia a foto de cada matéria pelo painel (campo **Foto, arquivo**). O
 - **Publicar a coluna depois de revisada**: Matérias → abrir a coluna → Status: Publicado → Publicar.
 - **Corrigir uma matéria já publicada**: Matérias → abrir → editar → Publicar. O site atualiza em 1 a 2 minutos.
 - **Tirar uma matéria do ar**: mudar o Status para Rascunho e publicar.
-- **Links do WhatsApp, Instagram e textos do "Quem somos"**: menu **Configurações**.
+- **Links da newsletter, Instagram e textos do "Quem somos"**: menu **Configurações**.
 - **Vídeo (Reels)**: menu **Vídeos**, MP4 vertical até 24 MB, com crédito.
 
 ## 7. Se algo der errado

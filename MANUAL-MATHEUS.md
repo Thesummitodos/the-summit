@@ -9,7 +9,7 @@
 7. **Para corrigir algo publicado:** abra o item no painel, edite e clique em **Publicar** de novo.
 8. **Para tirar do ar:** mude *Status* para **Rascunho** e publique.
 9. **Manchete da home:** ligue *Candidata à manchete* na matéria. Se houver mais de uma, a de menor *Ordem na manchete* fica no topo. Sem nenhuma marcada, a mais recente vira manchete.
-10. **Links do WhatsApp e do Instagram, texto do Quem somos e "O que olhar amanhã":** ficam em *Configurações*.
+10. **Links da newsletter e do Instagram, texto do Quem somos e "O que olhar amanhã":** ficam em *Configurações*.
 
 **Se o PDF passar de 24 MB:** no site ilovepdf.com, use "Comprimir PDF" e envie o arquivo reduzido.
 

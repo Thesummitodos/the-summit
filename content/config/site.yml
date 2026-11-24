@@ -1,6 +1,5 @@
 site:
   newsletter: ""
-  whatsapp: ""
   instagram: "https://www.instagram.com/thesummitodos/"
   email_contato: ""
   janela_frescor_dias: 2
@@ -13,7 +12,7 @@ site:
 
     Cada matéria traz o fato, o número principal, quem decidiu, o outro lado quando houver e o que muda a partir dali. Números, nomes, cargos e datas são conferidos em pelo menos duas fontes, e as fontes ficam listadas no fim de cada entrega.
 
-    Além da edição, publicamos notícias avulsas e reels ao longo do dia, no Instagram do The Summit e no canal de WhatsApp "The Summit - Notícias".
+    Além da edição, publicamos notícias avulsas e reels ao longo do dia no Instagram do The Summit, e a newsletter leva as edições e as principais matérias ao e-mail de quem assina.
   responsavel: "Matheus Senra, fundador e editor, autor da coluna."
   ligacao: "O The Summit é ligado ao Instituto Direito de Todos (IDT)."
   compromisso: "Frescor, precisão e contexto. Se não há nada novo, preferimos dizer isso a vender notícia velha como nova."
