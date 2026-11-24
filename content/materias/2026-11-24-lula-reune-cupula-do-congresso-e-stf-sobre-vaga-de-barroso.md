@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/marca/logo-the-summit.jpg"
-  credito: "Imagem: The Summit"
-  alt: "Logo do The Summit, a letra S branca sobre fundo preto"
+  arquivo: "/uploads/2026-11-24/supremo-tribunal-federal.jpg"
+  credito: "Imagem: Everton137 / Wikimedia Commons (CC BY-SA 3.0)"
+  alt: "Prédio do Supremo Tribunal Federal, em Brasília"
 fontes: ["G1: texto da reportagem", "Valor: trecho citado", "Radar The Summit: 2 veículos noticiaram (G1, Valor)"]
 por_que_importa: ""
 numeros: []

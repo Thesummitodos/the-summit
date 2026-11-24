@@ -4,7 +4,7 @@ slug: coluna-mpox-aumento-de-casos-o-que-e-como-identificar-e-prevenir
 linha_fina: ""
 editoria: colunas
 tag: "Coluna · Brenda Senra"
-data_publicacao: 2026-11-24T06:11:00-03:00
+data_publicacao: 2026-11-24T06:10:00-03:00
 edicao: 2026-11-24
 autor: "Brenda Senra"
 status: publicado

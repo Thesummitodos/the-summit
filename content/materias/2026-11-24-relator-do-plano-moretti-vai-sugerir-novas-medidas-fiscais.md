@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/marca/logo-the-summit.jpg"
-  credito: "Imagem: The Summit"
-  alt: "Logo do The Summit, a letra S branca sobre fundo preto"
+  arquivo: "/uploads/2026-11-24/congresso-nacional.jpg"
+  credito: "Imagem: Agência Senado / Wikimedia Commons (CC BY 2.0)"
+  alt: "Fachada do Congresso Nacional, em Brasília"
 fontes: ["Folha: trecho citado", "Metrópoles: trecho citado", "Radar The Summit: 2 veículos noticiaram (Folha, Metrópoles)"]
 por_que_importa: ""
 numeros: []

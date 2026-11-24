@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/marca/logo-the-summit.jpg"
-  credito: "Imagem: The Summit"
-  alt: "Logo do The Summit, a letra S branca sobre fundo preto"
+  arquivo: "/uploads/2026-11-24/palacio-do-planalto.jpg"
+  credito: "Imagem: Senado Federal / Wikimedia Commons (CC BY 2.0)"
+  alt: "Palácio do Planalto, em Brasília"
 fontes: ["G1: trecho citado", "Folha: trecho citado", "Radar The Summit: 4 veículos noticiaram (G1, Folha, CNN Brasil, Metrópoles)"]
 por_que_importa: ""
 numeros: []

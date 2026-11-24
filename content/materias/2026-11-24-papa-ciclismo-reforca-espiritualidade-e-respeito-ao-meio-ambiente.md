@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/marca/logo-the-summit.jpg"
-  credito: "Imagem: The Summit"
-  alt: "Logo do The Summit, a letra S branca sobre fundo preto"
+  arquivo: "/uploads/2026-11-24/papa-leao-xiv.jpg"
+  credito: "Imagem: Edgar Beltrán / The Pillar / Wikimedia Commons (CC BY-SA 4.0)"
+  alt: "Papa Leão XIV"
 fontes: ["Vatican News: trecho citado", "Radar The Summit: 1 veículo noticiou (Vatican News)"]
 por_que_importa: ""
 numeros: []
