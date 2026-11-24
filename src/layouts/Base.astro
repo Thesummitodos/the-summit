@@ -19,6 +19,8 @@ const nav: [string, string, string][] = [
 ];
 const newsletter = cfg.newsletter || '/#newsletter';
 const nlExt = cfg.newsletter ? { target: '_blank', rel: 'noopener' } : {};
+const nlForm = cfg.newsletter_form;
+const nlCampo = cfg.newsletter_campo || 'email';
 const instagram = cfg.instagram;
 const ORG = 'https://thesummitbrasil.com.br/#organizacao';
 const ldSite = {
@@ -78,6 +80,27 @@ const ldSite = {
   <div class="sk">Toque para entrar</div>
 </div>
 <script is:inline>try{if(sessionStorage.getItem('sm_intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){var _i=document.getElementById('intro');_i&&_i.remove()}}catch(e){}</script>
+<div class="nl-pop" id="nlpop" hidden data-ativo={nlForm ? '1' : ''}>
+  <div class="nl-fundo" data-fecha></div>
+  <div class="nl-cx" role="dialog" aria-modal="true" aria-labelledby="nlt">
+    <button type="button" class="nl-x" data-fecha aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="nl-topo">
+      <div>
+        <div class="nl-marca">THE SUMMIT</div>
+        <div class="nl-tg">Política · Economia · Religião · Direito</div>
+        <p class="nl-frase">{cfg.quem_somos_titulo}</p>
+      </div>
+      {ed && <div class="nl-capa" aria-hidden="true"><div class="ph pdf-capa" data-pdf={ed.data.pdf}>Edição do dia</div></div>}
+    </div>
+    <form class="nl-form" action={nlForm || '#'} method="post" target="_blank">
+      <h2 id="nlt">Receba de graça as principais notícias do The Summit no seu e-mail</h2>
+      <div class="nl-campos"><input type="email" name={nlCampo} required placeholder="Escreva seu e-mail aqui" aria-label="Seu e-mail" autocomplete="email"><button type="submit">Quero receber</button></div>
+      <label class="nl-ok"><input type="checkbox" required> <span>Aceito receber a newsletter do The Summit por e-mail. Posso cancelar quando quiser.</span></label>
+      <p class="nl-aviso" hidden></p>
+    </form>
+    <button type="button" class="nl-nao" data-fecha>Não quero me cadastrar ›</button>
+  </div>
+</div>
 <div id="nbar"></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <button class="totop" id="tt" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

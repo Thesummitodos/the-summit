@@ -15,8 +15,12 @@ export async function render(url: string, n: number, canvas: HTMLCanvasElement, 
   const doc = await abrir(url);
   const pg = await doc.getPage(n);
   const base = pg.getViewport({ scale: 1 });
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const vp = pg.getViewport({ scale: (largura / base.width) * dpr });
+  // nitidez: desenha com folga (no mínimo o dobro do tamanho na tela) e o navegador reduz, deixando letra e foto nítidas
+  // mesmo em tela comum ou com zoom; teto de 2.900 px de largura para não pesar no celular
+  const dpr = window.devicePixelRatio || 1;
+  const fator = Math.min(Math.max(dpr * 1.5, 2), 4);
+  const px = Math.min(largura * fator, 2900);
+  const vp = pg.getViewport({ scale: px / base.width });
   canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
   await pg.render({ canvas, canvasContext: canvas.getContext('2d')!, viewport: vp }).promise;
 }
@@ -24,7 +28,7 @@ export async function capa(url: string, el: HTMLElement) {
   try {
     const cv = document.createElement('canvas');
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Capa da edição');
-    await render(url, 1, cv, Math.max(240, el.clientWidth || 300));
+    await render(url, 1, cv, Math.max(320, el.clientWidth || 340));
     el.replaceWith(cv);
   } catch { el.textContent = 'Capa indisponível'; }
 }

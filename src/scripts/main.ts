@@ -8,7 +8,7 @@ const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document
 (() => {
   const it = $('#intro'); if (!it) return;
   let foi = false;
-  const fim = () => { if (foi) return; foi = true; try { sessionStorage.setItem('sm_intro', '1'); } catch {} it.classList.add('out'); setTimeout(() => it.remove(), 1000); };
+  const fim = () => { if (foi) return; foi = true; try { sessionStorage.setItem('sm_intro', '1'); } catch {} it.classList.add('out'); setTimeout(() => { it.remove(); dispatchEvent(new Event('sm:intro-fim')); }, 1000); };
   it.addEventListener('click', fim); setTimeout(fim, 2700);
 })();
 
@@ -66,6 +66,57 @@ addEventListener('pageshow', () => { if (NB) { NB.style.transition = 'none'; NB.
   try { document.fonts?.ready.then(ajustar); } catch {}
   let t = 0;
   addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(ajustar, 150); });
+})();
+
+/* ===== janela da newsletter: aparece depois da abertura do The Summit =====
+   Só funciona com o "Endereço do formulário da newsletter" preenchido em Configurações.
+   Prévia sem enviar nada: abrir qualquer página com ?newsletter=teste no fim do endereço. */
+(() => {
+  const pop = $('#nlpop'); if (!pop) return;
+  const teste = /[?&]newsletter=teste/.test(location.search);
+  const ativo = pop.dataset.ativo === '1';
+  if (!ativo && !teste) return;
+  const K = 'sm_nl';
+  const ler = (): { s?: number; f?: number } => { try { return JSON.parse(localStorage.getItem(K) || '{}'); } catch { return {}; } };
+  const guardar = (o: { s?: number; f?: number }) => { try { localStorage.setItem(K, JSON.stringify(o)); } catch {} };
+  const form = $<HTMLFormElement>('form', pop)!;
+  const email = $<HTMLInputElement>('input[type=email]', pop)!;
+  const aviso = $('.nl-aviso', pop)!;
+  let antes: HTMLElement | null = null;
+  const abrir = () => {
+    if (!pop.hidden) return;
+    antes = document.activeElement as HTMLElement | null;
+    pop.hidden = false; document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => pop.classList.add('on'));
+    setTimeout(() => email.focus({ preventScroll: true }), 300);
+  };
+  const fechar = (marcar = true) => {
+    pop.classList.remove('on'); document.body.style.overflow = '';
+    setTimeout(() => (pop.hidden = true), 260);
+    if (marcar && !teste && !ler().s) guardar({ f: Date.now() }); // não insiste por 15 dias
+    antes?.focus?.();
+  };
+  $$('[data-fecha]', pop).forEach((b) => b.addEventListener('click', () => fechar()));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) fechar(); });
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.('[data-nl-abrir],a[href="/#newsletter"]');
+    if (a) { e.preventDefault(); abrir(); }
+  });
+  form.addEventListener('submit', (e) => {
+    if (!ativo) { e.preventDefault(); aviso.hidden = false; aviso.textContent = 'Prévia: a newsletter ainda não está ligada. Nenhum e-mail foi enviado.'; return; }
+    guardar({ s: Date.now() });
+    setTimeout(() => {
+      form.innerHTML = '<h2>Obrigado. Sua inscrição foi enviada.</h2><p class="nl-ok">Siga as instruções do serviço da newsletter na aba que abriu para confirmar.</p>';
+      setTimeout(() => fechar(false), 4000);
+    }, 150);
+  });
+  // abertura automática: uma vez, depois da abertura animada; quem já assinou ou recusou há menos de 15 dias não vê
+  const r = ler();
+  if (!teste && (r.s || (r.f && Date.now() - r.f < 15 * 864e5))) return;
+  if (location.pathname.startsWith('/admin')) return;
+  const depois = () => setTimeout(abrir, 1200);
+  if (document.getElementById('intro')) addEventListener('sm:intro-fim', depois, { once: true });
+  else setTimeout(abrir, 3000);
 })();
 
 /* ===== menu e busca ===== */

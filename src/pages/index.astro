@@ -42,6 +42,7 @@ const diaEd = ed ? isoDia(ed.data.data) : '';
 const diaCol = diaEd && candidatas.some((m) => diaDe(m) === diaEd) ? diaEd : (candidatas[0] ? diaDe(candidatas[0]) : '');
 const colunas = candidatas.filter((m) => diaDe(m) === diaCol); // na ordem do sumário da edição
 const newsletter = cfg.newsletter;
+const nlForm = cfg.newsletter_form;
 const paragrafos = cfg.quem_somos_texto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const cards = [
   ['dolar', 'Dólar'], ['euro', 'Euro'], ['selic', 'Selic'], ['cdi', 'CDI'], ['ipca', 'IPCA 12 meses'], ['ibovespa', 'Ibovespa'],
@@ -220,7 +221,7 @@ const cards = [
 <section class="cta" id="newsletter">
   <div class="wrap">
     <div><h2>Receba o The Summit no seu e-mail</h2><p>Assine a newsletter e receba as edições e as principais matérias da revista.</p></div>
-    {newsletter ? <a class="b" href={newsletter} target="_blank" rel="noopener">Assinar a newsletter</a> : <span class="b" aria-disabled="true">Newsletter em breve</span>}
+    {newsletter ? <a class="b" href={newsletter} target="_blank" rel="noopener">Assinar a newsletter</a> : nlForm ? <button class="b" type="button" data-nl-abrir style="border:0;cursor:pointer">Assinar a newsletter</button> : <span class="b" aria-disabled="true">Newsletter em breve</span>}
   </div>
 </section>
 

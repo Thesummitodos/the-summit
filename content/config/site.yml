@@ -1,5 +1,7 @@
 site:
   newsletter: ""
+  newsletter_form: ""
+  newsletter_campo: "email"
   instagram: "https://www.instagram.com/thesummitodos/"
   email_contato: ""
   janela_frescor_dias: 2
