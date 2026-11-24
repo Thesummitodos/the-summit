@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: ""
-  credito: "Foto a enviar"
-  alt: ""
+  arquivo: "/uploads/marca/logo-the-summit.jpg"
+  credito: "Imagem: The Summit"
+  alt: "Logo do The Summit, a letra S branca sobre fundo preto"
 fontes: ["Agência Brasil: texto da reportagem (base desta matéria)", "G1: trecho citado", "Estadão: trecho citado", "Radar The Summit: 5 veículos noticiaram (G1, Estadão, Poder360, Agência Brasil, InfoMoney)"]
 por_que_importa: "Segundo o ministro, Flávio deve ser citado por edital, que será publicado na internet, e entregar sua defesa no prazo de 15 dias."
 numeros: []

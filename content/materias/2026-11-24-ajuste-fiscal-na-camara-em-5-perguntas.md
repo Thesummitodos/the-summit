@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: ""
-  credito: "Foto a enviar"
-  alt: ""
+  arquivo: "/uploads/marca/logo-the-summit.jpg"
+  credito: "Imagem: The Summit"
+  alt: "Logo do The Summit, a letra S branca sobre fundo preto"
 fontes: ["Agência Câmara: texto da reportagem (base da matéria desta edição)", "Radar The Summit: G1, Agência Câmara, JOTA, Metrópoles"]
 por_que_importa: "O relator da proposta, deputado Mauro Benevides Filho (União-CE), adiantou que não proporá mudanças, para que o texto siga diretamente para a sanção presidencial."
 numeros:

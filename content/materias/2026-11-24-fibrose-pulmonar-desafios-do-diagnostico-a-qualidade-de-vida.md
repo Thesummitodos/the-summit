@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: ""
-  credito: "Foto a enviar"
-  alt: ""
+  arquivo: "/uploads/marca/logo-the-summit.jpg"
+  credito: "Imagem: The Summit"
+  alt: "Logo do The Summit, a letra S branca sobre fundo preto"
 fontes: ["Agência Senado: texto da reportagem (base desta matéria)", "Radar The Summit: 2 veículos noticiaram (JOTA, Agência Senado)"]
 por_que_importa: "A paciente Andresa Marques destacou que as necessidades de quem convive com a doença vão além do diagnóstico e do acesso aos medicamentos."
 numeros:

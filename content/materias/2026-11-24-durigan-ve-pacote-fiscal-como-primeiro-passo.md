@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: ""
-  credito: "Foto a enviar"
-  alt: ""
+  arquivo: "/uploads/marca/logo-the-summit.jpg"
+  credito: "Imagem: The Summit"
+  alt: "Logo do The Summit, a letra S branca sobre fundo preto"
 fontes: ["G1: trecho citado", "Folha: trecho citado", "Radar The Summit: 4 veículos noticiaram (G1, Folha, CNN Brasil, Metrópoles)"]
 por_que_importa: ""
 numeros: []
