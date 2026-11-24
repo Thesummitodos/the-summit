@@ -68,6 +68,7 @@ const config = defineCollection({
   loader: file('./content/config/site.yml'),
   schema: z.object({
     whatsapp: z.string().default(''),
+    newsletter: z.string().default(''),
     instagram: z.string().default(''),
     email_contato: z.string().default(''),
     janela_frescor_dias: z.coerce.number().default(2),

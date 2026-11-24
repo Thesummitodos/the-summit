@@ -32,10 +32,40 @@ addEventListener('pageshow', () => { if (NB) { NB.style.transition = 'none'; NB.
 (() => {
   if (RM || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('rvd'); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-  $$('.c4 .card,.row,.bloco .bh,.pc,.edcard,.opiniao,.convidado,.sobremesa .g>div,.edhoje .in>*,.pn a,.rel h3').forEach((el, i) => {
+  $$('.c4 .card,.c3 .card,.row,.bloco .bh,.pc,.edcard,.colitem,.sobremesa .g>div,.edhoje .in>*,.pn a,.rel h3').forEach((el, i) => {
     const r = el.getBoundingClientRect(); if (r.height === 0 || r.top < innerHeight * 0.92) return;
     el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el);
   });
+})();
+
+/* ===== home: colunas laterais do mesmo tamanho da caixa central (sem buracos) =====
+   O servidor manda itens de sobra; aqui ficam visíveis só os que cabem na altura da caixa central. */
+(() => {
+  const home = $('.home'); const box = home && $('.box', home);
+  if (!home || !box) return;
+  const lados: [HTMLElement | null, string, number][] = [[$('.col-l', home), '.it', 2], [$('.col-r', home), '.ult li', 3]];
+  const ajustar = () => {
+    lados.forEach(([c]) => { if (c) c.style.minHeight = ''; });
+    box.style.minHeight = '';
+    lados.forEach(([c, sel]) => { if (c) $$(sel, c).forEach((el) => (el.style.display = '')); });
+    if (innerWidth <= 1020) return; // no celular as colunas ficam empilhadas e o CSS limita as listas
+    const alvo = box.getBoundingClientRect().height;
+    let maior = alvo;
+    lados.forEach(([c, sel, min]) => {
+      if (!c) return;
+      const its = $$(sel, c);
+      let n = its.length;
+      while (n > min && c.getBoundingClientRect().height > alvo) its[--n].style.display = 'none';
+      maior = Math.max(maior, c.getBoundingClientRect().height);
+    });
+    lados.forEach(([c]) => { if (c) c.style.minHeight = maior + 'px'; });
+    box.style.minHeight = maior + 'px';
+  };
+  ajustar();
+  addEventListener('load', ajustar);
+  try { document.fonts?.ready.then(ajustar); } catch {}
+  let t = 0;
+  addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(ajustar, 150); });
 })();
 
 /* ===== menu e busca ===== */

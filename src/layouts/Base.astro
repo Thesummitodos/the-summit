@@ -17,7 +17,8 @@ const nav: [string, string, string][] = [
   ['rio', 'Rio', '/editoria/rio'], ['reels', 'Reels', '/videos'], ['colunas', 'Colunas', '/editoria/colunas'],
   ['edicoes', 'Edições', '/edicoes'], ['quem-somos', 'Quem somos', '/#quem-somos'],
 ];
-const whatsapp = cfg.whatsapp || '/#whatsapp';
+const newsletter = cfg.newsletter || '/#newsletter';
+const nlExt = cfg.newsletter ? { target: '_blank', rel: 'noopener' } : {};
 const instagram = cfg.instagram;
 const ORG = 'https://thesummitbrasil.com.br/#organizacao';
 const ldSite = {
@@ -101,7 +102,7 @@ const ldSite = {
 <div class="datebar">
   <div class="wrap">
     <div class="d">{dataTopo}{ed && <> · <a href="/edicao" style="text-decoration:underline;text-underline-offset:3px">Edição Nº {ed.numeroCalc}</a></>}</div>
-    <a class="cta-b" href={whatsapp} {...(cfg.whatsapp ? { target: '_blank', rel: 'noopener' } : {})}>Receba no WhatsApp</a>
+    <a class="cta-b" href={newsletter} {...nlExt}>Assine a newsletter</a>
   </div>
 </div>
 <nav class="sec" aria-label="Seções">
@@ -123,7 +124,8 @@ const ldSite = {
       <div><h4>Revista</h4><a href="/edicao">Edição de hoje</a><a href="/edicoes">Arquivo de edições</a><a href="/videos">Reels</a><a href="/editoria/colunas">Colunas</a><a href="/cotacoes">Cotações</a><a href="/#quem-somos">Quem somos</a></div>
       <div><h4>Siga</h4>
         {instagram && <a href={instagram} target="_blank" rel="noopener">Instagram</a>}
-        <a href={whatsapp} {...(cfg.whatsapp ? { target: '_blank', rel: 'noopener' } : {})}>Canal de WhatsApp</a>
+        <a href={newsletter} {...nlExt}>Newsletter</a>
+        {cfg.whatsapp && <a href={cfg.whatsapp} target="_blank" rel="noopener">Canal de WhatsApp</a>}
         <a href="/rss.xml">RSS</a>
         <a href="/busca">Busca</a>
       </div>

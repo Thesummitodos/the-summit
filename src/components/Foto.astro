@@ -4,10 +4,12 @@ interface Props { m: Materia; cls?: string; eager?: boolean; credito?: boolean }
 const { m, cls = 'r43', eager = false, credito = false } = Astro.props;
 // sem foto (ou foto que não chegou ao site): painel da revista com a editoria, nunca um buraco "Foto a enviar"
 const f = fotoDe(m);
+// colunas: enquadramento pelo rosto do colunista (a foto costuma ser retrato)
+const k = m.data.editoria === 'colunas' ? `${cls} rosto` : cls;
 ---
 {f ? (
-  <div class={`foto ${cls}`}><img src={f.arquivo} alt={f.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+  <div class={`foto ${k}`}><img src={f.arquivo} alt={f.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
 ) : (
-  <div class={`foto ${cls} semfoto`} role="img" aria-label={m.data.titulo}><b>THE SUMMIT</b><i>{m.data.tag}</i></div>
+  <div class={`foto ${k} semfoto`} role="img" aria-label={m.data.titulo}><b>THE SUMMIT</b><i>{m.data.tag}</i></div>
 )}
 {credito && f?.credito && <div class="credito">{f.credito}</div>}

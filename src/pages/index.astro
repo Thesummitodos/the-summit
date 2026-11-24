@@ -4,7 +4,7 @@ import Foto from '../components/Foto.astro';
 import Card from '../components/Card.astro';
 import Reel from '../components/Reel.astro';
 import EdicaoCapa from '../components/EdicaoCapa.astro';
-import { getMaterias, getConfig, getEdicaoVigente, getVideos, frescas, escolherManchete, url, tempoLeitura, fmtDia, fmtDiaCurto, fmtDataHora, fotoDe, fotoAutor, type Materia } from '../lib/site';
+import { getMaterias, getConfig, getEdicaoVigente, getVideos, frescas, escolherManchete, url, tempoLeitura, fmtDia, fmtDiaCurto, fmtDataHora, fotoDe, fotoAutor, isoDia, hojeISO, type Materia } from '../lib/site';
 
 const ms = await getMaterias();
 const cfg = await getConfig();
@@ -22,8 +22,9 @@ const manchete = usar(escolherManchete(pool));
 const aoVivo = usar(livres(pool).find((m) => m.data.ao_vivo));
 const secundarias = livres(pool).slice(0, 2); secundarias.forEach(usar);
 const minis = livres(ms).filter((m) => !m.data.ao_vivo).slice(0, 3); minis.forEach(usar);
-const colL = livres(ms).slice(0, 4); colL.forEach(usar);
-const ultimas = ms.slice(0, 5);
+// as colunas laterais recebem itens de sobra; o navegador mostra só os que cabem na altura da caixa central (sem buracos)
+const colL = livres(ms).slice(0, 10); colL.forEach(usar);
+const ultimas = ms.slice(0, 12);
 const stories = ms.filter((m) => m.id !== manchete?.id && !m.data.ao_vivo && ((m.data.numeros?.length || 0) > 0 || m.data.video)).slice(0, 2);
 const tl = ms.find((m) => (m.data.linha_do_tempo?.length || 0) > 0);
 const economia = ms.filter((m) => m.data.editoria === 'economia').slice(0, 4);
@@ -33,11 +34,15 @@ const colunasTodas = ms.filter((m) => m.data.editoria === 'colunas');
 // sem retrato, a foto da coluna; sem nada, as iniciais (nunca um círculo vazio)
 const fotoColunista = (m: Materia) => fotoAutor(m.data.autor) || fotoDe(m)?.arquivo || '';
 const iniciais = (s = '') => s.split(/\s+/).filter(Boolean).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
-const opiniao = colunasTodas.find((m) => m.data.tag.toLowerCase().startsWith('coluna'));
-const convidado = colunasTodas.find((m) => m.data.tag.toLowerCase().includes('convidado'));
-const colunas = [opiniao, convidado].filter(Boolean);
+// regra: aparecem TODAS as colunas e convidados do dia, todos com o mesmo destaque (editorial fica na página da editoria)
+const ehColunista = (m: Materia) => { const t = m.data.tag.toLowerCase(); return t.startsWith('coluna') || t.includes('convidado'); };
+const diaDe = (m: Materia) => (m.data.edicao ? isoDia(m.data.edicao) : hojeISO(m.data.data_publicacao));
+const candidatas = colunasTodas.filter(ehColunista);
+const diaEd = ed ? isoDia(ed.data.data) : '';
+const diaCol = diaEd && candidatas.some((m) => diaDe(m) === diaEd) ? diaEd : (candidatas[0] ? diaDe(candidatas[0]) : '');
+const colunas = candidatas.filter((m) => diaDe(m) === diaCol); // na ordem do sumário da edição
+const newsletter = cfg.newsletter;
 const paragrafos = cfg.quem_somos_texto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-const wa = cfg.whatsapp;
 const cards = [
   ['dolar', 'Dólar'], ['euro', 'Euro'], ['selic', 'Selic'], ['cdi', 'CDI'], ['ipca', 'IPCA 12 meses'], ['ibovespa', 'Ibovespa'],
 ];
@@ -99,9 +104,9 @@ const cards = [
     )}
     <div class="it">
       <div class="tag">Últimas</div>
-      <ol style="list-style:none;margin-top:6px">
+      <ol class="ult">
         {ultimas.map((m, i) => (
-          <li style={`display:flex;gap:10px;padding:8px 0;${i < ultimas.length - 1 ? 'border-bottom:1px solid var(--linha)' : ''}`}><span style="color:var(--verm);font-size:22px;line-height:1;font-weight:700">{i + 1}</span><a href={url(m)}><span class="h" style="font-size:16px">{m.data.titulo}</span></a></li>
+          <li><span class="n">{i + 1}</span><a href={url(m)}><span class="h" style="font-size:16px">{m.data.titulo}</span></a></li>
         ))}
       </ol>
     </div>
@@ -174,9 +179,13 @@ const cards = [
 {colunas.length > 0 && (
   <section class="bloco" id="colunas">
     <div class="bh"><h2>Colunas e convidados</h2><a href="/editoria/colunas">Ver todas →</a></div>
-    <div class="colunas">
-      {opiniao && <div class="opiniao"><div class="av">{fotoColunista(opiniao) ? <img src={fotoColunista(opiniao)} alt={opiniao.data.autor} loading="lazy" /> : <span style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:var(--preto);color:var(--creme);font:700 30px 'PT Serif',serif">{iniciais(opiniao.data.autor)}</span>}</div><div><div class="tag">{opiniao.data.tag}</div><a href={url(opiniao)}><h3 class="h">{opiniao.data.titulo}</h3></a><div class="meta">{tempoLeitura(opiniao)} min de leitura</div></div></div>}
-      {convidado && <div class="convidado">{fotoDe(convidado) && <figure class="cvfoto"><img src={fotoDe(convidado)!.arquivo} alt={fotoDe(convidado)!.alt} loading="lazy" />{fotoDe(convidado)!.credito && <figcaption>{fotoDe(convidado)!.credito}</figcaption>}</figure>}<div><div class="tag">{convidado.data.tag}</div><a href={url(convidado)}><h3 class="h">{convidado.data.titulo}</h3></a><div class="meta">{convidado.data.linha_fina}</div></div></div>}
+    <div class={colunas.length > 2 ? 'colunas-dia vert' : 'colunas-dia'} style={`--n:${Math.min(colunas.length, 4)}`}>
+      {colunas.map((c) => (
+        <a class="colitem" href={url(c)}>
+          <div class="av">{fotoColunista(c) ? <img src={fotoColunista(c)} alt={c.data.autor} loading="lazy" /> : <span class="ini">{iniciais(c.data.autor)}</span>}</div>
+          <div><div class="tag">{c.data.tag}</div><h3 class="h">{c.data.titulo}</h3><div class="meta">{tempoLeitura(c)} min de leitura</div></div>
+        </a>
+      ))}
     </div>
   </section>
 )}
@@ -208,10 +217,10 @@ const cards = [
   </section>
 )}
 
-<section class="cta" id="whatsapp">
+<section class="cta" id="newsletter">
   <div class="wrap">
-    <div><h2>Receba o The Summit direto no celular</h2><p>Entre no canal "The Summit - Notícias" e acompanhe os avulsos e os reels do dia.</p></div>
-    {wa ? <a class="b" href={wa} target="_blank" rel="noopener">Entrar no canal do WhatsApp</a> : <span class="b" aria-disabled="true">Canal do WhatsApp em breve</span>}
+    <div><h2>Receba o The Summit no seu e-mail</h2><p>Assine a newsletter e receba as edições e as principais matérias da revista.</p></div>
+    {newsletter ? <a class="b" href={newsletter} target="_blank" rel="noopener">Assinar a newsletter</a> : <span class="b" aria-disabled="true">Newsletter em breve</span>}
   </div>
 </section>
 

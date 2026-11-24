@@ -15,6 +15,8 @@ const { m, todas } = Astro.props;
 const { Content } = await render(m);
 const d = m.data;
 const e = ED[d.editoria];
+// regra: em Colunas e convidados a foto nunca passa da largura do texto
+const ehColuna = d.editoria === 'colunas';
 const foto = fotoDe(m); // null = matéria sem foto: abre direto no texto, sem buraco
 const lista = todas.filter((x) => x.data.editoria === d.editoria);
 const i = lista.findIndex((x) => x.id === m.id);
@@ -46,7 +48,7 @@ const ld = {
       <p class="fina">{d.linha_fina}</p>
       <div class="by"><span>Por {aUrl ? <a href={aUrl} rel="author" style="text-decoration:underline;text-underline-offset:3px">{d.autor}</a> : d.autor}</span><span>·</span><time datetime={d.data_publicacao.toISOString()}>{fmtDataHora(d.data_publicacao)}</time><span>·</span><span>{tempoLeitura(m)} min de leitura</span></div>
       <div class="tools"><a href={wa} target="_blank" rel="noopener">Enviar no WhatsApp</a><button type="button" id="cpl">Copiar link</button><button type="button" id="fm" aria-label="Diminuir fonte">A−</button><button type="button" id="fp" aria-label="Aumentar fonte">A+</button></div>
-      {(d.video || foto) && <div class="hero">{d.video ? <Reel src={d.video} cap={d.legenda_video || ''} /> : <Foto m={m} cls="r169" eager />}</div>}
+      {(d.video || foto) && <div class={ehColuna ? 'hero hero-col' : 'hero'}>{d.video ? <Reel src={d.video} cap={d.legenda_video || ''} /> : <Foto m={m} cls={ehColuna ? 'r32' : 'r169'} eager />}</div>}
       {(d.video || foto?.credito) && <div class="credito" style="margin-top:6px">{d.video ? (d.legenda_video || 'Vídeo') : foto?.credito}</div>}
       <div class="abody" id="abody">
         <Content />

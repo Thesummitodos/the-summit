@@ -409,8 +409,8 @@ a.pc:hover{background:#ebe5d9}
 @keyframes hmIn{from{opacity:0}to{opacity:1}}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
 .rv.rvd{opacity:1;transform:none}
-.c4 .card,.row,.pc{transition:transform .25s ease}
-.c4 .card:hover,.pc:hover{transform:translateY(-3px)}
+.c4 .card,.c3 .card,.row,.pc{transition:transform .25s ease}
+.c4 .card:hover,.c3 .card:hover,.pc:hover{transform:translateY(-3px)}
 @media print{#intro{display:none}.rv{opacity:1!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}.rv{opacity:1!important;transform:none!important;transition:none!important}.pagev.pgin,#v-home.homein{animation:none!important}}
 
@@ -446,3 +446,33 @@ a.pc:hover{background:#ebe5d9}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .home.sem-l{grid-template-columns:minmax(0,1fr) 300px}
 @media(max-width:1020px){.home.sem-l{grid-template-columns:1fr}}
+/* ===== regras de apresentação (24/11/2026) ===== */
+/* colunas: a foto da matéria nunca passa da largura do texto; enquadramento pelo rosto */
+.hero.hero-col{margin:0 0 8px}
+.foto.rosto img{object-position:50% 22%}
+/* home: colunas e convidados do dia, todos com o mesmo destaque */
+.colunas-dia{display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
+.colitem{flex:0 1 calc((100% - (var(--n,2) - 1) * 28px) / var(--n,2));display:flex;gap:16px;align-items:flex-start;padding-top:16px;border-top:2px solid var(--preto)}
+.colitem .av{width:92px;height:92px;border-radius:50%;background:#e4dccd;flex:none;overflow:hidden}
+.colitem .av img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.colitem .av .ini{display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:var(--preto);color:var(--creme);font:700 30px 'PT Serif',serif}
+.colitem .h{font-size:23px;margin:4px 0 6px}
+.colitem:hover .h{text-decoration:underline;text-underline-offset:3px}
+.colunas-dia.vert .colitem{flex-direction:column;gap:12px}
+.colunas-dia.vert .colitem .h{font-size:21px}
+@media(max-width:1020px){.colitem{flex-basis:calc(50% - 14px)}.colunas-dia.vert .colitem{flex-direction:row}}
+@media(max-width:600px){.colitem{flex-basis:100%}.colitem .av{width:76px;height:76px}}
+/* home: lista "Últimas" */
+.ult{list-style:none;margin-top:6px}
+.ult li{display:flex;gap:10px;padding:8px 0}
+.ult li+li{border-top:1px solid var(--linha)}
+.ult .n{color:var(--verm);font-size:22px;line-height:1;font-weight:700}
+/* home: as colunas laterais acompanham a caixa central; no celular, listas curtas */
+@media(min-width:1021px){.home{align-items:start}}
+@media(max-width:1020px){.col-l .it:nth-child(n+5),.ult li:nth-child(n+6){display:none}}
+/* editorias: grade de 3 */
+.c3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.c3 .card .h{font-size:21px;margin:9px 0 5px}
+.c3 .card p{font-size:15px;color:#3a352f}
+@media(max-width:900px){.c3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.c3{grid-template-columns:1fr}}

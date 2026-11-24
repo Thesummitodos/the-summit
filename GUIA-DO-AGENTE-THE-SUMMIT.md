@@ -57,3 +57,11 @@ O Matheus envia a foto de cada matéria pelo painel (campo **Foto, arquivo**). O
 - **Erro ao publicar no painel**: quase sempre é travessão no texto, foto sem crédito ou menos de 2 fontes.
 - **O site não mudou depois de publicar**: espere 2 minutos e recarregue com Ctrl + F5.
 - Qualquer outro problema técnico: falar com o Henrique.
+
+## 10. Regras de apresentação (automáticas no site)
+
+- **Foto das colunas**: em Colunas e convidados, a foto da matéria fica na largura do texto, nunca mais larga, com enquadramento pelo rosto.
+- **Mesmo destaque para todos os colunistas**: na home e na página da editoria, todas as colunas e convidados aparecem com o mesmo tamanho. Nenhum colunista é principal.
+- **Todas as colunas do dia na home**: o bloco "Colunas e convidados" mostra todas as colunas e entrevistas da edição de hoje (o editorial fica na página da editoria).
+- **Sem buracos**: as colunas laterais da home mostram só os itens que cabem na altura da caixa central; nas editorias, o que não cabe ao lado da principal desce para uma grade.
+- **Newsletter no lugar do canal de WhatsApp**: o link de inscrição fica em Configurações, campo "Link da newsletter". Vazio, o site mostra "Newsletter em breve".
