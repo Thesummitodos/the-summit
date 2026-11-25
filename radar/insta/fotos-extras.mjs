@@ -311,15 +311,22 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
   async function baixar(f) {
     const arq = join(pasta, createHash('md5').update(f.url).digest('hex').slice(0, 12) + (/\.png$/i.test(f.url) ? '.png' : '.jpg'));
     if (!existsSync(arq)) {
-      try {
-        const r = await pedir(f.url, 1); // foto recusada: pula para a próxima candidata, sem esperar
-        if (!r.ok) return null;
-        const dados = Buffer.from(await r.arrayBuffer());
-        if (dados.length < 5000) return null; // resposta de erro, não é foto
-        writeFileSync(arq, dados);
-      } catch {
-        return null;
+      // 1º o servidor de imagens; se ele recusar (bloqueia o IP quando há pedidos demais), o thumb.php do
+      // próprio Commons, que entrega a mesma foto em 1280 px
+      const pagina = f.titulo && `https://commons.wikimedia.org/w/thumb.php?f=${encodeURIComponent(f.titulo.replace(/^File:/, '').replace(/ /g, '_'))}&w=1280`;
+      let ok = false;
+      for (const url of [f.url, pagina].filter(Boolean)) {
+        try {
+          const r = await pedir(url, 1); // foto recusada: tenta o outro caminho ou pula, sem esperar
+          if (!r.ok) continue;
+          const dados = Buffer.from(await r.arrayBuffer());
+          if (dados.length < 5000) continue; // resposta de erro, não é foto
+          writeFileSync(arq, dados);
+          ok = true;
+          break;
+        } catch {}
       }
+      if (!ok) return null;
     }
     // nome do arquivo vira legenda: tira "_", "(cropped)", números soltos no fim e datas
     const desc = f.desc.replace(/_/g, ' ').replace(/\((cropped|crop|\d+)\)/gi, '').replace(/([\s-]+\d{1,4})+\s*$/, '').replace(/\s+/g, ' ').trim().slice(0, 90);
@@ -341,6 +348,26 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
     return null;
   }
 
+  // IA local (só com IA_FOTOS=1 e o Ollama ligado, ver bot/ia-fotos/escolher.mjs): escolhe a foto principal
+  // olhando a imagem de verdade. Se falhar, a matéria segue pelo jeito de sempre logo abaixo.
+  let ia = null;
+  if (process.env.IA_FOTOS === '1') {
+    try {
+      ia = await import('../../bot/ia-fotos/escolher.mjs');
+      if (!(await ia.iaDisponivel())) ia = null;
+    } catch (e) {
+      console.log(`IA das fotos: não carregou (${e.message.slice(0, 100)}); uso a escolha de sempre.`);
+      ia = null;
+    }
+  }
+  const buscarCache = async (termo) => {
+    if (!cache[termo]?.length) {
+      cache[termo] = await buscar(termo);
+      writeFileSync(arqCache, JSON.stringify(cache, null, 1));
+    }
+    return cache[termo];
+  };
+
   const out = {};
   // 1º a foto principal de cada matéria (notícias antes de editorial, briefing e coluna, que repetem o assunto),
   // depois as extras: assim uma extra nunca "rouba" a foto principal de outra matéria
@@ -348,6 +375,29 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
   for (const i of ordem) {
     out[i] = [];
     if (pular.has(i)) continue;
+    if (ia) {
+      try {
+        const t0 = Date.now();
+        const ordemIA = await ia.escolherPrincipal(materias[i], { buscar: buscarCache, repetida: (f) => reg.repetida(f), termosDeTema, pasta });
+        let p = null;
+        for (const f of ordemIA) {
+          const b = await baixar(f);
+          if (b && !reg.repetida(b)) {
+            reg.usar(b);
+            p = { ...b, ia: true };
+            break;
+          }
+        }
+        if (p) {
+          out[i].push(p);
+          termosPrincipais.add(norm(p.termo));
+          continue;
+        }
+        if (Date.now() - t0 > 240000) ia = null; // lento demais (mais de 4 min numa matéria): desliga nesta rodada
+      } catch (e) {
+        console.log(`IA das fotos: erro em "${materias[i].titulo.slice(0, 50)}" (${e.message.slice(0, 100)}); uso a escolha de sempre.`);
+      }
+    }
     // a foto principal não sai da lista de candidatas de assunto já usado; as extras ainda podem usar as que sobraram
     const guardadas = candidatas[i].lista.filter((f) => termosPrincipais.has(norm(f.termo)));
     const p = await proxima(candidatas[i], true);

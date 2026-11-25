@@ -1,0 +1,72 @@
+# TESTE (temporário): mede na nuvem a escolha de fotos com IA local (Ollama + gemma3:4b + CLIP) antes de ligar
+# no robô. Roda a edição Nº 10 do jeito de sempre e com IA, e mostra lado a lado no log, com o tempo.
+# Não manda nada no Telegram e não mexe no site. Pode apagar depois que a IA for ligada no robo.yml.
+name: Teste das fotos com IA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ccr-6e914464-hbef4f]
+    paths:
+      - bot/ia-fotos/**
+      - radar/insta/fotos-extras.mjs
+      - .github/workflows/ia-fotos-teste.yml
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OLLAMA_MODELS: /home/runner/ollama-modelos
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            radar
+            bot
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lembrar os modelos de IA já baixados
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/ollama-modelos
+            bot/ia-fotos/modelos
+          key: ia-modelos-gemma3-4b-clip16-v1
+
+      - name: Instalar o Ollama
+        run: |
+          t0=$(date +%s)
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 1; done
+          echo "Instalação do Ollama: $(( $(date +%s) - t0 )) s"
+
+      - name: Baixar o modelo de texto (só na 1ª vez; depois vem do cache)
+        run: |
+          t0=$(date +%s)
+          ollama pull gemma3:4b
+          echo "Modelo: $(( $(date +%s) - t0 )) s"
+          du -sh /home/runner/ollama-modelos
+
+      - name: Instalar as ferramentas
+        run: |
+          t0=$(date +%s)
+          (cd radar/insta && npm ci --no-audit --no-fund --omit=optional)
+          (cd bot/ia-fotos && npm ci --no-audit --no-fund)
+          echo "npm: $(( $(date +%s) - t0 )) s"
+
+      - name: Comparar as fotos (sempre x IA)
+        run: node bot/ia-fotos/teste-nuvem.mjs
+
+      - name: Guardar a comparação (imagens)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: comparacao-fotos
+          path: bot/ia-fotos/saida/comparar
+          if-no-files-found: ignore

@@ -1,6 +1,6 @@
 // IA local (Ollama): lê a matéria e diz o que a foto deve mostrar e o que buscar no Wikimedia Commons.
-const OLLAMA = process.env.OLLAMA_URL || 'http://127.0.0.1:11434';
-export const MODELO = process.env.IA_MODELO || 'qwen2.5:3b';
+export const OLLAMA = process.env.OLLAMA_URL || 'http://127.0.0.1:11434';
+export const MODELO = process.env.IA_MODELO || 'gemma3:4b';
 
 const INSTRUCOES = `Você escolhe a foto de uma matéria de jornal brasileiro. A foto virá do Wikimedia Commons, um acervo livre que tem: retratos de pessoas PÚBLICAS (políticos, ministros, juízes, papa, empresários famosos), prédios e instituições, lugares, objetos e cenas genéricas. Ele NÃO tem foto do fato do dia nem de pessoas comuns.
 Responda SÓ com JSON:
@@ -48,6 +48,7 @@ export async function pensar(m) {
   const t0 = Date.now();
   const r = await fetch(`${OLLAMA}/api/chat`, {
     method: 'POST',
+    signal: AbortSignal.timeout(180000),
     body: JSON.stringify({
       model: MODELO,
       stream: false,
@@ -71,6 +72,7 @@ export async function pensar(m) {
   if (!buscas.length || !out.cena) {
     const r2 = await fetch(`${OLLAMA}/api/chat`, {
       method: 'POST',
+    signal: AbortSignal.timeout(180000),
       body: JSON.stringify({
         model: MODELO, stream: false, format: 'json', options: { temperature: 0.3, seed: 2, num_ctx: 2048 }, keep_alive: '10m',
         messages: [{ role: 'user', content: `Notícia: ${m.titulo}. ${m.linha_fina || ''}\nResponda só JSON: {"buscas": [3 buscas curtas em INGLÊS para achar uma foto do assunto no Wikimedia Commons, ex. "dolphins", "jet ski", "Copacabana beach"], "cena": "frase curta em inglês descrevendo a foto ideal"}` }],
