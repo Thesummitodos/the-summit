@@ -1300,6 +1300,7 @@ writeFileSync(
   JSON.stringify(
     {
       pdf: saida,
+      paginas_total: medida.paginas.length,
       edicao: ed.edicao,
       materias: ed.materias.map((m, i) => ({
         ...Object.fromEntries(Object.entries(m).filter(([k]) => k !== 'corpo')),
@@ -1307,6 +1308,11 @@ writeFileSync(
         pagina: estado.pags[i] ?? null,
         foto_arquivo: arquivoFoto(m),
         foto_legenda: semTags(legendaDe(m)),
+        // para o site (bot/robo/publicar.mjs): de onde baixar a mesma foto, ou o caminho dela se já está no site
+        foto_url: !FOTOS[m.titulo] && !PRINCIPAL.get(m)?.retrato ? PRINCIPAL.get(m)?.url || null : null,
+        foto_titulo: !FOTOS[m.titulo] && !PRINCIPAL.get(m)?.retrato ? PRINCIPAL.get(m)?.titulo || null : null,
+        foto_desc: PRINCIPAL.get(m)?.desc || null,
+        foto_site: FOTOS[m.titulo] || (PRINCIPAL.get(m)?.retrato && PRINCIPAL.get(m).arq.includes('/public/') ? PRINCIPAL.get(m).arq.replace(/^.*\/public(?=\/)/, '') : null),
         extras: (EXTRAS[i] || []).filter((f) => !f.retrato).slice(0, 3).map((f) => ({ arq: f.arq, legenda: f.legenda })),
       })),
     },

@@ -1,0 +1,22 @@
+# Reconstrói o site à 0h05 e às 6h05 (horário de Brasília): a edição publicada à noite pelo robô (com a data
+# de amanhã) vira a "edição de hoje", e a data do topo e a janela de frescor dos destaques viram sozinhas.
+# Usa 2 builds por dia (cerca de 60 por mês, dentro do limite de 500 do plano grátis da Cloudflare).
+# Precisa do secret CF_DEPLOY_HOOK (Cloudflare: projeto the-summit → Configurações → Builds → Deploy hooks).
+# (Substitui extras/rebuild-diario.yml, que era a versão desligada.)
+name: Rebuild diário
+on:
+  schedule:
+    - cron: '5 3 * * *'
+    - cron: '5 9 * * *'
+  workflow_dispatch: {}
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispara o deploy no Cloudflare Pages
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "::warning::Secret CF_DEPLOY_HOOK não configurado: o site não foi reconstruído."; exit 0; fi
+          curl -fsS -X POST "$HOOK"

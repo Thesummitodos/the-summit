@@ -17,7 +17,7 @@ on:
 
 # o robô pede a rodada das fotos com IA chamando este mesmo workflow
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 jobs:

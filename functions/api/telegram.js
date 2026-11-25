@@ -34,6 +34,7 @@ function comMenu(t) {
 const PESADOS = new Set(['sel', 'ped', 'auto', 'insta', 'vp', 'edok', 'remontar']);
 const PESADO_PREFIXO = /^(rq|rv|lv|rp|ep):/;
 const AVISO = {
+  pub: '🌐 Publicando a edição no site (matérias, fotos e PDF). Leva 1 a 2 minutos, depois a Cloudflare põe no ar...',
   sel: '🔎 Buscando as notícias mais importantes de hoje. A seleção chega em 1 a 2 minutos...',
   ped: '⏳ Montando o pedido para o Claude (lendo as reportagens). Chega em 1 a 3 minutos...',
   auto: '🤖 Fazendo a revista sozinho: leio as agências, escrevo as matérias e monto o PDF. Chega em 4 a 6 minutos...',
@@ -172,7 +173,7 @@ async function tratar(u, env) {
     }
     if (PESADOS.has(d)) return pesado(d);
     if (PESADO_PREFIXO.test(d)) return pesado(d.slice(0, 2));
-    if (d === 'pub') return enviar('🌐 <b>Teste:</b> nesta versão o robô ainda não sobe no site.\nNa versão final, aqui as matérias e as colunas entram no site e o robô responde "Publicado ✅" com o link.');
+    if (d === 'pub') return pesado('pub'); // o robô do GitHub publica no site (bot/robo/publicar.mjs)
     if (d === 'cor') return enviar('✏️ Peça a correção ao Claude, no mesmo chat da edição (ex.: "na matéria do Senado, troque o título para..."), e mande aqui o arquivo novo. A revista é montada de novo.\nPara trocar ou incluir coluna, use ✍️ Adicionar coluna.');
 
     const { estado, radar } = await lerGist(env);

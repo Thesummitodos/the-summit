@@ -507,6 +507,54 @@ async function montarEdicao(chat, { ia = false, antesDeEnviar = null } = {}) {
   return pdf[1];
 }
 
+// ------------------------------------------------------------ 3c. publicar no site (botão 🌐)
+// Usa a última revista mandada (o PDF do Telegram + a edição em texto + as fotos dela) e grava tudo no GitHub
+// num commit só (bot/robo/publicar.mjs). A Cloudflare põe no ar em 1 a 2 minutos.
+async function publicarNoSite(chat) {
+  const r = estado.edicaoResumo;
+  if (!estado.edicaoBruta || !r?.edicao?.data || !estado.ultimoPdfId) return enviar(chat, 'Ainda não tenho uma revista montada para publicar. Monte a edição primeiro.', VOLTAR);
+  if (!process.env.GITHUB_TOKEN || !process.env.GITHUB_REPOSITORY) return enviar(chat, '⚠️ Publicar só funciona no robô da nuvem.', VOLTAR);
+  const { arquivosDaEdicao, gravarNoGitHub } = await import(pathToFileURL(join(AQUI, 'publicar.mjs')).href);
+  // o PDF que está no Telegram (a última versão mandada, inclusive a com fotos da IA)
+  const f = await tg('getFile', { file_id: estado.ultimoPdfId });
+  const resp = await fetch(`https://api.telegram.org/file/bot${TOKEN}/${f.file_path}`, { signal: AbortSignal.timeout(120000) });
+  if (!resp.ok) throw new Error(`não consegui baixar o PDF do Telegram (${resp.status})`);
+  const pdf = Buffer.from(await resp.arrayBuffer());
+  // número e data da edição que virou o PDF (não os de "agora": publicar depois da meia-noite não muda a data)
+  const txt = juntarColunas(estado.edicaoBruta, { numero: r.edicao.numero, data: r.edicao.data });
+  // endereços já usados por matérias de outras datas (os desta data podem ser regravados)
+  const [dd, mm, aa] = r.edicao.data.split('/');
+  const lista = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/contents/content/materias?ref=main`, {
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo' },
+    signal: AbortSignal.timeout(30000),
+  })
+    .then((x) => (x.ok ? x.json() : []))
+    .catch(() => []);
+  const ocupados = new Set(lista.map((f) => f.name).filter((n) => !n.startsWith(`${aa}-${mm}-${dd}-`)).map((n) => n.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '')));
+  const pub = await arquivosDaEdicao({ txt, resumo: r, pdf, ocupados });
+  const sha = await gravarNoGitHub({
+    repo: process.env.GITHUB_REPOSITORY,
+    token: process.env.GITHUB_TOKEN,
+    arquivos: pub.arquivos,
+    mensagem: `Edição ${pub.dataIso} (Nº ${pub.numero}) publicada pelo robô do Telegram\n\n${pub.qtd} matérias, PDF e fotos.`,
+  });
+  estado.publicado = { data: pub.dataIso, sha, quando: new Date().toISOString() };
+  salvar();
+  const site = 'https://thesummitbrasil.com.br';
+  const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date());
+  const avisos = pub.avisos.length ? `\n\nConferir:\n${pub.avisos.slice(0, 6).map((a) => `• ${esc(a)}`).join('\n')}` : '';
+  return enviar(
+    chat,
+    `✅ <b>Publicado!</b> ${pub.qtd} matérias, as fotos e o PDF da Edição Nº ${esc(pub.numero)}.\n` +
+      `Em 1 a 2 minutos já aparece no site: ${site}` +
+      (pub.slugManchete ? `\nManchete: ${site}/materia/${pub.slugManchete}` : '') +
+      (pub.dataIso > hoje ? `\n\nA edição tem a data de amanhã (${esc(r.edicao.data)}): as matérias já aparecem agora, e a capa e o PDF viram a "edição de hoje" depois da meia-noite.` : '') +
+      `\n\nPara corrigir: corrija, monte de novo e toque em Publicar outra vez (as mesmas páginas são atualizadas).` +
+      avisos,
+    VOLTAR,
+  );
+}
+
 // ------------------------------------------------------------ 3b. fotos escolhidas pela IA (em segundo plano)
 // Depois do PDF, o robô chama a si mesmo no GitHub com ia=true: essa rodada liga o Ollama (gemma3:4b) + CLIP,
 // monta a revista de novo com fotos melhores e manda a nova versão (uns 25 min). Trava: no máximo
@@ -857,8 +905,7 @@ async function aoBotao(q) {
   if (d.startsWith('lv:')) return videosDoRadar(chat, +d.slice(3)).catch((e) => enviar(chat, `⚠️ Não consegui fazer o vídeo: ${esc(e.message.slice(0, 300))}`, VOLTAR));
   if (d.startsWith('rv:')) return videosDaRodadaRemota(chat, q, +d.slice(3)).catch((e) => enviar(chat, `⚠️ Não consegui fazer o vídeo: ${esc(e.message.slice(0, 300))}`, VOLTAR));
   if (d === 'rc') return carrosselDoRadar(chat);
-  if (d === 'pub')
-    return enviar(chat, '🌐 <b>Teste:</b> nesta versão o robô ainda não sobe no site.\nNa versão final, aqui as matérias e as colunas entram no site e o robô responde "Publicado ✅" com o link.');
+  if (d === 'pub') return publicarNoSite(chat);
   if (d === 'cor')
     return enviar(chat, '✏️ Peça a correção ao Claude, no mesmo chat da edição (ex.: "na matéria do Senado, troque o título para..."), e mande aqui o arquivo novo. A revista é montada de novo.\nPara trocar ou incluir coluna, use ✍️ Adicionar coluna.');
 }
