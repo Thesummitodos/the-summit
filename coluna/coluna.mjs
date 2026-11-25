@@ -62,7 +62,15 @@ const sinal = (p) => `${p > 0 ? '▲' : p < 0 ? '▼' : '='} ${p > 0 ? '+' : ''}
 async function baixar(url, aceitar = '*/*') {
   const r = await fetch(url, { headers: { ...UA, accept: aceitar }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.text();
+  // alguns sites mandam em ISO-8859-1 (acentos viravam "D�lar")
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  const cab = (r.headers.get('content-type') || '') + new TextDecoder('latin1').decode(bytes.slice(0, 200));
+  const cs = (cab.match(/charset=["']?([\w-]+)/i) || cab.match(/encoding=["']([\w-]+)/i) || [])[1] || 'utf-8';
+  try {
+    return new TextDecoder(cs.toLowerCase()).decode(bytes);
+  } catch {
+    return new TextDecoder('utf-8').decode(bytes);
+  }
 }
 const json = async (url) => JSON.parse(await baixar(url, 'application/json'));
 
@@ -98,6 +106,8 @@ function lerFeed(xml, fonte) {
       // Google Notícias: "Título - Veículo"; usa o veículo de verdade
       const m = titulo.match(/^(.*\S)\s+-\s+([^-]+)$/);
       if (m) [titulo, veiculo] = [m[1], m[2].trim()];
+      veiculo = CONFIG.apelidos?.[veiculo] || veiculo;
+      if (!(CONFIG.veiculosGoogle || []).includes(veiculo)) veiculo = null; // site desconhecido: fica de fora
     }
     const t = Date.parse(limpar(campo(b, 'pubDate', 'published', 'updated', 'dc:date')));
     return {
@@ -151,6 +161,7 @@ async function noticias() {
   const vistos = new Set();
   const itens = listas
     .flat()
+    .filter((i) => i.veiculo && !/\/patrocinado\/|publieditorial|conteudo-de-marca/i.test(i.link))
     .filter((i) => i.titulo && i.link && i.t && i.t >= desde && i.t <= agora.getTime() + 3600e3)
     .filter((i) => !RE_FORA.test(i.titulo))
     .filter((i) => !i.filtrar || RE_PAUTA.test(`${i.titulo} ${i.resumo}`))
@@ -275,6 +286,19 @@ async function mercado() {
 
 const RE_IBGE_ECON = /ipca|inpc|pib|contas nacionais|pnad|desocupa|produ[çc][ãa]o industrial|com[ée]rcio|servi[çc]os|pre[çc]os|custos|sinapi|ind[úu]stria|levantamento sistem[áa]tico|safra|emprego|rendimento/i;
 
+const NOMES_IBGE = [
+  [/^Índice Nacional de Preços ao Consumidor Amplo 15/i, 'IPCA-15 (prévia da inflação)'],
+  [/^Índice Nacional de Preços ao Consumidor Amplo/i, 'IPCA (inflação oficial)'],
+  [/^Índice Nacional de Preços ao Consumidor$/i, 'INPC (inflação das famílias de renda mais baixa)'],
+  [/^Sistema de Contas Nacionais Trimestrais/i, 'PIB do trimestre (Contas Nacionais)'],
+  [/^Pesquisa Nacional por Amostra de Domicílios Contínua.*mensal/i, 'PNAD Contínua (desemprego)'],
+  [/^Pesquisa Industrial Mensal - Produção Física - Brasil/i, 'produção industrial'],
+  [/^Pesquisa Mensal de Comércio/i, 'vendas do comércio (PMC)'],
+  [/^Pesquisa Mensal de Serviços/i, 'volume de serviços (PMS)'],
+  [/^Índice de Preços ao Produtor/i, 'IPP (preços na porta da fábrica)'],
+];
+const nomeIbge = (t) => (NOMES_IBGE.find(([re]) => re.test(t)) || [, t])[1];
+
 async function agendaIbge(ate) {
   // calendário de divulgações do IBGE (API pública)
   const br = (s) => `${s.slice(5, 7)}-${s.slice(8, 10)}-${s.slice(0, 4)}`;
@@ -289,7 +313,8 @@ async function agendaIbge(ate) {
     const dia = m[1].length === 4 ? `${m[1]}-${m[2]}-${m[3]}` : `${m[3]}-${m[2]}-${m[1]}`;
     const titulo = limpar(e.titulo || e.nome_produto || e.produto?.nome || e.nome || '');
     if (!titulo || !RE_IBGE_ECON.test(titulo)) continue;
-    out.push({ dia, hora: m[4] ? `${m[4]}h${m[5]}` : '', texto: `IBGE divulga ${titulo}` });
+    // a hora do calendário do IBGE nem sempre é a da divulgação (quase sempre 9h); não mostra
+    out.push({ dia, hora: '', texto: `IBGE divulga ${nomeIbge(titulo)}` });
   }
   return out;
 }
@@ -364,7 +389,9 @@ async function agenda() {
 
 function linkVeiculos(g, max = 4) {
   const porVeiculo = new Map();
-  for (const i of g.itens) if (!porVeiculo.has(i.veiculo)) porVeiculo.set(i.veiculo, i.link);
+  const direto = (l) => !l.includes('news.google.com');
+  for (const i of g.itens)
+    if (!porVeiculo.has(i.veiculo) || (direto(i.link) && !direto(porVeiculo.get(i.veiculo)))) porVeiculo.set(i.veiculo, i.link);
   return [...porVeiculo].slice(0, max).map(([v, l]) => `<a href="${esc(l)}">${esc(v)}</a>`).join(' · ');
 }
 
@@ -395,7 +422,7 @@ function sugestao(grupos, merc, ag) {
   for (const i of amanha.slice(0, 2)) ganchos.push(`${nomeDia(i.dia)}: ${limpar(i.texto)}`);
   if (ganchos.length) {
     linhas.push('', '<i>Ganchos do dia:</i>');
-    for (const g of ganchos) linhas.push(`• ${esc(g)}`);
+    for (const g of ganchos.slice(0, 6)) linhas.push(`• ${esc(g)}`);
   }
   return linhas.join('\n');
 }
