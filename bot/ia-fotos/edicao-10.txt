@@ -1,0 +1,674 @@
+=== EDIÇÃO ===
+numero: 10
+data: 24/11/2026
+dia_coberto: segunda-feira, 23 de novembro
+capa_destaque: R$ 18,7 bi
+capa_manchete: Câmara deve votar ajuste fiscal
+capa_foto: Câmara deve votar ajuste fiscal; proposta do governo pretende economizar R$ 70 bilhões | Imagem: a definir
+chamadas:
+- Brasil | Relator do plano Moretti vai sugerir novas medidas fiscais ao governo após votação na...
+- Rio | Desaparecimento do menino Edson Davi motiva ida da CDH ao Rio de Janeiro
+- Direito | Moraes determina citação de Flávio sobre calúnia contra Lula
+- Economia | Durigan vê pacote fiscal como 'primeiro passo' e diz discutir ajuste nas contas...
+---
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Câmara
+titulo: Câmara deve votar ajuste fiscal; proposta do governo pretende economizar R$ 70 bilhões
+linha_fina: A Câmara dos Deputados tem sessão marcada para a noite desta segunda-feira (23) com o objetivo de iniciar a discussão do projeto de ajuste fiscal (Projeto de Lei Complementar 299/26)
+autor: Redação The Summit
+foto: Câmara deve votar ajuste fiscal; proposta do governo pretende economizar R$ 70 bilhões | Imagem: a definir
+busca_foto: Chamber of Deputies of Brazil plenary
+numeros:
+- R$ 18,7 bi | Superávit primário
+citacao: Nós precisamos garantir um ajuste econômico e fiscal mais robusto para o país, para que tenhamos um ambiente saudável e condições de continuar protegendo socialmente quem mais precisa | Motta
+em_uma_linha: A votação depende do término da fase de discussão.
+chamada_insta: Câmara deve votar ajuste fiscal; proposta do governo pretende economizar R$ 70 bilhões
+fontes:
+- Agência Câmara: texto da reportagem (base desta matéria)
+- G1: trecho citado
+- Radar The Summit: 4 veículos noticiaram (G1, Agência Câmara, JOTA, Metrópoles)
+---
+A Câmara dos Deputados tem sessão marcada para a noite desta segunda-feira (23) com o objetivo de iniciar a discussão do projeto de ajuste fiscal (Projeto de Lei Complementar 299/26), que já passou no Senado e prevê economia para se atingir superávit primário de cerca de R$ 18,7 bilhões em 2027, segundo a Agência Câmara. A votação depende do término da fase de discussão.
+
+O presidente da Câmara, Hugo Motta (Republicanos-PB), já enfatizou a importância de garantir o ajuste econômico. “Nós precisamos garantir um ajuste econômico e fiscal mais robusto para o país, para que tenhamos um ambiente saudável e condições de continuar protegendo socialmente quem mais precisa”, disse Motta em suas redes sociais.
+
+## Em números
+
+Em comparação com 2026, o governo terá de economizar cerca de R$ 70,6 bilhões para chegar a esse montante, pois fechará o ano com déficit (resultado negativo) de menos R$ 52 bilhões.
+
+Segundo o projeto, o governo poderá bloquear mais despesas do que o mecanismo atual da Lei de Responsabilidade Fiscal (LRF) exige.
+
+Caso isso seja necessário para manter o foco na meta fiscal prometida, o crescimento real da despesa em relação ao ano anterior não poderá passar de 2%, contra os atuais 2,5% permitidos pelo arcabouço fiscal.
+
+## O que diz a proposta
+
+O relator da proposta, deputado Mauro Benevides Filho (União-CE), adiantou que não proporá mudanças, para que o texto siga diretamente para a sanção presidencial.
+
+O projeto permite ao governo adotar vários mecanismos para economizar, seja com a redução de incentivos tributários, com o contingenciamento ou com a limitação da compensação de créditos do contribuinte contra o Fisco.
+
+## A repercussão
+
+O G1 destacou: “O presidente Lula afirmou que o projeto é um ‘ajuste’ orçamentário.”
+
+O assunto foi destaque em 4 veículos acompanhados pela redação, entre eles G1, Agência Câmara, JOTA, Metrópoles.
+
+## O que muda agora
+
+Daqui para a frente, a votação depende do término da fase de discussão. O relator da proposta, deputado Mauro Benevides Filho (União-CE), adiantou que não proporá mudanças, para que o texto siga diretamente para a sanção presidencial.
+
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Câmara
+titulo: Relator do plano Moretti vai sugerir novas medidas fiscais ao governo após votação na Câmara
+linha_fina: O relator do plano Moretti na Câmara, deputado Mauro Benevides Filho (União-CE), disse que vai apresentar outras propostas econômicas ao governo Lula na próxima semana após a aprovação
+autor: Redação The Summit
+foto: Relator do plano Moretti vai sugerir novas medidas fiscais ao governo após votação na... | Imagem: a definir
+busca_foto: Moretti | Chamber of Deputies of Brazil plenary
+chamada_insta: Relator do plano Moretti vai sugerir novas medidas fiscais ao governo após votação na Câmara
+fontes:
+- Folha: trecho citado
+- Metrópoles: trecho citado
+- Radar The Summit: 2 veículos noticiaram (Folha, Metrópoles)
+---
+De acordo com a Folha, o relator do plano Moretti na Câmara, deputado Mauro Benevides Filho (União-CE), disse que vai apresentar outras propostas econômicas ao governo Lula na próxima semana após a aprovação do ajuste fiscal na Casa.
+
+## Na imprensa
+
+Segundo a Folha, “‘Já tem um projeto meu sobre o assunto, mas pretendo apresentar outras sugestões.”
+
+Segundo o Metrópoles, “o ministro da Fazenda, Dario Durigan, afirmou nesta segunda-feira (23/11) que pretende recomendar ao presidente Luiz Inácio Lula da Silva (PT) o encaminhamento de novas medidas fiscais ao Congresso Nacional nas próximas duas semanas.”
+
+A notícia apareceu em 2 veículos, como Folha, Metrópoles.
+
+## O que muda agora
+
+O The Summit acompanha os desdobramentos e volta ao assunto nas próximas edições.
+
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Coral do Senado é homenageado por 30 anos de história
+linha_fina: Durante a homenagem, representantes do grupo relembraram sua trajetória e destacaram sua relevância cultural
+autor: Redação The Summit
+foto: Coral do Senado é homenageado por 30 anos de história | Imagem: a definir
+busca_foto: Coral do Senado | Federal Senate of Brazil plenary
+em_uma_linha: Para o maestro do coro, Eldom Soares dos Santos, o grupo deve inspirar a criação de corais em outros órgãos públicos.
+chamada_insta: Coral do Senado é homenageado por 30 anos de história
+fontes:
+- Agência Senado: texto da reportagem (base desta matéria)
+- Radar The Summit: 1 veículo noticiou (Agência Senado)
+---
+Segundo a Agência Senado, os 30 anos do Coral do Senado foram comemorados em sessão especial nesta segunda-feira (23). Durante a homenagem, representantes do grupo relembraram sua trajetória e destacaram sua relevância cultural.
+
+Criado em 1996, o coro reúne servidores ativos e aposentados, colaboradores e membros da comunidade. Seu repertório é composto por músicas eruditas, populares e folclóricas.
+
+## Os detalhes
+
+A sessão especial aconteceu a pedido do senador Nelsinho Trad (PSD-MS), que fez a solicitação por meio de um requerimento: o RQS 709/2026.
+
+, O coral enriquece a vida cultural do Senado e contribui para um ambiente de trabalho mais humano, respeitoso, leve e harmônico, declarou ele ao conduzir a cerimônia.
+
+Nelsinho também declarou que o grupo contribui para o fortalecimento da cultura coral no Brasil, além de divulgar a imagem do Senado dentro e fora do país.
+
+O diretor-executivo do Coral do Senado, João Raul Jardim Meneses, frisou que os 30 anos de história do grupo são marcados não apenas pelas apresentações, mas também pelas relações construídas ao longo desse período e pelo compromisso do Senado com a cultura.
+
+, Ao garantir a continuidade do coral, a Casa mostra que a arte integra a vida pública, pois investir em cultura é investir no desenvolvimento humano, na sensibilidade e na convivência social, afirmou.
+
+Para o maestro do coro, Eldom Soares dos Santos, o grupo deve inspirar a criação de corais em outros órgãos públicos. Foi o que ocorreu, segundo ele, com os corais do Supremo Tribunal Federal (STF) e do Ministério Público do Trabalho (MPT).
+
+Ex-diretora-executiva do Coral do Senado, Maria Tereza Mariz Tavares salientou que a comemoração dos 30 anos reconhece a força transformadora da arte, a beleza da convivência e a capacidade da música de aproximar pessoas e construir pontes.
+
+, A maior lição do coral é que a harmonia não exige que sejamos iguais, mas nasce da capacidade de convivermos com as nossas diferenças, de ouvirmos uns aos outros e de compreendermos o valor de cada voz, enfatizou.
+
+Em paralelo, a ex-diretora financeira do grupo, Elizabeth dos Reis Guimarães, pediu o apoio da Mesa Diretora para vincular o Coral do Senado a uma unidade administrativa da Casa. Segundo ela, a institucionalização oficial do grupo é indispensável para a continuidade das apresentações nacionais e internacionais.
+
+## Entenda o caso
+
+Glicínia Mendes, que foi a maestrina do coro desde sua fundação até 2023, destacou que o repertório e as apresentações internacionais do Coral do Senado são planejados para cumprir a missão de promover a paz e o entendimento entre as pessoas.
+
+## O que muda agora
+
+Na sequência, para o maestro do coro, Eldom Soares dos Santos, o grupo deve inspirar a criação de corais em outros órgãos públicos.
+
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Paim defende mudança na contribuição das empresas para financiar Previdência
+linha_fina: Em discurso no Plenário, Paim disse que não quer acabar com a contribuição das empresas nem colocar em risco aposentadorias e pensões
+autor: Redação The Summit
+foto: Paim defende mudança na contribuição das empresas para financiar Previdência | Imagem: a definir
+busca_foto: Previdência
+numeros:
+- 20% | Milhares de empregados paga
+- 2,5% | Senado que previa contribuição
+- 1,4% | Embora discorde da alíquota
+em_uma_linha: O senador Paulo Paim (PT-RS) defendeu nesta segunda-feira (23) que as empresas passem a contribuir para a Previdência Social com base no faturamento, e não mais sobre a folha de salários.
+chamada_insta: Paim defende mudança na contribuição das empresas para financiar Previdência
+fontes:
+- Agência Senado: texto da reportagem (base desta matéria)
+- Radar The Summit: 1 veículo noticiou (Agência Senado)
+---
+O senador Paulo Paim (PT-RS) defendeu nesta segunda-feira (23) que as empresas passem a contribuir para a Previdência Social com base no faturamento, e não mais sobre a folha de salários, informou a Agência Senado. Em discurso no Plenário, Paim disse que não quer acabar com a contribuição das empresas nem colocar em risco aposentadorias e pensões.
+
+Para ele, o modelo atual é injusto, uma vez que uma indústria com milhares de empregados paga 20% sobre uma folha grande, enquanto empresas automatizadas, que faturam bilhões com poucos funcionários, pagam menos.
+
+## Entenda
+
+, Quero deixar bem claro: não estou propondo acabar com as contribuições das empresas, muito menos retirar dinheiro da Previdência ou colocar em risco o pagamento das aposentadorias e pensões. O que estou defendendo é justiça social. Quem emprega muita gente não pode ser penalizado por isso, e quem tem grande capacidade econômica também precisa contribuir de maneira mais justa, afirmou.
+
+O senador lembrou que apresentou um projeto de lei do Senado que previa contribuição de 2,5% sobre o faturamento (1% para exportadoras), sem alterar a arrecadação total (PLS 166/2004). Ele disse ainda que assinou a PEC 1/2026, que segue o mesmo princípio, embora discorde da alíquota de 1,4% prevista na proposta, apresentada pelo senador Laércio Oliveira (PP-SE). Para Paim, o ideal seria começar com 2,5% e ajustar depois de um período de teste.
+
+:::quadro Os pontos principais
+
+- **2,5%.** O senador lembrou que apresentou um projeto de lei do Senado que previa contribuição de 2,5% sobre o faturamento (1% para exportadoras), sem alterar a arrecadação total (PLS 166/2004).
+
+- **1,4%.** Ele disse ainda que assinou a PEC 1/2026, que segue o mesmo princípio, embora discorde da alíquota de 1,4% prevista na proposta, apresentada pelo senador Laércio Oliveira (PP-SE).
+
+- **2,5%.** Para Paim, o ideal seria começar com 2,5% e ajustar depois de um período de teste.
+
+:::
+
+## O que muda agora
+
+A revista segue acompanhando o caso e traz as novidades nas próximas edições.
+
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Rio de Janeiro · Oriente Médio
+titulo: Desaparecimento do menino Edson Davi motiva ida da CDH ao Rio de Janeiro
+linha_fina: A visita de dois dias acompanhou as investigações do sumiço do menino Edson Davi em janeiro de 2024 na Barra da Tijuca, aos seis anos de idade
+autor: Redação The Summit
+foto: Desaparecimento do menino Edson Davi motiva ida da CDH ao Rio de Janeiro | Imagem: a definir
+busca_foto: Edson Davi | CDH
+numeros:
+- 9.458 | Lei Municipal
+em_uma_linha: A Comissão de Direitos Humanos (CDH) concluiu diligência externa ao Rio de Janeiro (RJ) nesta sexta-feira (20) com sinalização de propostas para acelerar investigação sobre crianças desaparecidas.
+chamada_insta: Desaparecimento do menino Edson Davi motiva ida da CDH ao Rio de Janeiro
+fontes:
+- Agência Senado: texto da reportagem (base desta matéria)
+- Radar The Summit: 1 veículo noticiou (Agência Senado)
+---
+De acordo com a Agência Senado, a Comissão de Direitos Humanos (CDH) concluiu diligência externa ao Rio de Janeiro (RJ) nesta sexta-feira (20) com sinalização de propostas para acelerar investigação sobre crianças desaparecidas. A visita de dois dias acompanhou as investigações do sumiço do menino Edson Davi em janeiro de 2024 na Barra da Tijuca, aos seis anos de idade. A CDH conversou com órgãos investigadores, com a família da criança, e visitou a praia em que ocorreu o desaparecimento.
+
+A presidente da CDH, senadora Damares Alves (Republicanos-DF), afirmou que apresentará relatório com proposta para fortalecer as investigações que envolvem crianças desaparecidas. Ela apontou que outros casos acompanhados pela comissão, na ilha do Marajó (PA), em Bacabal (MA) e Eldorado (PA), revelaram erros similares. No caso de Edson Davi, Damares criticou o atraso na coleta do material genético da mãe, que só ocorreu recentemente, após quase três anos de desaparecimento.
+
+## O que diz a proposta
+
+, Os cinco casos têm erros no início da investigação. As 24 horas iniciais são decisivas para encontrar essas crianças. Vamos apresentar um relatório dessa diligência com novas propostas para mudar a legislação e com proposta do protocolo [unificado nacional em caso de desaparecimento de crianças], disse à TV Senado.
+
+Em paralelo, na quinta-feira (19), Damares visitou o Ministério Público e a Polícia Civil do Rio de Janeiro, que conduzem investigações distintas, ainda sem conclusão. A polícia aponta que a hipótese mais provável é que a criança se afogou no mar, mas não encontraram o corpo. Já o Ministério Público trabalha em sigilo com todas as linhas possíveis. A mãe da criança, Marize Antônia Silva Araújo, menciona possível sequestro.
+
+No mesmo dia, a comissão se reuniu na Câmara dos Vereadores do Rio de Janeiro com os parlamentares e representantes da Fundação para a Infância e Adolescência (FIA). O município carioca aprovou, em junho, a Lei Edson Davi (Lei Municipal 9.458, de 2026), que determina instalação de câmeras nas praias da cidade.
+
+## Mais detalhes
+
+Na sexta-feira (20), Damares conversou com a família de Edson Davi, cujos pais trabalham como barraqueiros na praia. A comissão visitou o Posto 4 na praia da Barra da Tijuca. Damares afirmou que havia câmeras no local do desaparecimento, mas elas não estavam funcionando.
+
+Marize Araújo, mãe da criança, elogiou a diligência externa da CDH. Ela também havia sido ouvida no Senado em março em audiência pública sobre o desaparecimento de crianças.
+
+, Hoje a vinda do Senado aqui, quase três anos depois [do desaparecimento], me trouxe esperança e gratidão.
+
+A diligência decorreu da aprovação do Requerimento (REQ) 135/2026 - CDH.
+
+Na prática, durante a diligência, Damares defendeu um protocolo nacional para busca de crianças desaparecidas. Em agosto deste ano, a CDH aprovou a criação de um sistema nacional de alerta e notificação em tempo real para ajudar na localização de pessoas desaparecidas. De Damares Alves, o PL 5.533/2025 classifica os desaparecimentos como voluntários, involuntários ou criminosos e determina o início imediato das buscas após o registro da ocorrência. A proposta cria o Sistema Nacional de Alerta e Notificação de Pessoas Desaparecidas (Sanpd).
+
+Também o projeto, que ainda aguarda designação de relator na Comissão de Constituição e Justiça (CCJ) do Senado, altera a Política Nacional de Busca de Pessoas Desaparecidas (Lei 13.812, de 2019) e foi aprovado na forma de um substitutivo do senador Marcio Bittar (PL-AC).
+
+:::quadro Em resumo
+
+- A CDH conversou com órgãos investigadores, com a família da criança, e visitou a praia em que ocorreu o desaparecimento.
+
+- A presidente da CDH, senadora Damares Alves (Republicanos-DF), afirmou que apresentará relatório com proposta para fortalecer as investigações que envolvem crianças desaparecidas.
+
+- As 24 horas iniciais são decisivas para encontrar essas crianças.
+
+- A polícia aponta que a hipótese mais provável é que a criança se afogou no mar, mas não encontraram o corpo.
+
+- A mãe da criança, Marize Antônia Silva Araújo, menciona possível sequestro.
+
+:::
+
+## O que muda agora
+
+Na sequência, o projeto, que ainda aguarda designação de relator na Comissão de Constituição e Justiça (CCJ) do Senado, altera a Política Nacional de Busca de Pessoas Desaparecidas (Lei 13.812, de 2019) e foi aprovado na forma de um substitutivo do senador Marcio Bittar (PL-AC).
+
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Rio de Janeiro · VÍDEO
+titulo: Golfinhos acompanham homem em moto aquática por trecho na orla do Rio; VÍDEO
+linha_fina: Os animais começaram a saltar ao lado dele e o acompanharam por aproximadamente 15 minutos, dando um show de exibição com saltos muito próximos
+autor: Redação The Summit
+foto: Golfinhos acompanham homem em moto aquática por trecho na orla do Rio; VÍDEO | Imagem: a definir
+busca_foto: VÍDEO
+chamada_insta: Golfinhos acompanham homem em moto aquática por trecho na orla do Rio; VÍDEO
+fontes:
+- G1 Rio: trecho citado
+- Radar The Summit: 1 veículo noticiou (G1 Rio)
+---
+Golfinhos são flagrados por advogado na orla do Rio O advogado Felipe Martins pilotava uma moto aquática pela orla da Zona Sudoeste do Rio de Janeiro no domingo (22) quando percebeu a aproximação de um grupo de cerca de 10 golfinhos, informou o G1 Rio.
+
+## O que outros veículos destacam
+
+O G1 Rio destacou: “Felipe contou: ‘Não sei se terei a oportunidade de ver isso novamente’.”
+
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Direito · Governo
+titulo: Moraes determina citação de Flávio sobre calúnia contra Lula
+linha_fina: O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), determinou nesta segunda-feira (23) que o senador Flávio Bolsonaro (PL-RJ) seja citado por edital para apresentar defesa
+autor: Redação The Summit
+foto: Moraes determina citação de Flávio sobre calúnia contra Lula | Imagem: a definir
+busca_foto: Alexandre de Moraes | Flávio
+em_uma_linha: Dessa forma, segundo o ministro, Flávio deve ser citado por edital, que será publicado na internet, e entregar sua defesa no prazo de 15 dias.
+chamada_insta: Moraes determina citação de Flávio sobre calúnia contra Lula
+fontes:
+- Agência Brasil: texto da reportagem (base desta matéria)
+- G1: trecho citado
+- Estadão: trecho citado
+- Radar The Summit: 5 veículos noticiaram (G1, Estadão, Poder360, Agência Brasil, InfoMoney)
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), determinou nesta segunda-feira (23) que o senador Flávio Bolsonaro (PL-RJ) seja citado por edital para apresentar defesa sobre a acusação de calúnia contra o presidente Luiz Inácio Lula da Silva, segundo a Agência Brasil.
+
+Na semana passada, Flávio foi denunciado ao Supremo pela Procuradoria-Geral da República (PGR), no caso que trata da postagem feita pelo parlamentar na rede social X, no dia 3 de janeiro deste ano, quando o ex-presidente da Venezuela Nicolás Maduro foi capturado pelos Estados Unidos.
+
+## O que disseram
+
+Na publicação, o senador escreveu “Lula será delatado. É o fim do Foro de São Paulo: tráfico internacional de drogas e armas, lavagem de dinheiro, suporte a terroristas e ditaduras, eleições fraudadas".
+
+De acordo com a acusação, o senador relacionou o nome do presidente aos crimes citados na postagem.
+
+Na decisão, Moraes relembrou que o senador foi obrigado a entregar os passaportes, mas fugiu para os Estados Unidos após o resultado das eleições presidenciais. Dessa forma, segundo o ministro, Flávio deve ser citado por edital, que será publicado na internet, e entregar sua defesa no prazo de 15 dias.
+
+## O julgamento
+
+O ministro afirmou: “A jurisprudência do Supremo Tribunal Federal entende que é válida a citação por edital nas ocasiões em que o réu permanece em local incerto e não sabido, inclusive no exterior, com evidente propósito de frustrar a aplicação da lei penal.”
+
+Após o cumprimento do prazo, Moraes poderá determinar a atuação da Defensoria Pública se o senador não constituir um advogado particular.
+
+## A repercussão
+
+O G1 destacou: “Após o prazo de 15 dias para manifestação da defesa, a Primeira Turma do STF decidirá se aceita a acusação e torna o senador réu.”
+
+Segundo o Estadão, “‘No caso dos autos, o denunciado FLÁVIO NANTES BOLSONARO, não obstante o bloqueio prévio de seus passaportes por decisão judicial, evadiu-se do território nacional, encontrando-se nos Estados Unidos, em local incerto e não sabido.”
+
+A notícia apareceu em 5 veículos, como G1, Estadão, Poder360, Agência Brasil.
+
+## O que muda agora
+
+Agora, Dessa forma, segundo o ministro, Flávio deve ser citado por edital, que será publicado na internet, e entregar sua defesa no prazo de 15 dias. Após o cumprimento do prazo, Moraes poderá determinar a atuação da Defensoria Pública se o senador não constituir um advogado particular.
+
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Direito · STF
+titulo: Lula se reúne com cúpula do Congresso e ministros do STF para definir substituto de Barroso
+linha_fina: Presidente da República, Luiz Inácio Lula da Silva, durante gravação de Live com o Presidente do Governo do Reino da Espanha, Pedro Sanchez Ricardo Stuckert/PR O presidente Luiz Inácio
+autor: Redação The Summit
+foto: Lula se reúne com cúpula do Congresso e ministros do STF para definir substituto de... | Imagem: a definir
+busca_foto: Luiz Inácio Lula da Silva | Luís Roberto Barroso | Supreme Federal Court of Brazil
+chamada_insta: Lula se reúne com cúpula do Congresso e ministros do STF para definir substituto de Barroso
+fontes:
+- Valor: trecho citado
+- Radar The Summit: 2 veículos noticiaram (G1, Valor)
+---
+De acordo com o G1, presidente da República, Luiz Inácio Lula da Silva, durante gravação de Live com o Presidente do Governo do Reino da Espanha, Pedro Sanchez Ricardo Stuckert/PR O presidente Luiz Inácio Lula da Silva (PT) se reuniu, no sábado (21), com a cúpula do Congresso e ministros do Supremo Tribunal Federal (STF) para definir o nome do substituto de Luís Roberto Barroso no tribunal.
+
+## O que outros veículos destacam
+
+Segundo o Valor, “Internamente, ministros mais próximos a Moraes têm preferência por Pacheco.”
+
+2 veículos noticiaram o caso ao longo do dia, entre eles G1, Valor.
+
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Direito · Pessoas
+titulo: Fibrose pulmonar: desafios vão do diagnóstico à qualidade de vida
+linha_fina: Essas foram algumas das demandas apresentadas em audiência pública conjunta das Comissões de Assuntos Sociais (CAS) e de Direitos Humanos (CDH), nesta segunda-feira (23), para debater os desafios enfrentados pelos pacientes
+autor: Redação The Summit
+foto: Fibrose pulmonar: desafios vão do diagnóstico à qualidade de vida | Imagem: a definir
+em_uma_linha: Não é justo que o que determina o desfecho e qual vai ser a sua qualidade de vida seja o seu CEP, não é justo que isso aconteça.
+chamada_insta: Fibrose pulmonar: desafios vão do diagnóstico à qualidade de vida
+fontes:
+- Agência Senado: texto da reportagem (base desta matéria)
+- Radar The Summit: 2 veículos noticiaram (JOTA, Agência Senado)
+---
+Pessoas com fibrose pulmonar precisam de diagnóstico mais rápido, acesso igualitário ao tratamento pelo Sistema Único de Saúde (SUS) em todo o país e recursos que contribuam para a qualidade de vida, informou a Agência Senado. Essas foram algumas das demandas apresentadas em audiência pública conjunta das Comissões de Assuntos Sociais (CAS) e de Direitos Humanos (CDH), nesta segunda-feira (23), para debater os desafios enfrentados pelos pacientes.
+
+A presidente da CDH, senadora Damares Alves (Republicanos-DF), detalhou que a audiência faz parte de uma série de debates sobre doenças raras, com o objetivo de dar visibilidade a condições ainda pouco conhecidas pela sociedade.
+
+## Entenda
+
+, Nossa iniciativa parte de uma convicção fundamental: nenhuma pessoa pode ser esquecida pelo poder público em razão da raridade de sua doença. (...) O direito à saúde é universal e não pode depender do número de pessoas acometidas por determinada condição, afirmou.
+
+A fibrose pulmonar é uma doença crônica causada por cicatrizes que deixam os pulmões mais rígidos e endurecidos, o que provoca dificuldade para respirar, falta de ar, tosse seca e cansaço excessivo.
+
+A coordenadora da Comissão de Doenças Intersticiais da Sociedade Brasileira de Pneumologia e Tisiologia, Eliane Mancuzo, informou que o tempo médio para o diagnóstico da fibrose pulmonar no Brasil é de aproximadamente 40 meses. Segundo ela, como os sintomas são semelhantes aos de outras doenças, os pacientes costumam passar por diversos médicos até obterem o diagnóstico.
+
+Eliane também apontou dificuldades de acesso ao tratamento: apenas Pernambuco, Goiás e Minas Gerais incorporaram os medicamentos ao Sistema Único de Saúde (SUS). Nos demais estados, os pacientes precisam recorrer à Justiça para conseguir o tratamento, processo que pode levar de três a quatro meses. O Brasil conta ainda com apenas 17 centros certificados para atender esses pacientes, concentrados principalmente nas regiões Sul e Sudeste.
+
+A vice-presidente da Associação Brasileira de Apoio à Família com Hipertensão Pulmonar e Doenças Correlatas, Débora de Souza Lima, afirmou que a falta de diretrizes nacionais dificulta a organização do diagnóstico e o encaminhamento dos pacientes para atendimento especializado.
+
+, A gente sabe que existe acesso a medicamentos de alto custo pelo sistema público de saúde, mas o antifibrótico ainda não está disponível nacionalmente para fibrose pulmonar, está disponível em apenas três estados. Não é justo que o que determina o desfecho e qual vai ser a sua qualidade de vida seja o seu CEP, não é justo que isso aconteça. É justo que todos tenham acesso a esse tratamento, afirmou.
+
+Na prática, o pneumologista Benedito Francisco Cabral Júnior também defendeu a adoção de diretrizes para orientar os médicos no diagnóstico da doença. Segundo ele, a identificação precoce é importante porque a fibrose pulmonar pode apresentar progressão rápida. O médico informou que apenas o Distrito Federal e mais três estados, Pernambuco, Goiás e Minas Gerais, possuem diretrizes próprias sobre o tema.
+
+A paciente Andresa Marques enfatizou que as necessidades de quem convive com a doença vão além do diagnóstico e do acesso aos medicamentos. Ela defendeu a ampliação do acesso à oxigenoterapia e à reabilitação pulmonar, medidas que contribuem para preservar a qualidade de vida.
+
+Andresa também ressaltou a importância da participação dos pacientes na formulação de políticas públicas voltadas para a doença.
+
+, Nós conhecemos as dificuldades que não aparecem nos relatórios: as filas, a demora, a falta de medicamentos, a dificuldade de acesso aos especialistas e o impacto de tudo isso em nossas vidas, defendeu.
+
+O assunto foi destaque em 2 veículos acompanhados pela redação, entre eles JOTA, Agência Senado.
+
+## O que muda agora
+
+O próximo passo: Não é justo que o que determina o desfecho e qual vai ser a sua qualidade de vida seja o seu CEP, não é justo que isso aconteça. A paciente Andresa Marques destacou que as necessidades de quem convive com a doença vão além do diagnóstico e do acesso aos medicamentos.
+
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Economia e Mercados · Fechamento
+titulo: Dólar fecha a R$ 5,93 e Ibovespa cai 0,74%
+linha_fina: Os números do dia no câmbio, na bolsa e nos juros
+autor: Redação The Summit
+busca_foto: Bolsa de Valores de São Paulo | Banco Central do Brasil
+numeros:
+- R$ 5,93 | Dólar no fechamento
+- 165.139 | Pontos do Ibovespa
+- 13,75% | Selic ao ano
+- 4,63% | IPCA em 12 meses
+fontes:
+- Banco Central: PTAX, Selic e IPCA
+- Cotações de mercado: dólar comercial e Ibovespa
+---
+O dólar comercial terminou o dia cotado a R$ 5,93, recuo de 0,22%.
+
+A taxa PTAX, calculada pelo Banco Central e usada como referência em contratos, ficou em R$ 5,97.
+
+Na B3, o Ibovespa recuou 0,74% e terminou em 165.139 pontos.
+
+A taxa básica de juros, a Selic, segue em 13,75% ao ano, enquanto a inflação medida pelo IPCA acumula 4,63% em 12 meses.
+
+Os números são do fechamento do dia, segundo o Banco Central e as cotações de mercado.
+
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Economia e Mercados · Governo
+titulo: Durigan vê pacote fiscal como 'primeiro passo' e diz discutir ajuste nas contas diariamente com Lula
+linha_fina: Dario Durigan, ministro da Fazenda Washington Costa/MF O ministro da Fazenda, Dario Durigan, afirmou nesta segunda-feira (23) que o pacote fiscal em discussão no Congresso Nacional é
+autor: Redação The Summit
+foto: Durigan vê pacote fiscal como 'primeiro passo' e diz discutir ajuste nas contas... | Imagem: a definir
+busca_foto: Luiz Inácio Lula da Silva
+numeros:
+- 1,5% | Superávit primário entre
+- R$ 50 bi | Prevê uma economia
+- R$ 6 | Nesta segunda-feira
+citacao: O desafio é esse: gerar resultados positivos no fiscal, de modo que a gente dê condição para a taxa de juros diminuir, ainda que pouco, dado o cenário mundial bastante difícil | Durigan
+chamada_insta: Durigan vê pacote fiscal como 'primeiro passo' e diz discutir ajuste nas contas diariamente com Lula
+fontes:
+- G1: trecho citado
+- Folha: trecho citado
+- Radar The Summit: 4 veículos noticiaram (G1, Folha, CNN Brasil, Metrópoles)
+---
+Dario Durigan, ministro da Fazenda Washington Costa/MF O ministro da Fazenda, Dario Durigan, afirmou nesta segunda-feira (23) que o pacote fiscal em discussão no Congresso Nacional é apenas um “primeiro passo” para ajustar as contas públicas e que novas medidas serão necessárias nos próximos anos, segundo o G1.
+
+## Na imprensa
+
+O G1 destacou: “O ministro da Fazenda, Dario Durigan, afirmou nesta segunda-feira (23) que o pacote fiscal em discussão no Congresso Nacional é apenas um ‘primeiro passo’ para ajustar as contas públicas e que novas medidas serão necessárias nos próximos anos.”
+
+Na Folha, o registro é de que “segundo o ministro, o projeto de lei complementar em discussão na Câmara, batizado de plano Moretti, representa um primeiro passo, mas novas medidas serão necessárias nos próximos anos.”
+
+O assunto foi destaque em 4 veículos acompanhados pela redação, entre eles G1, Folha, CNN Brasil, Metrópoles.
+
+## O que muda agora
+
+O The Summit acompanha os desdobramentos e volta ao assunto nas próximas edições.
+
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Economia e Mercados · Câmbio
+titulo: Dólar bate R$ 6 pela primeira vez desde abril de 2025, com pacote fiscal no radar; Ibovespa cai
+linha_fina: Dólar bate R$ 6 pela 1ª vez desde abril de 2025 O dólar operava em alta de 0,03% nesta segunda-feira (23), cotado a R$ 5,9362 perto das 15h45
+autor: Redação The Summit
+foto: Dólar bate R$ 6 pela primeira vez desde abril de 2025, com pacote fiscal no radar... | Imagem: a definir
+busca_foto: Ibovespa | Bolsa de Valores de São Paulo
+numeros:
+- R$ 6 | Moeda ultrapassou
+- 0,74% | Tinha queda
+- R$ 50 bi | Prevê uma economia
+- 30% | Empresa subiam
+citacao: O conselho acredita que Jensen é a pessoa certa para liderar a Nvidia e que seu retorno atende aos interesses de nossos acionistas, funcionários, parceiros e clientes | Harvey Jones
+em_uma_linha: Dólar bate R$ 6 pela 1ª vez desde abril de 2025 O dólar operava em alta de 0,03% nesta segunda-feira (23), cotado a R$ 5,9362 perto das 15h45.
+chamada_insta: Dólar bate R$ 6 pela primeira vez desde abril de 2025, com pacote fiscal no radar; Ibovespa cai
+fontes:
+- G1: trecho citado
+- Folha: trecho citado
+- Radar The Summit: 3 veículos noticiaram (G1, Folha, Valor)
+---
+Dólar bate R$ 6 pela 1ª vez desde abril de 2025 O dólar operava em alta de 0,03% nesta segunda-feira (23), cotado a R$ 5,9362 perto das 15h45, informou o G1.
+
+## Na imprensa
+
+Segundo o G1, “o dólar operava em alta de 0,03% nesta segunda-feira (23), cotado a R$ 5,9362 perto das 15h45.”
+
+Na Folha, o registro é de que “após avançar mais de 1% durante a manhã, quando atingiu R$ 6,006, a moeda americana apagou os ganhos à tarde, em pregão marcado pela volatilidade.”
+
+3 veículos noticiaram o caso ao longo do dia, entre eles G1, Folha, Valor.
+
+## O que muda agora
+
+O The Summit acompanha os desdobramentos e volta ao assunto nas próximas edições.
+
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Economia e Mercados · Banco Central
+titulo: Mercado financeiro eleva estimativa de inflação em 2026 e 2027 e projeta corte menor dos juros no ano que vem
+linha_fina: Os analistas do mercado financeiro elevaram a estimativa de inflação em 2026 e 2027 e passaram a projetar corte menor de juros no ano que vem
+autor: Redação The Summit
+foto: Mercado financeiro eleva estimativa de inflação em 2026 e 2027 e projeta corte menor... | Imagem: a definir
+numeros:
+- 5,11% | Estimativa de inflação subiu
+- 3% | Sendo considerada dentro da meta
+- 1,72% | Financeiro reduziu sua estimativa
+- 2,3% | PIB cresceu
+em_uma_linha: Os analistas do mercado financeiro elevaram a estimativa de inflação em 2026 e 2027 e passaram a projetar corte menor de juros no ano que vem.
+chamada_insta: Mercado financeiro eleva estimativa de inflação em 2026 e 2027 e projeta corte menor dos juros no ano que vem
+fontes:
+- G1: trecho citado
+- InfoMoney: trecho citado
+- Radar The Summit: 3 veículos noticiaram (G1, InfoMoney, Valor)
+---
+Segundo o G1, os analistas do mercado financeiro elevaram a estimativa de inflação em 2026 e 2027 e passaram a projetar corte menor de juros no ano que vem.
+
+## A repercussão
+
+O G1 destacou: “Analistas do mercado financeiro elevaram sua projeção de inflação para 5,15% em 2026 e para 5,12%, em 2027.”
+
+Segundo o InfoMoney, “SÃO PAULO, 23 Nov (Reuters), A Secretaria de Política Econômica (SPE) do Ministério da Fazenda cortou nesta segunda-feira sua projeção para a expansão do Produto Interno Bruto (PIB) neste ano de 2,0% para 1,9% e para 2027 de 2,3% para 1,8%.”
+
+A notícia apareceu em 3 veículos, como G1, InfoMoney, Valor.
+
+## O que muda agora
+
+O The Summit acompanha os desdobramentos e volta ao assunto nas próximas edições.
+
+
+=== MATÉRIA ===
+secao: Mundo
+etiqueta: Mundo · Bolsa
+titulo: Trump pede volta de Jensen Huang à Nvidia após novas revelações sobre suspeita de espionagem
+linha_fina: Huang renunciou ao cargo em meio a um escândalo envolvendo um relacionamento extraconjugal com uma mulher suspeita de espionagem para a China
+autor: Redação The Summit
+foto: Trump pede volta de Jensen Huang à Nvidia após novas revelações sobre suspeita de... | Imagem: a definir
+busca_foto: Donald Trump | Jensen Huang
+numeros:
+- 30% | Nesta segunda-feira 
+em_uma_linha: Vucci O presidente dos Estados Unidos, Donald Trump, pediu ao conselho de administração da Nvidia que recontrate Jensen Huang, ex-presidente-executivo da companhia.
+chamada_insta: Trump pede volta de Jensen Huang à Nvidia após novas revelações sobre suspeita de espionagem
+fontes:
+- G1: trecho citado
+- Folha: trecho citado
+- Radar The Summit: 7 veículos noticiaram (G1, Folha, Valor, Al Jazeera, CNN Brasil)
+---
+Vucci O presidente dos Estados Unidos, Donald Trump, pediu ao conselho de administração da Nvidia que recontrate Jensen Huang, ex-presidente-executivo da companhia, segundo o G1.
+
+## Na imprensa
+
+No G1, o registro é de que “o apelo ocorreu após o jornal americano ‘The New York Times’ revelar, também no domingo, que Alice Huang, apontada como ex-amante de Jensen, teria mantido contato por mais de um ano com um funcionário da principal agência de inteligência da China.”
+
+Segundo a Folha, “a decisão fez as ações da gigante de IA dispararem mais de 30% nesta segunda-feira (23).”
+
+A notícia apareceu em 7 veículos, como G1, Folha, Valor, Al Jazeera.
+
+## O que muda agora
+
+O The Summit acompanha os desdobramentos e volta ao assunto nas próximas edições.
+
+
+=== MATÉRIA ===
+secao: Mundo
+etiqueta: Mundo · Guerra na Ucrânia
+titulo: Ucrânia afunda navio de guerra russo na Líbia enquanto o conflito se espalha para além da Europa
+linha_fina: Ucrânia afunda navio de guerra russo na Líbia enquanto o conflito se espalha para além da Europa Reuters
+autor: Redação The Summit
+foto: Ucrânia afunda navio de guerra russo na Líbia enquanto o conflito se espalha para além... | Imagem: a definir
+em_uma_linha: Ucrânia afunda navio de guerra russo na Líbia enquanto o conflito se espalha para além da Europa Reuters.
+chamada_insta: Ucrânia afunda navio de guerra russo na Líbia enquanto o conflito se espalha para além da Europa
+fontes:
+- Al Jazeera: trecho citado
+- Radar The Summit: 3 veículos noticiaram (Reuters, Al Jazeera, BBC)
+---
+Ucrânia afunda navio de guerra russo na Líbia enquanto o conflito se espalha para além da Europa Reuters, segundo a Reuters.
+
+## Na imprensa
+
+Na Al Jazeera, o registro é de que “‘Our second target was the Russian dry cargo vessel MV ANGARA, which the enemy used to transport weapons.”
+
+A notícia apareceu em 3 veículos, como Reuters, Al Jazeera, BBC.
+
+
+=== MATÉRIA ===
+secao: Mundo
+etiqueta: Mundo · Estados Unidos
+titulo: Petróleo cai cerca de 3%, com WTI abaixo de US$ 80, diante de menor tensão entre EUA e Irã
+linha_fina: Sinais de que o presidente Donald Trump pretende dar mais tempo à diplomacia aliviam os temores de interrupções na oferta, enquanto as perspectivas de excesso de petróleo no mercado global também pressionam as cotações
+autor: Redação The Summit
+foto: Petróleo cai cerca de 3%, com WTI abaixo de US$ 80, diante de menor tensão entre EUA e Irã | Imagem: a definir
+busca_foto: WTI
+numeros:
+- 3% | Petróleo caem
+- 2,92% | Entrega em janeiro caía
+- 3,00% | Petróleo WTI para fevereiro cedia
+- 2 mi | Excedente global
+chamada_insta: Petróleo cai cerca de 3%, com WTI abaixo de US$ 80, diante de menor tensão entre EUA e Irã
+fontes:
+- Radar The Summit: 2 veículos noticiaram (Valor, Folha)
+---
+Os preços do petróleo caem cerca de 3% nesta segunda-feira, com o WTI abaixo de US$ 80 por barril pela primeira vez desde agosto, à medida que investidores reduzem as apostas em uma escalada do conflito entre Estados Unidos e Irã, informou o Valor.
+
+O assunto foi destaque em 2 veículos acompanhados pela redação, entre eles Valor, Folha.
+
+
+=== MATÉRIA ===
+secao: Religião
+etiqueta: Religião · Vaticano
+titulo: Quem é o mini Papa brasileiro que Leão XIV pegou no colo no Vaticano
+linha_fina: Quem é o mini Papa brasileiro que o Papa Leão XIV pegou no colo no Vaticano Com apenas 5 meses, o brasileiro Miguel virou atração na Praça São Pedro, no Vaticano, ao aparecer vestido como
+autor: Redação The Summit
+foto: Quem é o mini Papa brasileiro que Leão XIV pegou no colo no Vaticano | Imagem: a definir
+busca_foto: Papa | Leão XIV | Pope Leo XIV
+numeros:
+- 1.300 | Pessoas pobres no domingo 
+chamada_insta: Quem é o mini Papa brasileiro que Leão XIV pegou no colo no Vaticano
+fontes:
+- Poder360: trecho citado
+- Radar The Summit: 2 veículos noticiaram (G1, Poder360)
+---
+Segundo o G1, quem é o mini Papa brasileiro que o Papa Leão XIV pegou no colo no Vaticano Com apenas 5 meses, o brasileiro Miguel virou atração na Praça São Pedro, no Vaticano, ao aparecer vestido como um pequeno papa.
+
+## Na imprensa
+
+Segundo o Poder360, “o papa Leão 14 almoçou com cerca de 1.300 pessoas pobres no domingo (22.nov.2026), na Sala Paulo 6, no Vaticano.”
+
+2 veículos noticiaram o caso ao longo do dia, entre eles G1, Poder360.
+
+
+=== MATÉRIA ===
+secao: Religião
+etiqueta: Religião · Vaticano
+titulo: Papa: ciclismo reforça a espiritualidade e o respeito pelo meio ambiente
+linha_fina: O grupo estava acompanhado do prefeito do Dicastério para a Cultura e a Educação, card
+autor: Redação The Summit
+foto: Papa: ciclismo reforça a espiritualidade e o respeito pelo meio ambiente | Imagem: a definir
+busca_foto: Pope Leo XIV
+em_uma_linha: Na Sala Clementina, no Vaticano, o Papa recebeu os membros da “Union Cycliste Internationale”, com a presença do presidente, David Lappartient.
+chamada_insta: Papa: ciclismo reforça a espiritualidade e o respeito pelo meio ambiente
+fontes:
+- Vatican News: trecho citado
+- Radar The Summit: 1 veículo noticiou (Vatican News)
+---
+Segundo o Vatican News, na Sala Clementina, no Vaticano, o Papa recebeu os membros da “Union Cycliste Internationale”, com a presença do presidente, David Lappartient.
+
+## Na imprensa
+
+O Vatican News destacou: “‘O ciclismo &eacute;, de fato, um dos esportes mais populares e apreciados do mundo.”
+
+
+=== MATÉRIA ===
+secao: Briefing
+etiqueta: Briefing · Brasil
+titulo: Câmara deve votar ajuste fiscal; proposta do governo pretende economizar R$ 70 bilhões, em 5 perguntas
+linha_fina: O assunto que mais repercutiu, explicado em perguntas e respostas
+autor: Redação The Summit
+fontes:
+- Radar The Summit: G1, Agência Câmara, JOTA, Metrópoles
+- Matéria desta edição
+---
+## 1. Qual é a notícia?
+
+A Câmara dos Deputados tem sessão marcada para a noite desta segunda-feira (23) com o objetivo de iniciar a discussão do projeto de ajuste fiscal (Projeto de Lei Complementar 299/26), que já passou no Senado e prevê economia para se atingir superávit primário de cerca de R$ 18,7 bilhões em 2027.
+
+## 2. Quanto está em jogo?
+
+Superávit primário: R$ 18,7 bi.
+
+## 3. Quem disse o quê?
+
+Motta resumiu assim: “Nós precisamos garantir um ajuste econômico e fiscal mais robusto para o país, para que tenhamos um ambiente saudável e condições de continuar protegendo socialmente quem mais precisa.”
+
+## 4. Quem noticiou?
+
+Foi a notícia com mais repercussão do dia: 4 veículos deram, entre eles G1, Agência Câmara, JOTA, Metrópoles.
+
+## 5. E agora?
+
+A votação depende do término da fase de discussão. O relator da proposta, deputado Mauro Benevides Filho (União-CE), adiantou que não proporá mudanças, para que o texto siga diretamente para a sanção presidencial.
+
+
+=== AGENDA ===
+---
+- **10:00, Senado:** sessão especial, Celebrar os 12 anos da FEBRAF - Federação Brasileira de Fomento Comercial, Serviços e Atividades Financeiras.
+- **14:00, Senado:** sessão deliberativa ordinária
+- PL 6461/2019: Institui o Estatuto do Aprendiz; e altera a Consolidação das Leis do Trabalho, aprovada pelo Decreto-Lei nº 5.452, de 1º de maio de 1943 (CLT), e as Leis nºs...
+- PL 5894/2025: Institui o Plano Nacional de Cultura (PNC) para o decênio 2026-2036; e altera a Lei nº 14.399, de 8 de julho de 2022.
+- PL 1134/2025: Altera a Lei nº 9.503, de 23 de setembro de 1997 (Código de Trânsito Brasileiro), para dispor sobre os padrões de segurança e de saúde dos motoristas...
+- **11:00, PLEN:** Sessão Não Deliberativa Solene. Prêmio Câmara Ambiental e Desenvolvimento Sustentável Homenagem ao Dia do Policial Federal
+- **09:00, PLEN:** Sessão Não Deliberativa Solene. Homenagem aos 2 anos de instituição da Política Nacional de Cuidados Homenagem aos 2 anos de instituição da Política Nacional...
+- **14:00, CFT:** Audiência Pública. Alíquota-base da Contribuição sobre Bens e Serviços (CBS) Convidados: 1) Ministério da Fazenda - MF 2) Bruno Martinello Lima, Secretário de...
+- **14:30, CREDN:** Audiência Pública. Regulamentação do recebimento de recursos estrangeiros pelas organizações da sociedade civil (OSCs), objeto do PL 1659/2024 Em atendimento...
+- **10:00, CMO:** Audiência Pública. Orçamento Público na perspectiva de gênero e raça
+- **14:30, CCJC:** Reunião Deliberativa. Discussão e votação de propostas legislativas
+- **14:00, CEXEXPLO:** Audiência Pública. Debater o diagnóstico nacional das denúncias do disque 100 e da notificação de violência sexual contra crianças e adolescentes do sinan...
+- **14:15, CSPCCO:** Reunião de Comparecimento de Ministro(a). Comparecimento do Ministro da Justiça e Segurança Pública (REQ 367/2026 CSPCCO, do deputado Delegado Paulo...
