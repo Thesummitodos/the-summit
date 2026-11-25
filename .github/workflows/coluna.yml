@@ -10,9 +10,6 @@ on:
   schedule:
     - cron: '50 20 * * *'
   workflow_dispatch:
-  push:
-    branches: [ccr-117f0956-sc7b6j]
-    paths: [coluna/**, .github/workflows/coluna.yml]
 
 jobs:
   coluna:
@@ -31,5 +28,4 @@ jobs:
         env:
           COLUNA_TELEGRAM_TOKEN: ${{ secrets.COLUNA_TELEGRAM_TOKEN }}
           COLUNA_CHAT_ID: ${{ secrets.COLUNA_CHAT_ID }}
-        # no teste por push só mostra a mensagem no log (não envia)
-        run: node coluna/coluna.mjs ${{ github.event_name == 'push' && '--seco' || '' }}
+        run: node coluna/coluna.mjs
