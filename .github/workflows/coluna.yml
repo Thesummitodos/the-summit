@@ -1,0 +1,31 @@
+# Robô da coluna de economia (separado da The Summit): todo dia às 18h de Brasília manda no Telegram
+# os números do mercado, uma sugestão de pauta, as notícias de economia mais repercutidas e a agenda.
+# Sem IA. Código e lista de fontes em coluna/.
+# Agendado para 17h50 (20h50 UTC) porque o GitHub costuma atrasar alguns minutos; chega por volta das 18h.
+# Rodar na mão: Actions → Coluna de economia → Run workflow.
+# Secrets: COLUNA_TELEGRAM_TOKEN (do @BotFather) e COLUNA_CHAT_ID (o robô mostra o número na 1ª vez).
+name: Coluna de economia
+
+on:
+  schedule:
+    - cron: '50 20 * * *'
+  workflow_dispatch:
+
+jobs:
+  coluna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: coluna
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Buscar as notícias e mandar no Telegram
+        env:
+          COLUNA_TELEGRAM_TOKEN: ${{ secrets.COLUNA_TELEGRAM_TOKEN }}
+          COLUNA_CHAT_ID: ${{ secrets.COLUNA_CHAT_ID }}
+        run: node coluna/coluna.mjs

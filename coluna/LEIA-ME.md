@@ -1,0 +1,29 @@
+# Robô da coluna de economia
+
+Todo dia às **18h** (horário de Brasília) chegam 3 mensagens no Telegram:
+
+1. **Mercado + sugestão de pauta**: dólar, euro, Ibovespa, S&P 500, petróleo, Selic, IPCA em 12 meses e as previsões do Boletim Focus (com seta quando mudaram na semana). Depois vem a sugestão de tema para a coluna (o assunto que mais veículos deram), como cada jornal tratou o tema, outras 2 opções e os "ganchos do dia" (dólar ou Bolsa com movimento forte, Focus mudando, Copom/IBGE no dia seguinte).
+2. **Notícias mais repercutidas** nas últimas 24 horas, com links para cada veículo.
+3. **Agenda econômica dos próximos 7 dias**: Copom, Boletim Focus, divulgações do IBGE (IPCA, PIB, desemprego...), comissões de economia da Câmara e do Senado.
+
+Não usa IA e não tem custo (roda no GitHub Actions, uns 30 segundos por dia).
+
+## Como ligar (uma vez só)
+
+1. No Telegram, abra o **@BotFather**, mande `/newbot`, escolha um nome (ex.: "Minha Coluna de Economia") e um usuário terminado em `bot`. Ele responde com um **token** (uma senha comprida). **Não cole o token no chat com o Claude.**
+2. Abra o robô novo (o link aparece na mensagem do BotFather) e toque em **Iniciar**.
+3. No GitHub: repositório → **Settings → Secrets and variables → Actions → New repository secret**. Nome: `COLUNA_TELEGRAM_TOKEN`, valor: o token.
+4. **Actions → Coluna de economia → Run workflow**. As mensagens chegam em menos de 1 minuto. A primeira traz no fim o número da conversa: crie mais um secret, `COLUNA_CHAT_ID`, com esse número (sem ele, o robô pode não achar a conversa depois de alguns dias).
+
+Pronto: a partir daí chega sozinho todo dia às 18h (o GitHub às vezes atrasa alguns minutos).
+
+## Ajustes (arquivo `coluna/fontes.json`)
+
+- **fontes**: os sites lidos. Para acrescentar um, copie uma linha e troque nome e endereço do RSS.
+- **pauta**: palavras que contam como economia (para os sites que falam de tudo).
+- **fora**: palavras que tiram a notícia (futebol, novela, promoção...).
+- **copom**: dias em que o Copom anuncia a Selic. Atualizar em junho de cada ano, quando o Banco Central divulga o calendário do ano seguinte (já tem até dezembro de 2027).
+- **datasExtras**: lembretes seus na agenda, ex.: `"datasExtras": { "2026-12-15": "Sai a ata do Copom" }`.
+- **Horário**: em `.github/workflows/coluna.yml`, linha `cron: '50 20 * * *'` (é em UTC: 20h50 UTC = 17h50 de Brasília).
+
+Teste no computador (só mostra, não envia): `node coluna/coluna.mjs --seco`
