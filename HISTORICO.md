@@ -6,7 +6,17 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 ---
 
-## Estado atual (atualizado em 24/11/2026, sessão de 23-24/11)
+## Estado atual (atualizado em 25/11/2026)
+
+### Robô da coluna de economia do Henrique (NOVO, 25/11; separado da The Summit)
+- O Henrique tem uma coluna de economia num jornal (não é a The Summit). Robô próprio no Telegram, código em `coluna/` (`coluna.mjs`, `fontes.json`, `LEIA-ME.md`) e workflow `.github/workflows/coluna.yml` **já na main**. Sem IA, sem custo.
+- Todo dia às 18h (cron 20h50 UTC) manda 3 mensagens: (1) mercado (dólar, euro, Ibovespa, S&P 500, Brent, Selic, IPCA 12m, Focus com seta semanal) + sugestão de pauta (assunto com mais veículos, como cada jornal abordou, 2 outras opções, ganchos do dia); (2) 12 notícias de economia mais repercutidas em 24h com links; (3) agenda de 7 dias (Copom, Focus, IBGE, comissões de economia da Câmara/Senado).
+- Testado 2x no GitHub em modo `--seco` com dados reais: funciona. **Ainda não liga: falta o Henrique criar o robô** (ver Pendências item 0).
+- Secrets próprios: `COLUNA_TELEGRAM_TOKEN` e `COLUNA_CHAT_ID` (não mistura com o robô da The Summit).
+- Datas do Copom em `fontes.json` até dez/2027 (atualizar todo junho). Feeds que falharam no teste: IBGE (403) e UOL Economia (404).
+- Melhorias possíveis: agrupamento às vezes junta assuntos diferentes ou separa o mesmo (o dólar apareceu em 3 itens em 25/11).
+
+### Robô e revista (desde 23/11; ver Sessões)
 
 ### Robô e revista (NOVO, desde 23/11; ver Sessões)
 - **Tudo foi para dentro do repositório do site:** `site/bot/montador/` (montar.mjs, molde.css), `site/bot/robo/` (robo.mjs, redator.mjs), `site/bot/pauta-do-dia/`, `site/radar/insta/` (fotos-extras.mjs, pauta.mjs, posts e vídeos). A pasta `testes/` é a versão antiga.
@@ -44,6 +54,7 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 ---
 
 ## Pendências
+0. **AGORA (Henrique, em casa): ligar o robô da coluna de economia.** Passos: (1) @BotFather → `/newbot` → nome e usuário terminado em `bot` → guarda o token (nunca no chat); (2) abrir o robô novo e tocar Iniciar; (3) GitHub (Thesummitodos) → the-summit → Settings → Secrets and variables → Actions → New repository secret `COLUNA_TELEGRAM_TOKEN`; (4) Actions → "Coluna de economia" → Run workflow; (5) a 1ª mensagem traz no fim o número da conversa → criar secret `COLUNA_CHAT_ID`. Depois conferir se chegou às 18h sozinho.
 0. **CONTINUAR AMANHÃ (24/11): fotos com IA local.** Henrique precisa olhar a comparação https://claude.ai/artifact/Q2fGbree3YeYMVTrtHnJZH e dizer o que achou. Próximos passos oferecidos: (1) testar outro modelo de texto que erre menos a "pessoa"; (2) proibir foto de documento quando a notícia é sobre uma pessoa (caso Moraes); (3) levar para o robô: Ollama + modelo em cache no workflow `robo.yml`, medir o tempo na nuvem e o consumo de minutos, ligar. Detalhes na sessão de 23-24/11.
 0b. Melhorias do redator ainda pendentes: rótulos dos números ruins ("20% · Milhares de empregados paga"), linhas finas cortadas no meio ("...Educação, card"). O "número em destaque" do montador (`numeroDestaque`) está pronto mas desligado até os rótulos melhorarem.
 1. Henrique: ligar **Crawler Hints** na Cloudflare (Caching → Configuration, ou Ctrl+K "Crawler Hints").
@@ -129,3 +140,11 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
   - Resultado na Nº 10: 13 de 19 certas (Hugo Motta, Mauro Benevides, Paim, Durigan, Leão XIV, Lappartient, Bolsa...); erros: golfinhos (homônimo do advogado), Moraes (foto de decreto), Lula (anúncio Rio 2016), painel da Bolsa das Filipinas. Tempo no PC: IA ~5 s/matéria, CLIP 18 s para 255 fotos. Comparação publicada: https://claude.ai/artifact/Q2fGbree3YeYMVTrtHnJZH
   - **25/11 (Henrique aprovou as fotos e mandou seguir):** ajustes no teste: pessoa só vale se está no título/linha fina ou tem verbete público na Wikipédia (`pessoaPublica`); nome identificado pela parte incomum (`sobrenome`: "Lula", não "Silva"); bônus do nome só se a foto parece gente; buscas da IA intercaladas com `termosDeTema`; se a IA devolve buscas vazias, pede de novo mais simples; fora sósias/estátuas/selos. Resultado: golfinhos, Lula, Durigan, Trump, Papa certos. **Moraes:** os arquivos "Alexandre de Moraes 01/02/03.jpg" do Commons são PÁGINAS DE CARTA (não retratos): o CLIP acertou; falta só achar retrato dele (buscar "Ministro Alexandre de Moraes" ou "Moraes TSE"). Ainda fracos: painel da Bolsa das Filipinas, ato pró-Ucrânia nos EUA. **Próximo passo: levar para o robô** (módulo no `site/radar/insta/`, Ollama + gemma3:4b + CLIP em cache no `robo.yml`, download pelo thumb.php, workflow de teste para medir tempo na nuvem antes de ligar).
   - **Wikimedia bloqueou o download de fotos do IP do PC** (429 em upload.wikimedia.org) por excesso de pedidos; a API continuou funcionando e `https://commons.wikimedia.org/w/thumb.php?f=ARQUIVO&w=330` também. Levar esse caminho alternativo para o robô.
+
+### Sessão de 25/11/2026 (tarde, pela nuvem)
+- Henrique pediu um robô do Telegram que traga notícias de economia para a coluna diária dele num jornal. Escolhas dele: separado da The Summit, às 18h, com notícias repercutidas + números do mercado + agenda + sugestão de pauta.
+- Feito `coluna/` + `.github/workflows/coluna.yml` (detalhes em Estado atual). Testado no GitHub com gatilho de push temporário em modo `--seco` (já removido); corrigidos acentos de feeds em ISO-8859-1, veículos desconhecidos do Google Notícias (só lista `veiculosGoogle`, com `apelidos`), conteúdo patrocinado e nomes do IBGE ("IPCA-15 (prévia da inflação)").
+- Com o "pode" do Henrique, só os 4 arquivos da coluna foram para a main (commit 3947947). O site não mudou.
+- Pendente: o Henrique criar o robô e os secrets em casa (Pendências item 0).
+- Henrique também perguntou o passo a passo de fazer a edição da revista pelo Telegram; explicado o fluxo atual (Menu → 📰 Seleção do dia → ✅/❌ → ✍️ colunas → 🤖 Fazer a revista sozinho → PDF → 🌐 Publicar no site).
+- Este histórico ficou na branch `ccr-117f0956-sc7b6j` (ainda não foi para a main).
