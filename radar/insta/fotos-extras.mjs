@@ -342,6 +342,10 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
       if (reg.repetida(f)) continue;
       const b = await baixar(f);
       if (!b || reg.repetida(b)) continue;
+      if (principal && ia && !(await ia.fiscal(b.arq))) {
+        console.log(`IA das fotos (fiscal): recusei "${(b.titulo || '').slice(5, 70)}" (parece gráfico, documento ou pintura).`);
+        continue;
+      }
       reg.usar(b);
       return b;
     }
@@ -351,7 +355,10 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
   // IA local (só com IA_FOTOS=1 e o Ollama ligado, ver bot/ia-fotos/escolher.mjs): escolhe a foto principal
   // olhando a imagem de verdade. Se falhar, a matéria segue pelo jeito de sempre logo abaixo.
   let ia = null;
-  if (['1', 'clip'].includes(process.env.IA_FOTOS)) {
+  // IA_FOTOS: '1' = modelo de texto + CLIP escolhem; 'clip' = só CLIP escolhe; 'fiscal' = escolha de sempre,
+  // e o CLIP recusa foto principal que pareça gráfico/documento/pintura
+  const modoIA = process.env.IA_FOTOS || '';
+  if (['1', 'clip', 'fiscal'].includes(modoIA)) {
     try {
       ia = await import('../../bot/ia-fotos/escolher.mjs');
       if (!(await ia.iaDisponivel())) ia = null;
@@ -375,7 +382,7 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
   for (const i of ordem) {
     out[i] = [];
     if (pular.has(i)) continue;
-    if (ia) {
+    if (ia && modoIA !== 'fiscal') {
       try {
         const t0 = Date.now();
         const ordemIA = await ia.escolherPrincipal(materias[i], { buscar: buscarCache, repetida: (f) => reg.repetida(f), termosDeTema, ehPessoa, pasta });

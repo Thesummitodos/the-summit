@@ -17,7 +17,7 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 let pronto;
 // IA_FOTOS=clip: só o CLIP (olha as fotos), sem o modelo de texto. Bem mais rápido na nuvem: a "cena" e a
 // pessoa saem dos termos de busca que o robô já tem (busca_foto e temas fixos)
-const SO_CLIP = () => process.env.IA_FOTOS === 'clip';
+const SO_CLIP = () => ['clip', 'fiscal'].includes(process.env.IA_FOTOS);
 export async function iaDisponivel() {
   if (pronto !== undefined) return pronto;
   if (SO_CLIP()) pronto = true;
@@ -170,4 +170,23 @@ export async function escolherPrincipal(m, { buscar, repetida, termosDeTema, ehP
   console.log(`IA das fotos (${ia.segundos.toFixed(1)} s): "${m.titulo.slice(0, 55)}" pessoa="${ia.pessoa}" cena="${ia.cena}" -> ${melhores[0] ? melhores[0].titulo.slice(5, 70) : 'nenhuma passou na régua'}`);
   // devolve a ordem toda (quem chamou tenta a 1ª, e se não conseguir baixar, a 2ª...)
   return melhores.map(({ cena, pior, bonusNome, nota, ...f }) => f);
+}
+
+// FISCAL (IA_FOTOS=fiscal, em toda montagem): o CLIP só confere a foto que a escolha de sempre pegou. Se ela
+// parece mais gráfico, documento, mapa, logo, pintura, selo, montagem ou foto antiga do que uma fotografia
+// de verdade, é recusada e o robô passa para a próxima candidata. Leva menos de 1 s por foto.
+const NAO_FOTO = ['a page of a document with text', 'a map', 'a line graph or chart', 'a logo', 'an old painting', 'a black and white historical photo', 'a postage stamp', 'a collage of several photos', 'a screenshot of a website'];
+let vNaoFoto, vFoto;
+export async function fiscal(arq) {
+  try {
+    const { vetoresTexto, vetorImagem, parecido } = await import('./clip.mjs');
+    vNaoFoto ||= await vetoresTexto(NAO_FOTO.map((t) => `a photo of ${t}`));
+    vFoto ||= await vetoresTexto(['a news photograph of a person', 'a news photograph of a building or a place', 'a news photograph of an event or an object']);
+    const vi = await vetorImagem(arq);
+    const foto = Math.max(...vFoto.map((v) => parecido(v, vi)));
+    const ruim = Math.max(...vNaoFoto.map((v) => parecido(v, vi)));
+    return ruim <= foto + 0.01;
+  } catch {
+    return true; // se o CLIP falhar, não atrapalha
+  }
 }

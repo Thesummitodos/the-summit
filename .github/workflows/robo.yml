@@ -10,11 +10,20 @@ on:
       update:
         description: 'Mensagem ou toque do Telegram (preenchido pela Cloudflare)'
         required: true
+      ia:
+        description: 'Rodada das fotos com IA (o próprio robô pede, depois de mandar o PDF)'
+        required: false
+        default: 'false'
+
+# o robô pede a rodada das fotos com IA chamando este mesmo workflow
+permissions:
+  contents: read
+  actions: write
 
 jobs:
   robo:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: ${{ inputs.ia == 'true' && 50 || 20 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,6 +40,7 @@ jobs:
           cache-dependency-path: |
             radar/insta/package-lock.json
             bot/package-lock.json
+            bot/ia-fotos/package-lock.json
 
       - name: Fonte de emoji (para o selo 🚨 nas imagens)
         continue-on-error: true
@@ -40,6 +50,24 @@ jobs:
         run: |
           (cd radar/insta && npm ci --no-audit --no-fund)
           (cd bot && npm ci --no-audit --no-fund)
+          (cd bot/ia-fotos && ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci --no-audit --no-fund) || echo "CLIP não instalou: fotos do jeito de sempre"
+
+      - name: Lembrar o modelo do CLIP (confere as fotos)
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: bot/ia-fotos/modelos
+          key: ia-clip16-v1
+
+      - name: Ligar a IA das fotos (Ollama + gemma3:4b, só na rodada da IA)
+        if: inputs.ia == 'true'
+        continue-on-error: true
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 1; done
+          ollama pull gemma3:4b
 
       - name: Lembrar as fotos já baixadas
         uses: actions/cache/restore@v4
@@ -57,6 +85,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ROBO_GIST_ID: ${{ secrets.ROBO_GIST_ID }}
           ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node bot/robo/robo.mjs --nuvem
 
       - name: Guardar as fotos baixadas

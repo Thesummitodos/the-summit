@@ -22,10 +22,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - modo: clip
+          - modo: fiscal
             modelo: ''
-          - modo: '1'
-            modelo: gemma3:1b
     env:
       OLLAMA_MODELS: /home/runner/ollama-modelos
       MODO: ${{ matrix.modo }}
@@ -48,7 +46,7 @@ jobs:
           key: ia-clip16-v1
 
       - name: Instalar o Ollama e o modelo de texto
-        if: matrix.modo != 'clip'
+        if: matrix.modo == '1'
         run: |
           t0=$(date +%s)
           curl -fsSL https://ollama.com/install.sh | sh

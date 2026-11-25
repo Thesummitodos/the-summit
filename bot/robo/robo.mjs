@@ -233,8 +233,8 @@ const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do I
 async function selecao(chat) {
   const ed = proximaEdicao();
   // colunas coladas antes da seleção continuam, e a última revista (PDF e posts) também
-  const { colunas = [], ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost } = estado;
-  estado = { ...novoEstado(), colunas, ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost };
+  const { colunas = [], ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost, iaMes } = estado;
+  estado = { ...novoEstado(), colunas, ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost, iaMes };
   await enviar(chat, `🔎 Procurando as notícias mais importantes de hoje...`);
   const desde = Date.parse(`${ed.hojeYmd}T00:00:00-03:00`);
   const { grupos: todosGrupos } = await noticias({ desde, ate: Date.now() });
@@ -467,23 +467,30 @@ function rodar(arquivo) {
   });
 }
 
-async function montarEdicao(chat) {
+// impressão digital da edição (texto + colunas): a versão com fotos da IA só sai se a edição não mudou
+const marcaEdicao = (e = estado) => createHash('md5').update(`${e.edicaoBruta || ''}${JSON.stringify(e.colunas || [])}`).digest('hex').slice(0, 16);
+
+async function montarEdicao(chat, { ia = false, antesDeEnviar = null } = {}) {
   const ed = proximaEdicao();
   const pasta = join(SAIDA, ed.hojeYmd);
   mkdirSync(pasta, { recursive: true });
   const arq = join(pasta, `edicao-${ed.hojeYmd}.txt`);
   writeFileSync(arq, juntarColunas(estado.edicaoBruta, ed));
-  await enviar(chat, `🛠️ Montando a revista (fotos, páginas, capa). Leva 1 a 3 minutos...`);
+  // fotos: na montagem normal o CLIP confere a foto principal (fiscal); na rodada da IA o modelo de texto
+  // + CLIP escolhem (bot/ia-fotos). O montador roda em outro processo e herda essa variável.
+  process.env.IA_FOTOS = ia ? '1' : 'fiscal';
+  if (!ia) await enviar(chat, `🛠️ Montando a revista (fotos, páginas, capa). Leva 1 a 3 minutos...`);
   const out = await rodar(arq);
   const pdf = out.match(/PDF pronto.*?: (.*?\.pdf) \((\d+) páginas\)/);
   if (!pdf) throw new Error('o montador não informou o PDF:\n' + out.slice(-500));
   const avisos = [...out.matchAll(/^Aviso: (.*)$/gm)].map((m) => `• ${esc(m[1])}`);
+  if (antesDeEnviar && !(await antesDeEnviar())) return null;
   const ed2 = ed;
   ed2.registrar();
   const enviado = await enviarArquivo(
     chat,
     pdf[1],
-    `📕 <b>Edição Nº ${ed.numero} pronta</b> (${pdf[2]} páginas, ${estado.colunas.length} ${estado.colunas.length === 1 ? 'coluna' : 'colunas'}).\n` +
+    `📕 <b>Edição Nº ${ed.numero} ${ia ? 'com as fotos escolhidas pela IA' : 'pronta'}</b> (${pdf[2]} páginas, ${estado.colunas.length} ${estado.colunas.length === 1 ? 'coluna' : 'colunas'}).\n` +
       (avisos.length ? `\nAvisos:\n${avisos.slice(0, 5).join('\n')}\n` : '') +
       `\nConfira e escolha:`,
     DEPOIS_PDF,
@@ -496,7 +503,55 @@ async function montarEdicao(chat) {
   const resumo = pdf[1].replace(/\.pdf$/, '.json');
   if (existsSync(resumo)) estado.edicaoResumo = JSON.parse(readFileSync(resumo, 'utf8'));
   salvar();
+  if (!ia) await pedirFotosIA(chat);
   return pdf[1];
+}
+
+// ------------------------------------------------------------ 3b. fotos escolhidas pela IA (em segundo plano)
+// Depois do PDF, o robô chama a si mesmo no GitHub com ia=true: essa rodada liga o Ollama (gemma3:4b) + CLIP,
+// monta a revista de novo com fotos melhores e manda a nova versão (uns 25 min). Trava: no máximo
+// IA_LIMITE_MES rodadas por mês (cada uma gasta ~25 dos 2.000 minutos grátis do GitHub). Depois disso, só a
+// escolha de sempre com o fiscal.
+const IA_LIMITE_MES = 35;
+async function pedirFotosIA(chat) {
+  if (!NUVEM || !process.env.GITHUB_TOKEN || !process.env.GITHUB_REPOSITORY) return;
+  const mes = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date()).slice(0, 7);
+  const uso = estado.iaMes?.mes === mes ? estado.iaMes.n : 0;
+  if (uso >= IA_LIMITE_MES) return console.log(`IA das fotos: limite do mês (${IA_LIMITE_MES}) atingido.`);
+  try {
+    const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/robo.yml/dispatches`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', 'content-type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: { update: JSON.stringify({ interno: 'fotos-ia', chat, marca: marcaEdicao() }), ia: 'true' } }),
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!r.ok) throw new Error(`GitHub respondeu ${r.status}`);
+    estado.iaMes = { mes, n: uso + 1 };
+    salvar();
+    await enviar(chat, '🧠 Agora a IA está escolhendo fotos melhores. Em uns 25 minutos mando a revista de novo com elas (pode conferir esta enquanto isso).', VOLTAR);
+  } catch (e) {
+    console.log(`IA das fotos: não consegui pedir a rodada (${e.message}).`);
+  }
+}
+async function fotosIA(u) {
+  const chat = String(u.chat || CHATS[0]);
+  if (!estado.edicaoBruta || u.marca !== marcaEdicao()) return console.log('IA das fotos: a edição mudou depois do pedido; nada a fazer.');
+  const { iaDisponivel } = await import(pathToFileURL(join(AQUI, '..', 'ia-fotos', 'escolher.mjs')).href);
+  process.env.IA_FOTOS = '1';
+  if (!(await iaDisponivel())) return enviar(chat, '⚠️ A IA das fotos não ligou desta vez; fica valendo a revista que já mandei.', VOLTAR);
+  // a montagem leva uns 25 min: antes de mandar, confere no Gist se o Matheus não mudou a edição nesse meio tempo
+  const aindaIgual = async () => {
+    if (!GIST) return true;
+    const remoto = JSON.parse((await conteudo((await gist()).files['estado.json'])) || '{}');
+    const ok = marcaEdicao(remoto) === u.marca;
+    if (!ok) console.log('IA das fotos: a edição mudou durante a montagem; descartei esta versão.');
+    return ok;
+  };
+  try {
+    await montarEdicao(chat, { ia: true, antesDeEnviar: aindaIgual });
+  } catch (e) {
+    return enviar(chat, `⚠️ A versão com fotos da IA não saiu (${esc(e.message.slice(0, 200))}); fica valendo a revista que já mandei.`, VOLTAR);
+  }
 }
 
 // ------------------------------------------------------------ 4. posts do Instagram (prontos para copiar e postar)
@@ -877,7 +932,8 @@ async function principal() {
         continue;
       }
       try {
-        if (u.callback_query) await aoBotao(u.callback_query);
+        if (u.interno === 'fotos-ia') await fotosIA(u);
+    else if (u.callback_query) await aoBotao(u.callback_query);
         else if (u.message?.document) await aoArquivo(u.message);
         else if (u.message?.text) await aoTexto(u.message);
       } catch (e) {
@@ -922,7 +978,8 @@ async function umaAtualizacao() {
   const chat = String(u.message?.chat?.id ?? u.callback_query?.message?.chat?.id ?? CHATS[0]);
   await carregarNuvem();
   try {
-    if (u.callback_query) await aoBotao(u.callback_query);
+    if (u.interno === 'fotos-ia') await fotosIA(u);
+    else if (u.callback_query) await aoBotao(u.callback_query);
     else if (u.message?.document) await aoArquivo(u.message);
     else if (u.message?.text) await aoTexto(u.message);
   } catch (e) {
