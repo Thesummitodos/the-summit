@@ -25,15 +25,17 @@ function lerEdicao(txt) {
 const materias = lerEdicao(readFileSync(arq, 'utf8'));
 
 async function rodada(nome, ia) {
-  if (ia) process.env.IA_FOTOS = '1';
+  if (ia) process.env.IA_FOTOS = ia;
   else delete process.env.IA_FOTOS;
   const t0 = Date.now();
   const r = await buscarFotosExtras(materias, join(AQUI, 'saida', nome), { porMateria: 1 });
   return { r, s: (Date.now() - t0) / 1000 };
 }
 
+// MODO=clip (só CLIP) ou MODO=1 (modelo de texto + CLIP; IA_MODELO escolhe o modelo)
 const sempre = await rodada('sempre', false);
-const comIA = await rodada('ia', true);
+const comIA = await rodada(`ia-${process.env.MODO || '1'}-${process.env.IA_MODELO || ''}`.replace(/[:.]/g, '-'), process.env.MODO || '1');
+console.log(`\n### Modo ${process.env.MODO || '1'} ${process.env.IA_MODELO || ''}`);
 const pasta = join(AQUI, 'saida', 'comparar');
 mkdirSync(pasta, { recursive: true });
 let html = '<meta charset="utf-8"><title>Fotos: sempre x IA</title><style>body{font:14px sans-serif;margin:16px}td{vertical-align:top;padding:6px;border-bottom:1px solid #ccc}img{max-width:300px}</style><table><tr><th>Matéria</th><th>Jeito de sempre</th><th>Com IA</th></tr>';

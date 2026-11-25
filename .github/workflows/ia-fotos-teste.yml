@@ -1,6 +1,8 @@
-# TESTE (temporário): mede na nuvem a escolha de fotos com IA local (Ollama + gemma3:4b + CLIP) antes de ligar
-# no robô. Roda a edição Nº 10 do jeito de sempre e com IA, e mostra lado a lado no log, com o tempo.
-# Não manda nada no Telegram e não mexe no site. Pode apagar depois que a IA for ligada no robo.yml.
+# TESTE (temporário): mede na nuvem a escolha de fotos com IA local antes de ligar no robô. Roda a edição Nº 10
+# do jeito de sempre e com IA, e mostra lado a lado no log, com o tempo. Não manda nada no Telegram e não mexe
+# no site. Pode apagar depois que a IA for ligada no robo.yml.
+# 1ª rodada (gemma3:4b + CLIP): fotos melhores, mas 22 min por edição (o modelo de texto leva 30-95 s por matéria
+# no processador do GitHub). Agora: só CLIP, e modelo de texto menor (gemma3:1b) + CLIP.
 name: Teste das fotos com IA
 
 on:
@@ -16,8 +18,18 @@ jobs:
   teste:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - modo: clip
+            modelo: ''
+          - modo: '1'
+            modelo: gemma3:1b
     env:
       OLLAMA_MODELS: /home/runner/ollama-modelos
+      MODO: ${{ matrix.modo }}
+      IA_MODELO: ${{ matrix.modelo }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,29 +41,22 @@ jobs:
         with:
           node-version: 22
 
-      - name: Lembrar os modelos de IA já baixados
+      - name: Lembrar o modelo do CLIP
         uses: actions/cache@v4
         with:
-          path: |
-            /home/runner/ollama-modelos
-            bot/ia-fotos/modelos
-          key: ia-modelos-gemma3-4b-clip16-v1
+          path: bot/ia-fotos/modelos
+          key: ia-clip16-v1
 
-      - name: Instalar o Ollama
+      - name: Instalar o Ollama e o modelo de texto
+        if: matrix.modo != 'clip'
         run: |
           t0=$(date +%s)
           curl -fsSL https://ollama.com/install.sh | sh
           sudo systemctl stop ollama || true
           nohup ollama serve > /tmp/ollama.log 2>&1 &
           for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags > /dev/null && break; sleep 1; done
-          echo "Instalação do Ollama: $(( $(date +%s) - t0 )) s"
-
-      - name: Baixar o modelo de texto (só na 1ª vez; depois vem do cache)
-        run: |
-          t0=$(date +%s)
-          ollama pull gemma3:4b
-          echo "Modelo: $(( $(date +%s) - t0 )) s"
-          du -sh /home/runner/ollama-modelos
+          ollama pull "$IA_MODELO"
+          echo "Ollama + modelo: $(( $(date +%s) - t0 )) s"
 
       - name: Instalar as ferramentas
         run: |
@@ -67,6 +72,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: comparacao-fotos
+          name: comparacao-fotos-${{ matrix.modo }}
           path: bot/ia-fotos/saida/comparar
           if-no-files-found: ignore

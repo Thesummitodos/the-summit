@@ -107,7 +107,7 @@ const naMateria = (w, texto) => texto.includes(w) || (SINONIMOS[w] || []).some((
 const LUGARES = new Set(['rio', 'janeiro', 'sao', 'paulo', 'brasilia', 'df', 'mundo', 'world']);
 // nome de pessoa: 2 a 4 palavras com maiúscula e nenhuma palavra de instituição ou lugar
 const NAO_PESSOA = /\b(guard|guarda|court|corte|senate|senado|palace|pal[áa]cio|bank|banco|house|casa|chamber|c[âa]mara|congress|congresso|stock|exchange|bolsa|headquarters|sede|city|cidade|strip|faixa|federal|national|nacional|ministry|minist[ée]rio|tribunal|supremo|supreme|square|pra[çc]a|cathedral|catedral|bas[íi]lica|church|igreja|university|universidade|hall|tower|torre|bridge|ponte|airport|aeroporto|port|porto|river|island|ilha|street|avenue|avenida|building|edif[íi]cio|assembly|council|conselho|union|uni[ãa]o|party|partido|company|empresa|group|grupo)\b/i;
-const ehPessoa = (termo) => /^\p{Lu}[\p{Ll}'-]+(\s(de |da |do |dos )?\p{Lu}[\p{Ll}'-]+){1,3}$/u.test(termo.trim()) && !NAO_PESSOA.test(termo);
+export const ehPessoa = (termo) => /^\p{Lu}[\p{Ll}'-]+(\s(de |da |do |dos )?\p{Lu}[\p{Ll}'-]+){1,3}$/u.test(termo.trim()) && !NAO_PESSOA.test(termo);
 // Só vale termo que está NA MANCHETE, ou a PESSOA da foto pedida ("O prefeito do Rio, Eduardo Cavaliere").
 // Termo que só aparece no resumo (Guarda Suíça, Bengasi) não é o foco da notícia: nota 0, não vira foto.
 function notaDoTermo(termo, m) {
@@ -351,7 +351,7 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
   // IA local (só com IA_FOTOS=1 e o Ollama ligado, ver bot/ia-fotos/escolher.mjs): escolhe a foto principal
   // olhando a imagem de verdade. Se falhar, a matéria segue pelo jeito de sempre logo abaixo.
   let ia = null;
-  if (process.env.IA_FOTOS === '1') {
+  if (['1', 'clip'].includes(process.env.IA_FOTOS)) {
     try {
       ia = await import('../../bot/ia-fotos/escolher.mjs');
       if (!(await ia.iaDisponivel())) ia = null;
@@ -378,7 +378,7 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
     if (ia) {
       try {
         const t0 = Date.now();
-        const ordemIA = await ia.escolherPrincipal(materias[i], { buscar: buscarCache, repetida: (f) => reg.repetida(f), termosDeTema, pasta });
+        const ordemIA = await ia.escolherPrincipal(materias[i], { buscar: buscarCache, repetida: (f) => reg.repetida(f), termosDeTema, ehPessoa, pasta });
         let p = null;
         for (const f of ordemIA) {
           const b = await baixar(f);

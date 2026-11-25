@@ -15,9 +15,13 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // o Ollama está ligado e com o modelo? (pergunta uma vez por rodada)
 let pronto;
+// IA_FOTOS=clip: só o CLIP (olha as fotos), sem o modelo de texto. Bem mais rápido na nuvem: a "cena" e a
+// pessoa saem dos termos de busca que o robô já tem (busca_foto e temas fixos)
+const SO_CLIP = () => process.env.IA_FOTOS === 'clip';
 export async function iaDisponivel() {
   if (pronto !== undefined) return pronto;
-  try {
+  if (SO_CLIP()) pronto = true;
+  else try {
     const r = await fetch(`${OLLAMA}/api/tags`, { signal: AbortSignal.timeout(3000) });
     const j = await r.json();
     pronto = (j.models || []).some((m) => m.name === MODELO || m.name === `${MODELO}:latest`);
@@ -100,15 +104,24 @@ async function miniatura(f, pasta) {
 let vRuins, vGente;
 // escolhe a foto principal de UMA matéria. buscar(termo) = candidatas do Commons (já filtradas por licença e
 // tamanho), repetida(f) = foto já usada na edição, termosDeTema(m) = temas fixos. Devolve a candidata ou null.
-export async function escolherPrincipal(m, { buscar, repetida, termosDeTema, pasta }) {
+// sem modelo de texto: pessoa = 1º termo que é nome de gente e aparece no título/linha fina; cena = 1º termo
+function pensarSemIA(m, termosDeTema, ehPessoa) {
+  const termos = [...new Set([...String(m.busca_foto || '').split('|').map((t) => t.trim()), ...termosDeTema(m)].filter(Boolean))];
+  const topo = norm(`${m.titulo} ${m.linha_fina || ''}`);
+  const pessoa = termos.find((t) => ehPessoa?.(t) && sobrenome(t) && topo.includes(sobrenome(t))) || (/le[aã]o xiv|\bpapa\b/i.test(m.titulo) ? 'Pope Leo XIV' : '');
+  const outros = termos.filter((t) => t !== pessoa);
+  return { pessoa, buscas: outros.slice(0, 3), cena: pessoa ? `a portrait photo of ${pessoa}` : `a news photo of ${outros[0] || m.titulo}`, segundos: 0 };
+}
+
+export async function escolherPrincipal(m, { buscar, repetida, termosDeTema, ehPessoa, pasta }) {
   const { vetoresTexto, vetorImagem, parecido } = await import('./clip.mjs');
   const pastaMini = join(pasta, 'ia');
   mkdirSync(pastaMini, { recursive: true });
   vRuins ||= await vetoresTexto(RUINS.map((t) => `a photo of ${t}`));
   vGente ||= (await vetoresTexto(['a photo of a person']))[0];
 
-  const ia = await pensar(m);
-  if (ia.pessoa && !(await pessoaPublica(ia.pessoa, m))) ia.pessoa = '';
+  const ia = SO_CLIP() ? pensarSemIA(m, termosDeTema, ehPessoa) : await pensar(m);
+  if (ia.pessoa && !SO_CLIP() && !(await pessoaPublica(ia.pessoa, m))) ia.pessoa = '';
   const temas = termosDeTema(m);
   const mistura = ia.buscas.flatMap((b, k) => [b, temas[k]]).concat(temas.slice(ia.buscas.length));
   const termos = [...new Set([...(ia.pessoa ? [ia.pessoa] : []), ...mistura, ...String(m.busca_foto || '').split('|').map((t) => t.trim())].filter(Boolean))].slice(0, 5);
