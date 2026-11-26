@@ -157,5 +157,10 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - 1ª rodada na nuvem: fotos melhores, mas **22 min por edição** (máquina do GitHub é fraca). Por isso: montagem normal continua rápida (só o CLIP como fiscal) e a versão com fotos da IA vem depois, em segundo plano (~25 min), limitada a 35 rodadas/mês. Testado também modo só CLIP e modelo menor.
 - Botão Publicar no site passou a funcionar (`bot/robo/publicar.mjs`).
 
+### Sessão de 26/11/2026 (PC, noite)
+- **Coluna de economia: 4ª mensagem "Sua coluna pronta"** (sem IA): `redigirColuna` em `coluna/coluna.mjs` + `coluna/estilo.json` (aberturas, pontes, fechamentos, vícios de linguagem, assinatura; sorteio pela data). Assinatura provisória "Henrique Neves": confirmar o nome que sai no jornal. Henrique ainda vai mandar colunas antigas ou expressões dele para o estilo ficar com a cara dele.
+- **Revista (commit 1055958):** capa sem o fio das chamadas cortando a manchete (manchete e chamadas empilhadas em `.capa-pe`); matéria de 1-2 parágrafos ganha arte "Contexto" com a linha fina (pág. do Papa na Nº 12 estava meia em branco).
+- Colunas antigas na edição nova e botão ⛔ Cancelar: já estavam na main (3a53bd2 e 6a1e0ba); a Nº 12 foi montada antes de subirem.
+
 ### Sessão de 26/11/2026 (PC)
 - Henrique voltou ao computador e pediu para puxar o que foi feito pelo celular: `git pull` da main (tudo das duas sessões da nuvem já estava lá). Histórico do repo e o da pasta `the_summit` unificados.
