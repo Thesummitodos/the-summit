@@ -147,4 +147,6 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Com o "pode" do Henrique, só os 4 arquivos da coluna foram para a main (commit 3947947). O site não mudou.
 - Pendente: o Henrique criar o robô e os secrets em casa (Pendências item 0).
 - Henrique também perguntou o passo a passo de fazer a edição da revista pelo Telegram; explicado o fluxo atual (Menu → 📰 Seleção do dia → ✅/❌ → ✍️ colunas → 🤖 Fazer a revista sozinho → PDF → 🌐 Publicar no site).
-- Este histórico ficou na branch `ccr-117f0956-sc7b6j` (ainda não foi para a main).
+- 26/11: Henrique viu a coluna antiga da Brenda entrando numa edição nova. Causa: `selecao()` guardava as colunas da rodada anterior. Correção: edição nova começa sem colunas; só ficam as coladas nas últimas 12 h (campo `quando`, gravado em `robo.mjs` e em `functions/api/telegram.js`).
+- 26/11: botão **⛔ Cancelar e voltar ao menu** em toda mensagem de "estou fazendo" (seleção, revista, montagem, radar, posts, vídeos). Tratado na Cloudflare (`cancelarTudo`): cancela as rodadas de `robo.yml` e `radar.yml` em andamento ou na fila, limpa o que o robô esperava e mostra o menu. Depende de o `GITHUB_TOKEN_ROBO` poder cancelar rodadas do Actions (não testado).
+- As duas correções e este histórico estão na branch `ccr-117f0956-sc7b6j`; aguardando o "pode" do Henrique para ir à main (o sistema bloqueia enviar à main sem permissão explícita).

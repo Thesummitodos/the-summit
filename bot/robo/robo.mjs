@@ -225,6 +225,8 @@ const MENU = botoes(
   [['🎠 Carrossel do último radar', 'rc']],
 );
 const VOLTAR = botoes([['🏠 Menu', 'menu']]);
+// nas mensagens de "estou fazendo": o toque vai para a Cloudflare, que cancela a rodada no GitHub
+const CANCELAR = botoes([['⛔ Cancelar e voltar ao menu', 'cancelar']]);
 const menu = (chat) => enviar(chat, '🏠 <b>Menu</b> · o que você quer fazer agora?', MENU);
 const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✍️ Adicionar coluna', 'addc'], ['✏️ Corrigir', 'cor']], [['🏠 Menu', 'menu']]);
 
@@ -238,7 +240,7 @@ async function selecao(chat) {
   const colunas = (estado.colunas || []).filter((c) => c.quando && c.quando >= RECENTE);
   const { ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost, iaMes } = estado;
   estado = { ...novoEstado(), colunas, ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost, iaMes };
-  await enviar(chat, `🔎 Procurando as notícias mais importantes de hoje...`);
+  await enviar(chat, `🔎 Procurando as notícias mais importantes de hoje...`, CANCELAR);
   const desde = Date.parse(`${ed.hojeYmd}T00:00:00-03:00`);
   const { grupos: todosGrupos } = await noticias({ desde, ate: Date.now() });
   // a mesma notícia com outro título (ex.: duas sobre Trump e Huang) aparece uma vez só
@@ -344,7 +346,7 @@ async function revistaAutomatica(chat) {
   const ed = proximaEdicao();
   const lista = estado.noticias.filter((n) => n.entra);
   if (!lista.length) return enviar(chat, 'Nenhuma notícia marcada com ✅. Faça a seleção primeiro.');
-  await enviar(chat, `🤖 Escrevendo a Edição Nº ${ed.numero} sozinho: lendo as agências e reescrevendo as ${lista.length} notícias. Depois monto a revista (3 a 5 minutos)...`);
+  await enviar(chat, `🤖 Escrevendo a Edição Nº ${ed.numero} sozinho: lendo as agências e reescrevendo as ${lista.length} notícias. Depois monto a revista (3 a 5 minutos)...`, CANCELAR);
   const { escreverEdicao, fonteLivre } = await import(pathToFileURL(join(AQUI, 'redator.mjs')).href);
   const { termosFotoDaManchete } = await import(pathToFileURL(join(INSTA, 'radar-insta.mjs')).href);
   // texto das agências livres (base) e de até 2 outros veículos (só para citações curtas)
@@ -482,7 +484,7 @@ async function montarEdicao(chat, { ia = false, antesDeEnviar = null } = {}) {
   // fotos: na montagem normal o CLIP confere a foto principal (fiscal); na rodada da IA o modelo de texto
   // + CLIP escolhem (bot/ia-fotos). O montador roda em outro processo e herda essa variável.
   process.env.IA_FOTOS = ia ? '1' : 'fiscal';
-  if (!ia) await enviar(chat, `🛠️ Montando a revista (fotos, páginas, capa). Leva 1 a 3 minutos...`);
+  if (!ia) await enviar(chat, `🛠️ Montando a revista (fotos, páginas, capa). Leva 1 a 3 minutos...`, CANCELAR);
   const out = await rodar(arq);
   const pdf = out.match(/PDF pronto.*?: (.*?\.pdf) \((\d+) páginas\)/);
   if (!pdf) throw new Error('o montador não informou o PDF:\n' + out.slice(-500));
@@ -884,7 +886,7 @@ async function aoBotao(q) {
   }
   if (d === 'ped') return gerarPedido(chat);
   if (d === 'auto') return revistaAutomatica(chat);
-  if (d === 'menu') return menu(chat);
+  if (d === 'menu' || d === 'cancelar') return menu(chat); // na nuvem o ⛔ Cancelar é tratado na Cloudflare
   if (d === 'pdf') {
     if (estado.ultimoPdfId) return tg('sendDocument', { chat_id: chat, document: estado.ultimoPdfId, caption: `📕 ${esc(estado.ultimoPdfNome || 'Última revista')}`, parse_mode: 'HTML', reply_markup: DEPOIS_PDF });
     if (!estado.ultimoPdf || !existsSync(estado.ultimoPdf)) return enviar(chat, 'Ainda não montei nenhuma revista nesta rodada.', VOLTAR);

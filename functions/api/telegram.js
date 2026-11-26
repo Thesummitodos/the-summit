@@ -21,6 +21,8 @@ const MENU = botoes(
   [['🎠 Carrossel do último radar', 'rc']],
 );
 const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['📝 Observação para o Claude', 'obs'], ['📨 Pedido para o Claude', 'ped']]);
+// botão de parar: cancela o que o robô está fazendo no GitHub e volta ao menu
+const CANCELAR = botoes([['⛔ Cancelar e voltar ao menu', 'cancelar']]);
 const COLUNA = botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]);
 const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✍️ Adicionar coluna', 'addc'], ['✏️ Corrigir', 'cor']]);
 // toda resposta tem o botão 🏠 Menu (menos o próprio menu)
@@ -104,6 +106,30 @@ async function despachar(env, u) {
   if (!r.ok) throw new Error(`GitHub não aceitou (${r.status}): ${(await r.text()).slice(0, 200)}`);
 }
 
+// ⛔ Cancelar: para as rodadas do robô e do radar que estão rodando ou na fila do GitHub, limpa o que o robô
+// estava esperando (coluna pela metade, link...) e mostra o menu
+async function cancelarTudo(env, enviar, menu) {
+  let paradas = 0;
+  for (const wf of ['robo.yml', 'radar.yml'])
+    for (const status of ['in_progress', 'queued', 'waiting', 'requested', 'pending']) {
+      const r = await gh(env, `/repos/${REPO}/actions/workflows/${wf}/runs?status=${status}&per_page=20`);
+      if (!r.ok) continue;
+      for (const run of (await r.json()).workflow_runs || []) {
+        const c = await gh(env, `/repos/${REPO}/actions/runs/${run.id}/cancel`, {}, 'POST');
+        if (c.ok || c.status === 202) paradas++;
+      }
+    }
+  try {
+    const { estado } = await lerGist(env);
+    estado.aguardando = null;
+    estado.colunaPartes = [];
+    estado.edicaoPartes = [];
+    await gravarEstado(env, estado, ['aguardando', 'colunaPartes', 'edicaoPartes']);
+  } catch {}
+  await enviar(paradas ? `⛔ Parei. ${paradas === 1 ? 'A tarefa foi cancelada' : `${paradas} tarefas foram canceladas`}; nada do que estava sendo feito vai chegar.` : '⛔ Não tinha nada rodando agora. Voltei ao menu.');
+  return menu();
+}
+
 // ------------------------------------------------------------ seleção do dia (texto e botões de cada editoria)
 
 function textoEditoria(estado, e) {
@@ -157,7 +183,7 @@ async function tratar(u, env) {
   const enviar = (texto, teclado) => tg('sendMessage', { chat_id: chat, text: texto, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(teclado ? { reply_markup: teclado } : {}) });
   const menu = () => enviar('🏠 <b>Menu</b> · o que você quer fazer agora?', MENU);
   const pesado = async (chave, update = u) => {
-    await enviar(AVISO[chave] || '⏳ Já estou fazendo. Chega em 1 a 3 minutos...');
+    await enviar(AVISO[chave] || '⏳ Já estou fazendo. Chega em 1 a 3 minutos...', CANCELAR);
     await despachar(env, update);
   };
 
@@ -166,10 +192,11 @@ async function tratar(u, env) {
     const d = q.data || '';
     await tg('answerCallbackQuery', { callback_query_id: q.id }).catch(() => {});
     if (d === 'menu') return menu();
+    if (d === 'cancelar') return cancelarTudo(env, enviar, menu);
     if (d === 'radar') {
       const r = await gh(env, `/repos/${REPO}/actions/workflows/radar.yml/dispatches`, { ref: 'main', inputs: { hoje: true } });
       if (!r.ok) throw new Error(`GitHub não aceitou o radar (${r.status})`);
-      return enviar('📡 Rodando o radar agora: a lista, o carrossel, os posts e os vídeos chegam em 3 a 5 minutos.');
+      return enviar('📡 Rodando o radar agora: a lista, o carrossel, os posts e os vídeos chegam em 3 a 5 minutos.', CANCELAR);
     }
     if (PESADOS.has(d)) return pesado(d);
     if (PESADO_PREFIXO.test(d)) return pesado(d.slice(0, 2));
