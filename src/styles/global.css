@@ -415,7 +415,7 @@ a.pc:hover{background:#ebe5d9}
 @media(prefers-reduced-motion:reduce){#intro{display:none}.rv{opacity:1!important;transform:none!important;transition:none!important}.pagev.pgin,#v-home.homein{animation:none!important}}
 
 /* ===== adições do site real ===== */
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .foto.vazia span{position:relative}
 /* matéria sem foto: painel da revista (marca + editoria), no lugar do antigo "Foto a enviar" */
 .foto.semfoto{background:var(--preto);flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;padding:16px 18px;border-left:6px solid var(--verm)}
