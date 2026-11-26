@@ -2,14 +2,12 @@
 # grupo do Telegram a lista das 10 notícias mais importantes, o carrossel pronto (álbum + legenda) e os
 # botões de post único (as 8 versões saem quando o robô está ligado no computador). Depois, os vídeos:
 # o Radar (5 notícias) e o Plantão das urgentes, com a descrição pronta (radar/insta/video.mjs, sem IA).
-# Três vezes ao dia: 8h (manhã), 13h (tarde) e 20h (noite) de Brasília = 11h, 16h e 23h UTC.
-# O GitHub pode atrasar alguns minutos em horário de pico; é normal.
-# Rodar na mão: Actions → Radar de notícias → Run workflow.
+# SÓ NA MÃO (pedido do Henrique, 27/11/2026): não roda mais sozinho às 8h, 13h e 20h.
+# Rodar: no Telegram, botão "📡 Radar agora" (ou /radar); ou Actions → Radar de notícias → Run workflow.
+# Para voltar a rodar sozinho: pôr de novo em "on:" →  schedule: - cron: '0 11,16,23 * * *'
 name: Radar de notícias
 
 on:
-  schedule:
-    - cron: '0 11,16,23 * * *'
   workflow_dispatch:
     inputs:
       hoje:
