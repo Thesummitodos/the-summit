@@ -46,7 +46,7 @@ const RUINS = ['a page of a document with text', 'a map', 'a line graph or chart
 const cenaDeFoto = (c) => (/\b(graph|chart|diagram|ticker|screen|infographic|map)\b/i.test(c) ? '' : c);
 // foto com ano antigo no nome (antes de 2015) é de outro momento
 const anoAntigo = (t) => /\b(19[5-9]\d|200\d|201[0-4])\b/.test(t);
-const FORA = /\b(impersonators?|lookalikes?|s[oó]sias?|wax|statue|est[aá]tua|cosplay|caricature|caricatura|mural|stamp)\b/i;
+const FORA = /\b(impersonators?|lookalikes?|s[oó]sias?|wax|statue|est[aá]tua|cosplay|caricature|caricatura|mural|stamp|livro|book|cover|capa)\b/i;
 const BICHO_ASSUNTO = /dolphin|shark|whale|animal|bird|dog|cat|horse|golfinh|tubar|baleia|cachorr|cavalo|gato/i;
 // a parte do nome que identifica a pessoa: o último nome que não seja comum ("Lula", e não "Silva")
 const COMUNS = new Set(['silva', 'santos', 'souza', 'sousa', 'oliveira', 'pereira', 'lima', 'costa', 'ferreira', 'alves', 'rodrigues', 'gomes', 'martins', 'ribeiro', 'carvalho', 'almeida', 'lopes', 'barbosa', 'filho', 'junior', 'neto', 'sobrinho', 'luiz', 'luis', 'jose', 'joao', 'maria', 'carlos', 'paulo', 'pedro', 'antonio', 'ana']);
@@ -57,8 +57,8 @@ const PUBLICO = /pol[ií]tic|deputad|senador|ministr|juiz|jurista|magistrad|papa
 const cachePessoas = {};
 async function pessoaPublica(nome, m) {
   if (!nome) return false;
-  const s = sobrenome(nome);
-  if (s && norm(`${m.titulo} ${m.linha_fina || ''}`).includes(s)) return true;
+  if (/^pope leo xiv$/i.test(nome)) return true;
+  // estar no título não basta: o professor agredido ("André Aires") está no título e não tem foto pública
   if (nome in cachePessoas) return cachePessoas[nome];
   let ok = false;
   for (const lang of ['pt', 'en']) {
@@ -108,23 +108,56 @@ let vRuins, vGente;
 function pensarSemIA(m, termosDeTema, ehPessoa) {
   const termos = [...new Set([...String(m.busca_foto || '').split('|').map((t) => t.trim()), ...termosDeTema(m)].filter(Boolean))];
   const topo = norm(`${m.titulo} ${m.linha_fina || ''}`);
-  const pessoa = termos.find((t) => ehPessoa?.(t) && sobrenome(t) && topo.includes(sobrenome(t))) || (/le[aã]o xiv|\bpapa\b/i.test(m.titulo) ? 'Pope Leo XIV' : '');
+  const pessoa = termos.find((t) => nomeDeGente(t, ehPessoa) && sobrenome(t) && topo.includes(sobrenome(t))) || (/le[aã]o xiv|\bpapa\b/i.test(m.titulo) ? 'Pope Leo XIV' : '');
   const outros = termos.filter((t) => t !== pessoa);
   return { pessoa, buscas: outros.slice(0, 3), cena: pessoa ? `a portrait photo of ${pessoa}` : `a news photo of ${outros[0] || m.titulo}`, segundos: 0 };
 }
 
-export async function escolherPrincipal(m, { buscar, repetida, termosDeTema, ehPessoa, pasta }) {
+// nomes de gente na descrição da foto dos veículos ("O ministro Fernando Haddad durante entrevista"): só os que
+// também aparecem na matéria (assim a descrição de outra foto não puxa outra pessoa)
+const NOME = /\b([A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+(?:\s+(?:de|da|do|dos|das)\s+|\s+)[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕ][a-záéíóúâêôãõç]+){0,2})\b/g;
+// "Governo Lula", "Equipe de Lula", "Ministro Haddad": cargo ou grupo na frente não é nome de gente
+const CARGO = /^(governo|equipe|gest[aã]o|presidente|vice|ex|ministr[oa]|senador[a]?|deputad[oa]|prefeit[oa]|governador[a]?|papa|juiz[a]?|relator[a]?|l[ií]der|secret[aá]ri[oa]|diretor[a]?|chanceler|premi[eê]|rei|rainha|fam[ií]lia|caso|opera[çc][aã]o|base|aliados?|partido|plano|projeto|lei|pacote|ag[eê]ncia|tv|r[aá]dio|jornal|folha|portal|revista|banco|instituto|minist[eé]rio|secretaria|prefeitura|tribunal|supremo|c[aâ]mara|senado|congresso|assembleia|pal[aá]cio|pra[cç]a|rua|avenida|universidade|escola|hospital|pol[ií]cia|for[cç]a|ex[eé]rcito|empresa|grupo|conselho|comiss[aã]o|federa[cç][aã]o|uni[aã]o|estado|cidade|rio|s[aã]o|santa|santo|nossa|bolsa|reuters|getty)\b/i;
+const nomeDeGente = (n, ehPessoa) => !CARGO.test(norm(n)) && (!ehPessoa || ehPessoa(n));
+function nomesDasPistas(pistas, m, ehPessoa) {
+  const texto = norm(`${m.titulo} ${m.linha_fina || ''} ${m.corpo || ''}`);
+  const out = [];
+  for (const p of pistas) for (const [, n] of p.matchAll(NOME)) if (nomeDeGente(n, ehPessoa) && sobrenome(n) && texto.includes(sobrenome(n)) && !out.includes(n)) out.push(n);
+  return out;
+}
+// a foto tem no nome outra pessoa (que não é a da notícia)? "Luis Roberto Barroso 2014" numa matéria do Moraes
+function outraPessoa(titulo, pessoa, ehPessoa) {
+  const alvo = pessoa ? sobrenome(pessoa) : '';
+  // (nome de arquivo TODO EM MAIÚSCULAS vira "Nome Próprio" para ser reconhecido)
+  const limpo = String(titulo).replace(/^File:/, '').replace(/\.\w+$/, '').replace(/[_()]/g, ' ').toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, a, c) => a + c.toUpperCase()).replace(/\b(De|Da|Do|Dos|Das)\b/g, (x) => x.toLowerCase());
+  for (const [, n] of limpo.matchAll(NOME)) if (nomeDeGente(n, ehPessoa) && sobrenome(n) && sobrenome(n) !== alvo && !norm(limpo).includes(alvo || '\u0000')) return true;
+  return false;
+}
+
+export async function escolherPrincipal(m, { buscar, repetida, termosDeTema, ehPessoa, pasta, referencias = [], pistas = [] }) {
   const { vetoresTexto, vetorImagem, parecido } = await import('./clip.mjs');
   const pastaMini = join(pasta, 'ia');
   mkdirSync(pastaMini, { recursive: true });
   vRuins ||= await vetoresTexto(RUINS.map((t) => `a photo of ${t}`));
   vGente ||= (await vetoresTexto(['a photo of a person']))[0];
+  // fotos dos veículos que deram a notícia: nunca publicadas, só referência do que a foto deve mostrar
+  const vRefs = [];
+  for (const r of referencias.slice(0, 4)) {
+    try {
+      vRefs.push(await vetorImagem(r));
+    } catch {}
+  }
+  const nomes = nomesDasPistas(pistas, m, ehPessoa);
 
   const ia = SO_CLIP() ? pensarSemIA(m, termosDeTema, ehPessoa) : await pensar(m);
-  if (ia.pessoa && !SO_CLIP() && !(await pessoaPublica(ia.pessoa, m))) ia.pessoa = '';
+  if (ia.pessoa && !(await pessoaPublica(ia.pessoa, m))) ia.pessoa = '';
+  // quem aparece na foto do veículo vale mais que o palpite (é a pessoa da foto da notícia)
+  const nomePublico = [];
+  for (const n of nomes) if (await pessoaPublica(n, m)) nomePublico.push(n);
+  if (nomePublico.length && (!ia.pessoa || !nomePublico.some((n) => sobrenome(n) === sobrenome(ia.pessoa)))) ia.pessoa = nomePublico[0];
   const temas = termosDeTema(m);
   const mistura = ia.buscas.flatMap((b, k) => [b, temas[k]]).concat(temas.slice(ia.buscas.length));
-  const termos = [...new Set([...(ia.pessoa ? [ia.pessoa] : []), ...mistura, ...String(m.busca_foto || '').split('|').map((t) => t.trim())].filter(Boolean))].slice(0, 5);
+  const termos = [...new Set([...(ia.pessoa ? [ia.pessoa] : []), ...nomes.slice(0, 2), ...mistura, ...String(m.busca_foto || '').split('|').map((t) => t.trim())].filter(Boolean))].slice(0, SO_CLIP() ? 4 : 6);
   ia.cena = cenaDeFoto(ia.cena) || (ia.pessoa ? `a portrait photo of ${ia.pessoa}` : `a news photo about ${ia.buscas[0] || m.titulo}`);
   const [vCena] = await vetoresTexto([`a photo of ${ia.cena}`]);
   // assunto que pede foto de bicho (golfinho, tubarão) não recusa bicho
@@ -137,7 +170,8 @@ export async function escolherPrincipal(m, { buscar, repetida, termosDeTema, ehP
     try {
       lista = await buscar(termo);
     } catch {}
-    for (const f of lista.slice(0, 4)) {
+    // (busca pelo nome da pessoa traz mais candidatas: as primeiras às vezes são documentos com o nome dela)
+    for (const f of lista.slice(0, termo === ia.pessoa ? 8 : 4)) {
       if (vistas.has(f.url) || FORA.test(f.titulo)) continue;
       vistas.add(f.url);
       cands.push({ ...f, termo });
@@ -160,16 +194,22 @@ export async function escolherPrincipal(m, { buscar, repetida, termosDeTema, ehP
     // o nome da pessoa na foto vale um bônus, mas só se a foto parece gente (o decreto com o nome do Moraes não)
     const ehGente = parecido(vGente, vi) > Math.max(parecido(vRuins[0], vi), parecido(vRuins[10], vi));
     const bonusNome = ia.pessoa && sobrenome(ia.pessoa) && texto.includes(sobrenome(ia.pessoa)) && ehGente ? 0.05 : 0;
-    const nota = cena + bonusNome - (pior > cena - 0.02 ? 0.06 : 0) - (anoAntigo(f.titulo) ? 0.04 : 0) - (/\.png$/i.test(f.url) ? 0.02 : 0);
-    notas.push({ ...f, cena, pior, bonusNome, nota });
+    // parecida com a foto que os veículos usaram (mesma pessoa, lugar ou cena): imagem com imagem dá 0,5 a 0,95
+    const ref = vRefs.length ? Math.max(...vRefs.map((v) => parecido(v, vi))) : 0;
+    const bonusRef = Math.max(0, ref - 0.62) * 0.6;
+    // foto de outra pessoa: perde bastante (juiz parecido com juiz, político parecido com político)
+    const outra = !bonusNome && outraPessoa(f.titulo, ia.pessoa, ehPessoa) ? 0.08 : 0;
+    const nota = cena + bonusNome + bonusRef - outra - (pior > cena - 0.02 ? 0.06 : 0) - (anoAntigo(f.titulo) ? 0.04 : 0) - (/\.png$/i.test(f.url) ? 0.02 : 0);
+    notas.push({ ...f, cena, pior, bonusNome, ref, nota });
   }
   notas.sort((a, b) => b.nota - a.nota);
-  // notícia de pessoa pública: se há foto com o nome dela, a escolha fica entre essas (régua mais baixa)
-  const boa = (n) => (n.bonusNome ? n.cena >= 0.18 : n.cena >= 0.22 && n.pior < n.cena);
+  // notícia de pessoa pública: se há foto com o nome dela, a escolha fica entre essas (régua mais baixa).
+  // Muito parecida com a foto dos veículos (0,80 ou mais) também passa com régua mais baixa
+  const boa = (n) => (n.bonusNome || n.ref >= 0.8 ? n.cena >= 0.18 && n.pior < n.cena + 0.03 : n.cena >= 0.22 && n.pior < n.cena);
   const melhores = [...notas.filter((n) => n.bonusNome && boa(n)), ...notas.filter((n) => !n.bonusNome && boa(n))];
-  console.log(`IA das fotos (${ia.segundos.toFixed(1)} s): "${m.titulo.slice(0, 55)}" pessoa="${ia.pessoa}" cena="${ia.cena}" -> ${melhores[0] ? melhores[0].titulo.slice(5, 70) : 'nenhuma passou na régua'}`);
+  console.log(`IA das fotos (${ia.segundos.toFixed(1)} s, ${vRefs.length} ref.): "${m.titulo.slice(0, 55)}" pessoa="${ia.pessoa}" cena="${ia.cena}" -> ${melhores[0] ? `${melhores[0].titulo.slice(5, 70)}${melhores[0].ref ? ` (parecida ${melhores[0].ref.toFixed(2)})` : ''}` : 'nenhuma passou na régua'}`);
   // devolve a ordem toda (quem chamou tenta a 1ª, e se não conseguir baixar, a 2ª...)
-  return melhores.map(({ cena, pior, bonusNome, nota, ...f }) => f);
+  return melhores.map(({ cena, pior, bonusNome, ref, nota, ...f }) => f);
 }
 
 // FISCAL (IA_FOTOS=fiscal, em toda montagem): o CLIP só confere a foto que a escolha de sempre pegou. Se ela

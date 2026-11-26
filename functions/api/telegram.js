@@ -24,7 +24,29 @@ const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adici
 // botão de parar: cancela o que o robô está fazendo no GitHub e volta ao menu
 const CANCELAR = botoes([['⛔ Cancelar e voltar ao menu', 'cancelar']]);
 const COLUNA = botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]);
-const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✍️ Adicionar coluna', 'addc'], ['✏️ Corrigir', 'cor']]);
+const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✂️ Tirar matérias', 'tir'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Corrigir', 'cor']]);
+
+// ✂️ Tirar matérias: lista as matérias da última revista (com a página); cada toque marca/desmarca na hora,
+// e "Remontar" manda ao GitHub montar de novo sem as marcadas (bot/robo/robo.mjs, 'tirok')
+function textoTirar(estado) {
+  const ms = estado.edicaoResumo?.materias || [];
+  const tirar = new Set(estado.tirar || []);
+  return (
+    `✂️ <b>Tirar matérias da Edição Nº ${esc(estado.edicaoResumo?.edicao?.numero || '')}</b>\n` +
+    `Toque no número para marcar (✂️) o que sai. Depois toque em <b>Remontar</b>.\n\n` +
+    ms.map((m, i) => `${tirar.has(m.titulo) ? '✂️' : '▫️'} <b>${i + 1}.</b> ${tirar.has(m.titulo) ? '<s>' : ''}${esc(m.titulo)}${tirar.has(m.titulo) ? '</s>' : ''} <i>(pág. ${m.pagina ?? '?'})</i>`).join('\n')
+  );
+}
+function tecladoTirar(estado) {
+  const ms = estado.edicaoResumo?.materias || [];
+  const tirar = new Set(estado.tirar || []);
+  const nums = ms.map((m, i) => ({ text: `${tirar.has(m.titulo) ? '✂️' : ''}${i + 1}`, callback_data: `x:${i}` }));
+  const linhas = [];
+  for (let i = 0; i < nums.length; i += 6) linhas.push(nums.slice(i, i + 6));
+  linhas.push([{ text: `🛠️ Remontar sem as marcadas (${tirar.size})`, callback_data: 'tirok' }]);
+  linhas.push([{ text: 'Desistir', callback_data: 'tirx' }]);
+  return { inline_keyboard: linhas };
+}
 // toda resposta tem o botão 🏠 Menu (menos o próprio menu)
 function comMenu(t) {
   if (!t) return { inline_keyboard: [[{ text: '🏠 Menu', callback_data: 'menu' }]] };
@@ -44,6 +66,7 @@ const AVISO = {
   vp: '🎬 Fazendo os vídeos desta notícia. Chegam em 2 a 3 minutos...',
   edok: '🛠️ Recebi a edição. Montando a revista, chega em 2 a 4 minutos...',
   remontar: '🛠️ Montando a revista de novo com a coluna nova. Chega em 2 a 4 minutos...',
+  tirok: '✂️ Tirando as matérias marcadas e montando a revista de novo. Chega em 2 a 4 minutos...',
   rq: '🖼️ Fazendo as 8 versões do post. Chegam em 1 a 2 minutos...',
   rp: '🖼️ Fazendo as 8 versões do post. Chegam em 1 a 2 minutos...',
   ep: '🖼️ Fazendo as 8 versões do post. Chegam em 1 a 2 minutos...',
@@ -210,6 +233,27 @@ async function tratar(u, env) {
       n.entra = !n.entra;
       await gravarEstado(env, estado, ['noticias']);
       return tg('editMessageText', { chat_id: chat, message_id: q.message.message_id, text: textoEditoria(estado, n.editoria), parse_mode: 'HTML', reply_markup: tecladoEditoria(estado, n.editoria) }).catch(() => {});
+    }
+    if (d === 'tir') {
+      if (!(estado.edicaoResumo?.materias || []).length) return enviar('Ainda não tenho revista montada para tirar matérias.');
+      estado.tirar = [];
+      await gravarEstado(env, estado, ['tirar']);
+      return enviar(textoTirar(estado), tecladoTirar(estado));
+    }
+    if (d.startsWith('x:')) {
+      const m = (estado.edicaoResumo?.materias || [])[+d.slice(2)];
+      if (!m) return;
+      const tirar = new Set(estado.tirar || []);
+      tirar.has(m.titulo) ? tirar.delete(m.titulo) : tirar.add(m.titulo);
+      estado.tirar = [...tirar];
+      await gravarEstado(env, estado, ['tirar']);
+      return tg('editMessageText', { chat_id: chat, message_id: q.message.message_id, text: textoTirar(estado), parse_mode: 'HTML', reply_markup: tecladoTirar(estado) }).catch(() => {});
+    }
+    if (d === 'tirx') return (estado.tirar = []), await gravarEstado(env, estado, ['tirar']), enviar('Tudo bem, a revista fica como está.', DEPOIS_PDF);
+    if (d === 'tirok') {
+      if (!(estado.tirar || []).length) return enviar('Nenhuma matéria marcada. Toque nos números para marcar o que sai.', tecladoTirar(estado));
+      if ((estado.tirar || []).length >= (estado.edicaoResumo?.materias || []).length) return enviar('Não dá para tirar todas as matérias. Desmarque pelo menos uma.', tecladoTirar(estado));
+      return pesado('tirok');
     }
     if (d === 'addn') return (estado.aguardando = 'link'), await gravarEstado(env, estado, ['aguardando']), enviar('Mande o <b>link</b> da notícia que você quer incluir.');
     if (d === 'obs') return (estado.aguardando = 'obs'), await gravarEstado(env, estado, ['aguardando']), enviar('Escreva a observação para o Claude (ex.: "dar destaque ao Senado na capa").');

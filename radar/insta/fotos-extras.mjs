@@ -19,6 +19,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import jpeg from 'jpeg-js';
 import { PNG } from 'pngjs';
+import { fotosDosVeiculos } from './foto-veiculos.mjs';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
 const UA = { 'User-Agent': 'TheSummitMontador/0.2 (thesummitbrasil.com.br)' };
@@ -382,10 +383,27 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
   for (const i of ordem) {
     out[i] = [];
     if (pular.has(i)) continue;
-    if (ia && modoIA !== 'fiscal') {
+    // 1º as fotos dos veículos que deram a notícia (foto-veiculos.mjs): a da agência oficial entra direto;
+    // as dos outros veículos viram referência para o CLIP escolher a foto livre mais parecida
+    let fv = null;
+    if (materias[i].links_veiculos?.length) {
+      try {
+        fv = await fotosDosVeiculos(materias[i], pasta);
+      } catch (e) {
+        console.log(`Fotos dos veículos: erro em "${materias[i].titulo.slice(0, 50)}" (${e.message.slice(0, 80)}).`);
+      }
+      if (fv?.livre && !reg.repetida(fv.livre) && (!ia || (await ia.fiscal(fv.livre.arq)))) {
+        reg.usar(fv.livre);
+        out[i].push(fv.livre);
+        termosPrincipais.add(norm(fv.livre.termo));
+        continue;
+      }
+    }
+    const comReferencia = !!(fv?.referencias?.length || fv?.pistas?.length);
+    if (ia && (modoIA !== 'fiscal' || comReferencia)) {
       try {
         const t0 = Date.now();
-        const ordemIA = await ia.escolherPrincipal(materias[i], { buscar: buscarCache, repetida: (f) => reg.repetida(f), termosDeTema, ehPessoa, pasta });
+        const ordemIA = await ia.escolherPrincipal(materias[i], { buscar: buscarCache, repetida: (f) => reg.repetida(f), termosDeTema, ehPessoa, pasta, referencias: fv?.referencias || [], pistas: fv?.pistas || [] });
         let p = null;
         for (const f of ordemIA) {
           const b = await baixar(f);

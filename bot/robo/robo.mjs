@@ -228,7 +228,7 @@ const VOLTAR = botoes([['🏠 Menu', 'menu']]);
 // nas mensagens de "estou fazendo": o toque vai para a Cloudflare, que cancela a rodada no GitHub
 const CANCELAR = botoes([['⛔ Cancelar e voltar ao menu', 'cancelar']]);
 const menu = (chat) => enviar(chat, '🏠 <b>Menu</b> · o que você quer fazer agora?', MENU);
-const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✍️ Adicionar coluna', 'addc'], ['✏️ Corrigir', 'cor']], [['🏠 Menu', 'menu']]);
+const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✂️ Tirar matérias', 'tir'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Corrigir', 'cor'], ['🏠 Menu', 'menu']]);
 
 // ------------------------------------------------------------ 1. seleção do dia
 
@@ -462,6 +462,32 @@ function juntarColunas(bruto, ed) {
   return a >= 0 ? txt.slice(0, a) + blocos + txt.slice(a) : txt + '\n\n' + blocos;
 }
 
+// cada matéria leva os links dos veículos que deram a mesma notícia (campo links_veiculos): o buscador de
+// fotos abre essas páginas e usa a foto da agência oficial (livre, com crédito) ou a dos outros veículos só como
+// REFERÊNCIA do que a foto deve mostrar (radar/insta/foto-veiculos.mjs). A matéria é ligada à notícia da
+// seleção pelas palavras do título (o Claude pode ter mudado o título).
+function comLinksVeiculos(txt) {
+  const pal = (s) => new Set(String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter((w) => w.length >= 4));
+  const noticias = (estado.noticias || []).filter((n) => n.entra && n.links?.length);
+  if (!noticias.length) return txt;
+  return txt.replace(/^=== MATÉRIA ===\n([\s\S]*?)(?=^---\s*$)/gm, (bloco, cab) => {
+    if (/^links_veiculos:/m.test(cab) || /^secao:\s*(coluna|editorial)/im.test(cab)) return bloco;
+    const t = pal(`${cab.match(/^titulo:\s*(.*)$/m)?.[1] || ''} ${cab.match(/^linha_fina:\s*(.*)$/m)?.[1] || ''}`);
+    let melhor = null;
+    let nota = 0;
+    for (const n of noticias) {
+      const p = pal(`${n.titulo} ${n.resumo || ''}`);
+      const comuns = [...t].filter((w) => p.has(w)).length;
+      const j = comuns / Math.max(1, Math.min(t.size, p.size));
+      if (comuns >= 2 && j > nota) [melhor, nota] = [n, j];
+    }
+    if (!melhor || nota < 0.25) return bloco;
+    const links = melhor.links.filter((l) => !/news\.google\.com/.test(l.link)).slice(0, 6);
+    if (!links.length) return bloco;
+    return `${bloco.replace(/\n*$/, '\n')}links_veiculos:\n${links.map((l) => `- ${l.fonte} | ${l.link}`).join('\n')}\n`;
+  });
+}
+
 function rodar(arquivo) {
   return new Promise((ok, falha) => {
     const p = spawn(process.execPath, ['montar.mjs', arquivo], { cwd: MONTADOR });
@@ -480,7 +506,7 @@ async function montarEdicao(chat, { ia = false, antesDeEnviar = null } = {}) {
   const pasta = join(SAIDA, ed.hojeYmd);
   mkdirSync(pasta, { recursive: true });
   const arq = join(pasta, `edicao-${ed.hojeYmd}.txt`);
-  writeFileSync(arq, juntarColunas(estado.edicaoBruta, ed));
+  writeFileSync(arq, comLinksVeiculos(juntarColunas(estado.edicaoBruta, ed)));
   // fotos: na montagem normal o CLIP confere a foto principal (fiscal); na rodada da IA o modelo de texto
   // + CLIP escolhem (bot/ia-fotos). O montador roda em outro processo e herda essa variável.
   process.env.IA_FOTOS = ia ? '1' : 'fiscal';
@@ -901,6 +927,26 @@ async function aoBotao(q) {
   }
   // coluna nova depois da revista pronta: monta de novo, sem passar pelo Claude
   if (d === 'remontar') return estado.edicaoBruta ? receberEdicao(chat, estado.edicaoBruta) : enviar(chat, 'Ainda não tenho a edição do Claude para montar.', VOLTAR);
+  // ✂️ Tirar matérias: a Cloudflare guarda os títulos marcados em estado.tirar; aqui sai do texto e remonta
+  if (d === 'tirok') {
+    const tirar = new Set((estado.tirar || []).map((t) => t.trim()));
+    if (!tirar.size || !estado.edicaoBruta) return enviar(chat, 'Nenhuma matéria marcada para tirar.', VOLTAR);
+    const tituloDe = (b) => b.match(/^titulo:\s*(.*)$/m)?.[1]?.trim() || '';
+    const [antes, ...blocos] = estado.edicaoBruta.split(/^(?==== MATÉRIA ===)/m);
+    // o último bloco de matéria pode carregar a AGENDA junto: ela fica
+    const ficam = blocos.flatMap((b) => {
+      if (!tirar.has(tituloDe(b))) return [b];
+      const ag = b.indexOf('=== AGENDA ===');
+      return ag >= 0 ? [b.slice(ag)] : [];
+    });
+    const saiu = blocos.length - ficam.filter((b) => b.startsWith('=== MATÉRIA ===')).length;
+    const colunasAntes = estado.colunas.length;
+    estado.colunas = estado.colunas.filter((c) => !tirar.has(c.titulo.trim()));
+    estado.tirar = [];
+    const total = saiu + colunasAntes - estado.colunas.length;
+    await enviar(chat, `✂️ Tirei ${total} ${total === 1 ? 'matéria' : 'matérias'}. Montando a revista de novo...`, CANCELAR);
+    return receberEdicao(chat, antes + ficam.join(''));
+  }
   if (d === 'insta') return postsInstagram(chat);
   if (d === 'radar') return rodadaRadar(chat);
   if (d.startsWith('rp:')) return postDoRadar(chat, +d.slice(3));
