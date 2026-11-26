@@ -159,6 +159,7 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 ### Sessão de 26/11/2026 (PC, noite)
 - **Coluna de economia: 4ª mensagem "Sua coluna pronta"** (sem IA): `redigirColuna` em `coluna/coluna.mjs` + `coluna/estilo.json` (aberturas, pontes, fechamentos, vícios de linguagem, assinatura; sorteio pela data). Assinatura provisória "Henrique Neves": confirmar o nome que sai no jornal. Henrique ainda vai mandar colunas antigas ou expressões dele para o estilo ficar com a cara dele.
+- **Análise aprofundada (escolha do Henrique: pelo Claude dele, não biblioteca de análises nem IA local):** todo dia o robô manda também `pedido-coluna-AAAA-MM-DD.txt` (mercado, juro real, Focus, 8 notícias com resumo e link por veículo, agenda). Henrique encaminha ao projeto "Coluna de Economia" no Claude, com as instruções de `coluna/INSTRUCOES-CLAUDE.md` (análise crítica, impacto, outro lado, sem inventar números). **Pendente: Henrique criar o projeto no Claude e anexar 2-3 colunas antigas.**
 - **Revista (commit 1055958):** capa sem o fio das chamadas cortando a manchete (manchete e chamadas empilhadas em `.capa-pe`); matéria de 1-2 parágrafos ganha arte "Contexto" com a linha fina (pág. do Papa na Nº 12 estava meia em branco).
 - Colunas antigas na edição nova e botão ⛔ Cancelar: já estavam na main (3a53bd2 e 6a1e0ba); a Nº 12 foi montada antes de subirem.
 
