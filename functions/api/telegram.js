@@ -196,7 +196,7 @@ async function tratar(u, env) {
       if (!corpo) return enviar('Recebi só o título. Cole também o texto da coluna (a primeira linha é o título, o resto é o texto) e toque em Terminei.', COLUNA);
       const tit = titulo.trim().replace(/^#+\s*/, '');
       estado.colunas = (estado.colunas || []).filter((c) => !(c.autor === estado.colunaAutor && c.titulo === tit));
-      estado.colunas.push({ autor: estado.colunaAutor, titulo: tit, linhaFina: '', texto: corpo.replace(/\n{2,}/g, '\n\n').replace(/(?<!\n)\n(?!\n)/g, '\n\n') });
+      estado.colunas.push({ autor: estado.colunaAutor, titulo: tit, linhaFina: '', texto: corpo.replace(/\n{2,}/g, '\n\n').replace(/(?<!\n)\n(?!\n)/g, '\n\n'), quando: Date.now() });
       estado.aguardando = null;
       estado.colunaPartes = [];
       await gravarEstado(env, estado, ['colunas', 'aguardando', 'colunaPartes']);

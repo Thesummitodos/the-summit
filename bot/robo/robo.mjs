@@ -232,8 +232,11 @@ const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do I
 
 async function selecao(chat) {
   const ed = proximaEdicao();
-  // colunas coladas antes da seleção continuam, e a última revista (PDF e posts) também
-  const { colunas = [], ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost, iaMes } = estado;
+  // edição nova começa SEM colunas: só ficam as coladas nas últimas 12 horas (ex.: coluna colada antes de tocar
+  // em Seleção do dia). Coluna de edição anterior nunca volta. A última revista (PDF e posts) continua.
+  const RECENTE = Date.now() - 12 * 3600e3;
+  const colunas = (estado.colunas || []).filter((c) => c.quando && c.quando >= RECENTE);
+  const { ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost, iaMes } = estado;
   estado = { ...novoEstado(), colunas, ultimoPdfId, ultimoPdfNome, edicaoResumo, edicaoInsta, ultimoPost, iaMes };
   await enviar(chat, `🔎 Procurando as notícias mais importantes de hoje...`);
   const desde = Date.parse(`${ed.hojeYmd}T00:00:00-03:00`);
@@ -870,7 +873,7 @@ async function aoBotao(q) {
     if (!corpo) return enviar(chat, 'Recebi só o título. Cole também o texto da coluna (a primeira linha é o título, o resto é o texto) e toque em Terminei.', botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]));
     const primeira = (corpo.match(/^[^\n]*?[.!?](\s|$)/) || [corpo.slice(0, 160)])[0].trim();
     estado.colunas = estado.colunas.filter((c) => !(c.autor === estado.colunaAutor && c.titulo === titulo.trim()));
-    estado.colunas.push({ autor: estado.colunaAutor, titulo: titulo.trim().replace(/^#+\s*/, ''), linhaFina: '', texto: corpo.replace(/\n{2,}/g, '\n\n').replace(/(?<!\n)\n(?!\n)/g, '\n\n') });
+    estado.colunas.push({ autor: estado.colunaAutor, titulo: titulo.trim().replace(/^#+\s*/, ''), linhaFina: '', texto: corpo.replace(/\n{2,}/g, '\n\n').replace(/(?<!\n)\n(?!\n)/g, '\n\n'), quando: Date.now() });
     estado.aguardando = estado.edicaoBruta ? null : null;
     salvar();
     const palavras = corpo.split(/\s+/).length;
