@@ -8,6 +8,15 @@ Todo dia às **18h** (horário de Brasília) chegam 3 mensagens no Telegram:
 
 4. **Sua coluna pronta**: um rascunho completo (título, abertura com o assunto do dia, citação de um veículo, mercado, juro real, Focus, outros temas, agenda e fechamento), montado sem IA com as frases do arquivo `coluna/estilo.json`.
 
+5. **Arquivo para o Claude** (`pedido-coluna-AAAA-MM-DD.txt`): para os dias em que você quer análise crítica de verdade. Encaminhe o arquivo ao projeto "Coluna de Economia" no seu Claude e ele devolve a coluna pronta, com impacto, riscos e o outro lado. Sem custo extra (usa a sua assinatura).
+
+## Projeto "Coluna de Economia" no Claude (uma vez só)
+
+1. No Claude (site ou app), **Projetos → Novo projeto**, nome "Coluna de Economia".
+2. Em **Instruções do projeto**, cole todo o texto de `coluna/INSTRUCOES-CLAUDE.md`.
+3. Em **Arquivos do projeto**, anexe 2 ou 3 colunas suas já publicadas: o Claude imita o seu tom.
+4. Todo dia que quiser: abra o projeto, anexe o arquivo do Telegram e mande "coluna de hoje".
+
 ## Seu jeito de escrever (arquivo `coluna/estilo.json`)
 
 Cada parte da coluna sorteia uma frase de uma lista (aberturas, pontes, fechamentos...). O sorteio muda a cada dia. Para a coluna soar como você, troque as frases pelas suas expressões; em `vicios`, ponha palavras que você costuma trocar (ex.: `"importante": "fundamental"`). Em `assinatura`, o seu nome como sai no jornal.

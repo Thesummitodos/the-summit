@@ -539,6 +539,42 @@ function redigirColuna({ notic, merc, ag }) {
   ].join('\n');
 }
 
+// ------------------------------------------------------------ pedido para o Claude (análise aprofundada)
+// Arquivo de texto que o Henrique encaminha ao projeto "Coluna de Economia" no Claude dele (assinatura, sem
+// custo de API). As regras da coluna ficam nas instruções do projeto (coluna/INSTRUCOES-CLAUDE.md); aqui vão
+// só os dados do dia, completos (com o resumo de cada veículo e os links).
+function pedidoClaude({ notic, merc, ag }) {
+  const L = [];
+  L.push(`PEDIDO DA COLUNA DE ECONOMIA · ${nomeDia(hoje)}, ${dataBR(hoje)}`);
+  L.push('Escreva a coluna de hoje seguindo as instruções do projeto. Use só os dados abaixo (ou busque na web e cite a fonte).');
+  L.push('', '=== MERCADO (por volta das ' + hora(agora.getTime()) + ') ===');
+  L.push(...merc.linhas.map((l) => limpar(l)));
+  if (merc.dados?.Selic && merc.dados?.IPCA?.valor != null) {
+    const real = ((1 + merc.dados.Selic / 100) / (1 + merc.dados.IPCA.valor / 100) - 1) * 100;
+    L.push(`Juro real (Selic descontada a inflação de 12 meses): ${num(real, 1)}%`);
+  }
+  if (merc.foc?.linhas.length) {
+    L.push('', `=== BOLETIM FOCUS (${dataBR(merc.foc.data)}; seta = mudança em 1 semana) ===`, ...merc.foc.linhas);
+    if (merc.foc.mudancas.length) L.push('Mudanças relevantes: ' + merc.foc.mudancas.join('; '));
+  }
+  const fortes = merc.ganchos.filter((g) => !/Focus/.test(g)); // as do Focus já estão acima
+  if (fortes.length) L.push('', '=== MOVIMENTOS FORTES HOJE ===', ...fortes.map((g) => `- ${g}`));
+  L.push('', '=== NOTÍCIAS MAIS REPERCUTIDAS (da mais para a menos repercutida) ===');
+  notic.grupos.slice(0, 8).forEach((g, n) => {
+    L.push('', `${n + 1}. ${g.titulo}  [${g.veiculos.length} veículo${g.veiculos.length > 1 ? 's' : ''}: ${g.veiculos.join(', ')}]`);
+    const vistos = new Set();
+    for (const i of g.itens) {
+      if (vistos.has(i.veiculo) || vistos.size >= 5) continue;
+      vistos.add(i.veiculo);
+      const r = limpar(i.resumo || '');
+      L.push(`   - ${i.veiculo}: "${i.titulo}"${r && !r.startsWith(i.titulo.slice(0, 30)) ? ` — ${r}` : ''}`, `     ${i.link}`);
+    }
+  });
+  const agTxt = ag.map((i) => `- ${nomeDia(i.dia)} ${dataBR(i.dia)}${i.hora ? ' ' + i.hora : ''}: ${limpar(i.texto)}`);
+  if (agTxt.length) L.push('', '=== AGENDA (próximos 7 dias) ===', ...agTxt.slice(0, 25));
+  return L.join('\n');
+}
+
 function mensagens({ notic, merc, ag }) {
   const titulo = `📊 <b>COLUNA DE ECONOMIA · ${nomeDia(hoje)}, ${dataBR(hoje)}</b>`;
 
@@ -616,8 +652,10 @@ function partes(txt, max = 3900) {
 async function main() {
   const [notic, merc, ag] = await Promise.all([noticias(), mercado(), agenda()]);
   const msgs = mensagens({ notic, merc, ag });
+  const pedido = pedidoClaude({ notic, merc, ag });
   if (SECO) {
     console.log('\n' + msgs.join('\n\n────────────────────\n\n'));
+    console.log(`\n────────────────────\nARQUIVO PARA O CLAUDE (${pedido.length} caracteres):\n\n${pedido}`);
     return;
   }
   if (!TOKEN) throw new Error('Falta o secret COLUNA_TELEGRAM_TOKEN.');
@@ -627,7 +665,15 @@ async function main() {
   }
   for (const m of msgs)
     for (const p of partes(m)) await telegram('sendMessage', { chat_id: CHAT, text: p, parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
-  console.log(`Enviado: ${msgs.length} mensagens.`);
+  // o arquivo para a análise aprofundada no Claude
+  const form = new FormData();
+  form.append('chat_id', CHAT);
+  form.append('caption', '🧠 Análise aprofundada: encaminhe este arquivo ao projeto "Coluna de Economia" no Claude e receba a coluna com análise crítica do dia.');
+  form.append('document', new Blob([pedido], { type: 'text/plain' }), `pedido-coluna-${hoje}.txt`);
+  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendDocument`, { method: 'POST', body: form, signal: AbortSignal.timeout(30000) });
+  const j = await r.json();
+  if (!j.ok) console.log(`Aviso: não consegui mandar o arquivo do Claude (${j.description}).`);
+  console.log(`Enviado: ${msgs.length} mensagens${j.ok ? ' + arquivo do Claude' : ''}.`);
 }
 
 main().catch((e) => {
