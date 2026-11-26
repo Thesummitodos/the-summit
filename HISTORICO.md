@@ -17,8 +17,9 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Melhorias possíveis: agrupamento às vezes junta assuntos diferentes ou separa o mesmo (o dólar apareceu em 3 itens em 25/11).
 
 ### Robô e revista (desde 23/11; ver Sessões)
-
-### Robô e revista (NOVO, desde 23/11; ver Sessões)
+- **Fotos com IA (25/11, na main):** toda montagem usa a escolha de sempre + o CLIP como fiscal (recusa foto principal que pareça gráfico, documento, pintura ou mapa). Depois do PDF, o robô roda de novo sozinho com `ia=true` (Ollama + gemma3:4b + CLIP, `bot/ia-fotos/escolher.mjs`) e manda uma segunda versão da revista com as fotos da IA em ~25 min. Trava de 35 rodadas de IA por mês; a versão é descartada se a edição mudou no meio tempo. Download pelo `thumb.php` quando o servidor de imagens do Wikimedia recusa.
+- **Botão 🌐 Publicar no site funciona** (`bot/robo/publicar.mjs`): matérias, fotos, PDF e edição num commit só na main. Rebuild diário 0h05 e 6h05 precisa do secret `CF_DEPLOY_HOOK`.
+- **Botão ⛔ Cancelar** em toda mensagem de "estou fazendo"; edição nova começa sem colunas antigas.
 - **Tudo foi para dentro do repositório do site:** `site/bot/montador/` (montar.mjs, molde.css), `site/bot/robo/` (robo.mjs, redator.mjs), `site/bot/pauta-do-dia/`, `site/radar/insta/` (fotos-extras.mjs, pauta.mjs, posts e vídeos). A pasta `testes/` é a versão antiga.
 - **Robô do Telegram roda na nuvem:** a Cloudflare (`functions/api/telegram.js`) recebe as mensagens e chama o workflow "Robô do Telegram" (`.github/workflows/robo.yml`), que roda `node bot/robo/robo.mjs --nuvem`. Memória do robô num Gist secreto da conta da marca ("The Summit: memória do robô do Telegram", arquivos estado.json, numero.json, radar.json). O PDF montado vai só para o Telegram (não fica guardado no GitHub); dá para baixá-lo de novo pelo `ultimoPdfId` do estado.json + token do robô (`testes/robo/.env`).
 - **Revista sem IA:** o robô reescreve os textos das agências com variáveis (`redator.mjs`). Edição Nº 10 (24/11) foi a última montada.
@@ -55,7 +56,7 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 ## Pendências
 0. **AGORA (Henrique, em casa): ligar o robô da coluna de economia.** Passos: (1) @BotFather → `/newbot` → nome e usuário terminado em `bot` → guarda o token (nunca no chat); (2) abrir o robô novo e tocar Iniciar; (3) GitHub (Thesummitodos) → the-summit → Settings → Secrets and variables → Actions → New repository secret `COLUNA_TELEGRAM_TOKEN`; (4) Actions → "Coluna de economia" → Run workflow; (5) a 1ª mensagem traz no fim o número da conversa → criar secret `COLUNA_CHAT_ID`. Depois conferir se chegou às 18h sozinho.
-0. **CONTINUAR AMANHÃ (24/11): fotos com IA local.** Henrique precisa olhar a comparação https://claude.ai/artifact/Q2fGbree3YeYMVTrtHnJZH e dizer o que achou. Próximos passos oferecidos: (1) testar outro modelo de texto que erre menos a "pessoa"; (2) proibir foto de documento quando a notícia é sobre uma pessoa (caso Moraes); (3) levar para o robô: Ollama + modelo em cache no workflow `robo.yml`, medir o tempo na nuvem e o consumo de minutos, ligar. Detalhes na sessão de 23-24/11.
+0. **Fotos com IA: acompanhar as primeiras edições reais** (a 2ª versão com fotos da IA chega ~25 min depois do PDF). Conferir consumo de minutos do GitHub (cada rodada de IA ~22 min; trava de 35/mês). Testar o botão ⛔ Cancelar (depende do `GITHUB_TOKEN_ROBO` poder cancelar rodadas). Criar o secret `CF_DEPLOY_HOOK` (rebuild diário).
 0b. Melhorias do redator ainda pendentes: rótulos dos números ruins ("20% · Milhares de empregados paga"), linhas finas cortadas no meio ("...Educação, card"). O "número em destaque" do montador (`numeroDestaque`) está pronto mas desligado até os rótulos melhorarem.
 1. Henrique: ligar **Crawler Hints** na Cloudflare (Caching → Configuration, ou Ctrl+K "Crawler Hints").
 2. Henrique: ligar **Web Analytics** (Workers & Pages → the-summit → Metrics → Enable) para contar leitores reais.
@@ -149,4 +150,12 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Henrique também perguntou o passo a passo de fazer a edição da revista pelo Telegram; explicado o fluxo atual (Menu → 📰 Seleção do dia → ✅/❌ → ✍️ colunas → 🤖 Fazer a revista sozinho → PDF → 🌐 Publicar no site).
 - 26/11: Henrique viu a coluna antiga da Brenda entrando numa edição nova. Causa: `selecao()` guardava as colunas da rodada anterior. Correção: edição nova começa sem colunas; só ficam as coladas nas últimas 12 h (campo `quando`, gravado em `robo.mjs` e em `functions/api/telegram.js`).
 - 26/11: botão **⛔ Cancelar e voltar ao menu** em toda mensagem de "estou fazendo" (seleção, revista, montagem, radar, posts, vídeos). Tratado na Cloudflare (`cancelarTudo`): cancela as rodadas de `robo.yml` e `radar.yml` em andamento ou na fila, limpa o que o robô esperava e mostra o menu. Depende de o `GITHUB_TOKEN_ROBO` poder cancelar rodadas do Actions (não testado).
-- As duas correções e este histórico estão na branch `ccr-117f0956-sc7b6j`; aguardando o "pode" do Henrique para ir à main (o sistema bloqueia enviar à main sem permissão explícita).
+- As duas correções foram para a main (commit 6a1e0ba).
+
+### Sessão de 25/11/2026 (tarde, pela nuvem, outra sessão): fotos com IA no robô
+- Continuou o teste das fotos com IA (ramo `ia-fotos`, depois na main). `bot/ia-fotos/escolher.mjs`: foto principal com Ollama (gemma3:4b) + CLIP; `fotos-extras.mjs` usa só com `IA_FOTOS=1` e volta ao jeito de sempre se a IA falhar.
+- 1ª rodada na nuvem: fotos melhores, mas **22 min por edição** (máquina do GitHub é fraca). Por isso: montagem normal continua rápida (só o CLIP como fiscal) e a versão com fotos da IA vem depois, em segundo plano (~25 min), limitada a 35 rodadas/mês. Testado também modo só CLIP e modelo menor.
+- Botão Publicar no site passou a funcionar (`bot/robo/publicar.mjs`).
+
+### Sessão de 26/11/2026 (PC)
+- Henrique voltou ao computador e pediu para puxar o que foi feito pelo celular: `git pull` da main (tudo das duas sessões da nuvem já estava lá). Histórico do repo e o da pasta `the_summit` unificados.
