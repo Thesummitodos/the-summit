@@ -37,10 +37,14 @@ strong, b { font-weight: 700; }
 .capa-marca { position: absolute; top: 72pt; left: 36pt; font: 700 82pt/1 'PT Serif', serif; letter-spacing: -1pt; z-index: 2; }
 .capa-lema { position: absolute; top: 158pt; left: 129pt; font: italic 400 12pt 'PT Serif', serif; z-index: 2; }
 .capa-credito { position: absolute; top: 610pt; right: 37pt; font: 400 8pt 'PT Sans Narrow', sans-serif; z-index: 2; opacity: .85; }
-.capa-manchete { position: absolute; left: 37pt; right: 37pt; bottom: 118pt; display: flex; align-items: flex-end; gap: 22pt; z-index: 2; }
+/* manchete e chamadas empilhadas no pé da capa: a manchete sobe quando as chamadas ficam altas (nunca se cruzam) */
+.capa-pe { position: absolute; left: 37pt; right: 37pt; bottom: 28pt; display: flex; flex-direction: column; gap: 18pt; z-index: 2; }
+.capa-manchete { display: flex; align-items: flex-end; gap: 22pt; }
 .capa-manchete .destaque { font: 700 86pt/0.9 'PT Serif', serif; color: var(--dourado); white-space: nowrap; }
 .capa-manchete .frase { font: 400 30pt/1.05 'PT Serif', serif; }
-.chamadas { position: absolute; left: 37pt; right: 37pt; bottom: 28pt; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16pt; z-index: 2; border-top: 1px solid rgba(242,238,231,.4); padding-top: 10pt; }
+.chamadas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16pt; border-top: 1px solid rgba(242,238,231,.4); padding-top: 10pt; }
+/* chamada comprida: no máximo 4 linhas */
+.chamadas b { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .chamadas span { display: block; font: 700 9pt 'PT Sans Narrow', sans-serif; letter-spacing: 2pt; color: var(--dourado); margin-bottom: 3pt; }
 .chamadas b { font: 700 11pt/14pt 'PT Serif', serif; }
 

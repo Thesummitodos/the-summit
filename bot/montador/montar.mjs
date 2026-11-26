@@ -369,7 +369,7 @@ function frasesReserva(m) {
     if (/^(:::|-\s|\d+\.\s)/.test(bloco)) continue;
     for (const f of semMd(bloco.replace(/^##.*\n?/, '')).match(FRASE) || []) {
       const s = f.trim().replace(/^(Na imprensa|O que muda agora|Por que importa|Contexto)\.\s*/i, '');
-      if (s.length < 45 || s.length > 200 || !/^[“"\p{Lu}]/u.test(s) || CLICHE.test(s) || fortes.includes(s)) continue;
+      if (s.length < 45 || s.length > 240 || !/^[“"\p{Lu}]/u.test(s) || CLICHE.test(s) || fortes.includes(s)) continue;
       if (/^(Ele |Ela |Eles |Elas |Isso |Mas |E )/.test(s) || noQuadro(m, s)) continue;
       if (m.citacao && s.includes(par(m.citacao, 0).slice(0, 30))) continue;
       out.push(s);
@@ -438,7 +438,14 @@ function arteFim(m, i, alt) {
   const usaFrase = tFrase && (usaLinha ? minLinha + minFrase + VAO <= sobraTxt && sobraTxt >= 240 : minFrase <= sobraTxt);
   if (!usaLinha && !usaFrase && !foto) {
     // nenhuma frase forte coube: uma frase do próprio texto em destaque; senão, só o branco com o sinal de fim
-    const fr = frasesReserva(m).find((s) => letraQueCabe(s, larg - 40, H - 44, 30));
+    // matéria curta (1 ou 2 parágrafos): repetir a frase que está logo acima fica estranho, a linha fina vem antes
+    const curta = (m.corpo || '').split(/\n\s*\n/).filter((p) => p.trim() && !/^(##|:::|-\s)/.test(p.trim())).length <= 2;
+    let fr = curta ? null : frasesReserva(m).find((s) => letraQueCabe(s, larg - 40, H - 44, 30));
+    // sem frase que sirva: a linha fina (que não está no texto) vira arte de "Contexto"
+    const lf = semMd(m.linha_fina || '').trim();
+    const lfCabe = !fr && H >= 90 && lf.length >= 40 && !repeteAbertura(m, lf) ? letraQueCabe(lf, larg, H - 50, 30, 17, true) : null;
+    if (lfCabe) return `<aside class="arte-fim" style="height:${H}pt"><div class="arte arte-linha" style="flex:1"><span class="a-rot">CONTEXTO</span><span class="a-txt" style="font-size:${lfCabe.s}pt">${esc(lf)}</span></div></aside>`;
+    if (!fr && curta) fr = frasesReserva(m).find((s) => letraQueCabe(s, larg - 40, H - 44, 30));
     if (!fr || H < 70) return fimVazio(H);
     const f = letraQueCabe(fr, larg - 40, H - 44, 30);
     return `<aside class="arte-fim" style="height:${H}pt"><div class="arte arte-frase" style="flex:1"><span class="a-aspas">“</span><span class="a-txt" style="font-size:${f.s}pt">${esc(fr)}</span></div></aside>`;
@@ -708,11 +715,13 @@ function capa(e, materias) {
   <div class="capa-topo"><span>EDIÇÃO Nº ${esc(e.numero)}</span><span>${esc(dataLonga)}</span></div>
   <div class="capa-marca">THE SUMMIT</div>
   <div class="capa-lema">Política, economia, religião e direito, temas juntos e misturados.</div>
-  <div class="capa-manchete">
-    ${e.capa_destaque ? `<div class="destaque">${esc(e.capa_destaque)}</div>` : ''}
-    <div class="frase">${inline(e.capa_manchete || '')}</div>
+  <div class="capa-pe">
+    <div class="capa-manchete">
+      ${e.capa_destaque ? `<div class="destaque">${esc(e.capa_destaque)}</div>` : ''}
+      <div class="frase">${inline(e.capa_manchete || '')}</div>
+    </div>
+    <div class="chamadas">${(e.chamadas || []).slice(0, 4).map((c) => `<div><span>${esc(par(c, 0).toUpperCase())}</span><b>${inline(par(c, 1))}</b></div>`).join('')}</div>
   </div>
-  <div class="chamadas">${(e.chamadas || []).slice(0, 4).map((c) => `<div><span>${esc(par(c, 0).toUpperCase())}</span><b>${inline(par(c, 1))}</b></div>`).join('')}</div>
 </section>`;
 }
 
