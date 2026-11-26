@@ -1,0 +1,61 @@
+{
+  "_como_usar": "Este arquivo é o SEU JEITO DE ESCREVER. O robô monta a coluna sorteando uma frase de cada lista (o sorteio muda a cada dia). Troque, apague ou acrescente frases à vontade, sempre entre aspas e separadas por vírgula. Marcadores que o robô preenche: {assunto} = o tema do dia; {veiculos} = quantos veículos deram; {fontes} = nomes dos veículos; {dia} = dia da semana. Não use IA: tudo sai daqui.",
+
+  "assinatura": "Henrique Neves",
+
+  "aberturas": [
+    "Se tem um assunto que tomou conta da economia {dia}, foi {assunto}.",
+    "O noticiário econômico de {dia} teve dono: {assunto}.",
+    "Quem acompanhou o mercado {dia} não conseguiu fugir de um tema: {assunto}.",
+    "Vamos direto ao ponto: o assunto do dia foi {assunto}."
+  ],
+
+  "repercussao": [
+    "Não à toa, {veiculos} veículos trataram do tema, entre eles {fontes}.",
+    "O tema apareceu em {veiculos} veículos ao longo do dia, entre eles {fontes}.",
+    "{fontes} e outros, num total de {veiculos} veículos, deram destaque ao assunto."
+  ],
+
+  "citacao": [
+    "Segundo {fonte}, {trecho}",
+    "Como resumiu {fonte}: {trecho}",
+    "Nas palavras de {fonte}, {trecho}"
+  ],
+
+  "ponte_mercado": [
+    "E o mercado, como reagiu?",
+    "No mercado, o dia foi assim.",
+    "Olhando para os números,",
+    "Do lado do mercado,"
+  ],
+
+  "ponte_focus": [
+    "Vale olhar também para as expectativas.",
+    "E o que o mercado espera daqui para frente?",
+    "As projeções também mexeram."
+  ],
+
+  "ponte_outras": [
+    "Outros temas também merecem atenção.",
+    "Mas não foi só isso.",
+    "Fora do assunto principal, dois pontos chamaram a atenção."
+  ],
+
+  "ponte_agenda": [
+    "Para os próximos dias, fique de olho:",
+    "O que vem por aí:",
+    "Na agenda, vale acompanhar:"
+  ],
+
+  "fechamentos": [
+    "No fim das contas, é isso que vai pesar no bolso de quem acompanha a economia de perto. Seguimos de olho.",
+    "Economia é feita de expectativa, e as próximas semanas devem dizer muito. Até a próxima.",
+    "Por enquanto, a palavra de ordem é cautela. Volto ao tema assim que houver novidade.",
+    "É um cenário que pede atenção, e não pânico. Seguimos acompanhando."
+  ],
+
+  "vicios": {
+    "_explicacao": "Palavras que você costuma usar no lugar de outras. O robô troca no texto pronto. Ex.: \"importante\": \"fundamental\".",
+    "importante": "relevante"
+  }
+}

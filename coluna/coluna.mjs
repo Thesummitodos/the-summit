@@ -8,7 +8,7 @@
 // Variáveis:  COLUNA_TELEGRAM_TOKEN (obrigatória para enviar), COLUNA_CHAT_ID (opcional:
 //             sem ela o robô procura a última conversa em que alguém mandou /start para ele)
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -246,6 +246,7 @@ function mudancasFocus(linhas, ultima, antes, ano) {
 async function mercado() {
   const linhas = [];
   const ganchos = [];
+  const dados = {}; // os números em si, para o texto da coluna ({ Dólar: { valor, var }, Selic: 15, ... })
   const tentar = async (nome, f) => {
     try {
       const l = await f();
@@ -257,6 +258,7 @@ async function mercado() {
   const cotacao = (nome, simbolo, fmt, limiteGancho) =>
     tentar(nome, async () => {
       const d = await yahoo(simbolo);
+      dados[nome] = d;
       if (Math.abs(d.var) >= limiteGancho) ganchos.push(`${nome} ${d.var > 0 ? 'subiu' : 'caiu'} ${num(Math.abs(d.var))}% hoje`);
       return `<b>${esc(nome)}:</b> ${fmt(d.valor)}  ${sinal(d.var)}`;
     });
@@ -267,10 +269,12 @@ async function mercado() {
   await cotacao('Petróleo Brent', 'BZ=F', (v) => `US$ ${num(v)}`, 3);
   await tentar('Selic', async () => {
     const [s] = await sgs(432);
+    dados.Selic = Number(s.valor);
     return `<b>Selic:</b> ${num(s.valor)}% ao ano`;
   });
   await tentar('IPCA', async () => {
     const [s] = await sgs(13522);
+    dados.IPCA = { valor: Number(s.valor), mes: s.data.slice(3) };
     return `<b>IPCA 12 meses:</b> ${num(s.valor)}% (até ${s.data.slice(3)})`;
   });
   let foc = null;
@@ -279,7 +283,7 @@ async function mercado() {
     ganchos.push(...foc.mudancas);
     return null;
   });
-  return { linhas, foc, ganchos };
+  return { linhas, foc, ganchos, dados };
 }
 
 // ------------------------------------------------------------ 3. agenda
@@ -427,6 +431,114 @@ function sugestao(grupos, merc, ag) {
   return linhas.join('\n');
 }
 
+// ------------------------------------------------------------ a coluna pronta (sem IA)
+// Monta o texto com os dados do dia e as frases do coluna/estilo.json (o jeito de escrever do Henrique).
+// O sorteio das frases usa a data como semente: muda todo dia, mas o mesmo dia sai sempre igual.
+const ESTILO = existsSync(join(AQUI, 'estilo.json')) ? JSON.parse(readFileSync(join(AQUI, 'estilo.json'), 'utf8')) : {};
+function sortear(lista, chave) {
+  if (!lista?.length) return '';
+  let h = 0;
+  for (const c of hoje + chave) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
+  return lista[h % lista.length];
+}
+const preencher = (frase, v) => frase.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+const maiuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const listar = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs.at(-1)}`);
+// trecho do resumo de um veículo: até 2 frases, sem passar de ~280 letras
+function trechoDe(g) {
+  for (const i of g.itens) {
+    const r = limpar(i.resumo || '').replace(/\s*(Leia mais|Continue lendo|Saiba mais).*$/i, '');
+    if (r.length < 60 || r.toLowerCase().startsWith(i.titulo.toLowerCase().slice(0, 40))) continue;
+    const frases = r.match(/[^.!?]+[.!?]+/g) || [r];
+    let t = '';
+    for (const f of frases) if ((t + f).length <= 280) t += f;
+    if (t.length >= 60) return { fonte: comArtigo(i.veiculo), trecho: `“${t.trim().replace(/([^.!?])$/, '$1.')}”` };
+  }
+  return null;
+}
+// "a Folha", "o Estadão": veículo com artigo (para "Segundo a Folha", "da Folha")
+const FEMININOS = /^(folha|exame|cnn|ag[êe]ncia|veja|isto[ée]|revista|bbc|gazeta|r[áa]dio|tv|band|record|jovem pan|istoé dinheiro|forbes|bloomberg l[íi]nea)/i;
+const comArtigo = (v) => `${FEMININOS.test(v) ? 'a' : 'o'} ${v}`;
+const contrair = (s) => s.replace(/\bde o /g, 'do ').replace(/\bde a /g, 'da ').replace(/\bem o /g, 'no ').replace(/\bem a /g, 'na ');
+const movimento = (v) => (v > 0.05 ? `em alta de ${num(v)}%` : v < -0.05 ? `em queda de ${num(Math.abs(v))}%` : 'praticamente estável');
+
+function redigirColuna({ notic, merc, ag }) {
+  const E = ESTILO;
+  const [g1, ...resto] = notic.grupos;
+  const d = merc.dados || {};
+  const par = [];
+  const dia = `nesta ${nomeDia(hoje)}`.replace('nesta sábado', 'neste sábado').replace('nesta domingo', 'neste domingo');
+
+  // 1. o assunto do dia
+  if (g1) {
+    const v = { assunto: `“${g1.titulo}”`, veiculos: g1.veiculos.length, fontes: listar(g1.veiculos.slice(0, 3)), dia };
+    let p = maiuscula(preencher(sortear(E.aberturas, 'ab') || 'O assunto do dia foi {assunto}.', v));
+    if (g1.veiculos.length >= 2) p += ' ' + maiuscula(preencher(sortear(E.repercussao, 'rep') || '{veiculos} veículos trataram do tema.', v));
+    par.push(p);
+    const t = trechoDe(g1);
+    if (t) par.push(maiuscula(contrair(preencher(sortear(E.citacao, 'cit') || 'Segundo {fonte}, {trecho}', t))));
+  }
+
+  // 2. mercado
+  const frasesMerc = [];
+  if (d['Dólar']) frasesMerc.push(`o dólar era negociado a R$ ${num(d['Dólar'].valor, 2)}, ${movimento(d['Dólar'].var)}`);
+  if (d.Ibovespa) frasesMerc.push(`o Ibovespa marcava ${num(d.Ibovespa.valor, 0)} pontos, ${movimento(d.Ibovespa.var)}`);
+  if (d['Petróleo Brent'] && Math.abs(d['Petróleo Brent'].var) >= 1.5) frasesMerc.push(`o petróleo Brent estava ${movimento(d['Petróleo Brent'].var)}, a US$ ${num(d['Petróleo Brent'].valor)} o barril`);
+  if (frasesMerc.length) {
+    let p = `${sortear(E.ponte_mercado, 'pm') || 'No mercado,'} No fim da tarde, ${listar(frasesMerc)}.`.replace(/, No fim/, ', no fim');
+    const dol = d['Dólar']?.var ?? 0;
+    const ibov = d.Ibovespa?.var ?? 0;
+    if (dol > 0.5 && ibov < -0.5) p += ' Dólar subindo e Bolsa caindo ao mesmo tempo é o retrato clássico de um dia de desconfiança.';
+    else if (dol < -0.5 && ibov > 0.5) p += ' Dólar em queda e Bolsa em alta mostram um investidor mais disposto a correr risco.';
+    par.push(p);
+  }
+  // juro real: Selic descontada a inflação de 12 meses
+  if (d.Selic && d.IPCA?.valor != null) {
+    const real = ((1 + d.Selic / 100) / (1 + d.IPCA.valor / 100) - 1) * 100;
+    par.push(`Com a Selic em ${num(d.Selic)}% ao ano e a inflação acumulada em 12 meses de ${num(d.IPCA.valor)}% (dado até ${d.IPCA.mes}), o juro real fica perto de ${num(real, 1)}%, um patamar ${real >= 7 ? 'muito alto, que pesa sobre o crédito e a atividade' : real >= 4 ? 'ainda alto, que segura o consumo' : 'mais moderado'}.`);
+  }
+
+  // 3. expectativas (Boletim Focus)
+  // "o mercado subiu a previsão de IPCA para 2027 de 4,96% para 5,12% em uma semana (Focus)" -> "a de IPCA subiu de 4,96% para 5,12%"
+  const mud = (merc.foc?.mudancas || [])
+    .map((x) => x.match(/(subiu|baixou) a previsão de (\S+) para (\d{4}) de (\S+) para (\S+)/))
+    .filter(Boolean);
+  if (mud.length) {
+    const partes = mud.map(([, dir, ind, , de, para], k) => `${k ? 'a' : 'a previsão'} de ${ind} ${dir === 'subiu' ? 'subiu' : 'caiu'} de ${de} para ${para}`);
+    par.push(`${sortear(E.ponte_focus, 'pf')} No Boletim Focus, para ${mud[0][3]}, ${listar(partes)} em uma semana.`);
+  }
+
+  // 4. outros assuntos
+  const outras = resto.filter((g) => g.veiculos.length >= 2).slice(0, 2);
+  if (outras.length) par.push(`${sortear(E.ponte_outras, 'po')} ${outras.length === 2 ? `Ganharam espaço também “${outras[0].titulo}” e “${outras[1].titulo}”.` : `Ganhou espaço também “${outras[0].titulo}”.`}`);
+
+  // 5. agenda
+  const prox = ag.filter((i) => /Copom|IBGE|Focus|IPCA|PIB|desemprego/i.test(limpar(i.texto))).slice(0, 3);
+  // (o dia aparece uma vez só quando há mais de um evento no mesmo dia)
+  if (prox.length) par.push(`${sortear(E.ponte_agenda, 'pa')} ${listar(prox.map((i, k) => `${k && prox[k - 1].dia === i.dia ? '' : `${nomeDia(i.dia)} (${dataBR(i.dia).slice(0, 5)}), `}${limpar(i.texto)}`))}.`);
+
+  // 6. fechamento
+  par.push(sortear(E.fechamentos, 'fe') || 'Seguimos de olho.');
+
+  // vícios de linguagem: troca palavras pelas preferidas do Henrique
+  let texto = par.join('\n\n');
+  for (const [de, para] of Object.entries(E.vicios || {})) {
+    if (de.startsWith('_')) continue;
+    texto = texto.replace(new RegExp(`\\b${de}\\b`, 'gi'), (m) => (m[0] === m[0].toUpperCase() ? maiuscula(para) : para));
+  }
+  const titulo = g1 ? cortar(g1.titulo.replace(/\s*[-|:]\s*(veja|entenda|v[íi]deo).*$/i, ''), 130) : `A economia ${dia}`;
+  return [
+    '✍️ <b>SUA COLUNA PRONTA</b>',
+    '<i>Rascunho montado sem IA com os dados de hoje. Confira os números e ajuste o tom antes de publicar.</i>',
+    '',
+    `<b>${esc(titulo)}</b>`,
+    '',
+    esc(texto),
+    '',
+    `<i>${esc(E.assinatura || '')}</i>`,
+  ].join('\n');
+}
+
 function mensagens({ notic, merc, ag }) {
   const titulo = `📊 <b>COLUNA DE ECONOMIA · ${nomeDia(hoje)}, ${dataBR(hoje)}</b>`;
 
@@ -458,7 +570,7 @@ function mensagens({ notic, merc, ag }) {
     }
     m3.push(`• ${i.hora ? i.hora + ' · ' : ''}${i.texto}`);
   }
-  return [m1.join('\n'), m2.join('\n'), m3.join('\n')];
+  return [m1.join('\n'), m2.join('\n'), m3.join('\n'), redigirColuna({ notic, merc, ag })];
 }
 
 // ------------------------------------------------------------ Telegram

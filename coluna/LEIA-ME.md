@@ -6,6 +6,12 @@ Todo dia às **18h** (horário de Brasília) chegam 3 mensagens no Telegram:
 2. **Notícias mais repercutidas** nas últimas 24 horas, com links para cada veículo.
 3. **Agenda econômica dos próximos 7 dias**: Copom, Boletim Focus, divulgações do IBGE (IPCA, PIB, desemprego...), comissões de economia da Câmara e do Senado.
 
+4. **Sua coluna pronta**: um rascunho completo (título, abertura com o assunto do dia, citação de um veículo, mercado, juro real, Focus, outros temas, agenda e fechamento), montado sem IA com as frases do arquivo `coluna/estilo.json`.
+
+## Seu jeito de escrever (arquivo `coluna/estilo.json`)
+
+Cada parte da coluna sorteia uma frase de uma lista (aberturas, pontes, fechamentos...). O sorteio muda a cada dia. Para a coluna soar como você, troque as frases pelas suas expressões; em `vicios`, ponha palavras que você costuma trocar (ex.: `"importante": "fundamental"`). Em `assinatura`, o seu nome como sai no jornal.
+
 Não usa IA e não tem custo (roda no GitHub Actions, uns 30 segundos por dia).
 
 ## Como ligar (uma vez só)
