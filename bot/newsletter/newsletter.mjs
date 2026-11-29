@@ -224,7 +224,11 @@ if (enviar || teste) {
   if (teste) {
     for (const email of String(process.env.NEWSLETTER_TESTE || '').split(',').map((s) => s.trim()).filter(Boolean)) {
       await brevo('/contacts', { email, listIds: [Number(process.env.BREVO_LISTA)], updateEnabled: true }).catch((e) => console.log('Contato de teste:', e.message));
+      const c = await brevo(`/contacts/${encodeURIComponent(email)}`, null, 'GET').catch((e) => ({ erro: e.message }));
+      console.log(`Contato de teste: listas ${JSON.stringify(c.listIds)} · bloqueado ${c.emailBlacklisted}${c.erro ? ' · ' + c.erro : ''}`);
     }
+    // (o Brevo leva alguns segundos para contar o contato novo na lista)
+    await new Promise((r) => setTimeout(r, 20000));
   } else {
     const l = await brevo(`/contacts/lists/${process.env.BREVO_LISTA}`, null, 'GET');
     if (!(l.totalSubscribers || l.uniqueSubscribers)) { console.log('A lista ainda não tem inscritos: nada a enviar.'); process.exit(0); }
