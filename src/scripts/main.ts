@@ -99,7 +99,8 @@ addEventListener('pageshow', () => { if (NB) { NB.style.transition = 'none'; NB.
   $$('[data-fecha]', pop).forEach((b) => b.addEventListener('click', () => fechar()));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) fechar(); });
   document.addEventListener('click', (e) => {
-    const a = (e.target as Element).closest?.('[data-nl-abrir],a[href="/#newsletter"]');
+    // qualquer botão ou link de newsletter do site abre a caixinha (pedido do Henrique, 30/11)
+    const a = (e.target as Element).closest?.('[data-nl-abrir],a[href*="#newsletter"],a[href*="/newsletter"]');
     if (a) { e.preventDefault(); abrir(); }
   });
   form.addEventListener('submit', (e) => {
