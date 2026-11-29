@@ -138,6 +138,16 @@ async function comCache(request, chave, ctx, produzir) {
   if (hit) return hit.json();
   try {
     const dados = await produzir();
+    // resposta incompleta (o BC falhou em alguma série): completa com a última cópia boa, marcada como atrasada
+    if (dados.parcial && Array.isArray(dados.itens)) {
+      const res = await cache.match(kR);
+      if (res) {
+        const velho = await res.json();
+        const porId = new Map((velho.itens || []).filter((i) => i.ok).map((i) => [i.id, i]));
+        dados.itens = dados.itens.map((i) => (i.ok || !porId.has(i.id) ? i : { ...porId.get(i.id), atrasado: true }));
+        if (!dados.focus?.length && velho.focus?.length) dados.focus = velho.focus;
+      }
+    }
     const corpo = JSON.stringify(dados);
     const ttl = dados.parcial ? 120 : FRESCO;
     ctx.waitUntil(Promise.all([
