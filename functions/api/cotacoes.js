@@ -106,8 +106,10 @@ function resumo(id, cfg, pts) {
   };
 }
 
-// Boletim Focus: mediana das projeções do mercado para este ano e o próximo, com a da semana anterior
-async function buscaFocus() {
+// Boletim Focus: mediana das projeções do mercado para este ano e o próximo, com a da semana anterior.
+// O servidor do Focus (Olinda) recusa a Cloudflare (403): o GitHub busca todo dia e grava public/dados/focus.json
+// (workflow focus.yml, que usa esta mesma função); aqui, se a busca direta falhar, lê esse arquivo.
+export async function buscaFocus() {
   const ano = hojeSP().getUTCFullYear();
   const filtro = `(${FOCUS.map(([k]) => `Indicador eq '${k}'`).join(' or ')}) and baseCalculo eq 0 and (DataReferencia eq '${ano}' or DataReferencia eq '${ano + 1}')`;
   const u = `https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$top=160&$format=json&$orderby=Data%20desc&$select=Indicador,Data,DataReferencia,Mediana,numeroRespondentes&$filter=${encodeURIComponent(filtro)}`;
@@ -174,7 +176,15 @@ export async function onRequestGet(context) {
           const dias = cfg.freq === 'm' ? 900 : cfg.var === 'pct' ? 45 : 400;
           try { return resumo(k, cfg, await buscaSerie(cfg, dias)); } catch { return { id: k, ok: false }; }
         })),
-        buscaFocus().catch((e) => { focusErro = String(e?.message || e).slice(0, 200); return []; }),
+        buscaFocus().catch(async (e) => {
+          try {
+            const r = await context.env.ASSETS.fetch(new Request(new URL('/dados/focus.json', request.url)));
+            const f = r.ok ? await r.json() : null;
+            if (Array.isArray(f?.focus) && f.focus.length) return f.focus;
+          } catch {}
+          focusErro = String(e?.message || e).slice(0, 200);
+          return [];
+        }),
       ]);
       if (!itens.some((i) => i.ok)) throw new Error('fonte indisponível');
       const parcial = itens.some((i) => !i.ok) || !focus.length;

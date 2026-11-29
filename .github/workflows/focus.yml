@@ -1,0 +1,52 @@
+# Projeções do Boletim Focus (Banco Central) para a página de cotações do site.
+# O servidor do Focus recusa a Cloudflare, então o GitHub busca uma vez por dia (9h e 13h de Brasília)
+# e grava public/dados/focus.json. Só faz commit se os números mudaram.
+name: Focus (projeções do mercado)
+
+on:
+  schedule:
+    - cron: '0 12,16 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: focus
+  cancel-in-progress: true
+
+jobs:
+  focus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            functions
+            public/dados
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Buscar e gravar
+        run: |
+          mkdir -p public/dados
+          node --input-type=module -e "
+            import { writeFileSync } from 'node:fs';
+            const { buscaFocus } = await import('./functions/api/cotacoes.js');
+            const focus = await buscaFocus();
+            if (!focus.length) throw new Error('Focus vazio');
+            writeFileSync('public/dados/focus.json', JSON.stringify({ focus }, null, 1) + '\n');
+            console.log(focus.length + ' projeções, Focus de ' + focus[0].data);
+          "
+
+      - name: Commit se mudou
+        run: |
+          git add public/dados/focus.json
+          if git diff --cached --quiet; then echo "Sem mudança."; exit 0; fi
+          git config user.name "the-summit-robo"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Focus: projeções do mercado atualizadas"
+          git pull -q --rebase origin main && git push -q origin main
