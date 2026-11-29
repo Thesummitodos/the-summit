@@ -1,6 +1,6 @@
 site:
   newsletter: ""
-  newsletter_form: ""
+  newsletter_form: "/api/newsletter"
   newsletter_campo: "email"
   instagram: "https://www.instagram.com/thesummitodos/"
   email_contato: ""
