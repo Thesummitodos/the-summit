@@ -1,0 +1,23 @@
+# Configura o Brevo para a newsletter (domínio, remetente, lista, e-mail de confirmação). Rodar na mão:
+# Actions → Configurar Brevo → Run workflow. Pode rodar de novo sem duplicar nada.
+name: Configurar Brevo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  configurar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bot/newsletter
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Configurar
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          NEWSLETTER_REMETENTE: ${{ secrets.NEWSLETTER_REMETENTE }}
+        run: node bot/newsletter/configurar-brevo.mjs

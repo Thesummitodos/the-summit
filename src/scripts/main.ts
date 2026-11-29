@@ -104,6 +104,23 @@ addEventListener('pageshow', () => { if (NB) { NB.style.transition = 'none'; NB.
   });
   form.addEventListener('submit', (e) => {
     if (!ativo) { e.preventDefault(); aviso.hidden = false; aviso.textContent = 'Prévia: a newsletter ainda não está ligada. Nenhum e-mail foi enviado.'; return; }
+    // inscrição pelo próprio site (/api/newsletter): sem abrir outra aba
+    if ((form.getAttribute('action') || '').startsWith('/api/')) {
+      e.preventDefault();
+      const bt = $<HTMLButtonElement>('button[type=submit]', form);
+      if (bt) bt.disabled = true;
+      aviso.hidden = false; aviso.textContent = 'Enviando…';
+      fetch(form.getAttribute('action')!, { method: 'POST', body: new FormData(form) })
+        .then((r) => r.json())
+        .then((j: { ok: boolean; msg?: string; erro?: string }) => {
+          if (!j.ok) throw new Error(j.erro || 'erro');
+          guardar({ s: Date.now() });
+          form.innerHTML = `<h2>Obrigado!</h2><p class="nl-ok">${(j.msg || 'Confira seu e-mail para confirmar.').replace(/</g, '&lt;')}</p>`;
+          setTimeout(() => fechar(false), 7000);
+        })
+        .catch((er: Error) => { aviso.textContent = er.message && er.message !== 'erro' ? er.message : 'Não deu certo agora. Tente de novo daqui a pouco.'; if (bt) bt.disabled = false; });
+      return;
+    }
     guardar({ s: Date.now() });
     setTimeout(() => {
       form.innerHTML = '<h2>Obrigado. Sua inscrição foi enviada.</h2><p class="nl-ok">Siga as instruções do serviço da newsletter na aba que abriu para confirmar.</p>';
@@ -290,4 +307,17 @@ function closeV() {
       fb.innerHTML = h + `</tbody></table><div class="pnote">Mediana das projeções de cerca de ${f[0].respondentes} instituições, Boletim Focus de ${dd}/${mm}/${aa}. Seta: mudança em relação à semana anterior.</div>`;
     }
   });
+})();
+
+/* ===== volta do link de confirmação da newsletter (?newsletter=confirmada) ===== */
+(() => {
+  if (!/[?&]newsletter=confirmada/.test(location.search)) return;
+  const d = document.createElement('div');
+  d.setAttribute('role', 'status');
+  d.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;background:#191612;color:#F2EEE7;padding:14px 20px;font:16px/1.4 Georgia,serif;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgba(0,0,0,.25)';
+  d.textContent = 'Inscrição confirmada! A partir de amanhã, a edição chega no seu e-mail às 6h.';
+  document.body.appendChild(d);
+  try { localStorage.setItem('sm_nl', JSON.stringify({ s: Date.now() })); } catch {}
+  setTimeout(() => d.remove(), 9000);
+  history.replaceState(null, '', location.pathname);
 })();
