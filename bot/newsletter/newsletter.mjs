@@ -220,15 +220,19 @@ if (enviar || teste) {
     const ja = await brevo('/emailCampaigns?status=sent&limit=50&sort=desc', null, 'GET');
     if ((ja.campaigns || []).some((c) => c.name === nomeCampanha)) { console.log(`Já enviada: ${nomeCampanha}. Nada a fazer.`); process.exit(0); }
   }
-  // teste: os e-mails de teste (da própria equipe) entram na lista, senão o Brevo recusa campanha de lista vazia
+  // teste: e-mail avulso (transacional) só para a equipe, igual ao da lista, com o PDF anexado
   if (teste) {
-    for (const email of String(process.env.NEWSLETTER_TESTE || '').split(',').map((s) => s.trim()).filter(Boolean)) {
-      await brevo('/contacts', { email, listIds: [Number(process.env.BREVO_LISTA)], updateEnabled: true }).catch((e) => console.log('Contato de teste:', e.message));
-      const c = await brevo(`/contacts/${encodeURIComponent(email)}`, null, 'GET').catch((e) => ({ erro: e.message }));
-      console.log(`Contato de teste: listas ${JSON.stringify(c.listIds)} · bloqueado ${c.emailBlacklisted}${c.erro ? ' · ' + c.erro : ''}`);
-    }
-    // (o Brevo leva alguns segundos para contar o contato novo na lista)
-    await new Promise((r) => setTimeout(r, 20000));
+    const para = String(process.env.NEWSLETTER_TESTE || '').split(',').map((s) => s.trim()).filter(Boolean);
+    if (!para.length) { console.log('Falta o secret NEWSLETTER_TESTE (e-mails de teste).'); process.exit(0); }
+    await brevo('/smtp/email', {
+      sender: { name: 'The Summit', email: process.env.NEWSLETTER_REMETENTE },
+      to: para.map((email) => ({ email })),
+      subject: `[TESTE] ${assunto}`,
+      htmlContent: html.replace('{{ unsubscribe }}', '#'),
+      attachment: [{ url: pdfUrl, name: `The Summit N${ed.numero} (${data}).pdf` }],
+    });
+    console.log(`Teste enviado para ${para.length} e-mail(s), com o PDF.`);
+    process.exit(0);
   } else {
     const l = await brevo(`/contacts/lists/${process.env.BREVO_LISTA}`, null, 'GET');
     if (!(l.totalSubscribers || l.uniqueSubscribers)) { console.log('A lista ainda não tem inscritos: nada a enviar.'); process.exit(0); }
