@@ -1,0 +1,36 @@
+# Inscrição na newsletter vinda do site (functions/api/newsletter.js, quando a chave do Brevo não está na
+# Cloudflare). Pede ao Brevo o e-mail de confirmação (double opt-in). O e-mail da pessoa não é impresso no log.
+name: Inscrição na newsletter
+
+on:
+  repository_dispatch:
+    types: [inscricao-newsletter]
+
+concurrency:
+  group: inscricao-newsletter
+  cancel-in-progress: false
+
+jobs:
+  inscrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Pedir confirmação ao Brevo
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LISTA: ${{ secrets.BREVO_LISTA }}
+          EMAIL: ${{ github.event.client_payload.email }}
+        run: |
+          node --input-type=module -e "
+            const email = String(process.env.EMAIL || '').trim().toLowerCase();
+            if (!/^[^\s@<>()\",;:]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,24}$/i.test(email)) { console.log('E-mail inválido.'); process.exit(0); }
+            const r = await fetch('https://api.brevo.com/v3/contacts/doubleOptinConfirmation', {
+              method: 'POST',
+              headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+              body: JSON.stringify({ email, includeListIds: [Number(process.env.BREVO_LISTA)], templateId: 1, redirectionUrl: 'https://thesummitbrasil.com.br/?newsletter=confirmada' }),
+            });
+            const t = await r.text();
+            if (r.ok) console.log('Pedido de confirmação enviado.');
+            else if (/already|duplicate|exist/i.test(t)) console.log('Já inscrito.');
+            else { console.log('Brevo recusou:', r.status, t.replace(email, '<email>').slice(0, 300)); process.exit(1); }
+          "
