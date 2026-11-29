@@ -20,11 +20,14 @@ const MENU = botoes(
   [['📕 Última revista (PDF)', 'pdf'], ['📱 Posts da última revista', 'insta']],
   [['🎠 Carrossel do último radar', 'rc']],
 );
-const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['📝 Observação para o Claude', 'obs'], ['📨 Pedido para o Claude', 'ped']]);
+const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Editar coluna inserida', 'edc']], [['📝 Observação para o Claude', 'obs'], ['📨 Pedido para o Claude', 'ped']]);
 // botão de parar: cancela o que o robô está fazendo no GitHub e volta ao menu
 const CANCELAR = botoes([['⛔ Cancelar e voltar ao menu', 'cancelar']]);
 const COLUNA = botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]);
-const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✂️ Tirar matérias', 'tir'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Corrigir', 'cor']]);
+const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✂️ Tirar matérias', 'tir'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Editar coluna inserida', 'edc']], [['✏️ Corrigir', 'cor']]);
+// EDITAR COLUNA INSERIDA (pedido do Henrique, 30/11): escolhe a coluna, e aí cola de novo (substitui) ou apaga
+const textoColuna = (c) => `✍️ <b>${esc(c.autor)}</b>\nTítulo: “${esc(c.titulo)}”\n\n<i>${esc((c.texto || '').slice(0, 280))}${(c.texto || '').length > 280 ? '…' : ''}</i>\n\nO que você quer fazer?`;
+const tecladoColuna = (i) => botoes([['🔁 Colar de novo (substitui esta)', `er:${i}`]], [['🗑️ Apagar esta coluna', `ea:${i}`]], [['Voltar ao menu', 'menu']]);
 
 // ✂️ Tirar matérias: lista as matérias da última revista (com a página); cada toque marca/desmarca na hora,
 // e "Remontar" manda ao GitHub montar de novo sem as marcadas (bot/robo/robo.mjs, 'tirok')
@@ -258,7 +261,33 @@ async function tratar(u, env) {
     if (d === 'addn') return (estado.aguardando = 'link'), await gravarEstado(env, estado, ['aguardando']), enviar('Mande o <b>link</b> da notícia que você quer incluir.');
     if (d === 'obs') return (estado.aguardando = 'obs'), await gravarEstado(env, estado, ['aguardando']), enviar('Escreva a observação para o Claude (ex.: "dar destaque ao Senado na capa").');
     if (d === 'addc') return (estado.aguardando = 'coluna-autor'), await gravarEstado(env, estado, ['aguardando']), enviar('✍️ De quem é a coluna? Escreva o <b>nome do colunista</b>.');
-    if (d === 'colx') return (estado.aguardando = null), await gravarEstado(env, estado, ['aguardando']), enviar('Coluna cancelada.');
+    if (d === 'colx') return (estado.aguardando = null), (estado.colunaTrocar = null), await gravarEstado(env, estado, ['aguardando', 'colunaTrocar']), enviar('Coluna cancelada. A que estava guardada continua igual.');
+    if (d === 'edc') {
+      const cols = estado.colunas || [];
+      if (!cols.length) return enviar('Ainda não tem coluna inserida nesta edição. Use ✍️ Adicionar coluna.', CONTROLE);
+      if (cols.length === 1) return enviar(textoColuna(cols[0]), tecladoColuna(0));
+      return enviar('Qual coluna você quer editar?', { inline_keyboard: [...cols.map((c, i) => [{ text: `${c.autor}: ${c.titulo}`.slice(0, 60), callback_data: `ec:${i}` }]), [{ text: 'Voltar ao menu', callback_data: 'menu' }]] });
+    }
+    if (/^e[cra]:\d+$/.test(d)) {
+      const i = +d.slice(3);
+      const c = (estado.colunas || [])[i];
+      if (!c) return enviar('Não achei essa coluna (a lista mudou). Toque de novo em ✏️ Editar coluna inserida.');
+      if (d.startsWith('ec:')) return enviar(textoColuna(c), tecladoColuna(i));
+      if (d.startsWith('er:')) {
+        estado.colunaAutor = c.autor;
+        estado.colunaTrocar = c.quando || `${c.autor}|${c.titulo}`;
+        estado.colunaPartes = [];
+        estado.aguardando = 'coluna-texto';
+        await gravarEstado(env, estado, ['colunaAutor', 'colunaTrocar', 'colunaPartes', 'aguardando']);
+        return enviar(`Cole a coluna de <b>${esc(c.autor)}</b> de novo, já corrigida.\n<b>A primeira linha é o título.</b> Ela vai substituir “${esc(c.titulo)}”. Se o Telegram dividir em várias mensagens, cole todas e depois toque em Terminei.`, COLUNA);
+      }
+      // apagar
+      estado.colunas = estado.colunas.filter((_, k) => k !== i);
+      await gravarEstado(env, estado, ['colunas']);
+      await enviar(`🗑️ Coluna de <b>${esc(c.autor)}</b> (“${esc(c.titulo)}”) apagada.`);
+      if (estado.edicaoBruta && (estado.noticias || []).length) return pesado('remontar', { callback_query: { ...q, data: 'remontar' } });
+      return enviar(resumoControle(estado), CONTROLE);
+    }
     if (d === 'colok') {
       const texto = (estado.colunaPartes || []).join('\n').trim();
       if (!texto) return enviar('Ainda não recebi o texto da coluna. Cole e depois toque em Terminei.', COLUNA);
@@ -266,12 +295,15 @@ async function tratar(u, env) {
       const corpo = resto.join('\n').trim().replace(/[—–]/g, ',');
       if (!corpo) return enviar('Recebi só o título. Cole também o texto da coluna (a primeira linha é o título, o resto é o texto) e toque em Terminei.', COLUNA);
       const tit = titulo.trim().replace(/^#+\s*/, '');
-      estado.colunas = (estado.colunas || []).filter((c) => !(c.autor === estado.colunaAutor && c.titulo === tit));
+      // editando uma coluna inserida: sai a antiga (mesmo que o título tenha mudado)
+      const trocar = estado.colunaTrocar;
+      estado.colunas = (estado.colunas || []).filter((c) => !(c.autor === estado.colunaAutor && c.titulo === tit) && !(trocar && (c.quando === trocar || `${c.autor}|${c.titulo}` === trocar)));
+      estado.colunaTrocar = null;
       estado.colunas.push({ autor: estado.colunaAutor, titulo: tit, linhaFina: '', texto: corpo.replace(/\n{2,}/g, '\n\n').replace(/(?<!\n)\n(?!\n)/g, '\n\n'), quando: Date.now() });
       estado.aguardando = null;
       estado.colunaPartes = [];
-      await gravarEstado(env, estado, ['colunas', 'aguardando', 'colunaPartes']);
-      await enviar(`✅ Coluna de <b>${esc(estado.colunaAutor)}</b> guardada: “${esc(tit)}” (${corpo.split(/\s+/).length} palavras).`);
+      await gravarEstado(env, estado, ['colunas', 'aguardando', 'colunaPartes', 'colunaTrocar']);
+      await enviar(`✅ Coluna de <b>${esc(estado.colunaAutor)}</b> ${trocar ? 'substituída' : 'guardada'}: “${esc(tit)}” (${corpo.split(/\s+/).length} palavras).\nSaiu errado? Toque em ✏️ Editar coluna inserida.`);
       // revista já montada: monta de novo com a coluna (sem passar pelo Claude)
       if (estado.edicaoBruta && (estado.noticias || []).length) return pesado('remontar', { callback_query: { ...q, data: 'remontar' } });
       return enviar(resumoControle(estado), CONTROLE);

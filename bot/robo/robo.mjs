@@ -216,7 +216,7 @@ async function enviarFoto(chat, img, legenda) {
 const enviar = (chat, texto, teclado) =>
   tg('sendMessage', { chat_id: chat, text: texto, parse_mode: 'HTML', disable_web_page_preview: true, ...(teclado ? { reply_markup: teclado } : {}) });
 const botoes = (...linhas) => ({ inline_keyboard: linhas.map((l) => l.map(([text, callback_data]) => ({ text, callback_data }))) });
-const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['📝 Observação para o Claude', 'obs'], ['📨 Pedido para o Claude', 'ped']]);
+const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Editar coluna inserida', 'edc']], [['📝 Observação para o Claude', 'obs'], ['📨 Pedido para o Claude', 'ped']]);
 // menu principal: aparece com /menu, /start ou escrevendo "menu", "robô", "oi"... e no fim de cada entrega
 const MENU = botoes(
   [['📡 Radar agora (com posts)', 'radar']],
@@ -228,7 +228,7 @@ const VOLTAR = botoes([['🏠 Menu', 'menu']]);
 // nas mensagens de "estou fazendo": o toque vai para a Cloudflare, que cancela a rodada no GitHub
 const CANCELAR = botoes([['⛔ Cancelar e voltar ao menu', 'cancelar']]);
 const menu = (chat) => enviar(chat, '🏠 <b>Menu</b> · o que você quer fazer agora?', MENU);
-const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✂️ Tirar matérias', 'tir'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Corrigir', 'cor'], ['🏠 Menu', 'menu']]);
+const DEPOIS_PDF = botoes([['🌐 Publicar no site', 'pub']], [['📱 Posts do Instagram', 'insta']], [['✂️ Tirar matérias', 'tir'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Editar coluna inserida', 'edc']], [['✏️ Corrigir', 'cor'], ['🏠 Menu', 'menu']]);
 
 // ------------------------------------------------------------ 1. seleção do dia
 
