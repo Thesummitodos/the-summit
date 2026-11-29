@@ -50,14 +50,23 @@ const br = (d) => `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCM
 const iso = (s) => { const [d, m, a] = s.split('/'); return `${a}-${m}-${d}`; };
 function hojeSP() { const d = new Date(Date.now() - 3 * 3600e3); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); }
 
+async function aos4(lista, fn) {
+  const out = new Array(lista.length);
+  let i = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => { while (i < lista.length) { const k = i++; out[k] = await fn(lista[k]); } }));
+  return out;
+}
+
+// u pode ser uma função da tentativa (0, 1, 2...): o servidor do BC às vezes "prende" um endereço respondendo
+// 304 sem os dados; com outra data de início ele responde normal
 async function pegarJson(u) {
   let j, erro;
-  for (let t = 0; t < 3 && !j; t++) {
+  for (let t = 0; t < 4 && !j; t++) {
     try {
-      const r = await fetch(u, { headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'pt-BR,pt;q=0.9' }, cf: { cacheTtl: 900 } });
+      const r = await fetch(typeof u === 'function' ? u(t) : u, { headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'pt-BR,pt;q=0.9' }, cf: { cacheTtl: 900 } });
       if (!r.ok) throw new Error('BCB ' + r.status);
       j = await r.json();
-    } catch (e) { erro = e; if (t < 2) await new Promise((ok) => setTimeout(ok, 400 * (t + 1))); }
+    } catch (e) { erro = e; if (t < 3) await new Promise((ok) => setTimeout(ok, 600 * (t + 1))); }
   }
   if (!j) throw erro;
   return j;
@@ -67,8 +76,8 @@ async function buscaSerie(cfg, dias) {
   const fim = hojeSP();
   // séries mensais precisam de janela maior para ter pontos; o acumulado de 12 meses, de mais 12 meses antes
   const janela = Math.max(dias, cfg.freq === 'm' ? 400 : 0) + (cfg.acum12 ? 400 : 0);
-  const ini = new Date(fim.getTime() - janela * 864e5);
-  const j = await pegarJson(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cfg.serie}/dados?formato=json&dataInicial=${br(ini)}&dataFinal=${br(fim)}`);
+  const ini = (t) => new Date(fim.getTime() - (janela + t) * 864e5);
+  const j = await pegarJson((t) => `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cfg.serie}/dados?formato=json&dataInicial=${br(ini(t))}&dataFinal=${br(fim)}`);
   if (!Array.isArray(j)) throw new Error('resposta inesperada');
   const hoje = fim.toISOString().slice(0, 10);
   let pts = j.map((p) => ({ d: iso(p.data), v: parseFloat(p.valor) / (cfg.escala || 1) }))
@@ -181,11 +190,12 @@ export async function onRequestGet(context) {
     let focusErro = '';
     const dados = await comCache(request, 'v2-todos', context, async () => {
       const [itens, focus] = await Promise.all([
-        Promise.all(Object.entries(SERIES).map(async ([k, cfg]) => {
+        // de 4 em 4: o BC recusa quando recebe as 20 séries de uma vez
+        aos4(Object.entries(SERIES), async ([k, cfg]) => {
           // diárias: 45 dias para moedas e reservas; 400 para taxas (mostra desde quando mudou); mensais: ~2,5 anos
           const dias = cfg.freq === 'm' ? 900 : cfg.var === 'pct' ? 45 : 400;
           try { return resumo(k, cfg, await buscaSerie(cfg, dias)); } catch { return { id: k, ok: false }; }
-        })),
+        }),
         buscaFocus().catch(async (e) => {
           try {
             const r = await context.env.ASSETS.fetch(new Request(new URL('/dados/focus.json', request.url)));
