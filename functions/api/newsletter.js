@@ -21,17 +21,18 @@ export async function onRequestPost({ request, env }) {
   if (!EMAIL.test(email)) return json({ ok: false, erro: 'Confira o e-mail: parece que falta alguma coisa.' }, 400);
   const pronto = { ok: true, msg: `Quase lá! Em instantes chega um e-mail em ${email}. Clique no link dele para confirmar.` };
   // sem a chave do Brevo aqui na Cloudflare: o GitHub (que tem a chave) faz a inscrição
-  // (repository_dispatch: o e-mail não aparece na tela de execuções do GitHub)
+  // (mesma chave que o robô do Telegram usa para chamar os workflows; repositório privado, só a equipe vê)
   if (!env.BREVO_API_KEY) {
-    if (!env.GITHUB_TOKEN_ROBO) return json({ ok: false, erro: 'A newsletter ainda está sendo ligada. Tente de novo em breve.' }, 503);
-    const r = await fetch('https://api.github.com/repos/Thesummitodos/the-summit/dispatches', {
+    if (!env.GITHUB_TOKEN_ROBO) return json({ ok: false, erro: 'A newsletter ainda está sendo ligada. Tente de novo em breve.' });
+    const r = await fetch('https://api.github.com/repos/Thesummitodos/the-summit/actions/workflows/inscricao-newsletter.yml/dispatches', {
       method: 'POST',
       headers: { authorization: `Bearer ${env.GITHUB_TOKEN_ROBO}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-site', 'content-type': 'application/json' },
-      body: JSON.stringify({ event_type: 'inscricao-newsletter', client_payload: { email } }),
+      body: JSON.stringify({ ref: 'main', inputs: { email } }),
     });
     if (r.ok || r.status === 204) return json(pronto);
-    console.log('GitHub recusou a inscrição:', r.status, (await r.text()).slice(0, 200));
-    return json({ ok: false, erro: 'Não conseguimos inscrever agora. Tente de novo daqui a pouco.' }, 502);
+    const t = (await r.text()).slice(0, 200);
+    console.log('GitHub recusou a inscrição:', r.status, t);
+    return json({ ok: false, erro: 'Não conseguimos inscrever agora. Tente de novo daqui a pouco.', detalhe: `GitHub ${r.status}` });
   }
   if (!env.BREVO_LISTA || !env.BREVO_DOI_TEMPLATE) return json({ ok: false, erro: 'A newsletter ainda está sendo ligada. Tente de novo em breve.' }, 503);
 
@@ -50,7 +51,7 @@ export async function onRequestPost({ request, env }) {
   const t = await r.text();
   if (/already|duplicate|exist/i.test(t)) return json({ ok: true, msg: 'Esse e-mail já está inscrito. Obrigado!' });
   console.log('Brevo recusou a inscrição:', r.status, t.slice(0, 300));
-  return json({ ok: false, erro: 'Não conseguimos inscrever agora. Tente de novo daqui a pouco.' }, 502);
+  return json({ ok: false, erro: 'Não conseguimos inscrever agora. Tente de novo daqui a pouco.' });
 }
 
 export async function onRequestGet() {

@@ -3,8 +3,11 @@
 name: Inscrição na newsletter
 
 on:
-  repository_dispatch:
-    types: [inscricao-newsletter]
+  workflow_dispatch:
+    inputs:
+      email:
+        description: 'E-mail (quem chama é o site)'
+        required: true
 
 concurrency:
   group: inscricao-newsletter
@@ -19,8 +22,9 @@ jobs:
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           BREVO_LISTA: ${{ secrets.BREVO_LISTA }}
-          EMAIL: ${{ github.event.client_payload.email }}
+          EMAIL: ${{ inputs.email }}
         run: |
+          echo "::add-mask::$EMAIL"
           node --input-type=module -e "
             const email = String(process.env.EMAIL || '').trim().toLowerCase();
             if (!/^[^\s@<>()\",;:]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,24}$/i.test(email)) { console.log('E-mail inválido.'); process.exit(0); }
