@@ -96,7 +96,24 @@ async function carregarNuvem() {
   base = JSON.parse(JSON.stringify(estado));
   const n = await conteudo(g.files['numero.json']);
   if (n) writeFileSync(join(SAIDA, 'numero.json'), n);
+  // fotos usadas nas edições dos últimos dias (o montador não repete foto de 30 dias): Gist + cópia local
+  const fu = await conteudo(g.files['fotos-usadas.json']);
+  if (fu) mkdirSync(dirname(ARQ_HIST_FOTOS), { recursive: true });
+  if (fu) writeFileSync(ARQ_HIST_FOTOS, JSON.stringify(juntarHistFotos(lerJson(ARQ_HIST_FOTOS), JSON.parse(fu))));
   salvar();
+}
+const ARQ_HIST_FOTOS = join(MONTADOR, 'fotos-extras', 'historico-fotos.json');
+const lerJson = (arq) => { try { return existsSync(arq) ? JSON.parse(readFileSync(arq, 'utf8')) : []; } catch { return []; } };
+// junta dois históricos sem repetir; a montagem mais nova de uma edição vale (rodadas em paralelo: soma as duas)
+function juntarHistFotos(a = [], b = []) {
+  const corte = new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10);
+  const vistos = new Set();
+  return [...a, ...b].filter((h) => {
+    const k = `${h.data}|${h.hash || h.url}`;
+    if (!h.data || h.data < corte || vistos.has(k)) return false;
+    vistos.add(k);
+    return true;
+  });
 }
 async function salvarNuvem() {
   if (!NUVEM || !GIST || !base) return;
@@ -109,6 +126,14 @@ async function salvarNuvem() {
     }
   const files = { 'estado.json': { content: JSON.stringify(remoto) } };
   if (existsSync(join(SAIDA, 'numero.json'))) files['numero.json'] = { content: readFileSync(join(SAIDA, 'numero.json'), 'utf8') };
+  if (existsSync(ARQ_HIST_FOTOS)) {
+    const remotoFotos = JSON.parse((await conteudo(g.files['fotos-usadas.json'])) || '[]');
+    const local = lerJson(ARQ_HIST_FOTOS);
+    // edição remontada nesta rodada: as fotos dela no Gist são trocadas pelas novas
+    const datasLocais = new Set(local.map((h) => h.data));
+    const junto = juntarHistFotos(local, remotoFotos.filter((h) => !datasLocais.has(h.data) || local.some((l) => l.data === h.data && l.hash === h.hash)));
+    if (JSON.stringify(junto) !== JSON.stringify(remotoFotos)) files['fotos-usadas.json'] = { content: JSON.stringify(junto) };
+  }
   await gist({ files });
   estado = remoto;
   base = JSON.parse(JSON.stringify(remoto));

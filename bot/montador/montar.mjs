@@ -10,7 +10,8 @@ import { join, dirname, resolve, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { buscarFotosExtras, FotosUsadas } from './fotos-extras.mjs';
+import { buscarFotosExtras, FotosUsadas, chaveNome } from './fotos-extras.mjs';
+import { readdirSync } from 'node:fs';
 // hifenização em português (o Chrome sozinho não quebra as palavras no PDF)
 const { hyphenateHTMLSync } = createRequire(import.meta.url)('hyphen/pt');
 const QRCode = createRequire(import.meta.url)('qrcode');
@@ -1221,6 +1222,34 @@ if (FOTOS_EXTRAS) {
   // fotos que já vieram do site contam como usadas (nenhuma foto do Commons pode repetir ou parecer com elas)
   const pastaFotos = join(AQUI, 'fotos-extras');
   const usadas = new FotosUsadas(pastaFotos);
+  // SEM REPETIR FOTO DE EDIÇÃO ANTERIOR (pedido do Henrique, 30/11): foto usada nos últimos 30 dias não volta
+  // (a capa da Nº 15 saiu igual à da Nº 14). Vale a mesma foto em outro tamanho (impressão digital) e a mesma
+  // série do Commons. Duas fontes: o histórico de todas as montagens (historico-fotos.json, guardado na memória
+  // do robô no Gist, inclusive edições que não foram para o site) e as fotos publicadas no site
+  // (public/uploads/AAAA-MM-DD). A própria edição não conta (montar de novo pode repetir as dela).
+  const dataEd = `${aa}-${mm}-${dd}`;
+  const diasAntes = (n) => new Date(Date.parse(dataEd) - n * 864e5).toISOString().slice(0, 10);
+  const arqHist = join(pastaFotos, 'historico-fotos.json');
+  let hist = [];
+  try { hist = existsSync(arqHist) ? JSON.parse(readFileSync(arqHist, 'utf8')) : []; } catch {}
+  let nAntigas = 0;
+  for (const h of hist) {
+    if (h.data === dataEd || h.data < diasAntes(30)) continue;
+    if (h.url) usadas.urls.add(h.url);
+    if (h.nome && h.nome.length >= 6) usadas.nomes.add(h.nome);
+    if (h.hash) usadas.hashes.push(h.hash);
+    nAntigas++;
+  }
+  const dirUp = join(SITE, 'public', 'uploads');
+  if (existsSync(dirUp)) {
+    for (const d of readdirSync(dirUp).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x) && x !== dataEd && x >= diasAntes(30))) {
+      for (const f of readdirSync(join(dirUp, d)).filter((x) => /\.(jpe?g|png)$/i.test(x))) {
+        const h = usadas.hash(join(dirUp, d, f));
+        if (h) { usadas.hashes.push(h); nAntigas++; }
+      }
+    }
+  }
+  console.log(`Fotos de edições anteriores (30 dias) bloqueadas: ${nAntigas}.`);
   const pular = new Set();
   ed.materias.forEach((m, i) => {
     const arq = FOTOS[m.titulo] && join(SITE, 'public', FOTOS[m.titulo]);
@@ -1272,6 +1301,19 @@ if (FOTOS_EXTRAS) {
     });
   });
   console.log(`Fotos extras: ${Object.values(EXTRAS).reduce((s, l) => s + l.length, 0)} candidatas para ${Object.keys(EXTRAS).length} matérias.`);
+  // grava as fotos desta edição no histórico (a montagem nova da mesma edição substitui a anterior)
+  const novas = [];
+  const anotar = (f) => {
+    if (!f || f.retrato) return;
+    novas.push({ data: dataEd, url: f.url || '', nome: f.titulo ? chaveNome(f) : '', hash: f.arq ? usadas.hash(f.arq) : null });
+  };
+  ed.materias.forEach((m, i) => {
+    anotar(PRINCIPAL.get(m));
+    (EXTRAS[i] || []).forEach(anotar);
+    if (FOTOS[m.titulo]) anotar({ arq: join(SITE, 'public', FOTOS[m.titulo]) });
+  });
+  writeFileSync(arqHist, JSON.stringify([...hist.filter((h) => h.data !== dataEd && h.data >= diasAntes(45)), ...novas.filter((n) => n.hash || n.url)]));
+  usadas.salvar();
 }
 console.log(`Montando ${ed.materias.length} matérias (sorteio: ${semente})...`);
 const estado = { pags: {}, ajustes: [], layouts: escolherLayouts(ed.materias, semente), preencheAgenda: 0, avisos: new Set() };
