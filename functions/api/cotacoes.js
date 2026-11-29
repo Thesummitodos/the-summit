@@ -54,7 +54,7 @@ async function pegarJson(u) {
   let j, erro;
   for (let t = 0; t < 3 && !j; t++) {
     try {
-      const r = await fetch(u, { headers: { Accept: 'application/json' }, cf: { cacheTtl: 900 } });
+      const r = await fetch(u, { headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'pt-BR,pt;q=0.9' }, cf: { cacheTtl: 900 } });
       if (!r.ok) throw new Error('BCB ' + r.status);
       j = await r.json();
     } catch (e) { erro = e; if (t < 2) await new Promise((ok) => setTimeout(ok, 400 * (t + 1))); }
