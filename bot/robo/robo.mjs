@@ -573,6 +573,16 @@ async function publicarNoSite(chat) {
   salvar();
   const site = 'https://thesummitbrasil.com.br';
   const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date());
+  // newsletter: a das 6h10 já passou? então manda agora (o workflow não reenvia edição já enviada)
+  const hora = +new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', hour12: false }).format(new Date());
+  if (pub.dataIso === hoje && hora >= 6) {
+    await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/newsletter.yml/dispatches`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', 'content-type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: { data: pub.dataIso, modo: 'enviar' } }),
+      signal: AbortSignal.timeout(30000),
+    }).catch((e) => console.log('Newsletter: não consegui chamar o workflow:', e.message));
+  }
   const avisos = pub.avisos.length ? `\n\nConferir:\n${pub.avisos.slice(0, 6).map((a) => `• ${esc(a)}`).join('\n')}` : '';
   return enviar(
     chat,

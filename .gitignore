@@ -15,3 +15,6 @@ bot/robo/saida/
 bot/montador/saida/
 bot/montador/fotos-extras/
 bot/robo/.env
+
+bot/newsletter/previas/
+bot/newsletter/node_modules/

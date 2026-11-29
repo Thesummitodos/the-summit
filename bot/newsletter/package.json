@@ -1,0 +1,9 @@
+{
+  "name": "the-summit-newsletter",
+  "private": true,
+  "type": "module",
+  "description": "Newsletter diária do The Summit (Brevo). Ver LEIA-ME.md.",
+  "dependencies": {
+    "js-yaml": "4.1.0"
+  }
+}

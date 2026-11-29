@@ -1,0 +1,65 @@
+# Newsletter diária: todo dia às 6h10 (Brasília) manda a edição do dia pelo Brevo, com o resumão e o PDF
+# (bot/newsletter/newsletter.mjs). Se a edição for publicada depois das 6h, o robô do Telegram chama este
+# workflow logo depois do "🌐 Publicar no site". Cada edição só é enviada uma vez (correções não reenviam).
+# Enquanto os secrets do Brevo não existirem, só faz a prévia e não manda nada.
+# Teste na mão: Actions → Newsletter → Run workflow → modo "teste" (manda só para NEWSLETTER_TESTE).
+name: Newsletter
+
+on:
+  schedule:
+    - cron: '10 9 * * *'
+  workflow_dispatch:
+    inputs:
+      data:
+        description: 'Data da edição (AAAA-MM-DD). Vazio = a de hoje (ou a última, nos modos teste e prévia).'
+        required: false
+        default: ''
+      modo:
+        description: 'teste = só os e-mails de teste; enviar = lista inteira; previa = não manda'
+        type: choice
+        options: [teste, enviar, previa]
+        default: teste
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Leitor de YAML
+        run: cd bot/newsletter && npm install --no-audit --no-fund
+
+      - name: Montar e enviar
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          BREVO_LISTA: ${{ secrets.BREVO_LISTA }}
+          NEWSLETTER_REMETENTE: ${{ secrets.NEWSLETTER_REMETENTE }}
+          NEWSLETTER_TESTE: ${{ secrets.NEWSLETTER_TESTE }}
+        run: |
+          MODO="${{ inputs.modo || 'enviar' }}"
+          D="${{ inputs.data }}"
+          # envio para a lista: só a edição de hoje (se ainda não foi publicada, não manda nada)
+          if [ -z "$D" ] && [ "$MODO" = "enviar" ]; then D=$(TZ=America/Sao_Paulo date +%F); fi
+          if [ -n "$D" ] && [ ! -f "content/edicoes/$D.md" ]; then echo "Ainda não há edição de $D publicada no site: nada a enviar."; exit 0; fi
+          ARGS=""
+          [ -n "$D" ] && ARGS="--data $D"
+          [ "$MODO" = "teste" ] && ARGS="$ARGS --teste"
+          [ "$MODO" = "enviar" ] && ARGS="$ARGS --enviar"
+          node bot/newsletter/newsletter.mjs $ARGS
+
+      - name: Guardar a prévia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: previa-newsletter
+          path: bot/newsletter/previas/*.html
+          if-no-files-found: ignore
