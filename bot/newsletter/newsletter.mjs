@@ -220,6 +220,15 @@ if (enviar || teste) {
     const ja = await brevo('/emailCampaigns?status=sent&limit=50&sort=desc', null, 'GET');
     if ((ja.campaigns || []).some((c) => c.name === nomeCampanha)) { console.log(`Já enviada: ${nomeCampanha}. Nada a fazer.`); process.exit(0); }
   }
+  // teste: os e-mails de teste (da própria equipe) entram na lista, senão o Brevo recusa campanha de lista vazia
+  if (teste) {
+    for (const email of String(process.env.NEWSLETTER_TESTE || '').split(',').map((s) => s.trim()).filter(Boolean)) {
+      await brevo('/contacts', { email, listIds: [Number(process.env.BREVO_LISTA)], updateEnabled: true }).catch((e) => console.log('Contato de teste:', e.message));
+    }
+  } else {
+    const l = await brevo(`/contacts/lists/${process.env.BREVO_LISTA}`, null, 'GET');
+    if (!(l.totalSubscribers || l.uniqueSubscribers)) { console.log('A lista ainda não tem inscritos: nada a enviar.'); process.exit(0); }
+  }
   // o Brevo baixa o PDF do site para anexar; só anexa se couber (e-mail pesado vai para o spam)
   const maxMb = Number(process.env.NEWSLETTER_ANEXO_MAX_MB || 10);
   let anexar = !pdfMb || parseFloat(pdfMb.replace(',', '.')) <= maxMb;
