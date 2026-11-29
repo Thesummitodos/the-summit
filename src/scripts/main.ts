@@ -1,4 +1,4 @@
-import { carregar, fmtValor, fmtVar, dir, spark, dataBR, type Item } from './mkt';
+import { carregar, fmtValor, fmtVar, dir, spark, quando, nf, type Item } from './mkt';
 
 const RM = (() => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } })();
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T | null;
@@ -253,7 +253,8 @@ function closeV() {
       if (!itens.size) { trk.innerHTML = '<span class="nt">Cotações indisponíveis no momento.</span>'; trk.style.animation = 'none'; }
       else {
         let s = '';
-        itens.forEach((x) => { const dd = dir(x); s += `<a class="ti" href="/cotacoes/${x.id}"><b>${x.nome}</b>${fmtValor(x)}${x.variacao != null && dd ? ` <span class="${dd === 'up' ? 'u' : 'd'}">${dd === 'up' ? '▲' : '▼'} ${Math.abs(x.variacao).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${x.unidade === '%' ? '%' : ' p.p.'}</span>` : ''}</a>`; });
+        const temTopo = [...itens.values()].some((x) => x.topo);
+        itens.forEach((x) => { if (temTopo && !x.topo) return; const dd = dir(x); s += `<a class="ti" href="/cotacoes/${x.id}"><b>${x.nome}</b>${fmtValor(x)}${x.variacao != null && dd ? ` <span class="${dd === 'up' ? 'u' : 'd'}">${dd === 'up' ? '▲' : '▼'} ${Math.abs(x.variacao).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${x.unidade === '%' ? '%' : ' p.p.'}</span>` : ''}</a>`; });
         s += '<a class="ti" href="/cotacoes"><b>Todas as cotações →</b></a>';
         s += `<span class="nt">Fonte: Banco Central do Brasil${atraso}</span>`;
         trk.innerHTML = s + s;
@@ -269,9 +270,24 @@ function closeV() {
       if (c) { c.textContent = fmtVar(x); c.classList.remove('indisp'); }
       if (ic) ic.textContent = dd === 'up' ? '▲' : dd === 'dn' ? '▼' : '';
       if (sp) sp.innerHTML = el.classList.contains('cr') ? spark(x.serie, dd, 100, 32, false) : spark(x.serie, dd);
-      if (fo) fo.textContent = `BCB · ${dataBR(x.data)}${d?.atrasado ? ' · pode estar desatualizado' : ''}`;
+      if (fo) fo.textContent = `BCB · ${quando(x)}${d?.atrasado ? ' · pode estar desatualizado' : ''}`;
       el.classList.add('in');
     });
     const nota = $('#ct-nota'); if (nota && d?.atrasado) nota.textContent += ' Atenção: a fonte não respondeu; exibindo o último valor disponível.';
+    // Boletim Focus: projeção do mercado para este ano e o próximo
+    const fb = $('#focus');
+    if (fb) {
+      const f = d?.focus || [];
+      if (!f.length) { fb.innerHTML = '<p class="indisp">Projeções indisponíveis no momento.</p>'; return; }
+      const anos = [...new Set(f.map((x) => x.ano))].sort();
+      const fmt = (x: { mediana: number; suf: string; casas: number }) => (x.suf === 'R$' ? `R$ ${nf(x.mediana, x.casas)}` : `${nf(x.mediana, x.casas)}${x.suf.startsWith('%') ? '' : ' '}${x.suf}`);
+      const seta = (x: { mediana: number; anterior: number | null }) => (x.anterior == null || Math.abs(x.mediana - x.anterior) < 1e-9 ? '<i class="fo-eq">=</i>' : x.mediana > x.anterior ? '<i class="fo-up">▲</i>' : '<i class="fo-dn">▼</i>');
+      let h = `<table class="fo"><thead><tr><th></th>${anos.map((a) => `<th>${a}</th>`).join('')}</tr></thead><tbody>`;
+      for (const ind of [...new Set(f.map((x) => x.indicador))]) {
+        h += `<tr><th>${ind}</th>${anos.map((a) => { const x = f.find((y) => y.indicador === ind && y.ano === a); return `<td>${x ? fmt(x) + ' ' + seta(x) : '—'}</td>`; }).join('')}</tr>`;
+      }
+      const [aa, mm, dd] = f[0].data.split('-');
+      fb.innerHTML = h + `</tbody></table><div class="pnote">Mediana das projeções de cerca de ${f[0].respondentes} instituições, Boletim Focus de ${dd}/${mm}/${aa}. Seta: mudança em relação à semana anterior.</div>`;
+    }
   });
 })();

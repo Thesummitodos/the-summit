@@ -1,4 +1,4 @@
-import { nf, dataBR, fmtValor, fmtVar, dir } from './mkt';
+import { nf, quando, fmtValor, fmtVar, dir } from './mkt';
 
 const box = document.getElementById('cdet');
 if (box) {
@@ -35,7 +35,7 @@ if (box) {
         const vs: number[] = x.pontos.map((q: { v: number }) => q.v);
         const c = x.casas ?? 2, pre = x.pre || '', suf = x.suf ? (x.suf.startsWith('%') ? x.suf : ' ' + x.suf) : '';
         const f = (n: number) => pre + nf(n, c) + suf;
-        const linhas = [['Data do dado', dataBR(x.data)], ['Máxima no período', f(Math.max(...vs))], ['Mínima no período', f(Math.min(...vs))], ['Início do período', f(vs[0])], ['Pontos no período', String(vs.length)], ['Fonte', 'Banco Central']];
+        const linhas = [[x.freq === 'm' ? 'Mês do dado' : 'Data do dado', quando(x)], ['Máxima no período', f(Math.max(...vs))], ['Mínima no período', f(Math.min(...vs))], ['Início do período', f(vs[0])], ['Pontos no período', String(vs.length)], ['Fonte', 'Banco Central']];
         st.innerHTML = linhas.map((s) => `<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');
         nota.textContent = base + (x.atrasado ? ' Atenção: a fonte não respondeu; exibindo o último valor disponível, que pode estar desatualizado.' : '');
       })
@@ -43,5 +43,5 @@ if (box) {
   }
 
   document.querySelectorAll<HTMLButtonElement>('.rgs button').forEach((b) => b.addEventListener('click', () => carrega(b.dataset.r!)));
-  carrega('1M');
+  carrega(box.dataset.ini || '1M');
 }

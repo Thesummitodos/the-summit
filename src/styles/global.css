@@ -516,3 +516,11 @@ a.pc:hover{background:#ebe5d9}
 #intro .in{display:block;height:calc(var(--h) * .166);width:auto;max-width:86vw;object-fit:contain;margin-top:calc(var(--h) * .17);opacity:0;clip-path:inset(0 50% 0 50%);animation:inNome 1s .75s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes inS{to{opacity:1;transform:none}}
 @keyframes inNome{to{opacity:1;clip-path:inset(0 0 0 0)}}
+
+/* cotações por grupo e tabela do Focus */
+.ctg{margin-top:30px}.ctg h2{font-size:24px;margin-bottom:10px}
+.fo{width:100%;border-collapse:collapse;border-top:2px solid var(--preto);font-family:'PT Sans Narrow',sans-serif;font-size:17px}
+.fo th,.fo td{padding:11px 6px;border-bottom:1px solid var(--linha);text-align:right}
+.fo thead th{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--cinza)}
+.fo tbody th{text-align:left;font-weight:700}
+.fo i{font-style:normal;font-size:12px;margin-left:4px}.fo-up{color:var(--verde)}.fo-dn{color:var(--verm)}.fo-eq{color:var(--cinza)}

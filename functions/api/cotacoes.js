@@ -1,27 +1,56 @@
 // Cloudflare Pages Function: /api/cotacoes
-// Busca séries oficiais do Banco Central (SGS), guarda em cache e, se a fonte cair,
-// devolve o último valor conhecido marcado como atrasado. Nunca devolve número inventado.
+// Busca séries oficiais do Banco Central (SGS) e as expectativas do Boletim Focus (Olinda), guarda em cache
+// e, se a fonte cair, devolve o último valor conhecido marcado como atrasado. Nunca devolve número inventado.
+// A lista de nomes e descrições das páginas fica em src/lib/mercado.ts (mesmos ids).
+//
+// Campos de cada série:
+//   freq  'd' diária | 'm' mensal          var  'pct' variação % | 'pp' diferença em pontos percentuais
+//   mudou true: compara com o último valor DIFERENTE (Selic, CDI: só mudam em reunião do Copom)
+//   escala divide o valor (reservas em US$ milhões -> bilhões)   acum12 soma 12 meses de uma taxa mensal
+//   topo  aparece na faixa de cotações do alto do site
 
 const SERIES = {
-  dolar: { serie: 1, tipo: 'moeda', nome: 'Dólar', pre: 'R$ ', casas: 4 },
-  euro: { serie: 21619, tipo: 'moeda', nome: 'Euro', pre: 'R$ ', casas: 4 },
-  selic: { serie: 432, tipo: 'taxa', nome: 'Selic', suf: '% a.a.', casas: 2 },
-  cdi: { serie: 4389, tipo: 'taxa', nome: 'CDI', suf: '% a.a.', casas: 2 },
-  ipca: { serie: 13522, tipo: 'taxa', nome: 'IPCA 12 meses', suf: '%', casas: 2 },
+  // Moedas
+  dolar: { serie: 1, freq: 'd', var: 'pct', nome: 'Dólar', pre: 'R$ ', casas: 4, topo: true },
+  euro: { serie: 21619, freq: 'd', var: 'pct', nome: 'Euro', pre: 'R$ ', casas: 4, topo: true },
+  libra: { serie: 21623, freq: 'd', var: 'pct', nome: 'Libra', pre: 'R$ ', casas: 4, topo: true },
+  iene: { serie: 21621, freq: 'd', var: 'pct', nome: 'Iene', pre: 'R$ ', casas: 4 },
+  // Juros
+  selic: { serie: 432, freq: 'd', var: 'pp', mudou: true, nome: 'Selic', suf: '% a.a.', casas: 2, topo: true },
+  cdi: { serie: 4389, freq: 'd', var: 'pp', mudou: true, nome: 'CDI', suf: '% a.a.', casas: 2, topo: true },
+  poupanca: { serie: 195, freq: 'd', var: 'pp', nome: 'Poupança', suf: '% a.m.', casas: 4 },
+  tr: { serie: 226, freq: 'd', var: 'pp', nome: 'TR', suf: '% a.m.', casas: 4 },
+  // Inflação
+  ipca: { serie: 13522, freq: 'm', var: 'pp', nome: 'IPCA 12 meses', suf: '%', casas: 2, topo: true },
+  ipca_mes: { serie: 433, freq: 'm', var: 'pp', nome: 'IPCA do mês', suf: '%', casas: 2 },
+  ipca15: { serie: 7478, freq: 'm', var: 'pp', nome: 'IPCA-15', suf: '%', casas: 2 },
+  igpm: { serie: 189, freq: 'm', var: 'pp', acum12: true, nome: 'IGP-M 12 meses', suf: '%', casas: 2, topo: true },
+  igpm_mes: { serie: 189, freq: 'm', var: 'pp', nome: 'IGP-M do mês', suf: '%', casas: 2 },
+  inpc: { serie: 188, freq: 'm', var: 'pp', nome: 'INPC do mês', suf: '%', casas: 2 },
+  // Atividade, emprego e contas públicas
+  desemprego: { serie: 24369, freq: 'm', var: 'pp', nome: 'Desemprego', suf: '%', casas: 1, topo: true },
+  ibcbr: { serie: 24364, freq: 'm', var: 'pct', nome: 'IBC-Br', casas: 2 },
+  pib12: { serie: 4382, freq: 'm', var: 'pct', escala: 1e6, nome: 'PIB 12 meses', pre: 'R$ ', suf: 'tri', casas: 2 },
+  divida: { serie: 4513, freq: 'm', var: 'pp', nome: 'Dívida líquida', suf: '% do PIB', casas: 1 },
+  reservas: { serie: 13621, freq: 'd', var: 'pct', escala: 1e3, nome: 'Reservas', pre: 'US$ ', suf: 'bi', casas: 1 },
+  icbr: { serie: 27574, freq: 'm', var: 'pct', nome: 'Commodities (IC-Br)', casas: 2 },
 };
-const DIAS = { '1M': 31, '6M': 183, '1A': 366 };
+const FOCUS = [
+  ['IPCA', 'IPCA', '%', 2],
+  ['Selic', 'Selic', '% a.a.', 2],
+  ['PIB Total', 'PIB', '%', 2],
+  ['Câmbio', 'Dólar', 'R$', 2],
+];
+const DIAS = { '1M': 31, '6M': 183, '1A': 366, '5A': 1827, '10A': 3653 };
 const FRESCO = 30 * 60; // 30 min
 const RESERVA = 14 * 24 * 3600; // 14 dias
+const FONTE = 'Banco Central do Brasil (SGS e Boletim Focus)';
 
 const br = (d) => `${String(d.getUTCDate()).padStart(2, '0')}/${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`;
 const iso = (s) => { const [d, m, a] = s.split('/'); return `${a}-${m}-${d}`; };
 function hojeSP() { const d = new Date(Date.now() - 3 * 3600e3); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); }
 
-async function buscaSerie(cfg, dias) {
-  const fim = hojeSP();
-  // séries mensais (IPCA) precisam de janela maior para ter pontos
-  const ini = new Date(fim.getTime() - Math.max(dias, cfg.serie === 13522 ? 400 : dias) * 864e5);
-  const u = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cfg.serie}/dados?formato=json&dataInicial=${br(ini)}&dataFinal=${br(fim)}`;
+async function pegarJson(u) {
   let j, erro;
   for (let t = 0; t < 3 && !j; t++) {
     try {
@@ -31,25 +60,72 @@ async function buscaSerie(cfg, dias) {
     } catch (e) { erro = e; if (t < 2) await new Promise((ok) => setTimeout(ok, 400 * (t + 1))); }
   }
   if (!j) throw erro;
+  return j;
+}
+
+async function buscaSerie(cfg, dias) {
+  const fim = hojeSP();
+  // séries mensais precisam de janela maior para ter pontos; o acumulado de 12 meses, de mais 12 meses antes
+  const janela = Math.max(dias, cfg.freq === 'm' ? 400 : 0) + (cfg.acum12 ? 400 : 0);
+  const ini = new Date(fim.getTime() - janela * 864e5);
+  const j = await pegarJson(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cfg.serie}/dados?formato=json&dataInicial=${br(ini)}&dataFinal=${br(fim)}`);
   if (!Array.isArray(j)) throw new Error('resposta inesperada');
   const hoje = fim.toISOString().slice(0, 10);
-  return j.map((p) => ({ d: iso(p.data), v: parseFloat(p.valor) }))
+  let pts = j.map((p) => ({ d: iso(p.data), v: parseFloat(p.valor) / (cfg.escala || 1) }))
     .filter((p) => Number.isFinite(p.v) && p.d <= hoje)
     .sort((a, b) => (a.d < b.d ? -1 : 1));
+  if (cfg.acum12) {
+    // acumulado em 12 meses: (1+m1)(1+m2)...(1+m12) - 1
+    const out = [];
+    for (let i = 11; i < pts.length; i++) {
+      let f = 1;
+      for (let k = i - 11; k <= i; k++) f *= 1 + pts[k].v / 100;
+      out.push({ d: pts[i].d, v: +((f - 1) * 100).toFixed(4) });
+    }
+    const corte = new Date(fim.getTime() - Math.max(dias, 400) * 864e5).toISOString().slice(0, 10);
+    pts = out.filter((p) => p.d >= corte);
+  }
+  return pts;
 }
 
 function resumo(id, cfg, pts) {
   if (!pts.length) return { id, ok: false };
   const ult = pts[pts.length - 1];
   let ant = null, desde = null;
-  if (cfg.tipo === 'moeda') { ant = pts[pts.length - 2] || null; desde = ant ? ant.d : null; }
-  else for (let i = pts.length - 2; i >= 0; i--) if (pts[i].v !== ult.v) { ant = pts[i]; desde = pts[i + 1].d; break; }
-  let variacao = null, unidade = cfg.tipo === 'moeda' ? '%' : 'p.p.';
-  if (ant) variacao = cfg.tipo === 'moeda' ? (ult.v / ant.v - 1) * 100 : ult.v - ant.v;
-  // mini-gráfico: até 30 pontos mais recentes (para taxas diárias, amostra simples)
+  if (cfg.mudou) { for (let i = pts.length - 2; i >= 0; i--) if (pts[i].v !== ult.v) { ant = pts[i]; desde = pts[i + 1].d; break; } }
+  else { ant = pts[pts.length - 2] || null; desde = ant ? ant.d : null; }
+  let variacao = null;
+  const unidade = cfg.var === 'pct' ? '%' : 'p.p.';
+  if (ant) variacao = cfg.var === 'pct' ? (ult.v / ant.v - 1) * 100 : ult.v - ant.v;
+  // mini-gráfico: até 30 pontos mais recentes
   const passo = Math.max(1, Math.floor(pts.length / 30));
   const serie = pts.filter((_, i) => (pts.length - 1 - i) % passo === 0).slice(-30).map((p) => p.v);
-  return { id, ok: true, nome: cfg.nome, valor: ult.v, data: ult.d, casas: cfg.casas, pre: cfg.pre || '', suf: cfg.suf || '', tipo: cfg.tipo, variacao, unidade, desde, serie };
+  return {
+    id, ok: true, nome: cfg.nome, valor: ult.v, data: ult.d, casas: cfg.casas, pre: cfg.pre || '', suf: cfg.suf || '',
+    tipo: cfg.var === 'pct' ? 'moeda' : 'taxa', freq: cfg.freq, mudou: !!cfg.mudou, topo: !!cfg.topo, variacao, unidade, desde, serie,
+  };
+}
+
+// Boletim Focus: mediana das projeções do mercado para este ano e o próximo, com a da semana anterior
+async function buscaFocus() {
+  const ano = hojeSP().getUTCFullYear();
+  const filtro = `(${FOCUS.map(([k]) => `Indicador eq '${k}'`).join(' or ')}) and baseCalculo eq 0 and (DataReferencia eq '${ano}' or DataReferencia eq '${ano + 1}')`;
+  const u = `https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?$top=160&$format=json&$orderby=Data%20desc&$select=Indicador,Data,DataReferencia,Mediana,numeroRespondentes&$filter=${encodeURIComponent(filtro)}`;
+  const j = await pegarJson(u);
+  const linhas = Array.isArray(j?.value) ? j.value : [];
+  const out = [];
+  for (const [k, nome, suf, casas] of FOCUS) {
+    for (const a of [ano, ano + 1]) {
+      const v = linhas.filter((l) => l.Indicador === k && String(l.DataReferencia) === String(a)).sort((x, y) => (x.Data < y.Data ? 1 : -1));
+      if (!v.length) continue;
+      // (a série tem um ponto por dia útil: "semana anterior" = 7 dias antes ou mais)
+      const atual = v[0];
+      const semana = new Date(Date.parse(atual.Data) - 7 * 864e5).toISOString().slice(0, 10);
+      const ant = v.find((l) => l.Data <= semana);
+      out.push({ indicador: nome, ano: a, mediana: atual.Mediana, anterior: ant ? ant.Mediana : null, data: atual.Data, respondentes: atual.numeroRespondentes, suf, casas });
+    }
+  }
+  return out;
 }
 
 async function comCache(request, chave, ctx, produzir) {
@@ -78,25 +154,30 @@ export async function onRequestGet(context) {
   const { request } = context;
   const p = new URL(request.url).searchParams;
   const id = p.get('id');
-  const periodo = DIAS[p.get('periodo')] ? p.get('periodo') : '1M';
   const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=600', 'Access-Control-Allow-Origin': '*' };
   try {
     if (id) {
       const cfg = SERIES[id];
       if (!cfg) return new Response(JSON.stringify({ erro: 'série desconhecida' }), { status: 404, headers });
-      const dados = await comCache(request, `${id}-${periodo}`, context, async () => {
+      const periodo = DIAS[p.get('periodo')] ? p.get('periodo') : cfg.freq === 'm' ? '5A' : '1M';
+      const dados = await comCache(request, `v2-${id}-${periodo}`, context, async () => {
         const pts = await buscaSerie(cfg, DIAS[periodo]);
-        return { ...resumo(id, cfg, pts), pontos: pts, periodo, fonte: 'Banco Central do Brasil (SGS)', atualizado: new Date().toISOString() };
+        return { ...resumo(id, cfg, pts), pontos: pts, periodo, fonte: FONTE, atualizado: new Date().toISOString() };
       });
       return new Response(JSON.stringify(dados), { headers });
     }
-    const dados = await comCache(request, 'todos', context, async () => {
-      const itens = await Promise.all(Object.entries(SERIES).map(async ([k, cfg]) => {
-        try { return resumo(k, cfg, await buscaSerie(cfg, cfg.tipo === 'taxa' ? 400 : 45)); } catch { return { id: k, ok: false }; }
-      }));
+    const dados = await comCache(request, 'v2-todos', context, async () => {
+      const [itens, focus] = await Promise.all([
+        Promise.all(Object.entries(SERIES).map(async ([k, cfg]) => {
+          // diárias: 45 dias para moedas e reservas; 400 para taxas (mostra desde quando mudou); mensais: ~2,5 anos
+          const dias = cfg.freq === 'm' ? 900 : cfg.var === 'pct' ? 45 : 400;
+          try { return resumo(k, cfg, await buscaSerie(cfg, dias)); } catch { return { id: k, ok: false }; }
+        })),
+        buscaFocus().catch(() => []),
+      ]);
       if (!itens.some((i) => i.ok)) throw new Error('fonte indisponível');
-      if (itens.some((i) => !i.ok)) return { itens, parcial: true, fonte: 'Banco Central do Brasil (SGS)', atualizado: new Date().toISOString() };
-      return { itens, fonte: 'Banco Central do Brasil (SGS)', atualizado: new Date().toISOString() };
+      const parcial = itens.some((i) => !i.ok) || !focus.length;
+      return { itens, focus, ...(parcial ? { parcial: true } : {}), fonte: FONTE, atualizado: new Date().toISOString() };
     });
     return new Response(JSON.stringify(dados), { headers });
   } catch (e) {
