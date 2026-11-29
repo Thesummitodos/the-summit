@@ -166,6 +166,7 @@ export async function onRequestGet(context) {
       });
       return new Response(JSON.stringify(dados), { headers });
     }
+    let focusErro = '';
     const dados = await comCache(request, 'v2-todos', context, async () => {
       const [itens, focus] = await Promise.all([
         Promise.all(Object.entries(SERIES).map(async ([k, cfg]) => {
@@ -173,11 +174,11 @@ export async function onRequestGet(context) {
           const dias = cfg.freq === 'm' ? 900 : cfg.var === 'pct' ? 45 : 400;
           try { return resumo(k, cfg, await buscaSerie(cfg, dias)); } catch { return { id: k, ok: false }; }
         })),
-        buscaFocus().catch(() => []),
+        buscaFocus().catch((e) => { focusErro = String(e?.message || e).slice(0, 200); return []; }),
       ]);
       if (!itens.some((i) => i.ok)) throw new Error('fonte indisponível');
       const parcial = itens.some((i) => !i.ok) || !focus.length;
-      return { itens, focus, ...(parcial ? { parcial: true } : {}), fonte: FONTE, atualizado: new Date().toISOString() };
+      return { itens, focus, ...(focusErro ? { focusErro } : {}), ...(parcial ? { parcial: true } : {}), fonte: FONTE, atualizado: new Date().toISOString() };
     });
     return new Response(JSON.stringify(dados), { headers });
   } catch (e) {
