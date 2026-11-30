@@ -88,6 +88,7 @@ async function gist(corpo) {
 }
 const conteudo = async (f) => (!f ? null : f.truncated ? (await fetch(f.raw_url)).text() : f.content);
 let base = null; // o estado como estava quando esta rodada começou
+let numeroMudou = false; // esta rodada publicou uma edição (só então o número da edição é gravado)
 async function carregarNuvem() {
   if (!NUVEM || !GIST) return;
   const g = await gist();
@@ -125,7 +126,9 @@ async function salvarNuvem() {
       else delete remoto[k];
     }
   const files = { 'estado.json': { content: JSON.stringify(remoto) } };
-  if (existsSync(join(SAIDA, 'numero.json'))) files['numero.json'] = { content: readFileSync(join(SAIDA, 'numero.json'), 'utf8') };
+  // o número só é gravado quando esta rodada publicou (antes gravava sempre o que tinha lido no começo, e uma
+  // leitura atrasada do Gist desfazia a correção do número)
+  if (numeroMudou && existsSync(join(SAIDA, 'numero.json'))) files['numero.json'] = { content: readFileSync(join(SAIDA, 'numero.json'), 'utf8') };
   if (existsSync(ARQ_HIST_FOTOS)) {
     const remotoFotos = JSON.parse((await conteudo(g.files['fotos-usadas.json'])) || '[]');
     const local = lerJson(ARQ_HIST_FOTOS);
@@ -596,7 +599,10 @@ async function publicarNoSite(chat) {
   });
   estado.publicado = { data: pub.dataIso, sha, quando: new Date().toISOString() };
   // agora sim o número conta: a próxima edição (de outra data) é esta + 1
-  if (Number(pub.numero)) writeFileSync(join(SAIDA, 'numero.json'), JSON.stringify({ ultimo: Number(pub.numero), data: r.edicao.data }));
+  if (Number(pub.numero)) {
+    writeFileSync(join(SAIDA, 'numero.json'), JSON.stringify({ ultimo: Number(pub.numero), data: r.edicao.data }));
+    numeroMudou = true;
+  }
   salvar();
   const site = 'https://thesummitbrasil.com.br';
   const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date());
