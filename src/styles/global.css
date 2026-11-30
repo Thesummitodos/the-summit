@@ -334,8 +334,18 @@ footer .fim{border-top:1px solid #3b362f;margin-top:26px;padding-top:14px;font-s
 .cv{display:flex;align-items:baseline;gap:14px;margin:8px 0 18px}
 .cv b{font-size:clamp(38px,7vw,60px);color:var(--preto);line-height:1}
 .cv span{font-family:'PT Sans Narrow',sans-serif;font-weight:700;font-size:22px}
-.big-ch{border:1px solid var(--preto);padding:14px;background:var(--creme)}
-.big-ch svg{width:100%;height:300px;display:block}
+.big-ch{position:relative;border:1px solid var(--preto);padding:44px 14px 10px;background:var(--creme);transition:opacity .2s}
+.big-ch.carregando{opacity:.45}
+.big-ch svg{width:100%;height:340px;display:block;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.big-ch svg:focus{outline:none}.big-ch svg:focus-visible{outline:2px solid var(--ouro);outline-offset:4px}
+.big-ch .ax{font:13px 'PT Sans Narrow',sans-serif;fill:var(--cinza)}
+.big-ch .ax-f{font-weight:700;fill:var(--preto)}
+.cdica{position:absolute;top:6px;left:0;pointer-events:none;background:var(--preto);color:var(--creme);padding:5px 10px;white-space:nowrap;font-family:'PT Sans Narrow',sans-serif;line-height:1.15;box-shadow:3px 3px 0 var(--cor,var(--ouro))}
+.cdica b{display:block;font-size:17px}.cdica span{font-size:12.5px;color:#d6cdbf}
+.cpv{font-family:'PT Sans Narrow',sans-serif;font-size:16px;margin:-4px 0 12px;min-height:20px;color:var(--cinza)}
+.cpv b{font-size:17px}.cpv.up b{color:var(--verde)}.cpv.dn b{color:var(--verm)}
+@media(max-width:700px){.rgs{gap:5px}.rgs button{padding:6px 8px;font-size:13px}.big-ch{padding:44px 8px 8px}}
+.stats small{display:block;font-family:'PT Sans Narrow',sans-serif;font-size:12.5px;font-weight:400;color:var(--cinza)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:20px 0;border-top:1px solid var(--preto)}
 .stats div{padding:14px 12px 14px 0;border-bottom:1px solid var(--linha)}
 .stats span{font-family:'PT Sans Narrow',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;color:var(--cinza);display:block}

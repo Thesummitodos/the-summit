@@ -41,7 +41,10 @@ const FOCUS = [
   ['PIB Total', 'PIB', '%', 2],
   ['Câmbio', 'Dólar', 'R$', 2],
 ];
-const DIAS = { '1M': 31, '6M': 183, '1A': 366, '5A': 1827, '10A': 3653 };
+// períodos do gráfico. O SGS só aceita até 10 anos por pedido nas séries diárias (por isso 3640 dias).
+// 5D: busca 12 dias e fica com os 5 últimos pregões. ANO: desde 1º de janeiro.
+const DIAS = { '5D': 12, '1M': 31, '6M': 183, 'ANO': 0, '1A': 366, '5A': 1827, '10A': 3640, '20A': 7305 };
+const diasDoPeriodo = (p) => (p === 'ANO' ? Math.ceil((hojeSP() - Date.UTC(hojeSP().getUTCFullYear(), 0, 1)) / 864e5) + 1 : DIAS[p]);
 const FRESCO = 30 * 60; // 30 min
 const RESERVA = 14 * 24 * 3600; // 14 dias
 const FONTE = 'Banco Central do Brasil (SGS e Boletim Focus)';
@@ -180,9 +183,15 @@ export async function onRequestGet(context) {
     if (id) {
       const cfg = SERIES[id];
       if (!cfg) return new Response(JSON.stringify({ erro: 'série desconhecida' }), { status: 404, headers });
-      const periodo = DIAS[p.get('periodo')] ? p.get('periodo') : cfg.freq === 'm' ? '5A' : '1M';
-      const dados = await comCache(request, `v2-${id}-${periodo}`, context, async () => {
-        const pts = await buscaSerie(cfg, DIAS[periodo]);
+      const periodo = p.get('periodo') in DIAS ? p.get('periodo') : cfg.freq === 'm' ? '5A' : '1M';
+      const dados = await comCache(request, `v3-${id}-${periodo}`, context, async () => {
+        const dias = diasDoPeriodo(periodo);
+        let pts = await buscaSerie(cfg, dias);
+        // séries mensais e o IGP-M acumulado buscam janela maior: corta no período pedido
+        const corte = new Date(hojeSP().getTime() - (dias - 1) * 864e5).toISOString().slice(0, 10);
+        if (periodo === '5D') pts = pts.slice(-5);
+        else if (cfg.freq !== 'm') pts = pts.filter((q) => q.d >= corte);
+        else { const c = pts.filter((q) => q.d >= corte); if (c.length >= 2) pts = c; }
         return { ...resumo(id, cfg, pts), pontos: pts, periodo, fonte: FONTE, atualizado: new Date().toISOString() };
       });
       return new Response(JSON.stringify(dados), { headers });

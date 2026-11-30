@@ -4,8 +4,9 @@ import { MERCADO } from '../../lib/mercado';
 export function getStaticPaths() { return MERCADO.map((x) => ({ params: { id: x.id }, props: { x } })); }
 const { x } = Astro.props;
 const outros = MERCADO.filter((y) => y.id !== x.id && y.grupo === x.grupo);
-const periodos = x.freq === 'm' ? ['1A', '5A', '10A'] : ['1M', '6M', '1A', '5A'];
-const inicial = x.freq === 'm' ? '5A' : '1M';
+const NOMES: Record<string, string> = { '5D': '5D', '1M': '1M', '6M': '6M', ANO: 'No ano', '1A': '1A', '5A': '5A', '10A': '10A', '20A': '20A' };
+const periodos = x.freq === 'm' ? ['1A', '5A', '10A', '20A'] : ['5D', '1M', '6M', 'ANO', '1A', '5A', '10A'];
+const inicial = x.freq === 'm' ? '5A' : '1A';
 ---
 <Base title={x.nome} description={x.desc} active="mercado">
   <div class="pagev" id="cdet" data-id={x.id} data-ini={inicial}>
@@ -13,8 +14,13 @@ const inicial = x.freq === 'm' ? '5A' : '1M';
     <div class="tag">{x.grupo}</div>
     <h1 class="h" style="font-size:clamp(32px,5vw,48px)">{x.nome}</h1>
     <div class="cv" id="cv"><b>—</b><span class="indisp">Carregando…</span></div>
-    <div class="rgs">{periodos.map((r) => <button type="button" data-r={r} class={r === inicial ? 'on' : ''}>{r}</button>)}</div>
-    <div class="big-ch" id="bch"><svg viewBox="0 0 700 300" preserveAspectRatio="none" role="img" aria-label={`Gráfico de ${x.nome}`}></svg></div>
+    <div class="cpv" id="cpv" aria-live="polite"></div>
+    <div class="rgs" role="group" aria-label="Período do gráfico">{periodos.map((r) => <button type="button" data-r={r} class={r === inicial ? 'on' : ''} aria-pressed={r === inicial ? 'true' : 'false'}>{NOMES[r]}</button>)}</div>
+    <div class="big-ch" id="bch">
+      <div class="cdica" id="cdica" hidden></div>
+      <svg viewBox="0 0 700 340" role="img" tabindex="0" aria-label={`Gráfico de ${x.nome}`}></svg>
+    </div>
+    <p class="pnote" style="margin-top:6px">Passe o mouse (ou o dedo) sobre o gráfico para ver o valor de cada {x.freq === 'm' ? 'mês' : 'dia'}.</p>
     <div class="stats" id="cst"></div>
     <p class="fina" style="font-size:17px">{x.desc}</p>
     <div class="pnote" id="cnota">Fonte: Banco Central do Brasil (SGS), série {x.serie}{x.id === 'igpm' ? ' (acumulado em 12 meses calculado a partir das taxas mensais)' : ''}.</div>
