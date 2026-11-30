@@ -9,6 +9,8 @@ on:
     - cron: '5 3 * * *'
     - cron: '5 9 * * *'
   workflow_dispatch: {}
+permissions:
+  contents: write
 jobs:
   rebuild:
     runs-on: ubuntu-latest
@@ -18,5 +20,14 @@ jobs:
         env:
           HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
         run: |
-          if [ -z "$HOOK" ]; then echo "::warning::Secret CF_DEPLOY_HOOK não configurado: o site não foi reconstruído."; exit 0; fi
-          curl -fsS -X POST "$HOOK"
+          if [ -n "$HOOK" ]; then curl -fsS -X POST "$HOOK"; echo "HOOK_OK=1" >> "$GITHUB_ENV"; fi
+      # sem o deploy hook: um commit vazio no main faz a Cloudflare reconstruir o site do mesmo jeito
+      - uses: actions/checkout@v4
+        if: env.HOOK_OK != '1'
+      - name: Commit vazio para reconstruir
+        if: env.HOOK_OK != '1'
+        run: |
+          git config user.name "the-summit-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Rebuild diário (vira a edição do dia)"
+          git push
