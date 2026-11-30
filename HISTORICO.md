@@ -55,7 +55,9 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 ---
 
 ## Pendências
-0. **Newsletter (29/11): Henrique criar conta no Brevo e seguir `bot/newsletter/LEIA-ME.md`**; depois testar em Actions → Newsletter → modo teste.
+0. **Newsletter:** Brevo configurado; falta só `BREVO_API_KEY` aparecer nos secrets da Cloudflare (Henrique conferir `npx wrangler whoami`) para a inscrição do site funcionar.
+0. **Testar `GITHUB_TOKEN_ROBO`** (deu 401 em 30/11): tocar 📡 Radar agora; se falhar, gerar chave nova e pôr na Cloudflare.
+0. **Número da edição só conta ao publicar** (30/11): `numero.json` do Gist só muda no 🌐 Publicar no site (robo.mjs). Gist corrigido para `{"ultimo":13,"data":"27/11/2026"}` (14 e 15 não foram publicadas). **Edição publicada pelo PC (fora do robô): atualizar o `numero.json` do Gist à mão.**
 0. ✅ **Robô da coluna de economia LIGADO em 26/11** (secrets `COLUNA_TELEGRAM_TOKEN` e `COLUNA_CHAT_ID` cadastrados; teste mandou as 3 mensagens). Conferir se chega sozinho às 18h. (Passos antigos, para referência:) Passos: (1) @BotFather → `/newbot` → nome e usuário terminado em `bot` → guarda o token (nunca no chat); (2) abrir o robô novo e tocar Iniciar; (3) GitHub (Thesummitodos) → the-summit → Settings → Secrets and variables → Actions → New repository secret `COLUNA_TELEGRAM_TOKEN`; (4) Actions → "Coluna de economia" → Run workflow; (5) a 1ª mensagem traz no fim o número da conversa → criar secret `COLUNA_CHAT_ID`. Depois conferir se chegou às 18h sozinho.
 0. **Fotos com IA: acompanhar as primeiras edições reais** (a 2ª versão com fotos da IA chega ~25 min depois do PDF). Conferir consumo de minutos do GitHub (cada rodada de IA ~22 min; trava de 35/mês). Testar o botão ⛔ Cancelar (depende do `GITHUB_TOKEN_ROBO` poder cancelar rodadas). Criar o secret `CF_DEPLOY_HOOK` (rebuild diário).
 0b. Melhorias do redator ainda pendentes: rótulos dos números ruins ("20% · Milhares de empregados paga"), linhas finas cortadas no meio ("...Educação, card"). O "número em destaque" do montador (`numeroDestaque`) está pronto mas desligado até os rótulos melhorarem.

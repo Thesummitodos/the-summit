@@ -541,8 +541,8 @@ async function montarEdicao(chat, { ia = false, antesDeEnviar = null } = {}) {
   if (!pdf) throw new Error('o montador não informou o PDF:\n' + out.slice(-500));
   const avisos = [...out.matchAll(/^Aviso: (.*)$/gm)].map((m) => `• ${esc(m[1])}`);
   if (antesDeEnviar && !(await antesDeEnviar())) return null;
-  const ed2 = ed;
-  ed2.registrar();
+  // (o número NÃO é gasto aqui: só conta quando a edição é publicada no site, pedido do Henrique 30/11.
+  // Revista montada e não publicada: a próxima continua com o mesmo número.)
   const enviado = await enviarArquivo(
     chat,
     pdf[1],
@@ -595,6 +595,8 @@ async function publicarNoSite(chat) {
     mensagem: `Edição ${pub.dataIso} (Nº ${pub.numero}) publicada pelo robô do Telegram\n\n${pub.qtd} matérias, PDF e fotos.`,
   });
   estado.publicado = { data: pub.dataIso, sha, quando: new Date().toISOString() };
+  // agora sim o número conta: a próxima edição (de outra data) é esta + 1
+  if (Number(pub.numero)) writeFileSync(join(SAIDA, 'numero.json'), JSON.stringify({ ultimo: Number(pub.numero), data: r.edicao.data }));
   salvar();
   const site = 'https://thesummitbrasil.com.br';
   const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date());
