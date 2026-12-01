@@ -91,7 +91,7 @@ const htmlConfirma = `<!doctype html><html lang="pt-BR"><body style="margin:0;ba
 <tr><td style="background:#191612;padding:22px;text-align:center"><img src="https://thesummitbrasil.com.br/uploads/marca/logo-nome.png" width="260" alt="The Summit" style="display:block;margin:0 auto;width:260px;max-width:80%;height:auto;border:0"></td></tr>
 <tr><td style="padding:30px 30px 10px;font:17px/1.6 Georgia,serif;color:#191612">
 <p style="margin:0 0 14px"><b style="font-size:22px">Falta um clique!</b></p>
-<p style="margin:0 0 14px">Recebemos o seu pedido para receber a newsletter do The Summit: todo dia às 6h, o resumão da edição, as cotações e a revista em PDF.</p>
+<p style="margin:0 0 14px">Recebemos o seu pedido para receber a newsletter do The Summit: todo dia às 6h, o resumão da edição, as cotações e o link da revista completa.</p>
 <p style="margin:0 0 22px">Para confirmar que este e-mail é seu, toque no botão:</p>
 <p style="margin:0 0 26px;text-align:center"><a href="{{ doubleoptin }}" style="display:inline-block;background:#E2A23B;color:#191612;font:700 15px/1 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:16px 26px">Confirmar inscrição</a></p>
 <p style="margin:0 0 14px;font-size:14px;color:#5E574F">Se não foi você, é só ignorar este e-mail: sem a confirmação, você não entra na lista.</p>

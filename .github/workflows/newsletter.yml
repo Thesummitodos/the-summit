@@ -1,4 +1,4 @@
-# Newsletter diária: todo dia às 6h10 (Brasília) manda a edição do dia pelo Brevo, com o resumão e o PDF
+# Newsletter diária: todo dia às 6h10 (Brasília) manda a edição do dia pelo Brevo, com o resumão e o link da revista no site
 # (bot/newsletter/newsletter.mjs). Se a edição for publicada depois das 6h, o robô do Telegram chama este
 # workflow logo depois do "🌐 Publicar no site". Cada edição só é enviada uma vez (correções não reenviam).
 # Enquanto os secrets do Brevo não existirem, só faz a prévia e não manda nada.

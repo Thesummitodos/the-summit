@@ -5,7 +5,7 @@ Todo dia às 6h10 sai um e-mail com a edição do dia:
 - saudação informal;
 - dólar, euro, Selic e IPCA (Banco Central);
 - resumão de cada matéria (linha fina + "por que importa");
-- o PDF da revista anexado, mais um botão para baixar.
+- um botão para ler a revista completa no site (/edicao), onde dá para folhear e baixar o PDF. O PDF não vai anexado.
 
 O texto é escrito sem IA: usa o que o robô já escreveu para a revista, com frases de ligação que variam conforme a data.
 
@@ -41,5 +41,5 @@ A prévia é gravada em `bot/newsletter/previas/`. É só abrir o arquivo no nav
 
 ## Observações
 
-- O PDF só vai anexado se tiver até 10 MB (dá para mudar com `NEWSLETTER_ANEXO_MAX_MB`). Acima disso vai só o botão de baixar. E-mail pesado cai mais no spam e demora no celular.
+- O PDF não vai anexado (decisão do Henrique, 30/11/2026). Além disso, o Brevo recusa campanha com anexo acima de 4 MB, e e-mail pesado cai mais no spam.
 - O descadastro ("Não quero mais receber") e a lista de inscritos ficam com o Brevo, como pede a LGPD.

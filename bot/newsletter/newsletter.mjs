@@ -1,7 +1,7 @@
 // NEWSLETTER DIÁRIA DO THE SUMMIT (pedido do Henrique, 29/11/2026)
 // Monta o e-mail da edição publicada no site: resumão informal de cada matéria (sem IA: usa a linha fina e o
 // "por que importa" que o robô já escreveu, com frases de ligação variadas pela data), as cotações do dia
-// (Banco Central, pela API do site) e o PDF da edição anexado + botão para baixar.
+// (Banco Central, pela API do site) e um botão para ler a revista no site (o PDF não vai anexado).
 // Envio pelo Brevo (plano grátis: 300 e-mails/dia; o descadastro e a lista ficam com ele, como pede a LGPD).
 //
 //   node bot/newsletter/newsletter.mjs                    prévia da última edição (arquivo HTML, não envia)
@@ -11,7 +11,7 @@
 //
 // Secrets (GitHub → Settings → Secrets → Actions): BREVO_API_KEY, BREVO_LISTA (número da lista),
 // NEWSLETTER_REMETENTE (e-mail verificado no Brevo), NEWSLETTER_TESTE (e-mails separados por vírgula).
-import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
@@ -59,8 +59,8 @@ const SAUDACOES = [
 const LIGACOES = ['Na prática:', 'Por que isso importa:', 'O que muda:', 'Fica de olho:', 'Traduzindo:', 'O pulo do gato:', 'Pra você:'];
 const DESPEDIDAS = [
   'É isso por hoje. Gostou? Encaminha pra alguém que precisa ficar por dentro. Até amanhã! 👋',
-  'Por hoje é só. A edição completa está no PDF aqui em cima. Amanhã tem mais, às 6h. 👋',
-  'Fechou! Se quiser ir além, a revista inteira está anexada. Até amanhã, no mesmo horário.',
+  'Por hoje é só. A edição completa está no site, é só tocar no botão lá em cima. Amanhã tem mais, às 6h. 👋',
+  'Fechou! Se quiser ir além, a revista inteira está no nosso site. Até amanhã, no mesmo horário.',
 ];
 const EMOJI = { politica: '🏛️', economia: '📈', religiao: '⛪', direito: '⚖️', brasil: '🇧🇷', mundo: '🌎', rio: '🌴', colunas: '✍️' };
 
@@ -133,7 +133,7 @@ function blocoMateria(m, i, grande) {
   </td></tr>`;
 }
 
-function montarHtml({ cot, pdfUrl, pdfMb, emPrevia, anexo = true }) {
+function montarHtml({ cot, edicaoUrl, emPrevia }) {
   const principais = materias.slice(0, 8);
   const resto = materias.slice(8);
   const titulo = `The Summit Nº ${ed.numero} · ${dataLonga}`;
@@ -160,10 +160,10 @@ function montarHtml({ cot, pdfUrl, pdfMb, emPrevia, anexo = true }) {
     </tr></table>
     <div style="font:italic 11px/1.4 ${SANS};color:${C.cinza};margin-top:5px">Fonte: Banco Central do Brasil. <a href="${SITE}/cotacoes" style="color:${C.cinza}">Ver todos os indicadores</a></div>
   </td></tr>` : ''}
-  <!-- PDF -->
+  <!-- revista no site (o PDF não vai anexado: pedido do Henrique, 30/11/2026) -->
   <tr><td style="padding:18px 28px 8px" align="center">
-    <a href="${pdfUrl}" style="display:inline-block;background:${C.ouro};color:${C.preto};font:700 14px/1 ${SANS};letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:15px 22px">📕 Baixar a revista completa (PDF${pdfMb ? `, ${pdfMb} MB` : ''})</a>
-    ${anexo ? `<div style="font:13px/1.4 ${SERIF};color:${C.cinza};margin-top:8px">O PDF também vai anexado neste e-mail.</div>` : ''}
+    <a href="${edicaoUrl}" style="display:inline-block;background:${C.ouro};color:${C.preto};font:700 14px/1 ${SANS};letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:15px 22px">📕 Ler a revista completa no site</a>
+    <div style="font:13px/1.4 ${SERIF};color:${C.cinza};margin-top:8px">Lá você folheia todas as páginas e pode baixar o PDF.</div>
   </td></tr>
   <tr><td style="padding:16px 28px 0"><div style="font:700 13px/1 ${SANS};letter-spacing:.12em;text-transform:uppercase;color:${C.preto};border-bottom:3px double ${C.preto};padding-bottom:8px">O resumão do dia</div></td></tr>
   ${principais.map((m, i) => blocoMateria(m, i, i === 0)).join('')}
@@ -198,20 +198,18 @@ async function brevo(caminho, corpo, metodo = 'POST') {
 }
 
 // ---------- principal ----------
-const pdfUrl = `${SITE}${encodeURI(ed.pdf || `/uploads/edicoes/${data}.pdf`)}`;
-const pdfLocal = join(RAIZ, 'public', ed.pdf || `/uploads/edicoes/${data}.pdf`);
-const pdfMb = existsSync(pdfLocal) ? (statSync(pdfLocal).size / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : '';
+const edicaoUrl = `${SITE}/edicao?utm_source=newsletter&utm_medium=email&utm_campaign=${data}`;
 const cot = await cotacoes();
 const assunto = `☕ ${limpa(materias[0].titulo).slice(0, 90)} | The Summit Nº ${ed.numero}`;
 const nomeCampanha = `The Summit Nº ${ed.numero} (${data})`;
 
 const enviar = tem('--enviar'), teste = tem('--teste');
-const html = montarHtml({ cot, pdfUrl, pdfMb, emPrevia: !enviar && !teste });
+const html = montarHtml({ cot, edicaoUrl, emPrevia: !enviar && !teste });
 const pasta = join(RAIZ, 'bot', 'newsletter', 'previas');
 mkdirSync(pasta, { recursive: true });
 const arq = join(pasta, `newsletter-${data}.html`);
 writeFileSync(arq, html);
-console.log(`Prévia: ${arq}\nAssunto: ${assunto}\n${materias.length} matérias, ${cot.length} cotações, PDF ${pdfMb || '?'} MB`);
+console.log(`Prévia: ${arq}\nAssunto: ${assunto}\n${materias.length} matérias, ${cot.length} cotações`);
 
 if (enviar || teste) {
   for (const s of ['BREVO_API_KEY', 'BREVO_LISTA', 'NEWSLETTER_REMETENTE']) if (!process.env[s]) { console.log(`Newsletter ainda não ligada: falta o secret ${s}. Só a prévia foi feita.`); process.exit(0); }
@@ -220,7 +218,7 @@ if (enviar || teste) {
     const ja = await brevo('/emailCampaigns?status=sent&limit=50&sort=desc', null, 'GET');
     if ((ja.campaigns || []).some((c) => c.name === nomeCampanha)) { console.log(`Já enviada: ${nomeCampanha}. Nada a fazer.`); process.exit(0); }
   }
-  // teste: e-mail avulso (transacional) só para a equipe, igual ao da lista, com o PDF anexado
+  // teste: e-mail avulso (transacional) só para a equipe, igual ao da lista
   if (teste) {
     const para = String(process.env.NEWSLETTER_TESTE || '').split(',').map((s) => s.trim()).filter(Boolean);
     if (!para.length) { console.log('Falta o secret NEWSLETTER_TESTE (e-mails de teste).'); process.exit(0); }
@@ -229,51 +227,22 @@ if (enviar || teste) {
       to: para.map((email) => ({ email })),
       subject: `[TESTE] ${assunto}`,
       htmlContent: html.replace('{{ unsubscribe }}', '#'),
-      attachment: [{ url: pdfUrl, name: `The Summit N${ed.numero} (${data}).pdf` }],
     });
-    console.log(`Teste enviado para ${para.length} e-mail(s), com o PDF.`);
+    console.log(`Teste enviado para ${para.length} e-mail(s).`);
     process.exit(0);
-  } else {
-    const l = await brevo(`/contacts/lists/${process.env.BREVO_LISTA}`, null, 'GET');
-    if (!(l.totalSubscribers || l.uniqueSubscribers)) { console.log('A lista ainda não tem inscritos: nada a enviar.'); process.exit(0); }
   }
-  // o Brevo baixa o PDF do site para anexar; só anexa se couber. Campanha com anexo tem limite de 4 MB
-  // somando o anexo e o texto (erro de 30/11/2026 com PDF de 8,4 MB), então o teto é 3,5 MB.
-  const maxMb = Number(process.env.NEWSLETTER_ANEXO_MAX_MB || 3.5);
-  let anexar = !pdfMb || parseFloat(pdfMb.replace(',', '.')) <= maxMb;
-  // logo depois do "Publicar", o site ainda está atualizando (1 a 2 min): espera o PDF estar no ar
-  for (let t = 0; anexar && t < 20; t++) {
-    const ok = await fetch(pdfUrl, { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
-    if (ok) break;
-    if (t === 19) { anexar = false; console.log('O PDF não apareceu no site em 5 min: vai só o botão.'); }
-    else await new Promise((r) => setTimeout(r, 15000));
-  }
-  const criar = (comAnexo) => brevo('/emailCampaigns', {
-    name: teste ? `[TESTE] ${nomeCampanha} ${new Date().toISOString().slice(11, 16)}` : nomeCampanha,
+  const l = await brevo(`/contacts/lists/${process.env.BREVO_LISTA}`, null, 'GET');
+  if (!(l.totalSubscribers || l.uniqueSubscribers)) { console.log('A lista ainda não tem inscritos: nada a enviar.'); process.exit(0); }
+  // sem anexo: a revista fica no site (campanha com anexo tem limite de 4 MB no Brevo; erro de 30/11/2026)
+  const campanha = await brevo('/emailCampaigns', {
+    name: nomeCampanha,
     subject: assunto,
     previewText: `Hoje: ${limpa(materias[0].titulo)}`.slice(0, 140),
     sender: { name: 'The Summit', email: process.env.NEWSLETTER_REMETENTE },
     replyTo: process.env.NEWSLETTER_REMETENTE,
-    htmlContent: montarHtml({ cot, pdfUrl, pdfMb, emPrevia: false, anexo: comAnexo }),
+    htmlContent: html,
     recipients: { listIds: [Number(process.env.BREVO_LISTA)] },
-    ...(comAnexo ? { attachmentUrl: pdfUrl } : {}),
   });
-  let campanha;
-  try { campanha = await criar(anexar); }
-  catch (e) {
-    // se o Brevo recusar por causa do anexo (tamanho), manda sem anexo, só com o botão de baixar
-    if (!anexar || !/4MB|attachment/i.test(e.message)) throw e;
-    console.log(`Brevo recusou o anexo (${e.message.slice(0, 120)}): vai só o botão.`);
-    anexar = false;
-    campanha = await criar(false);
-  }
-  if (teste) {
-    const para = String(process.env.NEWSLETTER_TESTE || '').split(',').map((s) => s.trim()).filter(Boolean);
-    if (!para.length) { console.log('Falta o secret NEWSLETTER_TESTE (e-mails de teste).'); process.exit(0); }
-    await brevo(`/emailCampaigns/${campanha.id}/sendTest`, { emailTo: para });
-    console.log(`Teste enviado para ${para.length} e-mail(s). Campanha ${campanha.id} fica como rascunho no Brevo.`);
-  } else {
-    await brevo(`/emailCampaigns/${campanha.id}/sendNow`);
-    console.log(`Newsletter enviada para a lista ${process.env.BREVO_LISTA}: ${nomeCampanha}${anexar ? ' (com PDF anexado)' : ' (PDF grande demais: só o botão de baixar)'}.`);
-  }
+  await brevo(`/emailCampaigns/${campanha.id}/sendNow`);
+  console.log(`Newsletter enviada para a lista ${process.env.BREVO_LISTA}: ${nomeCampanha}.`);
 }
