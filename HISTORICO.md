@@ -48,6 +48,11 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - No site: sitemap, robots.txt liberando tudo menos /admin, RSS, Open Graph, NewsArticle em cada matéria, **NewsMediaOrganization + WebSite** no layout (`src/layouts/Base.astro`), **/llms.txt** (`src/pages/llms.txt.ts`), **página de autor** `/autor/matheus-senra` (com foto `public/uploads/autores/matheus-senra.jpg`), byline com link para o autor, Instagram `https://www.instagram.com/thesummitodos/` em `site.yml`.
 - Cloudflare AI Crawl Control: nenhum robô bloqueado; GPTBot, ClaudeBot, Googlebot, Applebot e PerplexityBot já visitam o site.
 
+### Mudança para Linux (30/11/2026)
+- Henrique vai trocar o Windows pelo Linux. Tudo que importa está no GitHub (`Thesummitodos/the-summit`, privado). Documentos soltos da pasta `the_summit` copiados para `docs/` e este histórico para a raiz do repo. **Daqui em diante, o histórico oficial é o `HISTORICO.md` do repositório.**
+- No Linux: instalar git, Node 22 e gh (`gh auth login` com a conta Thesummitodos), depois `git clone https://github.com/Thesummitodos/the-summit.git`, `npm install` na raiz e nas pastas `bot/`, `bot/ia-fotos/`, `radar/insta/`. No Linux o `npx` funciona direto, sem o `.cmd`.
+- Ficou só no PC Windows, de propósito: a pasta `testes/` (versão antiga de antes do robô ir para a nuvem; 586 MB sem node_modules, quase tudo cache de fotos e PDFs de teste) e `testes/robo/.env` (token do Telegram, que também está nos secrets do GitHub). Caches e `node_modules` se refazem sozinhos.
+
 ### Documentos de apoio
 - `GUIA-DO-AGENTE-THE-SUMMIT.md` (na pasta the_summit e na raiz do repo): instruções para o agente de IA do Matheus montar as fichas da edição diária.
 - `site/MANUAL-MATHEUS.md`, `site/PUBLICACAO.md`, `site/README.md`.
@@ -55,7 +60,7 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 ---
 
 ## Pendências
-0. **Newsletter:** tudo ligado e inscrição do site testada (30/11). Falta confirmar o e-mail de teste no Gmail da marca e acompanhar o primeiro envio diário (6h10).
+0. **Newsletter:** tudo ligado e inscrição do site testada (30/11). O 1º envio automático (30/11, rodou 7h23 por atraso do GitHub) **falhou**: o Brevo só aceita campanha com anexo até 4 MB e o PDF tinha 8,4 MB. Decisão do Henrique: **a newsletter não leva mais o PDF** (commit da598c5). O botão "Ler a revista completa no site" leva a /edicao, onde a pessoa folheia e baixa. **Nº 14 enviada à lista na mão em 30/11 às 21h34** (deu certo). A partir da Nº 15, envio automático: acompanhar. (O e-mail de confirmação do Brevo ainda diz "revista em PDF": o texto novo só vale se rodar o Configurar Brevo de novo.)
 0. **Testar `GITHUB_TOKEN_ROBO`** (deu 401 em 30/11 no caminho reserva da inscrição; hoje esse caminho não é usado): tocar 📡 Radar no Telegram; se falhar, gerar chave nova e pôr na Cloudflare.
 0. **Próxima edição sai como Nº 14** (não publicar o PDF da Nº 15 antiga). Se publicar pelo PC, atualizar `numero.json` no Gist na mão.
 0. **Número da edição só conta ao publicar** (30/11): `numero.json` do Gist só muda no 🌐 Publicar no site (robo.mjs). Gist corrigido para `{"ultimo":13,"data":"27/11/2026"}` (14 e 15 não foram publicadas). **Edição publicada pelo PC (fora do robô): atualizar o `numero.json` do Gist à mão.**

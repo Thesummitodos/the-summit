@@ -1,0 +1,151 @@
+# The Summit: contexto completo para o projeto do site
+
+Documento de passagem para quem vai construir o site do jornal diário The Summit. Reúne o que a revista é, como foi criada, as regras editoriais e visuais já aprovadas, como o conteúdo é produzido hoje e o que foi feito até 12/11/2026.
+
+Responsável editorial: Matheus Senra. A revista é ligada ao Instituto Direito de Todos (IDT).
+
+---
+
+## 1. O que é o The Summit
+
+Revista informativa diária de **política, economia, religião e direito**, com notícias do Brasil e do mundo. Lema (usado na contracapa): "Política, economia, religião e direito, temas juntos e misturados."
+
+Objetivo: ter um **diferencial** e não ser "mais um veículo". Isso significa apuração mais rigorosa que a média, contexto e o "por que importa" em cada matéria, fontes primárias (Câmara, Senado, STF, TSE, DOU, Banco Central, IBGE, CVM) e imprensa internacional com impacto no Brasil e no Rio, antes de virar notícia comum.
+
+Produtos hoje:
+
+1. **Edição diária (revista):** sai às 6h com o resumo das notícias do dia anterior. Em 11/11/2026 foi decidido que ela vira revista completa em PDF, com matérias extensas e técnicas no formato das grandes revistas mundiais. O carrossel do Instagram passa a ser a vitrine da edição.
+2. **Carrossel de Instagram da edição:** 12 slides de 1080x1350 (4:5), letra grande para leitura no celular.
+3. **Posts avulsos:** notícia isolada ao longo do dia, no formato de portal (imagem e manchete), com a informação completa na legenda.
+4. **Radar de notícias:** rotina automática que varre as fontes e manda uma lista de 3 a 5 notícias para o Matheus escolher o que vira post avulso.
+
+Canais de distribuição: Instagram do The Summit e o canal de WhatsApp **"The Summit - Notícias"**.
+
+---
+
+## 2. Linha do tempo da criação
+
+- **Início do projeto:** o Matheus começou montando a revista em caixas de texto no Canva, com a estrutura Entrada (Brasil e Mundo), Principal (convidado) e Sobremesa. O convidado da primeira edição foi ele mesmo.
+- **Edição Nº 2 (11/11/2026):** primeira edição no layout fixo aprovado, feita em canvas de design (não mais no Canva). É o modelo de referência de tudo. Mais espaço para análises e colunas, por ora só a coluna do Matheus.
+- **Decisão de rotina:** uma edição nova por dia, no mesmo layout, com o Matheus se preocupando só com o conteúdo e fornecendo as fotos.
+- **Posts avulsos:** começaram no modelo de veículo de mídia (só imagem e título). Em nov/2026 virou padrão sair sempre em **dois formatos**: Instagram 1080x1350 e WhatsApp 1080x1080, porque o canal do WhatsApp corta a imagem 4:5 em quadrado e a manchete some.
+- **Radar de notícias:** tarefa agendada que roda de hora em hora das 7h às 22h (e duas vezes de madrugada, 0h59 e 3h59), com regra obrigatória de frescor (ver seção 6).
+- **Layout de "Urgente":** variação com tarja vermelha, usada só quando o fato tem menos de cerca de 1 hora ou é um desdobramento decisivo.
+- **Até 12/11/2026:** o canvas já tem mais de 40 posts avulsos (cada um em dois formatos), além das 12 páginas da Edição Nº 2 e dois layouts de Urgente. Temas cobertos incluem STF, TSE, Congresso, pacote fiscal, dólar e bolsa, caso Master, Nvidia, Taiwan, Papa, Drauzio Varella na ABL, entre outros. O último post feito hoje foi o de Zanin negando o pedido do PSD para um segundo turno no Rio.
+- **Próximo passo editorial:** convidado especial da edição de terça (17/11/2026), Fernando Calvão, com perguntas enviadas pelo Matheus e post avulso de divulgação com foto e frase.
+
+---
+
+## 3. Estrutura da edição (12 slides, 1080x1350)
+
+1. **Capa:** sempre uma imagem inteira de fundo, mínimo de texto (THE SUMMIT, edição e data, um elemento de impacto da notícia principal e a manchete em uma frase). Sem chamadas nem linha "Também".
+2. **Résumé:** sumário tipográfico (Entrada, Principal, Sobremesa).
+3. **Economia hoje:** foto no topo, título, faixa com Dólar, Ibovespa e Selic (variação colorida) e um parágrafo. Sempre traz dólar, Ibovespa e notícia de empresa.
+4. **Empresas:** foto, título com o balanço mais importante, parágrafo e tabela com 4 ações.
+5. **Política:** foto e duas matérias (governo e Congresso).
+6. **Direito:** foto do protagonista com citação, título, parágrafo e linha do tempo em 3 colunas.
+7. **Principais apanhados:** 6 notas curtas em 2 colunas.
+8. **Mundo:** foto, título e dois parágrafos.
+9. **Análise:** fundo escuro, 4 passos numerados e um fechamento.
+10. **Coluna do Matheus Senra:** retrato dele, título, dois parágrafos e frase final. É rascunho que ele precisa revisar.
+11. **Sobremesa:** fundo dourado, "O que olhar" no dia, 4 itens.
+12. **Contracapa:** fundo escuro com o lema.
+
+Seções editoriais gerais: **Entrada** (Brasil: Economia hoje, Política, Principais apanhados; Mundo: Big Picture), **Principal** (convidado ou análise) e **Sobremesa**.
+
+---
+
+## 4. Identidade visual (fixa)
+
+O layout é **fixo**. O Matheus quer cuidar só do conteúdo, então não se reinventa o visual.
+
+- **Fontes:** PT Serif (títulos, textos, itálicos) e PT Sans Narrow (etiquetas em maiúsculas, legendas, rodapés). Nunca Playfair, Inter ou outras.
+- **Cores:**
+  - creme `#F2EEE7` (fundo)
+  - preto `#191612`
+  - vermelho `#B3321F` (etiquetas, destaques em fundo claro, tarja de Urgente)
+  - dourado `#E2A23B` (destaques em fundo escuro e fundo da Sobremesa)
+  - cinza `#5E574F`
+- **Variações de mercado:** SUBIU é sempre **verde** (`#2F6B3A` no claro, `#6CC184` no escuro). CAIU é sempre vermelho `#B3321F`. Vale para dólar, bolsa, ações e qualquer indicador.
+- **Fotos:** grandes, abrindo cada matéria, sempre com crédito. Degradê escuro só onde precisa para o cabeçalho "THE SUMMIT" ficar legível.
+- **Sem "cara de IA":** nada de caixinhas, quadradinhos vermelhos, faixas de estatística em todo slide, emoji ou degradês decorativos. Poucas etiquetas, muito espaço, tipografia de revista.
+- **Nunca deixar espaço vazio:** nenhuma página termina com sobra em branco. Preencher com citação em destaque, painel de números ou segunda foto.
+- **Recursos visuais em toda matéria:** faixa "em números" com 4 dados, olhos (citações), painéis escuros, gráfico na economia.
+- **Texto sem travessões** (nem em legendas nem em textos de matéria). Usar vírgula, ponto ou parênteses.
+- **Corpo de leitura confortável:** no PDF, cerca de 11pt de corpo, 14pt de linha fina e 33pt de título. Cada matéria começa em página nova.
+
+### Post avulso (modelo)
+
+- Foto em tela cheia, degradê escuro em cima e forte embaixo.
+- "THE SUMMIT" pequeno no topo à esquerda (PT Serif bold, creme) e a editoria à direita em PT Sans Narrow dourado.
+- Manchete grande embaixo em PT Serif bold creme (cerca de 80px no Instagram e 66px no WhatsApp), com o dado principal em dourado.
+- Rodapé com "Leia na legenda" (Instagram) ou "Leia no texto" (WhatsApp) e "Imagem: [crédito]".
+- Sem caixas de números nem parágrafos na arte.
+- Nunca copiar a arte de outro veículo trocando só o nome: apurar em fontes do dia e escrever manchete própria.
+
+---
+
+## 5. Regras editoriais
+
+- **Apuração em três camadas de fontes:**
+  - Primárias: Agência Câmara, Agência Senado, STF, TSE, STJ, Planalto, DOU, Banco Central, IBGE, CVM, B3, Governo do RJ, Prefeitura do Rio, Vaticano.
+  - Nacionais: Folha, Estadão, O Globo, Valor, JOTA, Poder360, Metrópoles, CNN Brasil, G1, UOL, InfoMoney, Brazil Journal, Piauí, Veja.
+  - Internacionais: Reuters, AP, Bloomberg, FT, The Economist, NYT, WSJ, Washington Post, Guardian, BBC, Le Monde, El País, Al Jazeera, Clarín, La Nación.
+- Cada matéria traz: fato, número principal, quem decidiu, o outro lado quando houver e o que muda a partir dali.
+- **Conferência:** cada número, nome, cargo e data em pelo menos duas fontes. Antes de fechar a edição, cruzar a pauta com as manchetes de pelo menos 8 veículos nacionais e 4 internacionais e com a pauta do Congresso, para não faltar pauta grande (PECs, disputa pelas presidências da Câmara e do Senado, STF/TSE, Copom, grandes balanços).
+- Balanço que sai depois do fechamento do mercado: checar de novo à noite e trocar projeção pelo número real.
+- **Fotos:** não baixar foto de pessoa pública da internet. O Matheus fornece as fotos e o crédito. Imagem tirada de outro veículo leva "Imagem: Reprodução/[veículo]". Imagem oficial leva "Divulgação/[órgão]". Quando falta foto, deixa-se um espaço bege com "Foto a enviar".
+- **Fontes listadas** no fim de toda entrega.
+
+---
+
+## 6. Radar de notícias e regra de frescor
+
+Rotina agendada que varre as fontes e manda ao Matheus 3 a 5 notícias numeradas, cada uma com manchete, dado principal, horário da primeira publicação, "Por que importa" e link. Ele responde com o número e o post avulso é montado.
+
+**Regra de frescor (vale mais que qualquer outra):** uma notícia só é nova se a primeira publicação por um veículo relevante ocorreu dentro da janela da rodada. Se o assunto já circulava antes, só entra se houver desdobramento novo (decisão oficial, número novo, reação relevante), e o item informa desde quando circula. Se não houver nada novo, a rodada envia uma linha dizendo isso, para o Matheus saber que o radar está funcionando. É melhor mandar nada do que notícia velha como nova.
+
+Layout de Urgente: só para fato publicado há menos de cerca de 1 hora ou desdobramento decisivo.
+
+---
+
+## 7. Como o conteúdo é produzido hoje (stack atual)
+
+- **Design:** canvas de design hospedado no claude.ai (artboards `.dc.html`, um arquivo por slide ou post, com índice `canvas.json` dando posição e tamanho). Fontes via Google Fonts. Imagens enviadas como assets do canvas.
+- **Produção de conteúdo:** o Claude faz apuração, escreve manchete, legenda e texto do WhatsApp e monta o artboard no layout fixo. O Matheus fornece fotos, aprova e publica.
+- **Radar:** tarefa agendada do Claude (hora em hora das 7h às 22h, mais duas rodadas de madrugada).
+- **Distribuição:** postagem manual no Instagram e no canal de WhatsApp.
+- **Entregas por post avulso:** arte Instagram, arte WhatsApp, legenda completa do Instagram (contexto, números, quem decidiu, outro lado, hashtags) e texto curto do WhatsApp (manchete em negrito, 3 a 4 linhas, "Por que importa", link do post).
+
+Ou seja: hoje **não existe site**. Todo o conteúdo vive em imagens, legendas e PDF. O site é a primeira vez que o conteúdo passa a existir como texto estruturado em um domínio próprio.
+
+---
+
+## 8. O que o site precisa resolver (sugestão para o início do projeto)
+
+Pontos a alinhar com o Matheus antes de codar. São sugestões, não decisões já tomadas.
+
+1. **Objetivo:** ser a casa do jornal diário, com a edição do dia, o arquivo de edições e as matérias avulsas pesquisáveis.
+2. **Estrutura de conteúdo provável:**
+   - Edição (número, data, capa, matérias, PDF para download)
+   - Matéria (editoria, título, linha fina, corpo, foto com crédito, fontes, data e hora)
+   - Post avulso (manchete, imagem, texto completo equivalente à legenda)
+   - Coluna e convidado
+   - Editorias: Política, Economia, Direito, Religião, Mundo, Rio
+3. **Identidade visual:** reaproveitar exatamente PT Serif, PT Sans Narrow e a paleta da seção 4. O site deve parecer revista, não portal genérico, e seguir a regra de verde para alta e vermelho para queda.
+4. **Fluxo de publicação:** hoje o conteúdo nasce em texto (legenda e matérias). O ideal é um CMS simples ou arquivos Markdown, para publicar sem refazer arte. Definir quem publica (Matheus) e como o conteúdo gerado pelo Claude entra no site.
+5. **Fotos e créditos:** todo item de imagem precisa de campo de crédito obrigatório. O Matheus é quem fornece as fotos.
+6. **Ritmo:** edição às 6h (resumo do dia anterior) e avulsos ao longo do dia até as 22h. O site precisa suportar publicação frequente e uma home que destaque a edição do dia e os avulsos recentes.
+7. **Distribuição:** botões de compartilhar para WhatsApp (o canal "The Summit - Notícias" é central) e Instagram, e links curtos para o "Post completo" usado no texto do WhatsApp.
+8. **Dados de mercado:** a edição traz dólar, Ibovespa e Selic. Avaliar se o site mostra um painel de mercado, com a regra de cores.
+9. **Acessibilidade e leitura:** fonte grande, bom contraste, leitura confortável no celular (a maior parte do público chega pelo celular).
+10. **Perguntas em aberto:** domínio e nome do site; se haverá paywall ou newsletter; se a Coluna e os convidados terão páginas próprias; se o arquivo de edições antigas (a partir da Nº 2) entra no lançamento; onde o PDF fica hospedado.
+
+---
+
+## 9. Pessoas e ativos
+
+- **Matheus Senra:** fundador e editor, autor da coluna, fornece as fotos e aprova tudo.
+- **Convidado já planejado:** Fernando Calvão (edição de 17/11/2026).
+- **Marca:** "THE SUMMIT" em PT Serif bold, creme sobre fundo escuro, com a editoria em dourado.
+- **Ativos existentes:** canvas de design com a Edição Nº 2 completa e dezenas de posts avulsos nos dois formatos, que servem de referência visual direta.
