@@ -133,7 +133,7 @@ function blocoMateria(m, i, grande) {
   </td></tr>`;
 }
 
-function montarHtml({ cot, pdfUrl, pdfMb, emPrevia }) {
+function montarHtml({ cot, pdfUrl, pdfMb, emPrevia, anexo = true }) {
   const principais = materias.slice(0, 8);
   const resto = materias.slice(8);
   const titulo = `The Summit Nº ${ed.numero} · ${dataLonga}`;
@@ -163,7 +163,7 @@ function montarHtml({ cot, pdfUrl, pdfMb, emPrevia }) {
   <!-- PDF -->
   <tr><td style="padding:18px 28px 8px" align="center">
     <a href="${pdfUrl}" style="display:inline-block;background:${C.ouro};color:${C.preto};font:700 14px/1 ${SANS};letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:15px 22px">📕 Baixar a revista completa (PDF${pdfMb ? `, ${pdfMb} MB` : ''})</a>
-    <div style="font:13px/1.4 ${SERIF};color:${C.cinza};margin-top:8px">O PDF também vai anexado neste e-mail.</div>
+    ${anexo ? `<div style="font:13px/1.4 ${SERIF};color:${C.cinza};margin-top:8px">O PDF também vai anexado neste e-mail.</div>` : ''}
   </td></tr>
   <tr><td style="padding:16px 28px 0"><div style="font:700 13px/1 ${SANS};letter-spacing:.12em;text-transform:uppercase;color:${C.preto};border-bottom:3px double ${C.preto};padding-bottom:8px">O resumão do dia</div></td></tr>
   ${principais.map((m, i) => blocoMateria(m, i, i === 0)).join('')}
@@ -237,8 +237,9 @@ if (enviar || teste) {
     const l = await brevo(`/contacts/lists/${process.env.BREVO_LISTA}`, null, 'GET');
     if (!(l.totalSubscribers || l.uniqueSubscribers)) { console.log('A lista ainda não tem inscritos: nada a enviar.'); process.exit(0); }
   }
-  // o Brevo baixa o PDF do site para anexar; só anexa se couber (e-mail pesado vai para o spam)
-  const maxMb = Number(process.env.NEWSLETTER_ANEXO_MAX_MB || 10);
+  // o Brevo baixa o PDF do site para anexar; só anexa se couber. Campanha com anexo tem limite de 4 MB
+  // somando o anexo e o texto (erro de 30/11/2026 com PDF de 8,4 MB), então o teto é 3,5 MB.
+  const maxMb = Number(process.env.NEWSLETTER_ANEXO_MAX_MB || 3.5);
   let anexar = !pdfMb || parseFloat(pdfMb.replace(',', '.')) <= maxMb;
   // logo depois do "Publicar", o site ainda está atualizando (1 a 2 min): espera o PDF estar no ar
   for (let t = 0; anexar && t < 20; t++) {
@@ -247,16 +248,25 @@ if (enviar || teste) {
     if (t === 19) { anexar = false; console.log('O PDF não apareceu no site em 5 min: vai só o botão.'); }
     else await new Promise((r) => setTimeout(r, 15000));
   }
-  const campanha = await brevo('/emailCampaigns', {
+  const criar = (comAnexo) => brevo('/emailCampaigns', {
     name: teste ? `[TESTE] ${nomeCampanha} ${new Date().toISOString().slice(11, 16)}` : nomeCampanha,
     subject: assunto,
     previewText: `Hoje: ${limpa(materias[0].titulo)}`.slice(0, 140),
     sender: { name: 'The Summit', email: process.env.NEWSLETTER_REMETENTE },
     replyTo: process.env.NEWSLETTER_REMETENTE,
-    htmlContent: html,
+    htmlContent: montarHtml({ cot, pdfUrl, pdfMb, emPrevia: false, anexo: comAnexo }),
     recipients: { listIds: [Number(process.env.BREVO_LISTA)] },
-    ...(anexar ? { attachmentUrl: pdfUrl } : {}),
+    ...(comAnexo ? { attachmentUrl: pdfUrl } : {}),
   });
+  let campanha;
+  try { campanha = await criar(anexar); }
+  catch (e) {
+    // se o Brevo recusar por causa do anexo (tamanho), manda sem anexo, só com o botão de baixar
+    if (!anexar || !/4MB|attachment/i.test(e.message)) throw e;
+    console.log(`Brevo recusou o anexo (${e.message.slice(0, 120)}): vai só o botão.`);
+    anexar = false;
+    campanha = await criar(false);
+  }
   if (teste) {
     const para = String(process.env.NEWSLETTER_TESTE || '').split(',').map((s) => s.trim()).filter(Boolean);
     if (!para.length) { console.log('Falta o secret NEWSLETTER_TESTE (e-mails de teste).'); process.exit(0); }
