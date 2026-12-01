@@ -17,7 +17,7 @@ on:
       modo:
         description: 'teste = só os e-mails de teste; enviar = lista inteira; previa = não manda'
         type: choice
-        options: [teste, enviar, previa]
+        options: [teste, enviar, previa, diagnostico]
         default: teste
 
 concurrency:
@@ -46,6 +46,7 @@ jobs:
           NEWSLETTER_TESTE: ${{ secrets.NEWSLETTER_TESTE }}
         run: |
           MODO="${{ inputs.modo || 'enviar' }}"
+          if [ "$MODO" = "diagnostico" ]; then node bot/newsletter/diagnostico.mjs; exit 0; fi
           D="${{ inputs.data }}"
           # envio para a lista: só a edição de hoje (se ainda não foi publicada, não manda nada)
           if [ -z "$D" ] && [ "$MODO" = "enviar" ]; then D=$(TZ=America/Sao_Paulo date +%F); fi
