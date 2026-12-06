@@ -60,6 +60,8 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 ---
 
 ## Pendências
+00. **Radar de economia (06/12):** Henrique criar o robô no @BotFather, secret `RADAR_ECO_TELEGRAM_TOKEN`, Actions → Radar de economia → Run workflow, depois secret `RADAR_ECO_CHAT_ID` com o número da 1ª mensagem. Conferir a qualidade nos dias úteis (a junção de assuntos parecidos às vezes deixa o mesmo tema em 2 itens).
+00b. **Número da edição no Gist:** a Nº 13 (27/11) saiu do robô como Nº 14 de 28/11 e foi corrigida à mão no PDF e no site. Conferir/ajustar o `numero.json` do Gist e a regra de data do robô (`proximaEdicao()` em `bot/robo/robo.mjs` sempre usa "amanhã", errado quando a edição é montada de madrugada).
 0. **Newsletter:** tudo ligado e inscrição do site testada (30/11). O 1º envio automático (30/11, rodou 7h23 por atraso do GitHub) **falhou**: o Brevo só aceita campanha com anexo até 4 MB e o PDF tinha 8,4 MB. Decisão do Henrique: **a newsletter não leva mais o PDF** (commit da598c5). O botão "Ler a revista completa no site" leva a /edicao, onde a pessoa folheia e baixa. **Nº 14 enviada à lista na mão em 30/11 às 21h34** (deu certo). A partir da Nº 15, envio automático: acompanhar. (O e-mail de confirmação do Brevo ainda diz "revista em PDF": o texto novo só vale se rodar o Configurar Brevo de novo.)
 0. **Testar `GITHUB_TOKEN_ROBO`** (deu 401 em 30/11 no caminho reserva da inscrição; hoje esse caminho não é usado): tocar 📡 Radar no Telegram; se falhar, gerar chave nova e pôr na Cloudflare.
 0. **Próxima edição sai como Nº 14** (não publicar o PDF da Nº 15 antiga). Se publicar pelo PC, atualizar `numero.json` no Gist na mão.
@@ -198,3 +200,8 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 ### Sessão de 26/11/2026 (PC)
 - Henrique voltou ao computador e pediu para puxar o que foi feito pelo celular: `git pull` da main (tudo das duas sessões da nuvem já estava lá). Histórico do repo e o da pasta `the_summit` unificados.
+
+### Sessão de 27/11 e 06/12/2026 (nuvem, pelo celular)
+- 27/11: **Edição Nº 13 (27/11/2026) publicada no site** (commit b299682). O PDF tinha saído do robô como "Nº 14, sábado 28/11"; corrigido direto no PDF com PyMuPDF (capa, sumário e cabeçalho de todas as páginas, fontes PT Sans Narrow/PT Serif do @fontsource) e as 15 matérias geradas pelo `scripts/importar-edicao.mjs` a partir do PDF, com fotos e legendas extraídas do próprio PDF; coluna como do Henrique Neves (`/uploads/autores/henrique-neves.jpg`). Não deu para acessar o Gist da memória do robô pela nuvem (ver Pendências 00b).
+- 06/12: criado o **Radar de economia para vídeos** (ver Estado atual), commit 55a0526 na main. A sessão da nuvem não alcança Gists nem o site no ar (proxy), só o repositório.
+
