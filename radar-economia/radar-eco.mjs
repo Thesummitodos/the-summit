@@ -47,6 +47,43 @@ function jaMandado(g, enviados) {
   });
 }
 
+// ------------------------------------------------------------ escolher os assuntos
+
+// palavras soltas sem acento, para comparar (lista de config.json -> regex de palavra inteira; * = começo)
+const semAcento = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const regexDe = (lista) =>
+  new RegExp(`(^|[^a-z0-9])(${lista.map((w) => semAcento(w).replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*$/, '[a-z0-9]*')).join('|')})(?![a-z0-9])`);
+const RE_BOLSO = regexDe(CONFIG.palavrasBolso);
+const RE_SECAO_ECO = /\/(economia|mercados?|financas|minhas-financas|negocios|investimentos|money|agronegocio|carreira|impostos?|imposto-de-renda)\//i;
+const textoDe = (g) => g.itens.map((i) => `${i.titulo} ${i.resumo}`).join(' ');
+// é economia? palavra de economia no texto ou link da seção de economia/mercado do site
+const ehEconomia = (g) => RE_PAUTA.test(textoDe(g)) || g.itens.some((i) => RE_SECAO_ECO.test(i.link));
+const palavrasDe = (g) => new Set(normal(textoDe(g)).map((w) => w.slice(0, 6)));
+
+function escolher(grupos) {
+  const lista = grupos.filter(ehEconomia).slice(0, 40);
+  // 2ª passada: junta assuntos que os veículos deram com títulos diferentes (ex.: "ajuste fiscal" x "PEC")
+  for (let a = 0; a < lista.length; a++)
+    for (let b = lista.length - 1; b > a; b--) {
+      const pa = palavrasDe(lista[a]);
+      const pb = palavrasDe(lista[b]);
+      const comuns = [...pa].filter((w) => pb.has(w)).length;
+      if (comuns >= 6 && comuns / new Set([...pa, ...pb]).size >= 0.15) {
+        console.log(`Juntei: "${lista[a].titulo}" + "${lista[b].titulo}"`);
+        lista[a].itens.push(...lista[b].itens);
+        lista.splice(b, 1);
+      }
+    }
+  for (const g of lista) {
+    g.veiculos = [...new Set(g.itens.map((i) => i.veiculo))];
+    g.ultima = Math.max(...g.itens.map((i) => i.t));
+    g.bolso = RE_BOLSO.test(semAcento(g.itens.map((i) => i.titulo).join(' ')));
+    // peso: quantos veículos deram (o principal), quantos textos, mexe no bolso (bom para vídeo), frescor
+    g.peso = g.veiculos.length * 10 + g.itens.length * 2 + (g.bolso ? 6 : 0) + (g.ultima > agora.getTime() - 6 * 3600e3 ? 3 : 0);
+  }
+  return lista.sort((a, b) => b.peso - a.peso || b.ultima - a.ultima).slice(0, CONFIG.quantidade);
+}
+
 // ------------------------------------------------------------ em alta no Google (buscas do Brasil)
 
 async function emAltaGoogle() {
@@ -58,8 +95,9 @@ async function emAltaGoogle() {
       noticias: (b.match(/<ht:news_item_title>[\s\S]*?<\/ht:news_item_title>/gi) || []).map((n) => limpar(n)),
       link: limpar(campo(b, 'ht:news_item_url')),
     }));
-    // só o que for de economia (pelo termo ou pelas manchetes ligadas a ele)
-    return itens.filter((i) => RE_PAUTA.test(`${i.termo} ${i.noticias.join(' ')}`)).slice(0, 5);
+    // só o que for de economia/bolso (pelo termo ou pelas manchetes ligadas a ele)
+    const re = regexDe([...CONFIG.palavrasBolso, ...CONFIG.palavrasGoogle]);
+    return itens.filter((i) => re.test(semAcento(`${i.termo} ${i.noticias.join(' ')}`))).slice(0, 5);
   } catch (e) {
     console.log(`Google em alta indisponível (${e.message})`);
     return [];
@@ -88,7 +126,7 @@ function mensagemPrincipal(grupos, novos, merc, google) {
   grupos.forEach((g, k) => {
     const novo = novos.has(g) ? '🆕 ' : '';
     m.push(`<b>${k + 1}. ${foguinhos(g.veiculos.length)} ${novo}${esc(g.titulo)}</b>`);
-    m.push(`<i>${g.veiculos.length} ${g.veiculos.length === 1 ? 'veículo' : 'veículos'} · última às ${hora(g.ultima)}</i>`);
+    m.push(`<i>${g.veiculos.length} ${g.veiculos.length === 1 ? 'veículo' : 'veículos'}${g.bolso ? ' · 💰 mexe no bolso' : ''} · última às ${hora(g.ultima)}</i>`);
     const r = resumoDe(g);
     if (r) m.push(esc(r));
     m.push(`🎬 <i>${esc(abertura(g, k))}</i>`);
@@ -121,7 +159,7 @@ function mensagemPauta(g) {
 // arquivo para o Claude: as instruções vão dentro do próprio arquivo (não precisa criar projeto)
 function pedidoClaude(grupos, merc, google) {
   const t = [CONFIG.instrucoesClaude.join('\n'), '', `=== DADOS DE ${hoje} às ${hora(agora.getTime())} ===`, ''];
-  if (merc.linhas.length) t.push('MERCADO', ...merc.linhas.map((l) => '- ' + l.replace(/<[^>]+>/g, '')), '');
+  if (merc.linhas.length) t.push('MERCADO', ...merc.linhas.map((l) => '- ' + l.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')), '');
   grupos.slice(0, 6).forEach((g, k) => {
     t.push(`ASSUNTO ${k + 1} (${g.veiculos.length} veículos: ${g.veiculos.join(', ')})`, `Título: ${g.titulo}`);
     const vistos = new Set();
@@ -165,7 +203,7 @@ async function main() {
   const estado = lerEstado();
   const corte = agora.getTime() - 36 * 3600e3;
   const enviados = (estado.enviados || []).filter((e) => e.t >= corte);
-  const grupos = notic.grupos.slice(0, CONFIG.quantidade);
+  const grupos = escolher(notic.grupos);
   const novos = new Set(grupos.filter((g) => !jaMandado(g, enviados)));
 
   const msgs = [mensagemPrincipal(grupos, novos, merc, google)];
