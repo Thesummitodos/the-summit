@@ -1,0 +1,51 @@
+# Radar de economia para vídeos (robô do Telegram só do Henrique, separado da The Summit e da coluna).
+# Manda as notícias de economia mais quentes e comentadas 3 vezes por dia, perto das 9h, 13h e 18h de Brasília
+# (agendado uns minutos antes porque o GitHub costuma atrasar). Sem IA. Código em radar-economia/.
+# Rodar na hora: Actions → Radar de economia → Run workflow (também pelo app do GitHub no celular).
+# Secrets: RADAR_ECO_TELEGRAM_TOKEN (do @BotFather) e RADAR_ECO_CHAT_ID (o robô mostra o número na 1ª vez).
+# Mudar os horários: linha "cron" abaixo, em UTC (Brasília + 3 h). Ex.: 11 = 8h, 15 = 12h, 20 = 17h.
+name: Radar de economia
+
+on:
+  schedule:
+    - cron: '47 11,15,20 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: radar-economia
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            coluna
+            radar-economia
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lembrar o que já foi mandado
+        uses: actions/cache/restore@v4
+        with:
+          path: radar-economia/estado.json
+          key: radar-eco-${{ github.run_id }}
+          restore-keys: radar-eco-
+
+      - name: Buscar as notícias e mandar no Telegram
+        env:
+          RADAR_ECO_TELEGRAM_TOKEN: ${{ secrets.RADAR_ECO_TELEGRAM_TOKEN }}
+          RADAR_ECO_CHAT_ID: ${{ secrets.RADAR_ECO_CHAT_ID }}
+        run: node radar-economia/radar-eco.mjs
+
+      - name: Guardar o que foi mandado
+        if: always() && hashFiles('radar-economia/estado.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: radar-economia/estado.json
+          key: radar-eco-${{ github.run_id }}

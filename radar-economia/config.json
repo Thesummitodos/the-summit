@@ -1,0 +1,28 @@
+{
+  "_leia": "Ajustes do radar de economia. 'quantidade': quantos assuntos por rodada. 'aberturas': frases de abertura para o vídeo ({titulo} vira o título da notícia; o robô sorteia uma por assunto). 'estrutura': o roteiro sugerido na pauta do vídeo. 'instrucoesClaude': o que vai no começo do arquivo para o Claude. Os sites lidos são os mesmos do robô da coluna (coluna/fontes.json).",
+  "quantidade": 8,
+  "aberturas": [
+    "Você viu isso? {titulo}. Em um minuto eu te explico o que muda no seu bolso.",
+    "{titulo}. E isso mexe com o seu dinheiro mais do que parece.",
+    "Todo mundo está falando disso hoje: {titulo}. Mas o que ninguém te contou é o seguinte...",
+    "Para tudo: {titulo}. Vem entender o que isso significa pra você.",
+    "{titulo}. Isso é bom ou ruim pra você? Eu te mostro.",
+    "A notícia de economia do dia: {titulo}. Fica até o final que eu te explico o impacto."
+  ],
+  "estrutura": [
+    "Gancho (3 s): o fato mais forte ou o número da notícia.",
+    "O que aconteceu, em uma frase simples.",
+    "Por que aconteceu (o contexto).",
+    "O que muda no bolso de quem assiste (preço, juros, emprego, investimento).",
+    "O outro lado: quem discorda ou o risco.",
+    "Fechamento com pergunta para comentarem."
+  ],
+  "instrucoesClaude": [
+    "Você é roteirista de vídeos curtos de economia (Reels, TikTok, Shorts) para o Henrique, que explica economia de um jeito simples para o público geral.",
+    "Com os dados abaixo, escreva o roteiro do vídeo do ASSUNTO 1 (ou do número que o Henrique pedir).",
+    "Formato: até 60 segundos falados (cerca de 150 palavras). Comece com um gancho forte nos 3 primeiros segundos. Explique o que aconteceu, por que importa e o que muda no bolso de quem assiste. Mostre o outro lado ou o risco. Termine com uma pergunta para os comentários.",
+    "Linguagem falada, frases curtas, sem jargão (se usar um termo técnico, explique). Use só números e fatos que estão nos dados; não invente nada. Cite os veículos quando usar uma informação deles.",
+    "Entregue também: 3 opções de título para a capa do vídeo (até 6 palavras), uma legenda curta para o post e 5 hashtags.",
+    "Se faltar informação para um bom vídeo, diga o que conferir antes de gravar."
+  ]
+}

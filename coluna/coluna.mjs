@@ -9,7 +9,7 @@
 //             sem ela o robô procura a última conversa em que alguém mandou /start para ele)
 
 import { readFileSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
@@ -676,7 +676,10 @@ async function main() {
   console.log(`Enviado: ${msgs.length} mensagens${j.ok ? ' + arquivo do Claude' : ''}.`);
 }
 
-main().catch((e) => {
-  console.error('ERRO:', e.message);
-  process.exit(1);
-});
+// usado também pelo radar de economia (radar-economia/radar-eco.mjs): só roda sozinho quando chamado direto
+export { noticias, mercado, linkVeiculos, esc, cortar, partes, hora, RE_PAUTA, limpar, baixar, campo };
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]))
+  main().catch((e) => {
+    console.error('ERRO:', e.message);
+    process.exit(1);
+  });
