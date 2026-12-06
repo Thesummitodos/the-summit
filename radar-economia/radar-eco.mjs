@@ -61,7 +61,8 @@ const ehEconomia = (g) => RE_PAUTA.test(textoDe(g)) || g.itens.some((i) => RE_SE
 const palavrasDe = (g) => new Set(normal(textoDe(g)).map((w) => w.slice(0, 6)));
 
 function escolher(grupos) {
-  const lista = grupos.filter(ehEconomia).slice(0, 40);
+  // coluna de opinião não é notícia quente: fica de fora
+  const lista = grupos.filter((g) => ehEconomia(g) && !/^(opini[ãa]o|coluna|editorial|artigo)\b/i.test(g.titulo)).slice(0, 40);
   // 2ª passada: junta assuntos que os veículos deram com títulos diferentes (ex.: "ajuste fiscal" x "PEC")
   for (let a = 0; a < lista.length; a++)
     for (let b = lista.length - 1; b > a; b--) {
