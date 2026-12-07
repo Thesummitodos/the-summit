@@ -1,7 +1,7 @@
 // Radar de economia para vídeos (robô do Telegram só do Henrique, separado da The Summit e da coluna).
 // Algumas vezes por dia manda as notícias de economia mais quentes e comentadas, para virar vídeo:
 //   1. mensagem com dólar e Ibovespa, os assuntos mais repercutidos (quantos veículos deram, resumo,
-//      links e uma ideia de abertura para o vídeo) e o que está em alta nas buscas do Google;
+//      links e uma ideia de abertura para o vídeo), o mais comentado no Reddit e o que está em alta no Google;
 //   2. a pauta do vídeo do assunto nº 1 (como cada veículo deu a notícia);
 //   3. um arquivo para o Claude escrever o roteiro do vídeo (sem custo extra: usa a sua assinatura).
 // Não usa IA. Lê os mesmos sites do robô da coluna (coluna/fontes.json). Roda no GitHub Actions
@@ -9,7 +9,8 @@
 //
 // Uso local:  node radar-economia/radar-eco.mjs --seco     (mostra na tela, não envia)
 // Variáveis:  RADAR_ECO_TELEGRAM_TOKEN (obrigatória para enviar), RADAR_ECO_CHAT_ID (opcional: sem ela o
-//             robô procura a última conversa em que alguém mandou /start para ele)
+//             robô procura a última conversa em que alguém mandou /start para ele),
+//             REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET (opcionais: sem elas o Reddit fica de fora)
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -60,7 +61,13 @@ const textoDe = (g) => g.itens.map((i) => `${i.titulo} ${i.resumo}`).join(' ');
 const ehEconomia = (g) => RE_PAUTA.test(textoDe(g)) || g.itens.some((i) => RE_SECAO_ECO.test(i.link));
 const palavrasDe = (g) => new Set(normal(textoDe(g)).map((w) => w.slice(0, 6)));
 
+const ehPreferido = (v) => CONFIG.preferidos.some((p) => semAcento(v) === semAcento(p));
+const RE_BLOQUEADO = new RegExp(`^(${CONFIG.bloqueados.map((b) => semAcento(b).replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('|')})$`);
+
 function escolher(grupos) {
+  // veículo bloqueado (ex.: UOL) some de vez, até quando vem pelo Google Notícias
+  for (const g of grupos) g.itens = g.itens.filter((i) => !RE_BLOQUEADO.test(semAcento(i.veiculo || '')) && !/(^|\.)uol\.com\.br\//.test((i.link || '').replace(/^https?:\/\//, '')));
+  grupos = grupos.filter((g) => g.itens.length);
   // coluna de opinião não é notícia quente: fica de fora
   const lista = grupos.filter((g) => ehEconomia(g) && !/^(opini[ãa]o|coluna|editorial|artigo)\b/i.test(g.titulo)).slice(0, 40);
   // 2ª passada: junta assuntos que os veículos deram com títulos diferentes (ex.: "ajuste fiscal" x "PEC")
@@ -76,11 +83,14 @@ function escolher(grupos) {
       }
     }
   for (const g of lista) {
+    // seus veículos preferidos primeiro (link e pauta)
+    g.itens.sort((a, b) => ehPreferido(b.veiculo) - ehPreferido(a.veiculo));
     g.veiculos = [...new Set(g.itens.map((i) => i.veiculo))];
+    g.preferidos = g.veiculos.filter(ehPreferido).length;
     g.ultima = Math.max(...g.itens.map((i) => i.t));
     g.bolso = RE_BOLSO.test(semAcento(g.itens.map((i) => i.titulo).join(' ')));
     // peso: quantos veículos deram (o principal), quantos textos, mexe no bolso (bom para vídeo), frescor
-    g.peso = g.veiculos.length * 10 + g.itens.length * 2 + (g.bolso ? 6 : 0) + (g.ultima > agora.getTime() - 6 * 3600e3 ? 3 : 0);
+    g.peso = g.veiculos.length * 10 + g.itens.length * 2 + (g.bolso ? 6 : 0) + g.preferidos * 8 + (g.ultima > agora.getTime() - 6 * 3600e3 ? 3 : 0);
   }
   return lista.sort((a, b) => b.peso - a.peso || b.ultima - a.ultima).slice(0, CONFIG.quantidade);
 }
@@ -105,6 +115,53 @@ async function emAltaGoogle() {
   }
 }
 
+// ------------------------------------------------------------ mais comentado no Reddit (comunidades brasileiras)
+// O Reddit não deixa ler sem login: precisa de um app "script" (de graça) em reddit.com/prefs/apps.
+
+const UA_REDDIT = 'linux:radar-economia:v1.0';
+async function maisComentadoReddit() {
+  const id = process.env.REDDIT_CLIENT_ID;
+  const segredo = process.env.REDDIT_CLIENT_SECRET;
+  if (!id || !segredo) {
+    console.log('Reddit de fora: faltam os secrets REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET.');
+    return [];
+  }
+  try {
+    const rt = await fetch('https://www.reddit.com/api/v1/access_token', {
+      method: 'POST',
+      headers: { authorization: 'Basic ' + Buffer.from(`${id}:${segredo}`).toString('base64'), 'user-agent': UA_REDDIT, 'content-type': 'application/x-www-form-urlencoded' },
+      body: 'grant_type=client_credentials',
+      signal: AbortSignal.timeout(20000),
+    });
+    const tk = (await rt.json()).access_token;
+    if (!tk) throw new Error(`login recusado (HTTP ${rt.status})`);
+    const ehEco = (t) => RE_PAUTA.test(t.toLowerCase()) || RE_BOLSO.test(semAcento(t));
+    const posts = [];
+    for (const com of CONFIG.reddit.comunidades) {
+      try {
+        const r = await fetch(`https://oauth.reddit.com/r/${com.nome}/top?t=day&limit=50&raw_json=1`, {
+          headers: { authorization: `Bearer ${tk}`, 'user-agent': UA_REDDIT },
+          signal: AbortSignal.timeout(20000),
+        });
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        for (const { data: d } of (await r.json()).data.children) {
+          if (d.stickied || d.over_18) continue;
+          const texto = `${d.title} ${(d.selftext || '').slice(0, 500)}`;
+          if (!com.todasEconomia && !ehEco(texto)) continue;
+          posts.push({ titulo: d.title, comunidade: com.nome, comentarios: d.num_comments, votos: d.score, link: `https://www.reddit.com${d.permalink}` });
+        }
+      } catch (e) {
+        console.log(`Reddit r/${com.nome} indisponível (${e.message})`);
+      }
+    }
+    console.log(`Reddit: ${posts.length} posts de economia.`);
+    return posts.sort((a, b) => b.comentarios - a.comentarios).slice(0, CONFIG.reddit.mostrar);
+  } catch (e) {
+    console.log(`Reddit indisponível (${e.message})`);
+    return [];
+  }
+}
+
 // ------------------------------------------------------------ mensagens
 
 const foguinhos = (n) => (n >= 6 ? '🔥🔥🔥' : n >= 4 ? '🔥🔥' : n >= 2 ? '🔥' : '•');
@@ -119,7 +176,7 @@ const resumoDe = (g) => {
   return r ? cortar(r, 260) : '';
 };
 
-function mensagemPrincipal(grupos, novos, merc, google) {
+function mensagemPrincipal(grupos, novos, merc, google, reddit) {
   const m = [`🔥 <b>Radar de Economia · ${hora(agora.getTime())}</b>`, `<i>${diaBR}. As notícias de economia mais quentes para os seus vídeos.</i>`, ''];
   const cot = merc.linhas.filter((l) => /Dólar|Ibovespa|Petróleo/.test(l));
   if (cot.length) m.push(...cot, '');
@@ -133,6 +190,11 @@ function mensagemPrincipal(grupos, novos, merc, google) {
     m.push(`🎬 <i>${esc(abertura(g, k))}</i>`);
     m.push(linkVeiculos(g, 5), '');
   });
+  if (reddit.length) {
+    m.push('💬 <b>Mais comentado no Reddit (economia)</b>');
+    for (const p of reddit) m.push(`• <a href="${esc(p.link)}">${esc(cortar(p.titulo, 120))}</a> <i>(r/${esc(p.comunidade)} · ${p.comentarios} comentários)</i>`);
+    m.push('');
+  }
   if (google.length) {
     m.push('🔎 <b>Em alta nas buscas do Google agora</b>');
     for (const i of google)
@@ -158,7 +220,7 @@ function mensagemPauta(g) {
 }
 
 // arquivo para o Claude: as instruções vão dentro do próprio arquivo (não precisa criar projeto)
-function pedidoClaude(grupos, merc, google) {
+function pedidoClaude(grupos, merc, google, reddit) {
   const t = [CONFIG.instrucoesClaude.join('\n'), '', `=== DADOS DE ${hoje} às ${hora(agora.getTime())} ===`, ''];
   if (merc.linhas.length) t.push('MERCADO', ...merc.linhas.map((l) => '- ' + l.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')), '');
   grupos.slice(0, 6).forEach((g, k) => {
@@ -171,6 +233,7 @@ function pedidoClaude(grupos, merc, google) {
     }
     t.push('');
   });
+  if (reddit.length) t.push('MAIS COMENTADO NO REDDIT (o que o público está discutindo)', ...reddit.map((p) => `- r/${p.comunidade} (${p.comentarios} comentários, ${p.votos} votos): ${p.titulo} | ${p.link}`), '');
   if (google.length) t.push('EM ALTA NO GOOGLE', ...google.map((i) => `- ${i.termo} (${i.buscas || '?'} buscas): ${i.noticias.join(' / ')}`), '');
   return t.join('\n');
 }
@@ -200,16 +263,16 @@ async function descobrirConversa() {
 // ------------------------------------------------------------ principal
 
 async function main() {
-  const [notic, merc, google] = await Promise.all([noticias(), mercado(), emAltaGoogle()]);
+  const [notic, merc, google, reddit] = await Promise.all([noticias(), mercado(), emAltaGoogle(), maisComentadoReddit()]);
   const estado = lerEstado();
   const corte = agora.getTime() - 36 * 3600e3;
   const enviados = (estado.enviados || []).filter((e) => e.t >= corte);
   const grupos = escolher(notic.grupos);
   const novos = new Set(grupos.filter((g) => !jaMandado(g, enviados)));
 
-  const msgs = [mensagemPrincipal(grupos, novos, merc, google)];
+  const msgs = [mensagemPrincipal(grupos, novos, merc, google, reddit)];
   if (grupos[0]) msgs.push(mensagemPauta(grupos[0]));
-  const pedido = pedidoClaude(grupos, merc, google);
+  const pedido = pedidoClaude(grupos, merc, google, reddit);
 
   if (SECO) {
     console.log('\n' + msgs.join('\n\n────────────────────\n\n'));

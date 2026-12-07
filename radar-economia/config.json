@@ -1,6 +1,35 @@
 {
-  "_leia": "Ajustes do radar de economia. 'quantidade': quantos assuntos por rodada. 'aberturas': frases de abertura para o vídeo ({titulo} vira o título da notícia; o robô sorteia uma por assunto). 'estrutura': o roteiro sugerido na pauta do vídeo. 'instrucoesClaude': o que vai no começo do arquivo para o Claude. Os sites lidos são os mesmos do robô da coluna (coluna/fontes.json). 'palavrasBolso': assuntos que mexem no bolso (sobem na lista e ganham 💰). 'palavrasGoogle': o que conta como economia nas buscas em alta do Google.",
+  "_leia": "Ajustes do radar de economia. 'quantidade': quantos assuntos por rodada. 'aberturas': frases de abertura para o vídeo ({titulo} vira o título da notícia; o robô sorteia uma por assunto). 'estrutura': o roteiro sugerido na pauta do vídeo. 'instrucoesClaude': o que vai no começo do arquivo para o Claude. Os sites lidos são os mesmos do robô da coluna (coluna/fontes.json). 'palavrasBolso': assuntos que mexem no bolso (sobem na lista e ganham 💰). 'palavrasGoogle': o que conta como economia nas buscas em alta do Google. 'preferidos': veículos que você mais gosta (assunto que eles deram sobe na lista e o link deles vem primeiro). 'bloqueados': veículos que nunca entram (nem pelo Google Notícias). 'reddit': comunidades lidas (todasEconomia: true = tudo de lá conta; false = só o que tiver palavra de economia) e quantos posts mostrar; precisa dos secrets REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET (ver LEIA-ME).",
   "quantidade": 8,
+  "preferidos": [
+    "Poder360",
+    "InfoMoney"
+  ],
+  "bloqueados": [
+    "UOL",
+    "UOL Economia"
+  ],
+  "reddit": {
+    "mostrar": 5,
+    "comunidades": [
+      {
+        "nome": "investimentos",
+        "todasEconomia": true
+      },
+      {
+        "nome": "farialimabets",
+        "todasEconomia": true
+      },
+      {
+        "nome": "brasil",
+        "todasEconomia": false
+      },
+      {
+        "nome": "conversas",
+        "todasEconomia": false
+      }
+    ]
+  },
   "palavrasBolso": [
     "dólar",
     "selic",
