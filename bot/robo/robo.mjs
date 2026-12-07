@@ -142,12 +142,17 @@ async function salvarNuvem() {
   base = JSON.parse(JSON.stringify(remoto));
 }
 
-// número e data da próxima edição: a edição sai na manhã seguinte e leva a data de amanhã
+// número e data da próxima edição: feita à noite, sai na manhã seguinte e leva a data de amanhã; feita de
+// madrugada ou de manhã (antes do meio-dia), é a edição de HOJE e cobre as notícias de ontem (Nº 13, 27/11)
 function proximaEdicao() {
   const arq = join(SAIDA, 'numero.json');
   const n = existsSync(arq) ? JSON.parse(readFileSync(arq, 'utf8')) : { ultimo: 7, data: '17/11/2026' };
   const agora = new Date();
-  const hojeYmd = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(agora);
+  const horaBr = +agora.toLocaleString('en-US', { timeZone: FUSO, hour: 'numeric', hour12: false }) % 24;
+  const madrugada = horaBr < 12;
+  const calendario = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(agora);
+  // "hoje" = o dia coberto pela edição (o das notícias)
+  const hojeYmd = madrugada ? new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date(Date.parse(`${calendario}T12:00:00-03:00`) - 24 * 3600e3)) : calendario;
   const am = new Date(Date.parse(`${hojeYmd}T12:00:00-03:00`) + 24 * 3600e3);
   const data = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO }).format(am);
   const hoje = new Date(Date.parse(`${hojeYmd}T12:00:00-03:00`));
@@ -1117,6 +1122,9 @@ async function testeSeco() {
 async function umaAtualizacao() {
   const u = JSON.parse(process.env.UPDATE || '{}');
   const chat = String(u.message?.chat?.id ?? u.callback_query?.message?.chat?.id ?? CHATS[0]);
+  // pedido feito fora do Telegram (ex.: pelo Claude, via Actions) sem conversa: usa a conversa padrão do robô
+  if (u.callback_query && !u.callback_query.message) u.callback_query.message = { chat: { id: chat } };
+  if (u.message && !u.message.chat) u.message.chat = { id: chat };
   await carregarNuvem();
   try {
     if (u.interno === 'fotos-ia') await fotosIA(u);
