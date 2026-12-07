@@ -8,6 +8,10 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 ## Estado atual (atualizado em 30/11/2026)
 
+### Radar de economia para vídeos (06/12; robô só do Henrique, separado da revista e da coluna)
+- Código em `radar-economia/` e workflow `radar-economia.yml` (3x por dia, ~9h, 13h, 18h). Notícias de economia mais quentes (🔥 veículos, 🆕, 💰 bolso), Reddit (opcional) e Google em alta, pauta do vídeo nº 1 e arquivo para o Claude escrever o roteiro. Reusa `coluna/coluna.mjs` (exporta as funções). **Falta ligar** (Pendências 00).
+- Resumo completo do projeto inteiro em `docs/PROJETO-THE-SUMMIT-COMPLETO.md` (07/12).
+
 ### Robô da coluna de economia do Henrique (NOVO, 25/11; separado da The Summit)
 - O Henrique tem uma coluna de economia num jornal (não é a The Summit). Robô próprio no Telegram, código em `coluna/` (`coluna.mjs`, `fontes.json`, `LEIA-ME.md`) e workflow `.github/workflows/coluna.yml` **já na main**. Sem IA, sem custo.
 - Todo dia às 18h (cron 20h50 UTC) manda 3 mensagens: (1) mercado (dólar, euro, Ibovespa, S&P 500, Brent, Selic, IPCA 12m, Focus com seta semanal) + sugestão de pauta (assunto com mais veículos, como cada jornal abordou, 2 outras opções, ganchos do dia); (2) 12 notícias de economia mais repercutidas em 24h com links; (3) agenda de 7 dias (Copom, Focus, IBGE, comissões de economia da Câmara/Senado).
