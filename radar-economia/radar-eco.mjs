@@ -216,7 +216,11 @@ async function main() {
     console.log(`\n────────────────────\nARQUIVO PARA O CLAUDE (${pedido.length} caracteres):\n\n${pedido.slice(0, 3000)}`);
     return;
   }
-  if (!TOKEN) throw new Error('Falta o secret RADAR_ECO_TELEGRAM_TOKEN.');
+  if (!TOKEN) {
+    // robô ainda não ligado: só avisa, sem marcar a rodada como falha (evita o e-mail de erro do GitHub)
+    console.log('::warning::Robô do radar de economia ainda não ligado: falta o secret RADAR_ECO_TELEGRAM_TOKEN (ver radar-economia/LEIA-ME.md). Nada foi enviado.');
+    return;
+  }
   if (!CHAT) {
     CHAT = await descobrirConversa();
     msgs[0] += `\n\n<i>Primeira vez: salve no GitHub o secret RADAR_ECO_CHAT_ID = ${esc(CHAT)}</i>`;
