@@ -45,7 +45,9 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({ ref: 'main', inputs: { video: String(video), repetir: 'true' } }),
     });
     if (r.ok) return responder(video ? '⏳ Pedido feito! As notícias chegam em ~1 minuto e o vídeo em ~4.' : '⏳ Pedido feito! As notícias chegam em ~1 minuto.');
-    return responder(`❌ Não consegui chamar o GitHub (erro ${r.status}). Tente de novo daqui a pouco ou use Actions → Minuto The Summit → Run workflow.`);
+    const motivo = ((await r.json().catch(() => ({}))).message || '').slice(0, 200);
+    const dica = r.status === 401 ? 'A chave GITHUB_TOKEN_ROBO da Cloudflare venceu ou foi apagada: gere outra.' : r.status === 403 || r.status === 404 ? 'A chave GITHUB_TOKEN_ROBO da Cloudflare não tem permissão de Actions neste repositório.' : 'Tente de novo daqui a pouco.';
+    return responder(`❌ Não consegui chamar o GitHub (erro ${r.status}${motivo ? `: ${motivo}` : ''}). ${dica}\nEnquanto isso: GitHub → Actions → Minuto The Summit → Run workflow.`);
   }
   return responder(TEXTO_MENU);
 }
