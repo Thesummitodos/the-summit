@@ -10,7 +10,7 @@
 // Para disparar o GitHub usa o GITHUB_TOKEN_ROBO que já existe no Cloudflare (o mesmo do robô da revista).
 
 const REPO = 'Thesummitodos/the-summit';
-const SEGREDO_SHA = '__SEGREDO_SHA__';
+const SEGREDO_SHA = '1079f9b700b7574611fc5b8ea96586bf7d66f63912d07b31aa91accea7cfa326';
 const CHAT_SHA = 'ad1a3aa31bb28f8ebe4270e4faf23f5a2e23ce651432c3b4a4fada35830fb71f';
 const MENU = {
   inline_keyboard: [
