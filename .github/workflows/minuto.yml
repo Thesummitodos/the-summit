@@ -12,6 +12,15 @@ on:
   schedule:
     - cron: '7 9 * * *'
   workflow_dispatch:
+    inputs:
+      video:
+        description: 'Gerar o vídeo (mais 3 minutos)'
+        type: boolean
+        default: true
+      repetir:
+        description: 'Pode repetir notícia que já foi mandada'
+        type: boolean
+        default: true
 
 concurrency:
   group: minuto
@@ -74,6 +83,9 @@ jobs:
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
           PIPER_VOZ: /home/runner/piper-vozes/pt_BR-faber-medium.onnx
+          # pedido pelo menu ou pelo botão Run workflow; no horário automático: com vídeo e sem repetir
+          MINUTO_VIDEO: ${{ github.event_name == 'workflow_dispatch' && inputs.video == false && 'false' || 'true' }}
+          MINUTO_REPETIR: ${{ github.event_name == 'workflow_dispatch' && inputs.repetir && 'true' || 'false' }}
         run: node minuto/minuto.mjs
 
       - name: Guardar o que foi mandado

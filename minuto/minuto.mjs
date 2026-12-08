@@ -29,7 +29,9 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const CONFIG = JSON.parse(readFileSync(join(AQUI, 'config.json'), 'utf8'));
 const ARQ_ESTADO = join(AQUI, 'estado.json'); // notícias já mandadas (cache do GitHub Actions)
 const SECO = process.argv.includes('--seco');
-const COM_VIDEO = !SECO || process.argv.includes('--video'); // no teste local, o vídeo só com --video
+const COM_VIDEO = (!SECO || process.argv.includes('--video')) && process.env.MINUTO_VIDEO !== 'false'; // no teste local, só com --video
+// pedido pelo menu (a qualquer hora): pode repetir notícia que já foi no automático
+const REPETIR = process.env.MINUTO_REPETIR === 'true';
 const TOKEN = process.env.MINUTO_TELEGRAM_TOKEN || '';
 let CHAT = process.env.MINUTO_CHAT_ID || '';
 const FUSO = 'America/Sao_Paulo';
@@ -126,7 +128,7 @@ function escolher(grupos, enviados) {
     if (RE_MACRO.test(tits) && !PUBLICOS.some((p) => p.re.test(tits))) continue;
     // outro país: só se falar do Brasil no título
     if (RE_EXTERIOR.test(g.titulo) && !RE_BRASIL.test(tits)) continue;
-    if (jaMandado(g, enviados)) continue;
+    if (!REPETIR && jaMandado(g, enviados)) continue;
     g.itens.sort((x, y) => ehPreferido(y.veiculo) - ehPreferido(x.veiculo));
     g.veiculos = [...new Set(g.itens.map((i) => i.veiculo))];
     const viral = g.itens.some((i) => i.viral);
@@ -374,7 +376,8 @@ async function main() {
   if (!CHAT) {
     CHAT = await descobrirConversa();
     if (!CHAT) {
-      console.log('::warning::Ninguém falou com o robô ainda: abra o Minuto The Summit no Telegram, toque em Iniciar e rode de novo.');
+      const eu = await telegram('getMe', {}).catch(() => ({}));
+      console.log(`::warning::Ninguém falou com o robô @${eu.username || '?'} ainda: abra esse robô no Telegram, toque em Iniciar e rode de novo.`);
       return;
     }
   }
