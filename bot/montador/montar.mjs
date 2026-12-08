@@ -26,6 +26,46 @@ const arqFotos = args.includes('--fotos') ? resolve(args[args.indexOf('--fotos')
 const FOTOS = existsSync(arqFotos) ? JSON.parse(readFileSync(arqFotos, 'utf8')) : {};
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
 
+// ---------- molde novo (08/12/2026): Bodoni nos títulos, fotos em duas cores, página "O dia em 4 linhas",
+// coluna resumida em uma página com QR para o texto completo no site
+// fotos em vermelho e preto (duotono). DUOTONO=nao no ambiente volta às fotos coloridas
+const DUOTONO = process.env.DUOTONO !== 'nao';
+// coluna em uma página só (o texto completo vai para o site). COLUNA_COMPLETA=sim no ambiente, ou
+// "completa: sim" no bloco da coluna, mantém a coluna inteira na revista
+const COLUNA_COMPLETA = process.env.COLUNA_COMPLETA === 'sim';
+const LIMITE_COLUNA = 2600; // letras da coluna resumida (diminui sozinho se passar de uma página)
+const RETRATO = new Map(); // coluna -> retrato do colunista (foto do cabeçalho da coluna resumida)
+// mesmo endereço que o botão 🌐 cria no site (bot/robo/publicar.mjs, slugify + "coluna-")
+const slugSite = (s, max = 60) => {
+  let slug = String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (slug.length > max) slug = slug.slice(0, max).replace(/-[^-]*$/, '');
+  return slug || 'materia';
+};
+const urlColuna = (m) => {
+  const base = slugSite(m.titulo);
+  return `https://thesummitbrasil.com.br/materia/${base.startsWith('coluna') ? base : 'coluna-' + base}`;
+};
+const resumida = (m) => /coluna/i.test(m.secao || '') && !COLUNA_COMPLETA && !/^sim$/i.test(m.completa || '');
+// primeiros parágrafos da coluna até o limite de letras; nunca termina num intertítulo solto
+function resumirColuna(corpo, limite, linhaFina = '') {
+  const so = (x) => x.replace(/[*_]/g, '').toLowerCase().replace(/[^\p{L}\d]/gu, '');
+  let blocos = corpo.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  // 1º parágrafo igual à linha fina (o colunista costuma abrir com o subtítulo em itálico): sai
+  if (blocos.length > 1 && linhaFina && so(blocos[0]).slice(0, 50) === so(linhaFina).slice(0, 50)) blocos = blocos.slice(1);
+  // frase curta solta, sem ponto final ("Primeiro, o cenário de fora"): vira intertítulo
+  blocos = blocos.map((b, k) => (k > 0 && !/\n/.test(b) && b.length < 70 && !/[.!?:;,”"]$/.test(b) && !/^(##|:::|-\s|\d+\.\s)/.test(b) ? `## ${b}` : b));
+  const out = [];
+  let total = 0;
+  for (const b of blocos) {
+    if (out.length && total + b.length > limite) break;
+    out.push(b);
+    total += b.length;
+  }
+  const solto = (b) => /^##/.test(b) || (b.length < 70 && !/[.!?:”"]$/.test(b));
+  while (out.length > 1 && solto(out.at(-1))) out.pop();
+  return { texto: out.join('\n\n'), cortou: out.length < blocos.length };
+}
+
 // ------------------------------------------------------------ leitura do texto
 
 // códigos de acento que às vezes vêm dos sites (ex.: "&eacute;") viram a letra certa
@@ -103,7 +143,7 @@ function quadro(titulo, linhas) {
     } else buf.push(l);
   }
   flush();
-  return `<aside class="quadro"><h4>${esc(titulo.toUpperCase())}</h4>${html.join('')}</aside>`;
+  return `<aside class="quadro"><h4>${esc(titulo)}</h4>${html.join('')}</aside>`;
 }
 
 // corpo da matéria: parágrafos, intertítulos (negrito no começo do parágrafo), perguntas e quadros
@@ -220,10 +260,12 @@ function escolherLayouts(materias, semente) {
     // sem foto certa = matéria sem foto (nunca o aviso "Foto a enviar" nem foto errada)
     if (!d) return { tipo: 'sem', d: null };
     const deitada = d.h / d.w <= 1.05;
+    // matéria curta (pouco texto): só foto no alto. Foto no meio ou no pé fica mais alta que as colunas e
+    // escapa da folha (o Chrome então encolhe a revista inteira; aconteceu com o gráfico do petróleo, 08/12)
+    const curta = (m.corpo || '').length < 1500;
     // foto deitada pode atravessar a página; foto em pé fica numa coluna ou no meio
-    const opcoes = (deitada ? ['largura', 'se', 'sd', 'ie', 'id', 'mt', 'mm', 'mb'] : ['se', 'sd', 'ie', 'id', 'mt', 'mm', 'mb']).filter(
-      (t) => t !== anterior,
-    );
+    const todas = curta ? (deitada ? ['largura', 'se', 'sd'] : ['se', 'sd']) : deitada ? ['largura', 'se', 'sd', 'ie', 'id', 'mt', 'mm', 'mb'] : ['se', 'sd', 'ie', 'id', 'mt', 'mm', 'mb'];
+    const opcoes = todas.filter((t) => t !== anterior);
     const tipo = opcoes[Math.floor(rnd() * opcoes.length)];
     anterior = tipo;
     return { tipo, tipoOriginal: tipo, d };
@@ -404,7 +446,7 @@ function numeroDestaque(m, larg, h) {
     if (!v || !r) continue;
     const s = Math.min(54, Math.floor(larg / (v.length * 0.6)), Math.floor((h - 50) / 1.1));
     if (s < 26) continue;
-    return `<span class="n-val" style="font-size:${s}pt">${esc(v)}</span><span class="n-rot">${esc(r.toUpperCase())}</span>`;
+    return `<span class="n-val" style="font-size:${s}pt">${esc(v)}</span><span class="n-rot">${esc(r)}</span>`;
   }
   return '';
 }
@@ -445,7 +487,7 @@ function arteFim(m, i, alt) {
     // sem frase que sirva: a linha fina (que não está no texto) vira arte de "Contexto"
     const lf = semMd(m.linha_fina || '').trim();
     const lfCabe = !fr && H >= 90 && lf.length >= 40 && !repeteAbertura(m, lf) ? letraQueCabe(lf, larg, H - 50, 30, 17, true) : null;
-    if (lfCabe) return `<aside class="arte-fim" style="height:${H}pt"><div class="arte arte-linha" style="flex:1"><span class="a-rot">CONTEXTO</span><span class="a-txt" style="font-size:${lfCabe.s}pt">${esc(lf)}</span></div></aside>`;
+    if (lfCabe) return `<aside class="arte-fim" style="height:${H}pt"><div class="arte arte-linha" style="flex:1"><span class="a-rot">Contexto</span><span class="a-txt" style="font-size:${lfCabe.s}pt">${esc(lf)}</span></div></aside>`;
     if (!fr && curta) fr = frasesReserva(m).find((s) => letraQueCabe(s, larg - 40, H - 44, 30));
     if (!fr || H < 70) return fimVazio(H);
     const f = letraQueCabe(fr, larg - 40, H - 44, 30);
@@ -465,7 +507,7 @@ function arteFim(m, i, alt) {
     const parte = Math.floor((livreTxt * (p.tipo === 'linha' ? 1.2 : 1)) / (pecas.length + (usaLinha && pecas.length > 1 ? 0.2 : 0)));
     if (p.tipo === 'linha') {
       const f = letraQueCabe(p.t, larg, parte - 50, max, 17, true);
-      return f ? `<div class="arte arte-linha" style="flex:1.2"><span class="a-rot">EM UMA LINHA</span><span class="a-txt" style="font-size:${f.s}pt">${esc(p.t)}</span></div>` : '';
+      return f ? `<div class="arte arte-linha" style="flex:1.2"><span class="a-rot">Na prática</span><span class="a-txt" style="font-size:${f.s}pt">${esc(p.t)}</span></div>` : '';
     }
     const f = letraQueCabe(p.t, larg - 40, parte - 36, max);
     return f ? `<div class="arte arte-frase" style="flex:1"><span class="a-aspas">“</span><span class="a-txt" style="font-size:${f.s}pt">${esc(p.t)}</span></div>` : '';
@@ -523,16 +565,18 @@ const LINKS = (() => {
   return { instagram: pega('instagram') || 'https://www.instagram.com/thesummitodos/', newsletter: pega('newsletter') || 'https://thesummitbrasil.com.br/#newsletter', site: 'https://thesummitbrasil.com.br' };
 })();
 const QR = {}; // link -> SVG (preenchido no começo da montagem)
-async function prepararQR() {
-  for (const l of Object.values(LINKS).filter(Boolean))
+async function prepararQR(extras = []) {
+  for (const l of [...Object.values(LINKS), ...extras].filter(Boolean))
     QR[l] = await QRCode.toString(l, { type: 'svg', margin: 1, color: { dark: '#1A1714', light: '#F2EEE7' } });
 }
+// QR de um link qualquer (o da coluna é feito na hora: cada coluna tem o seu endereço)
+const qrLink = (link, tam) => (QR[link] ? qr(link, tam) : '');
 const qr = (link, tam) => (QR[link] ? `<span class="qr" style="width:${tam}pt;height:${tam}pt">${QR[link]}</span>` : '');
 const FAIXAS = [
-  { t: 'Siga o The Summit no Instagram', curto: 'Siga @thesummitodos', s: '@THESUMMITODOS · NOTÍCIAS E REELS AO LONGO DO DIA', link: LINKS.instagram },
-  { t: 'Todas as matérias em thesummitbrasil.com.br', curto: 'thesummitbrasil.com.br', s: 'LEIA, PESQUISE E COMPARTILHE', link: LINKS.site },
-  { t: 'Receba o The Summit no seu e-mail', curto: 'Assine a newsletter', s: 'NEWSLETTER DO THE SUMMIT', link: LINKS.newsletter },
-  { t: 'Gostou? Mande esta edição para um amigo.', curto: 'Compartilhe a edição', s: 'THE SUMMIT · POLÍTICA, ECONOMIA, RELIGIÃO E DIREITO', link: LINKS.site },
+  { t: 'Siga o The Summit no Instagram', curto: 'Siga @thesummitodos', s: '@thesummitodos · notícias e reels ao longo do dia', link: LINKS.instagram },
+  { t: 'Todas as matérias em thesummitbrasil.com.br', curto: 'thesummitbrasil.com.br', s: 'Leia, pesquise e compartilhe', link: LINKS.site },
+  { t: 'Receba o The Summit no seu e-mail', curto: 'Assine a newsletter', s: 'Newsletter do The Summit', link: LINKS.newsletter },
+  { t: 'Gostou? Mande esta edição para um amigo', curto: 'Compartilhe a edição', s: 'The Summit · política, economia, religião e direito', link: LINKS.site },
 ];
 function faixaCasa(alt, k = 0) {
   if (!alt || alt < 40) return '';
@@ -562,15 +606,15 @@ function blocoCasa(h) {
   const grande = h >= 330;
   const tam = Math.max(46, Math.min(grande ? 120 : 84, Math.floor((h - 120) / 1.4)));
   const canais = [
-    { link: LINKS.instagram, r: 'INSTAGRAM @THESUMMITODOS' },
-    { link: LINKS.site, r: 'THESUMMITBRASIL.COM.BR' },
-    { link: LINKS.newsletter, r: 'NEWSLETTER' },
+    { link: LINKS.instagram, r: 'Instagram @thesummitodos' },
+    { link: LINKS.site, r: 'thesummitbrasil.com.br' },
+    { link: LINKS.newsletter, r: 'Newsletter' },
   ].filter((c) => QR[c.link]);
   return `<aside class="casa bloco${grande ? ' grande' : ''}" style="height:${h}pt">
-    <span class="c-marca">THE SUMMIT</span>
+    <span class="c-marca">The Summit</span>
     <span class="c-lema">Política, economia, religião e direito, temas juntos e misturados.</span>
     ${h >= 230 ? `<span class="c-qrs">${canais.map((c) => `<span class="c-qr">${qr(c.link, tam)}<span class="c-s">${c.r}</span></span>`).join('')}</span>` : ''}
-    ${h >= 200 ? '<span class="c-s">SALVE E COMPARTILHE · ATÉ A PRÓXIMA EDIÇÃO</span>' : ''}
+    ${h >= 200 ? '<span class="c-s">Salve e compartilhe · até a próxima edição</span>' : ''}
   </aside>`;
 }
 
@@ -618,7 +662,9 @@ function paginaMateria(m, i, estado) {
   const numeros = (m.numeros || []).slice(0, 4);
   const lay = estado.layouts[i];
   const aj = estado.ajustes[i] || {};
-  const comExtra = aj.ex?.marca && aj.ex.h > 0 ? inserirMarca(m.corpo || '', aj.ex.marca, M3) : m.corpo || '';
+  const curta = ehColuna && resumida(m);
+  const corpoBase = curta ? m.corpoResumo ?? m.corpo ?? '' : m.corpo || '';
+  const comExtra = aj.ex?.marca && aj.ex.h > 0 ? inserirMarca(corpoBase, aj.ex.marca, M3) : corpoBase;
   if (aj.ex) aj.ex.achou = comExtra.includes(M3);
   let texto = inserirMarca(inserirMarca(comExtra, aj.m1, M1), aj.m2, M2);
   const blocos = corpoHTML(texto);
@@ -629,7 +675,9 @@ function paginaMateria(m, i, estado) {
     blocos.splice(pos, 0, `<blockquote class="olho"><p>“${inline(par(m.citacao, 0))}”</p>${autor ? `<cite>${esc(autor)}</cite>` : ''}</blockquote>`);
   }
   // com sobra no fim, o "Em uma linha" sai do quadrinho e vira a arte do fim (arteFim)
-  if (m.em_uma_linha && !aj.emFim) blocos.push(`<aside class="quadro"><h4>EM UMA LINHA</h4><p>${inline(m.em_uma_linha)}</p></aside>`);
+  if (m.em_uma_linha && !aj.emFim) blocos.push(`<aside class="quadro pratica"><h4>Na prática</h4><p>${inline(m.em_uma_linha)}</p></aside>`);
+  // coluna resumida: o fim manda para o texto completo no site (QR com o endereço da coluna)
+  if (curta && m.cortou) blocos.push(`<aside class="continua">${qrLink(urlColuna(m), 58)}<span class="ct-txt"><span class="ct-t">Continue lendo no site</span><span class="ct-u">${esc(urlColuna(m).replace('https://', ''))}</span></span></aside>`);
   // coluna da direita mais curta na última página: foto ou faixa da largura de uma coluna no fim dela
   if (aj.col?.h >= 30) {
     const ultimo = blocos.length - 1;
@@ -681,16 +729,29 @@ function paginaMateria(m, i, estado) {
   }
   corpo = corpo.replace(M1, aj.m1 ? e1 : '').replace(M2, aj.m2 ? e2 : '').split(M1).join('').split(M2).join('');
   corpo = corpo.replace(M3, aj.ex?.h > 0 ? fotoNoTextoHTML(i, aj.ex.h) : '').split(M3).join('');
-  return `
-<section class="materia${ehColuna ? ' coluna' : ''}">
-  <header>
-    <div class="etiqueta">${esc((etiqueta || '').toUpperCase())}</div>
+  const selo = ehColuna && m.revisada !== 'sim' ? '<div class="selo">Rascunho · para revisão do autor</div>' : '';
+  const retrato = curta && RETRATO.get(m);
+  const cabecalho = curta
+    ? `<header class="col-cab">
+    ${retrato ? `<div class="col-retrato"><img src="${pathToFileURL(retrato.arq).href}"><span class="col-cred">${esc(m.autor || 'Matheus Senra')}. Imagem: reprodução</span></div>` : ''}
+    <div class="col-tit">
+      <div class="etiqueta">${esc(etiqueta || '')}</div>
+      <h1>${inline(m.titulo)}</h1>
+      <p class="linha-fina">${inline(m.linha_fina || '')}</p>
+      ${selo}
+    </div>
+  </header>`
+    : `<header>
+    <div class="etiqueta">${esc(etiqueta || '')}</div>
     <h1>${inline(m.titulo)}</h1>
     <p class="linha-fina">${inline(m.linha_fina || '')}</p>
-    ${ehColuna && m.revisada !== 'sim' ? '<div class="selo">RASCUNHO · PARA REVISÃO DO AUTOR</div>' : ''}
-    ${numeros.length ? `<div class="numeros">${numeros.map((n) => `<div><b>${esc(par(n, 0))}</b><span>${esc(par(n, 1).toUpperCase())}</span></div>`).join('')}</div>` : ''}
+    ${selo}
+    ${numeros.length ? `<div class="numeros">${numeros.map((n) => `<div><b>${esc(par(n, 0))}</b><span>${esc(par(n, 1))}</span></div>`).join('')}</div>` : ''}
     ${fotoTopo}
-  </header>
+  </header>`;
+  return `
+<section class="materia${ehColuna ? ' coluna' : ''}${curta ? ' resumida' : ''}">
+  ${cabecalho}
   <div class="corpo">${antes}${corpo}</div>
   ${arteFim(m, i, aj.preenche)}
 </section>`;
@@ -699,7 +760,8 @@ function paginaMateria(m, i, estado) {
 function capa(e, materias) {
   const [d, mes, a] = (e.data || '').split('/');
   const dt = new Date(`${a}-${mes}-${d}T12:00:00-03:00`);
-  const dataLonga = `${DIAS[dt.getDay()]}, ${+d} de ${MESES[+mes - 1]} de ${a}`.toUpperCase();
+  const dia = DIAS[dt.getDay()] || '';
+  const dataLonga = `${dia.charAt(0).toUpperCase()}${dia.slice(1)}, ${+d} de ${MESES[+mes - 1]} de ${a}`;
   // foto da capa: a da matéria descrita em capa_foto; senão, a 1ª matéria (fora editorial e coluna) que tenha foto
   // (coluna, editorial e retrato de colunista nunca vão para a capa)
   const comFoto = (m) => arquivoFoto(m) && !/editorial|coluna|convidado/i.test(m.secao || '') && !PRINCIPAL.get(m)?.retrato;
@@ -713,42 +775,83 @@ function capa(e, materias) {
   return `
 <section class="capa">
   <div class="capa-foto">${img ? `<img src="${img}">` : ''}</div>
-  <div class="capa-topo"><span>EDIÇÃO Nº ${esc(e.numero)}</span><span>${esc(dataLonga)}</span></div>
-  <div class="capa-marca">THE SUMMIT</div>
-  <div class="capa-lema">Política, economia, religião e direito, temas juntos e misturados.</div>
+  <div class="capa-topo"><span>Edição Nº ${esc(e.numero)} · ${esc(dataLonga)}</span><span>Política · Economia · Religião · Direito</span></div>
+  <div class="capa-marca">The Summit</div>
+  <div class="capa-fio"></div>
   <div class="capa-pe">
     <div class="capa-manchete">
       ${e.capa_destaque ? `<div class="destaque">${esc(e.capa_destaque)}</div>` : ''}
       <div class="frase">${inline(e.capa_manchete || '')}</div>
     </div>
-    <div class="chamadas">${(e.chamadas || []).slice(0, 4).map((c) => `<div><span>${esc(par(c, 0).toUpperCase())}</span><b>${inline(par(c, 1))}</b></div>`).join('')}</div>
+    <div class="chamadas">${(e.chamadas || []).slice(0, 4).map((c) => `<div><span>${esc(par(c, 0))}</span><b>${inline(par(c, 1).replace(/\.{3}$|…$/, ''))}</b></div>`).join('')}</div>
   </div>
 </section>`;
 }
 
+// título curto: até o ";" (ou ":" depois de um começo comprido), como as chamadas da capa
+const tituloCurto = (t = '') => {
+  const a = t.split(';')[0].trim();
+  return a.includes(':') && a.split(':')[0].length >= 22 ? a.split(':')[0].trim() : a;
+};
+// as notícias da página "O dia em N linhas": a da manchete, as das chamadas da capa e, se faltar, as primeiras
+function linhasDoDia(e, materias, n) {
+  const fora = (m) => /editorial|coluna|convidado/i.test(m.secao || '');
+  const so = (s) => semMd(s).toLowerCase().replace(/[^\p{L}\d]/gu, '');
+  const achar = (txt) => {
+    const alvo = so(String(txt || '').replace(/\.{3}$|…$/, '')).slice(0, 40);
+    return alvo.length >= 12 ? materias.find((m) => !fora(m) && so(m.titulo).startsWith(alvo)) : null;
+  };
+  const escolhidas = [];
+  const por = (m) => m && !escolhidas.includes(m) && escolhidas.length < n && escolhidas.push(m);
+  por(achar(e.capa_manchete));
+  for (const c of e.chamadas || []) por(achar(par(c, 1)));
+  for (const m of materias) if (!fora(m)) por(m);
+  return escolhidas.sort((a, b) => materias.indexOf(a) - materias.indexOf(b)).map((m) => {
+    const t = tituloCurto(m.titulo);
+    // a linha de baixo: o "Em uma linha" ou a linha fina, se for curta e não repetir o título
+    const cand = [m.em_uma_linha, m.linha_fina].map((x) => semMd(x || '').trim()).find((x) => x && x.length <= 170 && !CLICHE.test(x) && !so(t).includes(so(x).slice(0, 30)) && !so(x).startsWith(so(t).slice(0, 30)));
+    return { m, t, linha: cand || '' };
+  });
+}
 function sumario(e, materias, paginas) {
-  // cada seção é um grupo; os grupos se espalham até o pé da página (sem branco no fim do sumário)
+  const nivel = estadoGlobal?.sumCompacto || 0;
+  // edição grande (índice comprido): menos linhas no alto para a página 2 caber numa folha só
+  const linhasIndice = materias.length + new Set(materias.map((m) => m.secao)).size + 3;
+  const base = linhasIndice > 34 ? 2 : linhasIndice > 26 ? 3 : 4;
+  const linhas = linhasDoDia(e, materias, Math.max(2, base - nivel));
+  const secaoDe = (m) => (/editorial/i.test(m.secao) ? 'Opinião' : /briefing|convidado/i.test(m.secao) ? 'Principal' : /coluna/i.test(m.secao) ? 'Coluna' : m.secao || '');
+  // índice: cada seção é um grupo, em duas colunas
   const grupos = [];
   let secaoAnterior = null;
   materias.forEach((m, i) => {
-    const s = /editorial/i.test(m.secao) ? 'OPINIÃO' : /briefing|convidado/i.test(m.secao) ? 'PRINCIPAL' : /coluna/i.test(m.secao) ? 'COLUNA' : (m.secao || '').toUpperCase();
+    const s = secaoDe(m);
     if (s !== secaoAnterior) grupos.push([`<div class="sum-secao">${esc(s)}</div>`]);
     secaoAnterior = s;
-    const curto = m.titulo.includes(':') && m.titulo.split(':')[0].length >= 22 ? m.titulo.split(':')[0] : m.titulo;
-    const rotulo = /editorial/i.test(m.secao) ? `Editorial · ${m.titulo}` : /briefing/i.test(m.secao) ? `Briefing · ${m.titulo.split(',')[0]}` : curto;
+    const rotulo = /editorial/i.test(m.secao) ? `Editorial · ${m.titulo}` : /briefing/i.test(m.secao) ? `Briefing · ${m.titulo.split(',')[0]}` : /coluna/i.test(m.secao) ? `${m.autor || 'Matheus Senra'} · ${tituloCurto(m.titulo)}` : tituloCurto(m.titulo);
     grupos.at(-1).push(`<div class="sum-item"><span>${inline(rotulo)}</span><b>${paginas[i] ?? 0}</b></div>`);
   });
   grupos.push([
-    `<div class="sum-secao">SERVIÇO</div>`,
+    `<div class="sum-secao">Serviço</div>`,
     `<div class="sum-item"><span>Agenda de amanhã</span><b>${paginas.agenda ?? 0}</b></div>`,
     `<div class="sum-item"><span>Fontes</span><b>${paginas.fontes ?? 0}</b></div>`,
   ]);
+  const credito = CREDITO_CAPA && !/a definir|reprodu/i.test(CREDITO_CAPA) ? ` Foto da capa: ${esc(CREDITO_CAPA)}.` : '';
   return `
-<section class="servico sum-pag${estadoGlobal?.sumCompacto ? ' compacto' : ''}${estadoGlobal?.sumCompacto >= 2 ? ' duas' : ''}">
-  <div class="etiqueta">NESTA EDIÇÃO</div>
-  <h1 class="grande">Sumário</h1>
-  <p class="linha-fina">Edição Nº ${esc(e.numero)} · ${esc(e.data)}. As notícias de ${esc(e.dia_coberto || 'ontem')}, explicadas.${CREDITO_CAPA && !/a definir|reprodu/i.test(CREDITO_CAPA) ? ` <span style="font-size:8pt;opacity:.7">Foto da capa: ${esc(CREDITO_CAPA)}.</span>` : ''}</p>
-  <div class="sumario">${grupos.map((g) => `<div class="sum-grupo">${g.join('\n')}</div>`).join('\n')}</div>
+<section class="servico sum-pag dia-pag${nivel ? ' compacto' : ''}">
+  <div class="dia-topo">
+    <h1 class="dia-titulo">O dia em ${linhas.length}&nbsp;linhas</h1>
+    <p class="dia-sub">Edição Nº ${esc(e.numero)} · ${esc(e.data)}<br>As notícias de ${esc(e.dia_coberto || 'ontem')}, explicadas.</p>
+  </div>
+  <ol class="dia-lista">${linhas
+    .map(
+      (l, k) => `<li><span class="dia-n">${k + 1}</span><span class="dia-txt"><span class="dia-sec">${esc(secaoDe(l.m))} · p. ${paginas[materias.indexOf(l.m)] ?? 0}</span><b>${inline(l.t)}</b>${l.linha ? `<span class="dia-linha">${inline(l.linha)}</span>` : ''}</span></li>`,
+    )
+    .join('')}</ol>
+  <div class="indice">
+    <div class="ind-tit">Nesta edição</div>
+    <div class="sumario">${grupos.map((g) => `<div class="sum-grupo">${g.join('\n')}</div>`).join('\n')}</div>
+  </div>
+  ${credito ? `<p class="dia-cred">${credito.trim()}</p>` : ''}
 </section>`;
 }
 
@@ -757,12 +860,12 @@ function paginaFontes(materias) {
     .filter((m) => (m.fontes || []).length)
     .map(
       (m) =>
-        `<div class="fonte-grupo"><div class="fonte-rotulo">${esc((/coluna/i.test(m.secao) ? `Coluna · ${m.autor || 'Matheus Senra'}` : m.etiqueta).toUpperCase())}</div>${m.fontes.map((f) => `<p>${inline(f)}</p>`).join('')}</div>`,
+        `<div class="fonte-grupo"><div class="fonte-rotulo">${esc(/coluna/i.test(m.secao) ? `Coluna · ${m.autor || 'Matheus Senra'}` : m.etiqueta)}</div>${m.fontes.map((f) => `<p>${inline(f)}</p>`).join('')}</div>`,
     );
   // vem logo depois da agenda, na mesma página (sem quebra), para não sobrar meia página em branco
   return `
 <div class="fontes">
-  <div class="etiqueta">SERVIÇO</div>
+  <div class="etiqueta">Serviço</div>
   <h1>Fontes</h1>
   <p class="linha-fina">Todos os números, nomes e datas desta edição foram conferidos em pelo menos duas fontes.</p>
   <div class="fontes-colunas">${grupos.join('\n')}</div>
@@ -773,7 +876,7 @@ function paginaFontes(materias) {
 function paginaAgenda(agenda, materias, preenche) {
   return `
 <section class="servico agenda">
-  <div class="etiqueta">SERVIÇO</div>
+  <div class="etiqueta">Serviço</div>
   <h1>Agenda de amanhã</h1>
   <p class="linha-fina">O que acompanhar.</p>
   <div class="corpo">${corpoHTML(agenda).join('\n')}</div>
@@ -784,9 +887,9 @@ function paginaAgenda(agenda, materias, preenche) {
 
 const contracapa = `
 <section class="contracapa">
-  <div class="marca">THE SUMMIT</div>
+  <div class="marca">The Summit</div>
   <div class="lema">Política, economia, religião e direito,<br>temas juntos e misturados.</div>
-  <div class="salve">SALVE E COMPARTILHE · ATÉ A PRÓXIMA EDIÇÃO</div>
+  <div class="salve">Salve e compartilhe · até a próxima edição</div>
 </section>`;
 
 // ------------------------------------------------------------ montagem
@@ -795,10 +898,13 @@ const CSS = readFileSync(join(AQUI, 'molde.css'), 'utf8');
 function html(ed, estado) {
   const { edicao: e, materias, agenda } = ed;
   const [d, mes, a] = (e.data || '').split('/');
-  const cab = `EDIÇÃO Nº ${e.numero} · ${+d} DE ${MESES[+mes - 1].toUpperCase()} DE ${a}`;
+  const cab = `Edição Nº ${e.numero} · ${+d} de ${MESES[+mes - 1]} de ${a}`;
+  // duotono: preto da revista nas sombras, vermelho da marca nas luzes (filtro SVG aplicado pelo molde)
+  const duo = `<svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.098 0.702 0.86"/><feFuncG type="table" tableValues="0.086 0.196 0.52"/><feFuncB type="table" tableValues="0.071 0.122 0.42"/></feComponentTransfer></filter></svg>`;
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=block" rel="stylesheet">
-<style>${CSS.replace('__CABECALHO__', cab)}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..800&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=block" rel="stylesheet">
+<style>${CSS.replace('__CABECALHO__', cab)}</style></head><body${DUOTONO ? ' class="duo"' : ''}>
+${DUOTONO ? duo : ''}
 ${capa(e, materias)}
 ${sumario(e, materias, estado.pags)}
 ${materias.map((m, i) => paginaMateria(m, i, estado)).join('\n')}
@@ -844,7 +950,8 @@ async function medir(pdf, ed) {
       legendas,
       // ponto mais baixo com conteúdo em cada coluna (para achar coluna que terminou antes do pé)
       colBaixo: [baixo(conteudo.filter((i) => i.x < 297)), baixo(conteudo.filter((i) => i.x >= 297))],
-      quadros: itens.filter((i) => Math.abs(i.sz - 10.5) < 0.3 || Math.abs(i.sz - 10) < 0.2).map((i) => ({ x: i.x, y: i.y })), // texto de quadro
+      // texto de quadro e de citação (14 pt): a foto no meio não pode ficar ao lado de nenhum dos dois
+      quadros: itens.filter((i) => Math.abs(i.sz - 10.5) < 0.3 || Math.abs(i.sz - 10) < 0.2 || Math.abs(i.sz - 14) < 0.3).map((i) => ({ x: i.x, y: i.y })),
       itens14: itens.filter((i) => Math.abs(i.sz - 14) < 0.3).map((i) => i.s).join(' ').replace(/­/g, '').replace(/\s+/g, ' '), // texto em 14 pt (citação)
       grandes: itens.filter((i) => i.sz >= 24).map((i) => i.s).join(' ').replace(/\s+/g, ' '),
       maisBaixo: conteudo.length ? Math.min(...conteudo.map((i) => i.y)) : null,
@@ -914,7 +1021,7 @@ function ajustar(estado, medida, ed) {
       const topoB = t === 'mt' ? topoCorpo : aj.topo1;
       const baseB = topoB - (t === 'mb' && aj.alt1 ? aj.alt1 : altFoto) - 6;
       if (topoB && p0.quadros.some((q) => q.y < topoB + 6 && q.y > baseB)) {
-        estado.avisos?.add(`${m.titulo.slice(0, 40)}: foto no meio encostava num quadro, foi para o canto superior`);
+        estado.avisos?.add(`${m.titulo.slice(0, 40)}: foto no meio encostava num quadro ou citação, foi para o canto superior`);
         return recuar(t === 'mt' ? 'se' : 'mt');
       }
       aj.quadroOk = true;
@@ -1213,7 +1320,13 @@ const [dd, mm, aa] = ed.edicao.data.split('/');
 const saida = join(pasta, `The Summit Edição Nº ${ed.edicao.numero} (${dd}-${mm}-${aa}).pdf`);
 const semente = args.includes('--semente') ? args[args.indexOf('--semente') + 1] : `${ed.edicao.numero}-${ed.edicao.data}`;
 
-await prepararQR();
+// coluna resumida: só os primeiros parágrafos entram na revista; o QR leva ao texto completo no site
+ed.materias.forEach((m) => {
+  if (!resumida(m)) return;
+  m.limite = LIMITE_COLUNA;
+  Object.assign(m, (({ texto, cortou }) => ({ corpoResumo: texto, cortou }))(resumirColuna(m.corpo || '', m.limite, m.linha_fina)));
+});
+await prepararQR(ed.materias.filter(resumida).map(urlColuna));
 if (FOTOS_EXTRAS) {
   // matéria sem busca_foto (coluna colada pelo Matheus, entrevista): termos tirados do assunto
   ed.materias.forEach((m) => {
@@ -1268,12 +1381,19 @@ if (FOTOS_EXTRAS) {
     const dR = retrato && dimensoes(retrato);
     if (!dR) return;
     const r = { arq: retrato, w: dR.w, h: dR.h, retrato: true, legenda: /matheus/i.test(autor) ? 'Matheus Senra, fundador e editor do The Summit.' : `${autor}, colunista do The Summit.` };
+    RETRATO.set(m, r);
+    // coluna resumida: o retrato vai no cabeçalho e a página não leva outras fotos (só texto, arte e o QR)
+    if (resumida(m)) {
+      EXTRAS[i] = [];
+      return;
+    }
     // sem outra foto, o retrato é a foto principal da coluna; senão entra dentro do texto
     if (!EXTRAS[i]?.length) PRINCIPAL.set(m, r);
     else EXTRAS[i].unshift(r);
   });
   // matéria sem foto no site: a 1ª candidata vira a foto principal e sai da lista de extras
   ed.materias.forEach((m, i) => {
+    if (resumida(m)) EXTRAS[i] = [];
     if (FOTOS[m.titulo] || !EXTRAS[i]?.length) return;
     PRINCIPAL.set(m, EXTRAS[i].shift());
   });
@@ -1330,8 +1450,26 @@ for (voltas = 1; voltas <= 40; voltas++) {
   if (process.env.DEBUG) estado.ajustes.forEach((a, i) => { const b = JSON.parse(antes)[i]; if (JSON.stringify(a) !== JSON.stringify(b)) console.log(`  volta ${voltas} · matéria ${i}:`, JSON.stringify(b), '->', JSON.stringify(a)); });
   // sumário passou de uma página (a 1ª matéria não começou na pág. 3): usa a versão compacta
   // (1ª vez: letra menor; se ainda passar: sumário em duas colunas)
-  if (medida.pags[0] > 3 && (estado.sumCompacto || 0) < 2) {
+  // (ou o Chrome encolheu a revista: a página 2 alta demais faz isso em vez de passar para a página 3)
+  const encolheu = !medida.paginas.some((p) => p.linhas[0].length || p.linhas[1].length);
+  if ((medida.pags[0] > 3 || encolheu) && (estado.sumCompacto || 0) < 2) {
     estado.sumCompacto = (estado.sumCompacto || 0) + 1;
+    estado.pags = medida.pags;
+    continue;
+  }
+  // coluna resumida que passou de uma página: tira um pedaço do texto e monta de novo
+  let encurtou = false;
+  ed.materias.forEach((m, i) => {
+    if (!resumida(m) || !medida.pags[i]) return;
+    const prox = medida.pags[i + 1] || medida.pags.agenda;
+    if (prox && prox - medida.pags[i] > 1 && m.limite > 900) {
+      m.limite -= 400;
+      Object.assign(m, (({ texto, cortou }) => ({ corpoResumo: texto, cortou }))(resumirColuna(m.corpo || '', m.limite, m.linha_fina)));
+      delete estado.ajustes[i];
+      encurtou = true;
+    }
+  });
+  if (encurtou) {
     estado.pags = medida.pags;
     continue;
   }
@@ -1340,6 +1478,8 @@ for (voltas = 1; voltas <= 40; voltas++) {
   if (!mudouLayout && !mudouPags) break;
   if (voltas === 40) console.log("Aviso: o layout não estabilizou em 40 voltas.");
 }
+// sem nenhuma linha de 11 pt nas matérias: o Chrome encolheu as páginas (algo passou da largura da folha)
+if (!medida.paginas.some((p) => p.linhas[0].length || p.linhas[1].length)) console.log('Aviso: o Chrome encolheu as páginas (algum elemento passou da largura da folha). Confira o PDF.');
 const pag3 = medida.paginas[2].grandes;
 if (/Agenda de amanhã|Fontes/.test(pag3) && !medida.paginas[2].linhas[0].length) console.log('Aviso: o sumário passou de uma página.');
 console.log(`PDF pronto em ${voltas} voltas: ${saida} (${medida.paginas.length} páginas)`);
@@ -1363,7 +1503,11 @@ writeFileSync(
         foto_url: !FOTOS[m.titulo] && !PRINCIPAL.get(m)?.retrato ? PRINCIPAL.get(m)?.url || null : null,
         foto_titulo: !FOTOS[m.titulo] && !PRINCIPAL.get(m)?.retrato ? PRINCIPAL.get(m)?.titulo || null : null,
         foto_desc: PRINCIPAL.get(m)?.desc || null,
-        foto_site: FOTOS[m.titulo] || (PRINCIPAL.get(m)?.retrato && PRINCIPAL.get(m).arq.includes('/public/') ? PRINCIPAL.get(m).arq.replace(/^.*\/public(?=\/)/, '') : null),
+        foto_site: FOTOS[m.titulo] || (() => {
+          // retrato do colunista (na coluna resumida ele fica só no cabeçalho, fora de PRINCIPAL)
+          const r = PRINCIPAL.get(m)?.retrato ? PRINCIPAL.get(m) : RETRATO.get(m);
+          return r && r.arq.includes('/public/') ? r.arq.replace(/^.*\/public(?=\/)/, '') : null;
+        })(),
         extras: (EXTRAS[i] || []).filter((f) => !f.retrato).slice(0, 3).map((f) => ({ arq: f.arq, legenda: f.legenda })),
       })),
     },
