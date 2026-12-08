@@ -5,11 +5,14 @@
 //   2. um card por notícia com a melhor foto que achou (a maior e mais ligada ao assunto), pra quem é,
 //      quando, quanto, links e o crédito da foto (🟢 livre ou 🔴 com dono);
 //   3. o roteiro de 1 minuto já montado, com contador de palavras e segundos;
-//   4. um arquivo para o Claude reescrever tudo no jeito informal (roteiro, cards, capa, legenda, hashtags).
+//   4. um arquivo para o Claude reescrever tudo no jeito informal (roteiro, cards, capa, legenda, hashtags);
+//   5. o vídeo pronto (vertical, voz Faber em 1,5x, quadrinhos animados, reloginho, trilha animada): minuto/video.mjs.
 // Sem IA: palavras-chave e regras (minuto/config.json). Notícias: sites de economia, consumo e tecnologia,
 // mais buscas no Google Notícias de assuntos que viralizaram e de regras novas.
 //
-// Uso local:  node minuto/minuto.mjs --seco     (mostra na tela e salva as fotos em minuto/saida, não envia)
+// Uso local:  node minuto/minuto.mjs --seco          (mostra na tela e salva as fotos em minuto/saida, não envia)
+//             node minuto/minuto.mjs --seco --video  (também gera o vídeo em minuto/saida)
+// Vídeo (5.): narração Piper (PIPER e PIPER_VOZ), Chrome (CHROME) e ffmpeg (FFMPEG); sem eles, sai sem vídeo.
 // Variáveis:  MINUTO_TELEGRAM_TOKEN (para enviar), MINUTO_CHAT_ID (sem ela o robô procura quem mandou /start),
 //             REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET (opcionais: sem elas o Reddit fica de fora)
 
@@ -18,11 +21,14 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { noticias, esc, cortar, partes, hora, limpar, baixar, campo, montarRegex } from '../coluna/coluna.mjs';
 import { melhorFoto } from './fotos.mjs';
+import { gerarVideo, ferramentas } from './video.mjs';
+import { existsSync as existe } from 'node:fs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const CONFIG = JSON.parse(readFileSync(join(AQUI, 'config.json'), 'utf8'));
 const ARQ_ESTADO = join(AQUI, 'estado.json'); // notícias já mandadas (cache do GitHub Actions)
 const SECO = process.argv.includes('--seco');
+const COM_VIDEO = !SECO || process.argv.includes('--video'); // no teste local, o vídeo só com --video
 const TOKEN = process.env.MINUTO_TELEGRAM_TOKEN || '';
 let CHAT = process.env.MINUTO_CHAT_ID || '';
 const FUSO = 'America/Sao_Paulo';
@@ -327,6 +333,23 @@ async function main() {
   console.log(`Escolhidas: ${lista.length}. ${lista.map((g) => `[${g.impacto}] ${g.titulo}`).join(' | ')}`);
   const fotos = [];
   for (const g of lista) fotos.push(await melhorFoto(g).catch(() => null));
+  lista.forEach((g, k) => (g.foto = fotos[k]));
+
+  // vídeo (se as ferramentas existirem nesta máquina)
+  let video = null;
+  if (COM_VIDEO && lista.length) {
+    const fe = ferramentas();
+    if (fe.faltam.length) console.log(`Vídeo de fora: falta ${fe.faltam.join(', ')}.`);
+    else {
+      try {
+        const musica = [join(AQUI, 'musica.mp3'), join(AQUI, 'trilha-minuto.m4a')].find((a) => existe(a));
+        const data = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, day: '2-digit', month: '2-digit' }).format(agora).replace('/', '.');
+        video = await gerarVideo(lista, CONFIG, { pasta: join(AQUI, 'saida'), ...fe, trilha: musica, data });
+      } catch (e) {
+        console.log(`Aviso: vídeo não saiu (${e.message})`);
+      }
+    }
+  }
 
   const lista1 = mensagemLista(lista, google, posts);
   const cards = lista.map((g, k) => card(g, k, fotos[k]));
@@ -371,6 +394,13 @@ async function main() {
     }
   }
   for (const p of partes(rot)) await texto(p);
+  if (video) {
+    try {
+      await enviarArquivo('sendVideo', 'video', readFileSync(video.mp4), `minuto-${hoje}.mp4`, 'video/mp4', { caption: `🎬 Minuto pronto: ${video.noticias} notícias em ${Math.round(video.dur)} s. É só baixar e postar.`, supports_streaming: 'true', width: '1080', height: '1920' });
+    } catch (e) {
+      console.log(`Aviso: não consegui mandar o vídeo (${e.message}).`);
+    }
+  }
   try {
     await enviarArquivo('sendDocument', 'document', Buffer.from(pedido), `minuto-${hoje}.txt`, 'text/plain', { caption: '🧠 Mande este arquivo pro Claude e escreva "faz o minuto". Ele devolve o roteiro no jeito informal, os textos dos cards, capa, legenda e hashtags.' });
   } catch (e) {

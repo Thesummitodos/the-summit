@@ -1,0 +1,9 @@
+{
+  "name": "minuto-the-summit",
+  "private": true,
+  "type": "module",
+  "description": "Minuto The Summit: só o vídeo precisa de pacote (puppeteer-core, para o Chrome fotografar os quadros).",
+  "dependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

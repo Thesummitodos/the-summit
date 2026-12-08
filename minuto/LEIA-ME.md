@@ -1,6 +1,6 @@
 # Minuto The Summit
 
-Jornal de 1 minuto sobre **o que mexe no bolso e nos direitos** de quem assiste. Robô do Telegram próprio, separado da revista e do radar. Não usa IA e não tem custo (roda no GitHub Actions).
+Jornal de 1 minuto sobre **o que mexe no bolso e nos direitos** de quem assiste. Robô do Telegram próprio, separado da revista e do radar. Não usa IA de texto e não tem custo (roda no GitHub Actions; a voz do vídeo é o Piper, de graça).
 
 ## O que ele manda (todo dia, perto das 6h)
 
@@ -10,6 +10,21 @@ Jornal de 1 minuto sobre **o que mexe no bolso e nos direitos** de quem assiste.
    - 🔴 **Foto com dono**: jornal, agência comercial, banco de imagens. Tem direito autoral: só poste com licença ou autorização.
 3. **O roteiro de 1 minuto** já montado (gancho, a principal com mais explicação, as rápidas, fecho), com contador de palavras e segundos.
 4. **Um arquivo para o Claude**: mande no Claude e escreva "faz o minuto". Ele devolve o roteiro no jeito informal, um texto por card, opções de capa, legenda e hashtags. Para um vídeo só de uma notícia: "roteiro da 3".
+5. **O vídeo pronto** (vertical 1080x1920, até 60 s): voz Faber em 1,5x, trilha animada, reloginho no alto contando a duração do vídeo até zero e, para cada notícia, a foto com o selo e a manchete seguida de quadrinhos que o robô monta sozinho a partir do texto das matérias:
+   - **Antes → Depois** quando o texto diz "de X para Y" ou traz duas escalas (6x1 → 5x2);
+   - **Número grande** contando (R$, %, "345 lojas", "330,5 milhões de transações");
+   - **Calendário** com a data que importa;
+   - **Entenda** (o que é → pra quem → te ajuda ou pesa) quando não há número;
+   - **O que fazer** (dicas por tema, em `config.json`) quando a notícia pesa no bolso ou é golpe.
+   Entram quantas notícias couberem em 60 s (geralmente 4 ou 5).
+
+## Vídeo: ajustes
+
+- Em `minuto/config.json`, bloco `video`: `velocidade` (1.5 = 1,5x), `duracaoMax` (segundos), `maxNoticias`, `volumeMusica`.
+- `pronuncia`: como a voz fala siglas e nomes ("IOF": "I O F"). Ouviu algo estranho no vídeo? Ajuste aqui.
+- `dicas`: as frases do quadrinho "O que fazer" de cada tema.
+- **Música**: `minuto/trilha-minuto.m4a` é feita por código (`node minuto/musica.mjs`, sem direito autoral). Para usar outra, coloque `minuto/musica.mp3` (só música com licença de uso). No Instagram também dá para pôr música da biblioteca do app na hora de postar.
+- Testar no PC: `node minuto/minuto.mjs --seco --video` (precisa de Piper, voz Faber, Chrome e ffmpeg; variáveis `PIPER`, `PIPER_VOZ`, `FFMPEG`).
 
 ## Como escolhe as notícias
 

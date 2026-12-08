@@ -1,5 +1,6 @@
 # MINUTO THE SUMMIT: jornal de 1 minuto sobre o que mexe no bolso e nos direitos (robô do Telegram próprio).
-# Todo dia de manhã manda as notícias do dia com foto, o roteiro de 1 minuto e o arquivo para o Claude.
+# Todo dia de manhã manda as notícias do dia com foto, o roteiro de 1 minuto, o arquivo para o Claude e o VÍDEO pronto
+# (voz Faber do Piper, de graça; Chrome e ffmpeg já vêm na máquina do GitHub).
 # Sem IA. Código e ajustes em minuto/ (guia: minuto/LEIA-ME.md).
 # Rodar na hora: Actions → Minuto The Summit → Run workflow.
 # Secrets: MINUTO_TELEGRAM_TOKEN (do @BotFather) e MINUTO_CHAT_ID (o robô mostra o número na 1ª vez).
@@ -19,7 +20,7 @@ concurrency:
 jobs:
   minuto:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,6 +33,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: minuto/package.json
+
+      - name: Instalar a voz (Piper) e o pacote do vídeo
+        run: |
+          pip install --quiet piper-tts
+          npm i --prefix minuto --no-audit --no-fund --silent
+
+      - name: Voz Faber guardada
+        id: voz
+        uses: actions/cache@v4
+        with:
+          path: ~/piper-vozes
+          key: piper-pt_BR-faber-medium
+
+      - name: Baixar a voz Faber (só na 1ª vez)
+        if: steps.voz.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/piper-vozes
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium/pt_BR-faber-medium
+          curl -sSfL -o ~/piper-vozes/pt_BR-faber-medium.onnx $base.onnx
+          curl -sSfL -o ~/piper-vozes/pt_BR-faber-medium.onnx.json $base.onnx.json
 
       - name: Lembrar o que já foi mandado
         uses: actions/cache/restore@v4
@@ -46,6 +73,8 @@ jobs:
           MINUTO_CHAT_ID: ${{ secrets.MINUTO_CHAT_ID }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          PIPER: piper
+          PIPER_VOZ: /home/runner/piper-vozes/pt_BR-faber-medium.onnx
         run: node minuto/minuto.mjs
 
       - name: Guardar o que foi mandado

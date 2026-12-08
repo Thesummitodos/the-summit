@@ -1,5 +1,5 @@
 {
-  "_leia": "Ajustes do Minuto The Summit. Palavra com * no fim vale como começo de palavra (aposentad* pega aposentado e aposentadoria); sem *, só a palavra inteira. 'quantidade': quantas notícias por dia. 'porTema': no máximo quantas do mesmo tema. 'temas': os assuntos que entram (a notícia precisa ter pelo menos uma palavra de algum tema). 'mudanca', 'numeros' e 'publicos' dão pontos de impacto. 'ajuda' e 'prejudica' decidem o ✅ ou ⚠️. 'fora': o que nunca entra (meme, fofoca, futebol, eleição). 'preferidos': veículos que valem mais. 'bloqueados': nunca entram. 'girias': expressões que o robô usa nas aberturas e manda o Claude usar (troque quando envelhecerem). 'palavrasPorMinuto': velocidade da sua fala, para o contador do roteiro. 'macro': assuntos de governo e contas públicas que só entram se o título falar de um público (aposentado, trabalhador...). 'exterior': notícia de outro país só entra se o título falar do Brasil.",
+  "_leia": "Ajustes do Minuto The Summit. Palavra com * no fim vale como começo de palavra (aposentad* pega aposentado e aposentadoria); sem *, só a palavra inteira. 'quantidade': quantas notícias por dia. 'porTema': no máximo quantas do mesmo tema. 'temas': os assuntos que entram (a notícia precisa ter pelo menos uma palavra de algum tema). 'mudanca', 'numeros' e 'publicos' dão pontos de impacto. 'ajuda' e 'prejudica' decidem o ✅ ou ⚠️. 'fora': o que nunca entra (meme, fofoca, futebol, eleição). 'preferidos': veículos que valem mais. 'bloqueados': nunca entram. 'girias': expressões que o robô usa nas aberturas e manda o Claude usar (troque quando envelhecerem). 'palavrasPorMinuto': velocidade da sua fala, para o contador do roteiro. 'macro': assuntos de governo e contas públicas que só entram se o título falar de um público (aposentado, trabalhador...). 'exterior': notícia de outro país só entra se o título falar do Brasil. 'video': velocidade da voz (1.5 = 1,5x), duração máxima em segundos, quantas notícias no máximo e volume da música (0 a 1). 'dicas': o quadrinho 'O que fazer' de cada tema (aparece quando a notícia pesa no bolso ou é golpe/consumidor). 'pronuncia': como a voz deve falar siglas e nomes (ex.: \"IOF\": \"I O F\"); ouça o vídeo e ajuste aqui.",
   "quantidade": 5,
   "porTema": 2,
   "horas": 24,
@@ -857,5 +857,65 @@
     "rússia",
     "coreia do sul",
     "chile"
-  ]
+  ],
+  "video": {
+    "velocidade": 1.5,
+    "duracaoMax": 60,
+    "maxNoticias": 5,
+    "volumeMusica": 0.16
+  },
+  "dicas": {
+    "Golpes": [
+      "Banco nunca pede senha ou código por mensagem",
+      "Desconfie de pressa e de link estranho"
+    ],
+    "Consumidor": [
+      "Guarde print e comprovante de tudo",
+      "Não resolveu? Reclame no consumidor.gov.br ou no Procon"
+    ],
+    "Bolso": [
+      "Compare preços e taxas antes de fechar",
+      "Olhe o custo total, não só a parcela"
+    ],
+    "Trabalho": [
+      "Confira seu contrato e seu holerite",
+      "Dúvida? Procure o sindicato da sua categoria"
+    ],
+    "Apps e redes": [
+      "Leia as novas regras do app antes de aceitar",
+      "Ative a verificação em duas etapas"
+    ],
+    "Direitos": [
+      "Guarde documentos e comprovantes",
+      "Dúvida? A Defensoria Pública atende de graça"
+    ]
+  },
+  "pronuncia": {
+    "C&A": "C e A",
+    "IOF": "I O F",
+    "INSS": "I N S S",
+    "FGTS": "F G T S",
+    "CLT": "C L T",
+    "STF": "S T F",
+    "STJ": "S T J",
+    "TST": "T S T",
+    "IPVA": "I P V A",
+    "IPTU": "I P T U",
+    "CNH": "C N H",
+    "BPC": "B P C",
+    "MEI": "mêi",
+    "PIX": "pix",
+    "Pix": "pix",
+    "PEC": "péc",
+    "MP": "medida provisória",
+    "ANS": "A N S",
+    "ANEEL": "anél",
+    "IPCA": "I P C A",
+    "PIB": "pib",
+    "CDB": "C D B",
+    "EUA": "Estados Unidos",
+    "PM": "P M",
+    "B3": "B três",
+    "IA": "inteligência artificial"
+  }
 }
