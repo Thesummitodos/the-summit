@@ -346,7 +346,8 @@ async function descobrirConversa() {
   console.log(`\n>>> Conversa encontrada: "${c.first_name || c.title || ''}". Salve o secret MINUTO_CHAT_ID com o valor: ${c.id}\n`);
   return String(c.id);
 }
-const texto = (m) => telegram('sendMessage', { chat_id: CHAT, text: m, parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
+const BOTAO_MENU = { keyboard: [[{ text: '📋 Menu' }]], resize_keyboard: true, is_persistent: true }; // botão fixo no rodapé (abre o menu)
+const texto = (m) => telegram('sendMessage', { chat_id: CHAT, text: m, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: BOTAO_MENU });
 
 // ------------------------------------------------------------ principal
 

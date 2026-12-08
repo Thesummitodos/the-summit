@@ -1,0 +1,33 @@
+# Liga (ou religa) o MENU do robô Minuto The Summit no Telegram: aponta o robô para a função functions/api/minuto.js
+# (site no ar) e cria os comandos /menu, /minuto e /noticias. Rodar uma vez (Actions → Configurar Minuto → Run workflow)
+# ou quando trocar o token do robô. Usa os secrets MINUTO_TELEGRAM_TOKEN e MINUTO_CHAT_ID (nenhum secret novo:
+# o segredo do menu é tirado do token, SHA-256 de "minuto-webhook|" + token). Também põe o botão fixo "📋 Menu".
+# Se trocar o token: rode de novo e copie o "resumo do segredo" do log para SEGREDO_SHA em functions/api/minuto.js.
+# Depois disso o robô deixa de usar "getUpdates" (por isso o MINUTO_CHAT_ID precisa estar salvo antes).
+name: Configurar Minuto
+
+on:
+  workflow_dispatch:
+
+jobs:
+  configurar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: functions/api/minuto.js
+          sparse-checkout-cone-mode: false
+
+      - name: Ligar o menu no Telegram
+        env:
+          TK: ${{ secrets.MINUTO_TELEGRAM_TOKEN }}
+          CHAT: ${{ secrets.MINUTO_CHAT_ID }}
+        run: |
+          api=https://api.telegram.org/bot$TK
+          SEG=$(printf 'minuto-webhook|%s' "$TK" | sha256sum | cut -d' ' -f1)
+          echo "resumo do segredo (SEGREDO_SHA): $(printf %s "$SEG" | sha256sum | cut -d' ' -f1)"
+          [ "$(printf %s "$CHAT" | sha256sum | cut -d' ' -f1)" = "$(grep -o "CHAT_SHA = '[0-9a-f]*'" functions/api/minuto.js | grep -o '[0-9a-f]\{64\}')" ] && echo "conversa: confere" || echo "::warning::conversa NÃO confere com CHAT_SHA da função"
+          curl -sS "$api/setWebhook" --data-urlencode "url=https://thesummitbrasil.com.br/api/minuto" --data-urlencode "secret_token=$SEG" -d 'allowed_updates=["message","callback_query"]' | grep -o '"ok":[a-z]*\|"description":"[^"]*"'
+          curl -sS "$api/setMyCommands" -H 'content-type: application/json' -d '{"commands":[{"command":"menu","description":"Abrir o menu"},{"command":"minuto","description":"Gerar o Minuto agora (com vídeo)"},{"command":"noticias","description":"Só as notícias (sem vídeo)"}]}' | grep -o '"ok":[a-z]*'
+          curl -sS "$api/sendMessage" -H 'content-type: application/json' -d "{\"chat_id\":\"$CHAT\",\"text\":\"📋 Menu ligado! Toque no botão Menu aqui embaixo quando quiser um Minuto novo.\",\"reply_markup\":{\"keyboard\":[[{\"text\":\"📋 Menu\"}]],\"resize_keyboard\":true,\"is_persistent\":true}}" | grep -o '"ok":[a-z]*'
+          curl -sS "$api/getWebhookInfo" | grep -o '"url":"[^"]*"\|"pending_update_count":[0-9]*\|"last_error_message":"[^"]*"'
