@@ -9,7 +9,10 @@ Jornal de 1 minuto sobre **o que mexe no bolso e nos direitos** de quem assiste.
    - 🟢 **Foto livre**: agência oficial (Agência Brasil, Senado, gov.br...). Pode usar com o crédito.
    - 🔴 **Foto com dono**: jornal, agência comercial, banco de imagens. Tem direito autoral: só poste com licença ou autorização.
 3. **O roteiro do vídeo**: exatamente o que a voz fala, frase por frase (sem vídeo, vem o texto para gravar).
-4. **O vídeo pronto** (vertical 1080x1920, até 60 s): voz Faber em 1,5x, trilha lo-fi, reloginho no alto contando a duração do vídeo até zero e, para cada notícia, a foto com o selo e a manchete seguida de quadrinhos que o robô monta sozinho a partir do texto das matérias:
+4. **O vídeo pronto** (vertical 1080x1920, até 60 s): voz Faber em 1,5x, reloginho no alto contando a duração do vídeo até zero.
+   - **Abertura**: tela vermelha piscando, sirene "ué-ué" feita por código (volume em `video.volumeSirene`), dedo 🫵 apontando para quem assiste e "Presta atenção! Notícias rápidas que afetam você, em um minuto." A trilha lo-fi entra depois.
+   - **Cada notícia, sem enfeite falado**: "Primeira." + a manchete, o fato da matéria (frase com número, data ou mudança, até ~24 palavras, sem parênteses nem "nesta segunda-feira") e "Afeta <público>." só quando o título fala do público. O selo ✅/⚠️/ℹ️ fica na tela.
+   - Os quadrinhos o robô monta sozinho a partir do texto das matérias:
    - **Antes → Depois** quando o texto diz "de X para Y" ou traz duas escalas (6x1 → 5x2);
    - **Número grande** contando (R$, %, "345 lojas", "330,5 milhões de transações");
    - **Calendário** com a data que importa;

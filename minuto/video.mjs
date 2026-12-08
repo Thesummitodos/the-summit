@@ -35,16 +35,32 @@ const frases = (t = '') =>
   t.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý"“])/).map((f) => f.trim()).filter((f) => f.length > 25 && /[.!?"”»]$/.test(f) && !/^(The post|O post|Leia|Veja|Saiba)/i.test(f));
 // manchete curta para a tela: corta em ";", ":", ", mas", ", diz"...
 export function tituloCurto(t) {
+  // "Oferta: ...", "Vídeo: ...": rótulo curto antes dos dois-pontos sai (senão a manchete vira só "Oferta")
+  t = t.replace(/^[^:]{1,20}:\s(?=\S+\s\S+\s\S+)/, (m) => (m.trim().split(/\s+/).length <= 2 ? '' : m));
+  // manchete em pergunta depois dos dois-pontos ("X: quem vai pagar mais?"): vai inteira, cortar deixaria pela metade
+  if (/:\s[^:]+\?$/.test(t)) return t.replace(/\s*[|–]\s*[^|–]{2,30}$/, '');
   let s = t.replace(/\s*[|–]\s*[^|–]{2,30}$/, '').split(/;|:\s|,\s(?:mas|diz|dizem|afirma|aponta|segundo|aponta|revela|mostra)\b|\s-\s/)[0].trim();
   return s.replace(/[.!?]$/, '');
 }
 // frase falada não pode ser longa: corta na última vírgula antes de ~30 palavras
-function frasCurta(f, max = 30) {
+// tira o que soa como jornal: parênteses (siglas, códigos, "(7)") e "nesta segunda-feira, 7,"
+const DIA = String.raw`(?:segunda|terça|quarta|quinta|sexta)(?:-feira)?|sábado|domingo`;
+function limparFrase(f) {
+  return f
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(new RegExp(String.raw`,?\s(?:nesta|neste|na última|no último|na próxima|no próximo)\s(?:${DIA})(?:,?\s\d{1,2}(?=[,\s]))?,?`, 'gi'), '')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+// frase falada curta: até ~24 palavras, cortando numa vírgula; se não dá para cortar sem quebrar a ideia, fica de fora ('')
+function frasCurta(f, max = 24) {
+  f = limparFrase(f);
   const w = f.split(' ');
   if (w.length <= max) return f;
   const cortada = w.slice(0, max).join(' ');
   const v = cortada.lastIndexOf(',');
-  return (v > 40 ? cortada.slice(0, v) : cortada).replace(/[,;:]$/, '') + '.';
+  return v > 40 ? cortada.slice(0, v).replace(/[,;:]$/, '') + '.' : '';
 }
 const NUM = String.raw`\d(?:\d|\.(?=\d))*(?:,\d+)?`;
 const RE_ANTES = new RegExp(String.raw`\bde\s(R\$\s?)?(${NUM})(%|\s(?:mil|milhões|milhão|bilhões|bilhão))?\s(?:para|pra)\s(R\$\s?)?(${NUM})(%|\s(?:mil|milhões|milhão|bilhões|bilhão))?`, 'i');
@@ -83,10 +99,7 @@ function pecas(g, k, cfg) {
   const curto = tituloCurto(titulo);
   const resumos = [...new Set(g.itens.map((i) => i.resumo).filter(Boolean))];
   const fs = [...new Set(resumos.flatMap(frases))].filter((f) => !f.startsWith(titulo.slice(0, 30)));
-  const quem = g.publicos[0] || '';
-  const lista = cfg.aberturas[g.lado] || [''];
-  const abertura = lista[k % lista.length];
-  const ab = quem ? abertura.replace('{quem}', quem) : abertura.replace(/,?\s*\{quem\}/, '').replace(/\s+:/, ':');
+  const quem = g.publicoNoTitulo ? g.publicos[0] : ''; // só quando o título fala do público (evita errar quem é afetado)
   const tem = { numero: false, data: false, antesDepois: false };
 
   // quadrinhos que cabem numa frase (na ordem em que aparecem nela)
@@ -125,30 +138,50 @@ function pecas(g, k, cfg) {
     return vs.sort((a, b) => a.pos - b.pos);
   }
 
+  // Molde fixo, sem enfeite falado: 1) "Primeira." + manchete  2) o fato (frase da matéria com número, data ou mudança)
+  // 3) "Afeta <público>." (só quando a matéria diz quem). O selo te ajuda/pesa fica na tela.
   const falas = [];
-  // 1ª fala: "Primeira. Boa notícia, trabalhador CLT: <manchete>." com a foto (e o quadrinho da manchete, se tiver)
-  const inicio = `${ORD[k]}. ${ab}`;
-  const texto0 = `${inicio}${curto}.`;
   falas.push({
-    texto: texto0,
-    visuais: [{ v: { tipo: g.foto ? 'foto' : 'manchete', titulo: curto, quem: quem ? quem[0].toUpperCase() + quem.slice(1) : 'Todo mundo', selo: g.lado, foto: g.foto, icone: g.tema.icone }, pos: 0 }, ...visuaisDe(curto, inicio.length)],
+    texto: `${ORD[k]}. ${curto}.`,
+    visuais: [{ v: { tipo: g.foto ? 'foto' : 'manchete', titulo: curto, quem: quem ? quem[0].toUpperCase() + quem.slice(1) : '', selo: g.lado, foto: g.foto, icone: g.tema.icone }, pos: 0 }, ...visuaisDe(curto, `${ORD[k]}. `.length)],
   });
-  // frases do resumo que trazem quadrinho
+  // frases da matéria que trazem quadrinho (número, data, antes/depois), na ordem do texto
+  const fatos = [];
   for (const f of fs) {
     const t = frasCurta(f);
+    if (!t) continue;
     const vs = visuaisDe(t, 0);
-    if (vs.length) falas.push({ texto: t, visuais: vs });
+    if (vs.length) fatos.push({ texto: t, visuais: vs });
   }
-  // sem número nem antes/depois: "Entenda" com uma frase do resumo (ou um resumo do efeito)
-  if (!tem.numero && !tem.antesDepois) {
-    const usadas = new Set(falas.map((f) => f.texto));
-    const f = fs.map((x) => frasCurta(x, 26)).find((x) => !usadas.has(x));
-    const fala = f || { ajuda: `Resumindo: é bom pra ${quem || 'você'}.`, prejudica: `Resumindo: pode pesar no bolso de ${quem || 'quem assiste'}.`, neutro: `Resumindo: ${quem || 'todo mundo'}, fica de olho.` }[g.lado];
-    falas.push({ texto: fala, visuais: [{ v: { tipo: 'fluxo', rotulo: 'ENTENDA', passos: [`${g.tema.icone} ${curto.length > 60 ? curto.slice(0, 57).replace(/\s\S*$/, '') + '...' : curto}`, `👥 ${quem || 'todo mundo'}`, EFEITO[g.lado]], fim: g.lado }, pos: 0 }] });
+  // sem número nem data: a 1ª frase da matéria, com o quadrinho "Entenda"
+  if (!fatos.length) {
+    const f = fs.map((x) => frasCurta(x)).find(Boolean);
+    const fluxo = { v: { tipo: 'fluxo', rotulo: 'ENTENDA', passos: [`${g.tema.icone} ${curto.length > 60 ? curto.slice(0, 57).replace(/\s\S*$/, '') + '...' : curto}`, ...(quem ? [`👥 ${quem}`] : []), EFEITO[g.lado]], fim: g.lado }, pos: 0 };
+    if (f) fatos.push({ texto: f, visuais: [fluxo] });
+    else falas[0].visuais.push({ ...fluxo, pos: falas[0].texto.length - 1 });
   }
-  const dicas = cfg.dicas[g.tema.nome];
-  if (dicas && (g.lado === 'prejudica' || /Golpes|Consumidor/.test(g.tema.nome))) falas.push({ texto: `Dica: ${dicas[0]}.`, visuais: [{ v: { tipo: 'dica', rotulo: 'O QUE FAZER', itens: dicas.slice(0, 2) }, pos: 0 }] });
+  if (fatos.length) falas.push(fatos.shift());
+  if (quem) falas.push({ texto: `Afeta ${quem}.`, visuais: [] });
+  falas.push(...fatos); // o resto só entra se sobrar tempo
   return falas;
+}
+
+// sirene "ué-ué" feita por código (sem direito autoral): o tom sobe e desce a cada 0,55 s, com harmônicos
+// para soar como alarme, e some no fim da abertura
+function sirene(dur, taxa) {
+  const n = Math.round(dur * taxa);
+  const b = Buffer.alloc(n * 2);
+  let fase = 0;
+  for (let i = 0; i < n; i++) {
+    const t = i / taxa;
+    const ciclo = (t % 0.55) / 0.55;
+    const f = 650 + 650 * (ciclo < 0.5 ? ciclo * 2 : 2 - ciclo * 2); // 650 Hz -> 1300 Hz -> 650 Hz
+    fase += (2 * Math.PI * f) / taxa;
+    const onda = Math.sin(fase) + 0.35 * Math.sin(2 * fase) + 0.18 * Math.sin(3 * fase);
+    const env = Math.min(1, t / 0.05) * Math.min(1, (dur - t) / 0.4);
+    b.writeInt16LE(Math.round(onda * env * 0.5 * 32767 / 1.53), i * 2);
+  }
+  return b;
 }
 
 // ---------------------------------------------------------------- página
@@ -158,13 +191,17 @@ function cenaHTML(c, k) {
   const base = `<section class="cena" data-ini="${c.ini}" data-dur="${c.dur}">`;
   if (c.tipo === 'gancho')
     return base + `<div class="meio">${c.palavras.map((p, i) => A(i * 0.16, 'slam', `<div class="kin ${i === 3 ? 'ouro' : ''}">${p}</div>`)).join('')}${A(0.7, 'cresce', '<div class="barra"></div>')}</div></section>`;
+  if (c.tipo === 'alarme')
+    return base.replace('class="cena"', 'class="cena vermelha"') + `<div class="luz"></div><div class="meio centro">${A(0, 'pop', '<div class="dedo">🫵</div>')}${A(0.12, 'sobe', '<div class="faixa">NOTÍCIAS RÁPIDAS</div>')}${A(0.3, 'slam', '<div class="kin">QUE AFETAM</div>')}${A(0.42, 'slam', '<div class="kin ouro">VOCÊ</div>')}${A(0.62, 'pop', '<div class="kin">EM 1 MINUTO</div>')}</div></section>`;
+  if (c.tipo === 'conta')
+    return base.replace('class="cena"', 'class="cena vermelha" data-fixo="1"') + `<div class="luz"></div><div class="meio centro">${A(0, 'slam', `<div class="contagem">${c.n}</div>`)}</div></section>`;
   if (c.tipo === 'fecho')
     return base + `<div class="meio centro">${A(0, 'slam', '<div class="kin">SEGUE O</div>')}${A(0.12, 'slam', '<div class="kin ouro">THE SUMMIT</div>')}${A(0.35, 'sobe', '<div class="sub2">O que mexe no seu bolso e nos seus direitos, todo dia</div>')}${A(0.55, 'pulsa', '<div class="botao">+ SEGUIR</div>')}</div></section>`;
   if (c.tipo === 'foto' || c.tipo === 'manchete') {
     const [s, cor] = SELO[c.selo];
     const h1 = `<h1 style="font-size:${c.titulo.length > 70 ? 70 : c.titulo.length > 45 ? 84 : 100}px">${esc(c.titulo)}</h1>`;
     const fundo = c.tipo === 'foto' ? `<div class="foto" style="background-image:url(${c.foto.dataUrl})"></div><div class="grad"></div><div class="cred">Imagem: ${esc(c.foto.credito ? c.foto.credito : c.foto.veiculo)}</div>` : `<div class="icone-grande">${c.icone}</div>`;
-    return base + fundo + `<div class="txt ${c.tipo === 'manchete' ? 'txt-alto' : ''}">${A(0.04, 'pop', `<div class="selo" style="background:${cor}">${s}</div>`)}${A(0.12, 'sobe', h1)}${A(0.4, 'esq', `<div class="chip">👥 ${esc(c.quem)}</div>`)}</div></section>`;
+    return base + fundo + `<div class="txt ${c.tipo === 'manchete' ? 'txt-alto' : ''}">${A(0.04, 'pop', `<div class="selo" style="background:${cor}">${s}</div>`)}${A(0.12, 'sobe', h1)}${c.quem ? A(0.4, 'esq', `<div class="chip">👥 ${esc(c.quem)}</div>`) : ''}</div></section>`;
   }
   const rot = (r) => A(0, 'esq', `<div class="rotulo">${r}</div>`);
   if (c.tipo === 'antesDepois')
@@ -215,6 +252,9 @@ h1{font-family:'PT Serif';line-height:1.05;margin-bottom:30px}
 .passo{font-size:60px;font-weight:700;background:#3a352f;border-radius:24px;padding:30px 36px;line-height:1.15}.fim-prejudica{background:#B3321F}.fim-ajuda{background:#2F6B3A}.fim-neutro{background:#5E574F}
 .item{font-size:62px;font-weight:700;background:#3a352f;border-radius:24px;padding:30px 36px;display:flex;gap:28px;align-items:center;line-height:1.15}.check{color:#191612;background:#E2A23B;border-radius:50%;min-width:84px;height:84px;display:flex;align-items:center;justify-content:center;font-size:52px}
 .kin{font-family:'PT Serif';font-size:150px;line-height:1.05}.ouro{color:#E2A23B}.barra{height:16px;width:300px;background:#E2A23B;border-radius:8px;margin-top:30px}
+.vermelha{background:#B3321F}.luz{position:absolute;inset:0;background:#191612}
+.dedo{font-size:380px;line-height:1}.faixa{font-size:96px;font-weight:700;letter-spacing:6px;color:#191612;background:#F2EEE7;padding:12px 40px;border-radius:16px;margin:20px 0}
+.contagem{font-family:'PT Serif';font-size:900px;line-height:1;color:#F2EEE7;text-shadow:0 30px 80px rgba(0,0,0,.5)}
 .botao{margin-top:50px;font-size:64px;font-weight:700;color:#191612;background:#E2A23B;padding:22px 60px;border-radius:60px}
 </style></head><body>
 ${cenas.map(cenaHTML).join('\n')}
@@ -233,7 +273,11 @@ window.render = (t) => {
     c.style.display = ativo ? 'block' : 'none';
     if (!ativo) return;
     const lt = t - ini;
-    c.style.transform = 'translateX(' + ((1 - ease(lt / 0.2)) * 100) + '%)';
+    c.style.transform = c.dataset.fixo ? '' : 'translateX(' + ((1 - ease(lt / 0.2)) * 100) + '%)';
+    const luz = c.querySelector('.luz');
+    if (luz) luz.style.opacity = Math.sin(t * Math.PI * 2 / 0.55) > 0 ? 0.55 : 0; // pisca no ritmo da sirene
+    const dedo = c.querySelector('.dedo');
+    if (dedo) dedo.style.transform = 'scale(' + (1 + 0.12 * Math.abs(Math.sin(t * Math.PI / 0.55))).toFixed(3) + ')'; // dedo "cutucando" quem assiste
     const foto = c.querySelector('.foto');
     if (foto) foto.style.transform = 'scale(' + (1.02 + 0.08 * (lt / dur)) + ')';
     c.querySelectorAll('.a').forEach((el) => {
@@ -285,28 +329,29 @@ export async function gerarVideo(lista, cfg, { pasta, python, voz, ffmpeg, chrom
   const ANTES = 0.12; // o quadrinho entra um pouquinho antes da palavra (o olho precisa de tempo)
   for (const g of lista) if (g.foto) g.foto.dataUrl = `data:image/${g.foto.ext === 'jpg' ? 'jpeg' : g.foto.ext};base64,${g.foto.b.toString('base64')}`;
   const noticias = lista.slice(0, V.maxNoticias).map((g, k) => pecas(g, k, cfg));
-  const gancho = (n) => ({ texto: `${NUM_TXT[n]} ${n === 1 ? 'coisa que mexe' : 'coisas que mexem'} com a sua vida hoje. Sem enrolação.`, visuais: [{ v: { tipo: 'gancho', palavras: [`${n} ${n === 1 ? 'COISA' : 'COISAS'}`, n === 1 ? 'QUE MEXE' : 'QUE MEXEM', 'COM A SUA', 'VIDA HOJE'] }, pos: 0 }] });
+  // ABERTURA com alarme: tela vermelha piscando, dedo apontando para quem assiste e a sirene atrás
+  const abertura = [{ texto: 'Presta atenção! Notícias rápidas que afetam você, em um minuto.', visuais: [{ v: { tipo: 'alarme' }, pos: 0 }], gap: 0.3 }];
   const fecho = { texto: cfg.fecho[0], visuais: [{ v: { tipo: 'fecho' }, pos: 0 }] };
-  const ganchos = [1, 2, 3, 4, 5, 6].slice(0, noticias.length).map(gancho);
   // narra tudo de uma vez (as marcas são as posições dos quadrinhos; o "AGORA" do antes/depois também)
-  const todas = [...ganchos, fecho, ...noticias.flat()];
+  const todas = [...abertura, fecho, ...noticias.flat()];
   for (const f of todas) f.marcas = f.visuais.flatMap((x) => (x.posDepois != null ? [x.pos, x.posDepois] : [x.pos]));
   const audios = narrar(todas, { python, voz, velocidade: V.velocidade, pronuncia: cfg.pronuncia, pasta });
   todas.forEach((f, i) => {
     f.audio = audios[i];
-    f.dur = audios[i].dur + GAP;
+    f.dur = audios[i].dur + (f.gap ?? GAP);
   });
   // escolhe o que cabe: cada notícia entra com a 1ª fala (foto) e a 2ª; depois completa com as outras
   const soma = (l) => l.reduce((s, f) => s + f.dur, 0);
   let usados = [];
-  let total = ganchos[noticias.length - 1].dur + fecho.dur;
+  let total = soma(abertura) + fecho.dur;
   for (const fs of noticias) {
-    const nucleo = fs.slice(0, 2);
+    let nucleo = fs.slice(0, 3);
+    if (total + soma(nucleo) > V.duracaoMax) nucleo = fs.slice(0, 2);
     if (total + soma(nucleo) > V.duracaoMax) continue;
     usados.push({ fs, sel: nucleo });
     total += soma(nucleo);
   }
-  for (let r = 2; r < 8; r++)
+  for (let r = 3; r < 8; r++)
     for (const u of usados) {
       const f = u.fs[r];
       if (f && total + f.dur <= V.duracaoMax) {
@@ -314,8 +359,7 @@ export async function gerarVideo(lista, cfg, { pasta, python, voz, ffmpeg, chrom
         total += f.dur;
       }
     }
-  const g0 = ganchos[usados.length - 1];
-  const sequencia = [g0, ...usados.flatMap((u) => u.fs.filter((f) => u.sel.includes(f))), fecho];
+  const sequencia = [...abertura, ...usados.flatMap((u) => u.fs.filter((f) => u.sel.includes(f))), fecho];
 
   // linha do tempo: cada quadrinho entra no instante da sua palavra
   const cenas = [];
@@ -338,8 +382,10 @@ export async function gerarVideo(lista, cfg, { pasta, python, voz, ffmpeg, chrom
     c.depoisAt = c.depoisAbs != null ? Math.max(0.3, c.depoisAbs - c.ini) : null;
   });
   const taxa = sequencia[0].audio.taxa;
-  const pcm = Buffer.concat(sequencia.flatMap((f) => [f.audio.pcm, Buffer.alloc(Math.round(GAP * taxa) * 2)]));
+  const pcm = Buffer.concat(sequencia.flatMap((f) => [f.audio.pcm, Buffer.alloc(Math.round((f.gap ?? GAP) * taxa) * 2)]));
   writeFileSync(join(pasta, 'narracao.wav'), wav(pcm, taxa));
+  const INTRO = soma(abertura); // a sirene toca na abertura; a trilha entra depois dela
+  writeFileSync(join(pasta, 'sirene.wav'), wav(sirene(INTRO, taxa), taxa));
   writeFileSync(join(pasta, 'video.html'), pagina(cenas, TOTAL, data));
   writeFileSync(join(pasta, 'roteiro-falado.txt'), sequencia.map((f) => f.texto).join('\n'));
 
@@ -353,7 +399,10 @@ export async function gerarVideo(lista, cfg, { pasta, python, voz, ffmpeg, chrom
   const mp4 = join(pasta, `minuto-${data.replace(/\D/g, '-')}.mp4`);
   const temTrilha = trilha && existsSync(trilha);
   const ff = spawn(ffmpeg, ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', join(pasta, 'narracao.wav'),
-    ...(temTrilha ? ['-stream_loop', '-1', '-i', trilha, '-filter_complex', `[1:a]volume=1.6,apad[voz];[2:a]volume=${V.volumeMusica ?? 0.16},afade=t=out:st=${(TOTAL - 1.2).toFixed(2)}:d=1.2[mus];[voz][mus]amix=inputs=2:duration=first:normalize=0[a]`, '-map', '0:v', '-map', '[a]'] : ['-map', '0:v', '-map', '1:a']),
+    '-i', join(pasta, 'sirene.wav'),
+    ...(temTrilha ? ['-stream_loop', '-1', '-i', trilha] : []),
+    '-filter_complex', `[1:a]volume=1.6,apad[voz];[2:a]volume=${V.volumeSirene ?? 0.35}[sir]` + (temTrilha ? `;[3:a]volume=${V.volumeMusica ?? 0.16},adelay=${Math.round(INTRO * 1000)}:all=1,afade=t=in:st=${INTRO.toFixed(2)}:d=0.6,afade=t=out:st=${(TOTAL - 1.2).toFixed(2)}:d=1.2[mus];[voz][sir][mus]amix=inputs=3` : ';[voz][sir]amix=inputs=2') + ':duration=first:normalize=0[a]',
+    '-map', '0:v', '-map', '[a]',
     '-t', TOTAL.toFixed(2), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
   const fim = new Promise((ok, falha) => ff.on('close', (c) => (c === 0 ? ok() : falha(new Error(`ffmpeg saiu com código ${c}`)))));
   fim.catch(() => {}); // (o erro é tratado no await abaixo)

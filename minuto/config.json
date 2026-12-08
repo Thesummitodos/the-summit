@@ -279,6 +279,14 @@
     "%"
   ],
   "publicos": {
+    "produtor rural": [
+      "rural",
+      "rurais",
+      "produtor* rura*",
+      "agricultor*",
+      "pecuarista*",
+      "agronegócio"
+    ],
     "aposentados e pensionistas": [
       "aposentad*",
       "pensionista*",
@@ -554,7 +562,11 @@
     "realeza",
     "rei charles",
     "duque",
-    "duquesa"
+    "duquesa",
+    "cupom",
+    "cupons",
+    "achadinho*",
+    "ofertas do dia"
   ],
   "preferidos": [
     "Poder360",
@@ -959,7 +971,8 @@
       "quem usa redes sociais": "quem usa rede social",
       "estudante": "estudante",
       "quem viaja de avião": "quem viaja",
-      "todo mundo que paga conta": "você"
+      "todo mundo que paga conta": "você",
+      "produtor rural": "produtor rural"
     },
     "ganchoLegenda": [
       "{N} coisas que mexem com a sua vida hoje. Sem enrolação."

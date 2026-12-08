@@ -66,7 +66,7 @@ export function montarPost(lista, cfg, { sortear, data, falado }) {
   // ---- legenda pronta para colar (créditos das fotos sempre com "Imagem:")
   const fontes = [...new Set(lista.flatMap((g) => g.itens.map((i) => i.veiculo)))].slice(0, 6);
   const creditos = [...new Set(lista.filter((g) => g.foto).map((g) => (g.foto.credito ? `${g.foto.credito} (${g.foto.veiculo})` : g.foto.veiculo)))];
-  const gancho = falado?.[0] || sortear(P.ganchoLegenda, 'gancho-legenda').replace('{N}', NUM_TXT[n] || String(n));
+  const gancho = sortear(P.ganchoLegenda, 'gancho-legenda').replace('{N}', NUM_TXT[n] || String(n));
   const legenda = [
     `⏱️ Minuto The Summit | ${data}`,
     gancho,

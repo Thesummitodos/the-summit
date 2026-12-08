@@ -110,6 +110,7 @@ function analisar(g) {
   return {
     tema: temas[0].t,
     publicos: publicos.slice(0, 2).map((x) => x.p.nome),
+    publicoNoTitulo: publicos.length > 0 && contar(publicos[0].p.re, titulos) > 0, // o vídeo só diz "Afeta ..." quando o título fala do público
     impacto,
     lado: ajuda > prej ? 'ajuda' : prej > ajuda ? 'prejudica' : 'neutro',
     quando: quandoM ? quandoM[0] : '',
