@@ -2,8 +2,9 @@
   "name": "minuto-the-summit",
   "private": true,
   "type": "module",
-  "description": "Minuto The Summit: só o vídeo precisa de pacote (puppeteer-core, para o Chrome fotografar os quadros).",
+  "description": "Minuto The Summit: pacotes só do vídeo (puppeteer-core: o Chrome fotografa os quadros; ffmpeg-static: junta quadros, voz e música).",
   "dependencies": {
-    "puppeteer-core": "23.11.1"
+    "puppeteer-core": "23.11.1",
+    "ffmpeg-static": "5.2.0"
   }
 }

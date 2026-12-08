@@ -12,6 +12,8 @@ import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { falar, wav } from './falar.mjs';
+import { createRequire } from 'node:module';
+const requerer = createRequire(import.meta.url);
 
 const FPS = 30;
 const ORD = ['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta', 'Sexta'];
@@ -334,7 +336,12 @@ export async function gerarVideo(lista, cfg, { pasta, piper, voz, ffmpeg, chrome
 export function ferramentas() {
   const ok = (cmd, arg = '--version') => spawnSync(cmd, [arg]).status === 0;
   const chrome = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(existsSync);
-  const ffmpeg = process.env.FFMPEG || (ok('ffmpeg', '-version') ? 'ffmpeg' : null);
+  let ffmpeg = process.env.FFMPEG || (ok('ffmpeg', '-version') ? 'ffmpeg' : null);
+  if (!ffmpeg) {
+    try {
+      ffmpeg = requerer('ffmpeg-static'); // pacote do minuto/ (npm i --prefix minuto)
+    } catch {}
+  }
   const piper = process.env.PIPER || (ok('piper', '--help') ? 'piper' : null);
   const voz = process.env.PIPER_VOZ;
   const faltam = [!chrome && 'Chrome', !ffmpeg && 'ffmpeg', !piper && 'Piper', !(voz && existsSync(voz)) && 'voz do Piper (PIPER_VOZ)'].filter(Boolean);
