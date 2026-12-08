@@ -12,7 +12,8 @@
 //
 // Uso local:  node minuto/minuto.mjs --seco          (mostra na tela e salva as fotos em minuto/saida, não envia)
 //             node minuto/minuto.mjs --seco --video  (também gera o vídeo em minuto/saida)
-// Vídeo (5.): narração Piper (PIPER e PIPER_VOZ), Chrome (CHROME) e ffmpeg (FFMPEG); sem eles, sai sem vídeo.
+// Vídeo (5.): voz Piper (pip install piper-tts; PIPER_VOZ = arquivo da voz Faber; PIPER_PYTHON se o python for outro),
+//             Chrome (CHROME) e ffmpeg (FFMPEG ou o pacote ffmpeg-static); sem eles, sai sem vídeo.
 // Variáveis:  MINUTO_TELEGRAM_TOKEN (para enviar), MINUTO_CHAT_ID (sem ela o robô procura quem mandou /start),
 //             REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET (opcionais: sem elas o Reddit fica de fora)
 

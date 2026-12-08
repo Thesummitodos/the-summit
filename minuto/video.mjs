@@ -6,12 +6,18 @@
 //   data        calendário com a data que importa ("16 de dezembro", "a partir de 1º de janeiro")
 //   fluxo       o que é -> pra quem -> te ajuda ou pesa (quando não há número nem antes/depois)
 //   dica        o que fazer (lista por tema em config.json), quando a notícia pesa no bolso ou é golpe
+// SINCRONIA: cada quadrinho entra na palavra em que é falado (o número aparece quando o narrador diz o número).
+// O tempo de cada palavra é estimado pelos fonemas (minuto/voz.py).
 // Entra o máximo de notícias que couber no tempo (config video.duracaoMax). Reloginho no alto conta a duração
 // do vídeo até zero. Página HTML com render(t); o Chrome fotografa 30 quadros/s e o ffmpeg junta com a fala e a trilha.
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
-import { falar, wav } from './falar.mjs';
+import { prepararFala, wav } from './falar.mjs';
+import { readFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const AQUI = dirname(fileURLToPath(import.meta.url));
 import { createRequire } from 'node:module';
 const requerer = createRequire(import.meta.url);
 
@@ -48,86 +54,101 @@ const RE_DATA = new RegExp(String.raw`(a partir d[eoa]s?\s|até\s(?:o dia\s)?)?\
 const valorNum = (s) => Number(s.replace(/\.(?=\d{3}\b)/g, '').replace(',', '.'));
 const ESC_CURTA = { mil: ' mil', milhão: ' mi', milhões: ' mi', bilhão: ' bi', bilhões: ' bi' };
 
+// acha números que valem quadrinho (pula datas, anos, "3 dias")
+const RE_VALOR_G = new RegExp(RE_VALOR.source, 'gi');
+function acharNumero(t) {
+  for (const m of t.matchAll(RE_VALOR_G)) {
+    const depois = t.slice(m.index);
+    if (new RegExp(String.raw`^\d{1,2}º?\sde\s(${MESES.join('|')})`, 'i').test(depois)) continue;
+    let n;
+    if (m[1]) n = { pre: 'R$ ', v: valorNum(m[2]), dec: m[2].includes(',') ? 2 : 0, suf: m[3] ? ESC_CURTA[m[3].trim()] : '', rot: '' };
+    else if (m[4]) n = { pre: '', v: valorNum(m[4]), dec: m[4].includes(',') ? 1 : 0, suf: '%', rot: '' };
+    else n = { pre: '', v: valorNum(m[5]), dec: m[5].includes(',') ? 1 : 0, suf: m[6] ? ESC_CURTA[m[6].trim()] : '', rot: m[7] };
+    if (!(n.v > 0)) continue;
+    if (!n.pre && !n.suf && ((n.v >= 1900 && n.v <= 2100) || /^(dias?|anos?|meses|horas?|vezes|minutos?|semanas?)\b/i.test(n.rot || ''))) continue;
+    if (!n.rot) {
+      const resto = t.slice(m.index + m[0].length).replace(/^[\s,]*(de |do |da |no |na |em )?/, '').split(/[,.;]/)[0];
+      n.rot = resto.split(' ').slice(0, 5).join(' ');
+    }
+    n.rot = (n.rot || '').replace(/\([^)]*\)?/g, '').trim().replace(/(\s(?:à|a|ao|o|os|as|de|do|da|dos|das|que|e|em|no|na|para|pra|com|por|sobre))+$/i, '').trim();
+    return { n, pos: m.index };
+  }
+  return null;
+}
+
+// As peças de uma notícia. Cada FALA (frase narrada) leva os quadrinhos dela, presos na palavra em que entram:
+// { texto, visuais: [{ v: {tipo...}, pos }] }  (pos = posição no texto da fala onde o quadrinho aparece)
 function pecas(g, k, cfg) {
   const titulo = g.titulo.replace(/\s*[|–-]\s*[^|–-]{2,30}$/, '');
   const curto = tituloCurto(titulo);
   const resumos = [...new Set(g.itens.map((i) => i.resumo).filter(Boolean))];
   const fs = [...new Set(resumos.flatMap(frases))].filter((f) => !f.startsWith(titulo.slice(0, 30)));
-  const texto = [titulo, ...fs];
   const quem = g.publicos[0] || '';
-  const abertura = (cfg.aberturas[g.lado] && cfg.aberturas[g.lado][k % cfg.aberturas[g.lado].length]) || '';
+  const lista = cfg.aberturas[g.lado] || [''];
+  const abertura = lista[k % lista.length];
   const ab = quem ? abertura.replace('{quem}', quem) : abertura.replace(/,?\s*\{quem\}/, '').replace(/\s+:/, ':');
-  const usadas = new Set();
-  const frase = (re) => {
-    const f = texto.find((x) => re.test(x) && !usadas.has(x));
-    if (f) usadas.add(f);
-    return f;
-  };
-  const out = [];
-  out.push({ tipo: g.foto ? 'foto' : 'manchete', fala: `${ORD[k]}. ${ab}${curto}.`, titulo: curto, quem: quem ? quem[0].toUpperCase() + quem.slice(1) : 'Todo mundo', selo: g.lado, foto: g.foto, icone: g.tema.icone });
-  usadas.add(titulo);
+  const tem = { numero: false, data: false, antesDepois: false };
 
-  // antes -> depois
-  const escalas = [...new Set(texto.join(' ').match(RE_ESCALA) || [])].map((e) => e.replace(/\s/g, '').replace('×', 'x'));
-  const escalaNaManchete = RE_ESCALA.test(titulo);
-  RE_ESCALA.lastIndex = 0;
-  const mA = escalaNaManchete && escalas.length >= 2 ? null : texto.map((t) => t.match(RE_ANTES)).find(Boolean);
-  if (mA) {
-    const f = frase(RE_ANTES);
-    const lado = (pre, n, suf) => `${pre ? 'R$ ' : ''}${n}${suf ? (suf.trim() === '%' ? '%' : ESC_CURTA[suf.trim()] || '') : ''}`;
-    const fonte = texto.find((t) => t.includes(mA[0])) || '';
-    const unidade = mA[6] || mA[4] ? '' : (fonte.slice(fonte.indexOf(mA[0]) + mA[0].length).match(/^\s([a-zà-ú]{3,})/) || [])[1] || '';
-    out.push({ tipo: 'antesDepois', fala: frasCurta(f), antes: [lado(mA[1], mA[2], mA[3]), unidade], depois: [lado(mA[4], mA[5], mA[6]), unidade] });
-  } else if (escalas.length >= 2) {
-    const [a, d] = /fim|acaba|troca|substitu|passa/i.test(texto.join(' ')) && escalas.includes('6x1') ? ['6x1', escalas.find((e) => e !== '6x1')] : escalas;
-    const desc = (e) => `${e[0]} dias de trabalho, ${e[2]} de folga`;
-    const f = frase(/\d\s?[x×]\s?\d/) || '';
-    out.push({ tipo: 'antesDepois', fala: f ? frasCurta(f) : '', antes: [a, desc(a)], depois: [d, desc(d)] });
-  }
-
-  // número grande
-  const fN = texto.find((t) => RE_VALOR.test(t.replace(RE_DATA, '')) && !(mA && t.match(RE_ANTES)));
-  if (fN) {
-    const m = fN.replace(RE_DATA, '').match(RE_VALOR);
-    let n;
-    if (m[1]) n = { pre: 'R$ ', v: valorNum(m[2]), dec: m[2].includes(',') ? 2 : 0, suf: m[3] ? ESC_CURTA[m[3].trim()] : '', rot: '' };
-    else if (m[4]) n = { pre: '', v: valorNum(m[4]), dec: m[4].includes(',') ? 1 : 0, suf: '%', rot: '' };
-    else n = { pre: '', v: valorNum(m[5]), dec: m[5].includes(',') ? 1 : 0, suf: m[6] ? ESC_CURTA[m[6].trim()] : '', rot: m[7] };
-    const anoOuDia = !n.pre && !n.suf && (n.v >= 1900 && n.v <= 2100 || /^(dias?|anos?|meses|horas?|vezes|minutos?)$/i.test(n.rot || ''));
-    if (n.v > 0 && !anoOuDia) {
-      // rótulo: o que vem depois do número na frase
-      if (!n.rot) {
-        const depois = fN.slice(fN.indexOf(m[0]) + m[0].length).replace(/^[\s,]*(de |do |da |no |na |em )?/, '').split(/[,.;]/)[0];
-        n.rot = depois.split(' ').slice(0, 5).join(' ');
+  // quadrinhos que cabem numa frase (na ordem em que aparecem nela)
+  function visuaisDe(texto, base) {
+    const vs = [];
+    const escalas = [...texto.matchAll(RE_ESCALA)];
+    const mA = texto.match(RE_ANTES);
+    if (!tem.antesDepois && mA) {
+      const lado = (pre, n, suf) => `${pre ? 'R$ ' : ''}${n}${suf ? (suf.trim() === '%' ? '%' : ESC_CURTA[suf.trim()] || '') : ''}`;
+      const unidade = mA[6] || mA[4] ? '' : (texto.slice(mA.index + mA[0].length).match(/^\s([a-zà-ú]{3,})/) || [])[1] || '';
+      const pPara = mA.index + mA[0].search(/\s(para|pra)\s/i);
+      vs.push({ v: { tipo: 'antesDepois', antes: [lado(mA[1], mA[2], mA[3]), unidade], depois: [lado(mA[4], mA[5], mA[6]), unidade] }, pos: base + mA.index, posDepois: base + pPara });
+      tem.antesDepois = true;
+    } else if (!tem.antesDepois && escalas.length) {
+      // escala na frase: "6x1" (e a nova, se aparecer no texto da notícia)
+      const todas = [...new Set([titulo, ...fs].join(' ').match(RE_ESCALA) || [])].map((e) => e.replace(/\s/g, '').replace('×', 'x'));
+      if (todas.length >= 2) {
+        const a = todas.includes('6x1') ? '6x1' : todas[0];
+        const d = todas.find((e) => e !== a);
+        const desc = (e) => `${e[0]} dias de trabalho, ${e[2]} de folga`;
+        vs.push({ v: { tipo: 'antesDepois', antes: [a, desc(a)], depois: [d, desc(d)] }, pos: base + escalas[0].index });
+        tem.antesDepois = true;
       }
-      n.rot = (n.rot || '').replace(/\([^)]*\)?/g, '').trim().replace(/(\s(?:à|a|ao|o|os|as|de|do|da|dos|das|que|e|em|no|na|para|pra|com|por|sobre))+$/i, '').trim();
-      const jaDita = usadas.has(fN);
-      usadas.add(fN);
-      out.push({ tipo: 'numero', fala: jaDita ? '' : frasCurta(fN), valor: n.v, dec: n.dec, pre: n.pre, suf: n.suf, rotulo: n.rot || '', sub: '' });
     }
+    const num = acharNumero(texto);
+    if (!tem.numero && num && !(mA && num.pos >= mA.index && num.pos <= mA.index + mA[0].length)) {
+      vs.push({ v: { tipo: 'numero', valor: num.n.v, dec: num.n.dec, pre: num.n.pre, suf: num.n.suf, rotulo: num.n.rot }, pos: base + num.pos });
+      tem.numero = true;
+    }
+    const mD = texto.match(RE_DATA);
+    if (!tem.data && mD) {
+      const mes = MESES.indexOf(mD[3].toLowerCase());
+      vs.push({ v: { tipo: 'data', dia: String(+mD[2]), mes: MESES[mes].slice(0, 3).toUpperCase(), texto: /até/i.test(mD[1] || '') ? 'Prazo final' : /partir/i.test(mD[1] || '') ? 'Começa a valer' : 'Anota aí' }, pos: base + mD.index });
+      tem.data = true;
+    }
+    return vs.sort((a, b) => a.pos - b.pos);
   }
 
-  // data
-  const fD = texto.find((t) => RE_DATA.test(t));
-  if (fD) {
-    const m = fD.match(RE_DATA);
-    const mes = MESES.indexOf(m[3].toLowerCase());
-    const jaFalada = usadas.has(fD);
-    usadas.add(fD);
-    out.push({ tipo: 'data', fala: jaFalada ? '' : frasCurta(fD), dia: String(+m[2]), mes: MESES[mes].slice(0, 3).toUpperCase(), texto: /até/i.test(m[1] || '') ? 'Prazo final' : /partir/i.test(m[1] || '') ? 'Começa a valer' : 'Anota aí', sub: '' });
+  const falas = [];
+  // 1ª fala: "Primeira. Boa notícia, trabalhador CLT: <manchete>." com a foto (e o quadrinho da manchete, se tiver)
+  const inicio = `${ORD[k]}. ${ab}`;
+  const texto0 = `${inicio}${curto}.`;
+  falas.push({
+    texto: texto0,
+    visuais: [{ v: { tipo: g.foto ? 'foto' : 'manchete', titulo: curto, quem: quem ? quem[0].toUpperCase() + quem.slice(1) : 'Todo mundo', selo: g.lado, foto: g.foto, icone: g.tema.icone }, pos: 0 }, ...visuaisDe(curto, inicio.length)],
+  });
+  // frases do resumo que trazem quadrinho
+  for (const f of fs) {
+    const t = frasCurta(f);
+    const vs = visuaisDe(t, 0);
+    if (vs.length) falas.push({ texto: t, visuais: vs });
   }
-
-  // fluxo (quando não tem número nem antes/depois)
-  if (!out.some((p) => p.tipo === 'numero' || p.tipo === 'antesDepois')) {
-    const f = fs.find((x) => !usadas.has(x));
-    if (f) usadas.add(f);
-    out.push({ tipo: 'fluxo', fala: f ? frasCurta(f, 26) : '', rotulo: 'ENTENDA', passos: [`${g.tema.icone} ${curto.length > 60 ? curto.slice(0, 57).replace(/\s\S*$/, '') + '...' : curto}`, `👥 ${quem || 'todo mundo'}`, EFEITO[g.lado]], fim: g.lado });
+  // sem número nem antes/depois: "Entenda" com uma frase do resumo (ou um resumo do efeito)
+  if (!tem.numero && !tem.antesDepois) {
+    const usadas = new Set(falas.map((f) => f.texto));
+    const f = fs.map((x) => frasCurta(x, 26)).find((x) => !usadas.has(x));
+    const fala = f || { ajuda: `Resumindo: é bom pra ${quem || 'você'}.`, prejudica: `Resumindo: pode pesar no bolso de ${quem || 'quem assiste'}.`, neutro: `Resumindo: ${quem || 'todo mundo'}, fica de olho.` }[g.lado];
+    falas.push({ texto: fala, visuais: [{ v: { tipo: 'fluxo', rotulo: 'ENTENDA', passos: [`${g.tema.icone} ${curto.length > 60 ? curto.slice(0, 57).replace(/\s\S*$/, '') + '...' : curto}`, `👥 ${quem || 'todo mundo'}`, EFEITO[g.lado]], fim: g.lado }, pos: 0 }] });
   }
-
-  // dica
   const dicas = cfg.dicas[g.tema.nome];
-  if (dicas && (g.lado === 'prejudica' || /Golpes|Consumidor/.test(g.tema.nome))) out.push({ tipo: 'dica', fala: `Dica: ${dicas[0]}.`, rotulo: 'O QUE FAZER', itens: dicas.slice(0, 2) });
-  return out;
+  if (dicas && (g.lado === 'prejudica' || /Golpes|Consumidor/.test(g.tema.nome))) falas.push({ texto: `Dica: ${dicas[0]}.`, visuais: [{ v: { tipo: 'dica', rotulo: 'O QUE FAZER', itens: dicas.slice(0, 2) }, pos: 0 }] });
+  return falas;
 }
 
 // ---------------------------------------------------------------- página
@@ -148,9 +169,10 @@ function cenaHTML(c, k) {
   const rot = (r) => A(0, 'esq', `<div class="rotulo">${r}</div>`);
   if (c.tipo === 'antesDepois')
     return base + `<div class="meio">${rot('O QUE MUDOU')}
-      ${A(0.04, 'sobe', `<div class="card cinza"><div class="mini">ANTES</div><div class="grande">${esc(c.antes[0])}</div>${c.antes[1] ? `<div class="desc">${esc(c.antes[1])}</div>` : ''}<div class="risco" data-f="0.3"></div></div>`)}
-      ${A(0.35, 'pop', '<div class="seta">⬇</div>')}
-      ${A(0.45, 'sobe', `<div class="card verde"><div class="mini">AGORA</div><div class="grande">${esc(c.depois[0])}</div>${c.depois[1] ? `<div class="desc">${esc(c.depois[1])}</div>` : ''}</div>`)}</div></section>`;
+      ${A(0.04, 'sobe', `<div class="card cinza"><div class="mini">ANTES</div><div class="grande">${esc(c.antes[0])}</div>${c.antes[1] ? `<div class="desc">${esc(c.antes[1])}</div>` : ''}<div class="risco" data-f="${c.depoisAt != null ? Math.max(0.05, (c.depoisAt - 0.35) / c.dur).toFixed(3) : 0.3}"></div></div>`)}
+      ${c.depoisAt != null ? `<div class="a" data-at="${(c.depoisAt - 0.15).toFixed(2)}" data-e="pop"><div class="seta">⬇</div></div>` : A(0.35, 'pop', '<div class="seta">⬇</div>')}
+      ${c.depoisAt != null ? `<div class="a" data-at="${c.depoisAt.toFixed(2)}" data-e="sobe">` + `<div class="card verde"><div class="mini">AGORA</div><div class="grande">${esc(c.depois[0])}</div>${c.depois[1] ? `<div class="desc">${esc(c.depois[1])}</div>` : ''}</div></div>` : ''}
+      ${c.depoisAt != null ? '' : A(0.45, 'sobe', `<div class="card verde"><div class="mini">AGORA</div><div class="grande">${esc(c.depois[0])}</div>${c.depois[1] ? `<div class="desc">${esc(c.depois[1])}</div>` : ''}</div>`)}</div></section>`;
   if (c.tipo === 'numero')
     return base + `<div class="meio centro">${A(0, 'pop', `<div class="num" data-valor="${c.valor}" data-dec="${c.dec}" data-pre="${esc(c.pre)}" data-suf="${esc(c.suf)}">0</div>`)}${A(0.15, 'sobe', `<div class="numrot">${esc(c.rotulo)}</div>`)}</div></section>`;
   if (c.tipo === 'data')
@@ -215,7 +237,8 @@ window.render = (t) => {
     const foto = c.querySelector('.foto');
     if (foto) foto.style.transform = 'scale(' + (1.02 + 0.08 * (lt / dur)) + ')';
     c.querySelectorAll('.a').forEach((el) => {
-      const p = (lt - (+el.dataset.f) * dur - 0.08) / 0.3;
+      const ent = el.dataset.at != null ? +el.dataset.at : (+el.dataset.f) * dur;
+      const p = (lt - ent - 0.04) / 0.28;
       const e = el.dataset.e;
       let tr = '';
       if (e === 'sobe') tr = 'translateY(' + (1 - ease(p)) * 80 + 'px)';
@@ -226,7 +249,7 @@ window.render = (t) => {
       if (e === 'pulsa') tr = 'scale(' + (p < 1 ? 0.4 + 0.6 * back(p) : 1 + 0.05 * Math.sin(lt * 8)) + ')';
       el.style.opacity = cl(p * 1.6); el.style.transform = tr;
       const num = el.querySelector('.num');
-      if (num) { const v = +num.dataset.valor * ease((lt - (+el.dataset.f) * dur) / 0.9); num.textContent = num.dataset.pre + v.toLocaleString('pt-BR', { minimumFractionDigits: +num.dataset.dec, maximumFractionDigits: +num.dataset.dec }) + num.dataset.suf; }
+      if (num) { const v = +num.dataset.valor * ease((lt - ent) / 0.6); num.textContent = num.dataset.pre + v.toLocaleString('pt-BR', { minimumFractionDigits: +num.dataset.dec, maximumFractionDigits: +num.dataset.dec }) + num.dataset.suf; }
       const risco = el.querySelector('.risco');
       if (risco) risco.style.width = (ease((lt - (+risco.dataset.f) * dur) / 0.25) * 92) + '%';
     });
@@ -240,65 +263,85 @@ window.render = (t) => {
 
 // ---------------------------------------------------------------- principal
 
+// fala todas as frases de uma vez (Python + Piper) e devolve, para cada uma, o áudio, a duração e o instante de cada marca
+function narrar(falas, { python, voz, velocidade, pronuncia, pasta }) {
+  const dir = join(pasta, 'falas');
+  mkdirSync(dir, { recursive: true });
+  const pedido = {
+    voz, velocidade, pasta: dir,
+    falas: falas.map((f, i) => ({ id: `f${i}`, texto: prepararFala(f.texto, pronuncia), marcas: f.marcas.map((p) => prepararFala(f.texto.slice(0, p), pronuncia)) })),
+  };
+  const r = spawnSync(python, [join(AQUI, 'voz.py')], { input: JSON.stringify(pedido), maxBuffer: 64e6 });
+  if (r.status !== 0) throw new Error(`voz.py: ${String(r.stderr).slice(-400)}`);
+  const res = JSON.parse(String(r.stdout));
+  return res.map((x) => ({ ...x, pcm: readFileSync(join(dir, `${x.id}.raw`)) }));
+}
+
 // lista: notícias escolhidas pelo minuto.mjs (com foto opcional { b, ext, credito, veiculo })
-export async function gerarVideo(lista, cfg, { pasta, piper, voz, ffmpeg, chrome, trilha, data }) {
+export async function gerarVideo(lista, cfg, { pasta, python, voz, ffmpeg, chrome, trilha, data }) {
   const V = cfg.video;
   mkdirSync(pasta, { recursive: true });
-  const ops = { piper, voz, velocidade: V.velocidade, pronuncia: cfg.pronuncia };
-  const GAP = 0.1;
-  const comFala = (c) => {
-    if (c.fala) {
-      const a = falar(c.fala, ops);
-      Object.assign(c, { pcm: a.pcm, taxa: a.taxa, dur: a.dur + GAP });
-    } else c.dur = 1.6; // quadrinho sem fala (a frase já foi dita na cena anterior)
-    c.dur = Math.max(c.dur, c.tipo === 'foto' || c.tipo === 'manchete' ? 2.2 : 1.8);
-    return c;
-  };
+  const GAP = 0.12; // respiro entre frases
+  const ANTES = 0.12; // o quadrinho entra um pouquinho antes da palavra (o olho precisa de tempo)
   for (const g of lista) if (g.foto) g.foto.dataUrl = `data:image/${g.foto.ext === 'jpg' ? 'jpeg' : g.foto.ext};base64,${g.foto.b.toString('base64')}`;
-  const porNoticia = lista.slice(0, V.maxNoticias).map((g, k) => pecas(g, k, cfg).map(comFala));
-  const fecho = comFala({ tipo: 'fecho', fala: cfg.fecho[0] });
-  // escolhe o que cabe: cada notícia entra com a foto e o 1º quadrinho; depois completa com os outros
-  const gancho0 = (n) => ({ tipo: 'gancho', fala: `${NUM_TXT[n]} ${n === 1 ? 'coisa que mexe' : 'coisas que mexem'} com a sua vida hoje. Sem enrolação.`, palavras: [`${n} ${n === 1 ? 'COISA' : 'COISAS'}`, n === 1 ? 'QUE MEXE' : 'QUE MEXEM', 'COM A SUA', 'VIDA HOJE'] });
-  let gancho = comFala(gancho0(Math.min(porNoticia.length, V.maxNoticias)));
-  const soma = (l) => l.reduce((s, c) => s + c.dur, 0);
+  const noticias = lista.slice(0, V.maxNoticias).map((g, k) => pecas(g, k, cfg));
+  const gancho = (n) => ({ texto: `${NUM_TXT[n]} ${n === 1 ? 'coisa que mexe' : 'coisas que mexem'} com a sua vida hoje. Sem enrolação.`, visuais: [{ v: { tipo: 'gancho', palavras: [`${n} ${n === 1 ? 'COISA' : 'COISAS'}`, n === 1 ? 'QUE MEXE' : 'QUE MEXEM', 'COM A SUA', 'VIDA HOJE'] }, pos: 0 }] });
+  const fecho = { texto: cfg.fecho[0], visuais: [{ v: { tipo: 'fecho' }, pos: 0 }] };
+  const ganchos = [1, 2, 3, 4, 5, 6].slice(0, noticias.length).map(gancho);
+  // narra tudo de uma vez (as marcas são as posições dos quadrinhos; o "AGORA" do antes/depois também)
+  const todas = [...ganchos, fecho, ...noticias.flat()];
+  for (const f of todas) f.marcas = f.visuais.flatMap((x) => (x.posDepois != null ? [x.pos, x.posDepois] : [x.pos]));
+  const audios = narrar(todas, { python, voz, velocidade: V.velocidade, pronuncia: cfg.pronuncia, pasta });
+  todas.forEach((f, i) => {
+    f.audio = audios[i];
+    f.dur = audios[i].dur + GAP;
+  });
+  // escolhe o que cabe: cada notícia entra com a 1ª fala (foto) e a 2ª; depois completa com as outras
+  const soma = (l) => l.reduce((s, f) => s + f.dur, 0);
   let usados = [];
-  let total = gancho.dur + fecho.dur;
-  for (const cs of porNoticia) {
-    const nucleo = cs.slice(0, 2);
+  let total = ganchos[noticias.length - 1].dur + fecho.dur;
+  for (const fs of noticias) {
+    const nucleo = fs.slice(0, 2);
     if (total + soma(nucleo) > V.duracaoMax) continue;
-    usados.push(nucleo);
+    usados.push({ fs, sel: nucleo });
     total += soma(nucleo);
   }
-  for (let rodada = 2; rodada < 6; rodada++)
-    usados.forEach((u) => {
-      const cs = porNoticia.find((x) => x[0] === u[0]);
-      const extra = cs[rodada];
-      if (extra && total + extra.dur <= V.duracaoMax) {
-        u.push(extra);
-        total += extra.dur;
+  for (let r = 2; r < 8; r++)
+    for (const u of usados) {
+      const f = u.fs[r];
+      if (f && total + f.dur <= V.duracaoMax) {
+        u.sel.push(f);
+        total += f.dur;
       }
-    });
-  if (usados.length !== Math.min(porNoticia.length, V.maxNoticias)) {
-    gancho = comFala(gancho0(usados.length));
-    total = gancho.dur + fecho.dur + usados.reduce((s, u) => s + soma(u), 0);
-  }
-  const cenas = [gancho, ...usados.flat(), fecho];
+    }
+  const g0 = ganchos[usados.length - 1];
+  const sequencia = [g0, ...usados.flatMap((u) => u.fs.filter((f) => u.sel.includes(f))), fecho];
+
+  // linha do tempo: cada quadrinho entra no instante da sua palavra
+  const cenas = [];
   let t = 0;
-  for (const c of cenas) {
-    c.ini = t;
-    t += c.dur;
+  for (const f of sequencia) {
+    let m = 0;
+    for (const x of f.visuais) {
+      const at = f.audio.marcas[m++];
+      const depois = x.posDepois != null ? f.audio.marcas[m++] : null;
+      let ini = x.pos === 0 ? t : t + Math.max(0, at - ANTES);
+      const ant = cenas.at(-1);
+      if (ant && ini < ant.ini + 0.7) ini = ant.ini + 0.7; // cada tela fica pelo menos 0,7 s
+      cenas.push({ ...x.v, ini, depoisAbs: depois != null ? t + depois - ANTES : null });
+    }
+    t += f.dur;
   }
   const TOTAL = t + 0.4;
-  // narração: falas em sequência, silêncio nos quadrinhos sem fala
-  const taxa = cenas.find((c) => c.taxa).taxa;
-  const pcm = Buffer.concat(cenas.map((c) => {
-    const fala = c.pcm || Buffer.alloc(0);
-    const resto = Math.max(0, Math.round((c.dur - fala.length / 2 / taxa) * taxa)) * 2;
-    return Buffer.concat([fala, Buffer.alloc(resto)]);
-  }));
+  cenas.forEach((c, i) => {
+    c.dur = (cenas[i + 1] ? cenas[i + 1].ini : TOTAL) - c.ini;
+    c.depoisAt = c.depoisAbs != null ? Math.max(0.3, c.depoisAbs - c.ini) : null;
+  });
+  const taxa = sequencia[0].audio.taxa;
+  const pcm = Buffer.concat(sequencia.flatMap((f) => [f.audio.pcm, Buffer.alloc(Math.round(GAP * taxa) * 2)]));
   writeFileSync(join(pasta, 'narracao.wav'), wav(pcm, taxa));
   writeFileSync(join(pasta, 'video.html'), pagina(cenas, TOTAL, data));
-  writeFileSync(join(pasta, 'roteiro-falado.txt'), cenas.filter((c) => c.fala).map((c) => c.fala).join('\n'));
+  writeFileSync(join(pasta, 'roteiro-falado.txt'), sequencia.map((f) => f.texto).join('\n'));
 
   // gravar os quadros
   const { default: puppeteer } = await import('puppeteer-core');
@@ -342,8 +385,8 @@ export function ferramentas() {
       ffmpeg = requerer('ffmpeg-static'); // pacote do minuto/ (npm i --prefix minuto)
     } catch {}
   }
-  const piper = process.env.PIPER || (ok('piper', '--help') ? 'piper' : null);
+  const python = process.env.PIPER_PYTHON || ['python3', 'python'].find((p) => spawnSync(p, ['-c', 'import piper_tts']).status === 0 || spawnSync(p, ['-c', 'import piper']).status === 0) || null;
   const voz = process.env.PIPER_VOZ;
-  const faltam = [!chrome && 'Chrome', !ffmpeg && 'ffmpeg', !piper && 'Piper', !(voz && existsSync(voz)) && 'voz do Piper (PIPER_VOZ)'].filter(Boolean);
-  return { chrome, ffmpeg, piper, voz, faltam };
+  const faltam = [!chrome && 'Chrome', !ffmpeg && 'ffmpeg', !python && 'Piper (pip install piper-tts)', !(voz && existsSync(voz)) && 'voz do Piper (PIPER_VOZ)'].filter(Boolean);
+  return { chrome, ffmpeg, python, voz, faltam };
 }
