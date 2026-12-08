@@ -34,7 +34,7 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const frases = (t = '') =>
   t.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý"“])/).map((f) => f.trim()).filter((f) => f.length > 25 && /[.!?"”»]$/.test(f) && !/^(The post|O post|Leia|Veja|Saiba)/i.test(f));
 // manchete curta para a tela: corta em ";", ":", ", mas", ", diz"...
-function tituloCurto(t) {
+export function tituloCurto(t) {
   let s = t.replace(/\s*[|–]\s*[^|–]{2,30}$/, '').split(/;|:\s|,\s(?:mas|diz|dizem|afirma|aponta|segundo|aponta|revela|mostra)\b|\s-\s/)[0].trim();
   return s.replace(/[.!?]$/, '');
 }
@@ -372,7 +372,7 @@ export async function gerarVideo(lista, cfg, { pasta, python, voz, ffmpeg, chrom
     await nav.close();
   }
   console.log(`Vídeo: ${mp4} (${TOTAL.toFixed(1)} s, ${usados.length} notícias, cenas: ${cenas.map((c) => c.tipo).join(' ')})`);
-  return { mp4, dur: TOTAL, noticias: usados.length };
+  return { mp4, dur: TOTAL, noticias: usados.length, usadas: usados.map((u) => noticias.indexOf(u.fs)), falado: sequencia.map((f) => f.texto) };
 }
 
 // onde estão as ferramentas (GitHub ou PC). Sem alguma delas, o vídeo fica de fora

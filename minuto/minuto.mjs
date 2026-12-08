@@ -5,8 +5,9 @@
 //   2. um card por notícia com a melhor foto que achou (a maior e mais ligada ao assunto), pra quem é,
 //      quando, quanto, links e o crédito da foto (🟢 livre ou 🔴 com dono);
 //   3. o roteiro de 1 minuto já montado, com contador de palavras e segundos;
-//   4. um arquivo para o Claude reescrever tudo no jeito informal (roteiro, cards, capa, legenda, hashtags);
-//   5. o vídeo pronto (vertical, voz Faber em 1,5x, quadrinhos animados, reloginho, trilha animada): minuto/video.mjs.
+//   4. o vídeo pronto (vertical, voz Faber em 1,5x, quadrinhos animados, reloginho, trilha lo-fi): minuto/video.mjs;
+//   5. o POST PRONTO (minuto/post.mjs): 3 opções de capa, legenda para colar, 5 hashtags e um texto por card.
+//   (O arquivo para o Claude só vai se "arquivoClaude": true no config.json.)
 // Sem IA: palavras-chave e regras (minuto/config.json). Notícias: sites de economia, consumo e tecnologia,
 // mais buscas no Google Notícias de assuntos que viralizaram e de regras novas.
 //
@@ -23,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { noticias, esc, cortar, partes, hora, limpar, baixar, campo, montarRegex } from '../coluna/coluna.mjs';
 import { melhorFoto } from './fotos.mjs';
 import { gerarVideo, ferramentas } from './video.mjs';
+import { montarPost } from './post.mjs';
 import { existsSync as existe } from 'node:fs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
@@ -278,7 +280,28 @@ function roteiro(lista) {
     blocos.push(`<b>${k === 0 ? 'Principal' : `Rápida ${blocos.length}`}</b> (${g.tema.icone})\n${esc(t)}`);
   });
   const seg = Math.round((total / limite) * 60);
-  return [`🎬 <b>Roteiro de 1 minuto</b> (~${total} palavras · ~${seg} s${seg > 62 ? ' ⚠️ passou, corte um pouco' : ''})`, '', `<b>Gancho</b>\n${esc(gancho)}`, '', ...blocos.flatMap((b) => [b, '']), `<b>Fecho</b>\n${esc(fecho)}`, '', '<i>Texto montado das manchetes. Para a versão no seu jeito de falar, mande o arquivo abaixo pro Claude.</i>'].join('\n');
+  return [`🎬 <b>Roteiro de 1 minuto</b> (~${total} palavras · ~${seg} s${seg > 62 ? ' ⚠️ passou, corte um pouco' : ''})`, '', `<b>Gancho</b>\n${esc(gancho)}`, '', ...blocos.flatMap((b) => [b, '']), `<b>Fecho</b>\n${esc(fecho)}`, '', '<i>Sem vídeo hoje: este é o texto para gravar.</i>'].join('\n');
+}
+
+// o que o vídeo fala, frase por frase (para conferir ou regravar com a sua voz)
+function roteiroFalado(video) {
+  const t = video.falado.join(' ');
+  return [`🎬 <b>Roteiro do vídeo</b> (${palavras(t)} palavras · ${Math.round(video.dur)} s)`, '', ...video.falado.map((f) => esc(f)), '', '<i>É exatamente o que a voz fala no vídeo.</i>'].join('\n');
+}
+
+function mensagemPost(post) {
+  const parte1 = [
+    '📲 <b>Post pronto</b>',
+    '',
+    '<b>Capa</b> (escolha uma)',
+    ...post.capas.map((c, i) => `${i + 1}. <code>${esc(c)}</code>`),
+    '',
+    '<b>Legenda</b> (toque para copiar)',
+    `<pre>${esc(post.legenda)}</pre>`,
+  ].join('\n');
+  const parte2 = ['<b>Texto de cada card</b> (carrossel ou stories)', ...post.cards.map((c) => esc(c))].join('\n');
+  // uma mensagem só se couber; senão duas (sem cortar o bloco da legenda no meio)
+  return (parte1 + '\n\n' + parte2).length <= 3900 ? [parte1 + '\n\n' + parte2] : [parte1, parte2];
 }
 
 function pedidoClaude(lista, google, posts) {
@@ -356,15 +379,19 @@ async function main() {
 
   const lista1 = mensagemLista(lista, google, posts);
   const cards = lista.map((g, k) => card(g, k, fotos[k]));
-  const rot = roteiro(lista);
-  const pedido = pedidoClaude(lista, google, posts);
+  const rot = video ? roteiroFalado(video) : roteiro(lista);
+  const pedido = CONFIG.arquivoClaude ? pedidoClaude(lista, google, posts) : '';
+  // o post fala só das notícias que entraram no vídeo (sem vídeo: todas)
+  const doPost = video ? video.usadas.map((i) => lista[i]) : lista;
+  const dataCurta = new Intl.DateTimeFormat('pt-BR', { timeZone: FUSO, day: '2-digit', month: '2-digit' }).format(agora);
+  const post = lista.length ? mensagemPost(montarPost(doPost, CONFIG, { sortear, data: dataCurta, falado: video?.falado })) : [];
 
   if (SECO) {
     const pasta = join(AQUI, 'saida');
     mkdirSync(pasta, { recursive: true });
     fotos.forEach((f, k) => f && writeFileSync(join(pasta, `foto-${k + 1}.${f.ext}`), f.b));
-    console.log(['', lista1, ...cards, rot].join('\n\n────────────────────\n\n'));
-    console.log(`\n────────────────────\nARQUIVO PARA O CLAUDE (${pedido.length} caracteres):\n\n${pedido.slice(0, 2500)}`);
+    console.log(['', lista1, ...cards, rot, ...post].join('\n\n────────────────────\n\n'));
+    if (pedido) console.log(`\n────────────────────\nARQUIVO PARA O CLAUDE (${pedido.length} caracteres):\n\n${pedido.slice(0, 2500)}`);
     console.log(`\nFotos salvas em ${pasta}`);
     return;
   }
@@ -400,12 +427,13 @@ async function main() {
   for (const p of partes(rot)) await texto(p);
   if (video) {
     try {
-      await enviarArquivo('sendVideo', 'video', readFileSync(video.mp4), `minuto-${hoje}.mp4`, 'video/mp4', { caption: `🎬 Minuto pronto: ${video.noticias} notícias em ${Math.round(video.dur)} s. É só baixar e postar.`, supports_streaming: 'true', width: '1080', height: '1920' });
+      await enviarArquivo('sendVideo', 'video', readFileSync(video.mp4), `minuto-${hoje}.mp4`, 'video/mp4', { caption: `🎬 Minuto pronto: ${video.noticias} notícias em ${Math.round(video.dur)} s. É só baixar e postar: capa, legenda e hashtags vêm logo abaixo.`, supports_streaming: 'true', width: '1080', height: '1920' });
     } catch (e) {
       console.log(`Aviso: não consegui mandar o vídeo (${e.message}).`);
     }
   }
-  try {
+  for (const p of post) await texto(p).catch((e) => console.log(`Aviso: post pronto não foi (${e.message}).`));
+  if (pedido) try {
     await enviarArquivo('sendDocument', 'document', Buffer.from(pedido), `minuto-${hoje}.txt`, 'text/plain', { caption: '🧠 Mande este arquivo pro Claude e escreva "faz o minuto". Ele devolve o roteiro no jeito informal, os textos dos cards, capa, legenda e hashtags.' });
   } catch (e) {
     console.log(`Aviso: não consegui mandar o arquivo do Claude (${e.message}).`);

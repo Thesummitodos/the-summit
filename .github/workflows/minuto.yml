@@ -1,5 +1,5 @@
 # MINUTO THE SUMMIT: jornal de 1 minuto sobre o que mexe no bolso e nos direitos (robô do Telegram próprio).
-# Todo dia de manhã manda as notícias do dia com foto, o roteiro de 1 minuto, o arquivo para o Claude e o VÍDEO pronto
+# Todo dia de manhã manda as notícias do dia com foto, o roteiro, o VÍDEO pronto e o POST pronto (capa, legenda, hashtags)
 # (voz Faber do Piper, de graça; Chrome e ffmpeg já vêm na máquina do GitHub).
 # Sem IA. Código e ajustes em minuto/ (guia: minuto/LEIA-ME.md).
 # Rodar na hora: Actions → Minuto The Summit → Run workflow.

@@ -8,15 +8,21 @@ Jornal de 1 minuto sobre **o que mexe no bolso e nos direitos** de quem assiste.
 2. **Um card por notícia** com a melhor foto que achou nos sites (a maior e mais ligada ao assunto), pra quem é, quando, quanto, links e o crédito da foto:
    - 🟢 **Foto livre**: agência oficial (Agência Brasil, Senado, gov.br...). Pode usar com o crédito.
    - 🔴 **Foto com dono**: jornal, agência comercial, banco de imagens. Tem direito autoral: só poste com licença ou autorização.
-3. **O roteiro de 1 minuto** já montado (gancho, a principal com mais explicação, as rápidas, fecho), com contador de palavras e segundos.
-4. **Um arquivo para o Claude**: mande no Claude e escreva "faz o minuto". Ele devolve o roteiro no jeito informal, um texto por card, opções de capa, legenda e hashtags. Para um vídeo só de uma notícia: "roteiro da 3".
-5. **O vídeo pronto** (vertical 1080x1920, até 60 s): voz Faber em 1,5x, trilha animada, reloginho no alto contando a duração do vídeo até zero e, para cada notícia, a foto com o selo e a manchete seguida de quadrinhos que o robô monta sozinho a partir do texto das matérias:
+3. **O roteiro do vídeo**: exatamente o que a voz fala, frase por frase (sem vídeo, vem o texto para gravar).
+4. **O vídeo pronto** (vertical 1080x1920, até 60 s): voz Faber em 1,5x, trilha lo-fi, reloginho no alto contando a duração do vídeo até zero e, para cada notícia, a foto com o selo e a manchete seguida de quadrinhos que o robô monta sozinho a partir do texto das matérias:
    - **Antes → Depois** quando o texto diz "de X para Y" ou traz duas escalas (6x1 → 5x2);
    - **Número grande** contando (R$, %, "345 lojas", "330,5 milhões de transações");
    - **Calendário** com a data que importa;
    - **Entenda** (o que é → pra quem → te ajuda ou pesa) quando não há número;
    - **O que fazer** (dicas por tema, em `config.json`) quando a notícia pesa no bolso ou é golpe.
    Entram quantas notícias couberem em 60 s (geralmente 4 ou 5).
+5. **O post pronto** (sem IA, mesmo molde todo dia, só das notícias que entraram no vídeo):
+   - **3 opções de capa** (até 6 palavras): a do padrão ("5 coisas que mexem no bolso"), uma pelo público da principal e uma pelo valor, se o valor estiver no título;
+   - **a legenda pronta** num bloco que copia com um toque: data, gancho, a lista com ✅/⚠️/ℹ️, chamada para seguir, fontes, "Imagem:" com o crédito das fotos e as hashtags;
+   - **5 hashtags**: #TheSummit e #MinutoTheSummit sempre, mais as dos temas e públicos do dia;
+   - **um texto curto por notícia** (até 40 palavras) para carrossel ou stories.
+
+   Para mudar o padrão, edite o bloco `post` do `config.json` (frases da capa, chamada da legenda, hashtags). O arquivo para o Claude não vai mais; para voltar, ponha `"arquivoClaude": true`.
 
 ## Vídeo: ajustes
 

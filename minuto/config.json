@@ -1,5 +1,5 @@
 {
-  "_leia": "Ajustes do Minuto The Summit. Palavra com * no fim vale como começo de palavra (aposentad* pega aposentado e aposentadoria); sem *, só a palavra inteira. 'quantidade': quantas notícias por dia. 'porTema': no máximo quantas do mesmo tema. 'temas': os assuntos que entram (a notícia precisa ter pelo menos uma palavra de algum tema). 'mudanca', 'numeros' e 'publicos' dão pontos de impacto. 'ajuda' e 'prejudica' decidem o ✅ ou ⚠️. 'fora': o que nunca entra (meme, fofoca, futebol, eleição). 'preferidos': veículos que valem mais. 'bloqueados': nunca entram. 'girias': expressões que o robô usa nas aberturas e manda o Claude usar (troque quando envelhecerem). 'palavrasPorMinuto': velocidade da sua fala, para o contador do roteiro. 'macro': assuntos de governo e contas públicas que só entram se o título falar de um público (aposentado, trabalhador...). 'exterior': notícia de outro país só entra se o título falar do Brasil. 'video': velocidade da voz (1.5 = 1,5x), duração máxima em segundos, quantas notícias no máximo e volume da música (0 a 1). 'dicas': o quadrinho 'O que fazer' de cada tema (aparece quando a notícia pesa no bolso ou é golpe/consumidor). 'pronuncia': como a voz deve falar siglas e nomes (ex.: \"IOF\": \"I O F\"); ouça o vídeo e ajuste aqui.",
+  "_leia": "Ajustes do Minuto The Summit. Palavra com * no fim vale como começo de palavra (aposentad* pega aposentado e aposentadoria); sem *, só a palavra inteira. 'quantidade': quantas notícias por dia. 'porTema': no máximo quantas do mesmo tema. 'temas': os assuntos que entram (a notícia precisa ter pelo menos uma palavra de algum tema). 'mudanca', 'numeros' e 'publicos' dão pontos de impacto. 'ajuda' e 'prejudica' decidem o ✅ ou ⚠️. 'fora': o que nunca entra (meme, fofoca, futebol, eleição). 'preferidos': veículos que valem mais. 'bloqueados': nunca entram. 'girias': expressões que o robô usa nas aberturas e manda o Claude usar (troque quando envelhecerem). 'palavrasPorMinuto': velocidade da sua fala, para o contador do roteiro. 'macro': assuntos de governo e contas públicas que só entram se o título falar de um público (aposentado, trabalhador...). 'exterior': notícia de outro país só entra se o título falar do Brasil. 'video': velocidade da voz (1.5 = 1,5x), duração máxima em segundos, quantas notícias no máximo e volume da música (0 a 1). 'dicas': o quadrinho 'O que fazer' de cada tema (aparece quando a notícia pesa no bolso ou é golpe/consumidor). 'pronuncia': como a voz deve falar siglas e nomes (ex.: \"IOF\": \"I O F\"); ouça o vídeo e ajuste aqui. post: o POST PRONTO que chega todo dia (sem IA): capaPadrao é a 1ª opção de capa ({N} = quantidade por extenso); capaLado e capaValor são as outras ({pub}/{Pub} = público, {quanto} = valor da notícia); publicoCurto encurta o público para caber na capa (até 6 palavras); chamadaLegenda é o fim da legenda; hashtags: as fixas entram sempre e as de tema/público completam até quantasHashtags. arquivoClaude: true volta a mandar o arquivo para o Claude (desligado).",
   "quantidade": 5,
   "porTema": 2,
   "horas": 24,
@@ -917,5 +917,84 @@
     "PM": "P M",
     "B3": "B três",
     "IA": "inteligência artificial"
+  },
+  "arquivoClaude": false,
+  "post": {
+    "capaPadrao": "{n} coisas que mexem no bolso",
+    "capaLado": {
+      "ajuda": [
+        "Boa notícia pra {pub}",
+        "{Pub}, essa é boa"
+      ],
+      "prejudica": [
+        "{Pub}, isso pesa no bolso",
+        "{Pub}, fica esperto"
+      ],
+      "neutro": [
+        "{Pub}, fica de olho",
+        "{Pub}, se liga nessa"
+      ]
+    },
+    "capaValor": [
+      "{quanto}: entenda o que muda",
+      "{quanto} em jogo. Se liga"
+    ],
+    "capaReserva": [
+      "O minuto que importa hoje",
+      "Seu bolso em 1 minuto"
+    ],
+    "publicoCurto": {
+      "aposentados e pensionistas": "aposentado",
+      "trabalhador CLT": "quem é CLT",
+      "entregador e motorista de app": "entregador",
+      "MEI e autônomo": "MEI",
+      "quem pede delivery": "quem pede delivery",
+      "quem compra online": "quem compra online",
+      "quem usa Pix e banco digital": "quem usa Pix",
+      "quem tem dívida ou cartão": "quem tem cartão",
+      "quem tem plano de saúde": "quem tem plano",
+      "motorista": "motorista",
+      "quem recebe benefício": "quem recebe benefício",
+      "inquilino": "inquilino",
+      "quem usa redes sociais": "quem usa rede social",
+      "estudante": "estudante",
+      "quem viaja de avião": "quem viaja",
+      "todo mundo que paga conta": "você"
+    },
+    "ganchoLegenda": [
+      "{N} coisas que mexem com a sua vida hoje. Sem enrolação."
+    ],
+    "chamadaLegenda": [
+      "Salva pra não esquecer e manda pra quem precisa saber. Segue o The Summit: todo dia tem.",
+      "Manda pra quem precisa saber disso. Segue o The Summit pra saber todo dia o que mexe no seu bolso."
+    ],
+    "quantasHashtags": 5,
+    "hashtagsFixas": [
+      "#TheSummit",
+      "#MinutoTheSummit"
+    ],
+    "hashtagsTema": {
+      "Apps e redes": "#apps",
+      "Golpes": "#golpe",
+      "Trabalho": "#trabalho",
+      "Consumidor": "#direitodoconsumidor",
+      "Bolso": "#dinheiro",
+      "Direitos": "#seusdireitos"
+    },
+    "hashtagsPublico": {
+      "aposentados e pensionistas": "#INSS",
+      "trabalhador CLT": "#CLT",
+      "entregador e motorista de app": "#entregadores",
+      "MEI e autônomo": "#MEI",
+      "quem usa Pix e banco digital": "#pix",
+      "quem tem plano de saúde": "#planodesaude",
+      "inquilino": "#aluguel",
+      "estudante": "#estudante"
+    },
+    "hashtagsReserva": [
+      "#economia",
+      "#noticias",
+      "#financaspessoais"
+    ]
   }
 }
