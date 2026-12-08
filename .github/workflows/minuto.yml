@@ -1,0 +1,56 @@
+# MINUTO THE SUMMIT: jornal de 1 minuto sobre o que mexe no bolso e nos direitos (robô do Telegram próprio).
+# Todo dia de manhã manda as notícias do dia com foto, o roteiro de 1 minuto e o arquivo para o Claude.
+# Sem IA. Código e ajustes em minuto/ (guia: minuto/LEIA-ME.md).
+# Rodar na hora: Actions → Minuto The Summit → Run workflow.
+# Secrets: MINUTO_TELEGRAM_TOKEN (do @BotFather) e MINUTO_CHAT_ID (o robô mostra o número na 1ª vez).
+# Opcionais: REDDIT_CLIENT_ID e REDDIT_CLIENT_SECRET.
+# Horário: linha "cron" em UTC (Brasília + 3 h). '7 9 * * *' = 6h07 (o GitHub costuma atrasar uns minutos).
+name: Minuto The Summit
+
+on:
+  schedule:
+    - cron: '7 9 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: minuto
+  cancel-in-progress: false
+
+jobs:
+  minuto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            coluna
+            minuto
+            radar/insta/foto-veiculos.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lembrar o que já foi mandado
+        uses: actions/cache/restore@v4
+        with:
+          path: minuto/estado.json
+          key: minuto-${{ github.run_id }}
+          restore-keys: minuto-
+
+      - name: Buscar as notícias e mandar no Telegram
+        env:
+          MINUTO_TELEGRAM_TOKEN: ${{ secrets.MINUTO_TELEGRAM_TOKEN }}
+          MINUTO_CHAT_ID: ${{ secrets.MINUTO_CHAT_ID }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: node minuto/minuto.mjs
+
+      - name: Guardar o que foi mandado
+        if: always() && hashFiles('minuto/estado.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: minuto/estado.json
+          key: minuto-${{ github.run_id }}

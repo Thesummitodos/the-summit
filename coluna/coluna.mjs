@@ -97,7 +97,7 @@ const campo = (b, ...ns) => {
 };
 const linkDe = (b) => limpar(campo(b, 'link')) || (b.match(/<link[^>]*href="([^"]+)"/i) || [])[1] || '';
 
-function lerFeed(xml, fonte) {
+function lerFeed(xml, fonte, op = {}) {
   const blocos = xml.match(/<item[\s>][\s\S]*?<\/item>|<entry[\s>][\s\S]*?<\/entry>/gi) || [];
   return blocos.map((b) => {
     let titulo = limpar(campo(b, 'title'));
@@ -106,8 +106,8 @@ function lerFeed(xml, fonte) {
       // Google Notícias: "Título - Veículo"; usa o veículo de verdade
       const m = titulo.match(/^(.*\S)\s+-\s+([^-]+)$/);
       if (m) [titulo, veiculo] = [m[1], m[2].trim()];
-      veiculo = CONFIG.apelidos?.[veiculo] || veiculo;
-      if (!(CONFIG.veiculosGoogle || []).includes(veiculo)) veiculo = null; // site desconhecido: fica de fora
+      veiculo = (op.apelidos || CONFIG.apelidos)?.[veiculo] || veiculo;
+      if (!(op.veiculosGoogle || CONFIG.veiculosGoogle || []).includes(veiculo)) veiculo = null; // site desconhecido: fica de fora
     }
     const t = Date.parse(limpar(campo(b, 'pubDate', 'published', 'updated', 'dc:date')));
     return {
@@ -117,6 +117,7 @@ function lerFeed(xml, fonte) {
       t: Number.isFinite(t) ? t : null,
       veiculo,
       filtrar: fonte.filtrar,
+      viral: !!fonte.viral, // (Minuto) veio da busca de assuntos que viralizaram
     };
   });
 }
@@ -145,13 +146,16 @@ function parecidas(a, b) {
   return (comuns >= 3 && j >= 0.2) || (comuns >= 2 && j >= 0.35);
 }
 
-async function noticias() {
-  const desde = agora.getTime() - HORAS * 3600e3;
+// op (opcional, usado pelo Minuto): { fontes, pauta, fora, horas, veiculosGoogle, apelidos } no lugar dos da coluna
+async function noticias(op = {}) {
+  const desde = agora.getTime() - (op.horas || HORAS) * 3600e3;
+  const pauta = op.pauta || RE_PAUTA;
+  const fora = op.fora || RE_FORA;
   const falhas = [];
   const listas = await Promise.all(
-    CONFIG.fontes.map(async (f) => {
+    (op.fontes || CONFIG.fontes).map(async (f) => {
       try {
-        return lerFeed(await baixar(f.url), f);
+        return lerFeed(await baixar(f.url), f, op);
       } catch (e) {
         falhas.push(`${f.nome} (${e.message})`);
         return [];
@@ -163,8 +167,8 @@ async function noticias() {
     .flat()
     .filter((i) => i.veiculo && !/\/patrocinado\/|publieditorial|conteudo-de-marca/i.test(i.link))
     .filter((i) => i.titulo && i.link && i.t && i.t >= desde && i.t <= agora.getTime() + 3600e3)
-    .filter((i) => !RE_FORA.test(i.titulo))
-    .filter((i) => !i.filtrar || RE_PAUTA.test(`${i.titulo} ${i.resumo}`))
+    .filter((i) => !fora.test(i.titulo))
+    .filter((i) => !i.filtrar || pauta.test(`${i.titulo} ${i.resumo}`))
     .filter((i) => !vistos.has(i.titulo.toLowerCase()) && vistos.add(i.titulo.toLowerCase()))
     .sort((a, b) => b.t - a.t);
 
@@ -677,7 +681,7 @@ async function main() {
 }
 
 // usado também pelo radar de economia (radar-economia/radar-eco.mjs): só roda sozinho quando chamado direto
-export { noticias, mercado, linkVeiculos, esc, cortar, partes, hora, RE_PAUTA, limpar, baixar, campo };
+export { noticias, mercado, linkVeiculos, esc, cortar, partes, hora, RE_PAUTA, limpar, baixar, campo, montarRegex };
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]))
   main().catch((e) => {
     console.error('ERRO:', e.message);

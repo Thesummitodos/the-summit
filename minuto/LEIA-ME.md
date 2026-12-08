@@ -1,0 +1,35 @@
+# Minuto The Summit
+
+Jornal de 1 minuto sobre **o que mexe no bolso e nos direitos** de quem assiste. Robô do Telegram próprio, separado da revista e do radar. Não usa IA e não tem custo (roda no GitHub Actions).
+
+## O que ele manda (todo dia, perto das 6h)
+
+1. **A lista do dia** (até 5 notícias) com ✅ te ajuda, ⚠️ pesa pra você ou ℹ️ fica ligado, a nota de impacto (0 a 10), 🔥 quando viralizou, e o que está bombando no Reddit e nas buscas do Google.
+2. **Um card por notícia** com a melhor foto que achou nos sites (a maior e mais ligada ao assunto), pra quem é, quando, quanto, links e o crédito da foto:
+   - 🟢 **Foto livre**: agência oficial (Agência Brasil, Senado, gov.br...). Pode usar com o crédito.
+   - 🔴 **Foto com dono**: jornal, agência comercial, banco de imagens. Tem direito autoral: só poste com licença ou autorização.
+3. **O roteiro de 1 minuto** já montado (gancho, a principal com mais explicação, as rápidas, fecho), com contador de palavras e segundos.
+4. **Um arquivo para o Claude**: mande no Claude e escreva "faz o minuto". Ele devolve o roteiro no jeito informal, um texto por card, opções de capa, legenda e hashtags. Para um vídeo só de uma notícia: "roteiro da 3".
+
+## Como escolhe as notícias
+
+- Lê sites de economia, consumo e tecnologia (G1, Agência Brasil, InfoMoney, Poder360, Estadão, Folha, Exame, CNN, Metrópoles, Money Times, BBC, Tecnoblog, Canaltech, Olhar Digital) e duas buscas no Google Notícias: assuntos que **viralizaram** ligados a dinheiro e direitos, e **regras novas** ("passa a valer", "a partir de"). UOL nunca entra.
+- Só entra notícia de um dos temas: 📱 apps e redes, 🚨 golpes, 👷 trabalho, 🛒 consumidor, 💰 bolso, ⚖️ direitos.
+- Ganha pontos quem tem **mudança** (passa a, aumenta, libera, proíbe, prazo...), **número** (R$, %), **data** e **público** definido (aposentado, CLT, entregador, quem pede delivery...). Sem nenhum desses, fica de fora.
+- Fica de fora: meme, fofoca, futebol, BBB, eleição, polícia, guerra, contas do governo sem público afetado e notícia de outro país que não fala do Brasil.
+- No máximo 2 do mesmo tema, e não repete notícia já mandada nos últimos 2 dias.
+
+Tudo isso se ajusta em `minuto/config.json` (as palavras, os temas, as frases de abertura, as gírias, a velocidade da fala).
+
+## Como ligar (uma vez só)
+
+1. No Telegram, abra o **@BotFather**, mande `/newbot`, nome **Minuto The Summit** e um usuário terminado em `bot`. Guarde o **token** (não cole no chat com o Claude).
+2. Abra o robô novo e toque em **Iniciar**.
+3. No GitHub: **the-summit → Settings → Secrets and variables → Actions → New repository secret**. Nome `MINUTO_TELEGRAM_TOKEN`, valor: o token.
+4. **Actions → Minuto The Summit → Run workflow**. A primeira mensagem traz o número da conversa: crie o secret `MINUTO_CHAT_ID` com ele.
+
+Reddit (opcional): mesmos passos do `radar-economia/LEIA-ME.md` (secrets `REDDIT_CLIENT_ID` e `REDDIT_CLIENT_SECRET`, valem para os dois).
+
+## Testar no computador
+
+`node minuto/minuto.mjs --seco` mostra tudo na tela e salva as fotos em `minuto/saida/` (não envia nada).

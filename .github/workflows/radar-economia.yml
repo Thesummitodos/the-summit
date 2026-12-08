@@ -7,9 +7,11 @@
 # Mudar os horários: linha "cron" abaixo, em UTC (Brasília + 3 h). Ex.: 11 = 8h, 15 = 12h, 20 = 17h.
 name: Radar de economia
 
+# Horário automático DESLIGADO em 07/12/2026: o Henrique trocou este radar pelo Minuto The Summit (minuto/).
+# Para religar, volte as linhas abaixo.
 on:
-  schedule:
-    - cron: '47 11,15,20 * * *'
+  # schedule:
+  #   - cron: '47 11,15,20 * * *'
   workflow_dispatch:
 
 concurrency:

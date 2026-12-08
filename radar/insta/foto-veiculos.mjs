@@ -157,3 +157,6 @@ export async function fotosDosVeiculos(m, pasta) {
   }
   return out;
 }
+
+// usados também pelo Minuto The Summit (minuto/fotos.mjs)
+export { dimensoes, meta, creditoDe, livreDe, original, nomeArquivo, PROIBIDO, NAO_FOTO, UA };
