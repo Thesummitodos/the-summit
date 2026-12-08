@@ -23,11 +23,13 @@ jobs:
           TK: ${{ secrets.MINUTO_TELEGRAM_TOKEN }}
           CHAT: ${{ secrets.MINUTO_CHAT_ID }}
         run: |
+          TK=$(printf %s "$TK" | tr -d '[:space:]')  # o secret pode ter vindo com espaço/quebra de linha no fim
+          CHAT=$(printf %s "$CHAT" | tr -d '[:space:]')
           api=https://api.telegram.org/bot$TK
           SEG=$(printf 'minuto-webhook|%s' "$TK" | sha256sum | cut -d' ' -f1)
           echo "resumo do segredo (SEGREDO_SHA): $(printf %s "$SEG" | sha256sum | cut -d' ' -f1)"
           [ "$(printf %s "$CHAT" | sha256sum | cut -d' ' -f1)" = "$(grep -o "CHAT_SHA = '[0-9a-f]*'" functions/api/minuto.js | grep -o '[0-9a-f]\{64\}')" ] && echo "conversa: confere" || echo "::warning::conversa NÃO confere com CHAT_SHA da função"
-          curl -sS "$api/setWebhook" --data-urlencode "url=https://thesummitbrasil.com.br/api/minuto" --data-urlencode "secret_token=$SEG" -d 'allowed_updates=["message","callback_query"]' | grep -o '"ok":[a-z]*\|"description":"[^"]*"'
-          curl -sS "$api/setMyCommands" -H 'content-type: application/json' -d '{"commands":[{"command":"menu","description":"Abrir o menu"},{"command":"minuto","description":"Gerar o Minuto agora (com vídeo)"},{"command":"noticias","description":"Só as notícias (sem vídeo)"}]}' | grep -o '"ok":[a-z]*'
-          curl -sS "$api/sendMessage" -H 'content-type: application/json' -d "{\"chat_id\":\"$CHAT\",\"text\":\"📋 Menu ligado! Toque no botão Menu aqui embaixo quando quiser um Minuto novo.\",\"reply_markup\":{\"keyboard\":[[{\"text\":\"📋 Menu\"}]],\"resize_keyboard\":true,\"is_persistent\":true}}" | grep -o '"ok":[a-z]*'
-          curl -sS "$api/getWebhookInfo" | grep -o '"url":"[^"]*"\|"pending_update_count":[0-9]*\|"last_error_message":"[^"]*"'
+          curl -gsS "$api/setWebhook" --data-urlencode "url=https://thesummitbrasil.com.br/api/minuto" --data-urlencode "secret_token=$SEG" -d 'allowed_updates=["message","callback_query"]' | grep -o '"ok":[a-z]*\|"description":"[^"]*"'
+          curl -gsS "$api/setMyCommands" -H 'content-type: application/json' -d '{"commands":[{"command":"menu","description":"Abrir o menu"},{"command":"minuto","description":"Gerar o Minuto agora (com vídeo)"},{"command":"noticias","description":"Só as notícias (sem vídeo)"}]}' | grep -o '"ok":[a-z]*'
+          curl -gsS "$api/sendMessage" -H 'content-type: application/json' -d "{\"chat_id\":\"$CHAT\",\"text\":\"📋 Menu ligado! Toque no botão Menu aqui embaixo quando quiser um Minuto novo.\",\"reply_markup\":{\"keyboard\":[[{\"text\":\"📋 Menu\"}]],\"resize_keyboard\":true,\"is_persistent\":true}}" | grep -o '"ok":[a-z]*'
+          curl -gsS "$api/getWebhookInfo" | grep -o '"url":"[^"]*"\|"pending_update_count":[0-9]*\|"last_error_message":"[^"]*"'
