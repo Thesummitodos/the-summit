@@ -11,12 +11,13 @@ Jornal de 1 minuto sobre **o que mexe no bolso e nos direitos** de quem assiste.
 3. **O roteiro do vídeo**: exatamente o que a voz fala, frase por frase (sem vídeo, vem o texto para gravar).
 4. **O vídeo pronto** (vertical 1080x1920, até 60 s): voz Faber em 1,5x, reloginho no alto contando a duração do vídeo até zero.
    - **Abertura**: tela vermelha piscando, sirene "ué-ué" feita por código (volume em `video.volumeSirene`), dedo 🫵 apontando para quem assiste e "Presta atenção! Notícias rápidas que afetam você, em um minuto." A trilha lo-fi entra depois.
-   - **Cada notícia, sem enfeite falado**: "Primeira." + a manchete, o fato da matéria (frase com número, data ou mudança, até ~24 palavras, sem parênteses nem "nesta segunda-feira") e "Afeta <público>." só quando o título fala do público. O selo ✅/⚠️/ℹ️ fica na tela.
+   - **PADRÃO de cada notícia (sem enfeite falado)**: "Primeira." + a manchete com a foto; depois **a explicação falada enquanto aparece o MAPA "ENTENDA"** (quadros com setas: O QUE → QUANTO/QUANDO/O QUE MUDA → PRA QUEM → NO SEU BOLSO; frase da matéria com número, data ou o que muda, até ~24 palavras, sem parênteses, com a sigla no lugar do nome longo); e "Afeta <público>." só quando o título fala do público. O selo ✅/⚠️/ℹ️ fica na tela. O mapa fica pelo menos `video.tempoMapa` segundos (5) e os outros quadrinhos `video.tempoQuadrinho` (3,5).
+   - Notícia que vem só com a manchete (sem texto para explicar) não entra; duas notícias do mesmo assunto também não (fica a primeira).
    - Os quadrinhos o robô monta sozinho a partir do texto das matérias:
    - **Antes → Depois** quando o texto diz "de X para Y" ou traz duas escalas (6x1 → 5x2);
    - **Número grande** contando (R$, %, "345 lojas", "330,5 milhões de transações");
    - **Calendário** com a data que importa;
-   - **Entenda** (o que é → pra quem → te ajuda ou pesa) quando não há número;
+   - **Mapa Entenda** em toda notícia (o número/data da frase vira um dos quadros);
    - **O que fazer** (dicas por tema, em `config.json`) quando a notícia pesa no bolso ou é golpe.
    Entram quantas notícias couberem em 60 s (geralmente 4 ou 5).
 5. **O post pronto** (sem IA, mesmo molde todo dia, só das notícias que entraram no vídeo):

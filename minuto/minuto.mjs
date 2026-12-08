@@ -23,7 +23,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { noticias, esc, cortar, partes, hora, limpar, baixar, campo, montarRegex } from '../coluna/coluna.mjs';
 import { melhorFoto } from './fotos.mjs';
-import { gerarVideo, ferramentas } from './video.mjs';
+import { gerarVideo, ferramentas, temExplicacao } from './video.mjs';
 import { montarPost } from './post.mjs';
 import { existsSync as existe } from 'node:fs';
 
@@ -126,6 +126,7 @@ function escolher(grupos, enviados) {
     if (g.itens.some((i) => RE_FORA.test(i.resumo || ''))) continue;
     const a = analisar(g);
     if (!a || a.impacto < 2) continue; // sem impacto direto na pessoa: fica de fora
+    if (!temExplicacao(g)) continue; // só a manchete, sem texto para explicar: fica de fora (padrão: manchete + explicação)
     const tits = g.itens.map((i) => i.titulo).join(' . ');
     // contas do governo (ajuste fiscal, PEC, emendas) só se o título falar de gente afetada
     if (RE_MACRO.test(tits) && !PUBLICOS.some((p) => p.re.test(tits))) continue;
@@ -143,7 +144,18 @@ function escolher(grupos, enviados) {
   lista.sort((a, b) => b.peso - a.peso || b.ultima - a.ultima);
   // no máximo 'porTema' do mesmo tema, para variar
   const porTema = {};
-  return lista.filter((g) => (porTema[g.tema.nome] = (porTema[g.tema.nome] || 0) + 1) <= CONFIG.porTema).slice(0, CONFIG.quantidade);
+  // mesmo assunto com outro título (duas de IOF): fica só a primeira. Compara palavras de 4+ letras e siglas (IOF, INSS)
+  const chave = (t) => new Set([...normal(t), ...(t.match(/\b[A-Z]{2,5}\b/g) || []).map((x) => x.toLowerCase())]);
+  const vistos = [];
+  return lista
+    .filter((g) => (porTema[g.tema.nome] = (porTema[g.tema.nome] || 0) + 1) <= CONFIG.porTema)
+    .filter((g) => {
+      const k = chave(g.titulo);
+      if (vistos.some((v) => [...k].filter((w) => v.has(w)).length >= 2)) return false;
+      vistos.push(k);
+      return true;
+    })
+    .slice(0, CONFIG.quantidade);
 }
 
 // ------------------------------------------------------------ o que está bombando (Google e Reddit)

@@ -4,7 +4,7 @@
 //   antesDepois quando o texto diz "de X para Y" ou traz duas escalas (6x1 -> 5x2)
 //   numero      número grande contando (R$, %, "345 lojas", "330,5 milhões de transações")
 //   data        calendário com a data que importa ("16 de dezembro", "a partir de 1º de janeiro")
-//   fluxo       o que é -> pra quem -> te ajuda ou pesa (quando não há número nem antes/depois)
+//   fluxo       MAPA "ENTENDA" em toda notícia, enquanto a voz explica: assunto -> dado -> pra quem -> te ajuda ou pesa
 //   dica        o que fazer (lista por tema em config.json), quando a notícia pesa no bolso ou é golpe
 // SINCRONIA: cada quadrinho entra na palavra em que é falado (o número aparece quando o narrador diz o número).
 // O tempo de cada palavra é estimado pelos fonemas (minuto/voz.py).
@@ -31,8 +31,21 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 
 // ---------------------------------------------------------------- ler o texto da notícia
 
+// resumo sem ponto no fim: se é longo e acaba numa palavra, veio cortado pelo site ("...ministro da Fazenda, Dari"):
+// sai o pedaço depois da última vírgula; se é curto ou acaba em ")" ou número, só ganha o ponto
+function fecharResumo(t) {
+  if (/[.!?…"”»]$/.test(t)) return t;
+  if (t.length >= 180 && /[\p{L}]$/u.test(t)) {
+    const v = Math.max(t.lastIndexOf(','), t.lastIndexOf(';'));
+    const ini = Math.max(t.lastIndexOf('. '), 0);
+    return v > ini + 30 ? t.slice(0, v) + '.' : t.slice(0, ini + 1);
+  }
+  return t + '.';
+}
+// frase que depende do que veio antes ("A principal delas...", "Ele disse...") ou cortada ("[…]") não serve sozinha
+const RE_SOLTA = /^(?:a principal|o principal|ele|ela|eles|elas|isso|isto|esse|essa|este|esta|esses|essas|segundo ele|segundo ela|de acordo com ele|de acordo com ela|além disso|também)\b/i;
 const frases = (t = '') =>
-  t.replace(/\s+/g, ' ').split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý"“])/).map((f) => f.trim()).filter((f) => f.length > 25 && /[.!?"”»]$/.test(f) && !/^(The post|O post|Leia|Veja|Saiba)/i.test(f));
+  fecharResumo(t.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()).split(/(?<=[.!?])\s+(?=[A-ZÀ-Ý"“])/).map((f) => f.trim()).filter((f) => !RE_SOLTA.test(f) && !/\[(?:…|\.\.\.)\]/.test(f)).filter((f) => f.length > 25 && /[.!?"”»]$/.test(f) && !/^(The post|O post|Leia|Veja|Saiba)/i.test(f));
 // manchete curta para a tela: corta em ";", ":", ", mas", ", diz"...
 export function tituloCurto(t) {
   // "Oferta: ...", "Vídeo: ...": rótulo curto antes dos dois-pontos sai (senão a manchete vira só "Oferta")
@@ -47,6 +60,8 @@ export function tituloCurto(t) {
 const DIA = String.raw`(?:segunda|terça|quarta|quinta|sexta)(?:-feira)?|sábado|domingo`;
 function limparFrase(f) {
   return f
+    // "Imposto sobre Operações Financeiras (IOF)" -> "IOF"
+    .replace(/(?:[A-ZÀ-Ý][\wÀ-ú]+\s(?:(?:de|do|da|dos|das|sobre|e|para)\s)?)+[A-ZÀ-Ý][\wÀ-ú]+\s\(([A-Z]{2,6})\)/g, '$1')
     .replace(/\s*\([^)]*\)/g, '')
     .replace(new RegExp(String.raw`,?\s(?:nesta|neste|na última|no último|na próxima|no próximo)\s(?:${DIA})(?:,?\s\d{1,2}(?=[,\s]))?,?`, 'gi'), '')
     .replace(/\s+([,.;:!?])/g, '$1')
@@ -58,8 +73,8 @@ function frasCurta(f, max = 24) {
   f = limparFrase(f);
   const w = f.split(' ');
   if (w.length <= max) return f;
-  const cortada = w.slice(0, max).join(' ');
-  const v = cortada.lastIndexOf(',');
+  const cortada = w.slice(0, max + 4).join(' ');
+  const v = Math.max(cortada.lastIndexOf(','), cortada.lastIndexOf(';'));
   return v > 40 ? cortada.slice(0, v).replace(/[,;:]$/, '') + '.' : '';
 }
 const NUM = String.raw`\d(?:\d|\.(?=\d))*(?:,\d+)?`;
@@ -94,11 +109,18 @@ function acharNumero(t) {
 
 // As peças de uma notícia. Cada FALA (frase narrada) leva os quadrinhos dela, presos na palavra em que entram:
 // { texto, visuais: [{ v: {tipo...}, pos }] }  (pos = posição no texto da fala onde o quadrinho aparece)
+function frasesDe(g) {
+  const titulo = g.titulo.replace(/\s*[|–-]\s*[^|–-]{2,30}$/, '');
+  const resumos = [...new Set(g.itens.map((i) => i.resumo).filter(Boolean))];
+  return [...new Set(resumos.flatMap(frases))].filter((f) => !f.startsWith(titulo.slice(0, 30)));
+}
+// a notícia tem uma frase de explicação que dá para falar? (sem ela, não entra: o padrão é manchete + explicação)
+export const temExplicacao = (g) => frasesDe(g).some((f) => frasCurta(f));
+
 function pecas(g, k, cfg) {
   const titulo = g.titulo.replace(/\s*[|–-]\s*[^|–-]{2,30}$/, '');
-  const curto = tituloCurto(titulo);
-  const resumos = [...new Set(g.itens.map((i) => i.resumo).filter(Boolean))];
-  const fs = [...new Set(resumos.flatMap(frases))].filter((f) => !f.startsWith(titulo.slice(0, 30)));
+  const curto = tituloCurto(titulo).replace(/\s*\([^)]*\)/g, ''); // sem "(BBDC4)": a voz leria
+  const fs = frasesDe(g);
   const quem = g.publicoNoTitulo ? g.publicos[0] : ''; // só quando o título fala do público (evita errar quem é afetado)
   const tem = { numero: false, data: false, antesDepois: false };
 
@@ -153,16 +175,30 @@ function pecas(g, k, cfg) {
     const vs = visuaisDe(t, 0);
     if (vs.length) fatos.push({ texto: t, visuais: vs });
   }
-  // sem número nem data: a 1ª frase da matéria, com o quadrinho "Entenda"
-  if (!fatos.length) {
-    const f = fs.map((x) => frasCurta(x)).find(Boolean);
-    const fluxo = { v: { tipo: 'fluxo', rotulo: 'ENTENDA', passos: [`${g.tema.icone} ${curto.length > 60 ? curto.slice(0, 57).replace(/\s\S*$/, '') + '...' : curto}`, ...(quem ? [`👥 ${quem}`] : []), EFEITO[g.lado]], fim: g.lado }, pos: 0 };
-    if (f) fatos.push({ texto: f, visuais: [fluxo] });
-    else falas[0].visuais.push({ ...fluxo, pos: falas[0].texto.length - 1 });
+  // PADRÃO: a explicação é falada enquanto aparece o MAPA "ENTENDA" (quadros com setas):
+  // assunto -> o dado da frase (número, data, antes/depois) -> pra quem -> te ajuda ou pesa
+  const explica = fatos.shift() || { texto: fs.map((x) => frasCurta(x)).find(Boolean), visuais: [] };
+  if (!explica.texto) return falas; // (não acontece: notícia sem explicação nem entra)
+  // o assunto em até 6 palavras, sem cortar no meio ("Cobrança de IOF sobre títulos isentos")
+  const SOLTA = /(\s(?:à|a|ao|o|os|as|de|do|da|dos|das|que|e|em|no|na|para|pra|com|por|sobre|pode|vai|deve|diz))+$/i;
+  const assunto = curto.replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').split(/[,:;]/)[0].split(' ').slice(0, 6).join(' ').replace(SOLTA, '').trim();
+  // o dado como está escrito na frase ("5% do IR"), até a vírgula, em até 5 palavras
+  const trecho = (t, pos) => t.slice(pos).split(/[,;.](?!\d)/)[0].split(' ').slice(0, 5).join(' ').replace(SOLTA, '').trim();
+  const dados = [];
+  for (const x of explica.visuais) {
+    const v = x.v;
+    if (v.tipo === 'numero') dados.push(['QUANTO', `📊 ${trecho(explica.texto, x.pos)}`]);
+    else if (v.tipo === 'data') dados.push(['QUANDO', `📅 ${v.texto}: ${v.dia} ${v.mes}`]);
+    else if (v.tipo === 'antesDepois') dados.push(['O QUE MUDA', `🔁 ${v.antes[0]} ➜ ${v.depois[0]}`]);
   }
-  if (fatos.length) falas.push(fatos.shift());
+  if (!dados.length) {
+    const n = acharNumero(curto); // a frase não tem número: usa o da manchete
+    if (n) dados.push(['QUANTO', `📊 ${trecho(curto, n.pos)}`]);
+  }
+  const mapa = { v: { tipo: 'fluxo', rotulo: 'ENTENDA', passos: [['O QUE', `${g.tema.icone} ${assunto}`], ...dados.slice(0, 2), ...(quem ? [['PRA QUEM', `👥 ${quem}`]] : []), ['NO SEU BOLSO', EFEITO[g.lado]]], fim: g.lado }, pos: 0 };
+  falas.push({ texto: explica.texto, visuais: [mapa] });
   if (quem) falas.push({ texto: `Afeta ${quem}.`, visuais: [] });
-  falas.push(...fatos); // o resto só entra se sobrar tempo
+  falas.push(...fatos); // o resto (com número/data grandes) só entra se sobrar tempo
   return falas;
 }
 
@@ -215,7 +251,11 @@ function cenaHTML(c, k) {
   if (c.tipo === 'data')
     return base + `<div class="meio centro">${A(0, 'pop', `<div class="cal"><div class="calmes">${c.mes}</div><div class="caldia">${c.dia}</div></div>`)}${A(0.25, 'sobe', `<div class="numrot">${c.texto}</div>`)}</div></section>`;
   if (c.tipo === 'fluxo')
-    return base + `<div class="meio">${rot(c.rotulo)}${c.passos.map((p, i) => (i ? A(0.1 + i * 0.26 - 0.08, 'pop', '<div class="seta">⬇</div>') : '') + A(0.06 + i * 0.26, 'esq', `<div class="passo ${i === c.passos.length - 1 ? 'fim-' + c.fim : ''}">${esc(p)}</div>`)).join('')}</div></section>`;
+  {
+    // mapa: os quadros entram um a um, espalhados pela fala (o último entra a 3/4 do tempo)
+    const n = c.passos.length, at = (i) => +(0.05 + (i * 0.7) / Math.max(1, n - 1)).toFixed(3);
+    return base + `<div class="meio">${rot(c.rotulo)}${c.passos.map(([r, p], i) => (i ? A(at(i) - 0.04, 'pop', '<div class="seta">⬇</div>') : '') + A(at(i), 'esq', `<div class="passo ${i === n - 1 ? 'fim-' + c.fim : ''}"><div class="pr">${r}</div>${esc(p)}</div>`)).join('')}</div></section>`;
+  }
   if (c.tipo === 'dica')
     return base + `<div class="meio">${rot(c.rotulo)}${c.itens.map((p, i) => A(0.12 + i * 0.28, 'esq', `<div class="item"><span class="check">✔</span>${esc(p)}</div>`)).join('')}</div></section>`;
   return base + '</section>';
@@ -249,7 +289,7 @@ h1{font-family:'PT Serif';line-height:1.05;margin-bottom:30px}
 .num{font-family:'PT Serif';font-size:230px;line-height:1;color:#E2A23B;white-space:nowrap}
 .numrot{font-size:80px;font-weight:700;max-width:940px;line-height:1.1}.sub2{font-size:54px;color:#D6CDBF;max-width:900px}
 .cal{width:460px;border-radius:36px;overflow:hidden;background:#F2EEE7;box-shadow:0 20px 60px rgba(0,0,0,.5)}.calmes{background:#B3321F;font-size:80px;font-weight:700;padding:14px;letter-spacing:6px}.caldia{color:#191612;font-family:'PT Serif';font-size:260px;line-height:1.1}
-.passo{font-size:60px;font-weight:700;background:#3a352f;border-radius:24px;padding:30px 36px;line-height:1.15}.fim-prejudica{background:#B3321F}.fim-ajuda{background:#2F6B3A}.fim-neutro{background:#5E574F}
+.passo{font-size:64px;font-weight:700;background:#3a352f;border-radius:24px;padding:22px 36px 28px;line-height:1.15;border-left:10px solid #E2A23B}.pr{font-size:34px;letter-spacing:3px;color:#E2A23B;margin-bottom:6px}.fim-prejudica .pr,.fim-ajuda .pr,.fim-neutro .pr{color:#F2EEE7;opacity:.85}.fim-prejudica{background:#B3321F}.fim-ajuda{background:#2F6B3A}.fim-neutro{background:#5E574F}
 .item{font-size:62px;font-weight:700;background:#3a352f;border-radius:24px;padding:30px 36px;display:flex;gap:28px;align-items:center;line-height:1.15}.check{color:#191612;background:#E2A23B;border-radius:50%;min-width:84px;height:84px;display:flex;align-items:center;justify-content:center;font-size:52px}
 .kin{font-family:'PT Serif';font-size:150px;line-height:1.05}.ouro{color:#E2A23B}.barra{height:16px;width:300px;background:#E2A23B;border-radius:8px;margin-top:30px}
 .vermelha{background:#B3321F}.luz{position:absolute;inset:0;background:#191612}
@@ -336,9 +376,13 @@ export async function gerarVideo(lista, cfg, { pasta, python, voz, ffmpeg, chrom
   const todas = [...abertura, fecho, ...noticias.flat()];
   for (const f of todas) f.marcas = f.visuais.flatMap((x) => (x.posDepois != null ? [x.pos, x.posDepois] : [x.pos]));
   const audios = narrar(todas, { python, voz, velocidade: V.velocidade, pronuncia: cfg.pronuncia, pasta });
+  const MIN_MAPA = V.tempoMapa ?? 5; // o mapa tem 3 a 5 quadros: precisa de mais tempo para ler
   todas.forEach((f, i) => {
     f.audio = audios[i];
-    f.dur = audios[i].dur + (f.gap ?? GAP);
+    // para escolher o que cabe, conta o quadrinho com o tempo mínimo de tela
+    const temQ = f.visuais.some((x) => ['numero', 'data', 'antesDepois', 'fluxo', 'dica'].includes(x.v.tipo));
+    const temMapa = f.visuais.some((x) => x.v.tipo === 'fluxo');
+    f.dur = Math.max(audios[i].dur + (f.gap ?? GAP), temMapa ? MIN_MAPA : temQ ? (V.tempoQuadrinho ?? 3.5) : 0);
   });
   // escolhe o que cabe: cada notícia entra com a 1ª fala (foto) e a 2ª; depois completa com as outras
   const soma = (l) => l.reduce((s, f) => s + f.dur, 0);
@@ -359,30 +403,50 @@ export async function gerarVideo(lista, cfg, { pasta, python, voz, ffmpeg, chrom
         total += f.dur;
       }
     }
-  const sequencia = [...abertura, ...usados.flatMap((u) => u.fs.filter((f) => u.sel.includes(f))), fecho];
-
   // linha do tempo: cada quadrinho entra no instante da sua palavra
-  const cenas = [];
-  let t = 0;
-  for (const f of sequencia) {
-    let m = 0;
-    for (const x of f.visuais) {
-      const at = f.audio.marcas[m++];
-      const depois = x.posDepois != null ? f.audio.marcas[m++] : null;
-      let ini = x.pos === 0 ? t : t + Math.max(0, at - ANTES);
-      const ant = cenas.at(-1);
-      if (ant && ini < ant.ini + 0.7) ini = ant.ini + 0.7; // cada tela fica pelo menos 0,7 s
-      cenas.push({ ...x.v, ini, depoisAbs: depois != null ? t + depois - ANTES : null });
-    }
-    t += f.dur;
+  const QUADRINHO = new Set(['numero', 'data', 'antesDepois', 'fluxo', 'dica']);
+  const MIN_Q = V.tempoQuadrinho ?? 3.5; // quadrinho fica pelo menos isso na tela (a voz espera em silêncio, só a trilha)
+  function linha(seq) {
+    const cenas = [];
+    let t = 0;
+    seq.forEach((f, fi) => {
+      f.dur = f.audio.dur + f.gap;
+      let m = 0;
+      for (const x of f.visuais) {
+        const at = f.audio.marcas[m++];
+        const depois = x.posDepois != null ? f.audio.marcas[m++] : null;
+        let ini = x.pos === 0 ? t : t + Math.max(0, at - ANTES);
+        const ant = cenas.at(-1);
+        if (ant && ini < ant.ini + 0.7) ini = ant.ini + 0.7; // cada tela fica pelo menos 0,7 s
+        cenas.push({ ...x.v, ini, fi, noInicio: x.pos === 0, depoisAbs: depois != null ? t + depois - ANTES : null });
+      }
+      t += f.dur;
+    });
+    const TOTAL = t + 0.4;
+    cenas.forEach((c, i) => {
+      c.dur = (cenas[i + 1] ? cenas[i + 1].ini : TOTAL) - c.ini;
+      c.depoisAt = c.depoisAbs != null ? Math.max(0.3, c.depoisAbs - c.ini) : null;
+    });
+    return { cenas, TOTAL };
   }
-  const TOTAL = t + 0.4;
-  cenas.forEach((c, i) => {
-    c.dur = (cenas[i + 1] ? cenas[i + 1].ini : TOTAL) - c.ini;
-    c.depoisAt = c.depoisAbs != null ? Math.max(0.3, c.depoisAbs - c.ini) : null;
-  });
+  let sequencia, cenas, TOTAL;
+  for (;;) {
+    sequencia = [...abertura, ...usados.flatMap((u) => u.fs.filter((f) => u.sel.includes(f))), fecho];
+    for (const f of sequencia) f.gap = f.gap0 ?? (f.gap0 = f.gap ?? GAP);
+    ({ cenas } = linha(sequencia));
+    // quadrinho curto demais: a fala antes da próxima tela ganha uma pausa
+    cenas.forEach((c, i) => {
+      const prox = cenas[i + 1];
+      const min = c.tipo === 'fluxo' ? MIN_MAPA : MIN_Q;
+      if (QUADRINHO.has(c.tipo) && prox && prox.noInicio && c.dur < min) sequencia[prox.fi - 1].gap += min - c.dur;
+    });
+    ({ cenas, TOTAL } = linha(sequencia));
+    if (TOTAL <= V.duracaoMax + 1 || usados.length <= 1) break;
+    usados.pop(); // passou do minuto com as pausas: sai a última notícia
+  }
+
   const taxa = sequencia[0].audio.taxa;
-  const pcm = Buffer.concat(sequencia.flatMap((f) => [f.audio.pcm, Buffer.alloc(Math.round((f.gap ?? GAP) * taxa) * 2)]));
+  const pcm = Buffer.concat(sequencia.flatMap((f) => [f.audio.pcm, Buffer.alloc(Math.round(f.gap * taxa) * 2)]));
   writeFileSync(join(pasta, 'narracao.wav'), wav(pcm, taxa));
   const INTRO = soma(abertura); // a sirene toca na abertura; a trilha entra depois dela
   writeFileSync(join(pasta, 'sirene.wav'), wav(sirene(INTRO, taxa), taxa));

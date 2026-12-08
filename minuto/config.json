@@ -874,7 +874,10 @@
     "velocidade": 1.5,
     "duracaoMax": 60,
     "maxNoticias": 5,
-    "volumeMusica": 0.16
+    "volumeMusica": 0.16,
+    "tempoQuadrinho": 3.5,
+    "volumeSirene": 0.35,
+    "tempoMapa": 5
   },
   "dicas": {
     "Golpes": [
@@ -928,7 +931,9 @@
     "EUA": "Estados Unidos",
     "PM": "P M",
     "B3": "B três",
-    "IA": "inteligência artificial"
+    "IA": "inteligência artificial",
+    "DOU": "Diário Oficial",
+    "IR": "Imposto de Renda"
   },
   "arquivoClaude": false,
   "post": {
