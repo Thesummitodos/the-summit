@@ -20,8 +20,11 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
 
 - **Tom:** um pouco mais informal que o da receita, como quem explica para um amigo esperto de 25 anos.
   Frases curtas, voz ativa, "você" quando ajudar. Sem gíria forçada, sem emoji, sem exclamação. Continua sério.
-- **Resumir:** matérias mais curtas que as da receita (Brasil, Direito, Mundo: 450 a 750 palavras; Briefing: 900
-  a 1.300). Corte repetição, mantenha números e fontes.
+- **Revista curta, no máximo 8 páginas (pedido do Henrique, 10/12):** só **4 ou 5 matérias**, escolhidas entre as que
+  **pesam no bolso** (imposto, juros, preços, emprego, consumidor) **ou nos direitos de quem lê** (leis, Justiça,
+  saúde, segurança). Sem Editorial, sem Briefing, sem Mundo/Rio/Religião só para preencher. Cada matéria com 300 a
+  420 palavras, etiqueta "Seu bolso · ..." ou "Seus direitos · ...", um quadro prático curto e "O que isso muda pra
+  você" quando couber. Agenda com 3 itens que afetam o leitor. Teste local opcional: `bot/montador/montar.mjs`.
 - **Economia (parte do Henrique):** a matéria de Economia e Mercados usa a tabela MERCADO do pedido e, se
   ajudar, `public/dados/cotacoes.json` e `public/dados/focus.json` (cópia oficial do Banco Central). Sempre com
   "O que isso muda pra você" (efeito no bolso: juros, dólar, preços) antes de "O que muda agora".

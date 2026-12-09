@@ -1,0 +1,179 @@
+=== EDIÇÃO ===
+numero: 21
+data: 10/12/2026
+dia_coberto: quarta-feira, 9 de dezembro
+capa_destaque: 10,5%
+capa_manchete: O imposto novo que vai estar em tudo o que você compra começa em 10,5%
+capa_foto: Plenário do Senado Federal | Imagem: a definir
+chamadas:
+- Bolso | Selic em 13,75%: crédito segue caro até 2027
+- Direitos | Estupro e feminicídio podem deixar de prescrever
+- Consumidor | AGU cobra R$ 29,5 mi de influenciadores das bets
+- Bolso | Dólar cai 1,5% e fecha a R$ 5,68
+---
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Imposto
+titulo: O imposto novo começa em 10,5%. Entenda o que muda na sua compra
+linha_fina: A CBS substitui PIS, Cofins e boa parte do IPI em 2027. O Senado cortou a alíquota que o TCU tinha calculado, sem mexer na arrecadação
+autor: Redação The Summit
+busca_foto: Federal Senate of Brazil | Eduardo Braga
+numeros:
+- 10,5% | Alíquota proposta para 2027
+- 11,3% | O que o TCU tinha calculado
+- R$ 636 bi | O governo espera arrecadar
+- 30% | Imposto total sobre consumo previsto em 2033
+citacao: A alíquota está definida em 10,5% do CBS, com uma redução de 0,8 ponto percentual em relação ao que havia sido sugerido pelo TCU. | Eduardo Braga, relator
+em_uma_linha: É o imposto que vem escondido no preço de quase tudo, e quanto menor ele começa, melhor pra você.
+chamada_insta: O imposto novo que vai estar em tudo o que você compra já tem número: 10,5%
+fontes:
+- G1: proposta do relator, estimativas anteriores e cronograma
+- Valor: parecer, estudo do FMI e acordo com a Fazenda
+- CNN Brasil: votação na comissão
+---
+Sabe aquele imposto que vem embutido no preço do pão, da conta de luz e do celular? Ele vai mudar de nome em 2027. PIS, Cofins e boa parte do IPI acabam, e no lugar entra a CBS, a Contribuição sobre Bens e Serviços. Nesta quarta (9), o relator no Senado, Eduardo Braga (MDB-AM), fechou o número: 10,5%, abaixo dos 11,3% do Tribunal de Contas da União, num acordo com a Fazenda.
+
+## Como dá pra cobrar menos e arrecadar o mesmo
+
+A meta continua: R$ 636 bilhões em 2027. O truque está na sonegação. O TCU supunha que 15,9% do imposto devido não seria pago. Braga, com base num estudo do FMI, baixou para 12,5%. Se mais gente paga, cada um paga menos.
+
+A aposta é o split payment: quando uma empresa paga outra, o imposto é separado na hora e vai direto pro governo. O porém: em 2027 ele é opcional e só vira obrigatório em 2028.
+
+## O que isso muda pra você
+
+A troca de impostos, sozinha, não deveria deixar nada mais caro. Mas o número importa. Somando a CBS com o IBS de estados e municípios, o imposto sobre consumo pode passar de 30% em 2033. Cada décimo a menos ajuda.
+
+:::quadro O calendário
+- **2026:** PIS e Cofins acabam no fim do ano.
+- **2027:** começa a CBS, a 10,5% se aprovada.
+- **2033:** IBS cheio e imposto total no máximo.
+:::
+
+## O que muda agora
+
+O texto passa pela comissão e pelo plenário do Senado. Aprovado, vale a partir de janeiro.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Juros
+titulo: Selic parada em 13,75%: o crédito continua caro até 2027
+linha_fina: Na Superquarta, o mercado apostou em juros mantidos aqui e alta nos EUA. O dólar caiu, mas segue alto
+autor: Redação The Summit
+busca_foto: Banco Central do Brasil | B3 São Paulo
+numeros:
+- 13,75% | Selic, a maior taxa real do mundo
+- R$ 5,6853 | Dólar PTAX, queda de 1,51%
+- 169.385 | Ibovespa, alta de 0,99%
+- 4,63% | Inflação em 12 meses
+citacao: O retorno dos cortes deve ocorrer somente ao longo de 2027. | Banco Daycoval, em relatório
+em_uma_linha: Juro alto por mais tempo é parcela mais cara no cartão, no financiamento e no cheque especial.
+fontes:
+- G1: cotações, expectativa para o Copom e o Fed, pacote fiscal
+- Folha: juros futuros e consenso dos analistas
+- Banco Central: PTAX, Selic e IPCA
+---
+Nesta quarta (9), o Banco Central do Brasil e o dos Estados Unidos decidiram os juros no mesmo dia, a tal Superquarta. Por aqui, os 33 analistas ouvidos pela Bloomberg apostavam que a Selic ficaria em 13,75%. A decisão do Copom saía às 18h30, depois do fechamento do mercado.
+
+Se confirmada, o mandato de Lula termina com a Selic no mesmo nível de 2023. Descontada a inflação, é o juro mais alto do mundo.
+
+## O dólar deu uma trégua
+
+A PTAX, taxa oficial do Banco Central, fechou em R$ 5,6853, queda de 1,51%. A Bolsa subiu cerca de 1%. Os analistas explicam: a Bolsa vinha de seis dias de queda e o pacote fiscal de R$ 100,4 bilhões para 2027 melhorou um pouco o humor. Mesmo assim, o dólar está acima de R$ 5,40 há mais de 40 pregões.
+
+Nos EUA, a aposta era de alta de 0,25 ponto, com Donald Trump dizendo que reagiria "com descontentamento".
+
+## O que isso muda pra você
+
+- **Dívida:** cartão, cheque especial e financiamento seguem caros. Se dá pra trocar dívida cara por uma mais barata, agora é a hora de pesquisar.
+- **Investimento:** renda fixa continua pagando bem.
+- **Compras:** com dólar acima de R$ 5,40, viagem, eletrônico e importado seguem salgados.
+
+## O que muda agora
+
+Para analistas como os do banco Daycoval, cortes na Selic só ao longo de 2027. A XP espera um Copom em modo "esperar para ver". O comunicado do Copom vai dizer se a porta abre logo no começo do ano ou mais tarde.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Código Penal
+titulo: Estupro e feminicídio podem deixar de ter prazo para punição
+linha_fina: A CCJ do Senado aprovou o projeto. Se ninguém pedir voto no plenário, ele vai direto para a Câmara
+autor: Redação The Summit
+busca_foto: Federal Senate of Brazil | Fabiano Contarato
+numeros:
+- 57 | Estupros registrados por dia em 2026
+- 10.248 | Casos de janeiro a junho
+- 15 | Senadoras que assinam o projeto
+- 61 a 0 | Placar de proposta parecida em 2017
+citacao: Tornar o crime de feminicídio imprescritível torna-se uma medida fundamental e urgente. | Fabiano Contarato, relator
+em_uma_linha: Quem demora anos para conseguir denunciar não perde mais o direito de ver o agressor julgado.
+fontes:
+- G1: tramitação, justificativa e histórico
+- CNN Brasil: dados do Ministério da Justiça
+---
+A Comissão de Constituição e Justiça do Senado aprovou nesta quarta (9) um projeto que acaba com o prazo para punir estupro, estupro de vulnerável e feminicídio. Em linguagem jurídica: esses crimes ficam imprescritíveis.
+
+Hoje existe um prazo, a prescrição. Passou o tempo, o Estado perde o direito de punir, mesmo que a vítima finalmente consiga contar o que aconteceu.
+
+## Por que isso importa
+
+As autoras, 15 senadoras lideradas por Leila Barros (PDT-DF), lembram que muitas vítimas levam anos para denunciar: medo de represália, dependência financeira, vergonha ou porque ainda vivem com o agressor. O relator, Fabiano Contarato (PT-ES), incluiu o feminicídio no texto.
+
+Os números do Ministério da Justiça: de janeiro a junho de 2026, foram ao menos 10.248 estupros registrados, 57 por dia, alta de 0,71% sobre o mesmo período de 2025.
+
+## O outro lado
+
+Hoje a Constituição só considera imprescritíveis o racismo e a ação de grupos armados contra a democracia. Em 2017, o Senado aprovou por 61 a 0 uma emenda à Constituição com essa ideia, que parou na Câmara. Agora a mudança vem por lei comum, no Código Penal, e esse caminho pode ser questionado na Justiça.
+
+:::quadro Seus direitos hoje
+- **Medida protetiva:** em 2026, 87% foram concedidas em até um dia, segundo o STF.
+:::
+
+## O que muda agora
+
+Se nenhum senador pedir votação no plenário, o texto vai para a Câmara e, aprovado lá, para a sanção do presidente.
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seus direitos · Consumidor
+titulo: R$ 1 por seguidor: a conta da AGU para quem divulgou bets
+linha_fina: Dez influenciadores com 26 milhões de seguidores são cobrados em R$ 29,5 milhões por posts feitos depois da proibição
+autor: Redação The Summit
+busca_foto: Advocacia-Geral da União | Esplanada dos Ministérios
+numeros:
+- R$ 29,5 mi | Total cobrado
+- 26 milhões | Seguidores somados
+- 140% | Alta de atendimentos no SUS por vício em jogo
+- R$ 50 mil | Multa por post novo
+citacao: Uma condenação meramente simbólica permitiria que seu valor fosse absorvido como custo ordinário da divulgação ilícita. | AGU, na ação
+em_uma_linha: Quem lucrou empurrando aposta ilegal pode ter que pagar parte da conta que ficou com o SUS.
+fontes:
+- Agência Brasil: ação, critérios e dados do SUS
+- Folha: valor total, seguidores e histórico das bets
+- JOTA: valor da cobrança
+---
+A Advocacia-Geral da União, a AGU, entrou na Justiça contra dez influenciadores que fizeram propaganda de sites de apostas depois que as bets foram proibidas, em setembro. Pede R$ 29,5 milhões no total.
+
+A conta é curiosa: R$ 1 por seguidor. Quem insistiu, usou conta reserva, trocou texto por emoji para enganar a moderação ou mirou crianças, com desenhos da Turma da Mônica, por exemplo, levou 50% a mais. As cobranças vão de R$ 127 mil a R$ 12 milhões por pessoa. Se a AGU ganhar, o dinheiro vai para o Fundo de Defesa de Direitos Difusos.
+
+## Por que o governo diz que é dano a todos
+
+Os dados da Saúde: os atendimentos no SUS por jogo patológico subiram 140% entre 2018 e 2025, e quem tem o vício corre risco de suicídio 15 vezes maior. Para a AGU, o lucro foi para o bolso dos influenciadores e a conta, para o SUS, "inclusive por quem nunca apostou".
+
+## O outro lado
+
+A defesa dos citados não respondeu à Agência Brasil. A própria proibição está em xeque: a medida provisória vale só até o início de 2027 e, se o Congresso não votar, as bets voltam. O Supremo também analisa se a proibição vale.
+
+:::quadro Viu propaganda de bet?
+- **Denuncie:** à Senacon, a Secretaria Nacional do Consumidor, ou pela plataforma Fala.Br. Foi daí que veio a maior parte das provas desta ação.
+:::
+
+## O que muda agora
+
+A Justiça decide se aceita a ação e o critério de R$ 1 por seguidor. Se aceitar, vira um aviso caro para quem pensar em divulgar aposta ilegal.
+
+=== AGENDA ===
+---
+- **Mercados:** reação à decisão do Copom sobre a Selic
+- **Câmara, 10h:** audiência sobre as novas regras de ativos virtuais, com Banco Central e CVM
+- **Senado:** CBS a 10,5% pode ir ao plenário

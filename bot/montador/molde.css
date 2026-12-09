@@ -406,3 +406,33 @@ h1, h1.grande { font-family: var(--display); font-weight: 400; text-transform: u
 .contracapa { background: var(--vermelho); }
 .contracapa .marca { font-size: 80pt; color: var(--creme); }
 .contracapa .salve { color: var(--ouro2); font-size: 9pt; }
+
+/* =====================================================================================
+   VISUAL JOVEM (10/12/2026, pedido do Henrique): mesmo layout Jornal claro, mas texto em Nunito
+   (letra arredondada, mais jovem e fácil de ler), um pouco maior; citação em balão de fala;
+   quadros com cantos redondos e um "selo" desenhado; "Na prática" como balão.
+   ===================================================================================== */
+:root { --texto: Nunito, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+body { font: 400 12pt/17pt var(--texto); }
+.linha-fina { font-family: var(--texto) !important; font-style: normal !important; font-weight: 600; }
+.quadro p, .quadro li, .quadro.pratica p { font-family: var(--texto); }
+
+/* citação = balão de fala */
+.olho { position: relative; background: #fff; border: 2.2pt solid var(--vermelho) !important; border-radius: 16pt;
+  padding: 12pt 14pt 10pt !important; margin-bottom: 20pt !important; }
+.olho::after { content: ''; position: absolute; left: 26pt; bottom: -13pt; border-style: solid;
+  border-width: 13pt 4pt 0 13pt; border-color: var(--vermelho) transparent transparent transparent; }
+.olho::before { content: ''; position: absolute; left: 28.5pt; bottom: -8.5pt; z-index: 1; border-style: solid;
+  border-width: 9pt 2.5pt 0 9pt; border-color: #fff transparent transparent transparent; }
+.olho p { font-family: var(--texto) !important; font-style: normal !important; font-weight: 800 !important; color: var(--vermelho); }
+
+/* quadros arredondados, com um selo redondo desenhado no canto */
+.quadro { position: relative; border-radius: 12pt; border-top: none !important; border: 2pt dashed var(--dourado) !important; }
+.quadro::before { content: '!'; position: absolute; top: -11pt; right: 14pt; width: 22pt; height: 22pt; border-radius: 50%;
+  background: var(--dourado); color: var(--preto); font: 400 14pt/22pt Anton, sans-serif; text-align: center; }
+.quadro.pratica { border: none !important; border-radius: 16pt 16pt 16pt 2pt; }
+.quadro.pratica::before { content: '→'; background: var(--ouro2); font: 700 13pt/22pt var(--texto); }
+
+/* números em cartõezinhos arredondados */
+.numeros { border-top: none !important; border-bottom: none !important; gap: 6pt; }
+.numeros > div { background: #fff; border-radius: 10pt; padding: 6pt 8pt; }

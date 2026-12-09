@@ -28,8 +28,8 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 
 // ---------- molde novo (08/12/2026): Bodoni nos títulos, fotos em duas cores, página "O dia em 4 linhas",
 // coluna resumida em uma página com QR para o texto completo no site
-// fotos em vermelho e preto (duotono). DUOTONO=nao no ambiente volta às fotos coloridas
-const DUOTONO = process.env.DUOTONO !== 'nao';
+// fotos COLORIDAS normais (pedido do Henrique, 10/12). DUOTONO=sim no ambiente volta ao vermelho e preto
+const DUOTONO = process.env.DUOTONO === 'sim';
 // coluna em uma página só (o texto completo vai para o site). COLUNA_COMPLETA=sim no ambiente, ou
 // "completa: sim" no bloco da coluna, mantém a coluna inteira na revista
 const COLUNA_COMPLETA = process.env.COLUNA_COMPLETA === 'sim';
@@ -902,7 +902,7 @@ function html(ed, estado) {
   // duotono (Jornal claro, 09/12): café nas sombras, vinho nos meios-tons, rosado nas luzes (filtro SVG aplicado pelo molde)
   const duo = `<svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.110 0.369 0.941"/><feFuncG type="table" tableValues="0.086 0.141 0.839"/><feFuncB type="table" tableValues="0.075 0.106 0.816"/></feComponentTransfer></filter></svg>`;
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:opsz,wght@6..96,400..800&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:opsz,wght@6..96,400..800&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=block" rel="stylesheet">
 <style>${CSS.replace('__CABECALHO__', cab)}</style></head><body${DUOTONO ? ' class="duo"' : ''}>
 ${DUOTONO ? duo : ''}
 ${capa(e, materias)}
