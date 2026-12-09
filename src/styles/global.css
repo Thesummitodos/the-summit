@@ -565,7 +565,7 @@ a:hover .h{text-decoration:none;color:var(--verm)}
 
 /* barra de cotações (vinho, na largura do conteúdo) */
 .mkt-band{background:var(--fundo)}
-.mkt{max-width:1248px;background:var(--verm);color:var(--creme)}
+.mkt{max-width:1248px;background:var(--verm);color:var(--creme);-webkit-mask-image:none;mask-image:none}
 .mkt .track{padding:11px 0}
 .mkt .ti{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:1px;border-right:1px solid rgba(240,214,208,.25)}
 .mkt .ti b{color:var(--ouro2);letter-spacing:2px;font-size:12px}
