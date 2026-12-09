@@ -8,6 +8,11 @@ on:
     paths:
       - 'edicoes-claude/*.txt'
       - '!edicoes-claude/*-legenda.txt'
+  workflow_dispatch:
+    inputs:
+      arquivo:
+        description: 'Remontar uma edição já gravada (ex.: edicoes-claude/2026-12-10.txt)'
+        required: true
 
 permissions:
   contents: write
@@ -29,7 +34,8 @@ jobs:
       - name: Qual edição chegou
         id: arq
         run: |
-          f=$(git log -1 --name-only --format= -- 'edicoes-claude/*.txt' | grep -v -- '-legenda\.txt$' | grep -v '/pedidos/' | head -1)
+          f="${{ inputs.arquivo }}"
+          [ -n "$f" ] || f=$(git log -1 --name-only --format= -- 'edicoes-claude/*.txt' | grep -v -- '-legenda\.txt$' | grep -v '/pedidos/' | head -1)
           echo "Edição: $f"
           [ -n "$f" ] && [ -f "$f" ] || { echo "Nenhuma edição nova."; exit 1; }
           echo "arquivo=$f" >> "$GITHUB_OUTPUT"
