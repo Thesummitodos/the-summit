@@ -20,7 +20,8 @@ const MENU = botoes(
   [['📕 Última revista (PDF)', 'pdf'], ['📱 Posts da última revista', 'insta']],
   [['🎠 Carrossel do último radar', 'rc']],
 );
-const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Editar coluna inserida', 'edc']], [['📝 Observação para o Claude', 'obs'], ['📨 Pedido para o Claude', 'ped']]);
+// depois da seleção: só fazer a revista (o robô escreve e monta sozinho), cancelar ou o menu
+const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['📨 Gerar pedido para o Claude', 'ped']], [['⛔ Cancelar', 'cancelar']]);
 // botão de parar: cancela o que o robô está fazendo no GitHub e volta ao menu
 const CANCELAR = botoes([['⛔ Cancelar e voltar ao menu', 'cancelar']]);
 const COLUNA = botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]);
@@ -64,7 +65,7 @@ const AVISO = {
   pub: '🌐 Publicando a edição no site (matérias, fotos e PDF). Leva 1 a 2 minutos, depois a Cloudflare põe no ar...',
   sel: '🔎 Buscando as notícias mais importantes de hoje. A seleção chega em 1 a 2 minutos...',
   ped: '⏳ Montando o pedido para o Claude (lendo as reportagens). Chega em 1 a 3 minutos...',
-  auto: '🤖 Fazendo a revista sozinho: leio as agências, escrevo as matérias e monto o PDF. Chega em 4 a 6 minutos...',
+  auto: '🤖 Fazendo a revista sozinho: leio as agências, escrevo as matérias e monto o PDF no visual novo. Chega em 4 a 6 minutos...',
   insta: '📱 Preparando o carrossel e os posts da revista. Chega em 1 a 2 minutos...',
   vp: '🎬 Fazendo os vídeos desta notícia. Chegam em 2 a 3 minutos...',
   edok: '🛠️ Recebi a edição. Montando a revista, chega em 2 a 4 minutos...',
@@ -175,7 +176,7 @@ function resumoControle(estado) {
     `<b>Resumo</b>\n${entram} notícias entram.\n` +
     `Colunas: ${colunas.length ? `\n${colunas.map((c) => `• ${esc(c.autor)}: “${esc(c.titulo)}”`).join('\n')}` : 'nenhuma ainda.'}\n` +
     ((estado.obs || []).length ? `Observações: ${estado.obs.length}\n` : '') +
-    `\nQuando estiver tudo certo, toque em <b>Gerar pedido</b>.`
+    `\nQuando estiver tudo certo, toque em <b>🤖 Fazer a revista sozinho</b> (ou em <b>📨 Gerar pedido</b>, para o Claude escrever).`
   );
 }
 // editoria de uma notícia adicionada por link (pelas palavras do título)

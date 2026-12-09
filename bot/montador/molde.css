@@ -314,3 +314,95 @@ h1.grande { font-family: var(--display); font-weight: 500; }
 .continua .ct-txt { display: flex; flex-direction: column; gap: 4pt; min-width: 0; }
 .continua .ct-t { font: 500 17pt/19pt var(--display); }
 .continua .ct-u { font: 400 9pt/11pt 'PT Sans Narrow', sans-serif; color: var(--dourado); overflow-wrap: anywhere; }
+
+
+/* =====================================================================================
+   VISUAL JORNAL CLARO (09/12/2026), o mesmo do site: fundo cinza papel, vinho #5E241B, âmbar,
+   Anton nos títulos e números, Instrument Serif nas linhas finas e citações, Space Mono nas etiquetas.
+   Só cores e famílias de letra; os TAMANHOS continuam os mesmos (o montador mede o PDF por eles).
+   ===================================================================================== */
+:root { --creme: #F1F1EE; --papel: #E8E8E5; --preto: #15110F; --cafe: #1C1613; --vermelho: #5E241B; --dourado: #E0A23A; --ouro2: #F2C46D;
+  --cinza: #5E534A; --bege: #D8D8D4; --linha: #CFCFCB; --rosa: #F0D6D0; --tinta-2: #5E534A;
+  --display: Anton, Impact, 'Arial Narrow', sans-serif; --ed: 'Instrument Serif', Georgia, serif; --mono: 'Space Mono', ui-monospace, monospace; }
+@page {
+  background: var(--papel);
+  @top-left { content: 'THE SUMMIT'; font: 400 13pt Anton, sans-serif; letter-spacing: .5pt; color: var(--vermelho); }
+  @top-right { font: 400 7.5pt 'Space Mono', monospace; letter-spacing: 1pt; color: var(--cinza); }
+  @bottom-left { content: 'THESUMMITBRASIL.COM.BR · POLÍTICA · ECONOMIA · RELIGIÃO · DIREITO'; font: 400 6.5pt 'Space Mono', monospace; letter-spacing: 1pt; color: var(--cinza); }
+  @bottom-right { font: 400 13pt Anton, sans-serif; color: var(--vermelho); }
+}
+html, body { background: var(--papel); }
+
+/* títulos e números em Anton, maiúsculas */
+h1, h1.grande { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+.dia-titulo { font-family: var(--display) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0; }
+.numeros { border-top: 6pt solid var(--vermelho); border-bottom: .75pt solid var(--linha); }
+.numeros b { font-family: var(--display); font-weight: 400; color: var(--vermelho); letter-spacing: 0; }
+.numeros span, .foto figcaption, .fig .cap, .extra .ex-cap, .arte-fim .ex-cap, .col-cred, .dia-cred, .dia-sub { color: var(--cinza); }
+.corpo > p.abre::first-letter { font-family: var(--display); font-weight: 400; color: var(--vermelho); }
+.dia-n, .arte-num .n-val { font-family: var(--display); font-weight: 400; color: var(--vermelho); }
+.dia-txt b { font-family: var(--display); font-weight: 400; letter-spacing: 0; }
+
+/* etiquetas em bloco (Space Mono, maiúsculas espaçadas) */
+.etiqueta { display: inline-block; font: 700 8.2pt var(--mono); letter-spacing: 2pt; text-transform: uppercase; background: var(--preto); color: var(--creme); padding: 3pt 7pt; }
+.coluna .selo { font: 700 8.2pt var(--mono); letter-spacing: 2pt; text-transform: uppercase; background: var(--dourado); color: var(--preto); }
+.sum-secao, .fonte-rotulo, .dia-sec, .quadro h4, .olho cite, .chamadas span, .arte-linha .a-rot, .arte-num .n-rot, .casa .c-s, .contracapa .salve, .p-canais {
+  font-family: var(--mono) !important; text-transform: uppercase; letter-spacing: 1.5pt !important; }
+.sum-secao, .fonte-rotulo, .dia-sec, .quadro h4 { font-size: 8.2pt !important; }
+
+/* linha fina, citações e frases em Instrument Serif */
+.linha-fina { font-family: var(--ed); font-style: italic; color: var(--cinza); }
+.olho { border-top: 6pt solid var(--vermelho); border-bottom: .75pt solid var(--linha); }
+.olho p, .arte-frase .a-txt, .arte-col .a-txt, .dia-linha, .continua .ct-t { font-family: var(--ed); font-style: italic; font-weight: 400; }
+.arte-frase .a-aspas { font-family: var(--display); font-weight: 400; color: var(--dourado); }
+.arte-linha, .arte-col, .arte-num { border-top-color: var(--vermelho); }
+.arte-linha .a-txt { font-family: var(--display); font-weight: 400; text-transform: uppercase; }
+
+/* quadros: "O que isso muda pra você" com borda grossa em cima; "Na prática" em café com âmbar */
+.quadro { background: var(--creme); border-top: 6pt solid var(--dourado); }
+.quadro.pratica { background: var(--cafe); border-top-color: var(--dourado); }
+.quadro.pratica h4 { color: var(--ouro2); }
+
+/* sumário e "O dia em N linhas" */
+.sum-item { border-bottom-color: var(--linha); }
+.dia-lista { border-top: 6pt solid var(--vermelho); }
+.dia-lista li { border-bottom-color: var(--linha); }
+.indice { background: var(--vermelho); }
+.ind-tit { font-family: var(--display); font-weight: 400; text-transform: uppercase; color: var(--ouro2); }
+.dia-pag .sum-secao, .dia-pag .sum-item b { color: var(--ouro2); }
+.dia-pag .sum-item { border-bottom-color: rgba(240,214,208,.22); }
+
+/* faixas e blocos da revista: vinho e café, marca em Anton */
+.casa { background: var(--vermelho); }
+.casa.faixa { border-left-color: var(--dourado); }
+.casa .c-t { font-family: var(--display); font-weight: 400; text-transform: uppercase; }
+.casa .c-s { color: var(--ouro2); }
+.casa .c-marca, .contracapa .marca, .preenche .p-marca { font-family: var(--display); font-weight: 400; letter-spacing: 0; text-transform: uppercase; }
+.casa .c-marca span, .contracapa .marca span { color: var(--ouro2); }
+.casa .c-lema, .contracapa .lema, .preenche .p-lema { font-family: var(--ed); font-style: italic; color: var(--rosa); }
+.col-fim.casa.cartao { border-top-color: var(--dourado); }
+.preenche { background: var(--creme); border-top: 6pt solid var(--vermelho); }
+.preenche .p-lema { color: var(--vermelho); }
+.continua { background: var(--cafe); border-top-color: var(--dourado); }
+.continua .ct-u { font-family: var(--mono); color: var(--ouro2); }
+.fim-vazio span { color: var(--vermelho); }
+
+/* ---------- capa tipográfica: café, THE SUMMIT gigante, foto em duotono no meio, manchete em Anton ---------- */
+.capa { background: var(--cafe); }
+.capa-topo { font: 400 7pt var(--mono); letter-spacing: .8pt; white-space: nowrap; gap: 12pt; text-transform: uppercase; color: var(--rosa); }
+.capa-marca { font: 400 104pt/1 var(--display); letter-spacing: 0; color: var(--creme); top: 44pt; }
+.capa-marca span { color: var(--dourado); }
+.capa-fio { background: var(--dourado); height: 3pt; }
+.capa-foto { background: var(--vermelho); }
+.capa-pe { background: var(--cafe); }
+.capa-pe::before { background: var(--dourado); height: 6pt; top: -6pt; }
+.capa-manchete .destaque { font: 400 96pt/.9 var(--display); letter-spacing: 0; color: var(--ouro2); }
+.capa-manchete .frase { font: 400 34pt/1.02 var(--display); letter-spacing: 0; text-transform: uppercase; }
+.chamadas > div { border-top: 3pt solid var(--dourado); }
+.chamadas span { color: var(--ouro2); font-size: 8.2pt; }
+.chamadas b { font-family: var(--ed); font-size: 12.5pt; line-height: 15pt; font-weight: 400; }
+
+/* contracapa vinho */
+.contracapa { background: var(--vermelho); }
+.contracapa .marca { font-size: 80pt; color: var(--creme); }
+.contracapa .salve { color: var(--ouro2); font-size: 9pt; }

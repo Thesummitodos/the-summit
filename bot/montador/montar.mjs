@@ -24,7 +24,7 @@ const args = process.argv.slice(2);
 const arqTexto = resolve(args.find((a) => a.endsWith('.txt')) || join(AQUI, 'exemplo', 'edicao-2026-11-17.txt'));
 const arqFotos = args.includes('--fotos') ? resolve(args[args.indexOf('--fotos') + 1]) : arqTexto.replace(/edicao-(.*)\.txt$/, 'fotos-$1.json');
 const FOTOS = existsSync(arqFotos) ? JSON.parse(readFileSync(arqFotos, 'utf8')) : {};
-const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync);
+const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/brave-browser'].find(existsSync);
 
 // ---------- molde novo (08/12/2026): Bodoni nos títulos, fotos em duas cores, página "O dia em 4 linhas",
 // coluna resumida em uma página com QR para o texto completo no site
@@ -567,7 +567,7 @@ const LINKS = (() => {
 const QR = {}; // link -> SVG (preenchido no começo da montagem)
 async function prepararQR(extras = []) {
   for (const l of [...Object.values(LINKS), ...extras].filter(Boolean))
-    QR[l] = await QRCode.toString(l, { type: 'svg', margin: 1, color: { dark: '#1A1714', light: '#F2EEE7' } });
+    QR[l] = await QRCode.toString(l, { type: 'svg', margin: 1, color: { dark: '#15110F', light: '#F1F1EE' } });
 }
 // QR de um link qualquer (o da coluna é feito na hora: cada coluna tem o seu endereço)
 const qrLink = (link, tam) => (QR[link] ? qr(link, tam) : '');
@@ -611,7 +611,7 @@ function blocoCasa(h) {
     { link: LINKS.newsletter, r: 'Newsletter' },
   ].filter((c) => QR[c.link]);
   return `<aside class="casa bloco${grande ? ' grande' : ''}" style="height:${h}pt">
-    <span class="c-marca">The Summit</span>
+    <span class="c-marca">THE <span>SUMMIT</span></span>
     <span class="c-lema">Política, economia, religião e direito, temas juntos e misturados.</span>
     ${h >= 230 ? `<span class="c-qrs">${canais.map((c) => `<span class="c-qr">${qr(c.link, tam)}<span class="c-s">${c.r}</span></span>`).join('')}</span>` : ''}
     ${h >= 200 ? '<span class="c-s">Salve e compartilhe · até a próxima edição</span>' : ''}
@@ -776,7 +776,7 @@ function capa(e, materias) {
 <section class="capa">
   <div class="capa-foto">${img ? `<img src="${img}">` : ''}</div>
   <div class="capa-topo"><span>Edição Nº ${esc(e.numero)} · ${esc(dataLonga)}</span><span>Política · Economia · Religião · Direito</span></div>
-  <div class="capa-marca">The Summit</div>
+  <div class="capa-marca">THE <span>SUMMIT</span></div>
   <div class="capa-fio"></div>
   <div class="capa-pe">
     <div class="capa-manchete">
@@ -887,7 +887,7 @@ function paginaAgenda(agenda, materias, preenche) {
 
 const contracapa = `
 <section class="contracapa">
-  <div class="marca">The Summit</div>
+  <div class="marca">THE <span>SUMMIT</span></div>
   <div class="lema">Política, economia, religião e direito,<br>temas juntos e misturados.</div>
   <div class="salve">Salve e compartilhe · até a próxima edição</div>
 </section>`;
@@ -899,10 +899,10 @@ function html(ed, estado) {
   const { edicao: e, materias, agenda } = ed;
   const [d, mes, a] = (e.data || '').split('/');
   const cab = `Edição Nº ${e.numero} · ${+d} de ${MESES[+mes - 1]} de ${a}`;
-  // duotono: preto da revista nas sombras, vermelho da marca nas luzes (filtro SVG aplicado pelo molde)
-  const duo = `<svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.098 0.702 0.86"/><feFuncG type="table" tableValues="0.086 0.196 0.52"/><feFuncB type="table" tableValues="0.071 0.122 0.42"/></feComponentTransfer></filter></svg>`;
+  // duotono (Jornal claro, 09/12): café nas sombras, vinho nos meios-tons, rosado nas luzes (filtro SVG aplicado pelo molde)
+  const duo = `<svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0.299 0.587 0.114 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="0.110 0.369 0.941"/><feFuncG type="table" tableValues="0.086 0.141 0.839"/><feFuncB type="table" tableValues="0.075 0.106 0.816"/></feComponentTransfer></filter></svg>`;
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..800&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:opsz,wght@6..96,400..800&family=PT+Sans+Narrow:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=block" rel="stylesheet">
 <style>${CSS.replace('__CABECALHO__', cab)}</style></head><body${DUOTONO ? ' class="duo"' : ''}>
 ${DUOTONO ? duo : ''}
 ${capa(e, materias)}
@@ -953,12 +953,13 @@ async function medir(pdf, ed) {
       // texto de quadro e de citação (14 pt): a foto no meio não pode ficar ao lado de nenhum dos dois
       quadros: itens.filter((i) => Math.abs(i.sz - 10.5) < 0.3 || Math.abs(i.sz - 10) < 0.2 || Math.abs(i.sz - 14) < 0.3).map((i) => ({ x: i.x, y: i.y })),
       itens14: itens.filter((i) => Math.abs(i.sz - 14) < 0.3).map((i) => i.s).join(' ').replace(/­/g, '').replace(/\s+/g, ' '), // texto em 14 pt (citação)
-      grandes: itens.filter((i) => i.sz >= 24).map((i) => i.s).join(' ').replace(/\s+/g, ' '),
+      // em minúsculas: os títulos saem em maiúsculas no molde Jornal claro (09/12), a busca ignora isso
+      grandes: itens.filter((i) => i.sz >= 24).map((i) => i.s).join(' ').replace(/\s+/g, ' ').toLowerCase(),
       maisBaixo: conteudo.length ? Math.min(...conteudo.map((i) => i.y)) : null,
       temTexto: itens.some((i) => i.y > 40 && i.y < 800),
     });
   }
-  const norm = (s) => s.replace(/[*_]/g, '').replace(/\s+/g, ' ').slice(0, 18);
+  const norm = (s) => s.replace(/[*_]/g, '').replace(/\s+/g, ' ').slice(0, 18).toLowerCase();
   const pags = {};
   let desde = 2;
   ed.materias.forEach((m, i) => {
@@ -968,8 +969,8 @@ async function medir(pdf, ed) {
       desde = k + 1;
     }
   });
-  pags.agenda = paginas.findIndex((p, n) => n >= desde && p.grandes.includes('Agenda de amanhã')) + 1;
-  pags.fontes = paginas.findIndex((p, n) => n >= desde && /\bFontes\b/.test(p.grandes)) + 1;
+  pags.agenda = paginas.findIndex((p, n) => n >= desde && p.grandes.includes('agenda de amanhã')) + 1;
+  pags.fontes = paginas.findIndex((p, n) => n >= desde && /\bfontes\b/.test(p.grandes)) + 1;
   return { paginas, pags };
 }
 
@@ -1481,7 +1482,7 @@ for (voltas = 1; voltas <= 40; voltas++) {
 // sem nenhuma linha de 11 pt nas matérias: o Chrome encolheu as páginas (algo passou da largura da folha)
 if (!medida.paginas.some((p) => p.linhas[0].length || p.linhas[1].length)) console.log('Aviso: o Chrome encolheu as páginas (algum elemento passou da largura da folha). Confira o PDF.');
 const pag3 = medida.paginas[2].grandes;
-if (/Agenda de amanhã|Fontes/.test(pag3) && !medida.paginas[2].linhas[0].length) console.log('Aviso: o sumário passou de uma página.');
+if (/agenda de amanhã|fontes/.test(pag3) && !medida.paginas[2].linhas[0].length) console.log('Aviso: o sumário passou de uma página.');
 console.log(`PDF pronto em ${voltas} voltas: ${saida} (${medida.paginas.length} páginas)`);
 for (const a of estado.avisos) console.log('Aviso: ' + a);
 // resumo da edição para os posts do Instagram (instagram.mjs): matérias, foto principal e crédito

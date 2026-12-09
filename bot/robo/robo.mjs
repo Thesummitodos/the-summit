@@ -249,7 +249,9 @@ async function enviarFoto(chat, img, legenda) {
 const enviar = (chat, texto, teclado) =>
   tg('sendMessage', { chat_id: chat, text: texto, parse_mode: 'HTML', disable_web_page_preview: true, ...(teclado ? { reply_markup: teclado } : {}) });
 const botoes = (...linhas) => ({ inline_keyboard: linhas.map((l) => l.map(([text, callback_data]) => ({ text, callback_data }))) });
-const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['➕ Adicionar notícia', 'addn'], ['✍️ Adicionar coluna', 'addc']], [['✏️ Editar coluna inserida', 'edc']], [['📝 Observação para o Claude', 'obs'], ['📨 Pedido para o Claude', 'ped']]);
+// depois da seleção (pedido do Henrique, 09/12): só fazer a revista, cancelar ou voltar ao menu. O robô escreve
+// e monta a revista sozinho, no molde Jornal claro. Coluna continua entrando pelo ✍️ Adicionar coluna do menu.
+const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['📨 Gerar pedido para o Claude', 'ped']], [['⛔ Cancelar', 'cancelar']]);
 // menu principal: aparece com /menu, /start ou escrevendo "menu", "robô", "oi"... e no fim de cada entrega
 const MENU = botoes(
   [['📡 Radar agora (com posts)', 'radar']],
@@ -308,7 +310,7 @@ async function selecao(chat) {
     chat,
     `📰 <b>Seleção do dia · Edição Nº ${ed.numero} (${ed.data})</b>\n\n` +
       `Toque no número para tirar (❌) ou devolver (✅) uma notícia. Quanto mais veículos deram, mais importante.\n` +
-      `As colunas você cola em "✍️ Adicionar coluna".`,
+      `Depois toque em <b>🤖 Fazer a revista sozinho</b> (eu escrevo e monto tudo) ou em <b>📨 Gerar pedido</b> (para o Claude escrever).`,
   );
   for (const e of Object.keys(QUANTAS)) {
     if (!estado.noticias.some((n) => n.editoria === e)) continue;
@@ -338,7 +340,7 @@ function resumoControle() {
     `<b>Resumo</b>\n${entram} notícias entram.\n` +
     `Colunas: ${estado.colunas.length ? `\n${cols}` : 'nenhuma ainda.'}\n` +
     (estado.obs.length ? `Observações: ${estado.obs.length}\n` : '') +
-    `\nQuando estiver tudo certo, toque em <b>Gerar pedido</b>.`
+    `\nQuando estiver tudo certo, toque em <b>🤖 Fazer a revista sozinho</b> (ou em <b>📨 Gerar pedido</b>, para o Claude escrever).`
   );
 }
 
@@ -1103,16 +1105,15 @@ async function testeSeco() {
       texto: 'Texto curto só para conferir como a coluna colada no Telegram entra na revista.\n\nNa versão real, aqui vem a coluna inteira que o colunista mandou ao Matheus pelo WhatsApp e que ele colou no robô. O texto entra do jeito que o autor escreveu, sem passar pelo Claude.',
     },
   ];
-  const pedido = await gerarPedido(chat);
-  console.log(`\nPedido salvo em ${pedido}`);
-  const exemplo = readFileSync(join(MONTADOR, 'exemplo', 'edicao-2026-11-17.txt'), 'utf8').replace(/^foto:.*\n/gm, ''); // sem as fotos do site: testa a foto automática
-  const pdf = await (async () => {
-    estado.edicaoBruta = exemplo;
-    return montarEdicao(chat);
-  })();
-  console.log(`\nPDF de teste: ${pdf}`);
-  const insta = await postsInstagram(chat);
-  console.log(`\nInstagram de teste: ${insta.pasta}`);
+  // a seleção do teste fica curta (2 notícias) para a montagem não demorar
+  let k = 0;
+  estado.noticias.forEach((n) => (n.entra = n.entra && k++ < Number(process.env.SECO_NOTICIAS || 6)));
+  const pdf = await revistaAutomatica(chat);
+  console.log(`\nPDF de teste: ${estado.ultimoPdf || pdf}`);
+  if (process.env.SECO_INSTA) {
+    const insta = await postsInstagram(chat);
+    console.log(`\nInstagram de teste: ${insta.pasta}`);
+  }
   writeFileSync(join(SAIDA, 'numero.json'), JSON.stringify({ ultimo: 7, data: '17/11/2026' })); // o teste não gasta número
   estado = novoEstado(); // o teste não deixa nada guardado para o robô de verdade
   salvar();
