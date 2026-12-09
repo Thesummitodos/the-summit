@@ -156,7 +156,9 @@ export function arteDaSemana(data) {
   const p = paleta(rnd, tipo);
   const corpo = f(rnd, p);
   const codigo = `${String(m).padStart(2, '0')}${String(a).slice(2)}-${n}${'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(rnd() * 24)]}`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">${corpo}</svg>`;
+  // assinatura THE SUMMIT na própria arte (vai junto para a caneca): bloco café com o nome, como um selo
+  const selo = `<g><rect x="34" y="${H - 168}" width="300" height="74" fill="#1C1613"/><rect x="34" y="${H - 94}" width="300" height="8" fill="#E0A23A"/><text x="50" y="${H - 108}" font-family="Anton, Impact, 'Arial Narrow', sans-serif" font-size="58" fill="#F1F1EE" letter-spacing="1">THE <tspan fill="#E0A23A">SUMMIT</tspan></text></g>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">${corpo}${selo}</svg>`;
   return { svg, n, mes: MESES[m - 1], ano: a, estilo, paleta: p.nome, codigo };
 }
 
