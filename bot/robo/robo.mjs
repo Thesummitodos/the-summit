@@ -1209,6 +1209,7 @@ async function umaAtualizacao() {
   await carregarNuvem();
   try {
     if (u.interno === 'fotos-ia') await fotosIA(u);
+    else if (u.interno === 'edicao-arquivo') await edicaoDoGitHub(u);
     else if (u.callback_query) await aoBotao(u.callback_query);
     else if (u.message?.document) await aoArquivo(u.message);
     else if (u.message?.text) await aoTexto(u.message);
