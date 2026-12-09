@@ -1,0 +1,598 @@
+=== EDIÇÃO ===
+numero: 21
+data: 10/12/2026
+dia_coberto: quarta-feira, 9 de dezembro
+capa_destaque: 10,5%
+capa_manchete: Senado corta a alíquota do novo imposto federal para 10,5% sem mexer na arrecadação
+capa_foto: Plenário do Senado Federal | Imagem: a definir
+chamadas:
+- Direito | Estupro e feminicídio podem deixar de prescrever
+- Brasil | AGU cobra R$ 29,5 milhões de influenciadores das bets
+- Rio | Prefeito de Rio Bonito é executado a tiros na rua
+- Mundo | Eisenkot fecha acordo e chega perto de tirar Netanyahu
+---
+
+=== MATÉRIA ===
+secao: Editorial
+etiqueta: Editorial · Reforma tributária
+titulo: A CBS menor é uma boa notícia. Só se a conta fechar de verdade
+linha_fina: O Senado tirou 0,8 ponto da alíquota apostando em menos sonegação. A aposta é razoável, mas precisa ser cobrada
+autor: The Summit
+busca_foto: Federal Senate of Brazil | Eduardo Braga
+em_uma_linha: Uma alíquota menor só vale se a promessa de menos sonegação virar realidade em 2027.
+fontes:
+- G1: proposta de Eduardo Braga e premissas do cálculo
+- Valor: parecer do relator, hiato de conformidade e redutor de compras públicas
+---
+O senador Eduardo Braga (MDB-AM) propôs nesta quarta-feira que a Contribuição sobre Bens e Serviços, a CBS, comece 2027 com alíquota de 10,5%. O Tribunal de Contas da União tinha chegado a 11,3%. A diferença parece pequena, mas é o primeiro número real do novo imposto federal sobre consumo, e ele vai aparecer em praticamente tudo o que você compra.
+
+Esta revista acha que o caminho escolhido é o certo. E acha também que ele vem com uma conta a pagar, que precisa ser vigiada.
+
+## O que o relator fez
+
+Braga não prometeu arrecadar menos. O governo espera R$ 636 bilhões com a CBS no ano que vem, e essa meta continua lá. O que mudou foram as premissas. O TCU supunha que 15,9% do imposto devido simplesmente não seria pago, por sonegação, calote ou uso indevido de créditos. O relator baixou essa estimativa para 12,5%, com base em um estudo do Fundo Monetário Internacional e na média dos cenários da própria Secretaria Extraordinária da Reforma Tributária. Também tirou 2023 da base de cálculo e reduziu de 44,2% para 39,6% o desconto dado nas compras do governo.
+
+Em português claro: se mais gente pagar o que deve, todo mundo pode pagar uma alíquota menor. É a lógica de qualquer condomínio.
+
+## Por que apoiamos
+
+Primeiro, porque a reforma foi vendida com uma promessa: manter a carga tributária, não aumentá-la. Uma alíquota calculada com uma sonegação alta demais vira, na prática, aumento de imposto disfarçado. Segundo, porque a reforma traz ferramentas novas de verdade, como o split payment, que separa o imposto no momento do pagamento entre empresas. Ignorar esse efeito seria desenhar o imposto do futuro com os vícios do passado.
+
+E há o argumento que pesa no bolso. As estimativas indicam que, somando a CBS federal ao IBS de estados e municípios, o imposto sobre consumo pode passar de 30% em 2033, um dos maiores do mundo. Cada décimo cortado agora ajuda a afastar esse teto.
+
+## Onde está o risco
+
+O split payment será opcional e gradual em 2027 e só obrigatório em 2028. Ou seja: a alíquota menor conta, já no primeiro ano, com um ganho de eficiência que só vai estar completo depois. Se a sonegação não cair como o relator espera, a arrecadação fica abaixo dos R$ 636 bilhões, e alguém paga a diferença. Pode ser via mais dívida, pode ser via uma alíquota maior lá na frente.
+
+Também vale lembrar o histórico. Em 2024, o governo dizia que a CBS seria de 8,8%. Depois vieram as exceções aprovadas no Congresso, e o número subiu. A alíquota alta não caiu do céu: ela é o preço dos setores que conseguiram tratamento especial.
+
+## O que cobrar
+
+O acordo foi fechado com a Fazenda e com a Receita, e o próprio Braga disse ter "absoluta convicção" de que a alíquota será reduzida aos poucos. Convicção não basta. A partir de 2027, a Receita precisa publicar com regularidade quanto o split payment está recuperando e se o hiato de conformidade de fato caiu para perto de 12,5%. Sem esse número à vista, a sociedade não tem como saber se a promessa foi cumprida.
+
+:::quadro O que esta revista defende
+- **Aprovar os 10,5%.** A premissa de menos sonegação é defensável e evita aumento de carga disfarçado.
+- **Transparência mensal.** Receita deve divulgar a arrecadação da CBS e a evolução do hiato de conformidade.
+- **Fim das novas exceções.** Cada regime especial aprovado empurra a alíquota de todos para cima.
+- **Revisão com regra.** Se a arrecadação ficar abaixo da meta, a correção deve seguir critério claro, e não improviso.
+:::
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Bets
+titulo: AGU cobra R$ 29,5 milhões de dez influenciadores que divulgaram bets
+linha_fina: O cálculo foi de R$ 1 por seguidor, com 50% a mais para quem insistiu ou mirou crianças. Todos os posts são posteriores à proibição
+autor: Redação The Summit
+busca_foto: Advocacia-Geral da União | Esplanada dos Ministérios
+numeros:
+- R$ 29,5 mi | Total pedido aos dez perfis
+- 26 milhões | Seguidores somados dos réus
+- 140% | Alta dos atendimentos no SUS por jogo patológico, 2018 a 2025
+- R$ 50 mil | Multa pedida por reincidência
+citacao: Enquanto o lucro decorrente da publicidade de atividade ilícita é apropriado privadamente pelos réus, o custo do tratamento recai sobre o SUS. | Advocacia-Geral da União, na ação
+em_uma_linha: É a primeira cobrança em massa contra quem lucrou divulgando bets depois que elas viraram ilegais.
+chamada_insta: R$ 1 por seguidor: a conta que a AGU mandou para dez influenciadores das bets
+fontes:
+- Agência Brasil: ação civil pública, critérios de cálculo e dados do SUS
+- Folha: valor total, número de seguidores, destino do dinheiro e histórico das bets
+- JOTA: valor de R$ 29,5 milhões
+---
+A Advocacia-Geral da União, a AGU, entrou na Justiça contra dez influenciadores digitais que fizeram propaganda de sites de apostas depois que as bets foram proibidas no Brasil. O pedido de indenização soma R$ 29,5 milhões. Juntos, os perfis têm 26 milhões de seguidores.
+
+A ação se apoia na medida provisória assinada em setembro pelo presidente Lula, que proibiu as bets em todo o país e classificou como abusiva qualquer publicidade de apostas online. Todos os posts reunidos pela AGU foram publicados depois da proibição, a maioria divulgando cassinos online.
+
+## Como a AGU chegou ao valor
+
+A regra é simples: R$ 1 por seguidor do perfil. Em casos mais graves, o valor sobe 50%. Entram nessa lista quem usou contas reserva depois de ter o perfil principal derrubado, quem trocou textos por emojis para escapar da moderação e quem apelou ao público infantil, com ilustrações da Turma da Mônica, por exemplo. Segundo a Folha, quatro dos dez perfis receberam esse adicional.
+
+Na ponta, as cobranças vão de R$ 127 mil a R$ 12 milhões por pessoa. Se a AGU vencer, o dinheiro vai para o Fundo de Defesa de Direitos Difusos. O órgão também pede multa de R$ 50 mil para cada nova postagem, mesmo em outra conta.
+
+A maior parte das publicações chegou por denúncias à Secretaria Nacional do Consumidor, a Senacon, e à plataforma Fala.Br.
+
+## O argumento: quem paga é o SUS
+
+O governo trata o caso como dano moral coletivo. Os números da Saúde dão a base: os atendimentos no Sistema Único de Saúde ligados a jogo patológico cresceram 140% entre 2018 e 2025, e quem tem o vício corre risco de suicídio 15 vezes maior que o resto da população. Segundo a Folha, o Executivo estima o custo anual das bets para a saúde pública em R$ 30 bilhões.
+
+A AGU também explicou por que pediu valores altos: uma condenação "meramente simbólica" seria absorvida "como custo ordinário da divulgação ilícita", o que tiraria o efeito de prevenção da punição.
+
+## Como chegamos aqui
+
+As apostas foram liberadas no fim de 2018, no governo Michel Temer. O governo Jair Bolsonaro não regulamentou o setor, que cresceu sem fiscalização nem imposto. A partir de 2023, o governo Lula criou uma lei com previsão de arrecadação, e no Congresso entraram também os jogos online, como o tigrinho. Em 2026, perto do primeiro turno, o governo decidiu proibir tudo.
+
+## O outro lado
+
+A Agência Brasil procurou a defesa dos citados e não teve resposta até a publicação. A proibição em si também é contestada: desagradou setores do esporte, que perderam receitas bilionárias, e está sendo analisada pelo Supremo Tribunal Federal.
+
+## O que muda agora
+
+O juiz vai decidir se aceita a ação e o critério de R$ 1 por seguidor. Há um prazo no meio do caminho: a medida provisória vale até o início de 2027. Se o Congresso não votar, ela perde a validade e as bets voltam a poder operar, o que pode enfraquecer a base de ações como esta.
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Supremo
+titulo: Janja defende mulheres no STF em evento contra o feminicídio, sem Lula na sala
+linha_fina: A fala veio nos 300 dias do pacto nacional e em meio à pressão para que a vaga de Barroso fique com uma mulher, escolha adiada para 2027
+autor: Redação The Summit
+busca_foto: Palácio do Planalto | Rosângela da Silva
+numeros:
+- 300 dias | Do Pacto Nacional contra o Feminicídio
+- 1.470 | Feminicídios em 2025, recorde
+- 87% | Medidas protetivas concedidas em até um dia em 2026
+- Out/2025 | Aposentadoria de Barroso, vaga ainda aberta
+citacao: Não basta lamentar cada feminicídio. É preciso agir para que ele não aconteça. | Rosângela da Silva, a Janja
+em_uma_linha: A primeira-dama colocou publicamente na mesa a pressão por uma ministra no Supremo.
+fontes:
+- G1: discurso, adiamento da indicação e balanço do pacto
+- Valor: ausência de Lula, nomes cotados e fala de Fachin
+- Folha: emoção da primeira-dama no evento
+---
+A primeira-dama Rosângela da Silva, a Janja, defendeu nesta quarta-feira (9) que mulheres ocupem cadeiras no Supremo Tribunal Federal. A fala foi na cerimônia de 300 dias do Pacto Nacional Brasil de Enfrentamento ao Feminicídio, no Palácio do Planalto.
+
+"Precisamos estar vivas, vivas para ocupar lugares de decisão e poder, inclusive ocuparmos cadeiras do Supremo Tribunal Federal", disse.
+
+Lula não foi. Segundo o G1, ele cancelou a participação para poupar a voz para a diplomação e ficou no Alvorada, despachando sobre a montagem dos ministérios. O Valor diz que o cancelamento foi por recomendação médica. Estavam lá o vice Geraldo Alckmin e o presidente do STF, Edson Fachin.
+
+## A vaga que ninguém preencheu
+
+A frase não caiu no vazio. A cadeira de Luís Roberto Barroso, que se aposentou em outubro de 2025, segue vazia. No primeiro semestre, Lula indicou o advogado-geral da União, Jorge Messias, que foi rejeitado pelo Senado. Agora o presidente sofre pressão para escolher uma mulher, de preferência negra. Na quinta passada, perguntado se indicaria uma mulher, respondeu: "muitas mulheres".
+
+A escolha ficou para 2027. O presidente do Senado, Davi Alcolumbre (União-AP), disse ter combinado o adiamento com Lula por falta de tempo para sabatina e votação. Segundo o Valor, Messias continua cotado, enquanto Alcolumbre insiste no ex-senador Rodrigo Pacheco, hoje no Tribunal de Contas da União.
+
+## O que o pacto entregou
+
+O pacto foi lançado em 4 de fevereiro de 2026, com os Três Poderes, depois de o país bater recorde de feminicídios em 2025: 1.470 casos, contra 1.464 em 2024. No começo, só tinha diretrizes gerais. Em abril, Lula sancionou leis que mudaram o monitoramento eletrônico de agressores e criaram o crime de vicaricídio, quando alguém mata filhos ou dependentes para atingir uma mulher.
+
+Fachin trouxe o número do Judiciário: 87% das medidas protetivas de urgência em 2026 foram concedidas no mesmo dia ou no dia seguinte ao pedido.
+
+Janja pediu que o combate à violência de gênero tenha integração entre União, estados e municípios, como a prevista contra o crime organizado, e defendeu uma secretaria dedicada à proteção da vida das mulheres. Também se emocionou e disse que as mulheres são "as guardiãs da democracia".
+
+## O outro lado
+
+A fala reforça a cobrança dos movimentos sociais, mas a decisão é do presidente e a aprovação, do Senado, que já mostrou que pode barrar o escolhido. No Congresso, a preferência de Alcolumbre por Pacheco indica que o critério de gênero não é a prioridade de todos.
+
+## O que muda agora
+
+Nada muda antes de 2027. Até lá, a disputa pela vaga segue entre a pressão por uma ministra e os nomes preferidos pelo Senado. A proposta de uma secretaria específica para as mulheres ainda depende de Lula, que monta neste momento os ministérios do novo mandato.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Rio · Rio Bonito
+titulo: Prefeito de Rio Bonito é executado a tiros em plena rua
+linha_fina: Marcos Abrahão enfrentava processo de cassação. O filho foi detido por pegar o celular do pai na cena do crime e liberado depois de entregá-lo
+autor: Redação The Summit
+busca_foto: Rio Bonito | Rio Bonito Rio de Janeiro
+numeros:
+- 7 a 2 | Placar que abriu a cassação, em novembro
+- R$ 6 mi | Bloqueados pela Justiça em outubro
+- 3 meses | Salários atrasados de aposentados
+- 2 anos | Quase completos de mandato
+citacao: Compromisso da Polícia Civil com uma apuração rigorosa para que o crime seja esclarecido e os responsáveis, identificados e responsabilizados. | Governo do Estado do Rio, em nota
+em_uma_linha: Um prefeito morto em meio a uma crise política e financeira deixa uma cidade inteira sem resposta.
+urgente: sim
+fontes:
+- G1 Rio: imagens do ataque, detenção do filho e crise na prefeitura
+- Valor: nota do governo do estado e histórico na Furna da Onça
+---
+O prefeito de Rio Bonito, Marcos Abrahão (União), foi morto a tiros na manhã desta quarta-feira (9), na região metropolitana do Rio. Câmeras de segurança obtidas pelo G1 mostram a cena: ele caminhava ao lado de um vereador quando um homem saiu de um carro preto, correu e atirou. Abrahão tentou fugir, caiu perto da ciclovia e continuou sendo baleado. Um segundo criminoso chegou a se aproximar, voltou, e os dois fugiram no carro. O vereador não se feriu.
+
+O ataque foi em frente ao Colégio Estadual Desembargador José Augusto Coelho Rocha Júnior. Os relatos divergem em detalhes: o G1 fala no bairro Bela Vista e em atirador que saiu do carro; o Valor, citando o Bom Dia Rio, fala em bairro Boa Vista e em um homem a pé que depois entrou no veículo.
+
+## O filho e o celular
+
+Marcos Abrahão Filho foi detido por ter recolhido o celular do pai na cena do crime. Ele foi levado à 119ª DP, prestou depoimento e foi liberado depois de entregar o aparelho. O caso é investigado pela delegacia local junto com a Delegacia de Homicídios de Niterói, São Gonçalo e Itaboraí. A Polícia Militar, do 35º BPM, isolou a área para a perícia.
+
+## Uma prefeitura em crise
+
+Ex-deputado estadual e policial militar da reserva, Abrahão estava prestes a completar dois anos no cargo, conquistado em 2024 depois de cinco tentativas. No dia 18 de novembro, a Câmara Municipal aprovou por 7 votos a 2 a abertura de um processo de cassação contra ele. A denúncia, feita por uma moradora, apontava salários atrasados de servidores e falta de repasses ao instituto de previdência dos servidores. Em outubro, a Justiça bloqueou R$ 6 milhões dos cofres da cidade para pagar aposentados e pensionistas, que estavam com três meses de atraso.
+
+No dia 25 de novembro, sem conseguir notificá-lo pessoalmente, a comissão da cassação publicou edital dando 10 dias para a defesa. Na abertura do processo, Abrahão disse ao G1 que estava com a consciência tranquila e buscava soluções para as finanças do município.
+
+## O passado
+
+Abrahão foi apontado como mandante do assassinato do deputado estadual Valdeci Paiva de Jesus, morto com 19 tiros em 2003, e foi absolvido por unanimidade pelo Tribunal de Justiça do Rio em 2017. Segundo o Valor, também foi investigado na Operação Furna da Onça, desdobramento da Lava-Jato no Rio, e preso preventivamente em 2018.
+
+## O que muda agora
+
+A Polícia Civil busca identificar os autores. O governo do estado disse acompanhar o caso. O processo de cassação perde o objeto, e Rio Bonito terá de lidar, sob nova chefia, com a mesma conta de salários e aposentadorias atrasados.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Direito · Código Penal
+titulo: Senado aprova fim do prazo para punir estupro e feminicídio
+linha_fina: A CCJ votou em caráter terminativo. Se não houver recurso ao plenário, o texto vai direto para a Câmara
+autor: Redação The Summit
+busca_foto: Federal Senate of Brazil | Fabiano Contarato
+numeros:
+- 10.248 | Estupros registrados de janeiro a junho de 2026
+- 57 | Média de vítimas por dia
+- 15 | Senadoras que assinam o projeto
+- 61 a 0 | Placar de PEC parecida aprovada em 2017
+citacao: Tornar o crime de feminicídio imprescritível torna-se uma medida fundamental e urgente para assegurar que a passagem dos anos não permita que assassinos de mulheres permaneçam impunes. | Fabiano Contarato, relator
+em_uma_linha: Vítimas que levam anos para denunciar não perderiam mais o direito de ver o agressor julgado.
+fontes:
+- G1: tramitação, justificativa e histórico da PEC de 2017
+- CNN Brasil: dados do Ministério da Justiça e mudança do relator
+- Metrópoles: aprovação na CCJ
+---
+A Comissão de Constituição e Justiça do Senado, a CCJ, aprovou nesta quarta-feira (9) um projeto que torna imprescritíveis os crimes de estupro, estupro de vulnerável e feminicídio. Na prática, o autor pode ser processado e punido a qualquer tempo, não importa quantos anos tenham passado.
+
+Prescrição é o prazo que o Estado tem para punir alguém. Quando ele acaba, o crime não pode mais ser cobrado na Justiça. Hoje, estupro e feminicídio têm esses prazos, que variam conforme o caso.
+
+## Quem propôs e o que mudou
+
+O projeto foi apresentado em julho de 2024, com assinatura de 15 senadoras de vários partidos. A primeira é Leila Barros (PDT-DF). O texto original tratava só do estupro. O relator, Fabiano Contarato (PT-ES), deu parecer favorável e incluiu o feminicídio por meio de duas emendas.
+
+A justificativa das autoras é que vítimas de violência sexual costumam levar anos para denunciar, por medo de represália, dependência financeira, vergonha ou porque ainda vivem com o agressor.
+
+## Os números
+
+Segundo o Ministério da Justiça e Segurança Pública, o país registrou ao menos 10.248 estupros de janeiro a junho de 2026, média de 57 por dia. É uma taxa de 9,57 casos por 100 mil habitantes, 0,71% acima do mesmo período de 2025, que teve 10.176 registros.
+
+## Como chegamos aqui
+
+A ideia não é nova. Em 2017, o Senado aprovou por 61 a 0 uma proposta de emenda à Constituição com o mesmo objetivo, que foi para a Câmara. Hoje a Constituição só considera imprescritíveis o racismo e a ação de grupos armados contra a ordem constitucional. Desta vez, a mudança vem por projeto de lei, alterando direto o Código Penal.
+
+## O outro lado
+
+O próprio caminho escolhido abre uma discussão. Como a Constituição lista expressamente os crimes imprescritíveis, a criação de novos casos por lei comum, e não por emenda constitucional, tende a ser questionada nos tribunais. Foi por isso que, em 2017, a via escolhida foi a PEC.
+
+## O que muda agora
+
+A aprovação foi terminativa: se nenhum senador pedir votação em plenário, o texto segue direto para a Câmara. Se os deputados aprovarem, vai à sanção presidencial. Até lá, valem os prazos atuais.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Emendas
+titulo: Senado diz ao STF que Flávio Bolsonaro não avisou que saiu do país
+linha_fina: A Casa confirmou a suspensão das 14 emendas do senador, que somam R$ 79,38 milhões, mas disse que não pode afirmar onde ele estava ao apresentá-las
+autor: Redação The Summit
+busca_foto: Supremo Tribunal Federal | Flávio Bolsonaro
+numeros:
+- 14 | Emendas suspensas
+- R$ 79,38 mi | Valor das emendas
+- 10 | Sessões com presença remota registrada
+- 28 out | Data da viagem aos EUA
+citacao: Não consta, portanto, dos registros consultados, comunicação de ausência do país, concessão de licença ou autorização para representação da Casa. | Senado Federal, ao STF
+em_uma_linha: O Senado entregou os registros, mas deixou para o Supremo a pergunta de quem apertou os botões.
+fontes:
+- G1: íntegra da manifestação, acessos ao sistema Lexor e presença remota
+- CNN Brasil: ofício enviado a Flávio Dino e bloqueio das emendas
+---
+O Senado informou nesta quarta-feira (9) ao Supremo Tribunal Federal que não achou nenhum pedido de autorização, licença ou aviso de viagem ao exterior do senador Flávio Bolsonaro (PL-RJ). Ele está nos Estados Unidos desde 28 de outubro.
+
+O documento foi enviado ao ministro Flávio Dino, relator de uma ação sobre transparência das emendas parlamentares. Na mesma resposta, o Senado confirmou que as 14 emendas de Flávio ao Orçamento de 2027, que somam R$ 79,38 milhões, estão suspensas por ordem do STF.
+
+## Como chegamos aqui
+
+Flávio viajou depois de perder o segundo turno da eleição presidencial para Lula. A viagem aconteceu apesar de uma ordem do ministro Alexandre de Moraes para que ele entregasse os passaportes e não saísse do país. Em 27 de novembro, Dino suspendeu as emendas, citou indícios de incompatibilidade entre a situação do senador e o exercício do mandato e pediu explicações à Casa.
+
+## O que o Senado respondeu
+
+Para a Secretaria-Geral da Mesa, Flávio segue registrado como senador em exercício. Avisar uma viagem internacional é obrigação do regimento, mas não se confunde com pedir licença, e descumprir essa regra "não implica, por si só", falta às sessões.
+
+Ele registrou presença em dez sessões do plenário entre 28 de outubro e 2 de dezembro, todas pelo Sistema de Deliberação Remota, e em dez reuniões de comissões. Como as sessões eram semipresenciais, o Senado diz que não é tecnicamente adequado tratar a ausência física como falta. Embora presida a Comissão de Segurança Pública, ele não comandou nenhuma das reuniões analisadas.
+
+## O mistério do Lexor
+
+O ponto mais sensível é o sistema Lexor, usado para montar emendas. Entre 9 e 25 de novembro, os acessos da conta de Flávio aparecem com localização "Brasilia, Distrito Federal, BR". O sistema exige credenciais da rede interna e conexão a uma máquina do Senado. Mas a própria Casa ressalvou que isso não prova que ele estava em Brasília, nem permite saber quem de fato fez cada operação. As 14 emendas foram apresentadas em 19 de novembro, às 12h05, dentro do prazo.
+
+## O outro lado
+
+O Senado fez questão de dizer que só repassou registros administrativos e não tirou conclusões sobre a situação jurídica do senador, deixando qualquer apuração a cargo das instâncias parlamentares.
+
+## O que muda agora
+
+O Senado pediu que o STF reconheça que a ordem foi cumprida. As emendas seguem paradas com status "Em Análise". Cabe agora a Dino decidir se a resposta basta ou se o caso exige novas medidas sobre o mandato.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Mercados · Superquarta
+titulo: Dólar cai e Bolsa sobe no dia em que Brasil e EUA decidem os juros
+linha_fina: O mercado aposta em Selic parada em 13,75% e alta de 0,25 ponto nos Estados Unidos. A PTAX fechou em R$ 5,6853
+autor: Redação The Summit
+busca_foto: B3 São Paulo | Banco Central do Brasil
+numeros:
+- R$ 5,6853 | Dólar PTAX, queda de 1,51%
+- 169.385 | Ibovespa, alta de 0,99%
+- 13,75% | Selic, aposta de manutenção
+- 4,63% | IPCA em 12 meses
+citacao: Acreditamos que o Copom adotará uma abordagem de esperar para ver, sem sinalização sobre próximos passos. | XP, em relatório
+em_uma_linha: Com juros parados aqui e subindo lá fora, crédito barato segue longe do horizonte.
+fontes:
+- G1: cotações, expectativas para Copom e Fed, pacote fiscal e bolsas no exterior
+- Folha: juros futuros, consenso Bloomberg e horários das decisões
+- Banco Central: PTAX, Selic e IPCA
+---
+O dólar caiu e a Bolsa subiu nesta quarta-feira (9), a chamada Superquarta, dia em que os bancos centrais do Brasil e dos Estados Unidos definem os juros. A PTAX, taxa oficial do Banco Central, fechou em R$ 5,6853, queda de 1,51% sobre terça. No começo da tarde, o dólar comercial estava em R$ 5,6868 e o Ibovespa em 169.385 pontos, alta de 0,99%.
+
+## Por que o mercado respirou
+
+Analistas falam em dois motivos. Um é técnico: a Bolsa vinha de seis pregões seguidos de queda, e os investidores recompraram posições. O outro é uma melhora na leitura do quadro fiscal. Os juros futuros também recuaram: o contrato de janeiro de 2029 caiu 0,16 ponto, para 13,80%, segundo a Folha.
+
+Mesmo assim, o dólar segue acima de R$ 5,40 há mais de 40 pregões.
+
+## O que se espera dos juros
+
+Aqui, os 33 analistas ouvidos pela Bloomberg esperam a Selic mantida em 13,75%. Se confirmado, o mandato de Lula termina com os juros no mesmo patamar de 2023, a maior taxa real do mundo. A decisão do Comitê de Política Monetária, o Copom, sai às 18h30, depois do fechamento. Para a XP, o Banco Central deve "esperar para ver". O banco Daycoval diz que cortes só ao longo de 2027, com o fim dos choques de oferta, a economia mais fraca e o avanço do ajuste fiscal.
+
+Nos Estados Unidos, a aposta é de alta de 0,25 ponto, da faixa de 3,75% a 4% para 4% a 4,25%, com anúncio às 16h. O presidente do Federal Reserve, Kevin Warsh, é pressionado pelo outro lado: Donald Trump disse que reagirá "com descontentamento" a uma alta.
+
+## O fiscal no radar
+
+O governo anunciou na segunda-feira (7) um pacote de R$ 100,4 bilhões para 2027: R$ 78,4 bilhões em contenção de gastos e R$ 22 bilhões em mais arrecadação. Até 2030, a conta chega a R$ 391 bilhões, se o Congresso aprovar. O mercado ainda duvida da eficácia.
+
+## O que isso muda pra você
+
+Com a Selic em 13,75% e corte só em 2027, financiamento, cartão e cheque especial continuam caros. Quem tem dinheiro em renda fixa segue ganhando bem. O dólar mais baixo ajuda, mas pouco: acima de R$ 5,40 por tanto tempo, ele continua pesando em viagens, eletrônicos e produtos importados. Com a inflação em 4,63% em 12 meses, o Banco Central não tem pressa.
+
+## O que muda agora
+
+O comunicado do Copom, à noite, vai dizer se há espaço para cortes no começo de 2027. Lá fora, a fala de Warsh sobre quantas altas ainda vêm pode mexer no dólar já na quinta.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Economia · Tecnologia
+titulo: Brasil tem 535 data centers, mais que o dobro do que se conhecia
+linha_fina: Estudo inédito do Cetic.br achou 291 unidades fora do mapa. A carga contratada cresce muito mais que o consumo, e o emprego quase não acompanha
+autor: Redação The Summit
+busca_foto: Campinas | São Paulo skyline
+numeros:
+- 535 | Data centers em 128 cidades
+- 291 | Unidades que estavam fora do mapa
+- 71% | No Sul e Sudeste
+- 11% | Alta do emprego formal, 2015 a 2024
+citacao: Qualquer coisa mal planejada pode ter consequências e impactos importantes para a população no entorno. | Graziela Castello, Cetic.br
+em_uma_linha: O país se prepara para a demanda da inteligência artificial, mas isso gera pouco emprego direto.
+fontes:
+- G1: números do estudo, geografia e consumo de energia
+- Folha: unidades fora do mapa, data centers públicos e emprego
+- Valor: distribuição por 128 municípios
+---
+O Brasil tem ao menos 535 data centers em 128 cidades. O número é de um estudo inédito publicado nesta quarta-feira (9) pelo Cetic.br, centro de estudos ligado ao Comitê Gestor da Internet. Até agora, a referência mais usada, a plataforma Data Center Map, apontava 244. O levantamento achou 291 unidades que estavam fora do mapa.
+
+Data center é o lugar que guarda e processa dados: é onde mora a "nuvem", onde rodam serviços online e onde se treinam modelos de inteligência artificial.
+
+## De onde vieram os que faltavam
+
+Boa parte é pública. "O Judiciário, o Executivo, o Legislativo e as universidades representam uma parte relevante da nossa infraestrutura", disse a coordenadora Graziela Castello à Folha. O estudo também mapeou operações de Amazon e Microsoft que nem sempre aparecem. Para isso, cruzou dados dos pontos de troca de tráfego do NIC.br e ligou para os responsáveis para confirmar cada unidade.
+
+## Onde estão
+
+Sul e Sudeste concentram 71%, e o Nordeste, 17%. Só 89 unidades, ou 16%, são de grande porte, medidas pela compra de energia no mercado livre. Dessas, 83% estão no Sudeste, sobretudo em São Paulo, Campinas e Rio. Campinas lidera as instalações novas, e Fortaleza é o polo do Nordeste. Fibra óptica pesa: 91% estão nas cidades com mais fibra, e 79% onde a energia falha menos. O clima mais ameno, ao contrário do que se imagina, não mostrou forte relação.
+
+## Preparando para a IA
+
+Desde 2020, o consumo de energia dos grandes data centers cresceu 8% ao ano, mas a carga contratada subiu bem mais. Para Castello, essa folga indica que o setor "já está se preparando para aumento de demanda", puxado pela inteligência artificial. O estudo não inclui os complexos de IA em construção, nem o megadata center da ByteDance, que deve virar o maior da América Latina no ano que vem.
+
+## E o emprego
+
+Entre 2015 e 2024, os estabelecimentos com carteira assinada passaram de 150 para 228, alta de 50%. Os empregos, de 85.658 para 95.061, só 11%. O dado não conta terceirizados nem a cadeia de fornecedores.
+
+## O que isso muda pra você
+
+Data center perto de casa significa serviços digitais mais rápidos, mas também mais demanda por energia e água na região. O estudo mostra que essa conta tende a crescer, e que o retorno em vagas diretas é pequeno. É um tema que vai entrar nas discussões de tarifa de luz e de planejamento das cidades.
+
+## O que muda agora
+
+O Cetic.br já faz um censo com os 535 complexos para medir consumo real, fonte de energia e refrigeração. O resultado sai no primeiro semestre de 2027.
+
+=== MATÉRIA ===
+secao: Mundo
+etiqueta: Mundo · Israel
+titulo: Ultraortodoxos fecham com Eisenkot, que fica perto de tirar Netanyahu
+linha_fina: O Knesset vota nesta quinta a confiança no novo governo. Com o apoio do Judaísmo Unido da Torá, o bloco do ex-general chega a 54 cadeiras
+autor: Redação The Summit
+busca_foto: Knesset | Gadi Eisenkot
+numeros:
+- 54 | Cadeiras do bloco de Eisenkot
+- 46 | Apoiadores de Netanyahu
+- 120 | Cadeiras do Knesset
+- 9h | Horário de Brasília previsto para a votação
+citacao: Um grande avanço que rompe o bloco político de longa data de Netanyahu. | Times of Israel, citado pelo G1
+em_uma_linha: Pela primeira vez em anos, o bloco religioso que sustentava Netanyahu racha.
+fontes:
+- G1: acordo com o UTJ, regras da votação e contagem de cadeiras
+- Reuters: imagens e cobertura da noite eleitoral
+---
+O partido ultraortodoxo Judaísmo Unido da Torá, o UTJ, anunciou nesta quarta-feira (9) um acordo com Gadi Eisenkot, ex-chefe das Forças Armadas de Israel e principal rival de Benjamin Netanyahu. O apoio vem na véspera da votação de confiança no Parlamento, o Knesset, marcada para quinta-feira (10).
+
+O jornal Times of Israel chamou o acordo de "um grande avanço" que "rompe o bloco político de longa data de Netanyahu". Os ultraortodoxos eram aliados históricos do premiê.
+
+## Como chegamos aqui
+
+As eleições de 27 de outubro não deram maioria a ninguém. Nem o "Bloco da Mudança" de Eisenkot, que junta esquerda, centro e direita, nem Netanyahu e seus aliados de extrema direita. Eisenkot, líder do partido Yashar, recebeu a tarefa de formar governo e anunciou no domingo uma coalizão minoritária. Antes do UTJ, já tinha acordos com Beyachad, Yisrael Beiteinu e Democratas.
+
+## A conta
+
+Com o UTJ, o bloco chega a 54 das 120 cadeiras, contra 46 de Netanyahu. Não precisa de 61: basta maioria simples, ou seja, mais votos a favor que contra entre os presentes. Também se espera apoio de partidos árabes interessados em tirar Netanyahu.
+
+## O outro lado
+
+Netanyahu tenta atrair integrantes da coalizão rival, que é frágil. Alguns parlamentares do bloco de Eisenkot podem se abster ou votar contra. O horário da sessão, 9h de Brasília, ainda dependia de aprovação do comitê que define a agenda.
+
+## O impacto para o Brasil
+
+Uma troca de governo em Israel pode mudar o tom de uma relação diplomática que vinha tensa com Brasília. Um governo mais ao centro tende a abrir espaço para reaproximação, mas as reportagens de hoje não trazem posição de Eisenkot sobre o Brasil.
+
+## O que muda agora
+
+Se vencer o voto de confiança, Eisenkot vira primeiro-ministro e encerra a era Netanyahu. Se perder, Israel volta à estaca zero.
+
+=== MATÉRIA ===
+secao: Mundo
+etiqueta: Mundo · Chips
+titulo: EUA acusam empresário chinês de desviar tecnologia da Nvidia para a China
+linha_fina: A acusação contradiz o que Jensen Huang disse ao Congresso americano. A Megaspeed, de Singapura, nega qualquer vínculo com o acusado
+autor: Redação The Summit
+busca_foto: Nvidia Headquarters | Jensen Huang
+numeros:
+- 2 | Supostos comparsas ligados à Super Micro, acusados em março
+- Manhattan | Tribunal federal da acusação
+- Terça (8) | Data da denúncia
+- Singapura | Sede da Megaspeed
+citacao: Shuwei Sam Shao não é, e nunca foi, funcionário da empresa. | Tan Yong Pong, CEO da Megaspeed
+em_uma_linha: A guerra dos chips agora chega à porta da empresa mais valiosa da inteligência artificial.
+fontes:
+- Al Jazeera: negativa da Megaspeed e detalhes da acusação
+- Reuters: acusação do Departamento de Justiça
+- NYT: caso Megaspeed e servidores de IA
+---
+O Departamento de Justiça dos Estados Unidos apresentou na terça-feira (8), num tribunal federal em Manhattan, uma acusação contra o empresário chinês Shuwei "Sam" Shao. Segundo a denúncia, ele comandou o desvio de tecnologia da Nvidia para a China usando o nome da Megaspeed, empresa de Singapura.
+
+O ponto mais delicado: a acusação contradiz o que o CEO da Nvidia, Jensen Huang, disse ao Congresso americano na semana passada.
+
+## A resposta da Megaspeed
+
+Nesta quarta, o CEO da Megaspeed, Tan Yong Pong, divulgou nota negando tudo. Disse que Shao "não é, e nunca foi" funcionário da empresa, que qualquer atividade feita por ele em nome da Megaspeed "não tem relação" com a companhia e que a empresa se reserva o direito de processá-lo pelo uso indevido do nome.
+
+## Como chegamos aqui
+
+A Nvidia vem sendo alvo de escrutínio crescente. Segundo a Al Jazeera, pesa o caso entre Jensen Huang e Alice Huang, ex-executiva da Megaspeed apontada como espiã chinesa, acusação que Pequim nega. A denúncia também diz que Shao agiu com dois comparsas ligados à Super Micro Computer, fabricante de servidores da Califórnia, acusados em março.
+
+## O outro lado
+
+Além da negativa da Megaspeed, Pequim rejeita a acusação de espionagem envolvendo a ex-executiva. Shao ainda não se manifestou nas reportagens disponíveis.
+
+## O impacto para o Brasil
+
+Os chips da Nvidia são o motor dos data centers de inteligência artificial, setor que cresce no Brasil. Quanto mais Washington aperta o controle sobre quem compra esses chips, mais exigências de origem e destino recaem também sobre compradores de outros países, inclusive os brasileiros.
+
+## O que muda agora
+
+O caso segue na Justiça de Manhattan. A pressão política sobre Huang deve aumentar, e o Congresso americano pode cobrar explicações sobre a contradição com o depoimento da semana passada.
+
+=== MATÉRIA ===
+secao: Religião
+etiqueta: Religião · Vaticano
+titulo: Presépio inspirado nas favelas do Rio chega à Praça São Pedro
+linha_fina: O Santuário do Cristo Redentor participa pela terceira vez da mostra de 100 presépios. O Papa Leão XIV visitou a exposição
+autor: Redação The Summit
+busca_foto: St. Peter's Square | Christ the Redeemer statue
+numeros:
+- 26 | Países na mostra
+- 3ª | Participação seguida do santuário
+- 3 a 4 meses | De produção no Brasil
+- 8 jan | Fim da exposição
+citacao: Como seria o nascimento de Jesus nos dias de hoje dentro de uma comunidade brasileira? | Pergunta que guiou o projeto, segundo Carlos Lins
+em_uma_linha: O presépio leva a fé popular do Rio para o centro do catolicismo e volta como projeto social.
+fontes:
+- Vatican News: entrevista com Carlos Lins, do Santuário Cristo Redentor
+---
+As luzes da 9ª Mostra Internacional de 100 Presépios foram acesas na terça-feira (8), sob a colunata da Praça São Pedro, no Vaticano. São obras de 26 países, abertas de graça ao público até 8 de janeiro de 2027. O Papa Leão XIV visitou a exposição. Pelo terceiro ano seguido, o Brasil está lá com um presépio do Santuário do Cristo Redentor.
+
+## Jesus numa comunidade carioca
+
+A ideia partiu de uma pergunta, contou à Rádio Vaticano Carlos Lins, responsável pelo marketing do santuário: como seria o nascimento de Jesus hoje, numa comunidade brasileira? A resposta troca o estábulo tradicional por cenas do dia a dia: artesãos fazendo cestos, crianças soltando pipa no morro, mulheres lavando roupa na beira do rio.
+
+Há Reis Magos e pastores, mas também pescadores, numa referência a Nossa Senhora Aparecida, uma Nossa Senhora com renda que lembra o Nordeste e um vendedor de mate com seus galões. Uma capelinha azul de Aparecida se destaca no meio das fibras naturais, como palha, taboa e milho. O Cristo Redentor foi deslocado para o lado na montagem final, para não cobrir uma frase do Papa Leão num mural.
+
+## Quem fez
+
+As peças são da Tia Eva, artesã de Cabo Frio que trabalha com fibras desde criança, e da família Gomes. Foram três a quatro meses de produção e três dias de montagem em Roma.
+
+## Mais que arte
+
+O projeto se liga a oficinas na obra social Sol, no Jardim Botânico, que atendem mulheres em situação de vulnerabilidade, muitas grávidas. Elas recebem enxoval e cursos, inclusive de artesanato com a própria Tia Eva. O primeiro presépio ficou com um padre do interior da Itália; o segundo, com o Instituto Redemptor, em Roma. Este deve voltar ao Brasil para ser exposto.
+
+## O que muda agora
+
+A equipe já pensa no próximo ano, com Minas Gerais e o café entre as ideias. Até lá, segue a campanha de Natal solidário no Cristo, que recolhe panetones e água para pessoas em situação de rua.
+
+=== MATÉRIA ===
+secao: Briefing
+etiqueta: Briefing · Reforma tributária
+titulo: CBS de 10,5%: o que é o novo imposto e como ele vai pesar no seu bolso
+linha_fina: O tributo que substitui PIS, Cofins e boa parte do IPI começa em 2027. Entenda de onde saiu o número, quem calculou o quê e o que ainda falta
+autor: Redação The Summit
+busca_foto: Federal Senate of Brazil | Ministério da Fazenda Brasília
+numeros:
+- 10,5% | Alíquota proposta pelo relator
+- 11,3% | Cálculo do TCU
+- R$ 636 bi | Arrecadação esperada em 2027
+- 30% | Imposto total sobre consumo estimado para 2033
+citacao: A alíquota está definida em 10,5% do CBS, com uma redução de 0,8 ponto percentual em relação ao que havia sido sugerido pelo TCU. | Eduardo Braga, à TV Globo
+em_uma_linha: É o primeiro número concreto da reforma tributária, e ele define quanto imposto vem embutido em quase tudo que você compra.
+chamada_insta: O novo imposto federal sobre consumo começa em 10,5%. Entenda a conta
+fontes:
+- G1: funcionamento da CBS, estimativas anteriores e cronograma do IBS
+- Valor: parecer do relator, estudo do FMI e acordo com a Fazenda
+- CNN Brasil: aprovação na Comissão de Assuntos Econômicos
+---
+O senador Eduardo Braga (MDB-AM) fechou nesta quarta-feira (9) a alíquota de referência da Contribuição sobre Bens e Serviços, a CBS, em 10,5% para 2027. O parecer foi para a Comissão de Assuntos Econômicos, a CAE, do Senado, e a expectativa era votá-lo no mesmo dia, e depois no plenário. Para valer no ano que vem, precisa passar pelas duas etapas.
+
+Parece um tema técnico. Não é. A CBS vai estar embutida no preço de quase tudo o que você compra.
+
+## 1. O que é a CBS
+
+É o novo imposto federal sobre consumo, criado pela reforma tributária. Ela substitui o PIS, a Cofins e boa parte do IPI. PIS e Cofins acabam no fim de 2026. O IPI fica só para itens produzidos na Zona Franca de Manaus, com cobrança efetiva no resto do país.
+
+Ao lado dela vem o IBS, de estados e municípios. Em 2027 e 2028, o IBS será simbólico, 0,1%. De 2029 a 2032, sobe aos poucos, e a cobrança integral começa em 2033.
+
+:::quadro O que sai e o que entra
+- **Sai em 2026:** PIS e Cofins.
+- **Encolhe:** IPI, que fica só para a Zona Franca de Manaus.
+- **Entra em 2027:** CBS federal, a 10,5% se aprovada.
+- **Entra devagar:** IBS de estados e municípios, 0,1% até 2028 e integral em 2033.
+:::
+
+## 2. Como se calcula a alíquota
+
+A regra de ouro da reforma é não aumentar a carga tributária. Então a conta parte de quanto o governo arrecada hoje com os impostos que vão acabar. A proposta de Orçamento de 2027 prevê R$ 636 bilhões com a CBS. A alíquota é o percentual necessário para chegar a esse valor.
+
+Só que nem todo imposto devido é pago. Existe sonegação, calote e crédito usado de forma indevida. Esse buraco tem nome técnico: hiato de conformidade. Quanto maior ele for, maior precisa ser a alíquota para chegar à mesma arrecadação.
+
+## 3. Por que o TCU chegou a 11,3% e Braga a 10,5%
+
+O número mudou muito em dois anos. Em 2024, o governo estimava 8,8%. Depois, o Congresso aprovou exceções para vários setores, e a alíquota subiu. Em julho, o Comitê Gestor do IBS falava em cerca de 9,2%. A consultoria Roit calculou 9,43%. Em outubro, o Tribunal de Contas da União, o TCU, chegou a 11,3%.
+
+Braga mudou três premissas do TCU, sem mexer na meta de arrecadação:
+
+:::quadro As três mudanças do relator
+1. **Sonegação menor.** O hiato de conformidade cai de 15,9% para 12,5%, com base em estudo do FMI.
+2. **Ano-base.** Sai 2023 do cálculo, que o relator considera não neutro, e fica 2024.
+3. **Compras públicas.** O redutor para aquisições do governo cai de 44,2% para 39,6%.
+:::
+
+Segundo o Valor, a Fazenda defendia manter os 11,3% até fechar o acordo com o relator. Braga também relata o Orçamento de 2027. Se reduzisse a receita esperada da CBS, teria que refazer a peça que ele mesmo relata.
+
+## 4. A aposta no split payment
+
+A principal razão para esperar menos sonegação é o split payment. Funciona assim: quando uma empresa paga outra, o valor do imposto é separado na hora e vai direto para o governo, sem passar pelo caixa de quem vendeu. Fica muito mais difícil não pagar.
+
+O porém: em 2027, ele será opcional e gradual. Só vira obrigatório em 2028. Braga disse ter "absoluta convicção" de que a alíquota vai cair aos poucos com essa e outras ferramentas da Receita.
+
+## 5. O que isso muda pra você
+
+Na prática, a CBS substitui impostos que você já paga sem ver, embutidos no preço. A troca, por si só, não deveria encarecer nada. Mas a alíquota importa: quanto menor, menos imposto escondido em cada compra.
+
+O problema é o destino final. Somando CBS e IBS, as estimativas apontam que o imposto sobre consumo pode passar de 30% em 2033, um dos maiores do mundo e acima dos países ricos. Esse cálculo foi feito com a CBS a 11,3%. Com 10,5%, o total cai um pouco, mas continua alto.
+
+:::quadro Linha do tempo
+- **2024:** governo estima CBS de 8,8%.
+- **Julho de 2026:** Comitê Gestor do IBS fala em cerca de 9,2%.
+- **Outubro de 2026:** TCU calcula 11,3%.
+- **9 de dezembro de 2026:** relator propõe 10,5%, em acordo com a Fazenda.
+- **2027:** CBS começa; split payment opcional.
+- **2028:** split payment obrigatório.
+- **2033:** IBS integral e tributação cheia.
+:::
+
+## 6. Quem pode discordar
+
+A crítica possível é que a alíquota menor depende de um ganho de eficiência que ainda não aconteceu. Se a sonegação não cair o quanto o relator espera, a arrecadação fica abaixo dos R$ 636 bilhões. O relator responde com o FMI e com os cenários da própria Secretaria Extraordinária da Reforma Tributária, que estimam o hiato entre 10% e 15% no fim da transição.
+
+## O que muda agora
+
+Depois da CAE, o texto vai ao plenário do Senado. Aprovado, define a CBS de 2027. O acompanhamento real começa em janeiro: os primeiros meses de arrecadação vão mostrar se os 10,5% bastam.
+
+=== AGENDA ===
+---
+- **Knesset, 9h (Brasília):** voto de confiança no governo de Gadi Eisenkot
+- **Câmara, CFT, 10h:** audiência sobre as novas regras de ativos virtuais, com Banco Central e CVM
+- **Câmara, CDHMIR, 10h:** audiência sobre a revisão periódica universal da ONU
+- **Comissão Mista de Orçamento, 10h e 14h:** reuniões deliberativas
+- **Câmara, 14h:** sessão solene pelo Dia da Bíblia
+- **Senado, 15h:** sessão especial pelos 55 anos do Ibracon
+- **Câmara, 16h:** sessão solene pelo Dia do Fonoaudiólogo
+- **Mercados:** reação ao comunicado do Copom e à fala de Kevin Warsh, do Fed
+- **Rio Bonito:** investigação da Polícia Civil sobre a morte do prefeito Marcos Abrahão
