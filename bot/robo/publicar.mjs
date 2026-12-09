@@ -216,7 +216,7 @@ export async function arquivosDaEdicao({ txt, resumo, pdf, ocupados = new Set() 
     .map((p) => `  - pagina: ${p.pagina}\n    titulo: ${yaml(p.titulo)}${p.materia ? `\n    materia: ${p.materia}` : ''}`);
   arquivos.push({
     caminho: `content/edicoes/${dataIso}.md`,
-    conteudo: ['---', `data: ${dataIso}`, `numero: ${Number(ed.edicao.numero) || ''}`, `pdf: /uploads/edicoes/${dataIso}.pdf`, 'capa: ""', ...(total ? [`paginas_total: ${total}`] : []), 'status: publicado', 'paginas:', ...linhasPag, '---', ''].join('\n'),
+    conteudo: ['---', `data: ${dataIso}`, `numero: ${Number(ed.edicao.numero) || ''}`, `pdf: /uploads/edicoes/${dataIso}.pdf`, 'capa: ""', ...(total ? [`paginas_total: ${total}`] : []), 'status: publicado', 'antecipada: true', 'paginas:', ...linhasPag, '---', ''].join('\n'),
   });
   return { arquivos, dataIso, numero: ed.edicao.numero, manchete: manchete?.titulo, slugManchete: manchete ? slugs[ed.materias.indexOf(manchete)] : null, qtd: ed.materias.length, avisos };
 }
