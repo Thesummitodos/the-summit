@@ -62,25 +62,25 @@ async function aos4(lista, fn) {
 
 // u pode ser uma função da tentativa (0, 1, 2...): o servidor do BC às vezes "prende" um endereço respondendo
 // 304 sem os dados; com outra data de início ele responde normal
-async function pegarJson(u) {
+async function pegarJson(u, tentativas = 4) {
   let j, erro;
-  for (let t = 0; t < 4 && !j; t++) {
+  for (let t = 0; t < tentativas && !j; t++) {
     try {
       const r = await fetch(typeof u === 'function' ? u(t) : u, { headers: { Accept: 'application/json', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'pt-BR,pt;q=0.9' }, cf: { cacheTtl: 900 } });
       if (!r.ok) throw new Error('BCB ' + r.status);
       j = await r.json();
-    } catch (e) { erro = e; if (t < 3) await new Promise((ok) => setTimeout(ok, 600 * (t + 1))); }
+    } catch (e) { erro = e; if (t < tentativas - 1) await new Promise((ok) => setTimeout(ok, 600 * (t + 1))); }
   }
   if (!j) throw erro;
   return j;
 }
 
-async function buscaSerie(cfg, dias) {
+async function buscaSerie(cfg, dias, tentativas = 4) {
   const fim = hojeSP();
   // séries mensais precisam de janela maior para ter pontos; o acumulado de 12 meses, de mais 12 meses antes
   const janela = Math.max(dias, cfg.freq === 'm' ? 400 : 0) + (cfg.acum12 ? 400 : 0);
   const ini = (t) => new Date(fim.getTime() - (janela + t) * 864e5);
-  const j = await pegarJson((t) => `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cfg.serie}/dados?formato=json&dataInicial=${br(ini(t))}&dataFinal=${br(fim)}`);
+  const j = await pegarJson((t) => `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${cfg.serie}/dados?formato=json&dataInicial=${br(ini(t))}&dataFinal=${br(fim)}`, tentativas);
   if (!Array.isArray(j)) throw new Error('resposta inesperada');
   const hoje = fim.toISOString().slice(0, 10);
   let pts = j.map((p) => ({ d: iso(p.data), v: parseFloat(p.valor) / (cfg.escala || 1) }))
@@ -142,6 +142,25 @@ export async function buscaFocus() {
   return out;
 }
 
+// ---- Cópia feita pelo GitHub (workflow cotacoes.yml) ----
+// O Banco Central também passou a recusar a Cloudflare nas séries (SGS), como já fazia no Focus.
+// O GitHub busca e grava public/dados/cotacoes.json (resumo de todas) e public/dados/series/<id>.json
+// (até 10 anos de pontos, para os gráficos). Aqui, se a busca direta falhar, o site usa essas cópias.
+export const IDS = Object.keys(SERIES);
+const DIAS_RESUMO = (cfg) => (cfg.freq === 'm' ? 900 : cfg.var === 'pct' ? 45 : 400);
+export async function buscaResumos() {
+  return aos4(Object.entries(SERIES), async ([k, cfg]) => {
+    try { return resumo(k, cfg, await buscaSerie(cfg, DIAS_RESUMO(cfg))); } catch { return { id: k, ok: false }; }
+  });
+}
+export async function buscaHistorico(id) { return buscaSerie(SERIES[id], 3640); }
+async function arquivo(context, request, caminho) {
+  try {
+    const r = await context.env.ASSETS.fetch(new Request(new URL(caminho, request.url)));
+    return r.ok ? await r.json() : null;
+  } catch { return null; }
+}
+
 async function comCache(request, chave, ctx, produzir) {
   const cache = caches.default;
   const kF = new Request(new URL(`/__cache/f/${chave}`, request.url));
@@ -186,7 +205,12 @@ export async function onRequestGet(context) {
       const periodo = p.get('periodo') in DIAS ? p.get('periodo') : cfg.freq === 'm' ? '5A' : '1M';
       const dados = await comCache(request, `v3-${id}-${periodo}`, context, async () => {
         const dias = diasDoPeriodo(periodo);
-        let pts = await buscaSerie(cfg, dias);
+        let pts;
+        try { pts = await buscaSerie(cfg, dias, 2); } catch (e) {
+          const f = await arquivo(context, request, `/dados/series/${id}.json`);
+          if (!Array.isArray(f?.pontos) || !f.pontos.length) throw e;
+          pts = f.pontos;
+        }
         // séries mensais e o IGP-M acumulado buscam janela maior: corta no período pedido
         const corte = new Date(hojeSP().getTime() - (dias - 1) * 864e5).toISOString().slice(0, 10);
         if (periodo === '5D') pts = pts.slice(-5);
@@ -198,23 +222,21 @@ export async function onRequestGet(context) {
     }
     let focusErro = '';
     const dados = await comCache(request, 'v2-todos', context, async () => {
-      const [itens, focus] = await Promise.all([
-        // de 4 em 4: o BC recusa quando recebe as 20 séries de uma vez
-        aos4(Object.entries(SERIES), async ([k, cfg]) => {
-          // diárias: 45 dias para moedas e reservas; 400 para taxas (mostra desde quando mudou); mensais: ~2,5 anos
-          const dias = cfg.freq === 'm' ? 900 : cfg.var === 'pct' ? 45 : 400;
-          try { return resumo(k, cfg, await buscaSerie(cfg, dias)); } catch { return { id: k, ok: false }; }
-        }),
-        buscaFocus().catch(async (e) => {
-          try {
-            const r = await context.env.ASSETS.fetch(new Request(new URL('/dados/focus.json', request.url)));
-            const f = r.ok ? await r.json() : null;
-            if (Array.isArray(f?.focus) && f.focus.length) return f.focus;
-          } catch {}
+      // o BC recusando, cada série gastaria 4 tentativas (e a Cloudflare limita os pedidos por visita):
+      // testa com um pedido só e, se falhar, vai direto para a cópia do GitHub
+      const vivo = await buscaSerie(SERIES.dolar, 45, 1).then(() => true, () => false);
+      const copia = await arquivo(context, request, '/dados/cotacoes.json');
+      const [itensVivos, focus] = await Promise.all([
+        vivo ? buscaResumos() : Promise.resolve(IDS.map((id) => ({ id, ok: false }))),
+        (vivo ? buscaFocus() : Promise.reject(new Error('BCB recusou'))).catch(async (e) => {
+          const f = await arquivo(context, request, '/dados/focus.json');
+          if (Array.isArray(f?.focus) && f.focus.length) return f.focus;
           focusErro = String(e?.message || e).slice(0, 200);
           return [];
         }),
       ]);
+      const daCopia = new Map((copia?.itens || []).filter((i) => i.ok).map((i) => [i.id, i]));
+      const itens = itensVivos.map((i) => (i.ok || !daCopia.has(i.id) ? i : daCopia.get(i.id)));
       if (!itens.some((i) => i.ok)) throw new Error('fonte indisponível');
       const parcial = itens.some((i) => !i.ok) || !focus.length;
       return { itens, focus, ...(focusErro ? { focusErro } : {}), ...(parcial ? { parcial: true } : {}), fonte: FONTE, atualizado: new Date().toISOString() };

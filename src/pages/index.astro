@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
 import Reel from '../components/Reel.astro';
+import Card from '../components/Card.astro';
 import { ED, getMaterias, getConfig, getEdicaoVigente, getVideos, frescas, escolherManchete, url, tempoLeitura, fmtDia, fmtDiaCurto, fmtDataHora, fotoDe, fotoAutor, isoDia, hojeISO, type Materia } from '../lib/site';
 
 const ms = await getMaterias();
@@ -30,6 +31,9 @@ const galeria = livres(ms).filter((m) => m.data.editoria === 'mundo' && fotoDe(m
 const blocoPol = livres(ms).filter((m) => m.data.editoria === 'politica').slice(0, 2);
 const blocoDir = livres(ms).filter((m) => ['direito', 'religiao'].includes(m.data.editoria)).slice(0, 3); blocoDir.forEach(usar);
 const blocoRio = livres(ms).filter((m) => ['rio', 'economia'].includes(m.data.editoria)).slice(0, 3);
+const stories = livres(ms).filter((m) => !m.data.ao_vivo && ((m.data.numeros?.length || 0) > 0 || m.data.video)).slice(0, 2); stories.forEach(usar);
+const tl = ms.find((m) => (m.data.linha_do_tempo?.length || 0) > 0);
+const economia = livres(ms).filter((m) => m.data.editoria === 'economia').slice(0, 4);
 const etq = (m: Materia) => (m.data.editoria === 'economia' ? { cls: 'etq bolso', txt: 'Bolso' } : m.data.editoria === 'direito' ? { cls: 'etq', txt: 'Direito' } : { cls: 'etq', txt: ED[m.data.editoria]?.nome || m.data.tag });
 const colunasTodas = ms.filter((m) => m.data.editoria === 'colunas');
 // retrato do colunista: o arquivo public/uploads/autores/nome-do-autor.jpg (qualquer colunista, sem mexer no código);
@@ -46,7 +50,7 @@ const colunas = candidatas.filter((m) => diaDe(m) === diaCol); // na ordem do su
 const newsletter = cfg.newsletter;
 const nlForm = cfg.newsletter_form;
 const paragrafos = cfg.quem_somos_texto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-const cards = [['dolar', 'Dólar'], ['selic', 'Selic'], ['ipca', 'IPCA 12 meses']];
+const cards = [['dolar', 'Dólar'], ['euro', 'Euro'], ['selic', 'Selic'], ['cdi', 'CDI'], ['ipca', 'IPCA 12 meses'], ['igpm', 'IGP-M 12 meses']];
 ---
 <Base cheio active="inicio">
 
@@ -106,7 +110,7 @@ const cards = [['dolar', 'Dólar'], ['selic', 'Selic'], ['ipca', 'IPCA 12 meses'
     <div class="dgrid">
       {cards.map(([id, nome]) => (
         <a class="dcard" href={`/cotacoes/${id}`} data-mkt={id}>
-          <div class="t">{nome}</div><div class="v carregando">—</div><div class="c indisp">Carregando…</div><div class="fonte"></div>
+          <div class="t">{nome}<i></i></div><div class="v carregando">—</div><div class="c indisp">Carregando…</div><div class="spk"></div><div class="fonte"></div>
         </a>
       ))}
       {muda && (
@@ -184,6 +188,40 @@ const cards = [['dolar', 'Dólar'], ['selic', 'Selic'], ['ipca', 'IPCA 12 meses'
     </div>
   )}
 </section>
+
+{stories.map((m) => (
+  <section class="wrap story">
+    {cfg.topicos.length > 0 && <div class="chips">{cfg.topicos.map((t) => <a href={t.link}>{t.rotulo}</a>)}</div>}
+    <div class="story-g">
+      <div>
+        <div class="tag" style="margin-bottom:8px">{m.data.tag}</div>
+        <a href={url(m)}><h2 class="h">{m.data.titulo}</h2></a>
+        {m.data.linha_fina && <p class="fina">{m.data.linha_fina}</p>}
+        <div class="min">{tempoLeitura(m)} min de leitura</div>
+        {(m.data.numeros?.length || 0) > 0 && <div class="numbox">{m.data.numeros!.slice(0, 3).map((n) => <div><b>{n.valor}</b><span>{n.legenda}</span></div>)}</div>}
+      </div>
+      <div>
+        {m.data.video ? <Reel src={m.data.video} cap={m.data.legenda_video || ''} link={url(m)} /> : <a href={url(m)}><Foto m={m} cls="full" /></a>}
+        <div class="credito" style="margin-bottom:0">{m.data.video ? 'Toque para pausar' : fotoDe(m)?.credito || ''}</div>
+      </div>
+    </div>
+  </section>
+))}
+
+{tl && (
+  <section class="wrap bloco" id="linha-do-tempo">
+    {tl.data.citacao?.texto && <div class="olho"><p>{tl.data.citacao.texto}</p>{tl.data.citacao.autor && <span>{tl.data.citacao.autor}</span>}</div>}
+    <div class="bh" style="margin-top:30px"><h2>Linha do tempo</h2><a href={url(tl)}>Ler a matéria →</a></div>
+    <div class="tl">{tl.data.linha_do_tempo!.map((t, i, arr) => <div class={i === arr.length - 1 ? 'fim' : ''}><b>{t.data}</b><span>{t.texto}</span></div>)}</div>
+  </section>
+)}
+
+{economia.length > 0 && (
+  <section class="wrap bloco" id="economia">
+    <div class="bh"><h2>Economia</h2><a href="/editoria/economia">Ver tudo →</a></div>
+    <div class="c4">{economia.map((m) => <Card m={m} resumo />)}</div>
+  </section>
+)}
 
 {cfg.sobremesa.length > 0 && (
   <section class="sobremesa">

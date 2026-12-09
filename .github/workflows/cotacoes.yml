@@ -1,0 +1,46 @@
+# Cópia das cotações do Banco Central para o site.
+# O Banco Central recusa a Cloudflare (como já fazia com o Focus), então o GitHub busca e grava
+# public/dados/cotacoes.json e public/dados/series/<id>.json (scripts/cotacoes-copia.mjs).
+# Roda em dias úteis às 10h, 14h e 20h de Brasília. Só faz commit se algum número mudou
+# (cada commit gera uma publicação na Cloudflare).
+name: Cotações (cópia do Banco Central)
+
+on:
+  schedule:
+    - cron: '0 13,17,23 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cotacoes
+  cancel-in-progress: true
+
+jobs:
+  cotacoes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            functions
+            scripts
+            public/dados
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Buscar e gravar
+        run: node scripts/cotacoes-copia.mjs
+
+      - name: Commit se mudou
+        run: |
+          git add public/dados
+          if git diff --cached --quiet; then echo "Sem mudança."; exit 0; fi
+          git config user.name "the-summit-robo"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Cotações: cópia do Banco Central atualizada"
+          git pull -q --rebase origin main && git push -q origin main

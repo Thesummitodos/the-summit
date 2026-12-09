@@ -832,3 +832,22 @@ footer .fim a{text-transform:none}
 .reel .cap{font-family:var(--anton);font-weight:400;text-transform:uppercase;font-size:20px;line-height:1.05}
 .reel .brand,.vw-bar .br{font-family:var(--mono)}
 .vw-cap h3{font:400 28px/1.05 var(--anton);text-transform:uppercase}
+
+/* home: mini-gráficos no painel vinho e blocos de matéria (09/12/2026) */
+.dgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.dcard .t{display:flex;justify-content:space-between}
+.dcard .t i{font-style:normal}
+.dcard .v{font-size:clamp(48px,4.6vw,72px)}
+.dcard .c{font-size:20px}
+.dcard.up .t i,.dcard.up .c{color:#9FE0AE}.dcard.dn .t i{color:var(--rosa)}
+.dcard .spk svg{width:100%;height:64px;display:block;margin-top:10px;overflow:visible}
+.dcard .spk svg path[fill="none"]{stroke:var(--ouro2)}
+.dcard.up .spk svg path[fill="none"]{stroke:#9FE0AE}.dcard.dn .spk svg path[fill="none"]{stroke:var(--rosa)}
+.dcard .spk svg path:not([fill="none"]){fill:rgba(242,196,109,.12)}
+.dmuda{grid-column:1/-1}
+.story{border-top:5px solid var(--preto);padding:48px 0}
+.story .h{font-size:clamp(36px,4.6vw,64px);line-height:.98}
+.story .fina{font-size:clamp(22px,2.4vw,30px)}
+.chips{font-family:var(--mono);font-size:13px;letter-spacing:2px;text-transform:uppercase;border-top:0;padding-top:0}
+.chips a:first-child{color:var(--verm)}
+#linha-do-tempo,#economia{padding-top:40px;padding-bottom:48px}
