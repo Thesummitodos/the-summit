@@ -1,10 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Foto from '../components/Foto.astro';
-import Card from '../components/Card.astro';
 import Reel from '../components/Reel.astro';
-import EdicaoCapa from '../components/EdicaoCapa.astro';
-import { getMaterias, getConfig, getEdicaoVigente, getVideos, frescas, escolherManchete, url, tempoLeitura, fmtDia, fmtDiaCurto, fmtDataHora, fotoDe, fotoAutor, isoDia, hojeISO, type Materia } from '../lib/site';
+import { ED, getMaterias, getConfig, getEdicaoVigente, getVideos, frescas, escolherManchete, url, tempoLeitura, fmtDia, fmtDiaCurto, fmtDataHora, fotoDe, fotoAutor, isoDia, hojeISO, type Materia } from '../lib/site';
 
 const ms = await getMaterias();
 const cfg = await getConfig();
@@ -18,17 +16,21 @@ const usadas = new Set<string>();
 const usar = (m?: Materia | null) => { if (m) usadas.add(m.id); return m || null; };
 const livres = (lista: Materia[]) => lista.filter((m) => !usadas.has(m.id));
 
+// 1. manchete (T2) e, abaixo dela, o "ao vivo" e mais duas chamadas
 const manchete = usar(escolherManchete(pool));
 const aoVivo = usar(livres(pool).find((m) => m.data.ao_vivo));
-const secundarias = livres(pool).slice(0, 2); secundarias.forEach(usar);
-const minis = livres(ms).filter((m) => !m.data.ao_vivo).slice(0, 3); minis.forEach(usar);
-// as colunas laterais recebem itens de sobra; o navegador mostra só os que cabem na altura da caixa central (sem buracos)
-const colL = livres(ms).slice(0, 10); colL.forEach(usar);
-const ultimas = ms.slice(0, 12);
-const stories = ms.filter((m) => m.id !== manchete?.id && !m.data.ao_vivo && ((m.data.numeros?.length || 0) > 0 || m.data.video)).slice(0, 2);
-const tl = ms.find((m) => (m.data.linha_do_tempo?.length || 0) > 0);
-const economia = ms.filter((m) => m.data.editoria === 'economia').slice(0, 4);
-const dirRelRio = ms.filter((m) => ['direito', 'religiao', 'rio'].includes(m.data.editoria)).slice(0, 4);
+const secundarias = livres(pool).filter((m) => m.data.editoria !== 'colunas').slice(0, 2); secundarias.forEach(usar);
+// 2. "O que isso muda pra você": o "por que importa" da matéria de economia mais recente
+const muda = ms.find((m) => m.data.editoria === 'economia' && m.data.por_que_importa);
+// 3. Rápidas (T4): quatro notícias da edição que ainda não apareceram
+const rapidas = livres(pool.length >= 6 ? pool : ms).filter((m) => m.data.editoria !== 'colunas' && !m.data.ao_vivo).slice(0, 4); rapidas.forEach(usar);
+// 4. Galeria de Mundo (T3): três fotos, só matérias com foto
+const galeria = livres(ms).filter((m) => m.data.editoria === 'mundo' && fotoDe(m)).slice(0, 3); galeria.forEach(usar);
+// 5. três blocos: Colunas (ou Política), Direito/Religião e Reels
+const blocoPol = livres(ms).filter((m) => m.data.editoria === 'politica').slice(0, 2);
+const blocoDir = livres(ms).filter((m) => ['direito', 'religiao'].includes(m.data.editoria)).slice(0, 3); blocoDir.forEach(usar);
+const blocoRio = livres(ms).filter((m) => ['rio', 'economia'].includes(m.data.editoria)).slice(0, 3);
+const etq = (m: Materia) => (m.data.editoria === 'economia' ? { cls: 'etq bolso', txt: 'Bolso' } : m.data.editoria === 'direito' ? { cls: 'etq', txt: 'Direito' } : { cls: 'etq', txt: ED[m.data.editoria]?.nome || m.data.tag });
 const colunasTodas = ms.filter((m) => m.data.editoria === 'colunas');
 // retrato do colunista: o arquivo public/uploads/autores/nome-do-autor.jpg (qualquer colunista, sem mexer no código);
 // sem retrato, a foto da coluna; sem nada, as iniciais (nunca um círculo vazio)
@@ -44,169 +46,144 @@ const colunas = candidatas.filter((m) => diaDe(m) === diaCol); // na ordem do su
 const newsletter = cfg.newsletter;
 const nlForm = cfg.newsletter_form;
 const paragrafos = cfg.quem_somos_texto.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-const cards = [
-  ['dolar', 'Dólar'], ['euro', 'Euro'], ['selic', 'Selic'], ['cdi', 'CDI'], ['ipca', 'IPCA 12 meses'], ['ibovespa', 'Ibovespa'],
-];
+const cards = [['dolar', 'Dólar'], ['selic', 'Selic'], ['ipca', 'IPCA 12 meses']];
 ---
-<Base>
-<main class="wrap">
-<section class={colL.length ? 'home' : 'home sem-l'}>
-  {colL.length > 0 && <div class="col-l">
-    {colL.map((m) => (
-      <div class="it"><div class="tag">{m.data.tag}</div><a href={url(m)}><h3 class="h">{m.data.titulo}</h3></a><p>{m.data.linha_fina}</p></div>
-    ))}
-  </div>}
+<Base cheio active="inicio">
 
-  <div class="box">
-    <div class="free">{temFresca ? 'Destaques da edição de hoje, de leitura gratuita.' : 'As matérias mais recentes, de leitura gratuita.'}</div>
+<section class="wrap hm-top">
+  <article class="hm-lead">
     {manchete ? (
-      <article class="lead">
-        <div class="tag" style="margin-bottom:8px">{manchete.data.tag}</div>
-        <a href={url(manchete)}><h1 class="h">{manchete.data.titulo}</h1></a>
-        <p class="fina">{manchete.data.linha_fina}</p>
-        <div class="min">{tempoLeitura(manchete)} min de leitura</div>
-        <div style="margin-top:20px">
-          {manchete.data.video
-            ? <Reel src={manchete.data.video} cap={manchete.data.legenda_video || ''} link={url(manchete)} />
-            : <a href={url(manchete)}><Foto m={manchete} cls="r169" eager /></a>}
+      <>
+        <div class="hm-etqs">
+          <span class={manchete.data.editoria === 'economia' ? 'etq bolso' : 'etq'}>{manchete.data.tag || ED[manchete.data.editoria]?.nome}</span>
+          <span class="etq vaz">{temFresca ? 'Manchete do dia' : 'Mais recente'}</span>
         </div>
-        <div class="credito">{manchete.data.video ? (manchete.data.legenda_video || 'Vídeo') : fotoDe(manchete)?.credito || ''}</div>
-      </article>
+        {manchete.data.video
+          ? <Reel src={manchete.data.video} cap={manchete.data.legenda_video || ''} link={url(manchete)} />
+          : <a href={url(manchete)}><Foto m={manchete} cls="r169" eager /></a>}
+        {(manchete.data.video ? manchete.data.legenda_video : fotoDe(manchete)?.credito) && <div class="credito">{manchete.data.video ? manchete.data.legenda_video : fotoDe(manchete)?.credito}</div>}
+        <a href={url(manchete)}><h1 class="h">{manchete.data.titulo}</h1></a>
+        {manchete.data.linha_fina && <p class="fina">{manchete.data.linha_fina}</p>}
+        <div class="hm-barra"><span>{tempoLeitura(manchete)} min de leitura</span><a href={url(manchete)}>Ler a matéria →</a></div>
+      </>
     ) : <p class="empty">Nenhuma matéria publicada ainda.</p>}
+    {(aoVivo || secundarias.length > 0) && (
+      <div class="hm-mais">
+        {aoVivo && <a href={url(aoVivo)}><span class="live"><span class="live-dot"></span>Ao vivo · {fmtDataHora(aoVivo.data.data_publicacao)}</span><h2 class="h">{aoVivo.data.titulo}</h2></a>}
+        {secundarias.map((m) => <a href={url(m)}><div class="tag">{m.data.tag}</div><h2 class="h" style="margin-top:6px">{m.data.titulo}</h2></a>)}
+      </div>
+    )}
+  </article>
 
-    {aoVivo && (
-      <div class="sepbox">
-        <div class="live-tag"><span class="live-dot" style="margin-left:0"></span>AO VIVO <span class="meta">{fmtDataHora(aoVivo.data.data_publicacao)}</span></div>
-        <a href={url(aoVivo)}><h2 class="h">{aoVivo.data.titulo}</h2></a>
-        <p class="fina">{aoVivo.data.linha_fina}</p>
-        <a class="more" href={url(aoVivo)}>Ver atualizações ›</a>
-      </div>
+  <aside class="hm-ed">
+    {ed ? (
+      <>
+        <div class="secth"><span>Edição de hoje</span><span style="color:var(--verm)">Nº {ed.numeroCalc}</span></div>
+        <a class="capa-tipo" href="/edicao" aria-label={`Abrir a Edição Nº ${ed.numeroCalc}`}>
+          <span class="ct-top"><span>THE <span>SUMMIT</span></span><span>{fmtDiaCurto(ed.data.data).replace(/\//g, '.')}</span></span>
+          <span class="ct-sub">Política, economia, religião e direito.</span>
+          <span class="ct-n">Nº<span>{ed.numeroCalc}</span></span>
+        </a>
+        <p class="nota">A revista completa, em PDF<span class="pdf-npag" data-pdf={ed.data.pdf}></span>. Todo dia às 6h.</p>
+        <a class="btn" href={ed.data.pdf} download={`The-Summit-Edicao-${String(ed.numeroCalc).padStart(2, '0')}-${ed.id}.pdf`}><span>Baixar o PDF completo</span><i>→</i></a>
+        <a class="btn amb" href="/edicao"><span>Ler a edição no site</span><i>→</i></a>
+      </>
+    ) : (
+      <>
+        <div class="secth"><span>Últimas</span></div>
+        <ol class="ult">{ms.slice(0, 8).map((m, i) => <li><span class="n">{i + 1}</span><a href={url(m)}><span class="h">{m.data.titulo}</span></a></li>)}</ol>
+      </>
     )}
-    {secundarias.map((m) => (
-      <div class="sepbox"><a href={url(m)}><h2 class="h">{m.data.titulo}</h2></a><div class="min">{tempoLeitura(m)} min de leitura</div></div>
-    ))}
-    {minis.length > 0 && (
-      <div class="free-more">
-        <h4>Mais para ler de graça.</h4>
-        <div class="mini">{minis.map((m) => <a href={url(m)}><Foto m={m} /><div class="h">{m.data.titulo}</div></a>)}</div>
-      </div>
-    )}
-  </div>
+  </aside>
+</section>
 
-  <div class="col-r">
-    {ed && (
-      <div class="it" style="padding-top:0">
-        <div class="tag">Edição de hoje</div>
-        <h3 class="h" style="font-size:24px;margin:6px 0">Nº {ed.numeroCalc} · {fmtDiaCurto(ed.data.data)}</h3>
-        <p class="fina" style="font-size:15px;margin-bottom:12px">A revista completa, em PDF<span class="pdf-npag" data-pdf={ed.data.pdf}></span>.</p>
-        <a class="cta-b" style="display:block" href="/edicao">Ler a edição completa</a>
-        <a class="cta-b" style="display:block;margin-top:8px" href={ed.data.pdf} download={`The-Summit-Edicao-${String(ed.numeroCalc).padStart(2, '0')}-${ed.id}.pdf`}>Baixar PDF</a>
-      </div>
-    )}
-    <div class="it">
-      <div class="tag">Últimas</div>
-      <ol class="ult">
-        {ultimas.map((m, i) => (
-          <li><span class="n">{i + 1}</span><a href={url(m)}><span class="h" style="font-size:16px">{m.data.titulo}</span></a></li>
-        ))}
-      </ol>
+<section class="hm-dados" id="mercado">
+  <div class="wrap">
+    <div class="cab">
+      <h2>MERCADO <em>no seu bolso</em></h2>
+      <a class="fonte-t" href="/cotacoes">Fonte: Banco Central · ver todas →</a>
+    </div>
+    <div class="dgrid">
+      {cards.map(([id, nome]) => (
+        <a class="dcard" href={`/cotacoes/${id}`} data-mkt={id}>
+          <div class="t">{nome}</div><div class="v carregando">—</div><div class="c indisp">Carregando…</div><div class="fonte"></div>
+        </a>
+      ))}
+      {muda && (
+        <div class="dmuda">
+          <div class="t">O QUE ISSO MUDA PRA VOCÊ</div>
+          <p>{muda.data.por_que_importa}</p>
+          <a href={url(muda)}>{muda.data.titulo.length > 60 ? 'Ler a matéria' : muda.data.titulo} →</a>
+        </div>
+      )}
     </div>
   </div>
 </section>
 
-<section class="bloco" id="mercado">
-  <div class="bh"><h2>Painel de mercado</h2><a href="/cotacoes">Ver cotações →</a></div>
-  <div class="pgrid" id="pg">
-    {cards.map(([id, nome]) => (
-      <a class="pc" href={id === 'ibovespa' ? '/cotacoes' : `/cotacoes/${id}`} data-mkt={id}>
-        <div class="t">{nome}<i></i></div><div class="v carregando">—</div><div class="c indisp">{id === 'ibovespa' ? 'Dados indisponíveis' : 'Carregando…'}</div><div class="spk"></div><div class="fonte"></div>
-      </a>
-    ))}
-  </div>
-  <div class="pnote">Fonte: Banco Central do Brasil (SGS). Verde sobe, vermelho cai. Bolsa e ações aguardam fonte de dados.</div>
-</section>
-
-{stories.map((m) => (
-  <section class="story">
-    {cfg.topicos.length > 0 && <div class="chips">{cfg.topicos.map((t) => <a href={t.link}>{t.rotulo}</a>)}</div>}
-    <div class="story-g">
-      <div>
-        <div class="tag" style="margin-bottom:8px">{m.data.tag}</div>
-        <a href={url(m)}><h2 class="h">{m.data.titulo}</h2></a>
-        <p class="fina">{m.data.linha_fina}</p>
-        <div class="min">{tempoLeitura(m)} min de leitura</div>
-        {(m.data.numeros?.length || 0) > 0 && <div class="numbox">{m.data.numeros!.slice(0, 3).map((n) => <div><b>{n.valor}</b><span>{n.legenda}</span></div>)}</div>}
-      </div>
-      <div>
-        {m.data.video ? <Reel src={m.data.video} cap={m.data.legenda_video || ''} link={url(m)} /> : <a href={url(m)}><Foto m={m} cls="full" /></a>}
-        <div class="credito" style="margin-bottom:0">{m.data.video ? 'Toque para pausar' : fotoDe(m)?.credito || ''}</div>
-      </div>
-    </div>
-  </section>
-))}
-
-{tl && (
-  <section class="bloco" id="linha-do-tempo" style="border-top:0;padding-top:6px">
-    {tl.data.citacao?.texto && <div class="olho"><p>{tl.data.citacao.texto}</p>{tl.data.citacao.autor && <span>{tl.data.citacao.autor}</span>}</div>}
-    <div class="bh" style="margin-top:30px"><h2>Linha do tempo</h2><a href={url(tl)}>Ler a matéria →</a></div>
-    <div class="tl">{tl.data.linha_do_tempo!.map((t, i, arr) => <div class={i === arr.length - 1 ? 'fim' : ''}><b>{t.data}</b><span>{t.texto}</span></div>)}</div>
-  </section>
-)}
-</main>
-
-{videos.length > 0 && (
-  <section class="reels" id="reels">
-    <div class="wrap">
-      <h2>Reels do The Summit</h2>
-      <div class="sub">O dia em menos de um minuto. Os vídeos tocam sozinhos ao rolar; toque para pausar.</div>
-      <div class="rstrip">{videos.slice(0, 4).map((v, i) => <Reel src={v.data.arquivo} cls={`tall${i % 4 ? ' tone' + ((i % 4) + 1) : ''}`} cap={v.data.titulo} titulo={v.data.editoria || 'Reels'} dur={v.data.duracao || ''} segs={4} vi={i} />)}</div>
-    </div>
-  </section>
-)}
-
-<main class="wrap">
-{economia.length > 0 && (
-  <section class="bloco" id="economia">
-    <div class="bh"><h2>Economia</h2><a href="/editoria/economia">Ver tudo →</a></div>
-    <div class="c4">{economia.map((m) => <Card m={m} resumo />)}</div>
-  </section>
-)}
-{dirRelRio.length > 0 && (
-  <section class="bloco" id="direito">
-    <div class="bh"><h2>Direito, Religião e Rio</h2><a href="/editoria/direito">Ver tudo →</a></div>
-    <div class="c4">{dirRelRio.map((m) => <Card m={m} resumo />)}</div>
-  </section>
-)}
-{colunas.length > 0 && (
-  <section class="bloco" id="colunas">
-    <div class="bh"><h2>Colunas e convidados</h2><a href="/editoria/colunas">Ver todas →</a></div>
-    <div class={colunas.length > 2 ? 'colunas-dia vert' : 'colunas-dia'} style={`--n:${Math.min(colunas.length, 4)}`}>
-      {colunas.map((c) => (
-        <a class="colitem" href={url(c)}>
-          <div class="av">{fotoColunista(c) ? <img src={fotoColunista(c)} alt={c.data.autor} loading="lazy" /> : <span class="ini">{iniciais(c.data.autor)}</span>}</div>
-          <div><div class="tag">{c.data.tag}</div><h3 class="h">{c.data.titulo}</h3><div class="meta">{tempoLeitura(c)} min de leitura</div></div>
+{rapidas.length > 0 && (
+  <section class="wrap hm-rap" id="rapidas">
+    <div class="rap-cab"><h2>RÁPIDAS</h2><p>o que mexe no seu bolso e nos seus direitos</p></div>
+    <div class="rap">
+      {rapidas.map((m, i) => (
+        <a href={url(m)}>
+          <div class="num"><b>{String(i + 1).padStart(2, '0')}</b><span class={etq(m).cls}>{etq(m).txt}</span></div>
+          <div><h3 class="h">{m.data.titulo}</h3>{m.data.linha_fina && <p>{m.data.linha_fina}</p>}</div>
         </a>
       ))}
     </div>
+    <p class="aviso-l">Informativo, não é aconselhamento jurídico ou financeiro.</p>
   </section>
 )}
-</main>
 
-{ed && (
-  <section class="edhoje" id="edicao-hoje">
-    <div class="in">
-      <EdicaoCapa ed={ed} />
-      <div>
-        <div class="tag">Edição de hoje</div>
-        <h2 class="h">Leia a edição completa do dia</h2>
-        <div class="cap">Edição Nº {ed.numeroCalc} · {fmtDia(ed.data.data)}<span class="pdf-npag" data-pdf={ed.data.pdf} data-fmt="sep"></span></div>
-        <p class="t">A revista inteira, na ordem de sempre: capa, résumé, economia, política, direito, mundo, análise, coluna e sobremesa.</p>
-        <div class="edbtns"><a class="bt" href="/edicao">Ler a edição completa</a><a class="bt o" href={ed.data.pdf} download={`The-Summit-Edicao-${String(ed.numeroCalc).padStart(2, '0')}-${ed.id}.pdf`}>Baixar PDF</a></div>
-        <div class="mini2">Todo dia às 6h. <a href="/edicoes" style="text-decoration:underline">Ver arquivo de edições</a></div>
+{galeria.length > 0 && (
+  <section class="hm-gal" id="mundo">
+    <div class="wrap">
+      <h2>MUNDO <em>em {galeria.length === 1 ? '1 foto' : `${galeria.length} fotos`}</em></h2>
+      <div class="gal">
+        {galeria.map((m, i) => (
+          <a href={url(m)}><Foto m={m} /><div class="lg"><b>{String(i + 1).padStart(2, '0')}</b><span>{m.data.titulo}</span></div></a>
+        ))}
       </div>
+      <div class="gal-cr">Mundo · {galeria.map((m) => fotoDe(m)?.credito).filter(Boolean).join(' · ')}</div>
     </div>
   </section>
 )}
+
+<section class="wrap hm-tres">
+  {colunas.length > 0 ? (
+    <div id="colunas">
+      <div class="secth"><span>Colunas e convidados</span><a href="/editoria/colunas">Ver todas →</a></div>
+      {colunas.map((c) => (
+        <a class="item col" href={url(c)}>
+          <div class="av">{fotoColunista(c) ? <img src={fotoColunista(c)} alt={c.data.autor} loading="lazy" /> : <span class="ini">{iniciais(c.data.autor)}</span>}</div>
+          <div><h3 class="h">{c.data.titulo}</h3><span class="por">por {c.data.autor}</span></div>
+        </a>
+      ))}
+    </div>
+  ) : blocoPol.length > 0 && (
+    <div>
+      <div class="secth"><span>Política</span><a href="/editoria/politica">Ver tudo →</a></div>
+      {blocoPol.map((m) => <a class="item" href={url(m)}><h3 class="h">{m.data.titulo}</h3></a>)}
+    </div>
+  )}
+  {blocoDir.length > 0 && (
+    <div>
+      <div class="secth"><span>Direito e Religião</span><a href="/editoria/direito">Ver tudo →</a></div>
+      {blocoDir.map((m) => <a class="item" href={url(m)}><div class="tag">{m.data.tag}</div><h3 class="h" style="margin-top:6px">{m.data.titulo}</h3></a>)}
+    </div>
+  )}
+  {videos.length > 0 ? (
+    <div id="reels">
+      <div class="secth"><span>Reels</span><a href="/videos">Ver todos →</a></div>
+      <div class="reelg">{videos.slice(0, 2).map((v, i) => <Reel src={v.data.arquivo} cls="tall" cap={v.data.titulo} titulo={v.data.editoria || 'Reels'} dur={v.data.duracao || ''} segs={4} vi={i} />)}</div>
+    </div>
+  ) : blocoRio.length > 0 && (
+    <div>
+      <div class="secth"><span>Rio e Economia</span><a href="/editoria/rio">Ver tudo →</a></div>
+      {blocoRio.map((m) => <a class="item" href={url(m)}><div class="tag">{m.data.tag}</div><h3 class="h" style="margin-top:6px">{m.data.titulo}</h3></a>)}
+    </div>
+  )}
+</section>
 
 {cfg.sobremesa.length > 0 && (
   <section class="sobremesa">
@@ -220,8 +197,8 @@ const cards = [
 
 <section class="cta" id="newsletter">
   <div class="wrap">
-    <div><h2>Receba o The Summit no seu e-mail</h2><p>Assine a newsletter e receba as edições e as principais matérias da revista.</p></div>
-    {newsletter ? <a class="b" href={newsletter} target="_blank" rel="noopener">Assinar a newsletter</a> : nlForm ? <button class="b" type="button" data-nl-abrir style="border:0;cursor:pointer">Assinar a newsletter</button> : <span class="b" aria-disabled="true">Newsletter em breve</span>}
+    <div><h2>A edição chega antes do café</h2><p>Assine a newsletter e receba as edições e as principais matérias da revista.</p></div>
+    {newsletter ? <a class="b" href={newsletter} target="_blank" rel="noopener">Assinar a newsletter →</a> : nlForm ? <button class="b" type="button" data-nl-abrir style="border:0;cursor:pointer">Assinar a newsletter →</button> : <span class="b" aria-disabled="true">Newsletter em breve</span>}
   </div>
 </section>
 

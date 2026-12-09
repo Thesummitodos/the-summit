@@ -159,9 +159,9 @@ addEventListener('pageshow', () => { if (NB) { NB.style.transition = 'none'; NB.
 /* ===== matéria: fonte, copiar link, progresso ===== */
 (() => {
   const ab = $('#abody'); if (!ab) return;
-  let fs = 20;
-  try { const s = +(localStorage.getItem('ts_fs') || 0); if (s >= 16 && s <= 28) { fs = s; ab.style.setProperty('--fs', fs + 'px'); } } catch {}
-  const set = (n: number) => { fs = Math.max(16, Math.min(28, n)); ab.style.setProperty('--fs', fs + 'px'); try { localStorage.setItem('ts_fs', String(fs)); } catch {} };
+  let fs = 24;
+  try { const s = +(localStorage.getItem('ts_fs') || 0); if (s >= 18 && s <= 32) { fs = s; ab.style.setProperty('--fs', fs + 'px'); } } catch {}
+  const set = (n: number) => { fs = Math.max(18, Math.min(32, n)); ab.style.setProperty('--fs', fs + 'px'); try { localStorage.setItem('ts_fs', String(fs)); } catch {} };
   $('#fm')?.addEventListener('click', () => set(fs - 2));
   $('#fp')?.addEventListener('click', () => set(fs + 2));
   const cp = $('#cpl');
