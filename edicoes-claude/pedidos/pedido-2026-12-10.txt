@@ -1,0 +1,1125 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos extras do assunto, separados por `|` (ex.: `NVIDIA Headquarters | Nvidia GPU`). Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 21
+data: 10/12/2026
+dia_coberto: quarta-feira, 9 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6853 | -1,51% sobre 08/12/2026 | Banco Central, 09/12/2026 |
+| Dólar comercial | R$ 5,6868 | -0,42% | Yahoo Finanças (teste), 14h26 |
+| Ibovespa | 169.385 pontos | +0,99% | Yahoo Finanças (teste), 14h11 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,63% | | Banco Central, referência 10/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Relator propõe reduzir para 10,5% alíquota do novo imposto sobre consumo do governo; comissão do Senado deve votar nesta quarta
+Deram: G1, Valor, CNN Brasil, Metrópoles, InfoMoney (5 veículos)
+Resumo: O senador Eduardo Braga (MDB-AM), relator da alíquota de referência da Contribuição sobre Bens e Serviços (CBS) na Comissão de Assuntos Econômicos (CAE) do Senado Federal, informou nesta quarta-feira (9) que vai propor que a alíquota do futuro imposto sobre consumo do governo federal seja de 10,5% em 2027. Isso representa uma queda de 0,8 ponto percentual em relação ao proposto pelo Tribunal de Contas da União (TCU), que indicou uma alíquota maior, de 11,3%, para a CBS do governo federal no ano que vem. 🔎 A CBS substituirá o PIS, a Contribuição para Financiamento da Seguridade Social (Cofins)...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/09/relator-propoe-reduzir-para-105percent-aliquota-do-novo-imposto-sobre-consumo-do-governo-comissao-do-senado-deve-votar-nesta-quarta.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/09/relator-diz-que-aliquota-da-cbs-sera-de-105percent-apos-acordo-com-a-fazenda.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/comissao-do-senado-aprova-aliquota-de-105-para-cbs-em-2027/ | Metrópoles: https://www.metropoles.com/brasil/comissao-do-senado-aprova-prisao-para-quem-fizer-preenchimento-com-pmma
+
+--- Texto da reportagem (G1) ---
+Por Gioconda Brasil , Alexandro Martello , Caetano Tonet , TV Globo e g1 — Brasília
+
+O senador Eduardo Braga propôs alíquota de 10,5% para o novo imposto federal a partir de 2027. A proposta será votada na Comissão de Assuntos Econômicos do Senado nesta quarta-feira (9).
+
+Para reduzir o imposto, o senador alterou a proposta do Tribunal de Contas da União, que indicou uma alíquota maior, de 11,3%, para a CBS do governo federal.
+
+A proposta do senador deverá ser votada na comissão do Senado Federal nesta quarta. Para ter validade a partir do próximo ano, a proposta tem de passar, ainda, pelo plenário da Casa.
+
+O senador Eduardo Braga (MDB-AM), relator da alíquota de referência da Contribuição sobre Bens e Serviços (CBS) na Comissão de Assuntos Econômicos (CAE) do Senado Federal, informou nesta quarta-feira (9) que vai propor que a alíquota do futuro imposto sobre consumo do governo federal seja de 10,5% em 2027.
+
+Isso representa uma queda de 0,8 ponto percentual em relação ao proposto pelo Tribunal de Contas da União (TCU), que indicou uma alíquota maior, de 11,3% , para a CBS do governo federal no ano que vem.
+
+🔎 A CBS substituirá o PIS, a Contribuição para Financiamento da Seguridade Social (Cofins) e, também, uma parte do Imposto Sobre Produtos Industrializados (IPI). 🔎 PIS e Cofins serão extintos em 2026, enquanto o IPI permanecerá somente para itens produzidos na Zona Franca de Manaus (ZFM) — mas com tributação efetiva somente no resto do país.
+
+A proposta do senador deverá ser votada na comissão do Senado Federal nesta quarta-feira. Para ter validade a partir do próximo ano, a proposta tem de passar, ainda, pelo crivo do plenário daquela Casa. Segundo ele, a proposta foi fechada em acordo com o governo federal.
+
+"Acabamos de fechar uma reunião técnica com o Ministério da Fazenda, com a Receita Federal e concluímos o nosso relatório com o acordo de todos os técnicos, tanto da consultoria do Senado quanto do Ministério da Fazenda, portanto, a alíquota está definida em 10,5% do CBS, com uma redução de 0,8 ponto percentual em relação ao que havia sido sugerido pela pelo Tribunal de Contas da União", disse Eduardo Braga à TV Globo.
+
+O relator do projeto de ajuste fiscal, o senador Eduardo Braga (MDB-AM), faz a apresentação do texto da proposta — Foto: Carlos Moura/Agência Senado
+
+O senador disse ainda ter "absoluta convicção" de que este patamar de 10,5% será "gradativamente reduzido" com as novas implementações tecnológicas que acontecerão, como o chamado "split payment" (mecanismo que recolhe o imposto no ato do pagamento) e outras ações que a Receita Federal vai promover no âmbito da reforma tributária.
+
+▶️ Para calcular o valor da CBS, Braga e os técnicos envolvidos estimaram quanto seria arrecadado com os impostos que estão sendo extintos no fim de 2026 (PIS, Cofins e grande parte do IPI).
+
+Isso porque uma das premissas da reforma sobre o consumo, é manter o atual patamar da carga tributária. O governo informou, na proposta de orçamento de 2027, que espera arrecadar R$ 636 bilhões com a CBS no ano que vem. A proposta do relator também engloba um "redutor" de 39,6% na alíquota de referência da CBS e alíquotas reduzidas para alguns produtos e serviços nas compras públicas.
+
+Para reduzir a alíquota da CBS de 11,3% para 10,5%, Eduardo Braga promoveu duas mudanças nas premissas utilizadas pelo Tribunal de Contas da União (TCU):
+
+ampliou a estimativa de redução da sonegação e de outras irregularidades tributárias com a implementação da reforma (o chamado hiato de conformidade); alterou os anos utilizados como referência para calcular a arrecadação do novo imposto.
+
+O TCU estimava que 15,9% da arrecadação potencial da CBS deixaria de ser recolhida em 2027 em razão de fatores como sonegação, inadimplência e utilização indevida de créditos tributários. Braga reduziu essa estimativa para 12,5%.
+
+Na prática, quanto maior for a eficiência do governo na arrecadação do imposto, menor será a alíquota necessária para manter o atual patamar da carga tributária.
+
+Entre os fatores considerados para reduzir a sonegação, está o chamado "split payment" — mecanismo que segrega de imediato o valor do imposto nas operações entre empresas . Ele será implementado de forma opcional e gradativa em 2027 e será obrigatório a partir de 2028.
+
+🔎 Em 2024, o governo estimou que a alíquota da CBS seria de 8,8%. Entretanto, nos meses seguintes foram feitas novas exceções à cobrança do imposto cheio que elevaram a alíquota.
+
+🔎 A área econômica não fez nova projeção, mas cálculo da consultoria Roit apontou para uma alíquota de 9,43% em 2027.
+
+🔎 Estimativas divulgadas em julho pelo Comitê Gestor do IBS, dos estados, apontam que a CBS teria uma taxa de cerca de 9,2% no próximo ano.
+
+🔎Em outubro, o TCU estimou que a alíquota necessária para manter a arrecadação dos impostos federais sobre o consumo seria de 11,3%.
+
+Além da CBS do governo federal, a reforma tributária também contempla a cobrança do IBS estadual e municipal, que terá uma alíquota marginal, de 0,1% em 2027 e em 2028.
+
+A partir de 2029, os estados e municípios começam a aumentar, gradualmente, a cobrança do IBS, até 2032. A cobrança integral começa em 2033.
+
+Assim que a alíquota cheia estiver sendo cobrada, estimativas apontam que o imposto sobre o consumo do governo federal, estados e municípios, poderia ser maior do que 30% em 2033 — o primeiro ano com tributação cheia — uma das maiores alíquotas do mundo.
+
+▶️Este cálculo, que considerou uma CBS de 11,3%, mostrava que a tributação sobre o consumo do Brasil ficaria acima do registrado nos países ricos.
+
+▶️ Com a possível queda da alíquota para 10,5%, o valor total também recuaria, mas, ainda assim, o imposto brasileiro continuaria elevado.
+
+--- Texto da reportagem (Valor) ---
+O relator da fixação da alíquota da Contribuição sobre Bens e Serviços ( CBS ), senador Eduardo Braga (MDB-AM), propõe reduzir o percentual para 10,5% após acordo com a equipe econômica do governo de Luiz Inácio Lula da Silva. Antes, a Fazenda apoiava manter a alíquota de 11,3% estabelecida pelo Tribunal de Contas da União ( TCU ). O parecer do senador deve ser votado na Comissão de Assuntos Econômicos nesta quarta-feira (9).
+
+Segundo o parecer protocolado pelo relator, a proposta da alíquota de 10,5% foi feita a partir da diminuição do hiato de conformidade (montante que a União deixa de arrecadar por conta de sonegação e inadimplência) e do redutor de compras governamentais .
+
+Braga propõe reduzir de 15,9% para 12,5% o hiato de conformidade. Ele chegou a esse percentual a partir do entendimento de um estudo do Fundo Monetário Internacional ( FMI ). Para o senador, o cálculo do Tribunal de Contas da União ( TCU ) não considera integralmente os mecanismos introduzidos pela reforma tributária que deverão ampliar a arrecadação de tributos.
+
+"De acordo com essa publicação do FMI, é necessário um hiato de conformidade de 12,5%, associado à alíquota de 28% para IBS e CBS, a fim de assegurar a neutralidade de arrecadação. Esse percentual, 12,5%, também é a média entre o cenário conservador e factível do hiato de conformidade apurado pela Secretaria Extraordinária da Reforma Tributária (Sert) para o fim da transição da reforma tributária, ou seja, entre 10% e 15%. Por isso, propomos aplicar 12,5% como hiato de conformidade da CBS em 2027 para fins de cálculo da alíquota de referência", explica o parecer.
+
+O relator também diminuiu o percentual do redutor para compras governamentais de 44,2% para 39,6%. Este é um mecanismo criado pela reforma tributária para diminuir as alíquotas da CBS e do IBS incidentes sobre as aquisições de bens e serviços pelo poder público.
+
+O senador ainda sugere a retirada do ano de 2023 da base de cálculo das estimativas de receitas dos novos tributos. "A utilização do ano-base de 2023 parece não representar uma escolha neutra do ponto de vista da manutenção da carga tributária. Se é impossível adotar os anos-base de 2024 e 2025, as evidências aqui apresentadas aconselham optar somente pelo ano-base de 2024", argumenta.
+
+Com essas alterações, Braga diminui a alíquota da CBS em relação ao percentual proposto pelo TCU sem alterar a meta de arrecadação da União com tal tributo. O senador também é o relator do Projeto de Lei Orçamentária Anual ( PLOA ) de 2027. Se diminuísse essa expectativa de receita com a CBS, o senador teria que fazer ajustes na peça orçamentária que relata.
+
+A Comissão de Assuntos Econômicos deve deliberar o tema ainda nesta quarta-feira. A expectativa dos senadores é que, após a aprovação pelo colegiado, o texto seja votado pelo plenário do Senado no mesmo dia.
+
+Há 47 fundos e instituições interessados na aquisição dos ativos, diz executivo
+
+Casa de shows Vibra São Paulo, na zona sul da capital paulista, será rebatizado como Zurich Hall
+
+Galeria de inspirações, criação de estilos e edição interativa estão entre as principais novidades da atualização do modelo
+
+Sob comando de Daniela Cachich, a divisão de não alcoólicos tem mais de 20 lançamentos em avaliação e vê espaço para crescer com a incorporação de nutrientes aos refrigerantes
+
+Pelo texto aprovado, o candidato deverá estar filiado ao partido pelo menos um ano antes da eleição, o dobro do prazo atualmente exigido pela legislação
+
+Em Maués (AM), município responsável por 80% da matéria-prima utilizada no Guaraná Antartica, a colheita deve cair pelo menos 30% neste ano. Maués chegou a ficar três meses sem chuvas e está em situação de emergência em razão da estiagem desde setembro
+
+Sistemas como esse instalado pelas companhias permitem que operadoras marítimas monitorem e gerenciem diferentes zonas do reservatório
+
+Casa discute algumas propostas sobre o tema, que devem ser votadas em sessão ainda hoje
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: AGU quer R$ 30 milhões de influenciadores que divulgaram bets
+Deram: Agência Brasil, Folha, JOTA (3 veículos)
+Resumo: A Advocacia-Geral da União (AGU) ingressou com uma ação civil pública com pedido de indenização de quase R$ 30 milhões contra dez influenciadores digitais que faziam propagandas de sites de aposta por quota fixa, conhecidas como bets . O órgão se baseou na medida provisória assinada em setembro pelo presidente Luiz Inácio Lula da Silva, que proibiu as bets em todo território nacional e classificou como abusiva qualquer publicidade relacionada às apostas online . Notícias relacionadas: Fim das bets tem apoio de 67% dos brasileiros, aponta pesquisa. Após proibição das bets, 97% dos apostadores...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/agu-quer-r-30-milhoes-de-influenciadores-que-divulgaram-bets | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/governo-cobra-r-30-mi-de-dez-influenciadores-por-propaganda-de-bets-apos-proibicao.shtml | JOTA: https://www.jota.info/justica/agu-cobra-r-295-milhoes-de-dez-influenciadores-por-divulgarem-bets
+
+--- Texto da reportagem (Agência Brasil) ---
+A Advocacia-Geral da União (AGU) ingressou com uma ação civil pública com pedido de indenização de quase R$ 30 milhões contra dez influenciadores digitais que faziam propagandas de sites de aposta por quota fixa, conhecidas como bets .
+
+O órgão se baseou na medida provisória assinada em setembro pelo presidente Luiz Inácio Lula da Silva, que proibiu as bets em todo território nacional e classificou como abusiva qualquer publicidade relacionada às apostas online .
+
+Nos posts colhidos pela AGU, todos publicados após a proibição, perfis com centenas de milhares e até milhões de seguidores divulgaram sites ilegais de apostas, a maior parte no formato de cassino online .
+
+Para o governo, os atos causaram danos morais coletivos, ensejando o pagamento de indenização. Isso porque, com base em estudos científicos e dados do Ministério da Saúde, o transtorno do jogo pode ser considerado um amplo problema de saúde pública, argumentou a AGU.
+
+De acordo com os dados oficiais, os atendimentos no Sistema Único de Saúde (SUS) relacionados a jogo patológico cresceram 140% de 2018 a 2025, e pessoas viciadas apresentam risco de suicídio 15 vezes maior do que a população em geral.
+
+“Enquanto o lucro decorrente da publicidade de atividade ilícita é apropriado privadamente pelos réus, o custo do tratamento psiquiátrico, das internações, dos atendimentos de urgência e dos programas de reabilitação recai sobre o SUS, financiado e suportado por toda a sociedade — inclusive por quem nunca apostou”, diz a ação.
+
+Para calcular o valor da indenização pedida contra cada influenciador, a AGU utilizou o critério de R$ 1,00 para cada seguidor do perfil envolvido. Em casos de gravidade maior, o valor foi acrescido em 50%.
+
+Os casos mais graves são os que insistiram em fazer a propaganda em perfis secundários, mesmo após a derrubada de perfis principais, ou influenciadores que se valeram de apelos ao público infantojuvenil, com a utilização de ilustrações da Turma da Mônica, por exemplo.
+
+Também tiveram o valor de indenização majorado aqueles que tiveram grande número de denúncias, ou que tentaram esconder as propagandas com o uso de emojis em substituição a textos. Individualmente, as indenizações pedidas variam entre R$ 127 mil e R$ 12 milhões.
+
+Além dos pedidos de indenização, a AGU demandou à Justiça que determine multa de R$ 50 mil caso os envolvidos reincidam nas postagens, mesmo que utilizem outras contas.
+
+A maior parte das publicações ilegais foram compiladas a partir de denúncias à Secretaria Nacional do Consumidor (Senacon) e na plataforma Fala.Br .
+
+A Agência Brasil busca contato com a defesa dos citados e deixa o espaço aberto para posicionamento.
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Brasília A AGU (Advocacia-Geral da União) quer que dez influenciadores paguem um total de R$ 29,5 milhões em indenizações por propaganda ilegal de bets .
+
+O órgão entrou com uma ação civil pública nesta quarta-feira (4) contra o grupo, que soma 26 milhões de seguidores nas redes sociais, com base na medida provisória que proíbe as bets no país e qualquer tipo de propaganda ou divulgação delas.
+
+As cobranças variam entre R$ 127 mil e R$ 12 milhões, individualmente. Os valores, caso a AGU vença a ação, serão destinados ao Fundo de Defesa de Direitos Difusos.
+
+Para calcular o valor, a AGU descreve que usou como referência R$ 1 por seguidor do perfil. Depois, acrescentou 50% ao montante em casos de agravantes como "persistência na conduta ilegal após fiscalização [uso de contas reserva após bloqueio, reiteração de postagens ou ocultação de textos com emojis para burlar a moderação] ou mediante apelo direto ao público infantojuvenil".
+
+As casas de aposta foram liberadas no Brasil no final de 2018, sob governo de Michel Temer (MDB). A gestão de Jair Bolsonaro (PL), porém, jamais regulamentou o setor, o que fez com que a atividade explodisse no país em um vácuo legal, sem fiscalização e recolhimento de imposto.
+
+A partir de 2023, o governo de Luiz Inácio Lula da Silva (PT) deu início a uma nova lei para o setor, com previsão de arrecadação. Durante a tramitação no Congresso Nacional, foram liberadas, além das apostas esportivas, também os jogos online, o que inclui o tigrinho e os cassinos virtuais, por exemplo.
+
+Estudos apontam que a atividade tem relação com o endividamento das famílias brasileiras , que vive alta nos últimos anos, e está associada a problemas de saúde, como o vício.
+
+Em 2026, às vésperas do primeiro turno das eleições, o governo petista decidiu vetar totalmente as bets no Brasil . A medida desagradou, por exemplo, setores do esporte, que perderam receitas bilionárias.
+
+Como revelou a Folha , o então adversário de Lula, Flávio Bolsonaro (PT), conversou com o presidente do Flamengo, logo após a proibição, sobre uma possível solução ao impasse, caso o senador fosse eleito.
+
+A medida provisória que proibiu as bets tem validade até o início de 2027. Caso não seja votada pelo Congresso, ela deixa de valer e as empresas voltam a ser autorizadas a operar. Paralelamente, o STF (Supremo Tribunal Federal) também analisa a validade ou não da proibição.
+
+Quatro dos perfis alvo da ação da AGU foram enquadrados no adicional de gravidade por persistirem na conduta ilegal. O órgão também pede que seja permitida a cobrança de R$ 50 mil de cada perfil que volte a cometer a infração.
+
+Os atendimentos no SUS (Sistema Único de Saúde) relacionados a jogo patológico aumentaram 140% de 2018 a 2025, e o vício também aumenta em 15 vezes o risco de uma pessoa tentar cometer suicídio, de acordo com dados do governo federal.
+
+O custo anual das bets para a saúde pública, ainda de acordo com o Executivo, é de R$ 30 bilhões.
+
+"Enquanto o lucro decorrente da publicidade de atividade ilícita é apropriado privadamente pelos réus, o custo do tratamento psiquiátrico, das internações, dos atendimentos de urgência e dos programas de reabilitação recai sobre o SUS, financiado e suportado por toda a sociedade —inclusive por quem nunca apostou", diz a AGU.
+
+"Uma condenação meramente simbólica seria desproporcional à repercussão coletiva da ofensa e permitiria que seu valor fosse absorvido como custo ordinário da divulgação ilícita, comprometendo a função preventiva da reparação", completa o órgão.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Total de pessoas físicas negativadas representa 45,13% da população adulta
+
+Confederação estima que queda neste ano será de 2,6% na comparação com 2025
+
+Empresa de dutos adquirida por R$ 620 milhões tem prejuízo acumulado de R$ 2 bi e dívida elevada
+
+Montadora pretende atrair 7.500 funcionários com programa até fim de fevereiro de 2027
+
+Entidades brasileiras criticam restrição da União Europeia à carne de frango do país
+
+O C-Level é o canal de notícias de negócios, finanças, infraestrutura, agronegócios, inteligência artificial e economia sustentável da Folha de S.Paulo .
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Senado aprova projeto que acaba com prescrição para crimes de estupro
+Deram: CNN Brasil, G1, Metrópoles (3 veículos)
+Resumo: Texto também inclui crimes de estupro de vulnerável e feminicídio ao modificar o Código Penal; matéria segue para análise da Câmara dos Deputados
+Links: CNN Brasil: https://www.cnnbrasil.com.br/politica/projeto-que-acaba-com-prescricao-para-crime-de-estupro-avanca-no-senado/ | G1: https://g1.globo.com/politica/noticia/2026/12/09/senado-aprova-projeto-que-acaba-com-prazo-para-punir-crimes-de-estupro-e-feminicidio.ghtml | Metrópoles: https://www.metropoles.com/brasil/ccj-do-senado-aprova-fim-de-prazo-para-punir-estupro-e-feminicidio
+
+--- Texto da reportagem (CNN Brasil) ---
+A CCJ (Comissão de Constituição e Justiça) do Senado Federal aprovou nesta quarta-feira (9) um projeto de lei que torna imprescritível o crime de estupro , ou seja, que não perde a validade jurídica com o passar do tempo.
+
+A proposta foi aprovada em caráter terminativo pela comissão, portanto, não necessita de análise do plenário . De autoria da senadora Leila Barros (PDT-DF), o projeto segue para análise da Câmara dos Deputados.
+
+O projeto também aborda os crimes de estupro de vulnerável e feminicídio , conforme mudança do relator. Contarato argumenta que é "fundamental e urgente, para assegurar que a passagem dos anos não permita que assassinos de mulheres permaneçam impunes".
+
+O texto altera o Código Penal para incluir os crimes de estupro e feminicídio no rol de demais infrações, como racismo . Atualmente, todos esses crimes são considerados também inafiançáveis, ou seja, sem possibilidade de pagamento da fiança.
+
+Segundo dados do MJSP (Ministério da Justiça e Segurança Pública), o Brasil registrou ao menos 10.248 ocorrências de estupro de janeiro a junho de 2026, uma média de 57 mulheres por dia.
+
+O número que equivale a uma taxa de 9,57 casos a cada 100 mil habitantes e é cerca de 0,71% maior quando comparado ao mesmo período de 2025, quando o país registrou 10.176 ocorrências.
+
+--- Texto da reportagem (G1) ---
+A Comissão de Constituição e Justiça (CCJ) do Senado aprovou, nesta quarta-feira (9), um projeto de lei que torna os crimes de estupro, estupro de vulnerável e feminicídio imprescritíveis.
+
+Na prática, a medida permite que os autores desses crimes sejam responsabilizados criminalmente a qualquer tempo, mesmo que tenham se passado muitos anos desde a violência.
+
+🔎Prescrição é o prazo que o Estado tem para punir uma pessoa por um crime. Quando esse período termina, o poder público perde o direito de responsabilizar criminalmente o autor. Atualmente, os crimes de estupro e feminicídio estão sujeitos a prazos de prescrição, que variam de acordo com a legislação e as circunstâncias de cada caso.
+
+Com a mudança, o tempo transcorrido desde o crime deixaria de ser um impedimento para a responsabilização dos autores.
+
+O projeto foi aprovado em caráter terminativo pela CCJ. Isso significa que, caso não haja recurso para votação no plenário do Senado, o texto segue diretamente para a Câmara dos Deputados .
+
+Se também for aprovado pelos deputados, o projeto será encaminhado para sanção presidencial.
+
+O texto altera o Código Penal para tornar imprescritíveis os crimes de estupro e estupro de vulnerável. A proposta foi apresentada em julho de 2024 e tem a assinatura de 15 senadoras de diferentes partidos. A primeira signatária é a senadora Leila Barros (DF).
+
+O relator, senador Fabiano Contarato (PT-ES), apresentou parecer favorável ao projeto e duas emendas que ampliam o alcance da proposta para incluir também o feminicídio.
+
+Durante a discussão, Contarato defendeu que a passagem do tempo não deve impedir a responsabilização dos autores de crimes de violência sexual e assassinatos de mulheres.
+
+Segundo o senador, tornar o feminicídio imprescritível é uma medida necessária para evitar que pessoas que mataram mulheres permaneçam impunes apenas porque o prazo para punição terminou.
+
+“Tornar o crime de feminicídio imprescritível torna-se uma medida fundamental e urgente para assegurar que a passagem dos anos não permita que assassinos de mulheres permaneçam impunes”, afirmou o relator.
+
+Na justificativa do projeto, as senadoras argumentam que vítimas de violência sexual frequentemente levam anos para denunciar os agressores.
+
+Entre os motivos estão o medo de represálias, a dependência financeira, o constrangimento e a própria situação de violência doméstica em que muitas vítimas estão inseridas.
+
+Para as parlamentares, a possibilidade de denunciar os crimes mesmo depois de muitos anos é uma forma de garantir que as vítimas possam buscar justiça, independentemente do tempo necessário para relatar a violência.
+
+Sessão do Senado nesta terça-feira (8) — Foto: Carlos Moura/Agência Senado
+
+A discussão sobre tornar o estupro um crime imprescritível não é nova no Congresso Nacional.
+
+Em 2017, o Senado aprovou, por 61 votos a 0, uma proposta de emenda à Constituição (PEC) que previa a mudança. Na ocasião, o texto foi encaminhado à Câmara dos Deputados.
+
+Atualmente, a Constituição Federal considera imprescritíveis apenas os crimes de racismo e a ação de grupos armados contra a ordem constitucional e o Estado Democrático de Direito.
+
+Desta vez, a mudança é proposta por meio de um projeto de lei que altera diretamente o Código Penal.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+André pede rescisão de contrato com o Corinthians em meio à negociação com o Napoli
+
+Quantos nascimentos, mortes, casamentos e divórcios houve na sua cidade?
+
+A violência que atravessa gerações de famílias de bicheiros; INFOGRÁFICO
+
+=== NOTÍCIA 4 · editoria sugerida: Economia e Mercados ===
+Título: Dólar opera em queda, à espera de decisões de juros no Brasil e nos EUA; Ibovespa sobe
+Deram: G1, Folha, CNN Brasil, Valor (4 veículos)
+Resumo: Entenda o que faz o preço do dólar subir ou cair %a 9, referente que mede a abertura de vagas no mercado de trabalho do país. Outro indicador importante é o ISM industrial de novembro. Os dois dados podem trazer novos sinais sobre a força da economia americana e ajudar os investidores a calibrar suas apostas para os juros no país. O dólar opera em queda nesta quarta-feira (9), com recuo de 0,57% perto das 14h10, cotado a R$ 5,6915. Já o Ibovespa, principal índice da bolsa brasileira, tinha alta de 1% no mesmo horário, aos 169.399 pontos. A Superquarta, como é conhecido o dia em que os bancos...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/09/dolar-ibovespa.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-queda-a-espera-de-decisoes-de-juros-no-brasil-e-nos-eua.shtml | CNN Brasil: https://www.cnnbrasil.com.br/economia/money/mercado/juros-futuros-9-dezembro-2026/ | Valor: https://valor.globo.com/financas/ao-vivo/2023/06/16/dolar-avanca-e-ibovespa-recua-em-dia-de-correcao-siga-os-mercados.ghtml
+
+--- Texto da reportagem (G1) ---
+O dólar opera em queda nesta quarta-feira (9), com recuo de 0,57% perto das 14h10, cotado a R$ 5,6915 . Já o Ibovespa , principal índice da bolsa brasileira, tinha alta de 1% no mesmo horário, aos 169.399 pontos .
+
+A Superquarta, como é conhecido o dia em que os bancos centrais do Brasil e dos Estados Unidos definem suas taxas básicas de juros, fica no centro das atenções. Investidores também seguem de olho no fiscal brasileiro, em meio a dúvidas sobre o pacote de medidas recentemente aprovado pelo governo.
+
+▶️ Com juros no radar, a expectativa é que o Comitê de Política Monetária (Copom) mantenha a Selic inalterada , em meio a um quadro de incertezas sobre as contas públicas, desaceleração da atividade econômica e pressões sobre a inflação.
+
+🔍 Se confirmada a projeção, a taxa terminará o atual mandato do presidente Lula (PT) no mesmo patamar de 2023, a 13,75% ao ano. Em termos reais, essa é a taxa mais elevada do mundo . A decisão do Banco Central (BC) deve ser divulgada após o fechamento dos mercados.
+
+▶️ Já nos EUA, a previsão é de uma nova alta de juros . Segundo estimativas do mercado financeiro, o Federal Reserve ( Fed , o banco central americano) deve subir as taxas em 0,25 ponto percentual (p.p.), em uma tentativa de conter o avanço dos preços no país. A decisão sai durante a tarde.
+
+▶️ O quadro fiscal brasileiro também segue no radar. A segunda etapa do pacote de ajuste fiscal, aprovada recentemente, prevê mecanismos para conter o avanço da dívida pública e mudanças permanentes nas receitas e despesas. O governo estima um impacto positivo de R$ 100 bilhões em 2027, mas a eficácia das medidas ainda gera dúvidas no mercado.
+
+Acumulado da semana: +0,27%; Acumulado do mês: +2,80%; Acumulado do ano: +4,29%.
+
+Acumulado da semana: -1,50; Acumulado do mês: -5,96%; Acumulado do ano: +4,10%.
+
+As decisões de juros do Copom e do Fed são o principal destaque desta quarta-feira.
+
+Por aqui, a expectativa do mercado financeiro é que o BC mantenha a Selic, taxa básica de juros do país, inalterada em 13,75% ao ano , em meio à desaceleração da economia e à maior depreciação cambial, além da alta nas expectativas da inflação.
+
+Na avaliação da XP, o cenário para a inflação apresentou uma leve melhora desde a última reunião do Copom, com sinais de desaceleração da economia e do mercado de trabalho. Ainda assim, a inflação esperada para os próximos anos continua acima da meta do Banco Central.
+
+Por isso, a instituição acredita que o Copom deve adotar uma postura de cautela, sem antecipar quando poderá voltar a cortar os juros.
+
+"Acreditamos que o Copom adotará uma abordagem de 'esperar para ver', promovendo apenas ajustes marginais no comunicado pós-decisão, sem sinalização sobre próximos passos", afirmou a XP em relatório.
+
+Segundo analistas, os cortes de juros por parte do Copom só devem ser retomados em 2027.
+
+"O retorno dos cortes deve ocorrer somente ao longo de 2027, com a dissipação de grande parte dos choques de oferta ao longo do próximo ano, somada à continuidade da perda de tração econômica e ao avanço na pauta de ajuste fiscal, condição necessária para o corte de juros", disse o banco Deycoval em documento.
+
+Nos EUA, os níveis ainda altos da inflação e a resiliência da atividade econômica do país devem pressionar o Fed a trazer um novo aumento de juros, de 0,25 ponto percentual.
+
+As atenções dos investidores, no entanto, estarão nas falas do presidente da instituição, Kevin Warsh, que deve trazer mais detalhes sobre o quanto as autoridades ainda esperam elevar os custos de empréstimos em 2027 para conter os preços.
+
+A alta das taxas, no entanto, vem em meio a pressões do presidente americano, Donald Trump , para que o Fed reduza as taxas de juros.
+
+Na segunda-feira, o republicano afirmou que reagirá "com descontentamento" se a instituição elevar sa taxas nesta quarta-feira.
+
+O governo anunciou na segunda-feira (7) um conjunto de medidas para tentar reequilibrar as contas públicas , que vêm registrando déficits sucessivos nos últimos anos.
+
+As propostas incluem limites ao crescimento dos gastos , corte de emendas parlamentares e aumento de tributos para elevar a arrecadação.
+
+➡️O total de medidas de contenção de despesas foi estimado em R$ 78,4 bilhões . Há, ainda, pelo lado de aumento da impostos , outros R$ 22 bilhões em incremento de arrecadação. Deste modo, as medidas do pacote englobam um valor total de R$ 100,4 bilhões em 2027.
+
+➡️ Entre 2027 e 2030, o governo estima um impacto de R$ 391 bilhões com o novo pacote fiscal, sendo R$ 297,8 bilhões em medidas de contenção de despesas e R$ 93,1 bilhões em aumento de arrecadação . Os valores são projeções e dependem da aprovação das propostas pelo Congresso.
+
+O governo também apresentou uma proposta para proibir novas vinculações orçamentárias, ou seja, regras que "carimbam" receitas para determinadas áreas.
+
+Em Wall Street , os principais índices americanos operavam em queda nesta quarta-feira, conforme investidores adotavam uma postura mais cautelosa antes da decisão do Fed.
+
+Perto das 14h15, o Dow Jones caía 0,24%, enquanto o S&P 500 recuava 0,02% e o Nasdaq Composite perdia 0,20%.
+
+Na Europa , por sua vez, o dia foi de alta, com investidores também aguardando as decisões de juros dos EUA. O DAX , da Alemanha, subiu 0,84%, enquanto o CAC-40 , da França, avançou 0,79% e o FTSE 100 teve ganhos de 0,24%.
+
+Na Ásia , houve queda generalizada nas bolsas da região, conforme se dissipavam as expectativas de novos estímulos econômicos para o setor imobiliário.
+
+Isso porque mesmo após terem se comprometido a trazer medidas para conter a desaceleração do setor, as principais autoridades locais ainda não trouxeram nenhuma proposta de apoio significativa.
+
+O SSEC , índice de Xangai, caiu 0,12%, enquanto o CSI 300 , que reúne as empresas negociadas nas bolsas de Xangai e Shenzhen, recuou 0,45%. Em Hong Kong, o Hang Seng perdeu 0,49%. No Japão, o Nikkei teve queda de 1,10%, enquanto o Kospi , da Coreia do Sul, desvalorizou 1,27%.
+
+--- Texto da reportagem (Folha) ---
+Integrou o 68º Programa de Treinamento em Jornalismo Diário da Folha. Formado em Jornalismo pela Unesp (Universidade Estadual Paulista) \r\n", "image": "https://f.i.uol.com.br/fotografia/2025/03/10/174165252167cf82292fa39_1741652521_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/matheus-dos-santos.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884044259386267", "articlePublishTime": "2026-12-09T09:51:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-09T13:53:00Z", "author": "Matheus dos Santos", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O dólar recua nesta quarta-feira (9), em dia marcado pelas decisões de juros no Brasil e nos Estados Unidos . O pregão também acompanha a possível votação, no Congresso, do pacote fiscal do governo para ajustar as contas públicas.
+
+Por volta das 13h30, a moeda americana caía 0,64%, a R$ 5,687. No exterior, a divisa também recuava, com o índice DXY (que mede o desempenho do dólar ante seis outras moedas fortes) em baixa de 0,07%.
+
+Os juros futuros, que indicam as expectativas do mercado para a trajetória da Selic , recuavam, revertendo parte da alta registrada na véspera. O movimento tende a aliviar as condições de financiamento das empresas e dos consumidores e a reduzir a atratividade de novas aplicações de renda fixa em relação às ações, o que beneficia a Bolsa.
+
+No vencimento de janeiro de 2029, a taxa do contrato de DI (Depósitos Interfinanceiros) caía 0,16 ponto percentual, para 13,80%. Já a de janeiro de 2035 recuava 0,20 ponto percentual, para 14,34%. No mesmo horário, o Ibovespa avançava 0,96%, aos 169.350 pontos.
+
+Analistas atribuem o movimento do mercado a um ajuste de posições após seis pregões consecutivos de queda da Bolsa. O dólar, por sua vez, permanece pressionado em patamar acima de R$ 5,40 há mais de 40 pregões.
+
+"Há uma combinação de fatores: uma questão técnica, relacionada ao ajuste de posições, e uma melhora na percepção sobre o cenário fiscal, mas ainda com algumas preocupações em relação à Bolsa no exterior e às decisões do Fed", afirma um analista.
+
+O ajuste ocorre quando investidores recompõem posições após quedas recentes, favorecendo a Bolsa e pressionando o dólar.
+
+O pregão tem foco sobre as decisões de juros no Brasil e EUA. O Copom (Comitê de Política Monetária) do Banco Central e o Fed (Federal Reserve, banco central americano) definem nesta quarta-feira (9) os rumos da política monetária dos dois países.
+
+A manutenção dos juros brasileiros em 13,75% é uma unanimidade entre os 33 analistas consultados pela Bloomberg. Nos Estados Unidos, a expectativa é de elevação da taxa da faixa de 3,75% a 4% para o intervalo entre 4% e 4,25%..
+
+A decisão do Fed será anunciada às 16h, ainda durante o pregão brasileiro. Já o Copom divulga sua decisão às 18h30, após o fechamento do mercado.
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: Brasil tem 535 data centers em operação, revela estudo inédito
+Deram: G1, Folha, Valor (3 veículos)
+Resumo: Data center da Meta em Indiana, nos Estados Unidos Divulgação/Meta O Brasil tem ao menos 535 data centers espalhados por 128 cidades, segundo estudo publicado nesta quarta-feira (9) pelo Centro Regional de Estudos para o Desenvolvimento da Sociedade da Informação (Cetic.br). Do total, 89 (ou 16%) são considerados instalações de grande porte porque adotam um modelo de mercado livre de energia, que costuma ser usado por instalações com consumo elétrico elevado e contínuo. 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 Esta é a primeira edição de um mapeamento da entidade sobre os data...
+Links: G1: https://g1.globo.com/tecnologia/noticia/2026/12/09/brasil-data-centers.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/estudo-inedito-mostra-535-data-centers-ativos-no-brasil-291-estavam-fora-do-mapa.shtml | Valor: https://valor.globo.com/inovacao/noticia/2026/12/09/brasil-tem-535-data-centers-em-operacao-distribuidos-por-128-municipios.ghtml
+
+--- Texto da reportagem (G1) ---
+Data center da Meta em Indiana, nos Estados Unidos — Foto: Divulgação/Meta
+
+O Brasil tem ao menos 535 data centers espalhados por 128 cidades, segundo estudo publicado nesta quarta-feira (9) pelo Centro Regional de Estudos para o Desenvolvimento da Sociedade da Informação (Cetic.br).
+
+Do total, 89 (ou 16%) são considerados instalações de grande porte porque adotam um modelo de mercado livre de energia , que costuma ser usado por instalações com consumo elétrico elevado e contínuo.
+
+Esta é a primeira edição de um mapeamento da entidade sobre os data centers em operação no país. Ela apresenta ainda dados de distribuição geográfica, consumo de energia e força de trabalho nessas instalações.
+
+❓ Um data center ("centro de dados", em inglês) é um local que armazena e processa informações . Ele pode ser usado para guardar arquivos armazenados na "nuvem", manter serviços online e treinar modelos de inteligência artificial, por exemplo.
+
+O levantamento aponta uma concentração nas regiões Sudeste e Sul, que têm 71% dos data centers do país, contra 17% do Nordeste . Entre os empreendimentos de grande porte, 83% estão no Sudeste, em especial nas cidades de São Paulo, Campinas e Rio de Janeiro.
+
+Ainda segundo o estudo, fatores como conectividade e oferta de energia contribuem para a instalação de data centers: 91% das unidades mapeadas estão nos municípios com maior densidade de fibra óptica, e 79% em localidades com melhor continuidade de fornecimento elétrico.
+
+A pesquisa também identificou maior presença de data centers em regiões com acesso facilitado à água – empreendimentos voltados à IA usam chips que geram calor e dependem de resfriamento líquido, que pode ser feito com água.
+
+Por outro lado, o levantamento não observou forte associação entre data centers e regiões com clima mais ameno, que costuma ser apontado como favorável à refrigeração de equipamentos.
+
+Para Graziela Castello, coordenadora de estudos setoriais no Cetic.br, o levantamento ajuda a identificar questões específicas sobre os data centers no Brasil, em vez de apenas importar problemas debatidos em outros países.
+
+"Os data centers são infraestruturas e nós temos que entender onde e como elas estão funcionando. E todo desenvolvimento depende de uma integração da agenda econômica com uma agenda social, territorial e ambiental. Essas coisas têm que caminhar juntas", afirmou.
+
+"Qualquer coisa mal planejada pode ter consequências e impactos importantes para a população no entorno. Por outro lado, a presença no território nos garante alguma soberania, algum controle dessa cadeia".
+
+Segundo o Cetic.br, o levantamento foi feito a partir do cruzamento de dados de diferentes plataformas de referência em infraestrutura de internet, como Data Center Map e PeeringDB. Em seguida, o órgão localizou as unidades e compilou informações públicas sobre cada uma delas.
+
+A partir dessa relação, que reúne dados referentes a dezembro de 2025, os pesquisadores iniciaram um censo com o objetivo de medir a capacidade operacional dos estabelecimentos mapeados. A expectativa é que esses resultados sejam publicados no primeiro semestre de 2027.
+
+O levantamento cruzou a lista de empreendimentos com dados da Câmara de Comercialização de Energia Elétrica (CCEE) e identificou que o consumo de energia dos data centers de grande porte no Brasil cresceu, em média, 8% ao ano desde 2020 .
+
+No mesmo período, a carga instalada nessas instalações aumentou 30%, com mais intensidade em 2025. Segundo o levantamento, a diferença sinaliza a expectativa do setor por uma alta na demanda nos próximos anos.
+
+Apesar da projeção de crescimento na demanda, a construção de data centers não é acompanhada por um aumento proporcional de emprego formal , aponta o estudo.
+
+Entre 2015 e 2024, o número de estabelecimentos do setor com funcionários registrados cresceu 50%, passando de 150 para 228. Ao mesmo tempo, a quantidade de trabalhadores cresceu 11%, de 85.658 para 95.061.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+André pede rescisão de contrato com o Corinthians em meio à negociação com o Napoli
+
+Quantos nascimentos, mortes, casamentos e divórcios houve na sua cidade?
+
+A violência que atravessa gerações de famílias de bicheiros; INFOGRÁFICO
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+São Paulo O Cetic.br (Centro Regional de Estudos para o Desenvolvimento da Sociedade da Informação) encontrou 291 data centers que estavam fora do mapa em levantamento inédito divulgado nesta quarta-feira (9).
+
+O Brasil tem ao todo 535 complexos de processamento de dados ativos, segundo a primeira edição do estudo Data Centers no Brasil: análises para o fortalecimento da infraestrutura digital. Até então, iniciativas de mapeamento colaborativo da infraestrutura digital, como a plataforma Data Center Map, indicavam 244 plantas destinadas a essa atividade.
+
+De acordo com a coordenadora do projeto, Graziela Castello, o estudo registrou um pedaço fundamental do ecossistema nacional: data centers públicos. "O Judiciário, o Executivo, o Legislativo e as universidades representam uma parte relevante da nossa infraestrutura", afirma a pesquisadora, que coordena o braço de estudos setoriais e métodos quantitativos do Cetic.br .
+
+Por meio de um cruzamento de dados de fontes públicas e privadas, o estudo também conseguiu mapear operações de grandes provedores de nuvem, como Amazon e Microsoft, que nem sempre são públicos. "No Data Center Map, que é uma fonte ótima de registro, os data centers se registram como uma grande plataforma de visibilidade, mas ela é muito focada em data centers que têm interesse comercial em estar visíveis", explica Castello.
+
+Para localizar os data centers recém-descobertos, o Cetic.br consultou dados dos pontos de interconexão (IX, sigla para internet exchange) do NIC.br , uma entidade irmã também coordenada pelo CGI (Comitê Gestor da Internet). Também chamados de pontos de troca de tráfego, os IXs distribuem conteúdos para os diferentes provedores de internet no país. Por isso, os complexos de processamento de dados operacionais precisam de ligação aos pontos de interconexão.
+
+"Se você quer se vincular a um IX, é preciso ter um sistema autônomo que pode ser uma boa aproximação do que é um data center", explicou a pesquisadora. Depois disso, a equipe do Cetic.br ligou para os responsáveis por cada sistema para confirmar se era uma planta de processamento de dados. Só de órgãos públicos foram 89 unidades cadastradas.
+
+O estudo não mapeou os grandes complexos destinados ao processamento de inteligência artificial ainda em construção, nem o megadata center da ByteDance, que deve se tornar a maior unidade operacional da América Latina no ano que vem.
+
+O relatório indicou haver 89 unidades registradas como data centers de grande porte na CCEE (Câmara de Comercialização de Energia Elétrica), um indicativo de que a maioria das unidades no Brasil ainda é de pequeno porte e dedicada à transmissão de dados locais.
+
+O estudo mostra que o consumo elétrico das unidades registradas na CCEE avançou 8% ao ano a partir de 2020, enquanto a carga contratada aumentou anualmente em uma média de 30% no mesmo período —ou seja, há ociosidade da carga contratada. "Essa taxa de vacância é um indício de que esses data centers já estão se preparando para aumento de demanda", afirma Graziela, em relação à demanda mundial por mais infraestrutura para inteligência artificial.
+
+Ainda de acordo com o relatório, 71% dos data centers estão localizados nas regiões Sul e Sudeste, com destaque para o estado de São Paulo. Já a região Nordeste reúne 17% das instalações.
+
+No caso dos data centers de grande porte, 83% estão em 38 municípios do Sudeste —a maioria fica nas regiões metropolitanas de São Paulo, Campinas e Rio de Janeiro.
+
+Os 68 data centers ligados a empresas criadas entre 2021 e 2025 estão em apenas 33 cidades. Campinas reúne a maior proporção das novas instalações, enquanto Fortaleza consolida sua posição como principal polo no Nordeste.
+
+Com apoio do Ipea (Instituto de Pesquisa Econômica Aplicada), o Cetic também mapeou a força de trabalho ativa nos data centers. Entre 2015 e 2024, o número de estabelecimentos gerando empregos formais cresceu de 150 para 228, enquanto o total de vínculos empregatícios passou de 85.658 para 95.061, alta de cerca de 11%. "O dado indica que a expansão do setor não tem sido acompanhada por um crescimento proporcional do emprego direto", diz o relatório.
+
+Segundo os autores, o estudo usa dados da Rais (Relação Anual de Informações Sociais) e não considerou empregos terceirizados nem a geração indireta de de postos de trabalho na cadeia produtiva, que inclui entre seus fornecedores a indústria de refrigeração e de maquinário elétrico.
+
+O levantamento mostra que a operação dos data centers no país emprega profissionais de tecnologia , analistas financeiros e técnicos de telecomunicações, além de uma fração menor de funcionários de conservação predial.
+
+O Cetic agora trabalha em um censo dos data centers, baseado em formulários enviados aos 535 complexos encontrados. O objetivo é entender o consumo energético efetivo, as fontes de eletricidade e as tecnologias de refrigeração adotadas. O novo relatório deve ser publicado no primeiro semestre de 2027.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Total de pessoas físicas negativadas representa 45,13% da população adulta
+
+Confederação estima que queda neste ano será de 2,6% na comparação com 2025
+
+Empresa de dutos adquirida por R$ 620 milhões tem prejuízo acumulado de R$ 2 bi e dívida elevada
+
+Montadora pretende atrair 7.500 funcionários com programa até fim de fevereiro de 2027
+
+Entidades brasileiras criticam restrição da União Europeia à carne de frango do país
+
+O C-Level é o canal de notícias de negócios, finanças, infraestrutura, agronegócios, inteligência artificial e economia sustentável da Folha de S.Paulo .
+
+=== NOTÍCIA 6 · editoria sugerida: Direito ===
+Título: Janja defende que mulheres ocupem cadeiras no STF durante evento contra o feminicídio
+Deram: G1, Valor, Folha (3 veículos)
+Resumo: A primeira-dama Rosângela da Silva, a Janja, defendeu nesta quarta-feira (9) que mulheres ocupem cadeiras no Supremo Tribunal Federal (STF). A declaração foi feita durante uma cerimônia no Palácio do Planalto, em Brasília, que marcou os 300 dias do Pacto Nacional Brasil de Enfrentamento ao Feminicídio. Em seu discurso, Janja afirmou que as mulheres precisam estar vivas e protegidas para ocupar espaços de decisão e poder, incluindo o Supremo. "Para seguirmos defendendo nossa democracia e tudo aquilo que acreditamos para nós e nossos filhos, precisamos estar vivas, vivas para ocupar lugares de...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/09/janja-defende-que-mulheres-ocupem-vagas-no-stf.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/09/janja-defende-mulheres-no-stf-durante-evento-no-planalto-sem-lula.ghtml | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/janja-se-emociona-e-cita-cadeiras-para-mulheres-no-stf-em-evento-sobre-feminicidio.shtml
+
+--- Texto da reportagem (G1) ---
+A primeira-dama Rosângela da Silva, a Janja, defendeu nesta quarta-feira (9) que mulheres ocupem cadeiras no Supremo Tribunal Federal (STF).
+
+A declaração foi feita durante uma cerimônia no Palácio do Planalto, em Brasília, que marcou os 300 dias do Pacto Nacional Brasil de Enfrentamento ao Feminicídio.
+
+Em seu discurso, Janja afirmou que as mulheres precisam estar vivas e protegidas para ocupar espaços de decisão e poder, incluindo o Supremo.
+
+"Para seguirmos defendendo nossa democracia e tudo aquilo que acreditamos para nós e nossos filhos, precisamos estar vivas, vivas para ocupar lugares de decisão e poder, inclusive ocuparmos cadeiras do Supremo Tribunal Federal", afirmou a primeira-dama, segundo a transcrição automática do evento.
+
+Sadi: pressão por mulher no STF pesou para Lula deixar a indicação para o ano que vem
+
+A declaração ocorre em meio às discussões sobre a indicação de uma mulher para o STF. O presidente Luiz Inácio Lula da Silva (PT) tem sido pressionado a escolher uma mulher, preferencialmente negra, para a vaga aberta com a aposentadoria do ministro Luís Roberto Barroso , em outubro de 2025.
+
+Na quinta passada (3), Lula respondeu "muitas mulheres" ao ser questionado por uma jornalista se indicaria uma mulher para o Supremo .
+
+A indicação do novo integrante do STF ficou para 2027. O presidente do Senado, Davi Alcolumbre (União Brasil-AP), afirmou ter chegado a um entendimento com Lula para adiar a escolha, diante da falta de tempo para realizar a sabatina e a votação ainda neste ano.
+
+Durante o discurso desta quarta, Janja também destacou a participação das mulheres na democracia brasileira.
+
+"Nós, mulheres, eu falei isso durante a nossa campanha toda, presidente [Geraldo] Alckmin, somos as guardiãs da democracia. Fomos nós as responsáveis por eleger novamente o presidente Lula. Elegemos em 22 e elegemos em 26", declarou, segundo a transcrição do evento.
+
+A primeira-dama também defendeu que o combate à violência contra as mulheres seja tratado como prioridade pelo poder público. Na ocasião, se emocionou.
+
+"Não basta lamentar cada feminicídio. É preciso agir para que ele não aconteça", afirmou.
+
+Janja fez ainda um apelo para que o governo promova uma integração entre estados e municípios no enfrentamento à violência contra mulheres e meninas, a exemplo da articulação prevista para o combate ao crime organizado.
+
+Janja fala na cerimônia dos 2 anos dos atos golpistas de 8 de janeiro — Foto: Reprodução/Youtube
+
+Durante o discurso, Janja também defendeu a criação de uma secretaria voltada à proteção da vida das mulheres.
+
+A primeira-dama fez um apelo ao presidente Lula e ao vice-presidente Geraldo Alckmin para que o enfrentamento à violência de gênero tenha uma atuação integrada entre estados e municípios, nos moldes da articulação prevista para o combate ao crime organizado.
+
+"Eu acredito que uma secretaria de proteção à vida das mulheres pode fazer muita diferença nessa nossa caminhada", afirmou.
+
+O presidente Lula não participou do evento no Palácio do Planalto. Segundo informações repassadas à reportagem, ele cancelou a participação para se cuidar e poupar a voz para a cerimônia de diplomação.
+
+Ainda conforme essas informações, o presidente permaneceu no Palácio da Alvorada, onde despachava com o chefe de gabinete sobre a montagem dos ministérios.
+
+A cerimônia contou com a participação do vice-presidente Geraldo Alckmin (PSB) e da primeira-dama.
+
+O Pacto Nacional Brasil de Enfrentamento ao Feminicídio foi lançado em 4 de fevereiro de 2026, no Palácio do Planalto, com a participação dos Três Poderes da República.
+
+A iniciativa reúne Executivo, Legislativo e Judiciário em um compromisso de enfrentamento à violência contra mulheres e meninas.
+
+O pacto, que tem como lema "Todos Por Todas", prevê a articulação entre União, estados, Distrito Federal, municípios, sistema de Justiça e sociedade civil.
+
+Prevenção da violência contra mulheres e meninas; Ampliação das medidas de proteção às vítimas; Responsabilização dos agressores; Garantia de direitos às mulheres em situação de violência.
+
+Na ocasião do lançamento, o pacto havia sido apresentado com diretrizes iniciais, mas sem detalhes práticos sobre a execução das políticas anunciadas.
+
+Desde então, o governo anunciou medidas relacionadas ao enfrentamento da violência de gênero.
+
+Em abril, Lula sancionou um pacote de leis que incluiu mudanças nas regras de monitoramento eletrônico de agressores e a criação do crime de vicaricídio, caracterizado quando alguém mata filhos ou outros dependentes com o objetivo de atingir ou punir uma mulher.
+
+As medidas também ampliaram a proteção às vítimas de violência doméstica.
+
+Em agosto, Janja se reuniu com o presidente do STF, ministro Edson Fachin, para discutir ações relacionadas ao pacto. Fachin participou da cerimônia desta quarta.
+
+Entre os compromissos assumidos pelo Judiciário estão a maior rapidez na concessão de medidas protetivas de urgência, o desenvolvimento de mecanismos para identificar situações de risco e a prioridade no julgamento de casos de violência doméstica.
+
+O pacto foi anunciado após o Brasil registrar um recorde de feminicídios em 2025. Segundo dados do Ministério da Justiça e Segurança Pública, foram 1.470 casos naquele ano, acima dos 1.464 registrados em 2024.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+André pede rescisão de contrato com o Corinthians em meio à negociação com o Napoli
+
+Quantos nascimentos, mortes, casamentos e divórcios houve na sua cidade?
+
+A violência que atravessa gerações de famílias de bicheiros; INFOGRÁFICO
+
+--- Texto da reportagem (Valor) ---
+A primeira-dama Rosângela da Silva, a Janja, defendeu que mulheres ocupem “lugares de decisão”, incluindo cadeiras do Supremo Tribunal Federal (STF), em discurso no Palácio do Planalto nesta quarta-feira (9). O presidente Luiz Inácio Lula da Silva vem sofrendo pressão dos movimentos sociais para indicar uma ministra para a vaga aberta há mais de um ano na Corte.
+
+“[Nós, mulheres,] precisamos estar vivas. Vivas para ocupar lugares de decisão e poder, inclusive ocuparmos cadeiras do Supremo Tribunal Federal”, disse a primeira-dama, em um evento sobre o pacto contra o feminicídio, sem a presença do marido. Lula cancelou as agendas públicas nesta quarta para descansar a voz, por recomendação médica.
+
+“Nós somos as guardiãs da democracia”, continuou Janja. “Fomos nós as responsáveis por eleger novamente o presidente Lula, elegemos em 22 e elegemos em 26.”
+
+Lula avisou ao presidente do Congresso, senador Davi Alcolumbre (União-AP), que só deverá fazer um novo envio no ano que vem. No primeiro semestre, ele indicou o advogado-geral da União (AGU), Jorge Messias, que acabou rejeitado pelo Senado, à vaga aberta pelo ex-ministro Luís Roberto Barroso.
+
+Por ora, segundo o Valor apurou, Messias segue cotado, ao passo que membros do Congresso, como Alcolumbre, seguem insistindo na indicação do ex-senador Rodrigo Pacheco, hoje no Tribunal de Contas da União (TCU).
+
+Janja abriu o evento “300 dias do Pacto de Enfrentamento ao Feminicídio”. "Queremos o Brasil inteiro nessa mobilização, cada estado, cada município, cada instituição, cada homem em sua roda de amigos, cada pessoa no seu ambiente de trabalho ou na sua família, fazendo a sua parte para que homens não nos violentem e não nos matem mais", discursou a primeira-dama.
+
+Em sua fala, Fachin destacou a agilidade do Judiciário no combate à violência contra a mulher. Segundo o magistrado, 87% das medidas protetivas de urgência em 2026 foram concedidas no mesmo dia ou no dia seguinte ao pedido.
+
+"Medida protetiva de urgência significa acompanhamento da vítima pelo Estado, por meio de serviços como a Patrulha Maria da Penha, e acesso a outras medidas como afastamento do agressor do lar, atendimento psicossocial à mulher e a seus filhos e a uma pensão alimentícia, entre outros direitos", citou o ministro.
+
+Ele defendeu, ainda, maior integração entre os três Poderes. "Esses avanços pertencem a muitas mãos: magistradas e magistrados, servidoras e servidores, equipes multidisciplinares, integrantes do Ministério Público, da Defensoria, da advocacia, das polícias e da rede de acolhimento", afirmou Fachin.
+
+Há 47 fundos e instituições interessados na aquisição dos ativos, diz executivo
+
+Casa de shows Vibra São Paulo, na zona sul da capital paulista, será rebatizado como Zurich Hall
+
+Galeria de inspirações, criação de estilos e edição interativa estão entre as principais novidades da atualização do modelo
+
+Sob comando de Daniela Cachich, a divisão de não alcoólicos tem mais de 20 lançamentos em avaliação e vê espaço para crescer com a incorporação de nutrientes aos refrigerantes
+
+Pelo texto aprovado, o candidato deverá estar filiado ao partido pelo menos um ano antes da eleição, o dobro do prazo atualmente exigido pela legislação
+
+Em Maués (AM), município responsável por 80% da matéria-prima utilizada no Guaraná Antartica, a colheita deve cair pelo menos 30% neste ano. Maués chegou a ficar três meses sem chuvas e está em situação de emergência em razão da estiagem desde setembro
+
+Sistemas como esse instalado pelas companhias permitem que operadoras marítimas monitorem e gerenciem diferentes zonas do reservatório
+
+Casa discute algumas propostas sobre o tema, que devem ser votadas em sessão ainda hoje
+
+=== NOTÍCIA 7 · editoria sugerida: Direito ===
+Título: Senado diz ao STF que Flávio Bolsonaro não pediu autorização para deixar país e confirma suspensão de emendas
+Deram: G1, CNN Brasil (2 veículos)
+Resumo: O Senado informou nesta quarta-feira (9) ao Supremo Tribunal Federal (STF) que não encontrou registros de pedido de autorização, licença ou comunicação de viagem ao exterior do senador Flávio Bolsonaro (PL-RJ), que está nos Estados Unidos desde outubro. A informação consta de um documento enviado ao ministro Flávio Dino, relator de uma ação que discute a transparência das emendas parlamentares. "Não consta, portanto, dos registros consultados, comunicação de ausência do país, concessão de licença ou autorização para representação da Casa ou desempenho de missão oficial no exterior no período...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/09/senado-diz-ao-stf-que-flavio-bolsonaro-nao-pediu-autorizacao-para-deixar-o-pais-e-confirma-suspensao-de-emendas.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/senado-diz-ao-stf-que-flavio-nao-comunicou-saida-do-pais-e-bloqueia-emendas/
+
+--- Texto da reportagem (G1) ---
+O Senado informou nesta quarta-feira (9) ao Supremo Tribunal Federal ( STF ) que não encontrou registros de pedido de autorização, licença ou comunicação de viagem ao exterior do senador Flávio Bolsonaro (PL-RJ), que está nos Estados Unidos desde outubro.
+
+A informação consta de um documento enviado ao ministro Flávio Dino, relator de uma ação que discute a transparência das emendas parlamentares.
+
+"Não consta, portanto, dos registros consultados, comunicação de ausência do país, concessão de licença ou autorização para representação da Casa ou desempenho de missão oficial no exterior no período em exame", diz o documento, que reforça a necessidade de dar ciência à Presidência.
+
+O magistrado havia determinado que o Senado esclarecesse as condições em que Flávio continuava exercendo o mandato após deixar o Brasil ( entenda mais abaixo ).
+
+Na mesma manifestação, o Senado confirmou que as 14 emendas apresentadas pelo parlamentar ao Orçamento de 2027, que somam R$ 79,38 milhões, estão suspensas por determinação do STF .
+
+A Casa também apresentou registros de participação de Flávio em sessões e votações remotas e informações sobre os acessos ao sistema utilizado para apresentar as emendas.
+
+Segundo a manifestação enviada ao STF, o Senado consultou os setores responsáveis pelos registros administrativos e legislativos e não encontrou nenhum requerimento de Flávio Bolsonaro, referente ao período posterior a 28 de outubro, para:
+
+Solicitar licença do mandato; Pedir autorização para representar o Senado ou participar de missão oficial no Brasil ou no exterior.
+
+Apesar disso, a Secretaria-Geral da Mesa informou que Flávio permanece registrado como senador em exercício desde 27 de outubro.
+
+O Senado explicou que a comunicação de uma viagem internacional é uma obrigação prevista no regimento interno da Casa, mas não se confunde com um pedido de licença ou autorização para missão oficial.
+
+"Sua não observância não implica, por si só, registro automático de falta às sessões legislativas, sem prejuízo de eventual apuração pelas instâncias parlamentares competentes", afirmou o Senado.
+
+O Senado também destacou que as informações prestadas se limitam aos registros administrativos e legislativos da Casa e não representam uma conclusão sobre a situação jurídica do parlamentar.
+
+Flávio Bolsonaro em live após fuga para os EUA. — Foto: Reprodução via AFP
+
+O Senado informou que Flávio Bolsonaro registrou presença em dez sessões deliberativas do plenário entre 28 de outubro e 2 de dezembro.
+
+De acordo com o documento, os registros de presença e votação foram realizados pelo Sistema de Deliberação Remota (SDR), utilizado pelos parlamentares para participar de sessões à distância.
+
+A Casa explicou que todas as sessões realizadas no período foram convocadas na modalidade semipresencial, que permite a participação remota.
+
+Segundo a Secretaria-Geral da Mesa, não é tecnicamente adequado considerar automaticamente a ausência física do senador nas dependências do Congresso como falta às sessões semipresenciais.
+
+O Senado também informou que Flávio teve registros de presença em dez reuniões distintas de comissões parlamentares.
+
+Embora seja presidente da Comissão de Segurança Pública, o senador não presidiu os trabalhos nas reuniões analisadas, segundo a manifestação.
+
+Outro ponto apresentado ao STF envolve os registros de acesso ao sistema Lexor, utilizado pelo Congresso para elaborar e apresentar emendas ao Orçamento.
+
+Segundo o Senado, os registros de autenticação da conta vinculada a Flávio Bolsonaro, entre 9 e 25 de novembro, apresentam endereços de internet identificados com a localização "Brasilia, Distrito Federal, BR".
+
+O documento informa que o sistema exige credenciais da rede interna do Senado e que o acesso remoto depende de conexão a uma máquina do ambiente de trabalho.
+
+O Senado ressalvou, porém, que esses dados não comprovam que Flávio Bolsonaro estivesse fisicamente em Brasília quando as operações foram realizadas.
+
+Segundo a manifestação, a identificação do usuário corresponde à conta registrada no sistema, mas não permite determinar, de forma independente, quem efetivamente realizou cada operação.
+
+Segundo o Senado, foram encontrados registros de movimentações no sistema entre 10 e 19 de novembro, todos associados a uma conta de usuário vinculada ao senador Flávio Bolsonaro, com perfil de autor de emendas. As operações incluíram a criação, importação e exclusão de propostas.
+
+As 14 emendas foram apresentadas em 19 de novembro, às 12h05. O Senado informou que a apresentação ocorreu dentro do prazo previsto, independentemente das diferentes possibilidades de contagem desse prazo.
+
+Na manifestação, a Advocacia do Senado informou que a Comissão Mista de Orçamento (CMO) cumpriu integralmente a determinação de Flávio Dino para suspender a tramitação das emendas de Flávio Bolsonaro.
+
+As 14 propostas, que somam R$ 79.382.048, permanecem registradas no sistema Lexor com a classificação "Em Análise".
+
+Segundo a comissão, essa classificação reflete a suspensão judicial e impede, por enquanto, que as emendas sejam examinadas ou recebam pareceres.
+
+O Senado pediu ao STF que reconheça o cumprimento da determinação judicial no âmbito das competências do Legislativo.
+
+Em 27 de novembro, o ministro Flávio Dino determinou a suspensão da tramitação das emendas de Flávio Bolsonaro para o Orçamento de 2027.
+
+O magistrado também exigiu explicações sobre as condições em que o senador continuava exercendo o mandato após deixar o Brasil.
+
+Flávio viajou aos Estados Unidos em 28 de outubro, depois de ser derrotado pelo presidente Luiz Inácio Lula da Silva (PT) no segundo turno da eleição presidencial.
+
+A viagem ocorreu após uma determinação do ministro Alexandre de Moraes, também do STF, para que Flávio entregasse seus passaportes e não deixasse o país.
+
+Na decisão que suspendeu as emendas, Dino afirmou que havia indícios de incompatibilidade entre a situação do parlamentar no exterior e o exercício regular do mandato.
+
+--- Texto da reportagem (CNN Brasil) ---
+O Senado Federal comunicou, nesta quarta-feira (9), ao STF (Supremo Tribunal Federal), que o senador Flávio Bolsonaro (PL) não avisou a Casa Legislativa sobre sua fuga do país.
+
+"Não consta, portanto, dos registros consultados, comunicação de ausência do País, concessão de licença ou autorização para representação da Casa ou desempenho de missão oficial no exterior no período em exame", diz um trecho do ofício encaminhado ao ministro Flávio Dino.
+
+O documento também confirmaram o bloqueio de 14 emendas apresentadas por Flávio ao Orçamento de 2027, totalizando o valor de R$79,38 milhões.
+
+=== NOTÍCIA 8 · editoria sugerida: Rio de Janeiro ===
+Título: Filho de Marcus Abrahão, prefeito assassinado de Rio Bonito, é detido após pegar o celular do pai
+Deram: G1 Rio (1 veículo)
+Resumo: O filho do prefeito de Rio Bonito, Marcos Abrahão, assassinado na manhã desta quarta-feira (9), foi detido por ter recolhido o celular do pai da cena do crime. Marcos Abrahão Filho foi levado para a 119ª DP (Rio Bonito), onde prestou depoimento. Ele foi liberado após entregar o aparelho aos agentes da delegacia, que investiga o caso em conjunto com a Delegacia de Homicídios de Niterói, São Gonçalo e Itaboraí. Vídeo mostra momento do ataque Vídeo mostra execução de Marcos Abrahão, prefeito de Rio Bonito Imagens de câmeras de segurança obtidas pelo g1 mostram o momento do ataque contra o...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/09/investigacao-morte-prefeito-rio-bonito.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+O filho do prefeito de Rio Bonito, Marcos Abrahão, foi detido após recolher o celular do pai na cena do crime nesta quarta-feira (9). Ele entregou o aparelho.
+
+Câmeras de segurança registraram o ataque contra o prefeito no bairro Bela Vista. Um criminoso saiu de um carro preto e atirou contra a vítima, que faleceu.
+
+Marcos Abrahão governava a cidade há quase 2 anos. Em novembro, a Câmara Municipal aprovou a abertura de um processo de cassação contra o prefeito.
+
+A denúncia apontava atrasos em salários de servidores e falta de repasses à previdência. Em outubro, a Justiça bloqueou R$ 6 milhões dos cofres públicos.
+
+O prefeito chegou a ser acusado de mandar assassinar o deputado Valdeci Paiva de Jesus em 2003. Ele foi absolvido pela Justiça em 2017.
+
+O filho do prefeito de Rio Bonito, Marcos Abrahão , assassinado na manhã desta quarta-feira (9), foi detido por ter recolhido o celular do pai da cena do crime.
+
+Marcos Abrahão Filho foi levado para a 119ª DP (Rio Bonito), onde prestou depoimento. Ele foi liberado após entregar o aparelho aos agentes da delegacia, que investiga o caso em conjunto com a Delegacia de Homicídios de Niterói, São Gonçalo e Itaboraí.
+
+Imagens de câmeras de segurança obtidas pelo g1 mostram o momento do ataque contra o prefeito na manhã desta quarta-feira (9) no bairro Bela Vista.
+
+Marcos Abrahão estava caminhando ao lado de um vereador quando um bandido que estava em um carro preto sai, corre, e atira contra o prefeito, que ainda tentou fugir antes de ser baleado . Em seguida, Marcos cai perto da ciclovia e continua sendo alvejado.
+
+Um segundo criminoso faz menção de ir até o local, mas volta e eles fogem em um carro preto. O vereador não se feriu.
+
+A execução aconteceu em frente do Colégio Estadual Desembargador José Augusto Coelho Rocha Júnior. A Delegacia de Homicídios de Niterói e São Gonçalo (DHNSG) vai investigar o caso.
+
+Pouco depois das 11h, o vereador que presenciou o crime e o filho de Marcos prestava depoimentos na 119ª DP (Rio Bonito).
+
+Câmara de segurança flagrou execução do prefeito de Rio Bonito, Marcos Abrahão — Foto: Reprodução/TV Globo
+
+Imagens de câmera de segurança mostram execução de Marcos Abrahão, prefeito de Rio Bonito — Foto: Reprodução/TV Globo
+
+Ex-deputado estadual e policial militar da reserva, Marcos Abrahão estava prestes a completar 2 anos à frente da prefeitura de sua cidade natal, após conquistar o cargo nas eleições de 2024, depois de cinco tentativas frustradas.
+
+Abrahão foi morto em meio a uma crise política e administrativa no município. No dia 18 do mês passado a Câmara Municipal havia aprovado, por sete votos a dois, a abertura de um processo de cassação contra ele .
+
+A denúncia, apresentada por uma moradora da cidade, apontava possíveis infrações político-administrativas, entre elas atrasos no pagamento dos salários de servidores municipais e a falta de repasses ao Instituto de Previdência dos Servidores Municipais de Rio Bonito (IPREVIRB), responsável pelo pagamento de aposentadorias e pensões.
+
+Marcos Abrahão (União-RJ) foi morto a tiros na manhã desta quarta-feira (9) — Foto: Reprodução/ TV Globo
+
+Em outubro, a Justiça chegou a determinar o bloqueio de R$ 6 milhões dos cofres municipais para o pagamento de aposentados e pensionistas, que acumulavam três meses de salários atrasados.
+
+No dia 25 de novembro, após tentativas frustradas de notificação pessoal, a comissão responsável pelo processo de cassação expediu um edital de notificação do prefeito, que teria 10 dias para apresentar sua defesa.
+
+Na ocasião da abertura do processo, Abrahão afirmou, em nota enviada ao g1 , que estava com a consciência tranquila, que respeitava a fiscalização do Legislativo e que buscava soluções para as dificuldades financeiras do município.
+
+Abrahão chegou a ser apontado como mandante do assassinato do deputado estadual Valdeci Paiva de Jesus (PSL), em 2003. A vítima foi morta com 19 tiros em frente à sede do partido, em Benfica, Zona Norte do Rio. Ele foi absolvido por unanimidade pelo Tribunal de Justiça do Rio (TJRJ) em setembro de 2017.
+
+Em nota, a Polícia Militar disse que o prefeito foi encontrado morto na Avenida Manuel Duarte. Segundo a pasta, agentes do 35º BPM (Itaboraí) foram acionados para o local e isolaram a área para o trabalho da perícia. A ocorrência segue em andamento.
+
+A Polícia Civil disse que a DHNSG, em conjunto com a 119ª DP (Rio Bonito), vai investigar a morte. A instituição disse ainda que a perícia foi acionada para o local e outras diligências estão em andamento para identificar a autoria do crime.
+
+Moradores da cidade de Rio Bonito observam o corpo do prefeito Marcos Abrahão, que foi morto na manhã desta quarta-feira (9) — Foto: Reprodução/ TV Globo
+
+🟩O g1 Rio está no GloboPop , o novo aplicativo de vídeos curtos verticais da Globo, disponível gratuitamente no seu celular. Lá no app, você pode seguir o palco do g1 Rio para não perder nenhum episódio. Baixe o GloboPop .
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+André pede rescisão de contrato com o Corinthians em meio à negociação com o Napoli
+
+Quantos nascimentos, mortes, casamentos e divórcios houve na sua cidade?
+
+A violência que atravessa gerações de famílias de bicheiros; INFOGRÁFICO
+
+=== NOTÍCIA 9 · editoria sugerida: Rio de Janeiro ===
+Título: Governo do Rio lamenta assassinato de prefeito de Rio Bonito e reafirma compromisso da Polícia Civil em apurar crime
+Deram: Valor (1 veículo)
+Resumo: O governo do Estado do Rio de Janeiro lamentou a morte de Marcos Abrahão (União Brasil), prefeito de Rio Bonito, cidade da região metropolitana fluminense. O crime ocorreu nesta quarta-feira (9). “Neste momento de dor, manifesta sua solidariedade aos familiares, amigos e à população de Rio Bonito, desejando força e conforto a todos”, informou, em nota, o governo fluminense. O órgão estadual fez questão de ressaltar que o governo do Estado acompanha o caso. O governo fluminense reafirmou o “compromisso da Polícia Civil com uma apuração rigorosa para que o crime seja esclarecido e os...
+Links: Valor: https://valor.globo.com/politica/noticia/2026/12/09/governo-do-rio-lamenta-assassinato-de-prefeito-de-rio-bonito-e-reafirma-compromisso-da-policia-civil-em-apurar-crime.ghtml
+
+--- Texto da reportagem (Valor) ---
+O governo do Estado do Rio de Janeiro lamentou a morte de Marcos Abrahão (União Brasil) , prefeito de Rio Bonito, cidade da região metropolitana fluminense. O crime ocorreu nesta quarta-feira (9).
+
+“Neste momento de dor, manifesta sua solidariedade aos familiares, amigos e à população de Rio Bonito, desejando força e conforto a todos”, informou, em nota, o governo fluminense.
+
+O órgão estadual fez questão de ressaltar que o governo do Estado acompanha o caso. O governo fluminense reafirmou o “compromisso da Polícia Civil com uma apuração rigorosa para que o crime seja esclarecido e os responsáveis, identificados e responsabilizados”.
+
+Segundo apuração do jornal “Bom dia Rio” da TV Globo e do portal g1, Abrahão foi morto a tiros enquanto caminhava pela ciclovia no bairro Boa Vista, em seu município, Rio Bonito.
+
+Ainda de acordo com informações preliminares apuradas pelo jornal televisivo e pelo portal, Abrahão foi abordado por um homem a pé, que teria efetuado os disparos. Após o ataque, o suspeito teria entrado em um carro e fugiu, informaram ainda os meios de comunicação. A Delegacia de Homicídios de Niterói e São Gonçalo ficará responsável pela investigação, detalhou ainda o “Bom Dia Rio”.
+
+A imprensa reportou que o prefeito enfrentava crises política e administrativa, com processo de cassação aprovado pela Câmara por suspeitas de irregularidades, incluindo atrasos salariais e falta de repasses previdenciários.
+
+Abrahão também foi investigado na Operação Furna da Onça, desdobramento da Lava-Jato no Rio, da Polícia Federal, e preso preventivamente em 2018, junto com outros deputados estaduais.
+
+Há 47 fundos e instituições interessados na aquisição dos ativos, diz executivo
+
+Casa de shows Vibra São Paulo, na zona sul da capital paulista, será rebatizado como Zurich Hall
+
+Galeria de inspirações, criação de estilos e edição interativa estão entre as principais novidades da atualização do modelo
+
+Sob comando de Daniela Cachich, a divisão de não alcoólicos tem mais de 20 lançamentos em avaliação e vê espaço para crescer com a incorporação de nutrientes aos refrigerantes
+
+Pelo texto aprovado, o candidato deverá estar filiado ao partido pelo menos um ano antes da eleição, o dobro do prazo atualmente exigido pela legislação
+
+Em Maués (AM), município responsável por 80% da matéria-prima utilizada no Guaraná Antartica, a colheita deve cair pelo menos 30% neste ano. Maués chegou a ficar três meses sem chuvas e está em situação de emergência em razão da estiagem desde setembro
+
+Sistemas como esse instalado pelas companhias permitem que operadoras marítimas monitorem e gerenciem diferentes zonas do reservatório
+
+Casa discute algumas propostas sobre o tema, que devem ser votadas em sessão ainda hoje
+
+=== NOTÍCIA 10 · editoria sugerida: Mundo ===
+Título: EUA alegam que CEO chinês trabalhou com Megaspeed para desviar tecnologia Nvidia para a China
+Deram: Reuters, NYT, Al Jazeera (3 veículos)
+Resumo: EUA alegam que CEO chinês trabalhou com Megaspeed para desviar tecnologia da Nvidia para a China    Reuters
+Links: Reuters: https://news.google.com/rss/articles/CBMivwFBVV95cUxQTzhqakNycFR5ZUptM08yMXhSS001andsNzZfeDJ4ZmhFcllVQ0ljUlJFTzNqdU5kVk9HelZ1enVPdHVfLXc3UU9MdW9GY1ZqX3diTngzd2kxZmRMR2RicTU1ajltMmlBLUx2VVByWXZDV0JWUUxwS2pVdUs4WkFRYUdTVURjQWIyZHZETW12SFNSbHRNaUVrVEswak9JMTVUV0lvalNXMV9xZXpvRFlwcmlZSlpnQmFVSThjX3hFdw?oc=5 | NYT: https://www.nytimes.com/2026/12/08/us/politics/megaspeed-nvidia-ai-chips-servers-china.html | Al Jazeera: https://www.aljazeera.com/economy/2026/12/9/megaspeed-denies-ties-to-chinese-businessman-accused-in-nvidia-scandal?traffic_source=rss
+
+--- Texto da reportagem (Al Jazeera) ---
+Singapore-based Megaspeed refutes claims linking Shao to its operations, reserving rights for legal actions against him.
+
+Singapore-based firm Megaspeed has denied ties to a Chinese businessman whom the US Justice Department accused of diverting Nvidia technology to China.
+
+“SHUWEI “Sam” SHAO is not, and has never been, an employee of the Company,” the firm’s CEO Tan Yong Pong said in a statement on Wednesday and posted to the company’s website.
+
+“Megaspeed expressly reserves all rights to pursue legal action and seek remedies against Shao for any losses or damages caused to the Company as a result of his unauthorised or unlawful use of the Company’s name,” the statement said.
+
+“Any activities conducted by Shao under the name of Megaspeed are entirely unrelated to the Company.”
+
+On Tuesday, the US Justice Department filed a federal indictment in Manhattan federal court alleging that Shao orchestrated the diversion of the technology to China, contradicting what Nvidia CEO Jensen Huang told the US Congress last week.
+
+It comes as part of increased scrutiny of Nvidia in recent weeks, amid the affair Jensen Huang had with Alice Huang, a former Megaspeed executive and alleged Chinese spy, an allegation Beijing denies.
+
+Shao also allegedly conspired with two co-conspirators associated with California-based server manufacturer Super Micro Computer who were charged in March.
+
+=== NOTÍCIA 11 · editoria sugerida: Mundo ===
+Título: Eisenkot anuncia acordo com ultraortodoxos e fica mais perto de tirar Netanyahu do poder em Israel
+Deram: G1, Reuters (2 veículos)
+Resumo: O ex-chefe das Forças Armadas Gadi Eisenkot, líder do partido Yashar, faz sinal de positivo após a divulgação das pesquisas de boca de urna, na sede de seu partido, em Tel Aviv, Israel, na noite das eleições nacionais. Shir Torem / Reuters O partido ultraordotoxo e ultraconservador Judaísmo Unido da Torá (UTJ) anunciou nesta quarta-feira (9) que chegou a um acordo de aliança com Gadi Eisenkot, principal rival de Benjamin Netanyahu, para integrar um possível futuro governo de Israel. ✅ Siga o canal de notícias internacionais do g1 no WhatsApp A aliança dá mais força a Eisenkot na véspera de uma...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/09/partido-ultraconservador-anuncia-coalizao-com-eisenkot-rival-de-netanyahu.ghtml | Reuters: https://news.google.com/rss/articles/CBMitgFBVV95cUxOU29ReEU0Mk1mV0NnQ0N6bFF0MHVXOG53N0lEYk5sUG5rN0pHV0JTaW5rNWVKNFJSUDUyeVlhQmdsRUFDT1FHdVBGLUtKRTFaUk10dlZjZHljdkpTU29nQ09sbjNlV1NnRzJVMHVwWEJLMnB4di0yMnNqVmhrTUkzWTNrd2NvaFFPNHkzRTlxUFZ3b3NpbWVzeXFkdVR4UnJkRllfUEdibm0xczhIZGNpcm4xbnZqQQ?oc=5
+
+--- Texto da reportagem (G1) ---
+O ex-chefe das Forças Armadas Gadi Eisenkot, líder do partido Yashar, faz sinal de positivo após a divulgação das pesquisas de boca de urna, na sede de seu partido, em Tel Aviv, Israel, na noite das eleições nacionais. — Foto: Shir Torem / Reuters
+
+O partido ultraordotoxo e ultraconservador Judaísmo Unido da Torá (UTJ) anunciou nesta quarta-feira (9) que chegou a um acordo de aliança com Gadi Eisenkot, principal rival de Benjamin Netanyahu , para integrar um possível futuro governo de Israel .
+
+A aliança dá mais força a Eisenkot na véspera de uma votação de confiança no Parlamento israelense, passo fundamental para a aprovação do novo governo, que será realizada na quinta-feira (10).
+
+O jornal israelense "Times of Israel" afirmou que a aliança com o UTJ representou "um grande avanço [para Eisenkot] que rompe o bloco político de longa data de Netanyahu".
+
+Além do UTJ, Eisenkot já havia fechado acordos de coalizão com os partidos Beyachad, Yisrael Beiteinu e Democratas.
+
+Eisenkot foi escolhido para formar um governo após as eleições inconclusivas de 27 de outubro, nas quais nem ele e seus aliados do chamado "Bloco da Mudança", formado por partidos de esquerda, centro e direita, nem Netanyahu e seus aliados de extrema direita conseguiram maioria.
+
+O Parlamento de Israel (Knesset) marcou para quinta-feira (10) uma votação para decidir se aprova a coalizão de governo anunciada por Gadi Eisenkot, informou o presidente da casa legislativa. O ex-chefe das Forças Armadas israelenses precisa vencer um voto de confiança para destituir o primeiro-ministro Benjamin Netanyahu e assumir o cargo.
+
+O gabinete do presidente do Knesset, Matan Kahana, informou em uma carta divulgada pela imprensa israelense que a votação será realizada às 9h, no horário de Brasília , mas o horário ainda estava sujeito à aprovação do comitê parlamentar responsável por definir a agenda do Knesset.
+
+Eisenkot anunciou no domingo que havia conseguido formar um novo governo minoritário, em conjunto com os partidos aliados.
+
+Para obter a confiança do Parlamento nesta quinta-feira, eles precisam de maioria simples. Isso significa que os votos favoráveis devem superar os contrários entre os parlamentares presentes à votação, sem a necessidade de alcançar a maioria absoluta de 61 deputados.
+
+Com o apoio do UTJ, o bloco de Eisenkot chega a 54 dos 120 cadeiras do Knesset, contra 46 apoiadores de Netanyahu .
+
+Também há expectativa de que Eisenkot receba o apoio de partidos liderados por árabes , interessados em tirar Netanyahu do poder.
+
+Netanyahu tenta impedir que Eisenkot assuma o cargo, atraindo integrantes da frágil coalizão do adversário. Alguns parlamentares do bloco de Eisenkot também podem se abster ou votar contra o novo governo.
+
+O que acontece em Israel após Eisenkot anunciar novo governo e abrir caminho para saída de Netanyahu O tema espinhoso que ameaça os planos do rival de Netanyahu para formar governo em Israel Gadi Eisenkot: quem é o ex-general que pode se tornar o novo premiê de Israel
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+André pede rescisão de contrato com o Corinthians em meio à negociação com o Napoli
+
+Quantos nascimentos, mortes, casamentos e divórcios houve na sua cidade?
+
+A violência que atravessa gerações de famílias de bicheiros; INFOGRÁFICO
+
+=== NOTÍCIA 12 · editoria sugerida: Religião ===
+Título: Tempestade deixa mortos no Paraguai e capital sofre com apagões
+Deram: Agência Brasil, Valor (2 veículos)
+Resumo: Pelo menos oito pessoas morreram no Paraguai depois de forte tempestade durante a madrugada, atingindo com maior intensidade a capital, Assunção, e o departamento Central, informou a mídia local nesta quarta-feira (9), citando autoridades. Cerca de 80% da população da região metropolitana de Assunção estão sem energia elétrica, assim como 20% a 25% do restante do país, de acordo com a concessionária estatal do setor. Notícias relacionadas: Com ebola e El Niño, ONU eleva apelo por ajuda em 2027 para US$ 37 bi. OMM: Super El Niño segue em 2027 e prolonga risco de eventos extremos. O presidente...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/tempestade-deixa-mortos-no-paraguai-e-capital-sofre-com-apagoes | Valor: https://valor.globo.com/mundo/noticia/2026/12/09/forte-tempestade-atinge-paraguai-e-deixa-ao-menos-11-mortos.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+Pelo menos oito pessoas morreram no Paraguai depois de forte tempestade durante a madrugada, atingindo com maior intensidade a capital, Assunção, e o departamento Central, informou a mídia local nesta quarta-feira (9), citando autoridades.
+
+Cerca de 80% da população da região metropolitana de Assunção estão sem energia elétrica, assim como 20% a 25% do restante do país, de acordo com a concessionária estatal do setor.
+
+O presidente paraguaio, Pedro Alliana, disse no X que havia cancelado uma viagem programada ao Vaticano e convocou representantes de instituições estatais para coordenar a ajuda às famílias afetadas.
+
+--- Texto da reportagem (Valor) ---
+Uma forte tempestade, intensificada pelo fenômeno El Niño, atingiu Assunção e outras regiões do Paraguai na madrugada desta quarta-feira (9), deixando pelo menos 11 mortos, de acordo com informações da Reuters. Com ventos de até 101 km/h, o temporal derrubou árvores, arrancou telhados, alagou vias e provocou interrupções generalizadas no fornecimento de energia elétrica no país.
+
+As mortes foram registradas na capital paraguaia e nos departamentos de Cordillera e Central, segundo Marcos Almada, comandante do Corpo de Bombeiros Voluntários do Paraguai. A maioria das vítimas morreu em decorrência da queda de árvores e do desabamento de estruturas, entre elas pelo menos uma residência.
+
+"A magnitude do que aconteceu é algo raramente visto", afirmou Almada, acrescentando que equipes de busca e resgate continuavam trabalhando para prestar assistência às pessoas que ficaram presas em decorrência da catástrofe.
+
+Pela manhã, muitas vias permaneciam bloqueadas por destroços e o trânsito estava paralisado em Assunção. Mais de 200 árvores caíram na capital e em outras áreas da região metropolitana, informou a Associated Press (AP).
+
+Cerca de 80% da região metropolitana de Assunção permanecia sem energia elétrica, incluindo hospitais, escolas e outros estabelecimentos, alertou a estatal Administração Nacional de Eletricidade (ANDE). No interior do país, até um quarto dos consumidores estava sem eletricidade. Além disso, cerca de 800 mil consumidores estavam sem abastecimento de água potável.
+
+Diante da dimensão dos estragos, o presidente do Paraguai, Pedro Alliana, cancelou uma viagem prevista ao Vaticano para coordenar os esforços de assistência e decretou estado de emergência por 30 dias em Assunção e em outros cinco departamentos. A medida permitirá que as autoridades acelerem as ações de socorro e restabeleçam serviços básicos.
+
+"As circunstâncias pelas quais nosso país passa, em consequência da tempestade de 8 de dezembro, exigem minha presença para acompanhar as famílias afetadas e coordenar os trabalhos de assistência e recuperação da infraestrutura danificada", afirmou Alliana.
+
+As autoridades paraguaias alertaram para a possibilidade de novos temporais nos próximos dias. O vice-presidente do país, Antonio Barrios, pediu cautela à população diante da previsão de ventos que poderiam superar os 80 km/h ainda nesta quarta-feira.
+
+Segundo Eduardo Mingo, diretor do serviço nacional de meteorologia, as rajadas de vento durante a madrugada chegaram a 101 km/h na estação meteorológica do Aeroporto Internacional Silvio Pettirossi.
+
+"As chuvas continuarão hoje, amanhã e ao longo de toda a semana", disse Mingo.
+
+O El Niño tem intensificado eventos climáticos extremos em diversas partes do mundo, desde ondas de calor e secas até graves inundações.
+
+Há 47 fundos e instituições interessados na aquisição dos ativos, diz executivo
+
+Casa de shows Vibra São Paulo, na zona sul da capital paulista, será rebatizado como Zurich Hall
+
+Galeria de inspirações, criação de estilos e edição interativa estão entre as principais novidades da atualização do modelo
+
+Sob comando de Daniela Cachich, a divisão de não alcoólicos tem mais de 20 lançamentos em avaliação e vê espaço para crescer com a incorporação de nutrientes aos refrigerantes
+
+Pelo texto aprovado, o candidato deverá estar filiado ao partido pelo menos um ano antes da eleição, o dobro do prazo atualmente exigido pela legislação
+
+Em Maués (AM), município responsável por 80% da matéria-prima utilizada no Guaraná Antartica, a colheita deve cair pelo menos 30% neste ano. Maués chegou a ficar três meses sem chuvas e está em situação de emergência em razão da estiagem desde setembro
+
+Sistemas como esse instalado pelas companhias permitem que operadoras marítimas monitorem e gerenciem diferentes zonas do reservatório
+
+Casa discute algumas propostas sobre o tema, que devem ser votadas em sessão ainda hoje
+
+=== NOTÍCIA 13 · editoria sugerida: Religião ===
+Título: Entre o morro e a colunata: o presépio brasileiro, inclusão e solidariedade
+Deram: Vatican News (1 veículo)
+Resumo: O Santuário do Cristo Redentor marca a terceira participação consecutiva na exposição internacional de presépios sob a colunata da Praça São Pedro, no Vaticano, com uma montagem que transfigura a cena da Natividade para o quotidiano de uma comunidade inspirada nas favelas cariocas. Em conversa com a Rádio Vaticano – Vatican News, Carlos Lins, Head de Marketing do Santuário Cristo Redentor. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/vaticano/news/2026-12/entre-morro-colunata-presepio-brasileiro-rio.html
+
+--- Texto da reportagem (Vatican News) ---
+Na tarde desta terça-feira, 8 de dezembro, foram acesas as luzes na 9ª Mostra Internacional de 100 Presépios no Vaticano, aberta ao público gratuitamente de 9 de dezembro a 8 de janeiro de 2027. Sob o braço esquerdo da Colunata na Praça São Pedro, é possível admirar os presépios feitos com uma grande variedade de materiais e provenientes de 26 países do mundo. O Papa Leão XIV visitou a exposição.
+
+Em conversa com a Rádio Vaticano – Vatican News, Carlos Lins, Head de Marketing do Santuário Cristo Redentor, detalhou o percurso criativo, os bastidores da produção brasileira e o impacto social que ligam o artesanato feito no Rio de Janeiro ao centro do catolicismo.
+
+De acordo com Carlos, a criação partiu de uma pergunta central: como seria o nascimento de Jesus nos dias de hoje dentro de uma comunidade brasileira? A resposta materializou-se num presépio que privilegia a identidade nacional, a religiosidade popular, os laços comunitários e o cuidado com a "casa comum", substituindo cenários convencionais por referências reconhecíveis da vida urbana e regional do Brasil.
+
+A escolha dos materiais e a abordagem estética nasceram do desejo de construir algo com forte marca carioca e brasileira, após experiências anteriores com montagens mais pequenas e o contacto com a tradição napolitana de presépios. O trabalho teve início a partir do convite a Tia Eva, artesã de Cabo Frio oriunda de uma família tradicional do artesanato local e habituada a trabalhar fibras naturais desde a infância.
+
+A partir de um projeto criativo desenvolvido em conjunto — com a participação de Carlos Lins e de Marcos Martins, gestor e educador ambiental do santuário —, a equipe deslocou-se a Cabo Frio para acompanhar a evolução das peças. Segundo Carlos, a obra ganhou força à medida que incorporou vivências pessoais da artesã e referências da cultura brasileira, incluindo uma pequena capela de Nossa Senhora Aparecida pintada de azul no interior de uma composição dominada por tons naturais como palha, taboa, milho e outras fibras.
+
+Na descrição da montagem sobressaem vários elementos simbólicos e narrativos. Cenas do dia a dia inspiradas na vivência de Tia Eva, como artesãos a fazer cestos, crianças a soltar pipa no morro e mulheres a lavar roupa na beira do rio. Figuras tradicionais como Reis Magos, pastores e pescadores (com eco na devoção a Nossa Senhora Aparecida), ao lado de representações regionais como Nossa Senhora com renda a evocar o Nordeste e um vendedor de mate com os seus galões. A presença do Cristo Redentor, deslocado para o lado em relação ao centro do presépio para evitar cobrir uma frase do Papa Leão num mural dedicado ao presépio e ao Natal, além de uma referência a uma mulher grávida a caminho do encontro com Jesus, simbolizando a continuidade da vida na comunidade.
+
+A concretização do presépio exigiu um calendário repartido entre a preparação no Brasil e a instalação final em Roma. Foram necessários cerca de três a quatro meses de produção e três dias de montagem no Vaticano.
+
+O processo envolveu a família Gomes — apontada como o núcleo de artesãos que põe a mão na massa e executa as peças — e contou com o apoio de parceiros na produção das figuras e das oficinas. Durante a montagem no Vaticano, a equipe teve ainda de lidar com imprevistos e ajustamentos de última hora, como a reposição do Cristo Redentor para respeitar o mural existente, preservando a liberdade artística e criativa do conjunto.
+
+Um dos eixos centrais sublinhados na conversa com Carlos Lins é que o projeto não se esgota na exibição artística em Roma, funcionando como extensão de ações sociais desenvolvidas no Rio de Janeiro. As oficinas ligadas à iniciativa decorrem no espaço da obra social Sol, no Jardim Botânico, no âmbito do consórcio Cristo Sustentável do Santuário do Cristo Redentor, e articulam-se com o atendimento a mulheres em situação de vulnerabilidade.
+
+Muitas dessas mulheres chegam grávidas ou sem perspetivas claras e são acompanhadas por iniciativas como o projeto ligado a Nossa Senhora do Parto, em parceria com a Catedral do Rio. Além de receberem apoio, kits e enxoval para os filhos, participam em workshops, palestras e oficinas de formação profissional — que vão de áreas como tranças, sobrancelhas e unhas ao artesanato com fibras naturais, onde grupos puderam aprender diretamente com Tia Eva — com vista à reintegração social no pós-parto.
+
+Ao abordar o destino das edições anteriores e futuras, Carlos recordou que o presépio do primeiro ano acabou por ser adquirido por um padre de uma pequena localidade do interior da Itália por um valor simbólico, enquanto o do segundo ano ficou ligado ao Instituto Redemptor em Roma. Já a montagem atual deverá regressar ao Brasil para circular e continuar acessível ao público. A equipe organizadora pondera agora ampliar o olhar para outras regiões do país para o presépio do próximo ano, citando como possibilidade Minas Gerais e elementos ligados ao café, sem perder a dimensão solidária.
+
+Na leitura de Carlos Lins, o papel do Cristo Redentor – citando o Reitor do Santuário, padre Omar Raposo -, vai muito além da visibilidade turística ou mediática, funcionando como plataforma para mobilizar causas humanitárias, sociais e de saúde — seja através de iluminações e projeções especiais, seja em iniciativas concretas como a campanha de Natal solidário no Cristo, que reúne doações de panetones e água para pessoas em situação de rua. Com o apoio do padre Omar, e a força simbólica dos braços abertos do monumento, a proposta procura transformar o olhar sobre o presépio num gesto de acolhimento que começa na comunidade e alcança o mundo.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- **15:00, Senado:** sessão especial, Celebrar os 55 anos de atuação do Instituto de Auditoria Independente do Brasil - Ibracon.
+Câmara:
+- **14:00, PLEN:** Sessão Não Deliberativa Solene. Homenagem ao Dia da Bíblia Homenagem ao Dia da Bíblia
+- **16:00, PLEN:** Sessão Não Deliberativa Solene. Homenagem ao Dia do Fonoaudiólogo Homengem ao Dia do Fonoaudiólogo
+- **10:00, CFT:** Audiência Pública. Impactos das inovações normativas relativas a ativos virtuais no Brasil Convidados: 1) Banco Central do Brasil 2) Banco Central do Brasil 3) Comissão de Valores
+- **10:00, CDHMIR:** Audiência Pública. Revisão periódica universal das Nações Unidas Requerimento n. 83/2026 Autora: Dep. Alice Portugal Convidados: · Carlos Márcio Bicalho Cozendey, Embaixador e Sec
+- **10:00, CMO:** Reunião Deliberativa. Discussão e votação de propostas legislativas
+- **14:00, CMO:** Reunião Deliberativa. Discussão e votação de propostas legislativas
