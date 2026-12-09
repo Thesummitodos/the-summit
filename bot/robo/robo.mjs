@@ -20,10 +20,10 @@
 //   TELEGRAM_TOKEN=123456:ABC...
 //   TELEGRAM_CHAT_ID=-1004327842907        (opcional; pode ter vários separados por vírgula)
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
@@ -416,6 +416,22 @@ async function revistaAutomatica(chat) {
   return receberEdicao(chat, txt);
 }
 
+// grava o pedido em edicoes-claude/pedidos/pedido-AAAA-MM-DD.txt (data da edição), substituindo o do mesmo dia
+async function pedidoNoGitHub(texto, ed) {
+  if (!NUVEM || !process.env.GITHUB_TOKEN || !process.env.GITHUB_REPOSITORY) return false;
+  const [d, m, a] = ed.data.split('/');
+  const url = `https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/contents/edicoes-claude/pedidos/pedido-${a}-${m}-${d}.txt`;
+  const h = { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo' };
+  const atual = await fetch(`${url}?ref=main`, { headers: h }).then((r) => (r.ok ? r.json() : null));
+  const r = await fetch(url, {
+    method: 'PUT',
+    headers: { ...h, 'content-type': 'application/json' },
+    body: JSON.stringify({ message: `Robô: pedido da Edição Nº ${ed.numero}`, content: Buffer.from(texto).toString('base64'), branch: 'main', ...(atual?.sha ? { sha: atual.sha } : {}) }),
+  });
+  if (!r.ok) throw new Error(`GitHub ${r.status}`);
+  return true;
+}
+
 async function gerarPedido(chat) {
   const ed = proximaEdicao();
   const lista = estado.noticias.filter((n) => n.entra);
@@ -466,12 +482,16 @@ async function gerarPedido(chat) {
   const arq = join(pasta, `pedido-edicao-${ed.numero}.txt`);
   writeFileSync(arq, p);
   const lidas = textos.filter((t) => t.length).length;
+  // guarda o pedido também no GitHub: pelo celular, o Claude Code na nuvem lê de lá com o comando /edicao
+  const noGitHub = await pedidoNoGitHub(p, ed).catch((e) => (console.log('pedido no GitHub:', e.message), false));
   await enviarArquivo(
     chat,
     arq,
     `📨 <b>Pedido da Edição Nº ${ed.numero}</b>\n${lista.length} notícias (${lidas} com texto completo), mercado e agenda.\n\n` +
-      `1. Abra uma conversa nova no Claude, mande este arquivo e escreva: <b>Escreva a edição</b>.\n` +
-      `2. Quando o Claude devolver a edição, mande o arquivo dele aqui.`,
+      (noGitHub
+        ? `<b>Pelo celular:</b> abra o Claude Code na nuvem (repositório the-summit) e escreva <b>/edicao</b>. O Claude escreve, grava no GitHub e a revista e o carrossel chegam aqui sozinhos.\n\n<b>Ou do jeito antigo:</b> `
+        : '') +
+      `mande este arquivo numa conversa nova do Claude, escreva <b>Escreva a edição</b> e mande aqui o arquivo que ele devolver.`,
   );
   estado.aguardando = 'edicao';
   salvar();
@@ -681,6 +701,64 @@ async function fotosIA(u) {
   } catch (e) {
     return enviar(chat, `⚠️ A versão com fotos da IA não saiu (${esc(e.message.slice(0, 200))}); fica valendo a revista que já mandei.`, VOLTAR);
   }
+}
+
+// ------------------------------------------------------------ 3d. edição escrita pelo Claude na nuvem (celular)
+// Pedido do Henrique (09/12): no Telegram ele toca em 📨 Gerar pedido, cola o pedido no Claude Code na nuvem
+// (comando /edicao) e o Claude grava a edição em edicoes-claude/AAAA-MM-DD.txt no GitHub, com a legenda do
+// carrossel em edicoes-claude/AAAA-MM-DD-legenda.txt. O workflow edicao-claude.yml chama este robô, que monta
+// a revista, manda o PDF no grupo (com 🌐 Publicar no site) e o carrossel feito das páginas da revista.
+const RAIZ = join(AQUI, '..', '..');
+async function edicaoDoGitHub(u) {
+  const chat = CHATS[0];
+  const arq = join(RAIZ, u.arquivo);
+  if (!existsSync(arq)) return enviar(chat, `⚠️ Não achei a edição ${esc(u.arquivo)} no GitHub.`);
+  const txt = readFileSync(arq, 'utf8');
+  if (!/^=== EDIÇÃO ===/m.test(txt)) return enviar(chat, `⚠️ O arquivo ${esc(u.arquivo)} não está no formato da edição (falta o bloco === EDIÇÃO ===).`);
+  await enviar(chat, `📥 Chegou a edição que o Claude escreveu (${esc(basename(u.arquivo))}). Montando a revista no visual novo...`, CANCELAR);
+  estado.edicaoBruta = txt;
+  salvar();
+  const pdf = await montarEdicao(chat);
+  if (!pdf) return;
+  const arqLeg = arq.replace(/\.txt$/, '-legenda.txt');
+  await carrosselDaRevista(chat, pdf, existsSync(arqLeg) ? readFileSync(arqLeg, 'utf8').trim() : '');
+}
+
+// CARROSSEL DA REVISTA: capa, "O dia em N linhas" e a abertura das primeiras matérias, cada página num quadro
+// 1080×1350 (formato do Instagram), separadas para baixar, mais a legenda
+async function carrosselDaRevista(chat, pdf, legenda) {
+  const { PNG } = (await import(pathToFileURL(join(INSTA, 'node_modules', 'pngjs', 'lib', 'png.js')).href)).default;
+  const ms = (estado.edicaoResumo?.materias || []).filter((m) => m.pagina && !/coluna|editorial|convidado|briefing/i.test(m.secao || ''));
+  const pags = [...new Set([1, 2, ...ms.map((m) => m.pagina)])].slice(0, 5);
+  const pasta = join(dirname(pdf), 'carrossel');
+  rmSync(pasta, { recursive: true, force: true });
+  mkdirSync(pasta, { recursive: true });
+  const imagens = [];
+  for (const [k, p] of pags.entries()) {
+    const base = join(pasta, `pagina-${p}`);
+    execFileSync('pdftoppm', ['-png', '-f', String(p), '-l', String(p), '-scale-to-y', '1290', '-scale-to-x', '-1', '-singlefile', pdf, base]);
+    const src = PNG.sync.read(readFileSync(`${base}.png`));
+    const out = new PNG({ width: 1080, height: 1350 });
+    // fundo da cor do canto da página (café na capa, cinza papel nas outras)
+    for (let i = 0; i < out.data.length; i += 4) out.data.set([src.data[0], src.data[1], src.data[2], 255], i);
+    const x0 = Math.max(0, Math.round((1080 - src.width) / 2));
+    const y0 = Math.max(0, Math.round((1350 - src.height) / 2));
+    for (let y = 0; y < Math.min(src.height, 1350); y++) {
+      const ini = y * src.width * 4;
+      out.data.set(src.data.subarray(ini, ini + Math.min(src.width, 1080) * 4), ((y + y0) * 1080 + x0) * 4);
+    }
+    const img = join(pasta, `slide-${k + 1}.png`);
+    writeFileSync(img, PNG.sync.write(out));
+    imagens.push(img);
+  }
+  if (!legenda) {
+    const e = estado.edicaoResumo?.edicao || {};
+    legenda = `${e.capa_manchete || 'A edição de hoje do The Summit'}\n\n${ms.slice(0, 4).map((m) => `• ${m.titulo}`).join('\n')}\n\nEdição Nº ${e.numero || ''} completa no site, link na bio.\n\n#TheSummit #política #economia #direito`;
+  }
+  await enviar(chat, `🎠 <b>CARROSSEL DA REVISTA</b> (${imagens.length} páginas, 1080×1350)\nSalve as imagens na ordem e poste juntas. A legenda vem logo abaixo.`);
+  await enviarAlbum(chat, imagens);
+  await tg('sendMessage', { chat_id: chat, text: legenda });
+  return imagens;
 }
 
 // ------------------------------------------------------------ 4. posts do Instagram (prontos para copiar e postar)
@@ -1081,6 +1159,7 @@ async function principal() {
       }
       try {
         if (u.interno === 'fotos-ia') await fotosIA(u);
+    else if (u.interno === 'edicao-arquivo') await edicaoDoGitHub(u);
     else if (u.callback_query) await aoBotao(u.callback_query);
         else if (u.message?.document) await aoArquivo(u.message);
         else if (u.message?.text) await aoTexto(u.message);
@@ -1095,6 +1174,7 @@ async function principal() {
 // teste sem Telegram: seleção real + pedido real + monta a edição de exemplo de 17/11 com uma coluna colada
 async function testeSeco() {
   const chat = 'seco';
+  if (process.env.SECO_ARQUIVO) return edicaoDoGitHub({ arquivo: process.env.SECO_ARQUIVO });
   await selecao(chat);
   estado.noticias.forEach((n, i) => (n.entra = i % 5 !== 4)); // simula o Matheus tirando algumas
   estado.colunas = [

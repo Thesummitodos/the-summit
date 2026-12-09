@@ -1,0 +1,91 @@
+# Edição escrita pelo Claude na nuvem (pelo celular, comando /edicao): quando chega um arquivo novo em
+# edicoes-claude/AAAA-MM-DD.txt (em qualquer ramo), o robô monta a revista no visual novo e manda no grupo do
+# Telegram o PDF (com 🌐 Publicar no site), o carrossel com as páginas da revista e a legenda.
+name: Edição do Claude (nuvem)
+
+on:
+  push:
+    paths:
+      - 'edicoes-claude/*.txt'
+      - '!edicoes-claude/*-legenda.txt'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: edicao-claude
+  cancel-in-progress: true
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+
+      - name: Qual edição chegou
+        id: arq
+        run: |
+          f=$(git log -1 --name-only --format= -- 'edicoes-claude/*.txt' | grep -v -- '-legenda\.txt$' | grep -v '/pedidos/' | head -1)
+          echo "Edição: $f"
+          [ -n "$f" ] && [ -f "$f" ] || { echo "Nenhuma edição nova."; exit 1; }
+          echo "arquivo=$f" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            radar/insta/package-lock.json
+            bot/package-lock.json
+            bot/ia-fotos/package-lock.json
+
+      - name: Fontes e ferramentas de PDF
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-color-emoji poppler-utils > /dev/null
+
+      - name: Ferramentas (imagens, revista)
+        run: |
+          (cd radar/insta && npm ci --no-audit --no-fund)
+          (cd bot && npm ci --no-audit --no-fund)
+          (cd bot/ia-fotos && ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci --no-audit --no-fund) || echo "CLIP não instalou: fotos do jeito de sempre"
+
+      - name: Lembrar o modelo do CLIP
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: bot/ia-fotos/modelos
+          key: ia-clip16-v1
+
+      - name: Lembrar as fotos já baixadas
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bot/montador/fotos-extras
+            radar/insta/cache-fotos
+          key: robo-fotos-${{ github.run_id }}
+          restore-keys: robo-fotos-
+
+      - name: Montar a revista e mandar no Telegram
+        env:
+          UPDATE: '{"interno":"edicao-arquivo","arquivo":"${{ steps.arq.outputs.arquivo }}"}'
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ROBO_GIST_ID: ${{ secrets.ROBO_GIST_ID }}
+          ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node bot/robo/robo.mjs --nuvem
+
+      - name: Guardar as fotos baixadas
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            bot/montador/fotos-extras
+            radar/insta/cache-fotos
+          key: robo-fotos-${{ github.run_id }}
