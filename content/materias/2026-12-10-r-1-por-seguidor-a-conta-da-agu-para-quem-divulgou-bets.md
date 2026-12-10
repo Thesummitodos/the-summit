@@ -32,7 +32,7 @@ citacao:
 ---
 A Advocacia-Geral da União, a AGU, entrou na Justiça contra dez influenciadores que fizeram propaganda de sites de apostas depois que as bets foram proibidas, em setembro. Pede R$ 29,5 milhões no total.
 
-A conta é curiosa: R$ 1 por seguidor. Quem insistiu, usou conta reserva, trocou texto por emoji para enganar a moderação ou mirou crianças, com desenhos da Turma da Mônica, por exemplo, levou 50% a mais. As cobranças vão de R$ 127 mil a R$ 12 milhões por pessoa. Se a AGU ganhar, o dinheiro vai para o Fundo de Defesa de Direitos Difusos.
+A conta é curiosa: R$ 1 por seguidor. Quem insistiu ou mirou crianças levou 50% a mais. As cobranças vão de R$ 127 mil a R$ 12 milhões por pessoa.
 
 ## Por que o governo diz que é dano a todos
 
@@ -40,11 +40,11 @@ Os dados da Saúde: os atendimentos no SUS por jogo patológico subiram 140% ent
 
 ## O outro lado
 
-A defesa dos citados não respondeu à Agência Brasil. A própria proibição está em xeque: a medida provisória vale só até o início de 2027 e, se o Congresso não votar, as bets voltam. O Supremo também analisa se a proibição vale.
+A defesa dos citados não respondeu à Agência Brasil. E a medida provisória que proibiu as bets vale só até o início de 2027: se o Congresso não votar, elas voltam.
 
 ## Viu propaganda de bet?
 - **Denuncie:** à Senacon, a Secretaria Nacional do Consumidor, ou pela plataforma Fala.Br. Foi daí que veio a maior parte das provas desta ação.
 
 ## O que muda agora
 
-A Justiça decide se aceita a ação e o critério de R$ 1 por seguidor. Se aceitar, vira um aviso caro para quem pensar em divulgar aposta ilegal.
+A Justiça decide se aceita a ação e o critério de R$ 1 por seguidor.

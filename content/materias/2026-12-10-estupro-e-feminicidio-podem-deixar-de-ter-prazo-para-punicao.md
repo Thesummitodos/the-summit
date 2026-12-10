@@ -12,7 +12,7 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-12-10/2023-07-13-senador-fabiano-contarato-pt-fc2fb1.jpg"
+  arquivo: "/uploads/2026-12-10/2023-07-13-senador-fabiano-contarato-pt-a26a27.jpg"
   credito: "Imagem: Senado Federal / Wikimedia Commons (CC BY 2.0)"
   alt: "2023-07-13 Senador Fabiano Contarato (PT-ES) e família"
 fontes: ["G1: tramitação, justificativa e histórico","CNN Brasil: dados do Ministério da Justiça"]
@@ -37,8 +37,6 @@ Hoje existe um prazo, a prescrição. Passou o tempo, o Estado perde o direito d
 ## Por que isso importa
 
 As autoras, 15 senadoras lideradas por Leila Barros (PDT-DF), lembram que muitas vítimas levam anos para denunciar: medo de represália, dependência financeira, vergonha ou porque ainda vivem com o agressor. O relator, Fabiano Contarato (PT-ES), incluiu o feminicídio no texto.
-
-Os números do Ministério da Justiça: de janeiro a junho de 2026, foram ao menos 10.248 estupros registrados, 57 por dia, alta de 0,71% sobre o mesmo período de 2025.
 
 ## O outro lado
 
