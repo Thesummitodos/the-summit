@@ -20,13 +20,22 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
 
 - **Tom:** um pouco mais informal que o da receita, como quem explica para um amigo esperto de 25 anos.
   Frases curtas, voz ativa, "você" quando ajudar. Sem gíria forçada, sem emoji, sem exclamação. Continua sério.
-- **Revista curta, no máximo 8 páginas** (capa, "O dia em 4 linhas", matérias, agenda e fontes, contracapa):
-  só **4 matérias** (5 se forem curtas), escolhidas entre as que **pesam no bolso** (imposto, juros, preços,
-  emprego, consumidor) **ou nos direitos de quem lê** (leis, Justiça, saúde, segurança). Sem Editorial, sem
-  Briefing, sem Mundo/Rio/Religião só para preencher. Cada matéria com 220 a 300 palavras (a letra é grande, para ler no carrossel; texto maior vaza ou sai do PDF), etiqueta
-  "Seu bolso · ..." ou "Seus direitos · ...", `numeros:` com 4 itens, um quadro prático curto e "O que isso muda
-  pra você" quando couber. Agenda com 3 itens que afetam o leitor. A mais importante vem primeiro: o que passar
-  de 8 páginas o montador tira do PDF (fica só no site). Teste local opcional: `bot/montador/montar.mjs`.
+- **Revista no formato do celular (4:5, desde 10/12):** cada página da revista é um slide do carrossel, igual.
+  Capa, "O dia em 4 linhas", e **2 páginas por notícia**: abertura (foto, etiqueta, título, linha fina) e resumo
+  (o `resumo:`, os 4 `numeros:` e o `em_uma_linha:` como "Na prática"). Depois agenda, fontes e a arte da semana.
+  Só **4 matérias**, escolhidas entre as que **pesam no bolso** (imposto, juros, preços, emprego, consumidor)
+  **ou nos direitos de quem lê** (leis, Justiça, saúde, segurança). Sem Editorial, sem Briefing, sem
+  Mundo/Rio/Religião só para preencher. A mais importante vem primeiro (as 4 primeiras vão para o carrossel).
+- **Cada matéria tem:**
+  - `resumo:` **obrigatório, 90 a 110 palavras, numa linha só**, com ` // ` separando os 2 parágrafos. É o texto
+    da página do carrossel: o fato, o número que importa e o que muda pra você. Frases curtas. Letra grande:
+    passou de 110 palavras, o montador corta o fim e avisa.
+  - `titulo:` até 70 letras; `linha_fina:` até 150 letras; `em_uma_linha:` até 110 letras;
+    `numeros:` 4 itens com valor curto (até 9 letras, ex.: `R$ 636 bi`) e legenda até 35 letras.
+  - etiqueta "Seu bolso · ..." ou "Seus direitos · ...".
+  - O texto completo depois do `---` (180 a 260 palavras, com "O que isso muda pra você" quando couber e um quadro
+    prático curto) vai só para o site. Agenda com 3 itens que afetam o leitor.
+  - Teste local opcional: `bot/montador/montar.mjs`.
 - **Economia (parte do Henrique):** a matéria de Economia e Mercados usa a tabela MERCADO do pedido e, se
   ajudar, `public/dados/cotacoes.json` e `public/dados/focus.json` (cópia oficial do Banco Central). Sempre com
   "O que isso muda pra você" (efeito no bolso: juros, dólar, preços) antes de "O que muda agora".
@@ -37,7 +46,7 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
   "The Summit".
 
 ## 3. Legenda do carrossel
-O carrossel sai sozinho das páginas da revista (capa, "O dia em 4 linhas" e as aberturas das matérias).
+O carrossel sai sozinho das páginas da revista (capa, "O dia em 4 linhas" e as 2 páginas de cada uma das 4 notícias, 10 slides).
 Escreva só a legenda: 1 frase de gancho, 3 a 4 tópicos curtos com as notícias do carrossel, "Edição Nº X completa
 no site, link na bio." e 4 a 6 hashtags. Sem travessão.
 

@@ -729,13 +729,24 @@ async function edicaoDoGitHub(u) {
 async function carrosselDaRevista(chat, pdf, legenda) {
   const { PNG } = (await import(pathToFileURL(join(INSTA, 'node_modules', 'pngjs', 'lib', 'png.js')).href)).default;
   const ms = (estado.edicaoResumo?.materias || []).filter((m) => m.pagina && !/coluna|editorial|convidado|briefing/i.test(m.secao || ''));
-  const pags = [...new Set([1, 2, ...ms.map((m) => m.pagina)])].slice(0, 5);
+  // revista no formato do celular (4:5, 10/12): o carrossel são as próprias páginas, sem mudar nada:
+  // capa, "O dia em 4 linhas" e as 2 páginas de cada uma das 4 primeiras notícias (10 slides)
+  const celular = estado.edicaoResumo?.formato === 'celular';
+  const pags = celular
+    ? [...new Set([1, 2, ...ms.slice(0, 4).flatMap((m) => [m.pagina, m.pagina + 1])])].slice(0, 10)
+    : [...new Set([1, 2, ...ms.map((m) => m.pagina)])].slice(0, 5);
   const pasta = join(dirname(pdf), 'carrossel');
   rmSync(pasta, { recursive: true, force: true });
   mkdirSync(pasta, { recursive: true });
   const imagens = [];
   for (const [k, p] of pags.entries()) {
     const base = join(pasta, `pagina-${p}`);
+    if (celular) {
+      // página de 432 x 540 pt a 180 dpi = 1080 x 1350, o tamanho do post
+      execFileSync('pdftoppm', ['-png', '-f', String(p), '-l', String(p), '-r', '180', '-singlefile', pdf, join(pasta, `slide-${k + 1}`)]);
+      imagens.push(join(pasta, `slide-${k + 1}.png`));
+      continue;
+    }
     execFileSync('pdftoppm', ['-png', '-f', String(p), '-l', String(p), '-scale-to-y', '1290', '-scale-to-x', '-1', '-singlefile', pdf, base]);
     const src = PNG.sync.read(readFileSync(`${base}.png`));
     const out = new PNG({ width: 1080, height: 1350 });
@@ -755,7 +766,7 @@ async function carrosselDaRevista(chat, pdf, legenda) {
     const e = estado.edicaoResumo?.edicao || {};
     legenda = `${e.capa_manchete || 'A edição de hoje do The Summit'}\n\n${ms.slice(0, 4).map((m) => `• ${m.titulo}`).join('\n')}\n\nEdição Nº ${e.numero || ''} completa no site, link na bio.\n\n#TheSummit #política #economia #direito`;
   }
-  await enviar(chat, `🎠 <b>CARROSSEL DA REVISTA</b> (${imagens.length} páginas, 1080×1350)\nSalve as imagens na ordem e poste juntas. A legenda vem logo abaixo.`);
+  await enviar(chat, `🎠 <b>CARROSSEL DA REVISTA</b> (${imagens.length} páginas, 1080×1350${celular ? ', iguais às da revista' : ''})\nSalve as imagens na ordem e poste juntas. A legenda vem logo abaixo.`);
   await enviarAlbum(chat, imagens);
   await tg('sendMessage', { chat_id: chat, text: legenda });
   return imagens;

@@ -76,6 +76,7 @@ Primeira frase do que muda...
 | `busca_foto` | não | termos para buscar fotos extras do assunto, separados por `|` (ex.: `NVIDIA Headquarters | Nvidia GPU`). Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
 | `numeros` | não | até 4 linhas `valor | legenda` |
 | `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 10/12) | o texto da página de resumo da revista 4:5 (= slide do carrossel): 90 a 110 palavras numa linha só, ` // ` separa os parágrafos. Sem ele, o montador usa as primeiras frases do texto e avisa. O texto completo continua indo para o site |
 | `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
 | `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
 | `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |

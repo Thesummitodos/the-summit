@@ -1,0 +1,169 @@
+/* =====================================================================================
+   REVISTA NO FORMATO DO CELULAR (10/12/2026, pedido do Henrique)
+   Cada página tem o tamanho de um post do Instagram (4:5, 432 x 540 pt = 1080 x 1350 px a 180 dpi).
+   O carrossel é a própria revista: capa, "O dia em 4 linhas" e 2 páginas por notícia (abertura com foto e
+   página com o resumo). Letra grande, uma coluna, texto alinhado à esquerda.
+   Mesmas cores e letras do molde Blocos (molde.css): Anton nos títulos, Nunito no texto, Space Mono nos rótulos.
+   As caixas .fit têm altura fixa: o script da página diminui a letra (até 80%) e, se ainda não couber, tira
+   o que é opcional (data-opc) e por último corta frases do fim do texto (o montador avisa).
+   ===================================================================================== */
+:root { --creme: #F1F1EE; --papel: #E8E8E5; --preto: #15110F; --cafe: #1C1613; --vermelho: #5E241B; --dourado: #E0A23A; --ouro2: #F2C46D;
+  --cinza: #5E534A; --bege: #D8D8D4; --linha: #CFCFCB; --rosa: #F0D6D0;
+  --display: Anton, Impact, 'Arial Narrow', sans-serif; --texto: Nunito, 'Segoe UI', Arial, sans-serif; --mono: 'Space Mono', ui-monospace, monospace; }
+@page {
+  size: 432pt 540pt;
+  margin: 46pt 30pt 40pt;
+  background: var(--papel);
+  @top-left { content: 'THE SUMMIT'; font: 400 13pt Anton, sans-serif; color: var(--vermelho); vertical-align: middle; }
+  @top-right { content: '__CABECALHO__'; font: 400 7pt 'Space Mono', monospace; letter-spacing: .5pt; color: var(--cinza); vertical-align: middle; }
+  @bottom-left { content: 'THESUMMITBRASIL.COM.BR'; font: 400 7pt 'Space Mono', monospace; letter-spacing: 1pt; color: var(--cinza); vertical-align: middle; }
+  @bottom-right { content: counter(page); font: 400 14pt Anton, sans-serif; color: var(--vermelho); vertical-align: middle; }
+}
+@page cheia { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--papel); color: var(--preto); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 400 13pt/1.42 var(--texto); }
+p { margin: 0 0 .55em; }
+.nq { white-space: nowrap; }
+
+/* página inteira (capa, aberturas, resumos): tamanho exato de um slide */
+.sl { page: cheia; position: relative; width: 432pt; height: 540pt; overflow: hidden; break-after: page; break-inside: avoid; display: flex; flex-direction: column; }
+.sl img { display: block; }
+.marca { font: 400 13pt/1 var(--display); color: var(--vermelho); letter-spacing: .3pt; }
+.marca span { color: var(--preto); }
+.n-pag { position: absolute; right: 18pt; bottom: 12pt; font: 400 14pt/1 var(--display); color: var(--vermelho); z-index: 4; }
+.rodape { position: absolute; left: 24pt; bottom: 15pt; font: 400 6.8pt var(--mono); letter-spacing: 1pt; color: var(--cinza); z-index: 4; }
+.etq { display: inline-block; align-self: flex-start; font: 700 7.6pt/1.2 var(--mono); letter-spacing: 1.6pt; text-transform: uppercase; background: var(--dourado); color: var(--preto); padding: 4pt 8pt; }
+.cred { font: 400 6pt/1.3 var(--mono); color: var(--cinza); }
+
+/* caixa que se ajusta: ocupa o espaço que sobra e nunca passa dele */
+.fit { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+
+/* ---------- 1. capa ---------- */
+.capa { background: var(--papel); }
+.capa .c-topo { display: flex; justify-content: space-between; padding: 16pt 24pt 0; font: 400 6.8pt var(--mono); letter-spacing: .8pt; text-transform: uppercase; color: var(--cinza); }
+.capa .c-marca { padding: 4pt 22pt 0; font: 400 78pt/1 var(--display); color: var(--preto); letter-spacing: 0; }
+.capa .c-marca span { color: var(--vermelho); }
+.capa .c-fio { height: 7pt; background: var(--vermelho); margin-top: 6pt; }
+.capa .c-foto { position: relative; flex: 1 1 auto; min-height: 120pt; background: var(--cafe); }
+.capa .c-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.capa .c-pe { position: relative; background: var(--vermelho); color: var(--creme); padding: 16pt 24pt 14pt; border-top: 7pt solid var(--dourado); max-height: 230pt; }
+.capa .c-pe .fit { font-size: 13pt; }
+.capa .c-dest { font: 400 4.2em/.95 var(--display); color: var(--ouro2); }
+.capa .c-frase { font: 400 1.85em/1.05 var(--display); text-transform: uppercase; margin-top: 4pt; }
+.capa .c-chama { display: flex; justify-content: space-between; align-items: center; background: var(--cafe); color: var(--ouro2); padding: 10pt 24pt; font: 700 7.6pt var(--mono); letter-spacing: 1.6pt; text-transform: uppercase; }
+.capa .c-chama b { font: 400 15pt/1 var(--display); color: var(--creme); letter-spacing: 0; }
+
+/* ---------- 2. o dia em 4 linhas ---------- */
+.dia { background: var(--papel); padding: 22pt 24pt 34pt; }
+.dia .d-cab { display: flex; justify-content: space-between; align-items: baseline; }
+.dia h1 { font: 400 36pt/1 var(--display); text-transform: uppercase; margin: 10pt 0 4pt; }
+.dia h1 span { color: var(--vermelho); }
+.dia .d-sub { font: 400 7.2pt var(--mono); letter-spacing: .6pt; color: var(--cinza); text-transform: uppercase; margin-bottom: 12pt; }
+.dia .fit { font-size: 13pt; gap: .5em; }
+.dia .d-item { display: grid; grid-template-columns: 2.6em 1fr; background: var(--creme); flex: 0 0 auto; }
+.dia .d-n { display: flex; align-items: center; justify-content: center; font: 400 2em/1 var(--display); background: var(--vermelho); color: var(--creme); }
+.dia .d-item:nth-child(even) .d-n { background: var(--dourado); color: var(--preto); }
+.dia .d-txt { padding: .5em .7em .55em; }
+.dia .d-sec { display: block; font: 700 .56em/1.3 var(--mono); letter-spacing: 1.2pt; text-transform: uppercase; color: var(--vermelho); }
+.dia .d-tit { display: block; font: 400 1.22em/1.12 var(--display); text-transform: uppercase; margin: .15em 0 .2em; }
+.dia .d-lin { display: block; font: 600 .86em/1.32 var(--texto); color: var(--cinza); }
+.dia .d-cred { position: absolute; left: 24pt; right: 60pt; bottom: 14pt; }
+
+/* ---------- 3. abertura da notícia (foto + título) ---------- */
+.ab { background: var(--cafe); color: var(--creme); }
+.ab .a-foto { position: relative; height: 290pt; flex: 0 0 auto; background: var(--vermelho); border-bottom: 7pt solid var(--dourado); }
+.ab .a-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.ab .a-selo { position: absolute; left: 0; top: 16pt; background: var(--papel); padding: 6pt 10pt 5pt 24pt; z-index: 2; }
+.ab .a-tit { padding: 16pt 24pt 34pt; }
+.ab .a-tit .fit { font-size: 15pt; gap: .55em; }
+.ab .a-fina { font-size: .9em !important; }
+.ab h1 { font: 400 2.25em/1.04 var(--display); text-transform: uppercase; margin: 0; letter-spacing: .1pt; }
+.ab .a-fina { font: 600 1em/1.36 var(--texto); color: var(--rosa); margin: 0; }
+.ab .a-cred { position: absolute; left: 24pt; right: 60pt; bottom: 13pt; color: var(--rosa); opacity: .8; }
+.ab .n-pag { color: var(--ouro2); }
+.ab .a-tit { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+/* rodízio de cores (nenhuma notícia igual à anterior) */
+.ab.v1 { background: var(--vermelho); }
+.ab.v1 .etq { background: var(--ouro2); }
+.ab.v2 { background: var(--dourado); color: var(--preto); }
+.ab.v2 .etq { background: var(--vermelho); color: var(--creme); }
+.ab.v2 .a-fina { color: var(--cafe); }
+.ab.v2 .a-foto { border-bottom-color: var(--vermelho); }
+.ab.v2 .a-cred { color: var(--cafe); }
+.ab.v2 .n-pag { color: var(--vermelho); }
+.ab.v3 { background: var(--papel); color: var(--preto); }
+.ab.v3 .a-foto { border-bottom-color: var(--vermelho); }
+.ab.v3 h1 { color: var(--vermelho); }
+.ab.v3 .a-fina { color: var(--cinza); }
+.ab.v3 .a-cred { color: var(--cinza); }
+.ab.v3 .n-pag { color: var(--vermelho); }
+/* sem foto: título grande no meio da página */
+.ab.sem-foto .a-foto { display: none; }
+.ab.sem-foto .a-tit { justify-content: center; padding-top: 60pt; }
+.ab.sem-foto .a-tit .fit { font-size: 17pt; flex: 0 1 auto; }
+
+/* ---------- 4. resumo da notícia ---------- */
+.rs { background: var(--papel); padding: 18pt 24pt 34pt; }
+.rs .r-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10pt; }
+.rs .r-cab .etq { background: var(--preto); color: var(--creme); }
+.rs .fit { font-size: 13.4pt; gap: .62em; }
+.rs h2 { font: 400 1.5em/1.06 var(--display); text-transform: uppercase; color: var(--vermelho); margin: 0; flex: 0 0 auto; }
+.rs .r-txt { flex: 0 0 auto; }
+.rs .r-txt p { margin: 0 0 .5em; }
+.rs .r-txt p:last-child { margin-bottom: 0; }
+.rs .r-num { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt; flex: 0 0 auto; }
+.rs .r-num > div { padding: .42em .6em .5em; background: var(--cafe); color: var(--creme); }
+.rs .r-num > div:nth-child(2) { background: var(--dourado); color: var(--preto); }
+.rs .r-num > div:nth-child(3) { background: var(--creme); color: var(--preto); }
+.rs .r-num > div:nth-child(4) { background: var(--rosa); color: var(--preto); }
+.rs .r-num > div:nth-child(3) b, .rs .r-num > div:nth-child(4) b { color: var(--vermelho); }
+.rs .r-num b { display: block; font: 400 1.55em/1.05 var(--display); }
+.rs .r-num span { display: block; font: 600 .66em/1.25 var(--texto); }
+.rs .r-pra { flex: 0 0 auto; background: var(--vermelho); color: var(--creme); padding: .55em .75em .6em; border-left: 7pt solid var(--dourado); font: 700 .86em/1.34 var(--texto); }
+.rs .r-pra i { display: block; font: 700 .64em/1.3 var(--mono); font-style: normal; letter-spacing: 1.4pt; text-transform: uppercase; color: var(--ouro2); margin-bottom: .2em; }
+.rs.v1 h2 { color: var(--preto); }
+.rs.v2 .r-cab .etq { background: var(--vermelho); }
+
+/* ---------- 5. coluna e opinião (uma página, o resto no site) ---------- */
+.col { background: var(--papel); }
+.col .k-cab { display: flex; gap: 12pt; align-items: center; background: var(--cafe); color: var(--creme); padding: 18pt 24pt 14pt; border-bottom: 7pt solid var(--dourado); flex: 0 0 auto; }
+.col .k-ret { width: 64pt; height: 64pt; border-radius: 50%; overflow: hidden; flex: 0 0 auto; background: var(--vermelho); }
+.col .k-ret img { width: 100%; height: 100%; object-fit: cover; }
+.col .k-tit { flex: 1; display: flex; flex-direction: column; gap: 5pt; }
+.col h1 { font: 400 19pt/1.05 var(--display); text-transform: uppercase; margin: 0; }
+.col .k-corpo { padding: 14pt 24pt 34pt; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.col .fit { font-size: 12.4pt; }
+.col .k-fina { font: 600 1em/1.36 var(--texto); color: var(--cinza); margin: 0 0 .5em; }
+.col .k-txt p { margin: 0 0 .5em; }
+.col .k-site { display: flex; gap: 10pt; align-items: center; background: var(--vermelho); color: var(--creme); padding: 8pt 10pt; margin-top: 8pt; flex: 0 0 auto; }
+.col .k-site b { display: block; font: 400 14pt/1.05 var(--display); text-transform: uppercase; }
+.col .k-site span { font: 400 6.6pt var(--mono); color: var(--ouro2); }
+.col .qr { display: block; flex: 0 0 auto; background: var(--creme); }
+.col .qr svg { width: 100%; height: 100%; display: block; }
+.col .selo { font: 700 7pt var(--mono); letter-spacing: 1pt; text-transform: uppercase; color: var(--ouro2); }
+
+/* ---------- 6. agenda e fontes (texto corrido, pode ocupar mais de uma página) ---------- */
+.serv { break-before: page; }
+.serv .etq { background: var(--preto); color: var(--creme); }
+.serv h1 { font: 400 30pt/1 var(--display); text-transform: uppercase; margin: 8pt 0 4pt; }
+.serv .s-fina { font: 600 11pt/1.35 var(--texto); color: var(--cinza); margin-bottom: 12pt; }
+.serv ul, .serv ol { margin: 0; padding: 0; list-style: none; }
+.ag-lista li, .ag-lista p { font: 400 12.5pt/1.4 var(--texto); padding: 7pt 0 7pt 12pt; border-left: 5pt solid var(--dourado); background: var(--creme); margin: 0 0 6pt; }
+.fontes { margin-top: 22pt; }
+.fontes h1 { font-size: 22pt; }
+.fontes .f-grupo { break-inside: avoid; margin-bottom: 8pt; }
+.fontes .f-rot { font: 700 7pt var(--mono); letter-spacing: 1.2pt; text-transform: uppercase; color: var(--vermelho); }
+.fontes p { font: 400 9.5pt/1.35 var(--texto); margin: 0; }
+
+/* ---------- 7. última página: arte da semana ---------- */
+.arte { background: var(--cafe); }
+.arte .as-arte { position: relative; flex: 1 1 auto; overflow: hidden; }
+.arte .as-arte svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.arte .as-pe { flex: 0 0 auto; background: var(--cafe); border-top: 7pt solid var(--dourado); display: flex; align-items: center; gap: 14pt; padding: 14pt 22pt; }
+.arte .as-n { font: 400 48pt/1 var(--display); color: var(--ouro2); white-space: nowrap; }
+.arte .as-n span { font-size: 22pt; color: var(--rosa); }
+.arte .as-txt { flex: 1; display: flex; flex-direction: column; gap: 4pt; }
+.arte .as-rot { font: 700 6.4pt var(--mono); letter-spacing: 1.2pt; color: var(--ouro2); }
+.arte .as-t { font: 400 15pt/1.08 var(--display); text-transform: uppercase; color: var(--creme); }
+.arte .as-s { font: 600 9pt/1.3 var(--texto); color: var(--rosa); }

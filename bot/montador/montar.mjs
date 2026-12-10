@@ -956,6 +956,268 @@ function paginaArte(e) {
 
 // ------------------------------------------------------------ montagem
 
+// ------------------------------------------------------------ REVISTA NO FORMATO DO CELULAR (4:5)
+// Pedido do Henrique (10/12/2026): o carrossel do Instagram é a própria revista, página por página, então a
+// revista passa a ter o tamanho de um post (4:5), letra grande e notícia bem resumida. Por notícia, 2 páginas:
+// abertura (foto, título, linha fina) e resumo (texto de 90 a 120 palavras, os 4 números e "Na prática").
+// O texto do resumo vem do campo "resumo:" da matéria; sem ele, as primeiras frases do texto (até ~110 palavras).
+// O texto completo continua indo para o site. FORMATO=a4 no ambiente volta à revista A4 antiga.
+const CELULAR = (process.env.FORMATO || 'celular') !== 'a4';
+const MAX_NOTICIAS = Number(process.env.MAX_NOTICIAS || 6);
+const ehOpiniao = (m) => /coluna|editorial|convidado/i.test(m.secao || '');
+const palavrasDe = (s) => semMd(s).split(/\s+/).filter(Boolean).length;
+const frasesDe = (s) => semMd(s).replace(/\s+/g, ' ').trim().match(FRASE) || [semMd(s).trim()];
+// resumo em 1 ou 2 parágrafos: "resumo:" da matéria (" // " separa parágrafos) ou as primeiras frases do texto
+function resumoDe(m, limite = 115) {
+  if (m.resumo) {
+    const partes = m.resumo.split(/\s+\/\/\s+/).map((s) => s.trim()).filter(Boolean);
+    if (partes.length > 1) return partes;
+    // um parágrafo só e comprido: quebra na frase mais perto do meio
+    const fr = frasesDe(partes[0] || '');
+    if (palavrasDe(partes[0] || '') < 60 || fr.length < 3) return partes;
+    let soma = 0;
+    const meio = palavrasDe(partes[0]) / 2;
+    const k = fr.findIndex((f) => (soma += palavrasDe(f)) >= meio);
+    return [fr.slice(0, k + 1).join(' '), fr.slice(k + 1).join(' ')].filter(Boolean);
+  }
+  m.resumoAuto = true;
+  const pars = [];
+  let total = 0;
+  let parou = false;
+  const linhas = (m.corpo || '').split(/\n\s*\n/).map((b) => b.trim()).filter((b) => b && !/^(##|:::|-\s|\d+\.\s)/.test(b));
+  for (const b of linhas) {
+    const out = [];
+    for (const f of frasesDe(b)) {
+      const n = palavrasDe(f);
+      if (total && total + n > limite) { parou = true; break; }
+      out.push(f);
+      total += n;
+    }
+    if (out.length) pars.push(out.join(' '));
+    if (parou) break;
+  }
+  return pars.slice(0, 3);
+}
+
+function dataLongaDe(e) {
+  const [d, mes, a] = (e.data || '').split('/');
+  const dia = DIAS[new Date(`${a}-${mes}-${d}T12:00:00-03:00`).getDay()] || '';
+  return `${dia.charAt(0).toUpperCase()}${dia.slice(1)}, ${+d} de ${MESES[+mes - 1]} de ${a}`;
+}
+const imgTag = (arq) => (arq ? `<img src="${pathToFileURL(arq).href}">` : '');
+
+function capaCel(e, materias, nNoticias) {
+  const comFoto = (m) => arquivoFoto(m) && !ehOpiniao(m) && !PRINCIPAL.get(m)?.retrato;
+  const manchete = materias.find((m) => e.capa_foto && comFoto(m) && par(m.foto || '', 0) && e.capa_foto.startsWith(par(m.foto || '', 0))) || materias.find(comFoto);
+  CREDITO_CAPA = manchete ? semMd(legendaDe(manchete).replace(/<[^>]+>/g, '')).replace(/^.*?Imagem:\s*/, '') : '';
+  return `
+<section class="sl capa">
+  <div class="c-topo"><span>Edição Nº ${esc(e.numero)}</span><span>${esc(dataLongaDe(e))}</span></div>
+  <div class="c-marca">THE <span>SUMMIT</span></div>
+  <div class="c-fio"></div>
+  <div class="c-foto">${manchete ? imgTag(arquivoFoto(manchete)) : ''}</div>
+  <div class="c-pe"><div class="fit">
+    ${e.capa_destaque ? `<div class="c-dest">${esc(e.capa_destaque)}</div>` : ''}
+    <div class="c-frase">${inline(e.capa_manchete || '')}</div>
+  </div></div>
+  <div class="c-chama"><span>Seu bolso · Seus direitos</span><b>${nNoticias} notícias →</b></div>
+</section>`;
+}
+
+function diaCel(e, materias, pags) {
+  const linhas = linhasDoDia(e, materias, 4);
+  return `
+<section class="sl dia">
+  <div class="d-cab"><div class="marca">THE <span>SUMMIT</span></div><span class="cred">EDIÇÃO Nº ${esc(e.numero)} · ${esc(e.data)}</span></div>
+  <h1>O dia em <span>${linhas.length}</span> linhas</h1>
+  <div class="d-sub">As notícias de ${esc(e.dia_coberto || 'ontem')}, explicadas</div>
+  <div class="fit">${linhas
+    .map(
+      (l, k) => `<div class="d-item"><span class="d-n">${k + 1}</span><span class="d-txt"><span class="d-sec">${esc(l.m.etiqueta || l.m.secao || '')} · p. ${pags[materias.indexOf(l.m)] ?? ''}</span><span class="d-tit">${inline(l.t)}</span>${l.linha ? `<span class="d-lin" data-opc="${4 - k}">${inline(l.linha)}</span>` : ''}</span></div>`,
+    )
+    .join('')}</div>
+  ${CREDITO_CAPA && !/a definir|reprodu/i.test(CREDITO_CAPA) ? `<div class="cred d-cred">Foto da capa: ${esc(CREDITO_CAPA)}</div>` : ''}
+  <span class="n-pag">2</span>
+</section>`;
+}
+
+function noticiaCel(m, k, pag) {
+  const v = k % 4;
+  const arq = arquivoFoto(m);
+  const leg = semMd(legendaDe(m).replace(/<[^>]+>/g, ''));
+  const numeros = (m.numeros || []).slice(0, 4);
+  const resumo = resumoDe(m);
+  const abertura = `
+<section class="sl ab v${v}${arq ? '' : ' sem-foto'}">
+  <div class="a-foto">${imgTag(arq)}<div class="a-selo marca">THE <span>SUMMIT</span></div></div>
+  <div class="a-tit"><div class="fit">
+    <span class="etq">${esc(m.etiqueta || m.secao || '')}</span>
+    <h1>${inline(m.titulo)}</h1>
+    ${m.linha_fina ? `<p class="a-fina" data-opc="1">${inline(m.linha_fina)}</p>` : ''}
+  </div></div>
+  ${arq && leg ? `<div class="cred a-cred">${esc(leg)}</div>` : ''}
+  <span class="n-pag">${pag}</span>
+</section>`;
+  const resumoHTML = `
+<section class="sl rs v${v}">
+  <div class="r-cab"><div class="marca">THE <span>SUMMIT</span></div><span class="etq">${esc(m.etiqueta || m.secao || '')}</span></div>
+  <div class="fit">
+    <h2>${inline(tituloCurto(m.titulo))}</h2>
+    <div class="r-txt cortavel">${resumo.map((p) => `<p>${inline(p)}</p>`).join('')}</div>
+    ${numeros.length ? `<div class="r-num" data-opc="2">${numeros.map((n) => `<div><b>${esc(par(n, 0))}</b><span>${esc(par(n, 1))}</span></div>`).join('')}</div>` : ''}
+    ${m.em_uma_linha ? `<div class="r-pra" data-opc="1"><i>Na prática</i>${inline(m.em_uma_linha)}</div>` : ''}
+  </div>
+  <span class="rodape">Texto completo em thesummitbrasil.com.br</span>
+  <span class="n-pag">${pag + 1}</span>
+</section>`;
+  return abertura + resumoHTML;
+}
+
+function colunaCel(m, pag) {
+  const ehColuna = /coluna/i.test(m.secao || '');
+  const retrato = RETRATO.get(m) || (PRINCIPAL.get(m)?.retrato ? PRINCIPAL.get(m) : null);
+  const { texto } = resumirColuna(m.corpo || '', 1100, m.linha_fina);
+  const pars = corpoHTML(texto).filter((b) => b.startsWith('<p'));
+  const url = urlColuna(m);
+  const selo = ehColuna && m.revisada !== 'sim' ? '<div class="selo">Rascunho · para revisão do autor</div>' : '';
+  return `
+<section class="sl col">
+  <div class="k-cab">
+    ${retrato ? `<div class="k-ret">${imgTag(retrato.arq)}</div>` : ''}
+    <div class="k-tit"><span class="etq">${esc(ehColuna ? `Coluna · ${m.autor || 'Matheus Senra'}` : m.secao || 'Opinião')}</span><h1>${inline(m.titulo)}</h1>${selo}</div>
+  </div>
+  <div class="k-corpo">
+    <div class="fit">
+      ${m.linha_fina ? `<p class="k-fina" data-opc="1">${inline(m.linha_fina)}</p>` : ''}
+      <div class="k-txt cortavel">${pars.join('')}</div>
+    </div>
+    <div class="k-site">${QR[url] ? `<span class="qr" style="width:46pt;height:46pt">${QR[url]}</span>` : ''}<div><b>Continue lendo no site</b><span>${esc(url.replace('https://', ''))}</span></div></div>
+  </div>
+  <span class="n-pag">${pag}</span>
+</section>`;
+}
+
+function servicoCel(agenda, materias) {
+  const fontes = materias
+    .filter((m) => (m.fontes || []).length)
+    .map((m) => `<div class="f-grupo"><div class="f-rot">${esc(/coluna/i.test(m.secao || '') ? `Coluna · ${m.autor || 'Matheus Senra'}` : m.etiqueta || m.secao || '')}</div>${m.fontes.map((f) => `<p>${inline(f)}</p>`).join('')}</div>`)
+    .join('');
+  return `
+<section class="serv agenda">
+  ${agenda.trim() ? `<span class="etq">Serviço</span><h1>Agenda de amanhã</h1><p class="s-fina">O que acompanhar.</p><div class="ag-lista">${corpoHTML(agenda).join('\n')}</div>` : ''}
+  <div class="fontes"><h1>Fontes</h1><p class="s-fina">Números, nomes e datas conferidos em pelo menos duas fontes.</p>${fontes}</div>
+</section>`;
+}
+
+function arteCel(e) {
+  const arte = arteDaSemana(e.data);
+  return `
+<section class="sl arte">
+  <div class="as-arte">${arte.svg}</div>
+  <div class="as-pe">
+    <div class="as-n">${arte.n}<span>/4</span></div>
+    <div class="as-txt">
+      <div class="as-rot">ARTE DA SEMANA · ${arte.mes.toUpperCase()} ${arte.ano} · CÓDIGO ${arte.codigo}</div>
+      <div class="as-t">Colete as 4 artes de ${arte.mes} e ganhe uma recompensa</div>
+      <div class="as-s">Salve esta página. Uma arte nova por semana, só na revista.</div>
+    </div>
+  </div>
+</section>`;
+}
+
+// script que roda dentro da página (no Chrome) antes de imprimir: encaixa o texto em cada caixa .fit
+const AJUSTE = `<script>
+(async () => {
+  try { await document.fonts.ready; } catch (e) {}
+  const passa = (el) => el.scrollHeight > el.clientHeight + 1;
+  for (const box of document.querySelectorAll('.fit')) {
+    const base = parseFloat(getComputedStyle(box).fontSize);
+    let k = 1;
+    while (passa(box) && k > 0.81) { k -= 0.02; box.style.fontSize = (base * k).toFixed(2) + 'px'; }
+    const opc = [...box.querySelectorAll('[data-opc]')].sort((a, b) => a.dataset.opc - b.dataset.opc);
+    for (const o of opc) {
+      if (!passa(box)) break;
+      o.remove();
+      box.dataset.tirou = ((box.dataset.tirou || '') + ' ' + o.className).trim();
+    }
+    const txt = box.querySelector('.cortavel');
+    let cortou = false;
+    while (txt && passa(box) && txt.lastElementChild) {
+      const p = txt.lastElementChild;
+      const frases = p.innerHTML.split(/(?<=[.!?])\\s+(?=[A-ZÀ-Ú“"])/);
+      if (frases.length > 1 && txt.children.length === 1) p.innerHTML = frases.slice(0, -1).join(' ');
+      else p.remove();
+      cortou = true;
+    }
+    if (cortou) box.dataset.cortou = '1';
+  }
+  document.body.dataset.pronto = '1';
+})();
+</script>`;
+
+const CSS_CEL = readFileSync(join(AQUI, 'molde-celular.css'), 'utf8');
+async function montarCelular(ed, saida) {
+  const { edicao: e, agenda } = ed;
+  // notícias além do limite ficam só no site (a revista do celular fica curta)
+  let nNot = 0;
+  ed.materias = ed.materias.filter((m) => {
+    if (ehOpiniao(m)) return true;
+    if (++nNot <= MAX_NOTICIAS) return true;
+    TIRADAS.push(m.titulo);
+    return false;
+  });
+  const materias = ed.materias;
+  await prepararQR(materias.filter(ehOpiniao).map(urlColuna));
+  const pags = {};
+  let p = 3;
+  materias.forEach((m, i) => {
+    pags[i] = p;
+    p += ehOpiniao(m) ? 1 : 2;
+  });
+  pags.agenda = p;
+  pags.fontes = p;
+  const noticias = materias.filter((m) => !ehOpiniao(m));
+  const [d, mes, a] = (e.data || '').split('/');
+  const cab = `EDIÇÃO Nº ${e.numero} · ${+d} DE ${(MESES[+mes - 1] || '').toUpperCase()} DE ${a}`;
+  let k = 0;
+  const conteudo = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=block" rel="stylesheet">
+<style>${CSS_CEL.replace('__CABECALHO__', cab)}</style></head><body>
+${capaCel(e, materias, noticias.length)}
+${diaCel(e, materias, pags)}
+${materias.map((m, i) => (ehOpiniao(m) ? colunaCel(m, pags[i]) : noticiaCel(m, k++, pags[i]))).join('\n')}
+${servicoCel(agenda || '', materias)}
+${arteCel(e)}
+</body></html>`;
+  // 1ª passada: o Chrome roda o ajuste e devolve a página pronta; 2ª: imprime o PDF dela (sem o script)
+  const arqHtml = saida.replace(/\.pdf$/, '.html');
+  writeFileSync(arqHtml, conteudo.replace('</body>', `${AJUSTE}</body>`));
+  const sandbox = process.platform === 'linux' ? ['--no-sandbox'] : [];
+  let pronto = '';
+  try {
+    pronto = execFileSync(CHROME, ['--headless=new', '--disable-gpu', ...sandbox, '--run-all-compositor-stages-before-draw', '--virtual-time-budget=20000', '--dump-dom', pathToFileURL(arqHtml).href], { stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 }).toString();
+  } catch {}
+  if (!/data-pronto="1"/.test(pronto)) {
+    console.log('Aviso: o ajuste do texto nas páginas não rodou; confira se alguma página cortou texto.');
+    pronto = conteudo;
+  }
+  const final = `<!doctype html>\n${pronto.replace(/<script>[\s\S]*?<\/script>/g, '')}`;
+  // avisos do ajuste: texto cortado ou peça tirada para caber
+  const titulos = [...final.matchAll(/<section class="sl ([^"]*)"[\s\S]*?(?=<section |<\/body>)/g)];
+  for (const [bloco, cls] of titulos) {
+    const tit = semMd((bloco.match(/<h[12][^>]*>([\s\S]*?)<\/h[12]>/)?.[1] || cls).replace(/<[^>]+>/g, '')).slice(0, 45);
+    if (/data-cortou="1"/.test(bloco)) console.log(`Aviso: "${tit}": o texto não coube e as últimas frases ficaram só no site. Encurte o resumo.`);
+    const tirou = bloco.match(/data-tirou="([^"]*)"/)?.[1];
+    if (tirou && /r-num/.test(tirou)) console.log(`Aviso: "${tit}": os números saíram da página para o texto caber.`);
+  }
+  const auto = noticias.filter((m) => m.resumoAuto).length;
+  if (auto) console.log(`Aviso: ${auto} ${auto === 1 ? 'notícia veio' : 'notícias vieram'} sem "resumo:"; usei as primeiras frases do texto.`);
+  writeFileSync(arqHtml, final);
+  execFileSync(CHROME, ['--headless=new', '--disable-gpu', ...sandbox, '--no-pdf-header-footer', '--run-all-compositor-stages-before-draw', '--virtual-time-budget=20000', `--print-to-pdf=${saida}`, pathToFileURL(arqHtml).href], { stdio: 'pipe' });
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(readFileSync(saida)), verbosity: 0 }).promise;
+  return { pags, total: doc.numPages };
+}
+
 const CSS = readFileSync(join(AQUI, 'molde.css'), 'utf8');
 function html(ed, estado) {
   const { edicao: e, materias, agenda } = ed;
@@ -1507,6 +1769,19 @@ if (FOTOS_EXTRAS) {
 console.log(`Montando ${ed.materias.length} matérias (sorteio: ${semente})...`);
 const MAX_PAGINAS = Number(process.env.MAX_PAGINAS || 8);
 const TIRADAS = [];
+if (CELULAR) {
+  console.log(`Montando ${ed.materias.length} matérias no formato do celular (4:5)...`);
+  const r = await montarCelular(ed, saida);
+  if (TIRADAS.length) console.log(`Aviso: a revista leva até ${MAX_NOTICIAS} notícias; ficaram só no site: ${TIRADAS.map((t) => `"${t.slice(0, 50)}"`).join(', ')}.`);
+  try {
+    const arte = arteDaSemana(ed.edicao.data);
+    writeFileSync(saida.replace(/\.pdf$/, ` · arte da semana ${arte.codigo}.svg`), arte.svg.replace('width="100%" height="100%"', 'width="2160" height="2700"'));
+  } catch {}
+  console.log(`PDF pronto em 1 volta: ${saida} (${r.total} páginas)`);
+  gravarResumo(r.pags, r.total);
+  ed.materias.forEach((m, i) => console.log(`  pág. ${String(r.pags[i]).padStart(2)}  ${ehOpiniao(m) ? 'opinião (1 pág.)' : 'notícia (2 págs.)'}  ${m.titulo.slice(0, 50)}`));
+  process.exit(0);
+}
 const estado = { pags: {}, ajustes: [], layouts: escolherLayouts(ed.materias, semente), preencheAgenda: 0, avisos: new Set() };
 estadoGlobal = estado;
 // monta, mede onde caiu cada linha, ajusta fotos, sobras e sumário, e monta de novo até estabilizar
@@ -1616,18 +1891,21 @@ try {
 console.log(`PDF pronto em ${voltas} voltas: ${saida} (${medida.paginas.length} páginas)`);
 for (const a of estado.avisos) console.log('Aviso: ' + a);
 // resumo da edição para os posts do Instagram (instagram.mjs): matérias, foto principal e crédito
+gravarResumo(estado.pags, medida.paginas.length);
+function gravarResumo(pags, total) {
 const semTags = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 writeFileSync(
   saida.replace(/\.pdf$/, '.json'),
   JSON.stringify(
     {
       pdf: saida,
-      paginas_total: medida.paginas.length,
+      formato: CELULAR ? 'celular' : 'a4',
+      paginas_total: total,
       edicao: ed.edicao,
       materias: ed.materias.map((m, i) => ({
         ...Object.fromEntries(Object.entries(m).filter(([k]) => k !== 'corpo')),
         primeiro_paragrafo: (m.corpo || '').split(/\n\s*\n/).find((p) => p.trim() && !/^(##|:::)/.test(p.trim()))?.replace(/\s+/g, ' ').trim() || '',
-        pagina: estado.pags[i] ?? null,
+        pagina: pags[i] ?? null,
         foto_arquivo: arquivoFoto(m),
         foto_legenda: semTags(legendaDe(m)),
         // para o site (bot/robo/publicar.mjs): de onde baixar a mesma foto, ou o caminho dela se já está no site
@@ -1646,6 +1924,7 @@ writeFileSync(
     1,
   ),
 );
+}
 ed.materias.forEach((m, i) =>
   console.log(`  pág. ${String(estado.pags[i] ?? '?').padStart(2)}  ${POSICOES[estado.layouts[i].tipo].padEnd(24)} ${(() => { const p = estado.ajustes[i]?.preenche; const e = p && escolherExtra(i, p); const x = estado.ajustes[i]?.ex; const t = x?.h ? `texto ${x.h}pt ` : ''; return (t + (p ? (e ? `fim ${e.alt}/${p}pt` : `branco ${p}pt`) : '')).padEnd(30); })()} ${m.titulo.slice(0, 45)}`),
 );
