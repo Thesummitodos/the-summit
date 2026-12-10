@@ -31,6 +31,9 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 // fotos em vermelho e preto (duotono). DUOTONO=nao no ambiente volta às fotos coloridas
 // molde Blocos (09/12): fotos coloridas por padrão; DUOTONO=sim volta ao café/vinho
 const DUOTONO = process.env.DUOTONO === 'sim';
+// tamanho da letra do texto corrido (molde.css: body 12pt desde o visual jovem de 10/12). O montador acha as
+// linhas do texto no PDF por esse tamanho: se mudar a letra no molde, mude aqui também
+const CORPO_PT = 12; // matéria apertada (.aperta) usa 11 pt: a medição aceita os dois
 // coluna em uma página só (o texto completo vai para o site). COLUNA_COMPLETA=sim no ambiente, ou
 // "completa: sim" no bloco da coluna, mantém a coluna inteira na revista
 const COLUNA_COMPLETA = process.env.COLUNA_COMPLETA === 'sim';
@@ -295,7 +298,8 @@ function medidas(lay) {
   const meio = lay.tipo[0] === 'm';
   let w = Math.min(meio ? LARG_MEIO : COLUNA, lay.d.w * PX);
   let h = (w * lay.d.h) / lay.d.w;
-  const maxH = meio ? 280 : 320;
+  // matéria apertada (10/12): foto menor nos níveis 4 e 5 do aperto
+  const maxH = (meio ? 280 : 320) * (lay.foto || 1);
   if (h > maxH) {
     h = maxH;
     w = (h * lay.d.w) / lay.d.h;
@@ -989,7 +993,7 @@ async function medir(pdf, ed) {
       .map((i) => ({ x: i.transform[4], y: i.transform[5], sz: Math.hypot(i.transform[2], i.transform[3]), s: i.str, w: i.width }));
     // linhas do texto corrido (corpo 11pt), por coluna, de cima para baixo
     const linhas = [[], []];
-    for (const it of itens.filter((i) => Math.abs(i.sz - 11) < 0.3).sort((a, b) => b.y - a.y || a.x - b.x)) {
+    for (const it of itens.filter((i) => Math.abs(i.sz - CORPO_PT) < 0.3 || Math.abs(i.sz - 11) < 0.3).sort((a, b) => b.y - a.y || a.x - b.x)) {
       const col = it.x < 297 ? 0 : 1;
       const l = linhas[col].find((l) => Math.abs(l.y - it.y) < 1.5);
       if (l) {
@@ -1041,7 +1045,7 @@ function trechoDa(linhas, k, ultimaAnterior = '') {
   if (frag) palavras[0] = frag[1] + palavras[0];
   return palavras.slice(0, 5).join(' ');
 }
-const topo = (l) => l.y + 11; // topo aproximado da linha (11pt acima da base)
+const topo = (l) => l.y + CORPO_PT; // topo aproximado da linha (tamanho da letra acima da base)
 const achavel = (l) => limparTxt(l.t).split(' ').length >= 3;
 
 // a última linha da coluna em que ainda cabe um elemento de altura "alt" até o pé da página
@@ -1075,7 +1079,7 @@ function ajustar(estado, medida, ed) {
     // foto no meio (entre as colunas) ao lado de um quadro: o fundo do quadro passaria por baixo da foto.
     // Confere depois de a foto entrar e, se encostar num quadro, troca por uma posição sem esse risco.
     if (t[0] === 'm' && aj.m2 && (t === 'mt' || aj.m1) && !aj.quadroOk) {
-      const topoCorpo = Math.max(...c1.map((l) => l.y), ...c2.map((l) => l.y), 0) + 11;
+      const topoCorpo = Math.max(...c1.map((l) => l.y), ...c2.map((l) => l.y), 0) + CORPO_PT;
       const topoB = t === 'mt' ? topoCorpo : aj.topo1;
       const baseB = topoB - (t === 'mb' && aj.alt1 ? aj.alt1 : altFoto) - 6;
       if (topoB && p0.quadros.some((q) => q.y < topoB + 6 && q.y > baseB)) {
@@ -1542,12 +1546,12 @@ for (voltas = 1; voltas <= 40; voltas++) {
   // NO MÁXIMO 8 PÁGINAS (pedido do Henrique, 09/12; MAX_PAGINAS no ambiente muda). Passou: 1º tira matérias
   // (primeiro o Briefing, depois as últimas; nunca a 1ª nem as colunas, e ficam pelo menos 4), depois desfaz as
   // aberturas em página própria, da última para a primeira. O site continua recebendo a edição inteira.
-  if (medida.paginas.length > MAX_PAGINAS) {
-    // 0º: matéria que passou poucas linhas para a página seguinte (sobra grande no fim): sem a citação em caixa
-    // e com a foto numa coluna, cabe numa página só
+  // 0º, SEMPRE (pedido do Henrique, 10/12: nada de página com uma frase e o resto em branco), mesmo dentro do
+  // limite de páginas: matéria que passou poucas linhas para a página seguinte (sobra grande no fim) é apertada
+  {
     const spill = ed.materias.findIndex((m, i) => {
       const fim = (medida.pags[i + 1] || medida.pags.agenda) - 1;
-      return (m.compacta || 0) < 3 && medida.pags[i] && fim > medida.pags[i] && !ehAbertura(estado.layouts[i].tipo) && (estado.ajustes[i]?.preenche || 0) >= 300;
+      return (m.compacta || 0) < 5 && medida.pags[i] && fim > medida.pags[i] && !ehAbertura(estado.layouts[i].tipo) && (estado.ajustes[i]?.preenche || 0) >= 300;
     });
     if (spill >= 0) {
       // em etapas: 1) foto numa coluna (metade do tamanho); 2) sem a citação em caixa; 3) letra 1 pt menor
@@ -1555,15 +1559,28 @@ for (voltas = 1; voltas <= 40; voltas++) {
       m.compacta = (m.compacta || 0) + 1;
       if (m.compacta === 1 && !['se', 'sd', 'sem'].includes(estado.layouts[spill].tipo)) estado.layouts[spill] = { ...estado.layouts[spill], tipo: 'se', tipoOriginal: 'se' };
       else if (m.compacta <= 2) (m.compacta = 2), (m.citacao = '');
-      else m.aperta = true;
+      else if (m.compacta === 3) m.aperta = true;
+      // 4) foto pela metade e sem os números; 5) foto bem pequena e sem o quadro "Na prática"
+      else if (m.compacta === 4) (estado.layouts[spill] = { ...estado.layouts[spill], foto: 0.55 }), (m.numeros = []);
+      else (estado.layouts[spill] = { ...estado.layouts[spill], foto: 0.35 }), (m.em_uma_linha = '');
       delete estado.ajustes[spill];
       estado.pags = {};
       continue;
     }
+  }
+  if (medida.paginas.length > MAX_PAGINAS) {
     // 1º: aberturas além da primeira (cada uma custa uma página)
     const abs = estado.layouts.map((l, i) => (ehAbertura(l.tipo) ? i : -1)).filter((i) => i >= 0);
     if (abs.length > 1) {
       const k = abs.at(-1);
+      estado.layouts[k] = { ...estado.layouts[k], tipo: 'largura', tipoOriginal: 'largura' };
+      delete estado.ajustes[k];
+      estado.pags = {};
+      continue;
+    }
+    // 2º (10/12): desfaz também a 1ª abertura antes de tirar matéria (notícia vale mais que a foto grande)
+    const k = estado.layouts.map((l) => ehAbertura(l.tipo)).lastIndexOf(true);
+    if (k >= 0) {
       estado.layouts[k] = { ...estado.layouts[k], tipo: 'largura', tipoOriginal: 'largura' };
       delete estado.ajustes[k];
       estado.pags = {};
@@ -1576,13 +1593,6 @@ for (voltas = 1; voltas <= 40; voltas++) {
       ed.materias.splice(j, 1);
       estado.layouts.splice(j, 1);
       estado.ajustes.splice(j, 1);
-      estado.pags = {};
-      continue;
-    }
-    const k = estado.layouts.map((l) => ehAbertura(l.tipo)).lastIndexOf(true);
-    if (k >= 0) {
-      estado.layouts[k] = { ...estado.layouts[k], tipo: 'largura', tipoOriginal: 'largura' };
-      delete estado.ajustes[k];
       estado.pags = {};
       continue;
     }
