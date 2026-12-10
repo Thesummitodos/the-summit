@@ -436,3 +436,13 @@ body { font: 400 12pt/17pt var(--texto); }
 /* números em cartõezinhos arredondados */
 .numeros { border-top: none !important; border-bottom: none !important; gap: 6pt; }
 .numeros > div { background: #fff; border-radius: 10pt; padding: 6pt 8pt; }
+
+/* APERTO (10/12): matéria que sobraria com a última página quase vazia é apertada em níveis (montar.mjs) */
+.materia.ap1 .corpo, .materia.ap2 .corpo, .materia.ap3 .corpo, .materia.ap4 .corpo { line-height: 16pt; }
+.materia.ap2 .corpo, .materia.ap3 .corpo, .materia.ap4 .corpo { line-height: 15.4pt; }
+.materia.ap1 .foto img { max-height: 240pt; width: auto; margin: 0 auto; display: block; }
+.materia.ap2 .foto img { max-height: 180pt; width: auto; margin: 0 auto; display: block; }
+.materia.ap3 .foto img, .materia.ap4 .foto img { max-height: 135pt; width: auto; margin: 0 auto; display: block; }
+.materia.ap2 .corpo p, .materia.ap3 .corpo p, .materia.ap4 .corpo p { margin-bottom: 5pt; }
+.materia.ap3 .olho, .materia.ap4 .olho { display: none; }
+.materia.ap4 .numeros, .materia.ap4 .quadro.pratica { display: none; }

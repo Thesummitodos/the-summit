@@ -30,6 +30,9 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 // coluna resumida em uma página com QR para o texto completo no site
 // fotos COLORIDAS normais (pedido do Henrique, 10/12). DUOTONO=sim no ambiente volta ao vermelho e preto
 const DUOTONO = process.env.DUOTONO === 'sim';
+// tamanho da letra do texto corrido (molde.css, body). O montador acha as linhas do texto no PDF por ele:
+// se mudar a letra no molde, mude aqui também
+const CORPO_PT = 12;
 // coluna em uma página só (o texto completo vai para o site). COLUNA_COMPLETA=sim no ambiente, ou
 // "completa: sim" no bloco da coluna, mantém a coluna inteira na revista
 const COLUNA_COMPLETA = process.env.COLUNA_COMPLETA === 'sim';
@@ -276,7 +279,8 @@ function medidas(lay) {
   const meio = lay.tipo[0] === 'm';
   let w = Math.min(meio ? LARG_MEIO : COLUNA, lay.d.w * PX);
   let h = (w * lay.d.h) / lay.d.w;
-  const maxH = meio ? 280 : 320;
+  // aperto (10/12): matéria que transbordou com a última página quase vazia ganha foto menor
+  const maxH = (meio ? 280 : 320) * [1, 0.75, 0.56, 0.42, 0.42][lay.aperto || 0];
   if (h > maxH) {
     h = maxH;
     w = (h * lay.d.w) / lay.d.h;
@@ -750,7 +754,7 @@ function paginaMateria(m, i, estado) {
     ${fotoTopo}
   </header>`;
   return `
-<section class="materia${ehColuna ? ' coluna' : ''}${curta ? ' resumida' : ''}">
+<section class="materia${ehColuna ? ' coluna' : ''}${curta ? ' resumida' : ''}${estado.layouts[i]?.aperto ? ` ap${estado.layouts[i].aperto}` : ''}">
   ${cabecalho}
   <div class="corpo">${antes}${corpo}</div>
   ${arteFim(m, i, aj.preenche)}
@@ -932,7 +936,7 @@ async function medir(pdf, ed) {
       .map((i) => ({ x: i.transform[4], y: i.transform[5], sz: Math.hypot(i.transform[2], i.transform[3]), s: i.str, w: i.width }));
     // linhas do texto corrido (corpo 11pt), por coluna, de cima para baixo
     const linhas = [[], []];
-    for (const it of itens.filter((i) => Math.abs(i.sz - 11) < 0.3).sort((a, b) => b.y - a.y || a.x - b.x)) {
+    for (const it of itens.filter((i) => Math.abs(i.sz - CORPO_PT) < 0.3).sort((a, b) => b.y - a.y || a.x - b.x)) {
       const col = it.x < 297 ? 0 : 1;
       const l = linhas[col].find((l) => Math.abs(l.y - it.y) < 1.5);
       if (l) {
@@ -984,7 +988,7 @@ function trechoDa(linhas, k, ultimaAnterior = '') {
   if (frag) palavras[0] = frag[1] + palavras[0];
   return palavras.slice(0, 5).join(' ');
 }
-const topo = (l) => l.y + 11; // topo aproximado da linha (11pt acima da base)
+const topo = (l) => l.y + CORPO_PT; // topo aproximado da linha (tamanho da letra acima da base)
 const achavel = (l) => limparTxt(l.t).split(' ').length >= 3;
 
 // a última linha da coluna em que ainda cabe um elemento de altura "alt" até o pé da página
@@ -1442,6 +1446,11 @@ estadoGlobal = estado;
 // monta, mede onde caiu cada linha, ajusta fotos, sobras e sumário, e monta de novo até estabilizar
 let medida;
 let voltas = 0;
+// APERTO (pedido do Henrique, 10/12: nada de página com uma frase e o resto em branco): depois de estabilizar,
+// a matéria que passou para outra página deixando muito branco nela é apertada (foto menor, entrelinha menor,
+// sem citação, sem números) e a revista é montada de novo, até 4 níveis
+const BRANCO_MAX = 260; // pt de branco aceitos na última página de uma matéria que ocupa mais de uma página
+for (let rodada = 0; rodada < 5; rodada++) {
 for (voltas = 1; voltas <= 40; voltas++) {
   estado.avisos.clear();
   gerarPDF(html(ed, estado), saida);
@@ -1478,6 +1487,21 @@ for (voltas = 1; voltas <= 40; voltas++) {
   estado.pags = medida.pags;
   if (!mudouLayout && !mudouPags) break;
   if (voltas === 40) console.log("Aviso: o layout não estabilizou em 40 voltas.");
+}
+  let apertou = false;
+  ed.materias.forEach((m, i) => {
+    const ini = estado.pags[i];
+    const prox = estado.pags[i + 1] || estado.pags.agenda;
+    const lay = estado.layouts[i];
+    if (!ini || !prox || prox - ini < 2 || !lay || (lay.aperto || 0) >= 4) return;
+    if ((estado.ajustes[i]?.preenche || 0) < BRANCO_MAX) return;
+    lay.aperto = (lay.aperto || 0) + 1;
+    console.log(`Aperto ${lay.aperto}: ${m.titulo.slice(0, 50)} (branco de ${estado.ajustes[i].preenche}pt no fim)`);
+    lay.tipo = lay.tipoOriginal;
+    delete estado.ajustes[i];
+    apertou = true;
+  });
+  if (!apertou) break;
 }
 // sem nenhuma linha de 11 pt nas matérias: o Chrome encolheu as páginas (algo passou da largura da folha)
 if (!medida.paginas.some((p) => p.linhas[0].length || p.linhas[1].length)) console.log('Aviso: o Chrome encolheu as páginas (algum elemento passou da largura da folha). Confira o PDF.');
