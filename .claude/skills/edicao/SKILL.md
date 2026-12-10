@@ -23,7 +23,7 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
 - **Revista curta, no máximo 8 páginas** (capa, "O dia em 4 linhas", matérias, agenda e fontes, contracapa):
   só **4 matérias** (5 se forem curtas), escolhidas entre as que **pesam no bolso** (imposto, juros, preços,
   emprego, consumidor) **ou nos direitos de quem lê** (leis, Justiça, saúde, segurança). Sem Editorial, sem
-  Briefing, sem Mundo/Rio/Religião só para preencher. Cada matéria com 300 a 420 palavras, etiqueta
+  Briefing, sem Mundo/Rio/Religião só para preencher. Cada matéria com 220 a 300 palavras (a letra é grande, para ler no carrossel; texto maior vaza ou sai do PDF), etiqueta
   "Seu bolso · ..." ou "Seus direitos · ...", `numeros:` com 4 itens, um quadro prático curto e "O que isso muda
   pra você" quando couber. Agenda com 3 itens que afetam o leitor. A mais importante vem primeiro: o que passar
   de 8 páginas o montador tira do PDF (fica só no site). Teste local opcional: `bot/montador/montar.mjs`.

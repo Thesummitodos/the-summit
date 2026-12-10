@@ -38,8 +38,6 @@ Sabe aquele imposto que vem embutido no preço do pão, da conta de luz e do cel
 
 A meta continua: R$ 636 bilhões em 2027. O truque está na sonegação. O TCU supunha que 15,9% do imposto devido não seria pago. Braga, com base num estudo do FMI, baixou para 12,5%. Se mais gente paga, cada um paga menos.
 
-A aposta é o split payment: quando uma empresa paga outra, o imposto é separado na hora e vai direto pro governo. O porém: em 2027 ele é opcional e só vira obrigatório em 2028.
-
 ## O que isso muda pra você
 
 A troca de impostos, sozinha, não deveria deixar nada mais caro. Mas o número importa. Somando a CBS com o IBS de estados e municípios, o imposto sobre consumo pode passar de 30% em 2033. Cada décimo a menos ajuda.
@@ -75,13 +73,9 @@ fontes:
 ---
 Nesta quarta (9), o Banco Central do Brasil e o dos Estados Unidos decidiram os juros no mesmo dia, a tal Superquarta. Por aqui, os 33 analistas ouvidos pela Bloomberg apostavam que a Selic ficaria em 13,75%. A decisão do Copom saía às 18h30, depois do fechamento do mercado.
 
-Se confirmada, o mandato de Lula termina com a Selic no mesmo nível de 2023. Descontada a inflação, é o juro mais alto do mundo.
-
 ## O dólar deu uma trégua
 
 A PTAX, taxa oficial do Banco Central, fechou em R$ 5,6853, queda de 1,51%. A Bolsa subiu cerca de 1%. Os analistas explicam: a Bolsa vinha de seis dias de queda e o pacote fiscal de R$ 100,4 bilhões para 2027 melhorou um pouco o humor. Mesmo assim, o dólar está acima de R$ 5,40 há mais de 40 pregões.
-
-Nos EUA, a aposta era de alta de 0,25 ponto, com Donald Trump dizendo que reagiria "com descontentamento".
 
 ## O que isso muda pra você
 
@@ -119,8 +113,6 @@ Hoje existe um prazo, a prescrição. Passou o tempo, o Estado perde o direito d
 
 As autoras, 15 senadoras lideradas por Leila Barros (PDT-DF), lembram que muitas vítimas levam anos para denunciar: medo de represália, dependência financeira, vergonha ou porque ainda vivem com o agressor. O relator, Fabiano Contarato (PT-ES), incluiu o feminicídio no texto.
 
-Os números do Ministério da Justiça: de janeiro a junho de 2026, foram ao menos 10.248 estupros registrados, 57 por dia, alta de 0,71% sobre o mesmo período de 2025.
-
 ## O outro lado
 
 Hoje a Constituição só considera imprescritíveis o racismo e a ação de grupos armados contra a democracia. Em 2017, o Senado aprovou por 61 a 0 uma emenda à Constituição com essa ideia, que parou na Câmara. Agora a mudança vem por lei comum, no Código Penal, e esse caminho pode ser questionado na Justiça.
@@ -154,7 +146,7 @@ fontes:
 ---
 A Advocacia-Geral da União, a AGU, entrou na Justiça contra dez influenciadores que fizeram propaganda de sites de apostas depois que as bets foram proibidas, em setembro. Pede R$ 29,5 milhões no total.
 
-A conta é curiosa: R$ 1 por seguidor. Quem insistiu, usou conta reserva, trocou texto por emoji para enganar a moderação ou mirou crianças, com desenhos da Turma da Mônica, por exemplo, levou 50% a mais. As cobranças vão de R$ 127 mil a R$ 12 milhões por pessoa. Se a AGU ganhar, o dinheiro vai para o Fundo de Defesa de Direitos Difusos.
+A conta é curiosa: R$ 1 por seguidor. Quem insistiu ou mirou crianças levou 50% a mais. As cobranças vão de R$ 127 mil a R$ 12 milhões por pessoa.
 
 ## Por que o governo diz que é dano a todos
 
@@ -162,7 +154,7 @@ Os dados da Saúde: os atendimentos no SUS por jogo patológico subiram 140% ent
 
 ## O outro lado
 
-A defesa dos citados não respondeu à Agência Brasil. A própria proibição está em xeque: a medida provisória vale só até o início de 2027 e, se o Congresso não votar, as bets voltam. O Supremo também analisa se a proibição vale.
+A defesa dos citados não respondeu à Agência Brasil. E a medida provisória que proibiu as bets vale só até o início de 2027: se o Congresso não votar, elas voltam.
 
 :::quadro Viu propaganda de bet?
 - **Denuncie:** à Senacon, a Secretaria Nacional do Consumidor, ou pela plataforma Fala.Br. Foi daí que veio a maior parte das provas desta ação.
@@ -170,7 +162,7 @@ A defesa dos citados não respondeu à Agência Brasil. A própria proibição e
 
 ## O que muda agora
 
-A Justiça decide se aceita a ação e o critério de R$ 1 por seguidor. Se aceitar, vira um aviso caro para quem pensar em divulgar aposta ilegal.
+A Justiça decide se aceita a ação e o critério de R$ 1 por seguidor.
 
 === AGENDA ===
 ---

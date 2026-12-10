@@ -596,3 +596,24 @@ body { font: 400 12pt/17pt var(--texto); }
 .as-s { font: italic 400 11pt 'Instrument Serif', serif; color: var(--rosa); }
 .as-marca { font: 400 22pt/1 Anton, sans-serif; color: var(--creme); writing-mode: vertical-rl; transform: rotate(180deg); }
 .as-marca span { color: var(--dourado); }
+
+/* =====================================================================================
+   LETRA GRANDE PARA O CARROSSEL (10/12/2026, pedido do Henrique): as páginas também viram carrossel no
+   Instagram, então o texto precisa ser lido no celular. Corpo 13,5 pt (CORPO_PT no montar.mjs), quadros 12 pt.
+   CAPA: o texto nunca cobre a foto. A foto fica no alto e o bloco da manchete embaixo dela.
+   ===================================================================================== */
+body { font: 400 13.5pt/19pt var(--texto); }
+.materia.aperta .corpo { font-size: 12.5pt; line-height: 17.2pt; }
+.quadro p, .quadro li { font-size: 12pt !important; line-height: 16pt !important; }
+.numeros span { font-size: 9.5pt !important; line-height: 12pt; }
+.linha-fina { font-size: 15pt !important; line-height: 20pt !important; }
+.fig .cap, .foto figcaption { font-size: 8.6pt; }
+
+.capa-foto { top: 160pt !important; bottom: 386pt !important; }
+.capa-foto img { object-position: center 30%; }
+.capa-foto::after { display: none; }
+.capa-pe { left: 0 !important; right: 0 !important; width: auto !important; top: 462pt; bottom: 46pt !important;
+  box-shadow: none !important; padding: 18pt 30pt 16pt !important; justify-content: center; border-top: 8pt solid var(--dourado); }
+.capa-manchete .destaque { font-size: 72pt !important; }
+.capa-manchete .frase { font-size: 27pt !important; }
+.chamadas b { font-size: 12pt; line-height: 15pt; }

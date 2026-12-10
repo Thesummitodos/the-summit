@@ -33,7 +33,8 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 const DUOTONO = process.env.DUOTONO === 'sim';
 // tamanho da letra do texto corrido (molde.css: body 12pt desde o visual jovem de 10/12). O montador acha as
 // linhas do texto no PDF por esse tamanho: se mudar a letra no molde, mude aqui também
-const CORPO_PT = 12; // matéria apertada (.aperta) usa 11 pt: a medição aceita os dois
+const CORPO_PT = 13.5; // letra grande para ler no carrossel (10/12). Matéria apertada (.aperta) usa CORPO_APERTA
+const CORPO_APERTA = 12.5;
 // coluna em uma página só (o texto completo vai para o site). COLUNA_COMPLETA=sim no ambiente, ou
 // "completa: sim" no bloco da coluna, mantém a coluna inteira na revista
 const COLUNA_COMPLETA = process.env.COLUNA_COMPLETA === 'sim';
@@ -945,7 +946,7 @@ function paginaArte(e) {
     <div class="as-n"><b>${arte.n}</b><span>/4</span></div>
     <div class="as-txt">
       <div class="as-rot">ARTE DA SEMANA · ${arte.mes.toUpperCase()} ${arte.ano} · CÓDIGO ${arte.codigo}</div>
-      <div class="as-t">Junte as 4 artes de ${arte.mes} e ganhe uma caneca do The Summit com a sua preferida.</div>
+      <div class="as-t">Colete as 4 artes de ${arte.mes} e ganhe uma recompensa do The Summit.</div>
       <div class="as-s">Salve esta página. Uma arte nova por semana, só na revista.</div>
     </div>
     <div class="as-marca">THE <span>SUMMIT</span></div>
@@ -993,7 +994,7 @@ async function medir(pdf, ed) {
       .map((i) => ({ x: i.transform[4], y: i.transform[5], sz: Math.hypot(i.transform[2], i.transform[3]), s: i.str, w: i.width }));
     // linhas do texto corrido (corpo 11pt), por coluna, de cima para baixo
     const linhas = [[], []];
-    for (const it of itens.filter((i) => Math.abs(i.sz - CORPO_PT) < 0.3 || Math.abs(i.sz - 11) < 0.3).sort((a, b) => b.y - a.y || a.x - b.x)) {
+    for (const it of itens.filter((i) => Math.abs(i.sz - CORPO_PT) < 0.2 || Math.abs(i.sz - CORPO_APERTA) < 0.2).sort((a, b) => b.y - a.y || a.x - b.x)) {
       const col = it.x < 297 ? 0 : 1;
       const l = linhas[col].find((l) => Math.abs(l.y - it.y) < 1.5);
       if (l) {
@@ -1012,7 +1013,7 @@ async function medir(pdf, ed) {
       // ponto mais baixo com conteúdo em cada coluna (para achar coluna que terminou antes do pé)
       colBaixo: [baixo(conteudo.filter((i) => i.x < 297)), baixo(conteudo.filter((i) => i.x >= 297))],
       // texto de quadro e de citação (14 pt): a foto no meio não pode ficar ao lado de nenhum dos dois
-      quadros: itens.filter((i) => Math.abs(i.sz - 10.5) < 0.3 || Math.abs(i.sz - 10) < 0.2 || Math.abs(i.sz - 14) < 0.3).map((i) => ({ x: i.x, y: i.y })),
+      quadros: itens.filter((i) => Math.abs(i.sz - 12) < 0.2 || Math.abs(i.sz - 10.5) < 0.3 || Math.abs(i.sz - 10) < 0.2 || Math.abs(i.sz - 14) < 0.3).map((i) => ({ x: i.x, y: i.y })),
       itens14: itens.filter((i) => Math.abs(i.sz - 14) < 0.3).map((i) => i.s).join(' ').replace(/­/g, '').replace(/\s+/g, ' '), // texto em 14 pt (citação)
       // em minúsculas: os títulos saem em maiúsculas no molde Jornal claro (09/12), a busca ignora isso
       grandes: itens.filter((i) => i.sz >= 24).map((i) => i.s).join(' ').replace(/\s+/g, ' ').toLowerCase(),
