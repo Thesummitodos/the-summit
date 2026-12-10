@@ -251,7 +251,7 @@ const enviar = (chat, texto, teclado) =>
 const botoes = (...linhas) => ({ inline_keyboard: linhas.map((l) => l.map(([text, callback_data]) => ({ text, callback_data }))) });
 // depois da seleção (pedido do Henrique, 09/12): só fazer a revista, cancelar ou voltar ao menu. O robô escreve
 // e monta a revista sozinho, no molde Jornal claro. Coluna continua entrando pelo ✍️ Adicionar coluna do menu.
-const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['📨 Gerar pedido para o Claude', 'ped']], [['⛔ Cancelar', 'cancelar']]);
+const CONTROLE = botoes([['✍️ Claude escreve a edição', 'pedc']], [['🤖 Fazer a revista sozinho', 'auto']], [['📨 Gerar pedido para o Claude', 'ped']], [['⛔ Cancelar', 'cancelar']]);
 // menu principal: aparece com /menu, /start ou escrevendo "menu", "robô", "oi"... e no fim de cada entrega
 const MENU = botoes(
   [['📡 Radar agora (com posts)', 'radar']],
@@ -432,7 +432,20 @@ async function pedidoNoGitHub(texto, ed) {
   return true;
 }
 
-async function gerarPedido(chat) {
+// dispara o workflow claude-escreve.yml (Claude Code rodando no GitHub com a assinatura, secret CLAUDE_CODE_OAUTH_TOKEN)
+async function chamarClaude(ymd, chat) {
+  if (!NUVEM || !process.env.GITHUB_TOKEN || !process.env.GITHUB_REPOSITORY) return false;
+  const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/claude-escreve.yml/dispatches`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', 'content-type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { data: ymd, chat: String(chat) } }),
+    signal: AbortSignal.timeout(30000),
+  });
+  if (!r.ok) throw new Error(`GitHub respondeu ${r.status}`);
+  return true;
+}
+
+async function gerarPedido(chat, { claude = false } = {}) {
   const ed = proximaEdicao();
   const lista = estado.noticias.filter((n) => n.entra);
   if (!lista.length) return enviar(chat, 'Nenhuma notícia marcada com ✅. Faça a seleção primeiro.');
@@ -484,6 +497,23 @@ async function gerarPedido(chat) {
   const lidas = textos.filter((t) => t.length).length;
   // guarda o pedido também no GitHub: pelo celular, o Claude Code na nuvem lê de lá com o comando /edicao
   const noGitHub = await pedidoNoGitHub(p, ed).catch((e) => (console.log('pedido no GitHub:', e.message), false));
+  // ✍️ Claude escreve a edição (pedido do Henrique, 10/12): chama o Claude Code no GitHub (claude-escreve.yml),
+  // que escreve a edição com a assinatura do Claude; a revista volta sozinha pelo edicao-claude.yml
+  if (claude && noGitHub) {
+    const [dd, mm, aa] = ed.data.split('/');
+    const chamou = await chamarClaude(`${aa}-${mm}-${dd}`, chat).catch((e) => (console.log('chamar o Claude:', e.message), false));
+    if (chamou) {
+      estado.aguardando = null;
+      salvar();
+      return enviar(
+        chat,
+        `✍️ <b>Pedido da Edição Nº ${ed.numero} entregue ao Claude</b> (${lista.length} notícias, ${lidas} com texto completo).
+Ele está escrevendo agora. A revista, o carrossel e a legenda chegam aqui sozinhos em uns 15 a 25 minutos.`,
+        CANCELAR,
+      );
+    }
+    await enviar(chat, '⚠️ Não consegui chamar o Claude no GitHub. Mando o pedido para fazer do jeito de antes:');
+  }
   await enviarArquivo(
     chat,
     arq,
@@ -1039,6 +1069,7 @@ async function aoBotao(q) {
     return enviar(chat, resumoControle(), CONTROLE);
   }
   if (d === 'ped') return gerarPedido(chat);
+  if (d === 'pedc') return gerarPedido(chat, { claude: true });
   if (d === 'auto') return revistaAutomatica(chat);
   if (d === 'menu' || d === 'cancelar') return menu(chat); // na nuvem o ⛔ Cancelar é tratado na Cloudflare
   if (d === 'pdf') {

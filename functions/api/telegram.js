@@ -21,7 +21,7 @@ const MENU = botoes(
   [['🎠 Carrossel do último radar', 'rc']],
 );
 // depois da seleção: só fazer a revista (o robô escreve e monta sozinho), cancelar ou o menu
-const CONTROLE = botoes([['🤖 Fazer a revista sozinho', 'auto']], [['📨 Gerar pedido para o Claude', 'ped']], [['⛔ Cancelar', 'cancelar']]);
+const CONTROLE = botoes([['✍️ Claude escreve a edição', 'pedc']], [['🤖 Fazer a revista sozinho', 'auto']], [['📨 Gerar pedido para o Claude', 'ped']], [['⛔ Cancelar', 'cancelar']]);
 // botão de parar: cancela o que o robô está fazendo no GitHub e volta ao menu
 const CANCELAR = botoes([['⛔ Cancelar e voltar ao menu', 'cancelar']]);
 const COLUNA = botoes([['✅ Terminei de colar', 'colok'], ['Cancelar', 'colx']]);
@@ -59,12 +59,13 @@ function comMenu(t) {
   return { ...t, inline_keyboard: [...l, [{ text: '🏠 Menu', callback_data: 'menu' }]] };
 }
 // o que vai para o GitHub (trabalho pesado)
-const PESADOS = new Set(['sel', 'ped', 'auto', 'insta', 'vp', 'edok', 'remontar']);
+const PESADOS = new Set(['sel', 'ped', 'pedc', 'auto', 'insta', 'vp', 'edok', 'remontar']);
 const PESADO_PREFIXO = /^(rq|rv|lv|rp|ep):/;
 const AVISO = {
   pub: '🌐 Publicando a edição no site (matérias, fotos e PDF). Leva 1 a 2 minutos, depois a Cloudflare põe no ar...',
   sel: '🔎 Buscando as notícias mais importantes de hoje. A seleção chega em 1 a 2 minutos...',
   ped: '⏳ Montando o pedido para o Claude (lendo as reportagens). Chega em 1 a 3 minutos...',
+  pedc: '✍️ Montando o pedido e mandando para o Claude escrever a edição. A revista chega aqui sozinha em uns 15 a 25 minutos...',
   auto: '🤖 Fazendo a revista sozinho: leio as agências, escrevo as matérias e monto o PDF no visual novo. Chega em 4 a 6 minutos...',
   insta: '📱 Preparando o carrossel e os posts da revista. Chega em 1 a 2 minutos...',
   vp: '🎬 Fazendo os vídeos desta notícia. Chegam em 2 a 3 minutos...',
@@ -137,7 +138,7 @@ async function despachar(env, u) {
 // estava esperando (coluna pela metade, link...) e mostra o menu
 async function cancelarTudo(env, enviar, menu) {
   let paradas = 0;
-  for (const wf of ['robo.yml', 'radar.yml'])
+  for (const wf of ['robo.yml', 'radar.yml', 'claude-escreve.yml'])
     for (const status of ['in_progress', 'queued', 'waiting', 'requested', 'pending']) {
       const r = await gh(env, `/repos/${REPO}/actions/workflows/${wf}/runs?status=${status}&per_page=20`);
       if (!r.ok) continue;

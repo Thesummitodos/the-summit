@@ -1,0 +1,90 @@
+# ✍️ Claude escreve a edição (botão do robô do Telegram, 10/12): o robô grava o pedido em
+# edicoes-claude/pedidos/pedido-AAAA-MM-DD.txt e chama este workflow. O Claude Code roda aqui com a assinatura
+# do Claude (secret CLAUDE_CODE_OAUTH_TOKEN, gerado no PC com `claude setup-token`), segue a skill /edicao e
+# grava a edição e a legenda. Este workflow faz o commit e chama o edicao-claude.yml, que monta a revista e
+# manda o PDF, o carrossel e a legenda no Telegram.
+name: Claude escreve a edição
+
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: 'Data da edição (AAAA-MM-DD), a mesma do pedido'
+        required: true
+      chat:
+        description: 'Conversa do Telegram para avisar (vazio = grupo padrão)'
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: claude-escreve
+  cancel-in-progress: true
+
+jobs:
+  escrever:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DATA: ${{ inputs.data }}
+      PEDIDO: edicoes-claude/pedidos/pedido-${{ inputs.data }}.txt
+      EDICAO: edicoes-claude/${{ inputs.data }}.txt
+      LEGENDA: edicoes-claude/${{ inputs.data }}-legenda.txt
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir o pedido
+        run: |
+          [[ "$DATA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Data inválida: $DATA"; exit 1; }
+          [ -f "$PEDIDO" ] || { echo "Pedido não encontrado: $PEDIDO"; exit 1; }
+          wc -c "$PEDIDO"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar o Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Claude escreve a edição
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "Falta o secret CLAUDE_CODE_OAUTH_TOKEN"; exit 1; }
+          rm -f "$EDICAO" "$LEGENDA"
+          claude -p "Escreva a edição do dia da revista The Summit. Leia e siga à risca .claude/skills/edicao/SKILL.md (seções 2, 3 e 4). O pedido é o arquivo $PEDIDO (não precisa de git pull). Grave a edição em $EDICAO e a legenda do carrossel em $LEGENDA. NÃO faça commit nem push e não mexa em nenhum outro arquivo: este workflow cuida disso. Antes de terminar, confira que $EDICAO começa com === EDIÇÃO === e que nenhum dos dois arquivos tem travessão (— ou –)." \
+            --permission-mode acceptEdits \
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(grep:*),Bash(head:*),Bash(wc:*),Bash(ls:*),Bash(cat:*)" \
+            --max-turns 60 \
+            --output-format text
+
+      - name: Conferir e gravar no GitHub
+        run: |
+          [ -f "$EDICAO" ] || { echo "O Claude não gravou $EDICAO"; exit 1; }
+          head -5 "$EDICAO" | grep -q '^=== EDIÇÃO ===' || { echo "Edição fora do formato"; exit 1; }
+          # travessão é proibido na revista: troca por vírgula se escapou algum
+          sed -i 's/ *[—–] */, /g' "$EDICAO"
+          [ -f "$LEGENDA" ] && sed -i 's/ *[—–] */, /g' "$LEGENDA"
+          git config user.name "Robô The Summit"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$EDICAO" $( [ -f "$LEGENDA" ] && echo "$LEGENDA" )
+          git commit -m "Edição $DATA escrita pelo Claude (botão do Telegram)"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
+
+      - name: Montar a revista e mandar no Telegram
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run edicao-claude.yml --ref main -f arquivo="$EDICAO"
+
+      - name: Avisar no Telegram se der errado
+        if: failure()
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          CHAT: ${{ inputs.chat || secrets.TELEGRAM_CHAT_ID }}
+          LOG: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN// /}/sendMessage" \
+            --data-urlencode "chat_id=$CHAT" \
+            --data-urlencode "text=⚠️ O Claude não conseguiu escrever a edição de $DATA. Toque em 📨 Gerar pedido e faça pelo /edicao no celular. Detalhes: $LOG" > /dev/null
