@@ -78,7 +78,7 @@ export async function getMaterias(): Promise<Materia[]> {
 export async function getEdicoes(agora = new Date()): Promise<Edicao[]> {
   const hoje = hojeISO(agora);
   const all = (await getCollection('edicoes', (e) => e.data.status === 'publicado'))
-    .filter((e) => isoDia(e.data.data) <= hoje)
+    .filter((e) => isoDia(e.data.data) <= hoje || e.data.antecipada)
     .sort((a, b) => a.data.data.getTime() - b.data.data.getTime());
   // Número: o informado; se vazio, o anterior + 1 (ou a posição na lista).
   let ultimo = 0;

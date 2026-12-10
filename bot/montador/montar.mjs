@@ -28,11 +28,12 @@ const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Pro
 
 // ---------- molde novo (08/12/2026): Bodoni nos títulos, fotos em duas cores, página "O dia em 4 linhas",
 // coluna resumida em uma página com QR para o texto completo no site
-// fotos COLORIDAS normais (pedido do Henrique, 10/12). DUOTONO=sim no ambiente volta ao vermelho e preto
+// fotos em vermelho e preto (duotono). DUOTONO=nao no ambiente volta às fotos coloridas
+// molde Blocos (09/12): fotos coloridas por padrão; DUOTONO=sim volta ao café/vinho
 const DUOTONO = process.env.DUOTONO === 'sim';
-// tamanho da letra do texto corrido (molde.css, body). O montador acha as linhas do texto no PDF por ele:
-// se mudar a letra no molde, mude aqui também
-const CORPO_PT = 12;
+// tamanho da letra do texto corrido (molde.css: body 12pt desde o visual jovem de 10/12). O montador acha as
+// linhas do texto no PDF por esse tamanho: se mudar a letra no molde, mude aqui também
+const CORPO_PT = 12; // matéria apertada (.aperta) usa 11 pt: a medição aceita os dois
 // coluna em uma página só (o texto completo vai para o site). COLUNA_COMPLETA=sim no ambiente, ou
 // "completa: sim" no bloco da coluna, mantém a coluna inteira na revista
 const COLUNA_COMPLETA = process.env.COLUNA_COMPLETA === 'sim';
@@ -252,17 +253,35 @@ const POSICOES = {
   mm: 'meio, no centro',
   mb: 'meio, embaixo',
   sem: 'sem foto',
+  cheia: 'abertura: foto na página toda',
+  painel: 'abertura: painel com foto',
+  metade: 'abertura: foto em meia página',
+  faixa: 'abertura: foto no alto, café embaixo',
 };
+// aberturas em página própria (molde Blocos, 09/12): a foto ocupa a página e o texto começa na seguinte
+const ABERTURAS = ['cheia', 'painel', 'metade', 'faixa'];
+const ehAbertura = (t) => ABERTURAS.includes(t);
 
 function escolherLayouts(materias, semente) {
   const rnd = sorteador(semente);
   let anterior = null;
+  let aberturas = 0;
   return materias.map((m) => {
     const arq = arquivoFoto(m);
     const d = arq && dimensoes(arq);
     // sem foto certa = matéria sem foto (nunca o aviso "Foto a enviar" nem foto errada)
     if (!d) return { tipo: 'sem', d: null };
     const deitada = d.h / d.w <= 1.05;
+    // matéria de notícia com foto deitada e texto longo: 1ª, 3ª, 5ª... ganham abertura em página própria
+    // (alternando foto na página toda e painel vinho com a foto passando por cima), as outras a posição de sempre
+    const noticia = !/coluna|editorial|convidado|briefing/i.test(m.secao || '');
+    if (deitada && noticia && (m.corpo || '').length >= 800 && aberturas < ABERTURAS.length) {
+      // regra do Henrique (09/12): nenhuma página igual à outra. Cada abertura usa um desenho diferente
+      if (aberturas < ABERTURAS.length) {
+        anterior = ABERTURAS[aberturas++];
+        return { tipo: anterior, tipoOriginal: anterior, d };
+      }
+    }
     // matéria curta (pouco texto): só foto no alto. Foto no meio ou no pé fica mais alta que as colunas e
     // escapa da folha (o Chrome então encolhe a revista inteira; aconteceu com o gráfico do petróleo, 08/12)
     const curta = (m.corpo || '').length < 1500;
@@ -279,8 +298,8 @@ function medidas(lay) {
   const meio = lay.tipo[0] === 'm';
   let w = Math.min(meio ? LARG_MEIO : COLUNA, lay.d.w * PX);
   let h = (w * lay.d.h) / lay.d.w;
-  // aperto (10/12): matéria que transbordou com a última página quase vazia ganha foto menor
-  const maxH = (meio ? 280 : 320) * [1, 0.75, 0.56, 0.42, 0.42][lay.aperto || 0];
+  // matéria apertada (10/12): foto menor nos níveis 4 e 5 do aperto
+  const maxH = (meio ? 280 : 320) * (lay.foto || 1);
   if (h > maxH) {
     h = maxH;
     w = (h * lay.d.w) / lay.d.h;
@@ -683,7 +702,7 @@ function paginaMateria(m, i, estado) {
   // coluna resumida: o fim manda para o texto completo no site (QR com o endereço da coluna)
   if (curta && m.cortou) blocos.push(`<aside class="continua">${qrLink(urlColuna(m), 58)}<span class="ct-txt"><span class="ct-t">Continue lendo no site</span><span class="ct-u">${esc(urlColuna(m).replace('https://', ''))}</span></span></aside>`);
   // coluna da direita mais curta na última página: foto ou faixa da largura de uma coluna no fim dela
-  if (aj.col?.h >= 30) {
+  if (aj.col?.h >= 30 && !m.compacta) {
     const ultimo = blocos.length - 1;
     // sobra pequena e a coluna termina num quadro: o próprio quadro cresce até o pé (texto centralizado)
     if (aj.col.h < 80 && blocos[ultimo].startsWith('<aside class="quadro">'))
@@ -698,7 +717,8 @@ function paginaMateria(m, i, estado) {
   let e1 = '';
   let e2 = '';
   const t = lay.tipo;
-  if (t === 'largura' || t === 'sem') fotoTopo = arquivoFoto(m) ? foto(m) : '';
+  if (ehAbertura(t)) fotoTopo = '';
+  else if (t === 'largura' || t === 'sem') fotoTopo = arquivoFoto(m) ? foto(m) : '';
   else {
     const { w, h } = medidas(lay);
     if (t[0] !== 'm') {
@@ -753,11 +773,35 @@ function paginaMateria(m, i, estado) {
     ${numeros.length ? `<div class="numeros">${numeros.map((n) => `<div><b>${esc(par(n, 0))}</b><span>${esc(par(n, 1))}</span></div>`).join('')}</div>` : ''}
     ${fotoTopo}
   </header>`;
+  if (ehAbertura(t)) {
+    const leg = legendaDe(m);
+    const tiles = numeros.length ? `<div class="numeros">${numeros.map((n) => `<div><b>${esc(par(n, 0))}</b><span>${esc(par(n, 1))}</span></div>`).join('')}</div>` : '';
+    const abertura = `
+<section class="abertura ${t}">
+  <div class="ab-foto"><img src="${pathToFileURL(arquivoFoto(m)).href}"></div>
+  ${t === 'painel' ? '<div class="ab-painel"></div>' : ''}
+  <div class="ab-tit">
+    <div class="etiqueta">${esc(etiqueta || '')}</div>
+    <h1>${inline(m.titulo)}</h1>
+    ${t === 'painel' ? '' : `<p class="linha-fina">${inline(m.linha_fina || '')}</p>`}
+  </div>
+  ${t === 'painel' ? `<div class="ab-pe">${leg ? `<div class="ab-cred">${leg}</div>` : ''}<p class="linha-fina">${inline(m.linha_fina || '')}</p>${tiles}</div>` : leg ? `<div class="ab-cred">${leg}</div>` : ''}
+</section>`;
+    return `${abertura}
+<section class="materia continua-ab v${ABERTURAS.indexOf(t)}${ehColuna ? ' coluna' : ''}">
+  ${t !== 'painel' && tiles ? `<header class="so-numeros">${tiles}</header>` : ''}
+  <div class="corpo">${antes}${corpo}</div>
+  ${m.compacta ? '' : arteFim(m, i, aj.preenche)}
+</section>`;
+  }
+  // cabeçalho com desenho diferente em cada matéria (nenhuma página igual): vinho, café, âmbar,
+  // só tipografia (sem foto) e fio lateral, em rodízio
+  const variante = estado.layouts.slice(0, i).filter((l) => !ehAbertura(l.tipo)).length % 5;
   return `
-<section class="materia${ehColuna ? ' coluna' : ''}${curta ? ' resumida' : ''}${estado.layouts[i]?.aperto ? ` ap${estado.layouts[i].aperto}` : ''}">
+<section class="materia v${variante}${m.aperta ? ' aperta' : ''}${ehColuna ? ' coluna' : ''}${curta ? ' resumida' : ''}">
   ${cabecalho}
   <div class="corpo">${antes}${corpo}</div>
-  ${arteFim(m, i, aj.preenche)}
+  ${m.compacta ? '' : arteFim(m, i, aj.preenche)}
 </section>`;
 }
 
@@ -889,12 +933,25 @@ function paginaAgenda(agenda, materias, preenche) {
 </section>`;
 }
 
-const contracapa = `
-<section class="contracapa">
-  <div class="marca">THE <span>SUMMIT</span></div>
-  <div class="lema">Política, economia, religião e direito,<br>temas juntos e misturados.</div>
-  <div class="salve">Salve e compartilhe · até a próxima edição</div>
+// ÚLTIMA PÁGINA = ARTE DA SEMANA (pedido do Henrique, 09/12): arte abstrata gerada por computador (arte.mjs),
+// uma por semana, 4 por mês. Quem juntar as 4 do mês (cada uma tem um código) troca por uma caneca com a preferida.
+const { arteDaSemana } = await import(pathToFileURL(join(AQUI, 'arte.mjs')).href);
+function paginaArte(e) {
+  const arte = arteDaSemana(e.data);
+  return `
+<section class="contracapa arte-semana">
+  <div class="as-arte">${arte.svg}</div>
+  <div class="as-pe">
+    <div class="as-n"><b>${arte.n}</b><span>/4</span></div>
+    <div class="as-txt">
+      <div class="as-rot">ARTE DA SEMANA · ${arte.mes.toUpperCase()} ${arte.ano} · CÓDIGO ${arte.codigo}</div>
+      <div class="as-t">Junte as 4 artes de ${arte.mes} e ganhe uma caneca do The Summit com a sua preferida.</div>
+      <div class="as-s">Salve esta página. Uma arte nova por semana, só na revista.</div>
+    </div>
+    <div class="as-marca">THE <span>SUMMIT</span></div>
+  </div>
 </section>`;
+}
 
 // ------------------------------------------------------------ montagem
 
@@ -913,7 +970,7 @@ ${capa(e, materias)}
 ${sumario(e, materias, estado.pags)}
 ${materias.map((m, i) => paginaMateria(m, i, estado)).join('\n')}
 ${paginaAgenda(agenda, materias, estado.preencheAgenda)}
-${contracapa}
+${paginaArte(e)}
 </body></html>`;
 }
 
@@ -936,7 +993,7 @@ async function medir(pdf, ed) {
       .map((i) => ({ x: i.transform[4], y: i.transform[5], sz: Math.hypot(i.transform[2], i.transform[3]), s: i.str, w: i.width }));
     // linhas do texto corrido (corpo 11pt), por coluna, de cima para baixo
     const linhas = [[], []];
-    for (const it of itens.filter((i) => Math.abs(i.sz - CORPO_PT) < 0.3).sort((a, b) => b.y - a.y || a.x - b.x)) {
+    for (const it of itens.filter((i) => Math.abs(i.sz - CORPO_PT) < 0.3 || Math.abs(i.sz - 11) < 0.3).sort((a, b) => b.y - a.y || a.x - b.x)) {
       const col = it.x < 297 ? 0 : 1;
       const l = linhas[col].find((l) => Math.abs(l.y - it.y) < 1.5);
       if (l) {
@@ -1007,7 +1064,7 @@ function ajustar(estado, medida, ed) {
     const lay = estado.layouts[i];
     const aj = (estado.ajustes[i] ||= {});
     const p0 = pags[i] && paginas[pags[i] - 1];
-    if (!p0 || lay.tipo === 'largura' || lay.tipo === 'sem') return;
+    if (!p0 || lay.tipo === 'largura' || lay.tipo === 'sem' || ehAbertura(lay.tipo)) return;
     const [c1, c2] = p0.linhas;
     const { h } = medidas(lay);
     const altFoto = h + ALT_LEGENDA;
@@ -1022,7 +1079,7 @@ function ajustar(estado, medida, ed) {
     // foto no meio (entre as colunas) ao lado de um quadro: o fundo do quadro passaria por baixo da foto.
     // Confere depois de a foto entrar e, se encostar num quadro, troca por uma posição sem esse risco.
     if (t[0] === 'm' && aj.m2 && (t === 'mt' || aj.m1) && !aj.quadroOk) {
-      const topoCorpo = Math.max(...c1.map((l) => l.y), ...c2.map((l) => l.y), 0) + 11;
+      const topoCorpo = Math.max(...c1.map((l) => l.y), ...c2.map((l) => l.y), 0) + CORPO_PT;
       const topoB = t === 'mt' ? topoCorpo : aj.topo1;
       const baseB = topoB - (t === 'mb' && aj.alt1 ? aj.alt1 : altFoto) - 6;
       if (topoB && p0.quadros.some((q) => q.y < topoB + 6 && q.y > baseB)) {
@@ -1137,6 +1194,12 @@ function ajustar(estado, medida, ed) {
   // foto extra dentro do texto: coloca, mede o branco que sobrou e aumenta ou diminui a foto
   const fotoNoTexto = (i, aj, ini, fim) => {
     const ex = (aj.ex ||= { voltas: 0 });
+    // matéria apertada para caber no limite de páginas: sem foto extra no texto (ela empurrava o texto)
+    if (ed.materias[i]?.compacta) {
+      const tinha = ex.h > 0;
+      Object.assign(ex, { h: 0, feito: true });
+      return tinha;
+    }
     let ult = fim;
     while (ult > ini && !paginas[ult - 1]?.maisBaixo) ult--;
     const pg = paginas[ult - 1];
@@ -1441,6 +1504,8 @@ if (FOTOS_EXTRAS) {
   usadas.salvar();
 }
 console.log(`Montando ${ed.materias.length} matérias (sorteio: ${semente})...`);
+const MAX_PAGINAS = Number(process.env.MAX_PAGINAS || 8);
+const TIRADAS = [];
 const estado = { pags: {}, ajustes: [], layouts: escolherLayouts(ed.materias, semente), preencheAgenda: 0, avisos: new Set() };
 estadoGlobal = estado;
 // monta, mede onde caiu cada linha, ajusta fotos, sobras e sumário, e monta de novo até estabilizar
@@ -1483,6 +1548,60 @@ for (voltas = 1; voltas <= 40; voltas++) {
     estado.pags = medida.pags;
     continue;
   }
+  // NO MÁXIMO 8 PÁGINAS (pedido do Henrique, 09/12; MAX_PAGINAS no ambiente muda). Passou: 1º tira matérias
+  // (primeiro o Briefing, depois as últimas; nunca a 1ª nem as colunas, e ficam pelo menos 4), depois desfaz as
+  // aberturas em página própria, da última para a primeira. O site continua recebendo a edição inteira.
+  // 0º, SEMPRE (pedido do Henrique, 10/12: nada de página com uma frase e o resto em branco), mesmo dentro do
+  // limite de páginas: matéria que passou poucas linhas para a página seguinte (sobra grande no fim) é apertada
+  {
+    const spill = ed.materias.findIndex((m, i) => {
+      const fim = (medida.pags[i + 1] || medida.pags.agenda) - 1;
+      return (m.compacta || 0) < 5 && medida.pags[i] && fim > medida.pags[i] && !ehAbertura(estado.layouts[i].tipo) && (estado.ajustes[i]?.preenche || 0) >= 300;
+    });
+    if (spill >= 0) {
+      // em etapas: 1) foto numa coluna (metade do tamanho); 2) sem a citação em caixa; 3) letra 1 pt menor
+      const m = ed.materias[spill];
+      m.compacta = (m.compacta || 0) + 1;
+      if (m.compacta === 1 && !['se', 'sd', 'sem'].includes(estado.layouts[spill].tipo)) estado.layouts[spill] = { ...estado.layouts[spill], tipo: 'se', tipoOriginal: 'se' };
+      else if (m.compacta <= 2) (m.compacta = 2), (m.citacao = '');
+      else if (m.compacta === 3) m.aperta = true;
+      // 4) foto pela metade e sem os números; 5) foto bem pequena e sem o quadro "Na prática"
+      else if (m.compacta === 4) (estado.layouts[spill] = { ...estado.layouts[spill], foto: 0.55 }), (m.numeros = []);
+      else (estado.layouts[spill] = { ...estado.layouts[spill], foto: 0.35 }), (m.em_uma_linha = '');
+      delete estado.ajustes[spill];
+      estado.pags = {};
+      continue;
+    }
+  }
+  if (medida.paginas.length > MAX_PAGINAS) {
+    // 1º: aberturas além da primeira (cada uma custa uma página)
+    const abs = estado.layouts.map((l, i) => (ehAbertura(l.tipo) ? i : -1)).filter((i) => i >= 0);
+    if (abs.length > 1) {
+      const k = abs.at(-1);
+      estado.layouts[k] = { ...estado.layouts[k], tipo: 'largura', tipoOriginal: 'largura' };
+      delete estado.ajustes[k];
+      estado.pags = {};
+      continue;
+    }
+    // 2º (10/12): desfaz também a 1ª abertura antes de tirar matéria (notícia vale mais que a foto grande)
+    const k = estado.layouts.map((l) => ehAbertura(l.tipo)).lastIndexOf(true);
+    if (k >= 0) {
+      estado.layouts[k] = { ...estado.layouts[k], tipo: 'largura', tipoOriginal: 'largura' };
+      delete estado.ajustes[k];
+      estado.pags = {};
+      continue;
+    }
+    const noticias = ed.materias.map((m, i) => i).filter((i) => i > 0 && !/coluna/i.test(ed.materias[i].secao || ''));
+    const j = noticias.length > 2 ? (noticias.find((i) => /briefing|editorial/i.test(ed.materias[i].secao || '')) ?? noticias.at(-1)) : undefined;
+    if (j !== undefined) {
+      TIRADAS.push(ed.materias[j].titulo);
+      ed.materias.splice(j, 1);
+      estado.layouts.splice(j, 1);
+      estado.ajustes.splice(j, 1);
+      estado.pags = {};
+      continue;
+    }
+  }
   const mudouPags = JSON.stringify(medida.pags) !== JSON.stringify(estado.pags);
   estado.pags = medida.pags;
   if (!mudouLayout && !mudouPags) break;
@@ -1507,6 +1626,12 @@ for (voltas = 1; voltas <= 40; voltas++) {
 if (!medida.paginas.some((p) => p.linhas[0].length || p.linhas[1].length)) console.log('Aviso: o Chrome encolheu as páginas (algum elemento passou da largura da folha). Confira o PDF.');
 const pag3 = medida.paginas[2].grandes;
 if (/agenda de amanhã|fontes/.test(pag3) && !medida.paginas[2].linhas[0].length) console.log('Aviso: o sumário passou de uma página.');
+if (TIRADAS.length) console.log(`Aviso: para caber em ${MAX_PAGINAS} páginas, ficaram só no site (o resto continua no PDF): ${TIRADAS.map((t) => `"${t.slice(0, 50)}"`).join(', ')}.`);
+if (medida.paginas.length > MAX_PAGINAS) console.log(`Aviso: a revista ficou com ${medida.paginas.length} páginas (o limite é ${MAX_PAGINAS}).`);
+try {
+  const arte = arteDaSemana(ed.edicao.data);
+  writeFileSync(saida.replace(/\.pdf$/, ` · arte da semana ${arte.codigo}.svg`), arte.svg.replace('width="100%" height="100%"', 'width="2480" height="3508"'));
+} catch {}
 console.log(`PDF pronto em ${voltas} voltas: ${saida} (${medida.paginas.length} páginas)`);
 for (const a of estado.avisos) console.log('Aviso: ' + a);
 // resumo da edição para os posts do Instagram (instagram.mjs): matérias, foto principal e crédito

@@ -46,6 +46,8 @@ const edicoes = defineCollection({
     paginas_total: z.coerce.number().optional().nullable(),
     paginas: z.array(z.object({ pagina: z.coerce.number(), titulo: z.string(), materia: z.string().optional().nullable() })).optional().nullable().default([]),
     status: z.enum(['rascunho', 'publicado']).default('publicado'),
+    // publicada pelo robô na véspera: já aparece como a edição atual, sem esperar a data (pedido do Henrique, 09/12)
+    antecipada: z.boolean().optional().nullable(),
   }),
 });
 

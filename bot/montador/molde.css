@@ -408,41 +408,191 @@ h1, h1.grande { font-family: var(--display); font-weight: 400; text-transform: u
 .contracapa .salve { color: var(--ouro2); font-size: 9pt; }
 
 /* =====================================================================================
-   VISUAL JOVEM (10/12/2026, pedido do Henrique): mesmo layout Jornal claro, mas texto em Nunito
-   (letra arredondada, mais jovem e fácil de ler), um pouco maior; citação em balão de fala;
-   quadros com cantos redondos e um "selo" desenhado; "Na prática" como balão.
+   VISUAL JOVEM (10/12/2026, pedido do Henrique): texto em Nunito (letra arredondada, mais jovem e fácil de
+   ler), um pouco maior. O balão de fala e os quadros arredondados dessa versão saíram em 09/12: brigavam com
+   os blocos retos do molde Blocos, logo abaixo.
    ===================================================================================== */
 :root { --texto: Nunito, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
 body { font: 400 12pt/17pt var(--texto); }
 .linha-fina { font-family: var(--texto) !important; font-style: normal !important; font-weight: 600; }
 .quadro p, .quadro li, .quadro.pratica p { font-family: var(--texto); }
 
-/* citação = balão de fala */
-.olho { position: relative; background: #fff; border: 2.2pt solid var(--vermelho) !important; border-radius: 16pt;
-  padding: 12pt 14pt 10pt !important; margin-bottom: 20pt !important; }
-.olho::after { content: ''; position: absolute; left: 26pt; bottom: -13pt; border-style: solid;
-  border-width: 13pt 4pt 0 13pt; border-color: var(--vermelho) transparent transparent transparent; }
-.olho::before { content: ''; position: absolute; left: 28.5pt; bottom: -8.5pt; z-index: 1; border-style: solid;
-  border-width: 9pt 2.5pt 0 9pt; border-color: #fff transparent transparent transparent; }
-.olho p { font-family: var(--texto) !important; font-style: normal !important; font-weight: 800 !important; color: var(--vermelho); }
+/* =====================================================================================
+   MOLDE "BLOCOS" (09/12/2026, pedido do Henrique): pegada de revista com blocos de cor chapada,
+   fotos coloridas grandes, números em ladrilhos coloridos, citação numa caixa vinho.
+   Mesmas cores do Jornal claro. Tamanhos de letra continuam os mesmos (o montador mede por eles).
+   ===================================================================================== */
 
-/* quadros arredondados, com um selo redondo desenhado no canto */
-.quadro { position: relative; border-radius: 12pt; border-top: none !important; border: 2pt dashed var(--dourado) !important; }
-.quadro::before { content: '!'; position: absolute; top: -11pt; right: 14pt; width: 22pt; height: 22pt; border-radius: 50%;
-  background: var(--dourado); color: var(--preto); font: 400 14pt/22pt Anton, sans-serif; text-align: center; }
-.quadro.pratica { border: none !important; border-radius: 16pt 16pt 16pt 2pt; }
-.quadro.pratica::before { content: '→'; background: var(--ouro2); font: 700 13pt/22pt var(--texto); }
+/* capa: faixa clara com o nome, foto colorida grande, bloco vinho com a manchete, barra café no pé */
+.capa { background: var(--papel); color: var(--preto); }
+.capa-topo { color: var(--cinza); top: 24pt; }
+.capa-marca { color: var(--preto); top: 40pt; font-size: 100pt; }
+.capa-marca span { color: var(--vermelho); }
+.capa-fio { left: 0; right: 0; top: 152pt; height: 8pt; background: var(--vermelho); }
+.capa-foto { top: 160pt; bottom: 46pt; }
+.capa::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46pt; background: var(--cafe); z-index: 1; }
+.capa::before { content: 'POLÍTICA · ECONOMIA · RELIGIÃO · DIREITO'; position: absolute; left: 30pt; bottom: 18pt; z-index: 3; font: 700 8.2pt 'Space Mono', monospace; letter-spacing: 2pt; color: var(--ouro2); }
+.capa-pe { left: 30pt; right: auto; width: 330pt; bottom: 76pt; gap: 14pt; background: var(--vermelho); color: var(--creme); padding: 20pt 22pt 18pt; box-shadow: 14pt 14pt 0 var(--dourado); }
+.capa-pe::before { display: none; }
+.capa-manchete .destaque { font-size: 74pt; color: var(--ouro2); }
+.capa-manchete .frase { font-size: 28pt; line-height: 1.02; max-width: none; }
+.chamadas { grid-template-columns: 1fr 1fr; padding: 0; gap: 12pt; }
+.chamadas > div { border-top: 3pt solid var(--ouro2); }
+.chamadas b { font-size: 11.5pt; line-height: 14pt; }
 
-/* números em cartõezinhos arredondados */
-.numeros { border-top: none !important; border-bottom: none !important; gap: 6pt; }
-.numeros > div { background: #fff; border-radius: 10pt; padding: 6pt 8pt; }
+/* abertura da matéria: bloco vinho de ponta a ponta com etiqueta âmbar, título claro */
+.materia > header { margin: 0 0 20pt; padding: 18pt 20pt 18pt; background: var(--vermelho); color: var(--creme); position: relative; }
+.materia > header::after { content: ""; position: absolute; left: 20pt; bottom: -8pt; width: 120pt; height: 8pt; background: var(--dourado); }
+.materia > header .etiqueta { background: var(--dourado); color: var(--preto); }
+.materia > header h1 { color: var(--creme); }
+.materia > header .linha-fina { color: var(--rosa); }
+.materia > header .numeros { border: 0; gap: 6pt; margin: 14pt 0 0; padding: 0; }
+.numeros > div { padding: 8pt 9pt 9pt; background: var(--cafe); color: var(--creme); }
+.numeros > div:nth-child(2) { background: var(--dourado); color: var(--preto); }
+.numeros > div:nth-child(3) { background: var(--creme); color: var(--preto); }
+.numeros > div:nth-child(4) { background: var(--rosa); color: var(--preto); }
+.numeros > div b { color: inherit; }
+.numeros > div:nth-child(3) b, .numeros > div:nth-child(4) b { color: var(--vermelho); }
+.numeros > div span { color: inherit; opacity: .85; }
+.foto figcaption, .fig .cap { color: var(--cinza); }
 
-/* APERTO (10/12): matéria que sobraria com a última página quase vazia é apertada em níveis (montar.mjs) */
-.materia.ap1 .corpo, .materia.ap2 .corpo, .materia.ap3 .corpo, .materia.ap4 .corpo { line-height: 16pt; }
-.materia.ap2 .corpo, .materia.ap3 .corpo, .materia.ap4 .corpo { line-height: 15.4pt; }
-.materia.ap1 .foto img { max-height: 240pt; width: auto; margin: 0 auto; display: block; }
-.materia.ap2 .foto img { max-height: 180pt; width: auto; margin: 0 auto; display: block; }
-.materia.ap3 .foto img, .materia.ap4 .foto img { max-height: 135pt; width: auto; margin: 0 auto; display: block; }
-.materia.ap2 .corpo p, .materia.ap3 .corpo p, .materia.ap4 .corpo p { margin-bottom: 5pt; }
-.materia.ap3 .olho, .materia.ap4 .olho { display: none; }
-.materia.ap4 .numeros, .materia.ap4 .quadro.pratica { display: none; }
+/* citação: caixa vinho com aspas âmbar */
+.olho { background: var(--vermelho); color: var(--creme); border: 0; padding: 14pt 16pt 12pt; box-shadow: 8pt 8pt 0 var(--dourado); margin: 12pt 8pt 18pt 0; }
+.olho p { color: var(--creme); }
+.olho p::first-letter { color: var(--ouro2); }
+.olho cite { color: var(--ouro2); }
+
+/* quadros: café com título âmbar; "Na prática" âmbar */
+.quadro { background: var(--cafe); color: var(--creme); border-top: 0; border-left: 8pt solid var(--vermelho); }
+.quadro h4 { color: var(--ouro2); }
+.quadro.pratica { background: var(--dourado); color: var(--preto); border-left-color: var(--cafe); }
+.quadro.pratica h4 { color: var(--vermelho); }
+
+/* "O dia em N linhas": números em quadrados vinho, como lista de destaque */
+.dia-lista { border-top: 0; }
+.dia-lista li { grid-template-columns: 64pt 1fr; align-items: start; border-bottom: 0; padding: 0; margin-bottom: 8pt; background: var(--creme); }
+.dia-lista li:nth-child(even) .dia-n { background: var(--dourado); color: var(--preto); }
+.dia-n { background: var(--vermelho); color: var(--creme); text-align: center; padding: 10pt 0 6pt; align-self: stretch; display: flex; align-items: center; justify-content: center; }
+.dia-txt { padding: 10pt 12pt 10pt 4pt; }
+.indice { box-shadow: 10pt 10pt 0 var(--dourado); }
+
+/* coluna e fechamento */
+.materia.resumida .col-cab { background: var(--cafe); color: var(--creme); padding: 14pt; border-bottom: 8pt solid var(--dourado); }
+.materia.resumida .col-cab h1 { color: var(--creme); }
+.materia.resumida .col-cab .linha-fina { color: var(--rosa); }
+.contracapa { background: var(--papel); color: var(--preto); position: relative; }
+.contracapa::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 40%; background: var(--vermelho); }
+.contracapa > * { position: relative; }
+.contracapa .marca { color: var(--preto); }
+.contracapa .marca span { color: var(--vermelho); }
+.contracapa .lema { color: var(--cinza); background: var(--papel); padding: 6pt 12pt; }
+.contracapa .salve { background: var(--dourado); color: var(--preto); padding: 6pt 12pt; }
+/* ajustes do molde Blocos: foto larga encosta no pé do bloco vinho; contracapa vinho com selo âmbar */
+.materia > header .foto { margin: 16pt -20pt -18pt; max-width: none; width: calc(100% + 40pt); background: var(--cafe); }
+.materia > header .foto figcaption { background: var(--papel); padding: 5pt 20pt 0; margin: 0; }
+.contracapa { background: var(--vermelho); color: var(--creme); }
+.contracapa::before { left: auto; right: 0; width: 22%; background: var(--dourado); }
+.contracapa .marca { color: var(--creme); }
+.contracapa .marca span { color: var(--ouro2); }
+.contracapa .lema { color: var(--rosa); background: none; }
+.contracapa::before { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 70pt; }
+
+/* ---------- aberturas em página própria (molde Blocos, 09/12) ---------- */
+.abertura { page: cheia; break-before: page; break-after: page; position: relative; width: 210mm; height: 297mm; overflow: hidden; background: var(--papel); }
+.abertura .ab-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.abertura .ab-cred { position: absolute; z-index: 3; font: 400 7pt 'Space Mono', monospace; color: var(--cinza); }
+.abertura .etiqueta { background: var(--dourado); color: var(--preto); margin-bottom: 14pt; }
+.abertura h1 { color: var(--creme); font-size: 44pt; line-height: 46pt; margin: 0 0 12pt; }
+.abertura .linha-fina { color: var(--rosa); margin: 0; }
+/* A · foto na página toda, tarja vinho com o título */
+.abertura.cheia .ab-foto { position: absolute; inset: 0; }
+.abertura.cheia .ab-tit { position: absolute; left: 0; bottom: 64pt; width: 82%; z-index: 2; background: var(--vermelho); padding: 26pt 34pt 26pt 43pt; box-shadow: 16pt 16pt 0 var(--dourado); }
+.abertura.cheia .ab-cred { right: 14pt; bottom: 12pt; background: rgba(232,232,229,.9); padding: 3pt 6pt; max-width: 60%; }
+/* B · painel vinho com bordas claras; a foto passa por cima das bordas, de ponta a ponta */
+.abertura.painel .ab-painel { position: absolute; inset: 34pt; background: var(--vermelho); }
+.abertura.painel .ab-tit { position: absolute; left: 66pt; right: 66pt; top: 66pt; z-index: 2; }
+.abertura.painel .ab-foto { position: absolute; left: 0; right: 0; top: 330pt; height: 300pt; z-index: 2; box-shadow: 0 12pt 0 var(--dourado); }
+.abertura.painel .ab-pe { position: absolute; left: 66pt; right: 66pt; bottom: 66pt; z-index: 2; display: flex; flex-direction: column; gap: 14pt; }
+.abertura.painel .ab-pe .numeros { border: 0; margin: 0; padding: 0; gap: 6pt; }
+.abertura.painel .ab-cred { left: 66pt; top: 644pt; color: var(--rosa); }
+/* texto da matéria na página seguinte: só os números em ladrilhos no alto (abertura A) */
+.materia.continua-ab { break-before: auto; }
+.materia.continua-ab > header.so-numeros { background: none; padding: 0; margin: 0 0 16pt; }
+.materia.continua-ab > header.so-numeros::after { display: none; }
+.materia.continua-ab > header.so-numeros .numeros { margin: 0; }
+.abertura.painel .ab-foto { top: 300pt; height: 280pt; }
+.abertura.painel .ab-pe { top: 600pt; bottom: auto; gap: 10pt; }
+.abertura.painel .ab-pe .ab-cred { position: static; color: var(--rosa); }
+.abertura.painel .ab-pe .linha-fina { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- regra "nenhuma página igual" (09/12): aberturas novas e cabeçalhos em rodízio ---------- */
+/* C · foto em meia página: foto na metade esquerda, metade direita vinho com o título */
+.abertura.metade { background: var(--vermelho); }
+.abertura.metade .ab-foto { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; }
+.abertura.metade .ab-foto::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 10pt; background: var(--dourado); }
+.abertura.metade .ab-tit { position: absolute; left: calc(50% + 30pt); right: 30pt; top: 50%; transform: translateY(-50%); }
+.abertura.metade h1 { font-size: 34pt; line-height: 36pt; }
+.abertura.metade .ab-cred { left: calc(50% + 30pt); right: 30pt; bottom: 24pt; color: var(--rosa); }
+/* D · foto no alto, café embaixo com o título enorme e fio âmbar */
+.abertura.faixa { background: var(--cafe); }
+.abertura.faixa .ab-foto { position: absolute; left: 0; right: 0; top: 0; height: 56%; border-bottom: 10pt solid var(--dourado); }
+.abertura.faixa .ab-tit { position: absolute; left: 43pt; right: 43pt; top: calc(56% + 34pt); }
+.abertura.faixa h1 { font-size: 40pt; line-height: 42pt; }
+.abertura.faixa .ab-cred { right: 43pt; left: 43pt; bottom: 24pt; color: var(--rosa); text-align: right; }
+
+/* cabeçalhos das matérias em rodízio (v0 vinho é o padrão de cima) */
+.materia.v1 > header { background: var(--cafe); }
+.materia.v1 > header::after { background: var(--vermelho); width: 100%; left: 0; }
+.materia.v1 .olho { background: var(--cafe); box-shadow: 8pt 8pt 0 var(--vermelho); }
+.materia.v2 > header { background: var(--dourado); color: var(--preto); }
+.materia.v2 > header h1 { color: var(--preto); }
+.materia.v2 > header .linha-fina { color: var(--cafe); }
+.materia.v2 > header .etiqueta { background: var(--vermelho); color: var(--creme); }
+.materia.v2 > header::after { background: var(--vermelho); left: auto; right: 20pt; }
+.materia.v2 .olho { background: var(--dourado); color: var(--preto); box-shadow: 8pt 8pt 0 var(--cafe); }
+.materia.v2 .olho p, .materia.v2 .olho cite { color: var(--preto); }
+/* v3: só tipografia, como a página "Who are we?" do modelo: título enorme, quadradinho vinho, sem bloco */
+.materia.v3 > header { background: none; color: var(--preto); padding: 10pt 0 18pt 0; border-bottom: 2pt solid var(--preto); }
+.materia.v3 > header::before { content: ''; display: block; width: 46pt; height: 46pt; background: var(--vermelho); margin-bottom: 16pt; box-shadow: 10pt 10pt 0 var(--dourado); }
+.materia.v3 > header::after { display: none; }
+.materia.v3 > header h1 { color: var(--preto); font-size: 46pt; line-height: 46pt; }
+.materia.v3 > header .linha-fina { color: var(--cinza); font-size: 14pt; }
+.materia.v3 > header .etiqueta { background: var(--preto); color: var(--creme); }
+.materia.v3 .olho { background: var(--rosa); color: var(--preto); box-shadow: none; border-left: 8pt solid var(--vermelho); }
+.materia.v3 .olho p { color: var(--vermelho); }
+.materia.v3 .olho cite { color: var(--preto); }
+/* v4: fio vinho grosso na lateral, fundo claro, título vinho */
+.materia.v4 > header { background: var(--creme); color: var(--preto); border-left: 16pt solid var(--vermelho); }
+.materia.v4 > header h1 { color: var(--vermelho); }
+.materia.v4 > header .linha-fina { color: var(--cinza); }
+.materia.v4 > header::after { background: var(--cafe); left: auto; right: 0; width: 60pt; }
+.materia.v4 .olho { background: var(--creme); color: var(--preto); border-top: 6pt solid var(--vermelho); box-shadow: 8pt 8pt 0 var(--vermelho); }
+.materia.v4 .olho p { color: var(--preto); }
+.materia.v4 .olho cite { color: var(--vermelho); }
+/* números na página do texto, depois das aberturas: cores trocadas em cada uma */
+.materia.continua-ab.v2 .numeros > div:nth-child(1) { background: var(--vermelho); }
+.materia.continua-ab.v3 .numeros > div:nth-child(1) { background: var(--dourado); color: var(--preto); }
+.materia.continua-ab.v3 .numeros > div:nth-child(2) { background: var(--cafe); color: var(--creme); }
+/* frase grande do fim da matéria: cor diferente em cada uma (também conta para "nenhuma página igual") */
+.materia .arte-frase { border: 0; }
+.materia.v0 .arte-frase { background: var(--vermelho); } .materia.v0 .arte-frase .a-txt { color: var(--creme); }
+.materia.v1 .arte-frase { background: var(--cafe); } .materia.v1 .arte-frase .a-txt { color: var(--ouro2); }
+.materia.v2 .arte-frase { background: var(--dourado); } .materia.v2 .arte-frase .a-txt { color: var(--preto); } .materia.v2 .arte-frase .a-aspas { color: var(--vermelho); }
+.materia.v3 .arte-frase { background: var(--rosa); border-left: 10pt solid var(--vermelho); } .materia.v3 .arte-frase .a-txt { color: var(--vermelho); } .materia.v3 .arte-frase .a-aspas { color: var(--vermelho); }
+.materia.v4 .arte-frase { background: var(--creme); border-top: 10pt solid var(--cafe); } .materia.v4 .arte-frase .a-txt { color: var(--preto); } .materia.v4 .arte-frase .a-aspas { color: var(--vermelho); }
+.materia.aperta .corpo { font-size: 11pt; line-height: 15pt; }
+
+/* ---------- última página: ARTE DA SEMANA (09/12) ---------- */
+.contracapa.arte-semana { display: block; position: relative; background: var(--cafe); }
+.contracapa.arte-semana::before { display: none; }
+.as-arte { position: absolute; left: 0; right: 0; top: 0; bottom: 118pt; overflow: hidden; }
+.as-arte svg { display: block; width: 100%; height: 100%; }
+.as-pe { position: absolute; left: 0; right: 0; bottom: 0; height: 118pt; background: var(--cafe); border-top: 8pt solid var(--dourado); display: flex; align-items: center; gap: 18pt; padding: 0 30pt; text-align: left; }
+.as-n { font: 400 64pt/1 Anton, sans-serif; color: var(--ouro2); white-space: nowrap; }
+.as-n span { font-size: 28pt; color: var(--rosa); }
+.as-txt { flex: 1; display: flex; flex-direction: column; gap: 5pt; }
+.as-rot { font: 700 7.5pt 'Space Mono', monospace; letter-spacing: 1.5pt; color: var(--ouro2); }
+.as-t { font: 400 17pt/19pt Anton, sans-serif; text-transform: uppercase; color: var(--creme); }
+.as-s { font: italic 400 11pt 'Instrument Serif', serif; color: var(--rosa); }
+.as-marca { font: 400 22pt/1 Anton, sans-serif; color: var(--creme); writing-mode: vertical-rl; transform: rotate(180deg); }
+.as-marca span { color: var(--dourado); }
