@@ -1086,3 +1086,12 @@ nav.sec a.on{font-weight:700}
 .hm-tres .item .por{font:400 14px var(--mono);color:var(--cinza)}
 .ctg h2,.reels h2{font:700 22px var(--serif);text-transform:none}
 .nl-form h2{font:700 clamp(20px,2.4vw,24px)/1.25 var(--serif);text-transform:none}
+/* respiro entre as seções da home: o ".wrap" do visual antigo zerava o espaço de cima e de baixo */
+.wrap.hm-rap{padding-top:48px;padding-bottom:48px}
+.wrap.hm-tres{padding-top:48px;padding-bottom:48px}
+.wrap.bloco{padding-top:40px;padding-bottom:40px}
+.wrap.story{padding-top:40px;padding-bottom:40px}
+.rap-cab{align-items:baseline;gap:4px 16px;border-bottom-width:3px;padding-bottom:12px}
+.aviso-l{margin-top:16px;letter-spacing:0}
+.dmuda a{letter-spacing:0;font-size:13px}
+.wrap.story,.wrap.bloco{padding-left:20px;padding-right:20px}
