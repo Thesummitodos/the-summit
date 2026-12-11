@@ -989,3 +989,100 @@ nav.sec a:hover,nav.sec a.on{color:var(--verm);border-color:var(--verm);backgrou
 .hm-tres .h{font-size:19px;line-height:1.2}
 .gal .lg span{font-size:17px}
 .secth{font-family:var(--mono);letter-spacing:.12em}
+
+/* =====================================================================
+   POLIMENTO "MAIS CLEAN" (11/12/2026, skill unslop em modo polimento)
+   Letras menores, etiquetas e menu em caixa normal (sem CAIXA ALTA
+   espaçada), nada de itálico como enfeite, espaçamentos na grade de 4px.
+   ===================================================================== */
+body{font-size:16px;line-height:1.5}
+.h,h1.h,h2.h,h3.h{line-height:1.2}
+/* etiquetas, menu, cabeçalhos de seção: caixa normal, sem espaçamento largo */
+.tag,.ja-li .t,.ja-tarja span,.ja-ed .k,.ja-nl .k,.etq,.secth,.secth span,.ja-sec,nav.sec a,.btn,.ja-ed .b,.ja-nlf button,.ja-nlb,.min,.meta,.credito,.dcard .t,.dmuda .t,.fonte-t{text-transform:none;letter-spacing:0}
+.tag{font:700 13px var(--mono)}
+.ja-li .t{font:700 12px var(--mono)}
+nav.sec a{font:400 15px var(--mono);padding:12px 10px}
+nav.sec a.on{font-weight:700}
+.ja-sec{font:700 14px var(--mono);margin-bottom:8px;padding-top:8px;border-top-width:2px}
+.ja-sec i,.ja-sec a{font-size:13px}
+.credito{font-size:12px}
+
+/* cabeçalho */
+.ja-logo{font-size:clamp(28px,4vw,40px)}
+.ja-bar .wrap{height:64px}
+.ja-ic{font-size:14px}
+.ja-data .wrap{font:400 13px var(--mono);padding-top:8px;padding-bottom:8px}
+
+/* topo da home */
+.ja-top{padding:24px 20px 32px;gap:24px}
+.ja-lead h1.h{font-size:clamp(26px,3vw,32px);margin:4px 0 8px;letter-spacing:0}
+.ja-lead .fina{font-size:16px;margin-bottom:16px}
+.ja-tarja{font-size:17px;padding:12px 16px;bottom:16px;right:32px}
+.ja-tarja span{font-size:12px;margin-bottom:4px}
+.ja-tarja.grande{font-size:clamp(17px,1.8vw,20px)}
+.ja-it{padding:12px 0}
+.ja-it .h{font-size:17px;margin:4px 0}
+.ja-it .fina{font-size:14px}
+.ja-li{padding:12px 0}
+.ja-li .h{font-size:15px;line-height:1.3}
+.ja-ed{padding:16px;margin-bottom:24px}
+.ja-ed .k{font-size:13px}
+.ja-ed .n{font-size:28px;margin:4px 0 2px}
+.ja-ed .d{font-size:13px}
+.ja-ed .b{font-size:13px;padding:8px 12px}
+.ja-nl{padding:24px 32px}
+.ja-nl .k{font-size:13px}
+.ja-nl .h{font-size:clamp(19px,2vw,22px)}
+.ja-nlf input[type=email]{font-size:15px;padding:12px}
+.ja-nlf button{font-size:14px;padding:0 16px}
+.ja-nlf label{font-size:12px}
+.ja-lt .h{font-size:15px;line-height:1.3}
+
+/* seções de baixo da home */
+.hm-dados .cab h2,.rap-cab h2,.hm-gal h2{font:700 22px/1.2 var(--serif);text-transform:none;letter-spacing:0}
+.hm-dados .cab h2 em,.rap-cab h2 em,.hm-gal h2 em{font:400 22px var(--serif);font-style:normal;color:inherit;opacity:.7}
+.rap-cab p{font-size:14px;font-style:normal}
+.rap .num b{font-size:22px}
+.rap .h{font-size:17px}
+.rap p{font-size:14px}
+.gal .lg span{font-size:15px}
+.hm-tres .h{font-size:16px;line-height:1.3}
+.hm-tres .por,.cta p,.sobremesa p{font-style:normal}
+.dmuda p{font-size:17px}
+.cta h2,#quem-somos h2,.sobremesa h2,.bh h2{font-size:clamp(22px,2.4vw,28px);text-transform:none;letter-spacing:0}
+
+/* página da matéria e páginas internas */
+.art h1,.mt-ab h1.h{font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:0;text-transform:none}
+.edh h1,.nf h1{font:700 clamp(28px,3.6vw,40px)/1.15 var(--serif);text-transform:none}
+.fina{font-style:normal}
+
+@media(max-width:700px){
+  .ja-lead h1.h{font-size:26px}
+  .ja-tarja{font-size:16px}
+  nav.sec a{font-size:14px}
+}
+.hm-tres .item .h{font-size:17px;line-height:1.3}
+.dcard .v{font:700 clamp(28px,2.6vw,36px)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.dcard .v.carregando,.indisp{font-style:normal}
+.mt-meta{font:400 13px var(--mono);letter-spacing:0;text-transform:none}
+.mt-ab .fina{font-size:clamp(17px,1.6vw,19px);line-height:1.45;max-width:720px;color:#4a443d}
+.mt-num .t{text-transform:none;letter-spacing:0}
+.mt-num{background:var(--preto);padding:24px 28px;gap:24px 48px}
+.mt-num .t{color:var(--ouro);font-weight:700}
+.mt-num b{font:700 clamp(28px,3vw,36px)/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.mt-num div:nth-child(odd) b,.mt-num b{color:var(--creme)}
+.mt-num span{font:400 14px/1.4 var(--mono);color:#cfc6b6}
+.mt-aside-lt .h{font-size:16px;line-height:1.3}
+.mt-aside-lt small{font:700 12px var(--mono);letter-spacing:0;text-transform:none}
+/* resto das seções e do corpo da matéria no mesmo tom (sem caixa alta, sem itálico, tamanhos menores) */
+.abody h2{font:700 clamp(20px,2vw,24px)/1.25 var(--serif);text-transform:none;margin:32px 0 12px}
+.story{border-top:2px solid var(--preto);padding:32px 0}
+.story .h{font-size:clamp(24px,2.6vw,30px);line-height:1.2}
+.story .fina{font-size:16px}
+.chips{font:400 14px var(--mono);letter-spacing:0;text-transform:none}
+.numbox{background:var(--preto)}
+.numbox b{font:700 clamp(22px,2.2vw,28px)/1.1 var(--serif);color:var(--creme);font-variant-numeric:tabular-nums}
+.numbox span{font:400 13px/1.35 var(--mono);color:#cfc6b6}
+.hm-tres .item .por{font:400 14px var(--mono);color:var(--cinza)}
+.ctg h2,.reels h2{font:700 22px var(--serif);text-transform:none}
+.nl-form h2{font:700 clamp(20px,2.4vw,24px)/1.25 var(--serif);text-transform:none}
