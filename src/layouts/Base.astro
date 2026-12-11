@@ -68,22 +68,14 @@ const ldSite = {
 <link rel="alternate" type="application/rss+xml" title="The Summit" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans+Narrow:wght@400;700&family=Anton&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=PT+Sans+Narrow:wght@400;700&family=Anton&display=swap" rel="stylesheet">
 <script type="application/ld+json" set:html={JSON.stringify(ldSite)} />
 <slot name="head" />
 </head>
 <body>
-<div id="intro" class="intro-b" role="presentation" aria-hidden="true">
-  <div class="ib-cx">
-    <div class="ib-sw">
-      <svg class="ib-circ" viewBox="0 0 220 220"><path d="M120 14 C 60 8, 14 50, 16 112 C 18 176, 78 210, 128 204 C 186 196, 212 146, 204 92 C 196 44, 150 16, 96 22"/></svg>
-      <div class="ib-in"><div class="ib-s"></div><div class="ib-n"></div></div>
-    </div>
-    <div class="ib-pe">
-      <div class="ib-etq">{ed ? `Nº ${ed.numeroCalc} · ` : ''}TODO DIA 6H</div>
-      <div class="ib-ch">chegou!</div>
-    </div>
-  </div>
+<div id="intro" role="presentation" aria-hidden="true">
+  <img class="is" src="/uploads/marca/logo-s.png" alt="" width="148" height="235" fetchpriority="high" decoding="sync">
+  <img class="in" src="/uploads/marca/logo-nome.png" alt="" width="550" height="39" fetchpriority="high" decoding="sync">
 </div>
 <script is:inline>try{if(sessionStorage.getItem('sm_intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){var _i=document.getElementById('intro');_i&&_i.remove()}}catch(e){}</script>
 <div class="nl-pop" id="nlpop" hidden data-ativo={nlForm ? '1' : ''}>
