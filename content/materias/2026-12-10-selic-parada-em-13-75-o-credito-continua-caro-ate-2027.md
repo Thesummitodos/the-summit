@@ -12,9 +12,9 @@ destaque: false
 ordem_destaque: 0
 ao_vivo: false
 imagem:
-  arquivo: "/uploads/2026-12-10/president-trump-visits-st-john-s-6f8bfb.jpg"
-  credito: "Imagem: The White House from Washington, DC / Wikimedia Commons (Public domain)"
-  alt: "President Trump Visits St. John's Episcopal Church"
+  arquivo: "/uploads/2026-12-10/edificio-sede-do-banco-central-do-14dcb4.jpg"
+  credito: "Edifício-sede do Banco Central do Brasil em Brasília. Imagem: Banco Central do Brasil / Wikimedia Commons (CC BY 2.0)"
+  alt: "Edifício-sede do Banco Central do Brasil em Brasília"
 fontes: ["G1: cotações, expectativa para o Copom e o Fed, pacote fiscal","Folha: juros futuros e consenso dos analistas","Banco Central: PTAX, Selic e IPCA"]
 por_que_importa: "Juro alto por mais tempo é parcela mais cara no cartão, no financiamento e no cheque especial."
 numeros:

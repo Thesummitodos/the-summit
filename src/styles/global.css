@@ -873,3 +873,119 @@ footer .fim a{text-transform:none}
 @keyframes ibRisca{to{stroke-dashoffset:0}}
 @keyframes ibEscreve{to{clip-path:inset(0 0 0 0)}}
 @keyframes ibCola{to{opacity:1;transform:rotate(-3deg) scale(1)}}
+
+/* =====================================================================
+   VOLTA DO VISUAL ANTIGO + HOME "MODELO A" (11/12/2026, pedido do Henrique)
+   Creme, preto, vermelho e ouro; PT Serif (texto e títulos) e PT Sans
+   Narrow (etiquetas, menu). Estrutura de portal: manchete com foto e
+   tarja, coluna do meio, lista "Últimas", faixa da newsletter.
+   ===================================================================== */
+:root{--creme:#F2EEE7;--fundo:#F2EEE7;--preto:#191612;--cafe:#191612;--verm:#B3321F;--ouro:#E2A23B;--ouro2:#F2C46D;--cinza:#5E574F;--verde:#2F6B3A;--linha:#d9d2c5;--vazio:#e3ddd1;
+  --anton:'PT Serif',Georgia,serif;--serif:'PT Serif',Georgia,serif;--mono:'PT Sans Narrow','Arial Narrow',sans-serif}
+body{background:var(--creme);font-family:var(--serif);font-size:17px;line-height:1.45}
+.wrap{max-width:1180px;padding:0 20px}
+.h,h1.h,h2.h,h3.h{font-family:var(--serif);font-weight:700;text-transform:none;line-height:1.16;letter-spacing:0}
+a:hover .h{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tag{font:700 12.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--verm)}
+.min,.meta,.credito,.more{font-family:var(--mono);font-size:13px;letter-spacing:.02em;text-transform:none}
+.credito{color:var(--cinza);margin:6px 0 0}
+.fina{font-family:var(--serif);color:#4a443d}
+.etq{font-family:var(--mono);letter-spacing:.08em}
+.btn{font-family:var(--mono);letter-spacing:.08em;font-size:15px}
+
+/* cotações no topo: faixa clara */
+.mkt-band{background:#ece7dd;border-bottom:1px solid var(--linha)}
+.mkt-band .mkt{background:#ece7dd;color:var(--preto);max-width:1180px;margin:0 auto}
+.mkt .ti{font-family:var(--mono);font-size:14px;border-right:1px solid var(--linha)}
+.mkt .ti b{color:var(--preto);font-size:12.5px}
+.mkt .ti .u{color:var(--verde)}.mkt .ti .d{color:var(--verm)}
+.mkt .track{padding:8px 0}
+
+/* cabeçalho */
+.ja-bar{background:var(--creme);border-bottom:1px solid var(--linha)}
+.ja-bar .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.ja-logo{font:700 clamp(30px,5.4vw,52px)/1 var(--serif);letter-spacing:.03em;color:var(--preto);white-space:nowrap}
+.ja-ic{background:none;border:0;display:flex;align-items:center;gap:7px;font:15px var(--mono);color:var(--preto);cursor:pointer;padding:8px 0;justify-self:start}
+.ja-ic.r{justify-self:end}
+.ja-ic svg{width:22px;height:22px;stroke:var(--preto);fill:none;stroke-width:2.2;stroke-linecap:round}
+.ja-data{border-bottom:1px solid var(--preto)}
+.ja-data .wrap{display:flex;justify-content:space-between;gap:14px;padding-top:9px;padding-bottom:9px;font:700 14px var(--mono)}
+.ja-data a:hover{color:var(--verm)}
+nav.sec{background:var(--creme);border-bottom:1px solid var(--linha)}
+nav.sec a{font:700 13.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--preto);padding:12px 12px;border-bottom:3px solid transparent}
+nav.sec a:hover,nav.sec a.on{color:var(--verm);border-color:var(--verm);background:none}
+@media(max-width:700px){.ja-ic span{display:none}.ja-bar .wrap{height:62px}.ja-data .wrap{font-size:12.5px}.ja-data a{display:none}}
+
+/* HOME · topo em 3 colunas */
+.ja-top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) 300px;gap:24px;padding:26px 20px 30px}
+.ja-lead{border-right:1px solid var(--linha);padding-right:24px}
+.ja-lead h1.h{font-size:clamp(30px,4vw,42px);margin:6px 0 10px;letter-spacing:-.005em}
+.ja-lead .fina{font-size:19px;margin-bottom:14px}
+.ja-fcard{position:relative;display:block}
+.ja-fcard .foto{margin:0}
+.foto.ja-f{aspect-ratio:16/10.5}
+.foto.ja-f2{aspect-ratio:16/9}
+.ja-tarja{position:absolute;left:0;right:40px;bottom:22px;background:var(--preto);color:var(--creme);padding:13px 18px;font:700 23px/1.18 var(--serif)}
+.ja-tarja span{display:block;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);margin-bottom:5px}
+.ja-tarja.grande{font-size:clamp(20px,2.3vw,27px)}
+.ja-vivo{display:block;margin-top:18px;padding-top:14px;border-top:1px solid var(--linha)}
+.ja-vivo .h{font-size:22px;margin-top:6px}
+.ja-meio{border-right:1px solid var(--linha);padding-right:24px}
+.ja-it{display:block;padding:14px 0;border-bottom:1px solid var(--linha)}
+.ja-it:first-child{padding-top:0}
+.ja-it .h{font-size:21px;margin:4px 0}
+.ja-it .fina{font-size:15px;line-height:1.4}
+.ja-it .foto{margin-top:12px;aspect-ratio:16/10}
+.ja-ed{display:block;background:var(--preto);color:var(--creme);padding:16px 18px;margin-bottom:22px}
+.ja-ed .k{display:block;font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ouro)}
+.ja-ed .n{display:block;font:700 42px/1.05 var(--serif)}
+.ja-ed .d{display:block;font:14px var(--mono);color:#cfc6b6}
+.ja-ed .b{display:inline-block;margin-top:12px;background:var(--verm);color:#fff;font:700 14px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 14px}
+.ja-ed:hover .b{background:#8f2616}
+.ja-sec{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--preto);padding-top:8px;margin-bottom:12px;font:700 15px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.ja-sec i,.ja-sec a{font-style:normal;color:var(--verm);font-size:13.5px}
+.ja-li{display:block;padding:12px 0;border-bottom:1px solid var(--linha)}
+.ja-li .t{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--verm)}
+.ja-li .h{font-size:16.5px;margin-top:3px}
+
+/* faixa da newsletter */
+.ja-nl{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;background:var(--preto);color:var(--creme);padding:28px 32px;margin-bottom:30px}
+.ja-nl .k{font:13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#cfc6b6}
+.ja-nl .h{font-size:clamp(23px,2.6vw,31px);margin-top:4px}
+.ja-nlf .cp{display:flex}
+.ja-nlf input[type=email]{flex:1;min-width:0;padding:13px 14px;border:0;font:16px var(--serif);background:#fff;color:var(--preto)}
+.ja-nlf button,.ja-nlb{background:var(--verm);color:#fff;border:0;padding:0 20px;font:700 15px var(--mono);text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+.ja-nlb{display:inline-block;padding:14px 22px;justify-self:end}
+.ja-nlf label{display:flex;gap:8px;align-items:flex-start;margin-top:9px;font:13px var(--mono);color:#cfc6b6}
+
+/* bloco de editoria: foto grande com tarja + lista com fotos pequenas */
+.ja-bloco{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;padding-bottom:34px}
+.ja-bloco > div:first-child{border-right:1px solid var(--linha);padding-right:24px}
+.ja-lat{padding-top:4px}
+.ja-lt{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--linha)}
+.ja-lt:first-child{padding-top:0}
+.ja-lt .foto{aspect-ratio:4/3;margin:0}
+.ja-lt .h{font-size:17px;margin-top:3px}
+
+@media(max-width:1000px){
+  .ja-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ja-ult{grid-column:1/-1}
+  .ja-meio{border-right:0;padding-right:0}
+}
+@media(max-width:700px){
+  .ja-top,.ja-bloco,.ja-nl{grid-template-columns:1fr}
+  .ja-lead,.ja-bloco > div:first-child{border-right:0;padding-right:0}
+  .ja-tarja{position:static;display:block;right:auto;font-size:19px}
+  .ja-nl{padding:22px 20px}
+  .ja-lt{grid-template-columns:110px 1fr}
+}
+/* seções de baixo da home no visual antigo: painel preto (não vermelho) e títulos de seção menores */
+.hm-dados{background:var(--preto)}
+.hm-dados .cab h2,.rap-cab h2,.hm-gal h2{font:700 clamp(24px,2.6vw,30px)/1.1 var(--serif);text-transform:uppercase;letter-spacing:.05em}
+.hm-dados .cab h2 em,.rap-cab h2 em,.hm-gal h2 em{font-weight:400;text-transform:none;letter-spacing:0}
+.rap-cab p{font-size:16px}
+.rap .num b{font:700 30px/1 var(--serif)}
+.rap .h{font-size:21px}
+.hm-tres .h{font-size:19px;line-height:1.2}
+.gal .lg span{font-size:17px}
+.secth{font-family:var(--mono);letter-spacing:.12em}

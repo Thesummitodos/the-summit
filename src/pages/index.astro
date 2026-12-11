@@ -21,6 +21,14 @@ const livres = (lista: Materia[]) => lista.filter((m) => !usadas.has(m.id));
 const manchete = usar(escolherManchete(pool));
 const aoVivo = usar(livres(pool).find((m) => m.data.ao_vivo));
 const secundarias = livres(pool).filter((m) => m.data.editoria !== 'colunas').slice(0, 2); secundarias.forEach(usar);
+// MODELO A (11/12/2026): coluna do meio com 3 chamadas (a 1ª com foto), lista "Últimas" à direita
+const meio = [...secundarias, ...livres(pool).filter((m) => m.data.editoria !== 'colunas' && !m.data.ao_vivo)].slice(0, 3); meio.forEach(usar);
+const ultimas = livres(ms).filter((m) => m.data.editoria !== 'colunas').slice(0, 6); ultimas.forEach(usar);
+const agoraMs = Date.now();
+const haQuanto = (m: Materia) => { const h = Math.floor((agoraMs - m.data.data_publicacao.getTime()) / 36e5); return h < 1 ? 'agora' : h < 24 ? `há ${h} ${h === 1 ? 'hora' : 'horas'}` : fmtDiaCurto(m.data.data_publicacao); };
+// bloco de editoria com foto grande + lista com fotos pequenas
+const destEd = livres(ms).find((m) => m.data.editoria === 'politica' && fotoDe(m)) || livres(ms).find((m) => fotoDe(m) && m.data.editoria !== 'colunas'); usar(destEd);
+const lateral = livres(ms).filter((m) => fotoDe(m) && m.data.editoria !== 'colunas').slice(0, 4); lateral.forEach(usar);
 // 2. "O que isso muda pra você": o "por que importa" da matéria de economia mais recente
 const muda = ms.find((m) => m.data.editoria === 'economia' && m.data.por_que_importa);
 // 3. Rápidas (T4): quatro notícias da edição que ainda não apareceram
@@ -54,52 +62,89 @@ const cards = [['dolar', 'Dólar'], ['euro', 'Euro'], ['selic', 'Selic'], ['cdi'
 ---
 <Base cheio active="inicio">
 
-<section class="wrap hm-top">
-  <article class="hm-lead">
+<section class="wrap ja-top">
+  <article class="ja-lead">
     {manchete ? (
       <>
-        <div class="hm-etqs">
-          <span class={manchete.data.editoria === 'economia' ? 'etq bolso' : 'etq'}>{manchete.data.tag || ED[manchete.data.editoria]?.nome}</span>
-          <span class="etq vaz">{temFresca ? 'Manchete do dia' : 'Mais recente'}</span>
-        </div>
-        {manchete.data.video
-          ? <Reel src={manchete.data.video} cap={manchete.data.legenda_video || ''} link={url(manchete)} />
-          : <a href={url(manchete)}><Foto m={manchete} cls="r169" eager /></a>}
-        {(manchete.data.video ? manchete.data.legenda_video : fotoDe(manchete)?.credito) && <div class="credito">{manchete.data.video ? manchete.data.legenda_video : fotoDe(manchete)?.credito}</div>}
+        <div class="tag">{manchete.data.tag || ED[manchete.data.editoria]?.nome}</div>
         <a href={url(manchete)}><h1 class="h">{manchete.data.titulo}</h1></a>
         {manchete.data.linha_fina && <p class="fina">{manchete.data.linha_fina}</p>}
-        <div class="hm-barra"><span>{tempoLeitura(manchete)} min de leitura</span><a href={url(manchete)}>Ler a matéria →</a></div>
+        {manchete.data.video
+          ? <Reel src={manchete.data.video} cap={manchete.data.legenda_video || ''} link={url(manchete)} />
+          : (
+            <a class="ja-fcard" href={url(manchete)}>
+              <Foto m={manchete} cls="ja-f" eager />
+              {(manchete.data.numeros?.length || 0) > 0 && <span class="ja-tarja"><span>{manchete.data.tag || ED[manchete.data.editoria]?.nome}</span>{manchete.data.numeros![0].valor} · {manchete.data.numeros![0].legenda}</span>}
+            </a>
+          )}
+        {(manchete.data.video ? manchete.data.legenda_video : fotoDe(manchete)?.credito) && <div class="credito">{manchete.data.video ? manchete.data.legenda_video : fotoDe(manchete)?.credito}</div>}
       </>
     ) : <p class="empty">Nenhuma matéria publicada ainda.</p>}
-    {(aoVivo || secundarias.length > 0) && (
-      <div class="hm-mais">
-        {aoVivo && <a href={url(aoVivo)}><span class="live"><span class="live-dot"></span>Ao vivo · {fmtDataHora(aoVivo.data.data_publicacao)}</span><h2 class="h">{aoVivo.data.titulo}</h2></a>}
-        {secundarias.map((m) => <a href={url(m)}><div class="tag">{m.data.tag}</div><h2 class="h" style="margin-top:6px">{m.data.titulo}</h2></a>)}
-      </div>
-    )}
+    {aoVivo && <a class="ja-vivo" href={url(aoVivo)}><span class="live"><span class="live-dot"></span>Ao vivo · {fmtDataHora(aoVivo.data.data_publicacao)}</span><h2 class="h">{aoVivo.data.titulo}</h2></a>}
   </article>
 
-  <aside class="hm-ed">
-    {ed ? (
-      <>
-        <div class="secth"><span>Edição de hoje</span><span style="color:var(--verm)">Nº {ed.numeroCalc}</span></div>
-        <a class="capa-tipo" href="/edicao" aria-label={`Abrir a Edição Nº ${ed.numeroCalc}`}>
-          <span class="ct-top"><span>THE <span>SUMMIT</span></span><span>{fmtDiaCurto(ed.data.data).replace(/\//g, '.')}</span></span>
-          <span class="ct-sub">Política, economia, religião e direito.</span>
-          <span class="ct-n">Nº<span>{ed.numeroCalc}</span></span>
-        </a>
-        <p class="nota">A revista completa, em PDF<span class="pdf-npag" data-pdf={ed.data.pdf}></span>. Todo dia às 6h.</p>
-        <a class="btn" href={ed.data.pdf} download={`The-Summit-Edicao-${String(ed.numeroCalc).padStart(2, '0')}-${ed.id}.pdf`}><span>Baixar o PDF completo</span><i>→</i></a>
-        <a class="btn amb" href="/edicao"><span>Ler a edição no site</span><i>→</i></a>
-      </>
-    ) : (
-      <>
-        <div class="secth"><span>Últimas</span></div>
-        <ol class="ult">{ms.slice(0, 8).map((m, i) => <li><span class="n">{i + 1}</span><a href={url(m)}><span class="h">{m.data.titulo}</span></a></li>)}</ol>
-      </>
+  <div class="ja-meio">
+    {meio.map((m, i) => (
+      <a class="ja-it" href={url(m)}>
+        <div class="tag">{m.data.tag || ED[m.data.editoria]?.nome}</div>
+        <h2 class="h">{m.data.titulo}</h2>
+        {m.data.linha_fina && <p class="fina">{m.data.linha_fina}</p>}
+        {i === 0 && fotoDe(m) && <Foto m={m} cls="ja-fm" />}
+      </a>
+    ))}
+  </div>
+
+  <aside class="ja-ult">
+    {ed && (
+      <a class="ja-ed" href="/edicao">
+        <span class="k">Edição de hoje</span>
+        <span class="n">Nº {ed.numeroCalc}</span>
+        <span class="d">{fmtDiaCurto(ed.data.data)} · a revista em PDF</span>
+        <span class="b">Ler a revista →</span>
+      </a>
     )}
+    <div class="ja-sec"><span>Últimas</span><i>●</i></div>
+    {ultimas.map((m) => (
+      <a class="ja-li" href={url(m)}>
+        <div class="t">{ED[m.data.editoria]?.nome || m.data.tag} · {haQuanto(m)}</div>
+        <h3 class="h">{m.data.titulo}</h3>
+      </a>
+    ))}
   </aside>
 </section>
+
+<section class="wrap">
+  <div class="ja-nl" id="assine">
+    <div><div class="k">Todo dia às 6h</div><div class="h">A revista do dia, de graça, no seu e-mail.</div></div>
+    {nlForm ? (
+      <form action={nlForm} method="post" target="_blank" class="ja-nlf">
+        <div class="cp"><input type="email" name={cfg.newsletter_campo || 'email'} required placeholder="seu@email.com" aria-label="Seu e-mail" autocomplete="email"><button type="submit">Quero receber</button></div>
+        <label><input type="checkbox" required> Aceito receber a newsletter do The Summit. Posso cancelar quando quiser.</label>
+      </form>
+    ) : newsletter ? <a class="ja-nlb" href={newsletter} target="_blank" rel="noopener">Quero receber →</a> : null}
+  </div>
+</section>
+
+{destEd && (
+  <section class="wrap ja-bloco">
+    <div>
+      <div class="ja-sec"><span>{ED[destEd.data.editoria]?.nome || destEd.data.tag}</span><a href={`/editoria/${destEd.data.editoria}`}>Ver tudo →</a></div>
+      <a class="ja-fcard" href={url(destEd)}>
+        <Foto m={destEd} cls="ja-f2" />
+        <span class="ja-tarja grande"><span>{ED[destEd.data.editoria]?.nome || destEd.data.tag}</span>{destEd.data.titulo}</span>
+      </a>
+      {fotoDe(destEd)?.credito && <div class="credito">{fotoDe(destEd)?.credito}</div>}
+    </div>
+    <div class="ja-lat">
+      {lateral.map((m) => (
+        <a class="ja-lt" href={url(m)}>
+          <Foto m={m} cls="ja-fp" />
+          <div><div class="tag">{ED[m.data.editoria]?.nome || m.data.tag}</div><h3 class="h">{m.data.titulo}</h3></div>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
 
 <section class="hm-dados" id="mercado">
   <div class="wrap">
