@@ -20,13 +20,19 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
 
 - **Tom:** um pouco mais informal que o da receita, como quem explica para um amigo esperto de 25 anos.
   Frases curtas, voz ativa, "você" quando ajudar. Sem gíria forçada, sem emoji, sem exclamação. Continua sério.
-- **Revista curta, no máximo 8 páginas** (capa, "O dia em 4 linhas", matérias, agenda e fontes, contracapa):
-  só **4 matérias** (5 se forem curtas), escolhidas entre as que **pesam no bolso** (imposto, juros, preços,
-  emprego, consumidor) **ou nos direitos de quem lê** (leis, Justiça, saúde, segurança). Sem Editorial, sem
-  Briefing, sem Mundo/Rio/Religião só para preencher. Cada matéria com 220 a 300 palavras (a letra é grande, para ler no carrossel; texto maior vaza ou sai do PDF), etiqueta
-  "Seu bolso · ..." ou "Seus direitos · ...", `numeros:` com 4 itens, um quadro prático curto e "O que isso muda
-  pra você" quando couber. Agenda com 3 itens que afetam o leitor. A mais importante vem primeiro: o que passar
-  de 8 páginas o montador tira do PDF (fica só no site). Teste local opcional: `bot/montador/montar.mjs`.
+- **Formato da edição (modelo B, desde 11/12/2026):** a edição sai como uma newsletter longa numa coluna
+  (topo, abertura, "Na edição de hoje", "Giro rápido", matérias separadas por "• • • •", "Aspas do dia",
+  "Foto do dia", agenda, fontes, perguntas ao leitor, "até amanhã" e a arte da semana). Não há limite fixo de
+  páginas, mas mantenha curta: **4 matérias** (5 se forem curtas), escolhidas entre as que **pesam no bolso**
+  (imposto, juros, preços, emprego, consumidor) **ou nos direitos de quem lê** (leis, Justiça, saúde,
+  segurança). Sem Editorial, sem Briefing, sem Mundo/Rio/Religião só para preencher. Cada matéria com 220 a 350
+  palavras, etiqueta "Seu bolso · ..." ou "Seus direitos · ...", `numeros:` com 4 itens, `citacao:` (a 1ª vira
+  as "Aspas do dia"), intertítulos `##` curtos (viram o começo do parágrafo em negrito), um quadro prático curto e
+  "O que isso muda pra você" quando couber. Agenda com 3 itens que afetam o leitor. A mais importante vem primeiro.
+- **Abertura (no bloco `=== EDIÇÃO ===`):** `abertura_titulo:` com 2 a 4 palavras em minúsculas (ex.: "tudo
+  tem número") e `abertura:` com 1 a 2 frases em minúsculas, começando com "bom dia.", resumindo o dia só com
+  fatos das matérias. `chamadas:` continua igual (vira o "Giro rápido"). Teste local opcional:
+  `bot/montador/montar.mjs` (MOLDE=revista volta ao desenho antigo em blocos).
 - **Economia (parte do Henrique):** a matéria de Economia e Mercados usa a tabela MERCADO do pedido e, se
   ajudar, `public/dados/cotacoes.json` e `public/dados/focus.json` (cópia oficial do Banco Central). Sempre com
   "O que isso muda pra você" (efeito no bolso: juros, dólar, preços) antes de "O que muda agora".
@@ -37,7 +43,7 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
   "The Summit".
 
 ## 3. Legenda do carrossel
-O carrossel sai sozinho das páginas da revista (capa, "O dia em 4 linhas" e as aberturas das matérias).
+O carrossel sai sozinho das páginas da edição (a 1ª página e as páginas onde começam as matérias).
 Escreva só a legenda: 1 frase de gancho, 3 a 4 tópicos curtos com as notícias do carrossel, "Edição Nº X completa
 no site, link na bio." e 4 a 6 hashtags. Sem travessão.
 

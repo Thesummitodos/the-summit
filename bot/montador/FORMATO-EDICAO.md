@@ -101,3 +101,14 @@ Primeira frase do que muda...
 
 ## O que o programa faz sozinho
 Capa, sumário com números de página, cabeçalho e rodapé, capitular, colunas, página de Fontes (agrupada pela etiqueta de cada matéria), contracapa, cores e fontes da revista, e o PDF pronto para o site ler.
+
+## Abertura (molde "edital", desde 11/12/2026)
+
+No bloco `=== EDIÇÃO ===`, dois campos opcionais:
+
+```
+abertura_titulo: tudo tem número
+abertura: bom dia. o imposto novo ganhou número, a Selic ficou onde estava e o Senado quer acabar com o prazo para punir estupro.
+```
+
+Sem eles, a abertura sai com as manchetes do dia. As `chamadas:` viram o "Giro rápido" e a 1ª `citacao:` vira as "Aspas do dia".

@@ -1504,15 +1504,38 @@ if (FOTOS_EXTRAS) {
   writeFileSync(arqHist, JSON.stringify([...hist.filter((h) => h.data !== dataEd && h.data >= diasAntes(45)), ...novas.filter((n) => n.hash || n.url)]));
   usadas.salvar();
 }
+const estado0 = { pags: {}, ajustes: [], layouts: escolherLayouts(ed.materias, semente), preencheAgenda: 0, avisos: new Set() };
+// MOLDE "EDITAL" (modelo B, padrão desde 11/12/2026): newsletter longa numa coluna, sem o ajuste página a página.
+// MOLDE=revista no ambiente volta à revista em blocos (o laço de medidas abaixo).
+const EDITAL = (process.env.MOLDE || 'edital') === 'edital';
+let paginasEdital = 0;
+if (EDITAL) {
+  const { htmlEdital } = await import(pathToFileURL(join(AQUI, 'edital.mjs')).href);
+  const fotoDe = (m) => { const a = arquivoFoto(m); return a ? { src: pathToFileURL(a).href, legenda: legendaDe(m) } : null; };
+  const extraDe = (i) => { const x = (EXTRAS[i] || []).find((f) => f.arq && !f.retrato); return x ? { src: pathToFileURL(x.arq).href, legenda: esc(x.legenda || '') } : null; };
+  gerarPDF(htmlEdital(ed, { esc, inline, par, corpoHTML, fotoDe, extraDe, arteDaSemana, resumida }), saida);
+  // página onde começa cada matéria (para o sumário do site e o carrossel): procura o título no texto do PDF
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(readFileSync(saida)) }).promise;
+  paginasEdital = doc.numPages;
+  const norm = (t) => t.replace(/\u00ad/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').toLowerCase().trim();
+  const textos = [];
+  for (let p = 1; p <= doc.numPages; p++) textos.push(norm((await (await doc.getPage(p)).getTextContent()).items.map((x) => x.str).join(' ')));
+  // a 1ª página tem o sumário com todos os títulos: a matéria começa na 1ª página depois dele onde o título aparece
+  ed.materias.forEach((m, i) => {
+    const alvo = norm(m.titulo).slice(0, 28);
+    const k = textos.findIndex((t, j) => j > 0 && t.includes(alvo));
+    estado0.pags[i] = k >= 0 ? k + 1 : null;
+  });
+}
 console.log(`Montando ${ed.materias.length} matérias (sorteio: ${semente})...`);
 const MAX_PAGINAS = Number(process.env.MAX_PAGINAS || 8);
 const TIRADAS = [];
-const estado = { pags: {}, ajustes: [], layouts: escolherLayouts(ed.materias, semente), preencheAgenda: 0, avisos: new Set() };
+const estado = estado0;
 estadoGlobal = estado;
 // monta, mede onde caiu cada linha, ajusta fotos, sobras e sumário, e monta de novo até estabilizar
 let medida;
 let voltas = 0;
-for (voltas = 1; voltas <= 40; voltas++) {
+for (voltas = 1; !EDITAL && voltas <= 40; voltas++) {
   estado.avisos.clear();
   gerarPDF(html(ed, estado), saida);
   medida = await medir(saida, ed);
@@ -1604,11 +1627,12 @@ for (voltas = 1; voltas <= 40; voltas++) {
   if (voltas === 40) console.log("Aviso: o layout não estabilizou em 40 voltas.");
 }
 // sem nenhuma linha de 11 pt nas matérias: o Chrome encolheu as páginas (algo passou da largura da folha)
-if (!medida.paginas.some((p) => p.linhas[0].length || p.linhas[1].length)) console.log('Aviso: o Chrome encolheu as páginas (algum elemento passou da largura da folha). Confira o PDF.');
-const pag3 = medida.paginas[2].grandes;
-if (/agenda de amanhã|fontes/.test(pag3) && !medida.paginas[2].linhas[0].length) console.log('Aviso: o sumário passou de uma página.');
+if (EDITAL) medida = { paginas: Array.from({ length: paginasEdital }, () => ({ linhas: [[1], []], grandes: '' })) };
+else if (!medida.paginas.some((p) => p.linhas[0].length || p.linhas[1].length)) console.log('Aviso: o Chrome encolheu as páginas (algum elemento passou da largura da folha). Confira o PDF.');
+const pag3 = medida.paginas[2]?.grandes || "";
+if (!EDITAL && /agenda de amanhã|fontes/.test(pag3) && !medida.paginas[2].linhas[0].length) console.log('Aviso: o sumário passou de uma página.');
 if (TIRADAS.length) console.log(`Aviso: para caber em ${MAX_PAGINAS} páginas, ficaram só no site (o resto continua no PDF): ${TIRADAS.map((t) => `"${t.slice(0, 50)}"`).join(', ')}.`);
-if (medida.paginas.length > MAX_PAGINAS) console.log(`Aviso: a revista ficou com ${medida.paginas.length} páginas (o limite é ${MAX_PAGINAS}).`);
+if (!EDITAL && medida.paginas.length > MAX_PAGINAS) console.log(`Aviso: a revista ficou com ${medida.paginas.length} páginas (o limite é ${MAX_PAGINAS}).`);
 try {
   const arte = arteDaSemana(ed.edicao.data);
   writeFileSync(saida.replace(/\.pdf$/, ` · arte da semana ${arte.codigo}.svg`), arte.svg.replace('width="100%" height="100%"', 'width="2480" height="3508"'));
