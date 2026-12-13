@@ -155,6 +155,17 @@ h2{font:700 54px/1.14 "PT Serif",serif;text-align:center}
 .salve{background:#191612;color:#F2EEE7;text-align:center;padding:34px 40px;flex:none}
 .salve b{display:block;font:700 46px/1.2 "PT Serif",serif}
 .salve span{display:block;font:400 28px "PT Sans Narrow",sans-serif;color:#cfc6b6;margin-top:10px}
+/* último slide: siga */
+.siga{background:#191612;color:#F2EEE7}
+.siga .grande{font:700 110px/1 "PT Serif",serif;text-align:center;margin:40px 0 50px;flex:none}
+.siga .kick{color:#E2A23B}
+.siga h1{font-size:80px;color:#F2EEE7}
+.siga .fina{color:#cfc6b6}
+.siga .vant{list-style:none;margin-top:10px}
+.siga .vant li{font:400 36px/1.3 "PT Serif",serif;padding:18px 0;border-top:2px solid #3a342d}
+.siga .vant li::before{content:"";display:inline-block;width:16px;height:16px;background:#B3321F;margin:0 18px 5px 0}
+.siga .cta{flex:none;background:#B3321F;color:#fff;text-align:center;font:700 46px/1.2 "PT Serif",serif;padding:34px 30px}
+.siga .cta span{display:block;font:400 28px "PT Sans Narrow",sans-serif;color:#F2EEE7;margin-top:10px}
 /* stories (1080 x 1920) */
 .story{padding:120px 60px 0;align-items:center}
 .story .marca{font-size:64px;text-align:center}
@@ -279,6 +290,21 @@ function postNoticia(e, m, foto) {
   return [gancho, aconteceu, muda];
 }
 
+// último slide do carrossel: o gancho para seguir (pedido do Henrique, 13/12)
+function siga(e) {
+  return `<section class="siga preto" style="--h:1350px"><div class="barra" style="background:#B3321F"></div>
+  <div class="grande">THE SUMMIT</div>
+  <div class="fit">
+    <div class="kick">Siga o The Summit</div>
+    <h1>Notícia todo dia, de segunda a sexta</h1>
+    <p class="fina">O que mexe no seu bolso e nos seus direitos, explicado em poucos minutos.</p>
+    <ul class="vant"><li>Às 6h: o carrossel do edital</li><li>Ao longo do dia: cada notícia explicada num post</li><li>Nos stories: o resumo do dia</li></ul>
+  </div>
+  <div class="cta">Siga @thesummitodos e ative as notificações<span>Salve este post e mande para quem precisa saber</span></div>
+  <div style="height:56px;flex:none"></div>
+</section>`;
+}
+
 function story(e, slide, rotulo, chamada, sub) {
   return `<section class="story" style="--h:1920px"><div class="barra"></div>
   <div class="marca">THE SUMMIT</div>
@@ -329,12 +355,14 @@ export function montarPosts({ txt, resumo, pasta }) {
   const doCarrossel = ms.slice(0, NOTICIAS_CARROSSEL);
   const total = doCarrossel.length;
   // 1. carrossel do edital
-  const sl = [capa(e, doCarrossel, total), sumario(e, doCarrossel)];
+  // capa (o "bom dia" já traz as manchetes), 2 slides por notícia e o gancho para seguir no fim (10 slides,
+  // o máximo que a API do Instagram aceita num carrossel)
+  const sl = [capa(e, doCarrossel, total)];
   doCarrossel.forEach((m, k) => sl.push(aberturaNoticia(e, m, fotoDe(m), { k: k + 1, total }), resumoNoticia(e, m, { k: k + 1, total })));
-  const car = imprimir(sl.slice(0, 10), 1350, pasta, 'carrossel');
-  // 2. stories: a capa e a abertura de cada notícia (slides 1, 3, 5, 7, 9 do carrossel)
+  const car = imprimir([...sl.slice(0, 9), siga(e)], 1350, pasta, 'carrossel');
+  // 2. stories: a capa e a abertura de cada notícia (slides 1, 2, 4, 6 e 8 do carrossel)
   const st = [story(e, car.imagens[0], `Edição Nº ${e.numero}`, 'Saiu a edição de hoje', 'O carrossel completo está no nosso perfil')];
-  doCarrossel.forEach((m, k) => car.imagens[2 + 2 * k] && st.push(story(e, car.imagens[2 + 2 * k], m.etiqueta || m.secao || 'Notícia', tituloCurto(m.titulo), 'Leia o resumo no post de hoje')));
+  doCarrossel.forEach((m, k) => car.imagens[1 + 2 * k] && st.push(story(e, car.imagens[1 + 2 * k], m.etiqueta || m.secao || 'Notícia', tituloCurto(m.titulo), 'Leia o resumo no post de hoje')));
   const sto = imprimir(st, 1920, pasta, 'story');
   // 3. um post (3 slides) por notícia
   const noticias = ms.map((m, k) => ({ titulo: m.titulo, ...imprimir(postNoticia(e, m, fotoDe(m)), 1350, pasta, `noticia-${k + 1}`) }));

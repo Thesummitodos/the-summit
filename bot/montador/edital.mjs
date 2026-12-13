@@ -49,6 +49,8 @@ ul,ol{margin:0 0 3mm 5mm}li{margin-bottom:1.5mm;break-inside:avoid}li::marker{co
 .opina{margin-top:4mm;display:flex;flex-wrap:wrap;gap:2mm;align-items:center}.opina b{width:100%;font:700 10pt "PT Serif",serif}
 .opina span{border:.8pt solid #191612;padding:1mm 3mm;font:400 9pt "PT Sans Narrow",sans-serif;white-space:nowrap}
 .leitor{margin-top:4mm;padding:3mm 4mm;border:1pt dashed #191612}.leitor b{display:block;font-size:9.5pt}.leitor span{font-size:9pt}
+.fim .siga{color:#E2A23B;text-align:left;margin-bottom:2mm}.fim .vant{list-style:none;margin:4mm 0}.fim .vant li{color:#F2EEE7;padding:1.5mm 0;border-top:.6pt solid #3a342d}.fim .vant li::before{content:"";display:inline-block;width:5pt;height:5pt;background:#B3321F;margin:0 5pt 1.5pt 0}
+.fim .cta{background:#B3321F;color:#fff;font:700 15pt/1.25 "PT Serif",serif;padding:4mm 5mm;margin-top:2mm}.fim .cta span{display:block;font:400 9pt "PT Sans Narrow",sans-serif;color:#F2EEE7;margin-top:1mm}
 .fim{background:#191612;color:#F2EEE7;padding:8mm 7mm;break-inside:avoid}.fim h2{font:700 22pt "PT Serif",serif}.fim p{color:#cfc6b6}
 .rod{margin-top:5mm;padding-top:3mm;border-top:.6pt solid #3a342d;display:flex;gap:4mm;align-items:baseline;font:400 8pt "PT Sans Narrow",sans-serif;color:#cfc6b6}.rod .marca{font-size:14pt;color:#F2EEE7}
 .nq{white-space:nowrap}
@@ -103,7 +105,6 @@ ${f.resumida(m) && m.cortou ? `<p><strong>Continua no site:</strong> thesummitbr
 
   const listaAgenda = (agenda || '').split('\n').filter((l) => /^\s*-\s/.test(l)).map((l) => `<li>${inline(l.replace(/^\s*-\s+/, ''))}</li>`).join('');
   const fontes = [...new Set(materias.flatMap((m) => (m.fontes || []).map((x) => x.split(':')[0].trim())))].filter(Boolean);
-  const arte = f.arteDaSemana(e.data);
   const logo = 'THE SUMMIT';
 
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
@@ -122,8 +123,11 @@ ${fontes.length ? `<section class="card"><div class="kick">Fontes</div><p>${esc(
 <div class="opina"><b>Na sua visão, a edição de hoje foi imparcial?</b><span>Sim, foi imparcial</span><span>Não, puxou para a esquerda</span><span>Não, puxou para a direita</span></div>
 <div class="opina"><b>O que você achou da edição de hoje?</b><span>Ótima</span><span>Boa</span><span>Mediana</span><span>Ruim</span></div>
 <div class="leitor"><b>Opinião do leitor</b><span>Responda no Instagram @thesummitodos: o melhor comentário sobre esta edição sai na próxima.</span></div></section>
-<section class="fim"><h2>até amanhã</h2><p>A próxima edição chega às 6h, no site, no Instagram e no seu e-mail.</p><div class="rod"><span class="marca">${logo}</span><span>thesummitbrasil.com.br · @thesummitodos · política, economia, religião e direito</span></div></section>
+<section class="fim"><div class="kick siga">Siga o The Summit</div><h2>Notícia todo dia, de segunda a sexta</h2>
+<p>O que mexe no seu bolso e nos seus direitos, explicado em poucos minutos e conferido em pelo menos duas fontes.</p>
+<ul class="vant"><li>Às 6h: a edição no site, no seu e-mail e o carrossel no Instagram</li><li>Ao longo do dia: cada notícia explicada num post</li><li>Nos stories: o resumo do dia em um minuto</li></ul>
+<div class="cta">Siga @thesummitodos e ative as notificações<span>Gostou? Mande esta edição para quem precisa saber.</span></div>
+<div class="rod"><span class="marca">${logo}</span><span>thesummitbrasil.com.br · @thesummitodos · até amanhã</span></div></section>
 </div>
-<section class="arte"><div class="as">${arte.svg}</div><div class="pe"><div class="n">${arte.n}<span>/4</span></div><div><div class="rot">Arte da semana · ${esc(arte.mes)} ${arte.ano} · código ${esc(arte.codigo)}</div><div class="t">Junte as 4 artes de ${esc(arte.mes)} e ganhe uma caneca do The Summit com a sua preferida</div><div class="s">Salve esta página. Uma arte nova por semana, só na revista.</div></div></div></section>
 </body></html>`;
 }
