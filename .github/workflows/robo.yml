@@ -86,6 +86,8 @@ jobs:
           ROBO_GIST_ID: ${{ secrets.ROBO_GIST_ID }}
           ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_ID: ${{ secrets.INSTAGRAM_ID }}
         run: node bot/robo/robo.mjs --nuvem
 
       - name: Guardar as fotos baixadas

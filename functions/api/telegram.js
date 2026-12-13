@@ -59,9 +59,10 @@ function comMenu(t) {
   return { ...t, inline_keyboard: [...l, [{ text: '🏠 Menu', callback_data: 'menu' }]] };
 }
 // o que vai para o GitHub (trabalho pesado)
-const PESADOS = new Set(['sel', 'ped', 'auto', 'insta', 'vp', 'edok', 'remontar']);
+const PESADOS = new Set(['sel', 'ped', 'auto', 'insta', 'vp', 'edok', 'remontar', 'igok']);
 const PESADO_PREFIXO = /^(rq|rv|lv|rp|ep):/;
 const AVISO = {
+  igok: '📲 Postando no Instagram: carrossel e stories. Leva 3 a 8 minutos (as imagens vão antes para o site)...',
   pub: '🌐 Publicando a edição no site (matérias, fotos e PDF). Leva 1 a 2 minutos, depois a Cloudflare põe no ar...',
   sel: '🔎 Buscando as notícias mais importantes de hoje. A seleção chega em 1 a 2 minutos...',
   ped: '⏳ Montando o pedido para o Claude (lendo as reportagens). Chega em 1 a 3 minutos...',
@@ -227,6 +228,7 @@ async function tratar(u, env) {
     }
     if (PESADOS.has(d)) return pesado(d);
     if (PESADO_PREFIXO.test(d)) return pesado(d.slice(0, 2));
+    if (d === 'igp') return enviar('📲 Postar o carrossel da última revista e os stories no @thesummitodos agora?', { inline_keyboard: [[{ text: '✅ Sim, postar', callback_data: 'igok' }], [{ text: '❌ Não', callback_data: 'menu' }]] });
     if (d === 'pub') return pesado('pub'); // o robô do GitHub publica no site (bot/robo/publicar.mjs)
     if (d === 'cor') return enviar('✏️ Peça a correção ao Claude, no mesmo chat da edição (ex.: "na matéria do Senado, troque o título para..."), e mande aqui o arquivo novo. A revista é montada de novo.\nPara trocar ou incluir coluna, use ✍️ Adicionar coluna.');
 

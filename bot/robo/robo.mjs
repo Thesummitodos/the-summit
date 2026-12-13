@@ -732,9 +732,7 @@ async function carrosselDaRevista(chat, pdf, legenda) {
   // revista no formato do celular (4:5, 10/12): o carrossel são as próprias páginas, sem mudar nada:
   // capa, "O dia em 4 linhas" e as 2 páginas de cada uma das 4 primeiras notícias (10 slides)
   const celular = estado.edicaoResumo?.formato === 'celular';
-  const pags = celular
-    ? [...new Set([1, 2, ...ms.slice(0, 4).flatMap((m) => [m.pagina, m.pagina + 1])])].slice(0, 10)
-    : [...new Set([1, 2, ...ms.map((m) => m.pagina)])].slice(0, 5);
+  const pags = celular ? paginasCarrossel(estado.edicaoResumo) : [...new Set([1, 2, ...ms.map((m) => m.pagina)])].slice(0, 5);
   const pasta = join(dirname(pdf), 'carrossel');
   rmSync(pasta, { recursive: true, force: true });
   mkdirSync(pasta, { recursive: true });
@@ -769,7 +767,91 @@ async function carrosselDaRevista(chat, pdf, legenda) {
   await enviar(chat, `🎠 <b>CARROSSEL DA REVISTA</b> (${imagens.length} páginas, 1080×1350${celular ? ', iguais às da revista' : ''})\nSalve as imagens na ordem e poste juntas. A legenda vem logo abaixo.`);
   await enviarAlbum(chat, imagens);
   await tg('sendMessage', { chat_id: chat, text: legenda });
+  // a legenda fica guardada para o 📲 Postar no Instagram (que roda depois, em outra rodada do robô)
+  estado.igLegenda = legenda;
+  salvar();
+  if (celular) await enviar(chat, '📲 Quer que eu poste esse carrossel e os stories no @thesummitodos?', botoes([['📲 Postar no Instagram', 'igp']]));
   return imagens;
+}
+
+// páginas que viram carrossel na revista do celular: capa, "O dia em 4 linhas" e as 2 páginas das 4 primeiras notícias
+function paginasCarrossel(resumo) {
+  const ms = (resumo?.materias || []).filter((m) => m.pagina && !/coluna|editorial|convidado|briefing/i.test(m.secao || ''));
+  return [...new Set([1, 2, ...ms.slice(0, 4).flatMap((m) => [m.pagina, m.pagina + 1])])].slice(0, 10);
+}
+
+// ------------------------------------------------------------ 3e. postar no Instagram (botão 📲, 13/12)
+// Baixa o PDF da última revista do Telegram, faz o carrossel em JPEG e 5 stories (capa + abertura das 4
+// notícias), põe as imagens no site (public/insta/...), espera a Cloudflare pôr no ar e publica pela API da Meta.
+async function postarInstagram(chat) {
+  const ig = await import(pathToFileURL(join(AQUI, 'instagram-api.mjs')).href);
+  const cfg = ig.configInstagram();
+  if (!cfg.pronto) return enviar(chat, '⚠️ Faltam os secrets INSTAGRAM_TOKEN e INSTAGRAM_ID no GitHub.', VOLTAR);
+  const r = estado.edicaoResumo;
+  if (!estado.ultimoPdfId || r?.formato !== 'celular') return enviar(chat, 'Ainda não tenho uma revista no formato do celular para postar. Monte a edição primeiro.', VOLTAR);
+  if (estado.igPostado?.pdf === estado.ultimoPdfId) return enviar(chat, `Esta revista já foi postada no Instagram: ${esc(estado.igPostado.link || '')}`, VOLTAR);
+  if (!process.env.GITHUB_TOKEN || !process.env.GITHUB_REPOSITORY) return enviar(chat, '⚠️ Postar no Instagram só funciona no robô da nuvem.', VOLTAR);
+  await enviar(chat, '📲 Preparando as imagens do Instagram...');
+  const pasta = join(SAIDA, 'instagram');
+  rmSync(pasta, { recursive: true, force: true });
+  mkdirSync(pasta, { recursive: true });
+  const f = await tg('getFile', { file_id: estado.ultimoPdfId });
+  const resp = await fetch(`https://api.telegram.org/file/bot${TOKEN}/${f.file_path}`, { signal: AbortSignal.timeout(120000) });
+  if (!resp.ok) throw new Error(`não consegui baixar o PDF do Telegram (${resp.status})`);
+  const pdf = join(pasta, 'revista.pdf');
+  writeFileSync(pdf, Buffer.from(await resp.arrayBuffer()));
+  // carrossel em JPEG (o Instagram não aceita PNG), 1080 x 1350
+  const pags = paginasCarrossel(r);
+  const slides = pags.map((p, k) => {
+    execFileSync('pdftoppm', ['-jpeg', '-jpegopt', 'quality=90', '-r', '180', '-f', String(p), '-l', String(p), '-singlefile', pdf, join(pasta, `c${k + 1}`)]);
+    return join(pasta, `c${k + 1}.jpg`);
+  });
+  // stories: capa + a abertura de cada notícia do carrossel
+  const ms = (r.materias || []).filter((m) => m.pagina && !/coluna|editorial|convidado|briefing/i.test(m.secao || '')).slice(0, 4);
+  const doSlide = (p) => slides[pags.indexOf(p)];
+  const stories = ig.gerarStories(pasta, [
+    { img: slides[0], rotulo: `Edição Nº ${esc(String(r.edicao?.numero || ''))}`, chamada: 'Saiu a edição de hoje. Veja no nosso perfil' },
+    ...ms.filter((m) => doSlide(m.pagina)).map((m) => ({ img: doSlide(m.pagina), rotulo: esc(m.etiqueta || m.secao || 'Notícia'), chamada: 'Arraste o carrossel de hoje no perfil' })),
+  ]);
+  // imagens no site: public/insta/<data-hora>/ (a pasta anterior sai no mesmo commit)
+  const carimbo = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
+  const base = `public/insta/${carimbo}`;
+  const arquivos = [...slides.map((a, k) => ({ caminho: `${base}/c${k + 1}.jpg`, conteudo: readFileSync(a) })), ...stories.map((a, k) => ({ caminho: `${base}/s${k + 1}.jpg`, conteudo: readFileSync(a) }))];
+  const antigas = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/git/trees/main?recursive=1`, {
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo' },
+    signal: AbortSignal.timeout(30000),
+  })
+    .then((x) => (x.ok ? x.json() : { tree: [] }))
+    .then((j) => (j.tree || []).filter((t) => t.type === 'blob' && t.path.startsWith('public/insta/')).map((t) => t.path))
+    .catch(() => []);
+  const { gravarNoGitHub } = await import(pathToFileURL(join(AQUI, 'publicar.mjs')).href);
+  await gravarNoGitHub({ repo: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN, arquivos, apagar: antigas, mensagem: `Instagram: imagens do post da edição Nº ${r.edicao?.numero || ''}` });
+  const site = 'https://thesummitbrasil.com.br';
+  const urlsC = slides.map((_, k) => `${site}/insta/${carimbo}/c${k + 1}.jpg`);
+  const urlsS = stories.map((_, k) => `${site}/insta/${carimbo}/s${k + 1}.jpg`);
+  await enviar(chat, '⏳ Imagens enviadas para o site. Esperando a Cloudflare pôr no ar (1 a 5 minutos)...');
+  for (const u of [urlsC[0], urlsC.at(-1), urlsS.at(-1)]) {
+    if (!(await ig.aguardarNoAr(u))) return enviar(chat, '⚠️ As imagens não apareceram no site a tempo, então não postei nada. Toque em 📲 de novo daqui a pouco.', botoes([['📲 Postar no Instagram', 'igp']]));
+  }
+  const legenda = estado.igLegenda || `${r.edicao?.capa_manchete || 'A edição de hoje do The Summit'}\n\nEdição Nº ${r.edicao?.numero || ''} completa no site, link na bio.`;
+  const post = await ig.publicarCarrossel(cfg, urlsC, legenda);
+  estado.igPostado = { pdf: estado.ultimoPdfId, link: post.link, quando: new Date().toISOString() };
+  salvar();
+  let okS = 0;
+  const falhas = [];
+  for (const u of urlsS) {
+    try {
+      await ig.publicarStory(cfg, u);
+      okS++;
+    } catch (e) {
+      falhas.push(e.message);
+    }
+  }
+  return enviar(
+    chat,
+    `✅ <b>Postado no Instagram!</b>\n🎠 Carrossel com ${urlsC.length} páginas: ${esc(post.link)}\n📱 Stories: ${okS} de ${urlsS.length}` + (falhas.length ? `\n⚠️ ${esc(falhas[0].slice(0, 200))}` : ''),
+    VOLTAR,
+  );
 }
 
 // ------------------------------------------------------------ 4. posts do Instagram (prontos para copiar e postar)
@@ -1095,6 +1177,8 @@ async function aoBotao(q) {
   if (d.startsWith('lv:')) return videosDoRadar(chat, +d.slice(3)).catch((e) => enviar(chat, `⚠️ Não consegui fazer o vídeo: ${esc(e.message.slice(0, 300))}`, VOLTAR));
   if (d.startsWith('rv:')) return videosDaRodadaRemota(chat, q, +d.slice(3)).catch((e) => enviar(chat, `⚠️ Não consegui fazer o vídeo: ${esc(e.message.slice(0, 300))}`, VOLTAR));
   if (d === 'rc') return carrosselDoRadar(chat);
+  if (d === 'igp') return enviar(chat, '📲 Postar o carrossel da última revista e os stories no @thesummitodos agora?', botoes([['✅ Sim, postar', 'igok']], [['❌ Não', 'menu']]));
+  if (d === 'igok') return postarInstagram(chat).catch((e) => enviar(chat, `⚠️ Não consegui postar no Instagram: ${esc(e.message.slice(0, 300))}`, VOLTAR));
   if (d === 'pub') return publicarNoSite(chat);
   if (d === 'cor')
     return enviar(chat, '✏️ Peça a correção ao Claude, no mesmo chat da edição (ex.: "na matéria do Senado, troque o título para..."), e mande aqui o arquivo novo. A revista é montada de novo.\nPara trocar ou incluir coluna, use ✍️ Adicionar coluna.');
