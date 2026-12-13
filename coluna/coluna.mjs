@@ -5,10 +5,12 @@
 //
 // Uso local:  node coluna/coluna.mjs --seco          (mostra as mensagens na tela, não envia)
 //             node coluna/coluna.mjs --horas 12      (janela de notícias diferente de 24 h)
+//             node coluna/coluna.mjs --pedido-edicao ARQ  (só grava o pedido da coluna em ARQ, sem Telegram;
+//             usado pela edição automática, .github/workflows/diario.yml, para a coluna entrar no edital)
 // Variáveis:  COLUNA_TELEGRAM_TOKEN (obrigatória para enviar), COLUNA_CHAT_ID (opcional:
 //             sem ela o robô procura a última conversa em que alguém mandou /start para ele)
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,6 +18,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const CONFIG = JSON.parse(readFileSync(join(AQUI, 'fontes.json'), 'utf8'));
 const args = process.argv.slice(2);
 const SECO = args.includes('--seco');
+const PEDIDO_EDICAO = args.includes('--pedido-edicao') ? args[args.indexOf('--pedido-edicao') + 1] : '';
 const HORAS = args.includes('--horas') ? Number(args[args.indexOf('--horas') + 1]) : 24;
 const TOKEN = process.env.COLUNA_TELEGRAM_TOKEN || '';
 let CHAT = process.env.COLUNA_CHAT_ID || '';
@@ -657,6 +660,13 @@ async function main() {
   const [notic, merc, ag] = await Promise.all([noticias(), mercado(), agenda()]);
   const msgs = mensagens({ notic, merc, ag });
   const pedido = pedidoClaude({ notic, merc, ag });
+  if (PEDIDO_EDICAO) {
+    // edição automática: o Claude que escreve a edição lê este arquivo e escreve a coluna (coluna/INSTRUCOES-EDITAL.md)
+    mkdirSync(dirname(resolve(PEDIDO_EDICAO)), { recursive: true });
+    writeFileSync(PEDIDO_EDICAO, pedido.replace(/^Escreva a coluna de hoje.*$/m, 'Dados para a coluna de economia de Henrique Neves na edição do dia. Siga coluna/INSTRUCOES-EDITAL.md.') + '\n');
+    console.log(`Pedido da coluna gravado em ${PEDIDO_EDICAO} (${notic.grupos.length} assuntos, ${pedido.length} caracteres).`);
+    return;
+  }
   if (SECO) {
     console.log('\n' + msgs.join('\n\n────────────────────\n\n'));
     console.log(`\n────────────────────\nARQUIVO PARA O CLAUDE (${pedido.length} caracteres):\n\n${pedido}`);

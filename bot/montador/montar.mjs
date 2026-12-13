@@ -1653,7 +1653,8 @@ writeFileSync(
         primeiro_paragrafo: (m.corpo || '').split(/\n\s*\n/).find((p) => p.trim() && !/^(##|:::)/.test(p.trim()))?.replace(/\s+/g, ' ').trim() || '',
         pagina: estado.pags[i] ?? null,
         foto_arquivo: arquivoFoto(m),
-        foto_legenda: semTags(legendaDe(m)),
+        // coluna resumida: o retrato fica fora de PRINCIPAL; o site ganha a legenda com o crédito do retrato
+        foto_legenda: semTags(legendaDe(m)) || (RETRATO.get(m) ? `${RETRATO.get(m).legenda} Imagem: reprodução` : ''),
         // para o site (bot/robo/publicar.mjs): de onde baixar a mesma foto, ou o caminho dela se já está no site
         foto_url: !FOTOS[m.titulo] && !PRINCIPAL.get(m)?.retrato ? PRINCIPAL.get(m)?.url || null : null,
         foto_titulo: !FOTOS[m.titulo] && !PRINCIPAL.get(m)?.retrato ? PRINCIPAL.get(m)?.titulo || null : null,

@@ -5,7 +5,8 @@
 //   06h  carrossel do edital (10 slides) + 5 stories
 //   09h, 12h, 15h, 18h  um post por notícia (3 slides cada)
 // Este arquivo publica o que já deu a hora. Roda no fim da edição automática e pelo workflow instagram.yml
-// (6h, 9h, 12h, 15h, 18h e 21h de Brasília). No máximo 1 post de notícia por rodada, para espaçar.
+// (6h, 9h, 12h, 15h, 18h e 21h de Brasília). No máximo 1 post de notícia por rodada, para espaçar. A coluna de
+// economia do Henrique (post próprio de 5 slides, posts.mjs) sai às 21h.
 //
 // Sem repetir: cada item tem uma chave (ex.: 2026-12-14/carrossel) e o Gist guarda as chaves já postadas.
 // A chave é gravada ANTES do media_publish ("publicando"): se a rodada cair no meio, o item não volta a ser tentado
@@ -22,7 +23,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const ig = await import(pathToFileURL(join(AQUI, 'instagram-api.mjs')).href);
 const ARQ = 'instagram.json';
-const HORAS = { carrossel: 6, noticias: [9, 12, 15, 18] }; // horário de Brasília
+const HORAS = { carrossel: 6, noticias: [9, 12, 15, 18], coluna: 21 }; // horário de Brasília (coluna de economia do Henrique: 21h)
 const VALIDADE_H = 14; // item que passou disso sem sair é deixado de lado (as imagens saem do site no dia seguinte)
 
 // ------------------------------------------------------------ Gist
@@ -80,7 +81,7 @@ const horaBr = (d = new Date()) => +new Intl.DateTimeFormat('en-GB', { timeZone:
 // dia = AAAA-MM-DD da edição; base = endereço público da pasta das imagens; posts = saída do posts.mjs
 // (nomes dos arquivos já como ficaram no site). Edição que sai tarde (depois das 6h): o carrossel vai na hora e as
 // notícias nos próximos horários do dia.
-export function filaDoDia({ dia, numero, base, carrossel, stories, noticias, legendas, agora = new Date() }) {
+export function filaDoDia({ dia, numero, base, carrossel, stories, noticias, colunas = [], legendas, agora = new Date() }) {
   const itens = [];
   const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(agora);
   const atrasado = dia <= hoje && horaBr(agora) >= HORAS.carrossel;
@@ -92,6 +93,11 @@ export function filaDoDia({ dia, numero, base, carrossel, stories, noticias, leg
   while (slots.length < noticias.length) slots.push(as(dia, 21));
   noticias.forEach((n, k) =>
     itens.push({ chave: `${dia}/noticia-${k + 1}`, tipo: 'noticia', quando: slots[k], titulo: n.titulo, imagens: n.imagens.map((f) => `${base}/${f}`), legenda: legendas.noticias[k] }),
+  );
+  // post próprio da coluna de economia (5 slides): às 21h, ou na hora se a edição sair depois disso
+  const quandoCol = Date.parse(as(dia, HORAS.coluna)) > Date.parse(quandoCar) ? as(dia, HORAS.coluna) : quandoCar;
+  colunas.forEach((c, k) =>
+    itens.push({ chave: `${dia}/coluna-${k + 1}`, tipo: 'coluna', quando: quandoCol, titulo: `Coluna: ${c.titulo}`, imagens: c.imagens.map((f) => `${base}/${f}`), legenda: (legendas.colunas || [])[k] || '' }),
   );
   return { dia, numero, base, itens };
 }
@@ -156,6 +162,7 @@ export function textoDoResultado({ feitos, erros }) {
   const st = feitos.filter((f) => f.tipo === 'story').length;
   if (st) l.push(`📱 Stories: ${st}`);
   for (const n of feitos.filter((f) => f.tipo === 'noticia')) l.push(`📰 ${esc(n.titulo)}: ${esc(n.link)}`);
+  for (const n of feitos.filter((f) => f.tipo === 'coluna')) l.push(`✍️ ${esc(n.titulo)}: ${esc(n.link)}`);
   for (const e of erros) l.push(`⚠️ ${esc(e.titulo)}: ${esc(e.erro.slice(0, 200))}${e.talvez ? ' (pode ter saído; confira no perfil, não vou repetir)' : ' (tento de novo no próximo horário)'}`);
   return l.join('\n');
 }

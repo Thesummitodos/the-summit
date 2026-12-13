@@ -5,6 +5,15 @@
 // "Foto do dia", agenda, fontes, "Sua voz" (perguntas ao leitor), "até amanhã" e a arte da semana na última página.
 // Montado por montar.mjs (MOLDE=edital, o padrão): as fotos e o texto vêm de lá; aqui só o desenho.
 
+import { existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+// retrato do colunista (o mesmo do site: public/uploads/autores/nome-do-autor.jpg), pequeno ao lado do nome
+const SITE = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const slugAutor = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const retratoDe = (autor) => ['jpg', 'jpeg', 'png'].map((x) => join(SITE, 'public', 'uploads', 'autores', `${slugAutor(autor)}.${x}`)).find(existsSync);
+
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 
@@ -18,6 +27,7 @@ strong,b{font-weight:700}
 .dt{display:flex;justify-content:space-between;font:400 8.5pt "PT Sans Narrow",sans-serif;color:#5E574F;border-top:.8pt solid #d9d2c5;margin-top:3mm;padding-top:2mm}.dt b{color:#191612}
 .card{background:#F2EEE7;padding:7mm 7mm 5mm;margin-bottom:6mm}
 .card:not(.mat){break-inside:avoid}
+.card.colu{break-before:page;break-inside:avoid} /* coluna: sempre numa página só, começando no alto */
 .kick{font:700 8.5pt "PT Sans Narrow",sans-serif;color:#B3321F;margin-bottom:1.5mm;text-align:center;break-after:avoid}
 .card h2{font:700 18pt/1.18 "PT Serif",serif;margin-bottom:3mm;text-align:center;break-after:avoid}
 .abre h1{font:700 20pt/1.15 "PT Serif",serif;margin-bottom:3mm;text-align:center}
@@ -28,6 +38,9 @@ strong,b{font-weight:700}
 .cab{break-inside:avoid}
 .fina{text-align:center;color:#4a443d;font-size:10.5pt;margin:0 4mm 4mm}
 .autor{text-align:center;font:700 8.5pt "PT Sans Narrow",sans-serif;color:#5E574F;margin:-2mm 0 4mm}
+.assin{display:flex;align-items:center;justify-content:center;gap:3mm;margin:-1mm 0 4mm}
+.assin img{width:12mm;height:12mm;border-radius:50%;object-fit:cover;display:block}
+.assin div{font:700 8.5pt/1.3 "PT Sans Narrow",sans-serif;color:#5E574F;text-align:left}.assin div span{display:block;font-weight:400}
 figure{margin:0 0 4mm}figure img{width:100%;display:block;max-height:105mm;object-fit:cover}
 figcaption{font:400 7.5pt "PT Sans Narrow",sans-serif;color:#5E574F;text-align:right;margin-top:1.5mm}
 .mat p{margin-bottom:3mm;break-inside:avoid}
@@ -65,6 +78,13 @@ ul,ol{margin:0 0 3mm 5mm}li{margin-bottom:1.5mm;break-inside:avoid}li::marker{co
 const semMd = (s = '') => String(s).replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1');
 
 // ed: edição lida (lerEdicao); f: funções do montador (esc, inline, par, corpoHTML, fotoDe, extraDe, arteDaSemana, resumida)
+function assinatura(autor, esc = (s) => s) {
+  const r = retratoDe(autor);
+  if (!r) return `<div class="autor">por ${esc(autor)}</div>`;
+  const desc = /matheus/i.test(autor) ? 'fundador e editor do The Summit' : 'colunista do The Summit';
+  return `<div class="assin"><img src="${pathToFileURL(r).href}" alt="${esc(autor)}"><div>por ${esc(autor)}<span>${desc} · Imagem: reprodução</span></div></div>`;
+}
+
 export function htmlEdital(ed, f) {
   const { edicao: e, materias, agenda } = ed;
   const [d, mes, a] = (e.data || '').split('/').map(Number);
@@ -93,9 +113,9 @@ export function htmlEdital(ed, f) {
     }
     const nums = (m.numeros || []).filter((n) => par(n, 0)).slice(0, 4);
     const corpo = f.resumida(m) && m.corpoResumo ? m.corpoResumo : m.corpo || '';
-    return `<section class="card mat" data-mat="${i}">
+    return `<section class="card mat${ehColuna ? ' colu' : ''}" data-mat="${i}">
 <div class="cab"><div class="kick">${esc([m.secao, m.etiqueta].filter(Boolean).join(' · '))}</div><h2>${inline(m.titulo)}</h2>
-${m.linha_fina ? `<p class="fina">${inline(m.linha_fina)}</p>` : ''}${ehColuna && m.autor ? `<div class="autor">por ${esc(m.autor)}</div>` : ''}
+${m.linha_fina ? `<p class="fina">${inline(m.linha_fina)}</p>` : ''}${ehColuna && m.autor ? assinatura(m.autor, esc) : ''}
 ${ft ? `<figure><img src="${ft.src}">${ft.legenda ? `<figcaption>${ft.legenda}</figcaption>` : ''}</figure>` : ''}</div>
 ${nums.length ? `<div class="nums">${nums.map((n) => `<div><b>${esc(par(n, 0))}</b><span>${esc(par(n, 1))}</span></div>`).join('')}</div>` : ''}
 ${f.corpoHTML(corpo).join('\n')}

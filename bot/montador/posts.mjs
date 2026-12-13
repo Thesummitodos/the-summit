@@ -4,13 +4,16 @@
 //   1. CARROSSEL DO EDITAL (até 10 slides, 1080 x 1350): capa com a abertura, "Na edição de hoje" e 2 slides por
 //      notícia (foto e título; resumo e números). Letra grande para ler no celular.
 //   2. STORIES (1080 x 1920): a capa e a abertura de cada notícia do carrossel.
+//   4. POST DA COLUNA (pedido do Henrique, 13/12): a coluna de economia (secao Coluna) não entra no carrossel; ganha
+//      um post próprio de 5 slides: capa só com a manchete (retrato pequeno, nome, edição e data, para não encher o
+//      feed de rostos), o que aconteceu, o que pesa no bolso, "Minha leitura" + "Para acompanhar" e o "Siga".
 //   3. UM POST POR NOTÍCIA (mini carrossel de 3 slides): gancho (número + frase), o que aconteceu e o que muda
 //      pra você, com o pedido de salvar e mandar para alguém (o que mais faz o Instagram distribuir o post).
 // Mesmo desenho do edital: fundo creme, preto e vermelho, PT Serif nos títulos e no texto, PT Sans Narrow
 // nas etiquetas, títulos centralizados, "■" no começo dos parágrafos, faixa de números com barra preta.
 //
 // Uso: node posts.mjs <edicao.txt> <edicao.json do montador> [pasta de saída]
-// Saída: carrossel-NN.jpg, story-N.jpg, noticia-K-N.jpg e legendas.json (as legendas de cada post).
+// Saída: carrossel-NN.jpg, story-N.jpg, noticia-K-N.jpg, coluna-K-N.jpg e legendas.json (as legendas de cada post).
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
@@ -166,6 +169,24 @@ h2{font:700 54px/1.14 "PT Serif",serif;text-align:center}
 .siga .vant li::before{content:"";display:inline-block;width:16px;height:16px;background:#B3321F;margin:0 18px 5px 0}
 .siga .cta{flex:none;background:#B3321F;color:#fff;text-align:center;font:700 46px/1.2 "PT Serif",serif;padding:34px 30px}
 .siga .cta span{display:block;font:400 28px "PT Sans Narrow",sans-serif;color:#F2EEE7;margin-top:10px}
+/* post da coluna */
+.colcapa .fit{justify-content:center;gap:40px}
+.colcapa .kick{font-size:34px}
+.colcapa h1{font-size:108px;line-height:1.06}
+.colcapa .fina{font-size:40px}
+.assina{flex:none;display:flex;align-items:center;gap:26px;border-top:9px solid #191612;padding-top:26px}
+.assina img{width:130px;height:130px;border-radius:50%;object-fit:cover;flex:none}
+.assina b{display:block;font:700 40px/1.1 "PT Sans Narrow",sans-serif}
+.assina span{display:block;font:400 26px/1.3 "PT Sans Narrow",sans-serif;color:#5E574F}
+.assina i{display:block;font:700 30px/1.3 "PT Sans Narrow",sans-serif;color:#B3321F;font-style:normal;margin-top:4px}
+.quem{display:flex;align-items:center;gap:16px;flex:none}
+.quem img{width:90px;height:90px;border-radius:50%;object-fit:cover}
+.quem b{display:block;font:700 32px/1.1 "PT Sans Narrow",sans-serif}.quem span{display:block;font:400 26px "PT Sans Narrow",sans-serif;color:#5E574F}
+.colt .fit{gap:34px}.colt h2{font-size:60px}.colt .txt{font-size:44px;line-height:1.42}
+.colt .card p{font:italic 400 52px/1.4 "PT Serif",serif;text-align:center}
+.colt .quadro{border-left:10px solid #E2A23B;background:#fff;padding:26px 32px;flex:none}
+.colt .quadro h4{font:700 30px "PT Sans Narrow",sans-serif;margin-bottom:10px}
+.colt .quadro p{font-size:38px;margin-bottom:8px}.colt .quadro p:last-child{margin:0}
 /* stories (1080 x 1920) */
 .story{padding:120px 60px 0;align-items:center}
 .story .marca{font-size:64px;text-align:center}
@@ -290,6 +311,55 @@ function postNoticia(e, m, foto) {
   return [gancho, aconteceu, muda];
 }
 
+// post da coluna (5 slides). O retrato é o do site: public/uploads/autores/nome-do-autor.jpg
+const slugAutor = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const retratoDe = (autor) => ['jpg', 'jpeg', 'png'].map((x) => join(AQUI, '..', '..', 'public', 'uploads', 'autores', `${slugAutor(autor)}.${x}`)).find(existsSync);
+function postColuna(e, m) {
+  const autor = m.autor || 'Matheus Senra';
+  const r = retratoDe(autor);
+  const foto = r ? `<img src="${pathToFileURL(r).href}">` : '';
+  const quem = `<div class="quem">${foto}<div><b>${esc(autor)}</b><span>coluna de economia</span></div></div>`;
+  const res = resumoDe(m);
+  const topicos = (t) => frasesDe(t || '').map((f) => `<p>${inline(f)}</p>`).join('');
+  const fontes = [...new Set((m.fontes || []).map((x) => x.split(':')[0].trim()).filter(Boolean))].join(', ');
+  const leitura = semMd(m.em_uma_linha || '').replace(/^minha leitura:\s*/i, '').replace(/^./, (c) => c.toUpperCase());
+  const acomp = ((m.corpo || '').match(/^:::quadro\s+Para acompanhar\s*\n([\s\S]*?)^:::\s*$/im)?.[1] || '')
+    .split('\n').map((l) => l.replace(/^\s*(-|\d+\.)\s+/, '').trim()).filter(Boolean).slice(0, 3);
+  const capa = `<section class="colcapa" style="--h:1350px">${cabec(e, 'Coluna de economia')}
+  <div class="fit">
+    <div class="kick">Coluna de economia${m.etiqueta ? ` · ${esc(m.etiqueta.split('·')[0].trim())}` : ''}</div>
+    <h1>${inline(m.chamada_insta || m.titulo)}</h1>
+    ${m.linha_fina ? `<p class="fina" data-opc="1">${inline(m.linha_fina)}</p>` : ''}
+  </div>
+  <div class="assina">${foto}<div><b>${esc(autor)}</b><span>Coluna de economia · Imagem: reprodução</span><i>Edição Nº ${esc(e.numero)} · ${esc(dataLonga(e))}</i></div></div>
+  ${pe('<b>THE SUMMIT</b>', 'Arraste e entenda →')}
+</section>`;
+  const aconteceu = `<section class="rs colt" style="--h:1350px">${cabec(e, 'O que aconteceu')}
+  <div class="fit">${quem}
+    <h2>O que aconteceu</h2>
+    <div class="txt cortavel">${topicos(res[0])}</div>
+  </div>
+  ${pe(fontes ? `Fontes: ${esc(fontes)}` : 'Fontes conferidas em 2 veículos ou mais', '<b>→</b>')}
+</section>`;
+  const bolso = `<section class="rs colt" style="--h:1350px">${cabec(e, 'No seu bolso')}
+  <div class="fit">${quem}
+    <h2>O que pesa no seu bolso</h2>
+    <div class="txt cortavel">${topicos(res.slice(1).join(' '))}</div>
+    ${nums(m)}
+  </div>
+  ${pe('Coluna completa: <b>thesummitbrasil.com.br</b>', '<b>→</b>')}
+</section>`;
+  const minha = `<section class="leit colt" style="--h:1350px">${cabec(e, 'Minha leitura')}
+  <div class="fit">${quem}
+    <h2>Minha leitura</h2>
+    ${leitura ? `<div class="card"><p>${inline(leitura)}</p></div>` : ''}
+    ${acomp.length ? `<div class="quadro" data-opc="1"><h4>Para acompanhar</h4>${acomp.map((a) => `<p>${inline(a)}</p>`).join('')}</div>` : ''}
+  </div>
+  ${pe('Coluna completa: <b>thesummitbrasil.com.br</b>', '@thesummitodos')}
+</section>`;
+  return [capa, aconteceu, bolso, minha, siga(e)];
+}
+
 // último slide do carrossel: o gancho para seguir (pedido do Henrique, 13/12)
 function siga(e) {
   return `<section class="siga preto" style="--h:1350px"><div class="barra" style="background:#B3321F"></div>
@@ -366,19 +436,23 @@ export function montarPosts({ txt, resumo, pasta }) {
   const sto = imprimir(st, 1920, pasta, 'story');
   // 3. um post (3 slides) por notícia
   const noticias = ms.map((m, k) => ({ titulo: m.titulo, ...imprimir(postNoticia(e, m, fotoDe(m)), 1350, pasta, `noticia-${k + 1}`) }));
+  // 4. post da coluna (só as colunas de economia escritas para o edital, com o retrato do autor no site)
+  const cols = ed.materias.filter((m) => /coluna/i.test(m.secao || '') && retratoDe(m.autor || 'Matheus Senra'));
+  const colunas = cols.map((m, k) => ({ titulo: m.titulo, ...imprimir(postColuna(e, m), 1350, pasta, `coluna-${k + 1}`) }));
   // legendas
   const tags = '#TheSummit #SeuBolso #SeusDireitos #Notícias #Brasil';
   const legendas = {
     carrossel: `${e.capa_manchete || tituloCurto(doCarrossel[0]?.titulo || '')}\n\n${doCarrossel.map((m) => `• ${tituloCurto(m.titulo)}`).join('\n')}\n\nEdição Nº ${e.numero} completa no site, link na bio.\n\n${tags}`,
     noticias: ms.map((m) => `${m.chamada_insta || m.titulo}\n\n${semMd(m.em_uma_linha || m.linha_fina || '')}\n\nSalve e mande para quem precisa saber. Texto completo no site, link na bio.\n\n${tags}`),
+    colunas: cols.map((m) => `Coluna de economia | ${semMd(m.chamada_insta || m.titulo)}\n\n${semMd(m.linha_fina || '')}\n\n${semMd(m.em_uma_linha || '')}\n\nPor ${m.autor || 'Matheus Senra'}. Coluna completa no site, link na bio. Salve e mande para quem precisa saber.\n\n#TheSummit #Economia #SeuBolso #Coluna`),
   };
   writeFileSync(join(pasta, 'legendas.json'), JSON.stringify(legendas, null, 1));
-  return { carrossel: car.imagens, stories: sto.imagens, noticias, legendas, cortes: car.cortes + sto.cortes + noticias.reduce((s, n) => s + n.cortes, 0) };
+  return { carrossel: car.imagens, stories: sto.imagens, noticias, colunas, legendas, cortes: car.cortes + sto.cortes + noticias.reduce((s, n) => s + n.cortes, 0) + colunas.reduce((s, n) => s + n.cortes, 0) };
 }
 
 // uso direto: node posts.mjs edicao.txt edicao.json [pasta]
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [arqTxt, arqJson, pasta = join(AQUI, 'saida', 'posts')] = process.argv.slice(2);
   const r = montarPosts({ txt: readFileSync(arqTxt, 'utf8'), resumo: arqJson ? JSON.parse(readFileSync(arqJson, 'utf8')) : null, pasta: resolve(pasta) });
-  console.log(`Carrossel: ${r.carrossel.length} slides · stories: ${r.stories.length} · posts de notícia: ${r.noticias.length}${r.cortes ? ` · ${r.cortes} página(s) com texto cortado` : ''}`);
+  console.log(`Carrossel: ${r.carrossel.length} slides · stories: ${r.stories.length} · posts de notícia: ${r.noticias.length} · post da coluna: ${r.colunas.length}${r.cortes ? ` · ${r.cortes} página(s) com texto cortado` : ''}`);
 }

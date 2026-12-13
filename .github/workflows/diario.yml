@@ -2,7 +2,7 @@
 # ~4h30 de Brasília: seleção das notícias mais importantes + pedido -> o Claude escreve a edição (skill /edicao,
 # assinatura do Claude) -> o robô monta o edital (PDF), faz os posts do Instagram, publica no site (a newsletter
 # sai sozinha) e grava a fila do Instagram: carrossel + stories às 6h, um post por notícia às 9h, 12h, 15h e 18h
-# (workflow instagram.yml). No Telegram chega só o aviso final ou o erro; se um passo falha, nada é publicado.
+# (workflow instagram.yml) e a coluna de economia do Henrique às 21h (coluna/INSTRUCOES-EDITAL.md). No Telegram chega só o aviso final ou o erro; se um passo falha, nada é publicado.
 # Os botões do Telegram continuam valendo para fazer na mão.
 name: Edição automática do dia
 
@@ -108,10 +108,13 @@ jobs:
           node bot/robo/robo.mjs --nuvem
           P="edicoes-claude/pedidos/pedido-$EDICAO_DATA.txt"
           test -s "$P"
+          # dados da coluna de economia do Henrique (coluna/INSTRUCOES-EDITAL.md); se falhar, a edição sai sem coluna
+          PC="edicoes-claude/pedidos/pedido-coluna-$EDICAO_DATA.txt"
+          timeout 180 node coluna/coluna.mjs --pedido-edicao "$PC" || { echo "Pedido da coluna falhou: edição sem coluna"; rm -f "$PC"; }
           # o pedido fica no GitHub (dá para escrever pelo /edicao no celular se o Claude daqui falhar)
           git config user.name "Robô The Summit"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$P" && git commit -q -m "Pedido da edição $EDICAO_DATA (automático)" || true
+          git add "$P" $( [ -s "$PC" ] && echo "$PC" ) && git commit -q -m "Pedido da edição $EDICAO_DATA (automático)" || true
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
 
       - name: 2. O Claude escreve a edição
@@ -126,8 +129,12 @@ jobs:
           EDICAO="edicoes-claude/$EDICAO_DATA.txt"
           LEGENDA="edicoes-claude/$EDICAO_DATA-legenda.txt"
           rm -f "$EDICAO" "$LEGENDA"
+          # coluna de economia do Henrique: só quando o pedido dela existe
+          PCOL="edicoes-claude/pedidos/pedido-coluna-$EDICAO_DATA.txt"
+          COLUNA=""
+          [ -s "$PCOL" ] && COLUNA=" Depois das matérias e antes da === AGENDA ===, acrescente a coluna de economia de Henrique Neves (um bloco === MATÉRIA === com secao: Coluna), seguindo à risca coluna/INSTRUCOES-EDITAL.md, com os dados de $PCOL. A coluna não conta como notícia: não entra em chamadas, na abertura nem na legenda."
           for tentativa in 1 2; do
-            claude -p "Escreva a edição do dia da revista The Summit. Leia e siga à risca .claude/skills/edicao/SKILL.md (seções 2 e 3). O pedido é o arquivo $PEDIDO (não precisa de git pull). Grave a edição em $EDICAO e a legenda do carrossel em $LEGENDA. Cada matéria precisa ter resumo:, em_uma_linha:, chamada_insta: e numeros:. NÃO faça commit nem push e não mexa em nenhum outro arquivo. Antes de terminar, confira que $EDICAO começa com === EDIÇÃO === e que nenhum dos dois arquivos tem travessão (— ou –)." \
+            claude -p "Escreva a edição do dia da revista The Summit. Leia e siga à risca .claude/skills/edicao/SKILL.md (seções 2 e 3). O pedido é o arquivo $PEDIDO (não precisa de git pull). Grave a edição em $EDICAO e a legenda do carrossel em $LEGENDA. Cada matéria precisa ter resumo:, em_uma_linha:, chamada_insta: e numeros:.$COLUNA NÃO faça commit nem push e não mexa em nenhum outro arquivo. Antes de terminar, confira que $EDICAO começa com === EDIÇÃO === e que nenhum dos dois arquivos tem travessão (— ou –)." \
               --permission-mode acceptEdits \
               --allowedTools "Read,Write,Edit,Glob,Grep,Bash(grep:*),Bash(head:*),Bash(wc:*),Bash(ls:*),Bash(cat:*)" \
               --max-turns 60 --output-format text && [ -f "$EDICAO" ] && break

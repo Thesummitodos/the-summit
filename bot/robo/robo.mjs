@@ -827,7 +827,7 @@ async function autoPublicar(u) {
   const { montarPosts } = await import(pathToFileURL(join(MONTADOR, 'posts.mjs')).href);
   const pastaPosts = join(pasta, 'posts');
   const posts = montarPosts({ txt, resumo, pasta: pastaPosts });
-  console.log(`Posts: carrossel ${posts.carrossel.length}, stories ${posts.stories.length}, notícias ${posts.noticias.length}, cortes ${posts.cortes}`);
+  console.log(`Posts: carrossel ${posts.carrossel.length}, stories ${posts.stories.length}, notícias ${posts.noticias.length}, coluna ${(posts.colunas || []).length}, cortes ${posts.cortes}`);
   if (posts.carrossel.length < 4 || posts.stories.length < 2 || !posts.noticias.length || posts.noticias.some((n) => n.imagens.length !== 3))
     throw new Error(`os posts do Instagram saíram incompletos (carrossel ${posts.carrossel.length}, stories ${posts.stories.length}, notícias ${posts.noticias.length})`);
   const arqLeg = arqEd.replace(/\.txt$/, '-legenda.txt');
@@ -853,7 +853,7 @@ async function autoPublicar(u) {
   const pub = await arquivosDaEdicao({ txt: juntarColunas(bruto, { numero: resumo.edicao.numero, data: resumo.edicao.data }), resumo, pdf: readFileSync(pdf), ocupados: await enderecosOcupados(resumo.edicao.data) });
   const carimbo = `${ymd.replace(/-/g, '')}-${Date.now().toString(36)}`;
   const nome = (f) => basename(f);
-  const insta = postar ? [...posts.carrossel, ...posts.stories, ...posts.noticias.flatMap((n) => n.imagens)].map((f) => ({ caminho: `public/insta/${carimbo}/${nome(f)}`, conteudo: readFileSync(f) })) : [];
+  const insta = postar ? [...posts.carrossel, ...posts.stories, ...posts.noticias.flatMap((n) => n.imagens), ...(posts.colunas || []).flatMap((n) => n.imagens)].map((f) => ({ caminho: `public/insta/${carimbo}/${nome(f)}`, conteudo: readFileSync(f) })) : [];
   const antigas = !postar
     ? []
     : await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/git/trees/main?recursive=1`, {
@@ -892,6 +892,7 @@ async function autoPublicar(u) {
           carrossel: posts.carrossel.map(nome),
           stories: posts.stories.map(nome),
           noticias: posts.noticias.map((n) => ({ titulo: n.titulo, imagens: n.imagens.map(nome) })),
+          colunas: (posts.colunas || []).map((n) => ({ titulo: n.titulo, imagens: n.imagens.map(nome) })),
           legendas: posts.legendas,
         }),
       );
