@@ -29,6 +29,12 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
   palavras, etiqueta "Seu bolso · ..." ou "Seus direitos · ...", `numeros:` com 4 itens, `citacao:` (a 1ª vira
   as "Aspas do dia"), intertítulos `##` curtos (viram o começo do parágrafo em negrito), um quadro prático curto e
   "O que isso muda pra você" quando couber. Agenda com 3 itens que afetam o leitor. A mais importante vem primeiro.
+- **Campos obrigatórios de cada matéria para o Instagram (os posts saem sozinhos deles, desde 13/12):**
+  - `resumo:` **90 a 110 palavras numa linha só**, com ` // ` separando os 2 parágrafos. É o texto do slide de
+    resumo no carrossel e no post da notícia: o fato, o número que importa e o que muda pra você. Frases curtas.
+  - `em_uma_linha:` até 110 letras (vira o "O que muda pra você" do post) e `chamada_insta:` até 110 letras
+    (abre o post da notícia; forte, sem clickbait).
+  - `numeros:` 4 itens com valor curto (até 9 letras, ex.: `R$ 636 bi`) e legenda até 35 letras.
 - **Abertura (no bloco `=== EDIÇÃO ===`):** `abertura_titulo:` com 2 a 4 palavras em minúsculas (ex.: "tudo
   tem número") e `abertura:` com 1 a 2 frases em minúsculas, começando com "bom dia.", resumindo o dia só com
   fatos das matérias. `chamadas:` continua igual (vira o "Giro rápido"). Teste local opcional:
@@ -43,7 +49,8 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
   "The Summit".
 
 ## 3. Legenda do carrossel
-O carrossel sai sozinho das páginas da edição (a 1ª página e as páginas onde começam as matérias).
+O carrossel (capa "bom dia", 2 slides por notícia das 4 primeiras e o "Siga o The Summit") sai sozinho
+(`bot/montador/posts.mjs`).
 Escreva só a legenda: 1 frase de gancho, 3 a 4 tópicos curtos com as notícias do carrossel, "Edição Nº X completa
 no site, link na bio." e 4 a 6 hashtags. Sem travessão.
 

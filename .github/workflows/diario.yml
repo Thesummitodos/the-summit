@@ -1,0 +1,182 @@
+# EDIÇÃO AUTOMÁTICA, todo dia, sem ninguém tocar em botão (pedido do Henrique, 13/12/2026).
+# ~4h30 de Brasília: seleção das notícias mais importantes + pedido -> o Claude escreve a edição (skill /edicao,
+# assinatura do Claude) -> o robô monta o edital (PDF), faz os posts do Instagram, publica no site (a newsletter
+# sai sozinha) e grava a fila do Instagram: carrossel + stories às 6h, um post por notícia às 9h, 12h, 15h e 18h
+# (workflow instagram.yml). No Telegram chega só o aviso final ou o erro; se um passo falha, nada é publicado.
+# Os botões do Telegram continuam valendo para fazer na mão.
+name: Edição automática do dia
+
+on:
+  schedule:
+    - cron: '27 7 * * *' # 4h27 de Brasília (o GitHub costuma atrasar alguns minutos)
+  workflow_dispatch:
+    inputs:
+      data:
+        description: 'Data da edição (AAAA-MM-DD). Vazio = a de hoje (antes do meio-dia) ou a de amanhã'
+        required: false
+      modo:
+        description: 'tudo = publica e posta; site = publica sem Instagram; previa = só monta (nada vai ao ar)'
+        required: false
+        default: tudo
+      reescrever:
+        description: 'sim = faz seleção e Claude de novo mesmo que a edição do dia já esteja escrita'
+        required: false
+        default: 'nao'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: diario
+  cancel-in-progress: false
+
+jobs:
+  edicao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      ROBO_GIST_ID: ${{ secrets.ROBO_GIST_ID }}
+      ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
+      GITHUB_TOKEN: ${{ github.token }}
+      MODO: ${{ inputs.modo || 'tudo' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Qual edição
+        id: dia
+        run: |
+          D="${{ inputs.data }}"
+          if [ -z "$D" ]; then
+            H=$(TZ=America/Sao_Paulo date +%-H)
+            if [ "$H" -lt 12 ]; then D=$(TZ=America/Sao_Paulo date +%F); else D=$(TZ=America/Sao_Paulo date -d tomorrow +%F); fi
+          fi
+          [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Data inválida: $D"; exit 1; }
+          echo "data=$D" >> "$GITHUB_OUTPUT"
+          echo "EDICAO_DATA=$D" >> "$GITHUB_ENV"
+          # já publicada (o agendado rodou duas vezes, ou foi feita na mão): não faz de novo
+          if [ -f "content/edicoes/$D.md" ] && [ "$MODO" != "previa" ] && [ "${{ inputs.reescrever }}" != "sim" ]; then
+            echo "pular=sim" >> "$GITHUB_OUTPUT"; echo "A edição $D já está no site."
+          fi
+          if [ -f "edicoes-claude/$D.txt" ] && [ "${{ inputs.reescrever }}" != "sim" ]; then
+            echo "escrita=sim" >> "$GITHUB_OUTPUT"; echo "A edição $D já foi escrita: vou só montar."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.dia.outputs.pular != 'sim'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            radar/insta/package-lock.json
+            bot/package-lock.json
+            bot/ia-fotos/package-lock.json
+
+      - name: Ferramentas
+        if: steps.dia.outputs.pular != 'sim'
+        run: |
+          (sudo apt-get install -y -qq fonts-noto-color-emoji poppler-utils > /dev/null 2>&1) || (sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji poppler-utils > /dev/null)
+          (cd radar/insta && npm ci --no-audit --no-fund)
+          (cd bot && npm ci --no-audit --no-fund)
+          (cd bot/ia-fotos && ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci --no-audit --no-fund) || echo "CLIP não instalou: fotos do jeito de sempre"
+
+      - name: Lembrar o modelo do CLIP
+        if: steps.dia.outputs.pular != 'sim'
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: bot/ia-fotos/modelos
+          key: ia-clip16-v1
+
+      - name: Lembrar as fotos já baixadas
+        if: steps.dia.outputs.pular != 'sim'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            bot/montador/fotos-extras
+            radar/insta/cache-fotos
+          key: robo-fotos-${{ github.run_id }}
+          restore-keys: robo-fotos-
+
+      - name: 1. Seleção do dia e pedido
+        if: steps.dia.outputs.pular != 'sim' && steps.dia.outputs.escrita != 'sim'
+        env:
+          UPDATE: '{"interno":"auto-pedido"}'
+        run: |
+          node bot/robo/robo.mjs --nuvem
+          test -s "edicoes-claude/pedidos/pedido-$EDICAO_DATA.txt"
+
+      - name: 2. O Claude escreve a edição
+        if: steps.dia.outputs.pular != 'sim' && steps.dia.outputs.escrita != 'sim'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "Falta o secret CLAUDE_CODE_OAUTH_TOKEN"; exit 1; }
+          npm install -g @anthropic-ai/claude-code > /dev/null
+          PEDIDO="edicoes-claude/pedidos/pedido-$EDICAO_DATA.txt"
+          EDICAO="edicoes-claude/$EDICAO_DATA.txt"
+          LEGENDA="edicoes-claude/$EDICAO_DATA-legenda.txt"
+          rm -f "$EDICAO" "$LEGENDA"
+          for tentativa in 1 2; do
+            claude -p "Escreva a edição do dia da revista The Summit. Leia e siga à risca .claude/skills/edicao/SKILL.md (seções 2 e 3). O pedido é o arquivo $PEDIDO (não precisa de git pull). Grave a edição em $EDICAO e a legenda do carrossel em $LEGENDA. Cada matéria precisa ter resumo:, em_uma_linha:, chamada_insta: e numeros:. NÃO faça commit nem push e não mexa em nenhum outro arquivo. Antes de terminar, confira que $EDICAO começa com === EDIÇÃO === e que nenhum dos dois arquivos tem travessão (— ou –)." \
+              --permission-mode acceptEdits \
+              --allowedTools "Read,Write,Edit,Glob,Grep,Bash(grep:*),Bash(head:*),Bash(wc:*),Bash(ls:*),Bash(cat:*)" \
+              --max-turns 60 --output-format text && [ -f "$EDICAO" ] && break
+            echo "O Claude não terminou; tentando de novo..."
+          done
+          [ -f "$EDICAO" ] || { echo "O Claude não gravou $EDICAO"; exit 1; }
+          head -5 "$EDICAO" | grep -q '^=== EDIÇÃO ===' || { echo "Edição fora do formato"; exit 1; }
+          grep -c '^=== MATÉRIA ===' "$EDICAO"
+          sed -i 's/ *[—–] */, /g' "$EDICAO"
+          [ -f "$LEGENDA" ] && sed -i 's/ *[—–] */, /g' "$LEGENDA"
+          git config user.name "Robô The Summit"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$PEDIDO" "$EDICAO" $( [ -f "$LEGENDA" ] && echo "$LEGENDA" )
+          git commit -q -m "Edição $EDICAO_DATA escrita pelo Claude (automático)"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
+
+      - name: 3. Montar, publicar no site e postar no Instagram
+        if: steps.dia.outputs.pular != 'sim'
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_ID: ${{ secrets.INSTAGRAM_ID }}
+          PREVIA: ${{ github.workspace }}/previa
+        run: |
+          case "$MODO" in
+            previa) U='{"interno":"auto-publicar","ensaio":true}' ;;
+            site)   U='{"interno":"auto-publicar","instagram":false}' ;;
+            *)      U='{"interno":"auto-publicar"}' ;;
+          esac
+          UPDATE="$U" node bot/robo/robo.mjs --nuvem
+
+      - name: Prévia (arquivos para baixar)
+        if: always() && steps.dia.outputs.pular != 'sim'
+        uses: actions/upload-artifact@v4
+        with:
+          name: previa-${{ steps.dia.outputs.data }}
+          path: |
+            previa
+            bot/robo/saida/*/posts
+            bot/robo/saida/*/*.pdf
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Guardar as fotos baixadas
+        if: always() && steps.dia.outputs.pular != 'sim'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            bot/montador/fotos-extras
+            radar/insta/cache-fotos
+          key: robo-fotos-${{ github.run_id }}
+
+      - name: Avisar no Telegram se der errado
+        if: failure()
+        env:
+          LOG: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN// /}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID%%,*}" \
+            --data-urlencode "text=⚠️ A edição automática de ${{ steps.dia.outputs.data }} parou (nada foi postado pela metade). Dá para fazer na mão pelo 📰 Seleção do dia. Detalhes: $LOG" > /dev/null

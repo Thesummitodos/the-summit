@@ -1,0 +1,40 @@
+# INSTAGRAM AUTOMÁTICO (13/12/2026): publica o que já deu a hora na fila do dia (bot/robo/instagram-fila.mjs).
+# A fila é gravada pela edição automática (diario.yml) no Gist do robô: 6h carrossel do edital + 5 stories;
+# 9h, 12h, 15h e 18h um post por notícia. Nunca posta a mesma coisa duas vezes (as chaves postadas ficam no Gist).
+# Roda nos horários abaixo (UTC; Brasília = UTC-3) e quando a edição automática termina.
+name: Instagram (fila do dia)
+
+on:
+  schedule:
+    - cron: '4 9,12,15,18,21,0 * * *' # 6h, 9h, 12h, 15h, 18h e 21h de Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  postar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bot/robo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Postar o que deu a hora
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_ID: ${{ secrets.INSTAGRAM_ID }}
+          ROBO_GIST_ID: ${{ secrets.ROBO_GIST_ID }}
+          ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          node bot/robo/instagram-fila.mjs --ver || true
+          node bot/robo/instagram-fila.mjs

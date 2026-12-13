@@ -1,0 +1,180 @@
+// FILA DO INSTAGRAM (13/12/2026, pedido do Henrique: tudo automático, nunca postar a mesma coisa duas vezes).
+//
+// De manhã o robô (robo.mjs, edição automática) põe as imagens do dia no site (public/insta/<carimbo>/) e grava
+// a fila no Gist do robô (arquivo instagram.json):
+//   06h  carrossel do edital (10 slides) + 5 stories
+//   09h, 12h, 15h, 18h  um post por notícia (3 slides cada)
+// Este arquivo publica o que já deu a hora. Roda no fim da edição automática e pelo workflow instagram.yml
+// (6h, 9h, 12h, 15h, 18h e 21h de Brasília). No máximo 1 post de notícia por rodada, para espaçar.
+//
+// Sem repetir: cada item tem uma chave (ex.: 2026-12-14/carrossel) e o Gist guarda as chaves já postadas.
+// A chave é gravada ANTES do media_publish ("publicando"): se a rodada cair no meio, o item não volta a ser tentado
+// (melhor faltar um post que sair repetido). Erro antes disso (imagem recusada, site fora do ar) tenta de novo na
+// próxima rodada.
+//
+// Uso: node bot/robo/instagram-fila.mjs        (precisa de ROBO_GIST_ID, ROBO_GIST_TOKEN, INSTAGRAM_TOKEN,
+//                                               INSTAGRAM_ID, TELEGRAM_TOKEN, TELEGRAM_CHAT_ID)
+//      node bot/robo/instagram-fila.mjs --ver  (só mostra a fila, não posta)
+
+import { resolve, dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const AQUI = dirname(fileURLToPath(import.meta.url));
+const ig = await import(pathToFileURL(join(AQUI, 'instagram-api.mjs')).href);
+const ARQ = 'instagram.json';
+const HORAS = { carrossel: 6, noticias: [9, 12, 15, 18] }; // horário de Brasília
+const VALIDADE_H = 14; // item que passou disso sem sair é deixado de lado (as imagens saem do site no dia seguinte)
+
+// ------------------------------------------------------------ Gist
+async function gist(corpo) {
+  const id = process.env.ROBO_GIST_ID;
+  if (!id) throw new Error('falta ROBO_GIST_ID');
+  for (let t = 1; ; t++) {
+    try {
+      const r = await fetch(`https://api.github.com/gists/${id}`, {
+        method: corpo ? 'PATCH' : 'GET',
+        headers: { authorization: `Bearer ${process.env.ROBO_GIST_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', ...(corpo ? { 'content-type': 'application/json' } : {}) },
+        body: corpo ? JSON.stringify(corpo) : undefined,
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!r.ok) throw Object.assign(new Error(`Gist respondeu ${r.status}`), { final: r.status < 500 });
+      return r.json();
+    } catch (e) {
+      if (e.final || t >= 4) throw e;
+      await new Promise((ok) => setTimeout(ok, 2000 * t));
+    }
+  }
+}
+export async function lerFila() {
+  const f = (await gist()).files[ARQ];
+  if (!f) return { itens: [], postados: {} };
+  const txt = f.truncated ? await (await fetch(f.raw_url)).text() : f.content;
+  return { itens: [], postados: {}, ...JSON.parse(txt || '{}') };
+}
+async function gravarFila(fila) {
+  // chaves com mais de 40 dias saem (a data está na própria chave)
+  const corte = new Date(Date.now() - 40 * 864e5).toISOString().slice(0, 10);
+  for (const k of Object.keys(fila.postados)) if (k.slice(0, 10) < corte) delete fila.postados[k];
+  await gist({ files: { [ARQ]: { content: JSON.stringify(fila, null, 1) } } });
+}
+
+// ------------------------------------------------------------ Telegram (só avisos)
+export async function aviso(texto) {
+  const token = (process.env.TELEGRAM_TOKEN || '').trim();
+  const chat = (process.env.TELEGRAM_CHAT_ID || '').split(',')[0].trim();
+  if (!token || !chat) return console.log('[aviso]', texto);
+  await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ chat_id: chat, text: texto, parse_mode: 'HTML', disable_web_page_preview: true }),
+    signal: AbortSignal.timeout(30000),
+  }).catch((e) => console.log('Telegram:', e.message));
+}
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// ------------------------------------------------------------ montar a fila do dia
+// hora de Brasília (UTC-3, sem horário de verão) -> ISO
+const as = (ymd, h) => new Date(Date.parse(`${ymd}T${String(h).padStart(2, '0')}:00:00-03:00`)).toISOString();
+const horaBr = (d = new Date()) => +new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }).format(d) % 24;
+
+// dia = AAAA-MM-DD da edição; base = endereço público da pasta das imagens; posts = saída do posts.mjs
+// (nomes dos arquivos já como ficaram no site). Edição que sai tarde (depois das 6h): o carrossel vai na hora e as
+// notícias nos próximos horários do dia.
+export function filaDoDia({ dia, numero, base, carrossel, stories, noticias, legendas, agora = new Date() }) {
+  const itens = [];
+  const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(agora);
+  const atrasado = dia <= hoje && horaBr(agora) >= HORAS.carrossel;
+  const quandoCar = atrasado ? agora.toISOString() : as(dia, HORAS.carrossel);
+  itens.push({ chave: `${dia}/carrossel`, tipo: 'carrossel', quando: quandoCar, titulo: `Carrossel do edital Nº ${numero}`, imagens: carrossel.map((f) => `${base}/${f}`), legenda: legendas.carrossel });
+  stories.forEach((f, k) => itens.push({ chave: `${dia}/story-${k + 1}`, tipo: 'story', quando: quandoCar, titulo: `Story ${k + 1}`, imagens: [`${base}/${f}`] }));
+  // horários das notícias: os padrões que ainda não passaram; faltando, 21h
+  let slots = HORAS.noticias.map((h) => as(dia, h)).filter((q) => Date.parse(q) > Date.parse(quandoCar));
+  while (slots.length < noticias.length) slots.push(as(dia, 21));
+  noticias.forEach((n, k) =>
+    itens.push({ chave: `${dia}/noticia-${k + 1}`, tipo: 'noticia', quando: slots[k], titulo: n.titulo, imagens: n.imagens.map((f) => `${base}/${f}`), legenda: legendas.noticias[k] }),
+  );
+  return { dia, numero, base, itens };
+}
+
+// troca a fila pela do dia novo (as chaves já postadas ficam)
+export async function gravarFilaDoDia(nova) {
+  const fila = await lerFila();
+  const jaFoi = nova.itens.filter((i) => fila.postados[i.chave]);
+  await gravarFila({ ...fila, ...nova, postados: fila.postados });
+  return jaFoi.length;
+}
+
+// ------------------------------------------------------------ postar o que deu a hora
+export async function postarFila({ agora = new Date(), so = null } = {}) {
+  const cfg = ig.configInstagram();
+  if (!cfg.pronto) throw new Error('faltam os secrets INSTAGRAM_TOKEN e INSTAGRAM_ID');
+  const fila = await lerFila();
+  const devidos = fila.itens
+    .filter((i) => !fila.postados[i.chave] && Date.parse(i.quando) <= agora.getTime() && agora - Date.parse(i.quando) < VALIDADE_H * 3600e3)
+    .filter((i) => !so || so.includes(i.tipo))
+    .sort((a, b) => Date.parse(a.quando) - Date.parse(b.quando));
+  // no máximo 1 post de notícia por rodada (o carrossel e os stories vão juntos)
+  const primeiraNoticia = devidos.find((i) => i.tipo === 'noticia');
+  const vez = devidos.filter((i) => i.tipo !== 'noticia' || i === primeiraNoticia);
+  const feitos = [];
+  const erros = [];
+  for (const item of vez) {
+    try {
+      // a Meta baixa as imagens do site: confere que estão no ar
+      for (const u of [item.imagens[0], item.imagens.at(-1)]) if (!(await ig.aguardarNoAr(u, 6))) throw new Error(`a imagem ainda não está no site (${u})`);
+      const marcar = async () => {
+        fila.postados[item.chave] = { status: 'publicando', quando: new Date().toISOString() };
+        await gravarFila(fila);
+      };
+      const r = item.tipo === 'story' ? await ig.publicarStory(cfg, item.imagens[0], marcar) : await ig.publicarCarrossel(cfg, item.imagens, item.legenda || '', marcar);
+      fila.postados[item.chave] = { status: 'ok', id: r.id, link: r.link, quando: new Date().toISOString() };
+      await gravarFila(fila);
+      feitos.push({ ...item, link: r.link });
+      console.log(`Postado: ${item.chave} ${r.link}`);
+    } catch (e) {
+      console.log(`Erro em ${item.chave}: ${e.message}`);
+      if (e.talvez) {
+        // pode ter saído: fica marcado para não repetir, e o Henrique confere
+        fila.postados[item.chave] = { status: 'conferir', erro: e.message.slice(0, 300), quando: new Date().toISOString() };
+        await gravarFila(fila).catch(() => {});
+      } else if (fila.postados[item.chave]?.status === 'publicando') {
+        delete fila.postados[item.chave];
+        await gravarFila(fila).catch(() => {});
+      }
+      erros.push({ ...item, erro: e.message, talvez: !!e.talvez });
+      // erro no carrossel: os stories daquela edição esperam a próxima rodada (não posta pela metade)
+      if (item.tipo === 'carrossel') break;
+    }
+  }
+  return { feitos, erros, pendentes: fila.itens.filter((i) => !fila.postados[i.chave]).length };
+}
+
+export function textoDoResultado({ feitos, erros }) {
+  const l = [];
+  const car = feitos.find((f) => f.tipo === 'carrossel');
+  if (car) l.push(`🎠 Carrossel: ${esc(car.link)}`);
+  const st = feitos.filter((f) => f.tipo === 'story').length;
+  if (st) l.push(`📱 Stories: ${st}`);
+  for (const n of feitos.filter((f) => f.tipo === 'noticia')) l.push(`📰 ${esc(n.titulo)}: ${esc(n.link)}`);
+  for (const e of erros) l.push(`⚠️ ${esc(e.titulo)}: ${esc(e.erro.slice(0, 200))}${e.talvez ? ' (pode ter saído; confira no perfil, não vou repetir)' : ' (tento de novo no próximo horário)'}`);
+  return l.join('\n');
+}
+
+// uso direto (workflow instagram.yml)
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes('--ver')) {
+    // confere o token com uma leitura (não posta nada)
+    const cfg = ig.configInstagram();
+    if (cfg.pronto) {
+      const r = await ig.graph(cfg, cfg.id, { fields: 'username' }, 'GET').catch((e) => ({ erro: e.message }));
+      console.log(r.username ? `Token OK: @${r.username}` : `Token com problema: ${r.erro}`);
+    } else console.log('Sem INSTAGRAM_TOKEN/INSTAGRAM_ID.');
+    const f = await lerFila();
+    for (const i of f.itens) console.log(`${i.quando}  ${(f.postados[i.chave]?.status || '-').padEnd(10)} ${i.chave}  ${i.titulo}`);
+  } else {
+    const r = await postarFila();
+    console.log(`Postados: ${r.feitos.length} · erros: ${r.erros.length} · ainda na fila: ${r.pendentes}`);
+    if (r.feitos.length || r.erros.length) await aviso(`${r.erros.length && !r.feitos.length ? '⚠️ <b>Instagram</b>' : '✅ <b>Postado no Instagram</b>'}\n${textoDoResultado(r)}`);
+    if (r.erros.length && !r.feitos.length) process.exitCode = 1;
+  }
+}

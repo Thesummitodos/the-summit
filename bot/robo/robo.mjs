@@ -144,10 +144,12 @@ async function salvarNuvem() {
 
 // número e data da próxima edição: feita à noite, sai na manhã seguinte e leva a data de amanhã; feita de
 // madrugada ou de manhã (antes do meio-dia), é a edição de HOJE e cobre as notícias de ontem (Nº 13, 27/11)
+// EDICAO_DATA=AAAA-MM-DD (edição automática, diario.yml) fixa a data da edição: cobre as notícias da véspera.
 function proximaEdicao() {
   const arq = join(SAIDA, 'numero.json');
   const n = existsSync(arq) ? JSON.parse(readFileSync(arq, 'utf8')) : { ultimo: 7, data: '17/11/2026' };
-  const agora = new Date();
+  const forcada = /^\d{4}-\d{2}-\d{2}$/.test(process.env.EDICAO_DATA || '') ? process.env.EDICAO_DATA : null;
+  const agora = forcada ? new Date(Date.parse(`${forcada}T05:00:00-03:00`)) : new Date();
   const horaBr = +agora.toLocaleString('en-US', { timeZone: FUSO, hour: 'numeric', hour12: false }) % 24;
   const madrugada = horaBr < 12;
   const calendario = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(agora);
@@ -203,12 +205,17 @@ async function telegram(metodo, corpo) {
     throw new Error(`${metodo}: ${j.description}`);
   }
 }
+// edição automática (diario.yml): no Telegram só chegam os avisos finais ("postado ✅" ou o erro)
+let QUIETO = false;
+const MUDO = new Set(['sendMessage', 'editMessageText', 'sendDocument', 'sendPhoto', 'sendVideo', 'sendMediaGroup']);
 async function tg(metodo, params = {}) {
   if (COM_BOTAO.has(metodo)) params = { ...params, reply_markup: comMenu(params.reply_markup) };
+  if (QUIETO && MUDO.has(metodo)) return console.log(`[quieto:${metodo}]`, (params.text || params.caption || '').slice(0, 200)), { message_id: 0 };
   if (SECO) return console.log(`[telegram:${metodo}]`, (params.text || params.caption || '').slice(0, 300)), { message_id: 0 };
   return telegram(metodo, params);
 }
 async function enviarArquivo(chat, arquivo, legenda, teclado) {
+  if (QUIETO) return console.log(`[quieto:sendDocument] ${arquivo}`), null;
   if (SECO) return console.log(`[telegram:sendDocument] ${arquivo}\n${legenda}`);
   const dados = readFileSync(arquivo);
   // devolve o file_id: o mesmo arquivo pode ser mandado de novo sem ter o PDF guardado
@@ -224,6 +231,7 @@ async function enviarArquivo(chat, arquivo, legenda, teclado) {
 }
 // carrossel: álbum de até 10 fotos numa mensagem só (o Matheus salva todas de uma vez)
 async function enviarAlbum(chat, imagens) {
+  if (QUIETO) return console.log(`[quieto:sendMediaGroup] ${imagens.length} fotos`), null;
   if (SECO) return console.log(`[telegram:sendMediaGroup] ${imagens.length} fotos`);
   const fotos = imagens.slice(0, 10).map((img) => [readFileSync(img), basename(img)]);
   return telegram('sendMediaGroup', () => {
@@ -445,7 +453,7 @@ async function chamarClaude(ymd, chat) {
   return true;
 }
 
-async function gerarPedido(chat, { claude = false } = {}) {
+async function gerarPedido(chat, { claude = false, local = null } = {}) {
   const ed = proximaEdicao();
   const lista = estado.noticias.filter((n) => n.entra);
   if (!lista.length) return enviar(chat, 'Nenhuma notícia marcada com ✅. Faça a seleção primeiro.');
@@ -490,11 +498,17 @@ async function gerarPedido(chat, { claude = false } = {}) {
   });
   p += `=== AGENDA DE AMANHÃ ===\nSenado e Congresso:\n${sen.join('\n') || '- Sem sessão marcada.'}\nCâmara:\n${cam.join('\n') || '- Sem evento principal.'}\n`;
 
+  const lidas = textos.filter((t) => t.length).length;
+  // edição automática: o pedido vai direto para o arquivo que o Claude lê no mesmo workflow
+  if (local) {
+    mkdirSync(dirname(local), { recursive: true });
+    writeFileSync(local, p);
+    return { arq: local, lidas, total: lista.length, ed };
+  }
   const pasta = join(SAIDA, ed.hojeYmd);
   mkdirSync(pasta, { recursive: true });
   const arq = join(pasta, `pedido-edicao-${ed.numero}.txt`);
   writeFileSync(arq, p);
-  const lidas = textos.filter((t) => t.length).length;
   // guarda o pedido também no GitHub: pelo celular, o Claude Code na nuvem lê de lá com o comando /edicao
   const noGitHub = await pedidoNoGitHub(p, ed).catch((e) => (console.log('pedido no GitHub:', e.message), false));
   // ✍️ Claude escreve a edição (pedido do Henrique, 10/12): chama o Claude Code no GitHub (claude-escreve.yml),
@@ -638,16 +652,7 @@ async function publicarNoSite(chat) {
   const pdf = Buffer.from(await resp.arrayBuffer());
   // número e data da edição que virou o PDF (não os de "agora": publicar depois da meia-noite não muda a data)
   const txt = juntarColunas(estado.edicaoBruta, { numero: r.edicao.numero, data: r.edicao.data });
-  // endereços já usados por matérias de outras datas (os desta data podem ser regravados)
-  const [dd, mm, aa] = r.edicao.data.split('/');
-  const lista = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/contents/content/materias?ref=main`, {
-    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo' },
-    signal: AbortSignal.timeout(30000),
-  })
-    .then((x) => (x.ok ? x.json() : []))
-    .catch(() => []);
-  const ocupados = new Set(lista.map((f) => f.name).filter((n) => !n.startsWith(`${aa}-${mm}-${dd}-`)).map((n) => n.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '')));
-  const pub = await arquivosDaEdicao({ txt, resumo: r, pdf, ocupados });
+  const pub = await arquivosDaEdicao({ txt, resumo: r, pdf, ocupados: await enderecosOcupados(r.edicao.data) });
   const sha = await gravarNoGitHub({
     repo: process.env.GITHUB_REPOSITORY,
     token: process.env.GITHUB_TOKEN,
@@ -663,16 +668,7 @@ async function publicarNoSite(chat) {
   salvar();
   const site = 'https://thesummitbrasil.com.br';
   const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date());
-  // newsletter: a das 6h10 já passou? então manda agora (o workflow não reenvia edição já enviada)
-  const hora = +new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', hour12: false }).format(new Date());
-  if (pub.dataIso === hoje && hora >= 6) {
-    await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/newsletter.yml/dispatches`, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', 'content-type': 'application/json' },
-      body: JSON.stringify({ ref: 'main', inputs: { data: pub.dataIso, modo: 'enviar' } }),
-      signal: AbortSignal.timeout(30000),
-    }).catch((e) => console.log('Newsletter: não consegui chamar o workflow:', e.message));
-  }
+  await chamarNewsletter(pub.dataIso);
   const avisos = pub.avisos.length ? `\n\nConferir:\n${pub.avisos.slice(0, 6).map((a) => `• ${esc(a)}`).join('\n')}` : '';
   return enviar(
     chat,
@@ -684,6 +680,32 @@ async function publicarNoSite(chat) {
       avisos,
     VOLTAR,
   );
+}
+
+// endereços já usados por matérias de outras datas (os desta data podem ser regravados)
+async function enderecosOcupados(data) {
+  const [dd, mm, aa] = data.split('/');
+  const lista = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/contents/content/materias?ref=main`, {
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo' },
+    signal: AbortSignal.timeout(30000),
+  })
+    .then((x) => (x.ok ? x.json() : []))
+    .catch(() => []);
+  return new Set(lista.map((f) => f.name).filter((n) => !n.startsWith(`${aa}-${mm}-${dd}-`)).map((n) => n.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '')));
+}
+
+// newsletter: a das 6h10 já passou? então manda agora (o workflow não reenvia edição já enviada)
+async function chamarNewsletter(dataIso) {
+  const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date());
+  const hora = +new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', hour12: false }).format(new Date()) % 24;
+  if (dataIso !== hoje || hora < 6) return false;
+  await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/newsletter.yml/dispatches`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', 'content-type': 'application/json' },
+    body: JSON.stringify({ ref: 'main', inputs: { data: dataIso, modo: 'enviar' } }),
+    signal: AbortSignal.timeout(30000),
+  }).catch((e) => console.log('Newsletter: não consegui chamar o workflow:', e.message));
+  return true;
 }
 
 // ------------------------------------------------------------ 3b. fotos escolhidas pela IA (em segundo plano)
@@ -752,6 +774,156 @@ async function edicaoDoGitHub(u) {
   if (!pdf) return;
   const arqLeg = arq.replace(/\.txt$/, '-legenda.txt');
   await carrosselDaRevista(chat, pdf, existsSync(arqLeg) ? readFileSync(arqLeg, 'utf8').trim() : '');
+}
+
+// ------------------------------------------------------------ 3f. EDIÇÃO AUTOMÁTICA, sem botão (diario.yml, 13/12)
+// Pedido do Henrique: todo dia, sozinho. (1) auto-pedido: seleção das notícias mais importantes (sem esperar o ✅)
+// e o pedido em edicoes-claude/pedidos/; o workflow chama o Claude, que escreve edicoes-claude/AAAA-MM-DD.txt.
+// (2) auto-publicar: monta o edital (PDF), faz os posts (posts.mjs), publica no site junto com as imagens do
+// Instagram (public/insta/...), grava a fila do Instagram no Gist e posta o que já deu a hora (6h: carrossel e
+// stories; 9h, 12h, 15h e 18h: um post por notícia, pelo instagram.yml). No Telegram, só o aviso final ou o erro.
+// Qualquer erro antes da gravação no site: nada é publicado nem postado.
+const ymdDe = (data) => data.split('/').reverse().join('-');
+function saidaWorkflow(o) {
+  if (process.env.GITHUB_OUTPUT) writeFileSync(process.env.GITHUB_OUTPUT, Object.entries(o).map(([k, v]) => `${k}=${v}\n`).join(''), { flag: 'a' });
+}
+
+async function autoPedido() {
+  QUIETO = true;
+  const chat = CHATS[0];
+  await selecao(chat);
+  const ed = proximaEdicao();
+  const ymd = ymdDe(ed.data);
+  const r = await gerarPedido(chat, { local: join(RAIZ, 'edicoes-claude', 'pedidos', `pedido-${ymd}.txt`) });
+  if (!r?.arq) throw new Error('a seleção do dia não achou nenhuma notícia');
+  console.log(`Pedido da Edição Nº ${ed.numero} (${ed.data}): ${r.total} notícias, ${r.lidas} com texto completo -> ${r.arq}`);
+  saidaWorkflow({ data: ymd, numero: ed.numero });
+}
+
+async function autoPublicar(u) {
+  QUIETO = true;
+  const chat = CHATS[0];
+  const ed = proximaEdicao();
+  const ymd = ymdDe(ed.data);
+  const arqEd = join(RAIZ, u.arquivo || `edicoes-claude/${ymd}.txt`);
+  if (!existsSync(arqEd)) throw new Error(`não achei a edição ${basename(arqEd)}`);
+  const bruto = readFileSync(arqEd, 'utf8');
+  if (!/^=== EDIÇÃO ===/m.test(bruto)) throw new Error('a edição do Claude está fora do formato (falta === EDIÇÃO ===)');
+  estado.edicaoBruta = bruto;
+  // 1. o edital (PDF)
+  const pasta = join(SAIDA, ed.hojeYmd);
+  mkdirSync(pasta, { recursive: true });
+  const arq = join(pasta, `edicao-${ed.hojeYmd}.txt`);
+  const txt = comLinksVeiculos(juntarColunas(bruto, ed));
+  writeFileSync(arq, txt);
+  process.env.IA_FOTOS = 'fiscal';
+  const out = await rodar(arq);
+  const m = out.match(/PDF pronto.*?: (.*?\.pdf) \((\d+) páginas\)/);
+  if (!m) throw new Error('o montador não fez o PDF: ' + out.slice(-300));
+  const pdf = m[1];
+  const resumo = JSON.parse(readFileSync(pdf.replace(/\.pdf$/, '.json'), 'utf8'));
+  const avisosMontador = [...out.matchAll(/^Aviso: (.*)$/gm)].map((x) => x[1]);
+  // 2. os posts do Instagram
+  const { montarPosts } = await import(pathToFileURL(join(MONTADOR, 'posts.mjs')).href);
+  const pastaPosts = join(pasta, 'posts');
+  const posts = montarPosts({ txt, resumo, pasta: pastaPosts });
+  console.log(`Posts: carrossel ${posts.carrossel.length}, stories ${posts.stories.length}, notícias ${posts.noticias.length}, cortes ${posts.cortes}`);
+  if (posts.carrossel.length < 4 || posts.stories.length < 2 || !posts.noticias.length || posts.noticias.some((n) => n.imagens.length !== 3))
+    throw new Error(`os posts do Instagram saíram incompletos (carrossel ${posts.carrossel.length}, stories ${posts.stories.length}, notícias ${posts.noticias.length})`);
+  const arqLeg = arqEd.replace(/\.txt$/, '-legenda.txt');
+  const legClaude = existsSync(arqLeg) ? readFileSync(arqLeg, 'utf8').replace(/[—–]/g, ',').trim() : '';
+  if (legClaude.length > 40) posts.legendas.carrossel = legClaude;
+  // ensaio: só a prévia (pasta PREVIA), nada vai para o site, o Instagram ou o Telegram
+  if (u.ensaio) {
+    const previa = process.env.PREVIA || join(SAIDA, 'previa');
+    rmSync(previa, { recursive: true, force: true });
+    mkdirSync(previa, { recursive: true });
+    execFileSync('cp', ['-r', pastaPosts, join(previa, 'posts')]);
+    execFileSync('cp', [pdf, join(previa, 'edital.pdf')]);
+    writeFileSync(join(previa, 'legendas.json'), JSON.stringify(posts.legendas, null, 1));
+    writeFileSync(join(previa, 'avisos.txt'), avisosMontador.join('\n'));
+    console.log(`Prévia em ${previa}`);
+    return;
+  }
+  if (!process.env.GITHUB_TOKEN || !process.env.GITHUB_REPOSITORY) throw new Error('publicar só funciona no GitHub');
+  const cfgIg = (await import(pathToFileURL(join(AQUI, 'instagram-api.mjs')).href)).configInstagram();
+  const postar = u.instagram !== false && cfgIg.pronto;
+  // 3. site + imagens do Instagram, num commit só (as imagens do dia anterior saem no mesmo commit)
+  const { arquivosDaEdicao, gravarNoGitHub } = await import(pathToFileURL(join(AQUI, 'publicar.mjs')).href);
+  const pub = await arquivosDaEdicao({ txt: juntarColunas(bruto, { numero: resumo.edicao.numero, data: resumo.edicao.data }), resumo, pdf: readFileSync(pdf), ocupados: await enderecosOcupados(resumo.edicao.data) });
+  const carimbo = `${ymd.replace(/-/g, '')}-${Date.now().toString(36)}`;
+  const nome = (f) => basename(f);
+  const insta = postar ? [...posts.carrossel, ...posts.stories, ...posts.noticias.flatMap((n) => n.imagens)].map((f) => ({ caminho: `public/insta/${carimbo}/${nome(f)}`, conteudo: readFileSync(f) })) : [];
+  const antigas = !postar
+    ? []
+    : await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/git/trees/main?recursive=1`, {
+        headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo' },
+        signal: AbortSignal.timeout(30000),
+      })
+        .then((x) => (x.ok ? x.json() : { tree: [] }))
+        .then((j) => (j.tree || []).filter((t) => t.type === 'blob' && t.path.startsWith('public/insta/')).map((t) => t.path))
+        .catch(() => []);
+  const sha = await gravarNoGitHub({
+    repo: process.env.GITHUB_REPOSITORY,
+    token: process.env.GITHUB_TOKEN,
+    arquivos: [...pub.arquivos, ...insta],
+    apagar: antigas,
+    mensagem: `Edição ${pub.dataIso} (Nº ${pub.numero}) publicada pelo robô (automático)\n\n${pub.qtd} matérias, PDF e fotos${insta.length ? `; ${insta.length} imagens do Instagram` : ''}.`,
+  });
+  estado.publicado = { data: pub.dataIso, sha, quando: new Date().toISOString() };
+  if (Number(pub.numero)) {
+    writeFileSync(join(SAIDA, 'numero.json'), JSON.stringify({ ultimo: Number(pub.numero), data: resumo.edicao.data }));
+    numeroMudou = true;
+  }
+  estado.edicaoResumo = resumo;
+  estado.ultimoPdfNome = basename(pdf, '.pdf');
+  await chamarNewsletter(pub.dataIso);
+  // 4. a fila do Instagram e o que já deu a hora
+  let erroIg = '';
+  if (postar) {
+    try {
+      const fila = await import(pathToFileURL(join(AQUI, 'instagram-fila.mjs')).href);
+      const base = `https://thesummitbrasil.com.br/insta/${carimbo}`;
+      await fila.gravarFilaDoDia(
+        fila.filaDoDia({
+          dia: pub.dataIso,
+          numero: pub.numero,
+          base,
+          carrossel: posts.carrossel.map(nome),
+          stories: posts.stories.map(nome),
+          noticias: posts.noticias.map((n) => ({ titulo: n.titulo, imagens: n.imagens.map(nome) })),
+          legendas: posts.legendas,
+        }),
+      );
+      // quem posta é sempre o workflow instagram.yml (um de cada vez, nunca dois ao mesmo tempo)
+      const r = await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/instagram.yml/dispatches`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', 'content-type': 'application/json' },
+        body: JSON.stringify({ ref: 'main' }),
+        signal: AbortSignal.timeout(30000),
+      });
+      if (!r.ok) console.log(`instagram.yml: GitHub respondeu ${r.status} (o horário das 6h posta mesmo assim)`);
+    } catch (e) {
+      erroIg = e.message;
+    }
+  }
+  // 5. o aviso (com o PDF, para os botões 📕 e 🌐 continuarem funcionando)
+  QUIETO = false;
+  const site = 'https://thesummitbrasil.com.br';
+  const linhaIg = !postar
+    ? (cfgIg.pronto ? '' : '\n⚠️ Instagram desligado: faltam os secrets INSTAGRAM_TOKEN e INSTAGRAM_ID.')
+    : erroIg
+      ? `\n⚠️ Instagram não ficou agendado: ${esc(erroIg.slice(0, 300))}`
+      : `\n📲 Instagram: carrossel e 5 stories às 6h (ou já, se passou da hora); um post por notícia às 9h, 12h, 15h e 18h. A cada postagem chega aqui o ✅ com o link.`;
+  const legenda =
+    `✅ <b>Edição Nº ${esc(pub.numero)} no ar</b> (${pub.qtd} matérias)\n🌐 ${site}` +
+    (pub.slugManchete ? `\n📰 ${site}/materia/${pub.slugManchete}` : '') +
+    linhaIg;
+  const enviado = await enviarArquivo(chat, pdf, legenda, DEPOIS_PDF).catch(async (e) => (console.log('Telegram:', e.message), enviar(chat, legenda, VOLTAR).catch(() => null)));
+  estado.ultimoPdfId = enviado?.document?.file_id || estado.ultimoPdfId;
+  estado.aguardando = null;
+  salvar();
+  if (erroIg) process.exitCode = 1;
 }
 
 // CARROSSEL DA REVISTA: capa, "O dia em N linhas" e a abertura das primeiras matérias, cada página num quadro
@@ -1238,6 +1410,16 @@ async function umaAtualizacao() {
   if (u.callback_query && !u.callback_query.message) u.callback_query.message = { chat: { id: chat } };
   if (u.message && !u.message.chat) u.message.chat = { id: chat };
   await carregarNuvem();
+  // edição automática: o erro sobe (o workflow avisa no Telegram e para)
+  if (u.interno === 'auto-pedido' || u.interno === 'auto-publicar') {
+    try {
+      if (u.interno === 'auto-pedido') await autoPedido();
+      else await autoPublicar(u);
+    } finally {
+      if (!u.ensaio) await salvarNuvem(); // o ensaio (prévia) não mexe na memória do robô
+    }
+    return;
+  }
   try {
     if (u.interno === 'fotos-ia') await fotosIA(u);
     else if (u.interno === 'edicao-arquivo') await edicaoDoGitHub(u);

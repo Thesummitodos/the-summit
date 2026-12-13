@@ -223,7 +223,7 @@ export async function arquivosDaEdicao({ txt, resumo, pdf, ocupados = new Set() 
 
 // ---------------------------------------------------------------- grava no GitHub (um commit só)
 // repo = "dono/nome", token com permissão de escrita. Fotos e PDF vão como blobs base64.
-export async function gravarNoGitHub({ repo, token, arquivos, mensagem, ramo = 'main' }) {
+export async function gravarNoGitHub({ repo, token, arquivos, mensagem, ramo = 'main', apagar = [] }) {
   const api = async (caminho, corpo, metodo = corpo ? 'POST' : 'GET') => {
     for (let t = 0; ; t++) {
       const r = await fetch(`https://api.github.com/repos/${repo}${caminho}`, {
@@ -246,6 +246,8 @@ export async function gravarNoGitHub({ repo, token, arquivos, mensagem, ramo = '
     const blob = await api('/git/blobs', { content: b.toString('base64'), encoding: 'base64' });
     tree.push({ path: a.caminho, mode: '100644', type: 'blob', sha: blob.sha });
   }
+  // arquivos que saem no mesmo commit (ex.: imagens antigas do Instagram em public/insta)
+  for (const c of apagar) tree.push({ path: c, mode: '100644', type: 'blob', sha: null });
   // o Matheus pode ter publicado algo pelo painel no meio tempo: tenta de novo em cima do main mais novo
   for (let t = 0; ; t++) {
     const ref = await api(`/git/ref/heads/${ramo}`);
