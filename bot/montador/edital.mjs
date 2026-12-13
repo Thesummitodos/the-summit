@@ -123,7 +123,7 @@ ${fontes.length ? `<section class="card"><div class="kick">Fontes</div><p>${esc(
 <div class="opina"><b>Na sua visão, a edição de hoje foi imparcial?</b><span>Sim, foi imparcial</span><span>Não, puxou para a esquerda</span><span>Não, puxou para a direita</span></div>
 <div class="opina"><b>O que você achou da edição de hoje?</b><span>Ótima</span><span>Boa</span><span>Mediana</span><span>Ruim</span></div>
 <div class="leitor"><b>Opinião do leitor</b><span>Responda no Instagram @thesummitodos: o melhor comentário sobre esta edição sai na próxima.</span></div></section>
-<section class="fim"><div class="kick siga">Siga o The Summit</div><h2>Notícia todo dia, de segunda a sexta</h2>
+<section class="fim"><div class="kick siga">Siga o The Summit</div><h2>Notícia nova todo dia</h2>
 <p>O que mexe no seu bolso e nos seus direitos, explicado em poucos minutos e conferido em pelo menos duas fontes.</p>
 <ul class="vant"><li>Às 6h: a edição no site, no seu e-mail e o carrossel no Instagram</li><li>Ao longo do dia: cada notícia explicada num post</li><li>Nos stories: o resumo do dia em um minuto</li></ul>
 <div class="cta">Siga @thesummitodos e ative as notificações<span>Gostou? Mande esta edição para quem precisa saber.</span></div>

@@ -296,7 +296,7 @@ function siga(e) {
   <div class="grande">THE SUMMIT</div>
   <div class="fit">
     <div class="kick">Siga o The Summit</div>
-    <h1>Notícia todo dia, de segunda a sexta</h1>
+    <h1>Notícia nova todo dia</h1>
     <p class="fina">O que mexe no seu bolso e nos seus direitos, explicado em poucos minutos.</p>
     <ul class="vant"><li>Às 6h: o carrossel do edital</li><li>Ao longo do dia: cada notícia explicada num post</li><li>Nos stories: o resumo do dia</li></ul>
   </div>
