@@ -1,4 +1,4 @@
-# EDIÇÃO AUTOMÁTICA, todo dia, sem ninguém tocar em botão (pedido do Henrique, 13/12/2026).
+# EDIÇÃO AUTOMÁTICA, de segunda a sexta (pedido do Henrique, 13/12), sem ninguém tocar em botão (pedido do Henrique, 13/12/2026).
 # ~4h30 de Brasília: seleção das notícias mais importantes + pedido -> o Claude escreve a edição (skill /edicao,
 # assinatura do Claude) -> o robô monta o edital (PDF), faz os posts do Instagram, publica no site (a newsletter
 # sai sozinha) e grava a fila do Instagram: carrossel + stories às 6h, um post por notícia às 9h, 12h, 15h e 18h
@@ -8,7 +8,7 @@ name: Edição automática do dia
 
 on:
   schedule:
-    - cron: '27 7 * * *' # 4h27 de Brasília (o GitHub costuma atrasar alguns minutos)
+    - cron: '27 7 * * 1-5' # 4h27 de Brasília, de segunda a sexta (o GitHub costuma atrasar alguns minutos)
   workflow_dispatch:
     inputs:
       data:
