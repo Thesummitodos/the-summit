@@ -106,14 +106,20 @@ jobs:
           UPDATE: '{"interno":"auto-pedido"}'
         run: |
           node bot/robo/robo.mjs --nuvem
-          test -s "edicoes-claude/pedidos/pedido-$EDICAO_DATA.txt"
+          P="edicoes-claude/pedidos/pedido-$EDICAO_DATA.txt"
+          test -s "$P"
+          # o pedido fica no GitHub (dá para escrever pelo /edicao no celular se o Claude daqui falhar)
+          git config user.name "Robô The Summit"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$P" && git commit -q -m "Pedido da edição $EDICAO_DATA (automático)" || true
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
 
       - name: 2. O Claude escreve a edição
         if: steps.dia.outputs.pular != 'sim' && steps.dia.outputs.escrita != 'sim'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "Falta o secret CLAUDE_CODE_OAUTH_TOKEN"; exit 1; }
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "O secret CLAUDE_CODE_OAUTH_TOKEN chegou vazio: ele precisa estar em Settings > Secrets and variables > Actions > Repository secrets"; exit 1; }
           npm install -g @anthropic-ai/claude-code > /dev/null
           PEDIDO="edicoes-claude/pedidos/pedido-$EDICAO_DATA.txt"
           EDICAO="edicoes-claude/$EDICAO_DATA.txt"
@@ -133,7 +139,7 @@ jobs:
           [ -f "$LEGENDA" ] && sed -i 's/ *[—–] */, /g' "$LEGENDA"
           git config user.name "Robô The Summit"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$PEDIDO" "$EDICAO" $( [ -f "$LEGENDA" ] && echo "$LEGENDA" )
+          git add "$EDICAO" $( [ -f "$LEGENDA" ] && echo "$LEGENDA" )
           git commit -q -m "Edição $EDICAO_DATA escrita pelo Claude (automático)"
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
 
