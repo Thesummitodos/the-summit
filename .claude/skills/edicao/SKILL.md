@@ -42,8 +42,11 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
 - **Economia (parte do Henrique):** a matéria de Economia e Mercados usa a tabela MERCADO do pedido e, se
   ajudar, `public/dados/cotacoes.json` e `public/dados/focus.json` (cópia oficial do Banco Central). Sempre com
   "O que isso muda pra você" (efeito no bolso: juros, dólar, preços) antes de "O que muda agora".
-- **Fotos:** em cada matéria preencha `busca_foto:` com 2 buscas curtas separadas por `|` (lugar ou pessoa
-  principal). O montador acha e confere a foto sozinho. Não invente `foto:` com crédito.
+- **Fotos:** em cada matéria preencha `busca_foto:` com 2 ou 3 buscas curtas separadas por `|`, começando pela
+  **cena que o título promete**, com palavras que também estejam no título ou na linha fina. Ex.: "Delivery e apps
+  mais caros" → `Entregador de Ifood | Entregador de app | Uber app smartphone` (não Receita Federal nem cédula);
+  "STF julga a 5x2" → `Supremo Tribunal Federal`; notícia sobre uma pessoa → o nome dela. `foto:` descreve essa
+  cena. O montador acha e confere a foto sozinho. Não invente crédito.
 - **Regras que nunca mudam:** nunca travessão (— ou –); só fatos, números e citações que estão no pedido;
   mínimo 2 fontes em `fontes:` quando o pedido tiver 2 ou mais; não escreva as colunas; não troque o nome
   "The Summit".

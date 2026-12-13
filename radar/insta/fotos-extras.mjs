@@ -118,7 +118,16 @@ function notaDoTermo(termo, m) {
   const fotoPedida = norm(String(m.foto || '').split('|')[0]);
   const naManchete = pal.filter((w) => naMateria(w, tit)).length;
   const pessoa = ehPessoa(termo);
-  if (!naManchete && !(pessoa && naMateria(pal.at(-1), fotoPedida))) return 0;
+  // CONTEXTO (pedido do Henrique, 13/12: "Delivery e apps mais caros" saiu com foto de cédula, porque "iFood"
+  // não estava no título e foi descartado): termo pedido que está na descrição da foto, na linha fina, no resumo
+  // ou no texto também vale, com nota menor que o da manchete. Assim a foto fala do que a matéria fala.
+  if (!naManchete && !(pessoa && naMateria(pal.at(-1), fotoPedida))) {
+    const contexto = norm(`${m.linha_fina || ''} ${m.chamada_insta || ''} ${m.em_uma_linha || ''} ${m.resumo || ''} ${String(m.corpo || '').slice(0, 3000)}`);
+    const naFoto = pal.filter((w) => naMateria(w, fotoPedida)).length;
+    const noTexto = pal.filter((w) => naMateria(w, contexto)).length;
+    if (!naFoto && !noTexto) return 0;
+    return Math.min(1.4, (naFoto * 2 + noTexto) / pal.length / 2);
+  }
   let nota = (naManchete * 3 + pal.filter((w) => !naMateria(w, tit) && naMateria(w, fotoPedida)).length * 2) / pal.length;
   // sobrenome ou apelido na manchete ("diz Galípolo", "Lula exonera") vale o nome inteiro
   if (pessoa && pal.slice(1).some((w) => naMateria(w, tit))) nota = 3;
@@ -130,6 +139,8 @@ function notaDoTermo(termo, m) {
 // foto do ataque -> o presidente da Ucrânia -> a guerra na Ucrânia -> Kiev. Nunca foto genérica da editoria.
 // (Só líderes com mandato certo até 2027; nos outros países, o lugar.)
 const TEMAS = [
+  // apps e delivery antes de tudo: é o assunto que se vê na rua (entregador), não a moeda nem o ministério
+  [/delivery|entregador|entrega por app|aplicativos? de (comida|entrega|transporte)|\bapps?\b|ifood|uber|rappi|big techs?|marketplace/i, ['Entregador de Ifood', 'Entregador de app', 'Uber app smartphone']],
   [/ucr[âa]nia|ucraniano|kiev|zelensk/i, ['Volodymyr Zelenskyy', 'Russian invasion of Ukraine', 'Kyiv']],
   [/r[úu]ssia|russo|russa|putin|kremlin|moscou/i, ['Vladimir Putin', 'Moscow Kremlin']],
   [/\bgaza\b|palestin|hamas/i, ['Gaza Strip destruction', 'Gaza City']],
@@ -149,10 +160,13 @@ const TEMAS = [
   [/\bonu\b|na[çc][õo]es unidas/i, ['United Nations General Assembly hall']],
   [/papa|vaticano|le[ãa]o xiv|igreja cat[óo]lica/i, ['Pope Leo XIV', "St. Peter's Basilica"]],
   [/infla[çc][ãa]o|juros|selic|copom|boletim focus|banco central|galípolo|galipolo/i, ['Banco Central do Brasil', 'Gabriel Galípolo']],
-  [/d[óo]lar|c[âa]mbio|moeda/i, ['Brazilian real banknotes', 'Banco Central do Brasil']],
+  [/d[óo]lar|c[âa]mbio/i, ['Brazilian real banknotes', 'Banco Central do Brasil']],
   [/ibovespa|bolsa de valores|\bbolsa (sobe|cai|fecha|recua|avanca)|\bacoes (da|do|de empresas|sobem|caem|dispar|recu|subi)|\bb3\b/i, ['Bolsa de Valores de São Paulo']],
   [/petr[óo]leo|petrobras/i, ['Petrobras headquarters', 'oil platform Petrobras']],
   [/ajuste fiscal|or[çc]amento|arcabou[çc]o|meta fiscal|haddad|fazenda/i, ['Ministério da Fazenda Brasília', 'Fernando Haddad']],
+  [/\boab\b|ordem dos advogados/i, ['Ordem dos Advogados do Brasil', 'Conselho Federal da OAB']],
+  [/\binss\b|\bbpc\b|aposentadoria|previd[êe]ncia/i, ['Instituto Nacional do Seguro Social', 'INSS agência']],
+  [/escala 5x2|escala 6x1|jornada de trabalho|carteira assinada|trabalhador/i, ['Carteira de Trabalho', 'Ministério do Trabalho e Emprego']],
   [/\bstf\b|supremo|moraes|fachin|flavio dino|gilmar/i, ['Supreme Federal Court of Brazil']],
   [/\btse\b|elei[çc][ãa]o|eleitoral|urna/i, ['Tribunal Superior Eleitoral', 'Brazilian electronic voting machine']],
   [/senado|senador/i, ['Federal Senate of Brazil plenary']],
@@ -164,6 +178,19 @@ const TEMAS = [
   [/pol[íi]cia federal|\bpf\b/i, ['Polícia Federal do Brasil']],
   [/temporal|enchente|chuva|inunda/i, ['Brazil flood']],
 ];
+// RETRATO DE QUEM NÃO ESTÁ NA NOTÍCIA (13/12: a matéria da escala 5x2 saiu com o retrato do ministro André
+// Mendonça, que nem é citado): foto de pessoa só se o nome dela estiver no título, na linha fina ou no texto.
+const CARGO = /\b(ministr[oa]|senador[a]?|deputad[oa]|presidente|governador[a]?|prefeit[oa]|secret[áa]ri[oa]|juiz[a]?|desembargador[a]?|procurador[a]?|portrait|retrato|3x4|headshot)\b/i;
+const NAO_NOME = new Set(['ministro', 'ministra', 'senador', 'senadora', 'deputado', 'deputada', 'presidente', 'governador', 'governadora', 'prefeito', 'prefeita', 'supremo', 'tribunal', 'federal', 'brasil', 'brazil', 'imagem', 'foto', 'portrait', 'retrato', 'outubro', 'novembro', 'dezembro', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'sessão', 'plenário', 'posse', 'cerimônia', 'senado', 'câmara', 'congresso', 'palácio', 'planalto']);
+export function retratoDeOutro(f, m) {
+  const desc = `${f.desc || ''} ${String(f.titulo || '').replace(/^File:/, '')}`;
+  if (!CARGO.test(desc)) return false;
+  const nomes = [...desc.matchAll(/\p{Lu}[\p{Ll}'-]{3,}/gu)].map((x) => x[0]).filter((w) => !NAO_NOME.has(w.toLowerCase()));
+  if (!nomes.length) return false;
+  const texto = norm(`${m.titulo} ${m.linha_fina || ''} ${m.resumo || ''} ${m.foto || ''} ${m.busca_foto || ''} ${String(m.corpo || '').slice(0, 4000)}`);
+  return !nomes.some((w) => new RegExp(`(^|[^a-z])${norm(w)}([^a-z]|$)`).test(texto));
+}
+
 export function termosDeTema(m) {
   // compara sem acento ("Irã" vira "ira"): assim as palavras inteiras funcionam ("gratificações" não é "ações")
   const texto = norm(`${m.titulo} ${m.linha_fina || ''} ${m.subtitulo || ''} ${String(m.foto || '').split('|')[0]}`);
@@ -175,7 +202,10 @@ export function termosDeTema(m) {
 
 export function termosOrdenados(m) {
   const termos = [...new Set(String(m.busca_foto || '').split('|').map((t) => t.trim()).filter(Boolean))];
-  const notas = termos.map((t, k) => ({ t, nota: notaDoTermo(t, m), k }));
+  // o assunto da MANCHETE (tema: entregador para "delivery", STF para "Supremo"...) vem antes de termo que só
+  // aparece no texto: a foto mostra o que o título promete
+  const temasManchete = TEMAS.filter(([re]) => re.test(norm(m.titulo || ''))).flatMap(([, t]) => t).filter((t) => !termos.includes(t));
+  const notas = [...termos.map((t, k) => ({ t, nota: notaDoTermo(t, m), k })), ...temasManchete.map((t, k) => ({ t, nota: 2, k: 100 + k }))];
   // termo sem nada a ver com a matéria sai (se algum outro tiver); empate fica na ordem pedida
   return notas.filter((x) => x.nota > 0).sort((a, b) => b.nota - a.nota || a.k - b.k).map((x) => x.t);
 }
@@ -306,7 +336,7 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
   const candidatas = [];
   for (const m of materias) {
     const termos = termosOrdenados(m);
-    candidatas.push({ termos, lista: await montarLista(termos) });
+    candidatas.push({ termos, m, lista: await montarLista(termos) });
   }
 
   async function baixar(f) {
@@ -341,6 +371,9 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
       const f = c.lista.shift();
       if (principal && termosPrincipais.has(norm(f.termo))) continue;
       if (reg.repetida(f)) continue;
+      // foto de cédula/moeda só para matéria que fala de dinheiro em si (dólar, real, câmbio)
+      if (principal && c.m && /banknote|obverse|reverse|c[ée]dula|coin\b|moeda/i.test(`${f.titulo} ${f.desc}`) && !/d[óo]lar|c[âa]mbio|\breal\b|moeda|c[ée]dula|dinheiro/i.test(`${c.m.titulo} ${c.m.linha_fina || ''}`)) continue;
+      if (c.m && retratoDeOutro(f, c.m)) continue;
       const b = await baixar(f);
       if (!b || reg.repetida(b)) continue;
       if (principal && ia && !(await ia.fiscal(b.arq))) {
@@ -439,7 +472,7 @@ export async function buscarFotosExtras(materias, pasta, { usadas = null, pular 
     const m = materias[i];
     const termos = [...new Set([...termosDeTema(m), ...String(m.busca_foto || '').split('|').map((t) => t.trim()).filter(Boolean)])];
     if (!termos.length) continue;
-    const c = { termos, lista: await montarLista(termos, false) };
+    const c = { termos, m, lista: await montarLista(termos, false) };
     const p = await proxima(c, true);
     if (p) {
       out[i].push(p);

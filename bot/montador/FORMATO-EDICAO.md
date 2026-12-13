@@ -73,7 +73,7 @@ Primeira frase do que muda...
 | `linha_fina` | sim | uma ou duas frases |
 | `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
 | `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
-| `busca_foto` | não | termos para buscar fotos extras do assunto, separados por `|` (ex.: `NVIDIA Headquarters | Nvidia GPU`). Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
 | `numeros` | não | até 4 linhas `valor | legenda` |
 | `citacao` | não | `frase | autor` |
 | `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
