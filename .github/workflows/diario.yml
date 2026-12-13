@@ -117,7 +117,7 @@ jobs:
       - name: 2. O Claude escreve a edição
         if: steps.dia.outputs.pular != 'sim' && steps.dia.outputs.escrita != 'sim'
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.CLAUDE_CODE__OAUTH_TOKEN }}
         run: |
           [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "O secret CLAUDE_CODE_OAUTH_TOKEN chegou vazio: ele precisa estar em Settings > Secrets and variables > Actions > Repository secrets"; exit 1; }
           npm install -g @anthropic-ai/claude-code > /dev/null
