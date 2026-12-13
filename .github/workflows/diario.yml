@@ -119,6 +119,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.CLAUDE_CODE__OAUTH_TOKEN }}
         run: |
+          export CLAUDE_CODE_OAUTH_TOKEN="$(printf %s "$CLAUDE_CODE_OAUTH_TOKEN" | tr -d '[:space:]')" # colado com quebra de linha ou espaço
           [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "O secret CLAUDE_CODE_OAUTH_TOKEN chegou vazio: ele precisa estar em Settings > Secrets and variables > Actions > Repository secrets"; exit 1; }
           npm install -g @anthropic-ai/claude-code > /dev/null
           PEDIDO="edicoes-claude/pedidos/pedido-$EDICAO_DATA.txt"
