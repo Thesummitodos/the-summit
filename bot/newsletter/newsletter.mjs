@@ -185,6 +185,115 @@ function montarHtml({ cot, edicaoUrl, emPrevia }) {
 </body></html>`;
 }
 
+// ---------- MOLDE "EDITAL" (modelo B, 11/12/2026): o mesmo desenho da edição em PDF (bot/montador/edital.mjs):
+// fundo branco, cartões creme, títulos centralizados, texto completo das matérias no próprio e-mail.
+// Padrão desde 13/12/2026. --molde classico (ou NEWSLETTER_MOLDE=classico) volta ao e-mail antigo.
+function corpoEmail(md = '') {
+  const inl = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '$1');
+  const P = `font:16px/1.65 ${SERIF};color:${C.preto};margin:0 0 14px`;
+  const marca = `<span style="display:inline-block;width:7px;height:7px;background:${C.verm};margin:0 7px 2px 0"></span>`;
+  const blocos = md.replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.trim()).filter((b) => b && !/^:::/.test(b));
+  const out = [];
+  for (let i = 0; i < blocos.length; i++) {
+    let b = blocos[i];
+    let tit = '';
+    const h = b.match(/^##\s+(.+?)(?:\n([\s\S]*))?$/);
+    if (h) { tit = h[1].replace(/[.:]$/, ''); b = (h[2] || '').trim(); if (!b && blocos[i + 1] && !/^##/.test(blocos[i + 1])) b = blocos[++i]; }
+    const itens = b.split('\n').filter((l) => /^\s*[-*]\s/.test(l));
+    if (itens.length && itens.length === b.split('\n').filter((l) => l.trim()).length) {
+      const lis = itens.map((l) => `<li style="margin:0 0 6px">${inl(l.replace(/^\s*[-*]\s+/, ''))}</li>`).join('');
+      out.push(tit
+        ? `<div style="background:#fff;border-left:3px solid ${C.ouro};padding:12px 16px;margin:0 0 14px"><div style="font:700 13px/1.3 ${SANS};color:${C.preto};margin-bottom:6px">${esc(tit)}</div><ul style="margin:0;padding-left:18px;font:15px/1.55 ${SERIF};color:${C.preto}">${lis}</ul></div>`
+        : `<ul style="margin:0 0 14px;padding-left:20px;font:16px/1.6 ${SERIF};color:${C.preto}">${lis}</ul>`);
+    } else if (b) out.push(`<p style="${P}">${tit ? `${marca}<b>${esc(tit)}.</b> ` : ''}${inl(b.replace(/\n/g, ' '))}</p>`);
+  }
+  return out.join('\n');
+}
+
+function montarHtmlEdital({ cot, edicaoUrl, emPrevia }) {
+  const titulo = `The Summit Nº ${ed.numero} · ${dataLonga}`;
+  const preheader = `Hoje: ${limpa(materias[0].titulo)}${materias[1] ? ` · ${limpa(materias[1].titulo)}` : ''}`;
+  const descadastro = emPrevia ? '#' : '{{ unsubscribe }}';
+  const utm = `utm_source=newsletter&utm_medium=email&utm_campaign=${data}`;
+  const palavras = materias.reduce((n, m) => n + String(m.corpo || '').split(/\s+/).length, 0);
+  const minutos = Math.max(3, Math.round(palavras / 220));
+  const KICK = `font:700 12px/1.3 ${SANS};color:${C.verm};text-align:center;margin:0 0 6px`;
+  const H2 = `font:700 25px/1.2 ${SERIF};color:${C.preto};text-align:center;margin:0 0 12px`;
+  const card = (dentro, pad = '28px 28px 20px') => `<tr><td style="padding:0 0 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:${C.creme};padding:${pad}">${dentro}</td></tr></table></td></tr>`;
+  const sep = `<tr><td align="center" style="padding:0 0 22px;font:13px/1 ${SANS};letter-spacing:6px;color:${C.verm}">• • • •</td></tr>`;
+  const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+  const diaLongo = DIAS[new Date(Date.UTC(A, M - 1, D)).getUTCDay()];
+  const abre = `bom dia. ${materias.slice(0, 3).map((m) => limpa(m.titulo).replace(/[.:].*$/, '')).join('; ')}. tudo o que mexe no seu bolso e nos seus direitos, em ${minutos} minutos.`;
+  const giro = materias.filter((m) => m.por_que_importa && !GENERICO.test(m.por_que_importa));
+  const aspas = materias.find((m) => m.citacao?.texto);
+  const blocoMat = (m) => {
+    const link = `${SITE}/materia/${m.slug}?${utm}`;
+    const foto = m.imagem?.arquivo ? `${SITE}${encodeURI(m.imagem.arquivo)}` : '';
+    const dim = foto ? tamanho(join(RAIZ, 'public', m.imagem.arquivo)) : null;
+    const larg = dim && dim.h > dim.w * 0.9 ? 300 : 544;
+    const nums = (m.numeros || []).filter((n) => n.valor).slice(0, 4);
+    return card(`
+      <div style="${KICK}">${esc(limpa(m.tag || tagCurta(m)))}</div>
+      <a href="${link}" style="text-decoration:none"><div style="${H2}">${esc(limpa(m.titulo))}</div></a>
+      ${m.linha_fina ? `<div style="font:16px/1.5 ${SERIF};color:#4a443d;text-align:center;margin:0 6px 18px">${esc(limpa(m.linha_fina))}</div>` : ''}
+      ${foto ? `<img src="${foto}" width="${larg}" alt="${esc(m.imagem.alt || m.titulo)}" style="display:block;width:100%;max-width:${larg}px;height:auto;border:0;margin:0 auto">
+      <div style="font:11px/1.4 ${SANS};color:${C.cinza};text-align:right;margin:5px 0 16px">${esc(m.imagem.credito || '')}</div>` : ''}
+      ${nums.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:3px solid ${C.preto};margin:0 0 18px"><tr>${nums.map((n, k) => `<td valign="top" width="${Math.floor(100 / nums.length)}%" style="padding:10px 8px 4px ${k ? '10px' : '0'};${k < nums.length - 1 ? `border-right:1px solid ${C.linha};` : ''}"><div style="font:700 19px/1.2 ${SERIF};color:${C.preto}">${esc(n.valor)}</div><div style="font:12px/1.35 ${SANS};color:${C.cinza};margin-top:3px">${esc(n.legenda || '')}</div></td>`).join('')}</tr></table>` : ''}
+      ${corpoEmail(m.corpo)}
+      ${(m.fontes || []).length ? `<div style="font:12px/1.4 ${SANS};color:${C.cinza};margin:4px 0 0">Fontes: ${esc(m.fontes.map((f) => String(f).split(':')[0].trim()).join(', '))}</div>` : ''}
+      <div style="text-align:right;margin-top:8px"><a href="${link}" style="font:700 12px/1 ${SANS};color:${C.verm}">Ler no site</a></div>`) + sep;
+  };
+  return `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(titulo)}</title></head>
+<body style="margin:0;padding:0;background:#fff">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
+  <tr><td style="text-align:center;padding:0 0 14px;border-bottom:1px solid ${C.preto}">
+    <a href="${SITE}/?${utm}" style="text-decoration:none;color:${C.preto}"><div style="font:700 38px/1 ${SERIF};letter-spacing:1px;color:${C.preto}">THE SUMMIT</div></a>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${C.linha};margin-top:12px"><tr>
+      <td style="padding-top:7px;font:700 12px/1.3 ${SANS};color:${C.preto}">Nº ${esc(ed.numero)} · ${D}/${M}/${A}</td>
+      <td align="right" style="padding-top:7px;font:12px/1.3 ${SANS};color:${C.cinza}">${diaLongo}, ${dataLonga} · ${minutos} min de leitura</td>
+    </tr></table>
+  </td></tr>
+  <tr><td style="height:22px"></td></tr>
+  ${card(`<div style="font:700 27px/1.15 ${SERIF};color:${C.preto};text-align:center;margin:0 0 10px">bom dia</div>
+    <div style="font:16px/1.6 ${SERIF};color:#4a443d;text-align:center">${esc(abre)}</div>
+    <div style="font:700 12px/1 ${SANS};color:${C.verm};text-align:center;margin-top:12px">Redação The Summit</div>`)}
+  <tr><td style="padding:0 0 24px">
+    <div style="font:700 13px/1 ${SANS};color:${C.preto};border-top:3px solid ${C.preto};padding-top:8px;margin-bottom:4px">Na edição de hoje</div>
+    ${materias.map((m, i) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${C.linha}"><tr><td width="28" valign="top" style="padding:9px 0;font:700 18px/1.2 ${SERIF};color:${C.verm}">${i + 1}</td><td style="padding:9px 0;font:700 15px/1.4 ${SERIF};color:${C.preto}">${esc(limpa(m.titulo))}</td></tr></table>`).join('')}
+  </td></tr>
+  ${giro.length ? card(`<div style="${KICK}">Giro rápido</div><div style="${H2}">O que você precisa saber</div>
+    <ul style="margin:0;padding-left:20px;font:16px/1.6 ${SERIF};color:${C.preto}">${giro.map((m) => `<li style="margin:0 0 8px"><b>${esc(limpa(String(m.tag || '').split('·').pop()) || tagCurta(m))}:</b> ${esc(ponto(limpa(m.por_que_importa)))}</li>`).join('')}</ul>`) + sep : ''}
+  ${materias.map(blocoMat).join('')}
+  ${aspas ? `<tr><td align="center" style="padding:0 24px 22px">
+    <div style="${KICK}">Aspas do dia</div>
+    <div style="font:700 54px/.8 ${SERIF};color:${C.verm};margin-top:8px">“</div>
+    <div style="font:italic 20px/1.45 ${SERIF};color:${C.preto};margin:4px 10px 10px">${esc(limpa(aspas.citacao.texto))}</div>
+    <div style="font:700 13px/1.3 ${SANS};color:${C.cinza}">${esc(aspas.citacao.autor || '')}</div>
+  </td></tr>` + sep : ''}
+  ${cot.length ? card(`<div style="${KICK}">Mercado</div><div style="${H2}">Resumo do mercado</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:3px solid ${C.preto}"><tr>
+      ${cot.map((c, k) => `<td valign="top" width="25%" style="padding:10px 6px 4px ${k ? '10px' : '0'};${k < cot.length - 1 ? `border-right:1px solid ${C.linha};` : ''}"><div style="font:12px/1.3 ${SANS};color:${C.cinza}">${esc(c.nome)}</div><div style="font:700 18px/1.35 ${SERIF};color:${C.preto}">${esc(c.valor)} ${c.seta ? `<span style="color:${c.cor};font-size:12px">${c.seta}</span>` : ''}</div></td>`).join('')}
+    </tr></table>
+    <div style="font:11px/1.4 ${SANS};color:${C.cinza};margin-top:8px">Fonte: Banco Central do Brasil. <a href="${SITE}/cotacoes?${utm}" style="color:${C.cinza}">Ver todos os indicadores</a></div>`) : ''}
+  ${card(`<div style="${KICK}">Sua voz</div><div style="${H2}">O leitor também escreve aqui</div>
+    <div style="font:16px/1.6 ${SERIF};color:${C.preto};text-align:center">A edição de hoje foi imparcial? O que achou? Responda este e-mail: a gente lê todas as respostas, e o melhor comentário sai na próxima edição.</div>
+    <div style="text-align:center;margin-top:16px"><a href="${edicaoUrl}" style="display:inline-block;border:1px solid ${C.preto};padding:11px 18px;font:700 13px/1 ${SANS};color:${C.preto};text-decoration:none">Ver a revista em PDF no site</a></div>`)}
+  <tr><td style="background:${C.preto};padding:28px">
+    <div style="font:700 28px/1.1 ${SERIF};color:${C.creme}">até amanhã</div>
+    <div style="font:15px/1.55 ${SERIF};color:#cfc6b6;margin-top:6px">A próxima edição chega às 6h, no site, no Instagram e no seu e-mail. Gostou? Encaminhe para alguém que precisa ficar por dentro.</div>
+    <div style="border-top:1px solid #3a342d;margin-top:18px;padding-top:12px;font:12px/1.6 ${SANS};color:#cfc6b6">
+      <b style="font:700 16px ${SERIF};color:${C.creme}">THE SUMMIT</b> · <a href="${SITE}/?${utm}" style="color:${C.ouro};text-decoration:none">thesummitbrasil.com.br</a> · política, economia, religião e direito<br>
+      Você recebe este e-mail porque se inscreveu na newsletter do The Summit. <a href="${descadastro}" style="color:#cfc6b6">Não quero mais receber</a> · Instituto Direito de Todos
+    </div>
+  </td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+}
+
 // ---------- Brevo ----------
 async function brevo(caminho, corpo, metodo = 'POST') {
   const r = await fetch(`https://api.brevo.com/v3${caminho}`, {
@@ -200,14 +309,15 @@ async function brevo(caminho, corpo, metodo = 'POST') {
 // ---------- principal ----------
 const edicaoUrl = `${SITE}/edicao?utm_source=newsletter&utm_medium=email&utm_campaign=${data}`;
 const cot = await cotacoes();
-const assunto = `☕ ${limpa(materias[0].titulo).slice(0, 90)} | The Summit Nº ${ed.numero}`;
+const assunto = `${limpa(materias[0].titulo).slice(0, 90)} | The Summit Nº ${ed.numero}`;
 const nomeCampanha = `The Summit Nº ${ed.numero} (${data})`;
 
 const enviar = tem('--enviar'), teste = tem('--teste');
-const html = montarHtml({ cot, edicaoUrl, emPrevia: !enviar && !teste });
+const MOLDE = arg('--molde') || process.env.NEWSLETTER_MOLDE || 'edital';
+const html = (MOLDE === 'edital' ? montarHtmlEdital : montarHtml)({ cot, edicaoUrl, emPrevia: !enviar && !teste });
 const pasta = join(RAIZ, 'bot', 'newsletter', 'previas');
 mkdirSync(pasta, { recursive: true });
-const arq = join(pasta, `newsletter-${data}.html`);
+const arq = join(pasta, `newsletter-${data}${MOLDE === 'edital' ? '-edital' : ''}.html`);
 writeFileSync(arq, html);
 console.log(`Prévia: ${arq}\nAssunto: ${assunto}\n${materias.length} matérias, ${cot.length} cotações`);
 
