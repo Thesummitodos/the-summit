@@ -1,0 +1,185 @@
+=== EDIÇÃO ===
+numero: 22
+data: 13/12/2026
+dia_coberto: sábado, 12 de dezembro
+capa_destaque: 16/12
+capa_manchete: A escala 5x2 começa na quarta, e o Supremo decide antes se ela pode esperar
+capa_foto: Supremo Tribunal Federal | Imagem: a definir
+abertura_titulo: semana de prazos
+abertura: bom dia. a escala 5x2 começa na quarta, mas o supremo julga antes se ela pode esperar. a oab foi ao stf contra as novas regras do inss na justiça. e a reforma tributária pode deixar serviços e delivery mais caros em 2027.
+chamadas:
+- Direitos | Escala 5x2: STF julga adiamento a partir de segunda
+- Direitos | OAB vai ao STF contra novas regras do INSS na Justiça
+- Bolso | Serviços e delivery podem ficar mais caros em 2027
+- Bolso | Corte de 20% em benefícios fiscais pode render R$ 48 bi
+---
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Trabalho
+titulo: Escala 5x2 começa na quarta, mas o Supremo decide antes se ela pode esperar
+linha_fina: A AGU defende manter a data de 16 de dezembro. A PGR quer um prazo maior. O julgamento volta na segunda (14), no plenário virtual
+autor: Redação The Summit
+busca_foto: Supremo Tribunal Federal | Advocacia-Geral da União
+numeros:
+- 16/12 | Quando as novas regras começam
+- 42 horas | Novo teto semanal de trabalho
+- 2 | Folgas remuneradas por semana
+- 2 meses | Prazo de transição dado pelo Congresso
+citacao: Não tem necessidade nenhuma de atrasar. Sabe, se tiver algum problema, se resolve numa mesa de conversação. | Luiz Inácio Lula da Silva, presidente
+em_uma_linha: Se o STF não adiar, a partir de quarta vale o teto de 42 horas e a segunda folga semanal.
+chamada_insta: A escala 5x2 começa na quarta. O Supremo decide antes se ela pode esperar
+resumo: A escala 5x2 começa a valer na quarta-feira (16). Com ela, entram o teto de 42 horas semanais e uma segunda folga remunerada por semana. Mas há ações no Supremo pedindo para adiar a data, e o julgamento volta nesta segunda (14), no plenário virtual. // A Procuradoria-Geral da República apoiou o adiamento, dizendo que o prazo de dois meses é curto. A Advocacia-Geral da União defendeu o contrário: manter a data e as portarias do Ministério do Trabalho. Se nada mudar até quarta, a nova jornada passa a valer para você.
+fontes:
+- G1: manifestação da AGU, posição da PGR e fala de Lula
+- Valor: data de 16 de dezembro e pontos da ação da Confenen
+---
+A escala de trabalho 5x2 tem data para começar: quarta-feira, 16 de dezembro. É quando entram em vigor o teto de 42 horas semanais e o segundo repouso semanal remunerado, previstos na emenda constitucional aprovada pelo Congresso. Antes disso, porém, o Supremo Tribunal Federal (STF) vai decidir se a data fica.
+
+## Quem quer adiar e quem não quer
+
+Há ações no STF pedindo mais tempo para as empresas se adaptarem. Uma delas é da Confederação Nacional dos Estabelecimentos de Ensino (Confenen), que questiona a emenda, o decreto do presidente e uma portaria do Ministério do Trabalho. Na sexta (11), a Procuradoria-Geral da República (PGR) se manifestou a favor do adiamento: para ela, os dois meses de transição são insuficientes e é preciso uma nova data comum para o teto de 42 horas, a segunda folga e o fim das cláusulas de acordos coletivos que contrariam as novas regras.
+
+No sábado (12), a Advocacia-Geral da União (AGU) defendeu o oposto: manter a data e os atos já publicados. Segundo a AGU, o decreto e a portaria só regulamentam a emenda, sem criar direitos novos.
+
+## O que isso muda pra você
+
+Se você trabalha com carteira assinada, a jornada máxima cai para 42 horas por semana e passam a ser duas folgas remuneradas. Acordos coletivos que vão contra esses limites perdem efeito.
+
+:::quadro Os próximos dias
+- **Segunda (14):** o STF retoma o julgamento no plenário virtual.
+- **Quarta (16):** começa a escala 5x2, se não houver adiamento.
+:::
+
+## O outro lado
+
+Lula criticou os pedidos numa transmissão ao vivo e disse que o Ministério do Trabalho já publicou as portarias.
+
+## O que muda agora
+
+Fique de olho no resultado do julgamento, que começa na segunda.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · INSS
+titulo: Aposentadoria e BPC na Justiça ficam mais difíceis, e a OAB foi ao Supremo
+linha_fina: A emenda do ajuste fiscal obriga a passar primeiro pelo INSS, acaba com o pagamento retroativo e prende a perícia da Justiça aos critérios do instituto
+autor: Redação The Summit
+busca_foto: Instituto Nacional do Seguro Social | Ordem dos Advogados do Brasil
+numeros:
+- 22,6% | BPCs concedidos pela Justiça em 2026
+- 246,9 mil | Benefícios dados por decisão judicial até novembro
+- 60 dias | Processo parado se surgir documento novo
+- R$ 133,7 bi | Gasto previsto com o BPC em 2026
+citacao: A emenda transfere ao credor o risco da demora administrativa e dá ao devedor um meio de induzir a renúncia a parte do crédito. | Ação da OAB no STF
+em_uma_linha: Quem precisar da Justiça para conseguir aposentadoria ou BPC vai esperar mais e receber só a partir do pedido no INSS.
+chamada_insta: Vai pedir aposentadoria ou BPC na Justiça? As regras mudaram, e a OAB foi ao Supremo
+resumo: A emenda do ajuste fiscal, promulgada na sexta (11), muda o caminho de quem busca aposentadoria ou BPC na Justiça. Agora é preciso passar antes pelo INSS, o benefício conta só a partir do pedido feito ao instituto, sem retroativo, e a perícia judicial tem de seguir os critérios do INSS. // No sábado (12), a OAB pediu ao STF que derrube esses trechos e as novas regras dos precatórios. Em 2026, 22,6% dos novos BPCs saíram por decisão judicial. Se você depende disso, o processo pode ficar mais lento.
+fontes:
+- G1: regras da emenda, dados do BPC e ação da OAB
+- Folha: argumentos da OAB sobre precatórios e Justiça previdenciária
+---
+A emenda constitucional do ajuste fiscal, promulgada pelo Congresso na sexta-feira (11), mudou as regras para quem precisa da Justiça para conseguir um benefício do INSS, como aposentadoria ou o Benefício de Prestação Continuada (BPC). No sábado (12), o Conselho Federal da Ordem dos Advogados do Brasil (OAB) entrou com uma ação no Supremo Tribunal Federal (STF) contra esses trechos.
+
+## O que muda na Justiça
+
+Pela emenda, o benefício passa a contar a partir da data do pedido ao INSS, sem pagamento retroativo, e o segurado só pode ir à Justiça depois do processo administrativo. As perícias da Justiça terão de usar os mesmos critérios do INSS, e o juiz que discordar do laudo do instituto precisará apresentar razões técnicas ou científicas. Se aparecer um documento novo no processo, a ação fica parada por até 60 dias para o INSS reanalisar.
+
+## Por que o governo quer isso
+
+Em 2025, 35,5% dos BPCs foram concedidos pela Justiça. Até novembro de 2026, foram 22,6%, ou 246,9 mil de 1,09 milhão. O BPC, de um salário mínimo, vai a idosos de 65 anos ou mais e a pessoas com deficiência em situação de vulnerabilidade. O gasto previsto para 2026 é de R$ 133,7 bilhões.
+
+## O outro lado
+
+A OAB diz que as regras atrasam decisões e dificultam o acesso a benefícios essenciais. Também contesta as novas regras dos precatórios de alto valor, que passam por uma câmara de conciliação. Alexandre Triches, do Instituto Brasileiro de Direito Previdenciário, alerta que a medida pode aumentar a demora na Justiça.
+
+## O que muda agora
+
+A OAB pediu uma liminar antes do recesso do Judiciário. Até lá, as regras novas valem.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Preços
+titulo: Serviços e delivery podem ficar mais caros em 2027
+linha_fina: A reforma tributária pesa mais sobre os serviços no começo, e a nova taxa das big techs pode encarecer pedidos por aplicativo
+autor: Redação The Summit
+busca_foto: Itaú Unibanco | iFood
+numeros:
+- 10,5% | Alíquota da CBS aprovada na CAE para 2027
+- 5% | Cide-Digital sobre as receitas das big techs
+- 9% | Alta possível de serviços digitais em 2027
+- 180 mi | Pedidos de delivery a menos por ano, segundo o iFood
+citacao: Lá na frente, ela é desinflacionária, é positiva para o crescimento. No curto prazo, acaba dando uma puxada para cima. | Pedro Renault, economista do Itaú Unibanco
+em_uma_linha: No começo da reforma, quem paga por serviço tende a sentir o preço subir antes de qualquer alívio.
+chamada_insta: Corte de cabelo, delivery e corrida de app podem ficar mais caros em 2027. Entenda por quê
+resumo: A partir de 2027 começa a cobrança da CBS, o novo imposto federal sobre consumo. Para o economista Pedro Renault, do Itaú, isso pode pressionar a inflação no início, porque parte da carga sai da indústria e vai para os serviços. E aumentos tendem a chegar aos preços mais rápido que reduções. // Além disso, o Congresso aprovou a Cide-Digital, de 5% sobre receitas das big techs. O iFood estima 180 milhões de pedidos a menos por ano. Assinaturas de IA e nuvem ficam de fora da cobrança direta.
+fontes:
+- G1: entrevista com Pedro Renault (Itaú) e calendário da reforma
+- Folha: Cide-Digital, exceções e estimativas do setor
+- Valor: taxação das big techs
+---
+O imposto novo sobre consumo começa a ser cobrado em 2027, e o começo pode doer mais em quem paga por serviços. A avaliação é de Pedro Renault, superintendente de pesquisa econômica do Itaú Unibanco, em entrevista ao G1.
+
+## Por que os serviços sentem mais
+
+A reforma troca PIS, Cofins, IPI, ICMS e ISS por um imposto sobre valor agregado, em que o tributo pago numa etapa é descontado na seguinte. Isso alivia setores com cadeias longas, como a indústria. Os serviços, com menos etapas, aproveitam menos esses créditos e podem ter mais carga. Renault lembra que quem tem aumento tende a repassar ao preço mais rápido do que quem tem redução, que pode guardar parte na margem. A Comissão de Assuntos Econômicos do Senado aprovou na quarta (9) a CBS a 10,5% em 2027.
+
+## A taxa das big techs
+
+O Congresso aprovou na quinta (10) a Cide-Digital: 5% sobre as receitas de grandes empresas de tecnologia com publicidade, intermediação de vendas e uso de dados. Se for sancionada este ano, começa em abril de 2027. Ficam de fora da cobrança direta assinaturas de IA, nuvem e programas, além de streaming. O Instituto Food Service estima um custo extra de 0,5% a 1,25% por pedido de delivery. Estudo da LCA Consultoria fala em alta de quase 9% em serviços digitais em 2027, se tudo for repassado.
+
+## O outro lado
+
+Para Renault, depois da transição, que vai até 2032, a reforma reduz custos e ajuda o crescimento.
+
+## O que muda agora
+
+A Cide-Digital depende da sanção de Lula. A CBS começa em janeiro de 2027.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Impostos
+titulo: Corte de 20% em benefícios fiscais pode render R$ 48 bilhões
+linha_fina: A medida passou quase sem barulho na PEC do ajuste e pode ser aplicada pelo governo sem voltar ao Congresso
+autor: Redação The Summit
+busca_foto: Ministry of Finance (Brazil) | National Congress of Brazil
+numeros:
+- 20% | Corte nos benefícios tributários
+- R$ 48 bi | Receita extra estimada pela XP
+- R$ 92 bi | Efeito do pacote em 2027, após o Congresso
+- R$ 100,4 bi | O que o governo previa no início
+citacao: A redução de 20% dos benefícios tributários pode se transformar na iniciativa de maior potência fiscal do pacote. | Folha de S.Paulo
+em_uma_linha: Desconto de imposto que algumas empresas e setores têm pode encolher, e o governo decide o ritmo.
+chamada_insta: A medida mais forte do ajuste fiscal quase ninguém viu: o corte de 20% nos descontos de imposto
+resumo: A PEC do ajuste fiscal, promulgada na sexta (11), permite ao governo cortar 20% dos benefícios tributários, os descontos de imposto dados a setores e empresas, sem passar de novo pelo Congresso. Pelos cálculos da XP Investimentos, isso pode render R$ 48 bilhões a mais em receitas. // O Congresso tirou do corte a Zona Franca de Manaus, o Simples Nacional e a cesta básica. O pacote inteiro, que o governo calculava em R$ 100,4 bilhões em 2027, caiu para R$ 92 bilhões com as mudanças dos parlamentares.
+fontes:
+- Folha: corte de 20%, exceções e cálculo da XP
+- G1: impacto do pacote antes e depois do Congresso
+---
+Entre as medidas da PEC do ajuste fiscal, a que teve menos destaque pode ser a mais forte. O texto promulgado pelo Congresso na sexta-feira (11) permite ao governo reduzir em 20% os benefícios tributários, também chamados de gastos tributários: os descontos e isenções de imposto que setores e empresas recebem.
+
+## Sem voltar ao Congresso
+
+Pelo texto aprovado, o corte pode ser feito por ato do Poder Executivo. O efeito vai depender da velocidade com que a equipe econômica aplicar a medida. Segundo a Folha, ela passou com pouco destaque porque o governo não divulgou quanto ela poderia arrecadar.
+
+## O que ficou de fora
+
+O Congresso reduziu o alcance da proposta. Saíram os benefícios previstos na Constituição, como a Zona Franca de Manaus, o Simples Nacional, os fundos constitucionais e a desoneração da cesta básica. Mesmo assim, a área fiscal da XP Investimentos calcula um acréscimo de R$ 48 bilhões em receitas.
+
+## O tamanho do pacote
+
+O governo estimava o efeito da PEC e do projeto de lei do ajuste em R$ 100,4 bilhões em 2027: R$ 78,4 bilhões em corte de despesas e R$ 22 bilhões em aumento de impostos. Com as mudanças feitas por deputados e senadores, o ministro do Planejamento, Bruno Moretti, calcula R$ 92 bilhões.
+
+## O que isso muda pra você
+
+O Simples e a cesta básica estão protegidos. Já setores que hoje pagam menos imposto podem perder parte do desconto, e parte desse custo pode chegar aos preços.
+
+## O que muda agora
+
+Falta o governo dizer quais benefícios corta e em que ritmo.
+
+=== AGENDA ===
+---
+- **STF, segunda (14):** plenário virtual retoma o julgamento do pedido de adiamento da escala 5x2.
+- **Escala 5x2, quarta (16):** começam o teto de 42 horas semanais e a segunda folga remunerada, se não houver adiamento.
+- **Câmara, segunda (14), 9h:** sessão solene pelos 30 anos do Simples e 20 anos do Simples Nacional.
