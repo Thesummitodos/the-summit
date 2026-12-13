@@ -1,0 +1,1589 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos extras do assunto, separados por `|` (ex.: `NVIDIA Headquarters | Nvidia GPU`). Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 22
+data: 13/12/2026
+dia_coberto: sábado, 12 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX | indisponível | | HTTP 503 |
+| Dólar comercial | R$ 5,7448 | -0,57% | Yahoo Finanças (teste), 14h39 |
+| Ibovespa | 165.174 pontos | -0,24% | Yahoo Finanças (teste), 18h21 |
+| Selic | indisponível | | HTTP 503 |
+| IPCA 12 meses | indisponível | | HTTP 503 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Michelle responde a cobrança de Flávio sobre não apoiar Rogério Marinho: 'Minha aliança é com meu marido'
+Deram: Estadão, Folha, Valor, CNN Brasil (4 veículos)
+Resumo: A ex-primeira-dama Michelle Bolsonaro ( PL -DF) rebateu nas redes sociais fala do seu enteado, o senador Flávio Bolsonaro (PL-RJ), em que ele cobra a madrasta por não apoiar a candidatura de Rogério Marinho (PL-RN) à presidência do Senado Federal.
+Links: Estadão: https://www.estadao.com.br/politica/michelle-rebate-flavio-bolsonaro-continuo-cuidando-e-amando-o-meu-marido/ | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/blogs/brasilia-hoje/2026/12/michelle-responde-a-cobranca-de-flavio-sobre-nao-apoiar-rogerio-marinho-minha-alianca-e-com-meu-marido.shtml | Valor: https://valor.globo.com/politica/noticia/2026/12/12/michelle-responde-a-cobrana-de-flvio-sobre-no-apoiar-rogrio-marinho-minha-aliana-com-meu-marido.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/michelle-rebate-criticas-de-flavio-e-diz-que-alianca-e-com-jair-bolsonaro/
+
+--- Texto da reportagem (Estadão) ---
+Flávio Bolsonaro vai a culto evangélico em 1ª aparição pública após fuga para os EUA
+
+Ele esteve com a mulher, o irmão e a cunhada no domingo, 1º, no Celeiro Flórida Casa de Oração. Crédito: Estadão
+
+Em mais um capítulo dos embates públicos entre a ex-primeira-dama Michelle Bolsonaro (PL) e o senador Flávio Bolsonaro (PL-RJ), a senadora eleita pelo Distrito Federal usou as redes sociais para reafirmar a sua lealdade ao ex-presidente Jair Bolsonaro.
+
+“Continuo cuidando e amando o meu marido. Minha aliança é com ele”, escreveu a ex-primeira-dama em uma publicação no Instagram que reproduzia declarações de Flávio.
+
+Em entrevista na sexta-feira, Flávio questionou o fato de Michelle não manifestar apoio à candidatura de Rogério Marinho (PL-RN) à presidência do Senado. “Se o candidato do presidente Bolsonaro, do Jair, é o Rogério Marinho e ela não está seguindo, acho que ela não é tão jairzista assim. Se ela não é nem bolsonarista e não está seguindo orientação do Jair, é uma incoerência muito grande”, afirmou Flávio.
+
+Ainda segundo Flávio, a madrasta não entende como funciona o mundo político - Michelle foi eleita para o seu primeiro mandato. “A tendência é que ela vá compreendendo melhor como funciona a política, que você não faz política sozinho. A política se faz em grupo. Óbvio que ela tem os méritos dela, mas, se conseguiu uma eleição para o Senado, foi por causa do sobrenome Bolsonaro e do partido. Se ela teve os méritos de fazer um bom trabalho, foi porque a família Bolsonaro deu estrutura”, disse Flávio.
+
+Flávio fugiu para os Estados Unidos dois dias após perder a disputa presidencial para o presidente Lula (PT) e ser alvo de uma determinação do Supremo Tribunal Federal (STF) para entregar os passaportes no âmbito de uma investigação por suposta lavagem de dinheiro. Ele está baseado na Flórida desde então.
+
+Como o Estadão mostrou, Marinho ainda tenta convencer Michelle a migrar para o seu lado . A interlocução com o ex-presidente Jair Bolsonaro, que cumpre pena de 27 anos de prisão em regime domiciliar por tentativa de golpe de Estado, é considerada essencial para a viabilidade da candidatura.
+
+Os bolsonaristas colocam suas fichas no discurso de fortalecer os freios e contrapesos da República para não permitir que Lula, na chefia do Executivo, tenha o Judiciário e o Legislativo ao seu lado. A ideia é evitar que Davi Alcolumbre (União-AP), atual presidente do Senado e que tem apoio do Palácio do Planalto, consiga a reeleição.
+
+Alessandro Vieira vê ‘acordão' entre Poderes para evitar punições de ministros do STF no caso Master
+
+Aliados de Flávio se irritam com atitudes e alertam para grupo de Nikolas ocupando vácuo de poder
+
+Tereza Cristina: É preciso deixar a ‘poeira assentar’ para reorganizar oposição para 2030
+
+Michelle rebate Flávio Bolsonaro: ‘Continuo cuidando e amando o meu marido’
+
+--- Texto da reportagem (Folha) ---
+Jornalista formada pelo Centro Universitário de Brasília e pós-graduanda em Política e Sociedade pela UERJ. Com passagens por Poder360, CNN, JOTA e O Tempo. \r\n", "image": "", "sameAs": ["https://www1.folha.uol.com.br/autores/anna-julia-lopes.shtml","https://www.linkedin.com/in/annajulialopes/"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884415708744384", "articlePublishTime": "2026-12-12T21:37:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Anna Júlia Lopes", "categories": "Brasília Hoje", "hierarchy": "/blogs/brasilia-hoje/", "section": "Brasília Hoje", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Bastidores, vídeos e análises de economia e política. De segunda a sexta-feira.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A ex-primeira-dama Michelle Bolsonaro ( PL -DF) rebateu nas redes sociais fala do seu enteado, o senador Flávio Bolsonaro (PL-RJ), em que ele cobra a madrasta por não apoiar a candidatura de Rogério Marinho (PL-RN) à presidência do Senado Federal.
+
+"Se a Michelle não apoia Rogério Marinho, ela não é tão jairzista como diz", afirma Flávio em vídeo. Na publicação, que não é vinculada a nenhum perfil oficial do senador, ela respondeu: "Continuo cuidando e amando o meu marido. Minha aliança é com ele".
+
+Michelle foi eleita senadora pelo Distrito Federal nas eleições de outubro. Contudo, desde a pré-campanha, ela teve atritos com Flávio, que atingiram o seu ápice quando a ex-primeira-dama divulgou, em seu perfil no Instagram, um vídeo em que afirmava ter sido maltratada e desrespeitada pelo enteado .
+
+A peça foi publicada depois que os dois tiveram divergências sobre a decisão interna do PL de apoiar a candidatura de Ciro Gomes (PSDB-CE) para o governo do Ceará. Michelle foi contra por conta de críticas passadas de Ciro feitas ao seu marido, o ex-presidente Jair Bolsonaro .
+
+À época, na campanha, Flávio enfrentava resistência por parte do eleitorado feminino, enquanto Michelle é vista pelo partido como um trunfo justamente entre esse público.
+
+Cerca de um mês depois da divulgação do vídeo da ex-primeira-dama, o senador fez um pedido de desculpas público à madrasta, que aceitou. Depois disso, ela passou a apoiar oficialmente a campanha de Flávio à Presidência.
+
+Receba no seu email o que de mais importante acontece na capital federal
+
+Flávio, no entanto, foi derrotado pelo presidente Lula (PT) no segundo turno da disputa. Depois do resultado, o senador foi intimado pela PF (Polícia Federal) a entregar seus passaportes. Antes de cumprir a ordem, o filho mais velho de Bolsonaro fugiu do país rumo aos Estados Unidos.
+
+Com Bolsonaro preso por tentativa de golpe de Estado e Flávio nos Estados Unidos, aliados reconhecem que a influência do clã Bolsonaro diminuiu sobre a direita . Segundo interlocutores, muitos parlamentares apostam em Rogério Marinho como uma das opções para liderar o grupo a partir de 2027.
+
+LINK PRESENTE: Gostou deste texto? Assinante pode liberar sete acessos gratuitos de qualquer link por dia. Basta clicar no F azul abaixo.
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Lula viaja para o G20 e prevê reuniões com China, México e Canadá
+Deram: G1, Agência Brasil, Poder360 (3 veículos)
+Resumo: O presidente Luiz Inácio Lula da Silva embarca neste domingo (13) para Miami, nos Estados Unidos, onde participa da cúpula do G20, marcada para segunda-feira (14) e terça-feira (15). A previsão é que o avião presidencial decole de Brasília nesta manhã, com retorno ao Brasil na madrugada de quarta-feira (16). O G20 reúne as 19 maiores economias do planeta, mais União Europeia e União Africana. A agenda inclui uma reunião trilateral com a presidenta do México, Claudia Sheinbaum, e o primeiro-ministro do Canadá, Mark Carney. Lula também pretende se reunir com o presidente da China, Xi Jinping....
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-viaja-para-o-g20-e-preve-reunioes-com-china-mexico-e-canada | G1: https://g1.globo.com/politica/noticia/2026/12/13/lula-embarca-neste-domingo-para-o-g20-nos-eua-presidente-tera-reunioes-com-xi-jinping-e-sindicalistas-americanos.ghtml | Poder360: https://www.poder360.com.br/poder-governo/lula-embarca-para-o-g20-para-reunioes-com-china-mexico-e-canada/
+
+--- Texto da reportagem (Agência Brasil) ---
+O presidente Luiz Inácio Lula da Silva embarca neste domingo (13) para Miami, nos Estados Unidos, onde participa da cúpula do G20, marcada para segunda-feira (14) e terça-feira (15). A previsão é que o avião presidencial decole de Brasília nesta manhã, com retorno ao Brasil na madrugada de quarta-feira (16).
+
+O G20 reúne as 19 maiores economias do planeta, mais União Europeia e União Africana. A agenda inclui uma reunião trilateral com a presidenta do México, Claudia Sheinbaum, e o primeiro-ministro do Canadá, Mark Carney. Lula também pretende se reunir com o presidente da China, Xi Jinping.
+
+Os encontros foram anunciados por Lula durante uma transmissão ao vivo nas redes sociais, no sábado (12), ao lado do deputado federal André Janones (Rede-MG).
+
+“Tenho uma bilateral com o presidente Xi Jinping da China, e tenho uma trilateral com presidente do Canadá [Mark Carney] e a presidenta do México [Claudia Sheinbaum]”, afirmou.
+
+O presidente não detalhou os assuntos da conversa com o presidente da China. Em relação ao encontro com Sheinbaum e Carney, Lula disse que pretende melhorar as relações comerciais com Canadá e México. Entre os temas previstos para a reunião trilateral estão acordos comerciais, cooperação em defesa, minerais críticos e combate ao narcotráfico.
+
+Lula também anunciou uma reunião com representantes de sindicatos dos Estados Unidos. A previsão é receber entre 15 e 20 dirigentes para discutir as condições de trabalho no país.
+
+“Vou ter uma novidade que o Trump não faz, eu vou fazer. Uma reunião com os trabalhadores americanos. Ou seja, eu vou receber uns 15 a 20 dirigentes sindicais americanos para discutir com eles como é que está a situação dos trabalhadores nos Estados Unidos”, disse, em referência ao presidente Donald Trump.
+
+Durante a cúpula, Lula também fará três discursos, cada um com duração máxima de cinco minutos. O presidente não informou quais temas pretende abordar nas intervenções.
+
+Não há reunião formalmente marcada entre Lula e Trump, mas existe a expectativa de que os dois presidentes se encontrem em Miami . Em novembro, o ministro do Desenvolvimento, Indústria, Comércio e Serviços, Márcio Elias Rosa, avaliou como “muito provável” a realização do encontro.
+
+Na transmissão de sábado, Lula manifestou ainda interesse em conversar com Trump, Xi Jinping e o presidente da Rússia, Vladimir Putin, sobre os conflitos no Irã e na Ucrânia.
+
+“Eu espero poder conversar nos Estados Unidos com os três grandes presidentes dos países grandes sobre a questão da paz”, afirmou. Esses encontros, porém, não foram confirmados na agenda oficial.
+
+A cúpula ocorre em meio a divergências entre Brasil e Estados Unidos sobre propostas de energia e comércio internacional. O governo brasileiro defende referências às fontes alternativas e à transição energética, enquanto os americanos querem ampliar a oferta de energia sem incluir esses compromissos.
+
+Na área comercial, Washington propõe reduzir exigências regulatórias. O Brasil critica a resistência americana em discutir tarifas sobre produtos estrangeiros.
+
+Os impasses podem dificultar a construção de consenso e elevar o risco de a cúpula terminar sem uma declaração final conjunta.
+
+Na sexta-feira (12), o Ministério das Relações Exteriores da China confirmou a ida de Xi Jinping à reunião do G20. Segundo o órgão, o presidente chinês fará um discurso sobre propostas para estimular o crescimento econômico mundial. A participação ocorre em meio às negociações comerciais entre China e Estados Unidos.
+
+--- Texto da reportagem (G1) ---
+O presidente Lula embarca neste domingo (13) para a cúpula do G20 em Miami. Ele se reunirá com Xi Jinping e sindicalistas americanos.
+
+A agenda de Lula inclui três discursos de até 5 minutos. Ele também fará reunião trilateral com Canadá e México.
+
+Presidente disse que pretende receber entre 15 e 20 representantes dos trabalhadores americanos para discutir as condições de trabalho no país.
+
+Brasil e EUA têm tido divergências comerciais e energéticas. A China confirmou que Xi Jinping discursará sobre crescimento econômico mundial.
+
+O presidente Luiz Inácio Lula da Silva (PT) embarcou neste domingo (13) para Miami, nos Estados Unidos , onde participará da cúpula do G20 , marcada para segunda (14) e terça-feira (15).
+
+O presidente afirmou que terá reuniões com o presidente da China, Xi Jinping , e com representantes de sindicatos americanos durante a viagem.
+
+🔎 O G20 reúne as principais economias do mundo e funciona como um fórum de discussão sobre temas como crescimento econômico, comércio internacional e energia. A edição deste ano será realizada sob a presidência dos Estados Unidos.
+
+"Em um cenário internacional marcado por conflitos e medidas unilaterais, será uma oportunidade de, mais uma vez, defender a posição do Brasil em favor da paz, do multilateralismo e do diálogo como caminhos para resolver divergências e construir soluções negociadas. Também será um momento importante para conversar com outros líderes que compartilham dessa visão e fortalecer a cooperação internacional", escreveu Lula em uma rede social.
+
+A agenda foi anunciada pelo próprio Lula no sábado (12), durante uma transmissão ao vivo nas redes sociais ao lado do deputado federal André Janones (Rede-MG), do chamado "Exército do Lula".
+
+O petista também afirmou que terá uma reunião bilateral com Xi Jinping e um encontro trilateral com os líderes do Canadá e do México para discutir as relações entre os três países.
+
+Segundo o presidente, estão previstos três discursos durante a cúpula, cada um com duração máxima de cinco minutos. Lula não detalhou os temas que pretende abordar nas intervenções.
+
+Outra atividade anunciada por Lula é uma reunião com dirigentes sindicais dos Estados Unidos. O presidente disse que pretende receber entre 15 e 20 representantes dos trabalhadores americanos para discutir as condições de trabalho no país.
+
+Ao anunciar o encontro, Lula fez uma referência ao presidente americano, Donald Trump .
+
+"Vou ter uma novidade que o Trump não faz, eu vou fazer. Uma reunião com os trabalhadores americanos. Ou seja, eu vou receber uns 15 a 20 dirigentes sindicais americanos para discutir com eles como é que está a situação dos trabalhadores nos Estados Unidos", afirmou.
+
+Lula passa presidência para Geraldo Alckmin antes de embarcar para Miami, nos EUA — Foto: Ricardo Stuckert/PR
+
+Não há encontro marcado, mas além das reuniões anunciadas por Lula, existe a expectativa por um possível encontro entre o presidente brasileiro e Donald Trump durante o G20.
+
+Em novembro, o ministro do Desenvolvimento, Indústria e Comércio, Márcio Elias Rosa, afirmou considerar "muito provável" que os dois presidentes se encontrem em Miami.
+
+Na ocasião, o ministro explicou que uma reunião prevista durante a cúpula da Associação de Nações do Sudeste Asiático (Asean), nas Filipinas, não havia ocorrido por incompatibilidade de agendas.
+
+Lula, no entanto, não mencionou uma reunião com Trump ao apresentar seus compromissos durante a transmissão deste sábado.
+
+A viagem ocorre em meio a divergências entre Brasil e Estados Unidos sobre propostas que serão discutidas durante a cúpula do G20. O governo brasileiro tem resistido a propostas americanas relacionadas à energia e ao comércio internacional.
+
+Na área energética, os Estados Unidos defendem ampliar a oferta de energia, mas sem incluir referências às fontes alternativas e à transição energética, consideradas prioridades pelo Brasil.
+
+No comércio, o governo Trump propõe reduzir exigências regulatórias que dificultam as trocas internacionais. O Brasil, por sua vez, critica a resistência americana em discutir as tarifas impostas por Washington a produtos estrangeiros.
+
+As divergências dificultam a construção de um consenso e aumentam a possibilidade de a cúpula terminar sem um comunicado final conjunto.
+
+Lula é recebido por Xi Jinping no Grande Palácio do Povo, em Pequim, na China, em 2023. — Foto: Ricardo Stuckert/PR
+
+A presença de Xi Jinping na cúpula foi confirmada pelo Ministério das Relações Exteriores da China na sexta-feira (11).
+
+Segundo o governo chinês, Xi fará um discurso sobre as propostas de Pequim para estimular o crescimento econômico mundial.
+
+A participação ocorre em um momento de negociações comerciais entre China e Estados Unidos. Trump anunciou uma prorrogação da trégua comercial entre os dois países, mas o governo chinês não confirmou a extensão do acordo.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Armas, fogos e caixas de som: os itens proibidos nas praias do Rio, que passam a ter revistas a partir deste domingo
+
+UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos
+
+Carol Dantas curte viagem em Noronha com Davi Lucca e exibe bronzeado em fotos de biquíni
+
+Jangada construída com botijões de gás ajudou tripulantes após naufrágio
+
+Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça
+
+Papa anuncia primeiros novos cardeais de seu pontificado; veja quem são
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Oscar do Turismo: Rio é eleito melhor destino de praia sul-americano
+Deram: G1 Rio, Agência Brasil, InfoMoney (3 veículos)
+Resumo: Conhecida no mundo pela orla de Copacabana, com seu calçado icônico de pedras portuguesas, a cidade do Rio de Janeiro recebeu nesse sábado (12) dois prêmios internacionais de turismo concedidos pelo World Travel Awards. A premiação internacional reconhece destinos e empresas do setor e é conhecida como o "Oscar do Turismo". A cidade venceu nas categorias South America's Leading Beach Destination (principal destino de praia da América do Sul) – pela segunda vez consecutiva – e South America's Leading Sports Tourism Destination (principal destino de turismo esportivo), superando Buenos Aires, na...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/oscar-do-turismo-rio-e-eleito-melhor-destino-de-praia-sul-americano | G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/13/rio-e-eleito-melhor-destino-de-praia-e-turismo-esportivo-da-america-do-sul.ghtml | InfoMoney: https://www.infomoney.com.br/brasil/oscar-do-turismo-rio-e-eleito-melhor-destino-de-praia-sul-americano/
+
+--- Texto da reportagem (Agência Brasil) ---
+Conhecida no mundo pela orla de Copacabana, com seu calçado icônico de pedras portuguesas, a cidade do Rio de Janeiro recebeu nesse sábado (12) dois prêmios internacionais de turismo concedidos pelo World Travel Awards. A premiação internacional reconhece destinos e empresas do setor e é conhecida como o "Oscar do Turismo".
+
+A cidade venceu nas categorias South America's Leading Beach Destination (principal destino de praia da América do Sul) – pela segunda vez consecutiva – e South America's Leading Sports Tourism Destination (principal destino de turismo esportivo), superando Buenos Aires, na Argentina, Lima, no Peru, entre outros destinos.
+
+No Rio, a premiação ainda reconheceu o Bondinho do Pão de Açúcar como o melhor teleférico do mundo, um prêmio inédito . A atração superou concorrentes do Vietnã, da África do Sul e da Armênia.
+
+Maldivas foi a grande vencedora da edição de 2026 do prêmio, liderando a categoria World's Leading Destination. Já o Chile foi o mais votado como World's Leading Adventura Tourism Destination. A cidade portuguesa de Algarve foi escolhida a World’s Leading Beach Destination.
+
+Os vencedores foram definidos por votação on-line aberta a profissionais do turismo e ao público, embora o voto de especialistas tenha peso diferenciado. As categorias abrangem desde destino turísticos até atrativos e hotéis.
+
+--- Texto da reportagem (G1 Rio) ---
+O Rio de Janeiro foi eleito o melhor destino de praia e de turismo esportivo da América do Sul em 2026. A cidade venceu no World Travel Awards.
+
+Na mesma premiação, a cidade do Rio acumulou 5 conquistas. O Copacabana Palace e o Fasano Rio de Janeiro venceram categorias nacionais específicas do Brasil.
+
+Outros estabelecimentos brasileiros foram premiados na América do Sul, como o Aeroporto de Florianópolis. A LATAM venceu como melhor companhia aérea e melhor marca.
+
+Nas categorias brasileiras, os destaques incluíram o Samoa Beach Resort e a Localiza. A Decolar foi eleita a melhor agência de viagens on-line.
+
+O Rio de Janeiro foi eleito o melhor destino de praia e o melhor destino de turismo esportivo da América do Sul em 2026. A cidade venceu as duas categorias no World Travel Awards , premiação internacional que reconhece destinos, hotéis e empresas do setor de turismo.
+
+A premiação é a mesma que reconheceu o Bondinho do Pão de Açucar como o melhor teleférico do mundo.
+
+Além dos dois títulos conquistados pela cidade, o Rio teve outros três reconhecimentos nas categorias exclusivas do Brasil. O Copacabana Palace foi eleito o melhor hotel do país, enquanto o Fasano Rio de Janeiro recebeu o prêmio de melhor hotel boutique.
+
+Bondinho do Pão de Açúcar é o 1º das Américas a ganhar prêmio de melhor teleférico do mundo
+
+O Copacabana Palace também venceu na categoria de melhor suíte de hotel do Brasil, com a Penthouse Suite.
+
+Ao todo, o Rio acumulou cinco premiações, considerando as categorias sul-americanas e nacionais.
+
+Melhor destino de praia: Rio de Janeiro. Melhor destino de turismo esportivo: Rio de Janeiro.
+
+Melhor hotel: Copacabana Palace. Melhor hotel boutique: Fasano Rio de Janeiro. Melhor suíte de hotel: Penthouse Suite, do Copacabana Palace.
+
+Além do Rio, outros destinos e estabelecimentos brasileiros foram reconhecidos nas categorias sul-americanas.
+
+O Aeroporto Internacional de Florianópolis, em Santa Catarina, foi eleito o melhor aeroporto da América do Sul. Já o W Airport Rooms Recife, em Pernambuco, venceu como melhor hotel de aeroporto.
+
+O W Premium Lounge Curitiba, no Paraná, recebeu o prêmio de melhor sala VIP de aeroporto, enquanto o Grand Hyatt São Paulo foi escolhido como melhor hotel de negócios da América do Sul.
+
+A LATAM Airlines também foi premiada em duas categorias: melhor companhia aérea e melhor marca de companhia aérea da América do Sul.
+
+Nas categorias nacionais, outros vencedores foram o Samoa Beach Resort, eleito melhor resort do Brasil; o Blue Tree Thermas de Lins, escolhido como melhor resort familiar; e o Meliá Jardim Europa, premiado como melhor hotel de negócios.
+
+A lista brasileira também inclui a Localiza, eleita melhor locadora de veículos, e a Decolar, escolhida como melhor agência de viagens on-line.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Armas, fogos e caixas de som: os itens proibidos nas praias do Rio, que passam a ter revistas a partir deste domingo
+
+UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos
+
+Carol Dantas curte viagem em Noronha com Davi Lucca e exibe bronzeado em fotos de biquíni
+
+Jangada construída com botijões de gás ajudou tripulantes após naufrágio
+
+Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça
+
+Papa anuncia primeiros novos cardeais de seu pontificado; veja quem são
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Lula diz que fará divulgações diárias do governo pelo celular e critica imprensa: 'Não quero ser interpretado'
+Deram: Folha, Valor (2 veículos)
+Resumo: O presidente Lula (PT) disse neste sábado (12) que irá fazer divulgações das ações do governo federal diariamente, pelo celular, depois que for empossado para o seu quarto mandato, em janeiro.
+Links: Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/lula-diz-que-fara-divulgacoes-diarias-do-governo-pelo-celular-e-critica-imprensa-nao-quero-ser-interpretado.shtml | Valor: https://valor.globo.com/politica/noticia/2026/12/12/lula-diz-que-far-divulgaes-dirias-do-governo-pelo-celular-e-critica-imprensa.ghtml
+
+--- Texto da reportagem (Folha) ---
+Na Folha desde 2014, é repórter em Brasília, especializado em cobertura do Poder Judiciário e dos órgãos de investigação. Foi correspondente do jornal em Belém e Belo Horizonte e repórter de Política em São Paulo. \r\n", "image": "https://f.i.uol.com.br/fotografia/2022/02/11/16445830196206586beb333_1644583019_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/jose-marques.shtml","https://twitter.com/ze_marques"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/12/17970889526b1d66b841bfc_1797088952_3x2_md.jpg", "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884383343623962", "articlePublishTime": "2026-12-12T13:01:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "José Marques", "categories": "Poder", "hierarchy": "/poder/", "section": "Poder", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O presidente Lula (PT) disse neste sábado (12) que irá fazer divulgações das ações do governo federal diariamente, pelo celular, depois que for empossado para o seu quarto mandato, em janeiro.
+
+Em transmissão ao vivo ao lado do deputado André Janones (Rede-MG), Lula disse que iria iniciar a medida porque não quer ser interpretado por jornalistas. O petista fez críticas à imprensa.
+
+"A partir da posse, todo santo dia vou começar o dia falando com o povo com meu celular, porque eu não quero ser interpretado, eu quero que o povo ouça o que vou falar", disse o presidente.
+
+"A imprensa brasileira trabalha sempre para achar um defeito naquilo que o governo faz, porque ela acha que elogiar o governo é ser chapa-branca."
+
+Ele disse que "mesmo na rede do governo, na EBC, os jornalistas fazem um esforço muito grande para dizer: 'eu não trabalho no governo'". "Eu nunca pedi pra ninguém falar bem do governo, só quero que seja honesto na divulgação e na interpretação", afirmou.
+
+A EBC (Empresa Brasil de Comunicação) é uma estatal vinculada ao Executivo federal, que é responsável pela TV Brasil, Rádio Nacional e a Agência Brasil, entre outros veículos.
+
+Lula estava de óculos escuros em parte da live em decorrência da operação que fez nas pálpebras no último dia 5.
+
+Além de tirar excessos na parte de baixo das duas pálpebras, o presidente retirou cinco manchas no corpo causadas pelo excesso de sol. As intervenções foram realizadas no Hospital Sírio-Libanês, em São Paulo.
+
+Assim como fez em live do último domingo (6), ele tirou os óculos e mostrou os olhos vermelhos , porque disse que preferia ver os olhos do interlocutor.
+
+Em abril deste ano, Lula passou por outro procedimento cirúrgico e removeu um câncer de pele no seu couro cabeludo . Na época, ele complementou o tratamento com 15 sessões de radioterapia.
+
+"Agora estou perfeitamente livre de qualquer coisa de câncer de pele", disse no domingo.
+
+--- Texto da reportagem (Valor) ---
+O presidente Lula (PT) disse neste sábado (12) que irá fazer divulgações das ações do governo federal diariamente, pelo celular, depois que for empossado para o seu quarto mandato, em janeiro.
+
+Em transmissão ao vivo ao lado do deputado André Janones (Rede-MG), Lula disse que iria iniciar a medida porque não quer ser interpretado por jornalistas. O petista fez críticas à imprensa.
+
+"A partir da posse, todo santo dia vou começar o dia falando com o povo com meu celular, porque eu não quero ser interpretado, eu quero que o povo ouça o que vou falar", disse o presidente.
+
+"A imprensa brasileira trabalha sempre para achar um defeito naquilo que o governo faz, porque ela acha que elogiar o governo é ser chapa-branca."
+
+Ele disse que "mesmo na rede do governo, na EBC, os jornalistas fazem um esforço muito grande para dizer: 'eu não trabalho no governo'". "Eu nunca pedi pra ninguém falar bem do governo, só quero que seja honesto na divulgação e na interpretação", afirmou.
+
+A EBC (Empresa Brasil de Comunicação) é uma estatal vinculada ao Executivo federal, que é responsável pela TV Brasil, Rádio Nacional e a Agência Brasil, entre outros veículos.
+
+Lula estava de óculos escuros em parte da live em decorrência da operação que fez nas pálpebras no último dia 5.
+
+Além de tirar excessos na parte de baixo das duas pálpebras, o presidente retirou cinco manchas no corpo causadas pelo excesso de sol. As intervenções foram realizadas no Hospital Sírio-Libanês, em São Paulo.
+
+Assim como fez em live do último domingo (6), ele tirou os óculos e mostrou os olhos vermelhos, porque disse que preferia ver os olhos do interlocutor.
+
+Em abril deste ano, Lula passou por outro procedimento cirúrgico e removeu um câncer de pele no seu couro cabeludo. Na época, ele complementou o tratamento com 15 sessões de radioterapia.
+
+"Agora estou perfeitamente livre de qualquer coisa de câncer de pele", disse no domingo.
+
+Nas redes sociais, presidente da Comissão Europeia, Ursula von der Leyen, diz ter conversado com novo premiê israelense
+
+Consenso para o ano que vem é de continuidade de relativa tranquilidade nos mercados como um todo, mas com episódios pontuais de fortes picos de volatilidade em algumas ações
+
+Ainda de acordo com a Guarda Revolucionária, as forças armadas dos EUA perderam outro drone MQ-9 durante a noite
+
+O domínio dos EUA em IA dá ao país vantagem sobre a China, mas a dependência da economia americana da Nvidia criou um ponto de estrangulamento interno
+
+Ator americano, que sonhava na juventude em ser jogador de futebol americano, foi indicado ao Globo de Ouro
+
+Levantamento realizado pelo escritório Martinelli Advogados aponta e explica pendências setoriais e técnicas
+
+Desastre feriu mais de 1,7 mil e deixou moradores vasculhando os escombros de suas casas destruídas
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: Reforma tributária pode encarecer serviços e pressionar inflação de 2027, diz economista
+Deram: G1, Folha, Valor (3 veículos)
+Resumo: Lula sanciona texto que regulamenta a reforma tributária Ricardo Stuckert / PR A reforma tributária pode pressionar a inflação e os preços de serviços em 2027, apesar de ter potencial para reduzir custos e aumentar a eficiência da economia no longo prazo. A avaliação é de Pedro Renault, economista e superintendente de pesquisa econômica do Itaú Unibanco, que aponta uma transferência de parte da carga tributária da indústria para o setor de serviços como um dos fatores que podem elevar os preços durante o início da transição. 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 A mudança...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/12/reforma-tributaria-pode-encarecer-servicos-e-pressionar-inflacao-de-2027-diz-economista.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/taxacao-das-big-techs-pode-encarecer-delivery-e-nao-alcanca-assinatura-de-servicos-de-ia-e-nuvem.shtml | Valor: https://valor.globo.com/empresas/noticia/2026/12/12/taxao-das-big-techs-pode-encarecer-delivery-e-no-alcana-assinatura-de-servios-de-ia-e-nuvem.ghtml
+
+--- Texto da reportagem (G1) ---
+Lula sanciona texto que regulamenta a reforma tributária — Foto: Ricardo Stuckert / PR
+
+A reforma tributária pode pressionar a inflação e os preços de serviços em 2027 , apesar de ter potencial para reduzir custos e aumentar a eficiência da economia no longo prazo.
+
+A avaliação é de Pedro Renault, economista e superintendente de pesquisa econômica do Itaú Unibanco, que aponta uma transferência de parte da carga tributária da indústria para o setor de serviços como um dos fatores que podem elevar os preços durante o início da transição.
+
+A mudança ocorre em meio ao início da cobrança efetiva dos novos impostos sobre o consumo. A partir de 2027, a Contribuição sobre Bens e Serviços (CBS) , de competência federal, começa a ser cobrada com alíquota cheia, enquanto o Imposto sobre Bens e Serviços (IBS) , que reúne os tributos estaduais e municipais, terá uma alíquota inicial de 0,1%.
+
+➡️ A reforma prevê a substituição gradual de cinco tributos: PIS , Cofins , IPI , ICMS e ISS .
+
+O novo modelo será baseado no Imposto sobre Valor Agregado ( IVA ), sistema em que os tributos pagos em uma etapa da produção podem ser descontados nas etapas seguintes. A transição dos impostos estaduais e municipais será gradual até 2032, e a cobrança integral do IBS começa em 2033.
+
+Segundo o economista do Itaú, embora a reforma tenha como objetivo reorganizar a cobrança de impostos sobre o consumo, seus efeitos não serão iguais para todos os setores.
+
+A tendência é que atividades com cadeias produtivas mais longas, como a indústria , sejam beneficiadas pela possibilidade de aproveitar créditos tributários ao longo das etapas de produção. Já setores com cadeias mais curtas, como os serviços, podem ter aumento de carga.
+
+“Eu tenho um primeiro momento de inflação de serviços, provavelmente, mais pressionada do que na indústria”, afirmou Renault, em entrevista exclusiva ao g1 durante um evento do Itaú Empresas.
+
+A mudança ocorre porque o novo modelo de tributação permite que as empresas descontem os impostos pagos nas etapas anteriores da produção. Com isso, a tendência é reduzir a cobrança acumulada de tributos ao longo das cadeias produtivas.
+
+Na indústria, por exemplo, um produto pode passar por diversas etapas até chegar ao consumidor. Uma matéria-prima é transformada em outro material, que depois passa por novos processos até se tornar um produto final. Em cada uma dessas fases, o sistema atual pode gerar acúmulo de impostos.
+
+Com a possibilidade de aproveitar os créditos tributários, empresas com cadeias produtivas mais longas tendem a ter um alívio na tributação. Nos serviços, em que geralmente há menos etapas de produção e agregação de valor, esse benefício tende a ser menor.
+
+“Quanto mais longa uma cadeia de valor, em tese, menos onerada ela vai ficar com a reforma, porque hoje os impostos se sobrepõem. E, com o IVA, você vai conseguir fazer o crédito certinho da fase anterior para a seguinte”, explicou o economista.
+
+A reorganização da tributação, portanto, pode alterar os preços relativos da economia: enquanto alguns produtos e serviços podem ter redução de custos tributários, outros podem enfrentar aumento.
+
+Renault avalia, porém, que os aumentos de carga tributária podem chegar aos preços mais rapidamente do que as reduções . Isso porque empresas que tiverem custos maiores podem repassar o impacto aos clientes, enquanto aquelas beneficiadas pela mudança podem optar por incorporar parte do ganho às margens de lucro.
+
+“Faz sentido supor que quem tiver aumento de carga vai repassar isso mais rápido, de forma mais plena, do que quem tiver redução, que pode incorporar isso um pouco com margem”, disse.
+
+Outro fator que pode contribuir para uma pressão inflacionária em 2027 é a alíquota da CBS.
+
+A Comissão de Assuntos Econômicos (CAE) do Senado Federal aprovou nesta quarta-feira (9) que a alíquota de referência da Contribuição sobre Bens e Serviços (CBS), que incidirá sobre o consumo do governo federal, seja de 10,5% em 2027.
+
+O valor veio acima do esperado durante a tramitação da reforma, e ainda pode mudar nos próximos anos.
+
+O economista ressalta, contudo, que os efeitos da reforma devem mudar ao longo do tempo. No curto prazo, a reorganização dos impostos pode pressionar a inflação. Já depois da transição, prevista para terminar em 2032, o novo sistema tende a reduzir custos e favorecer a produtividade.
+
+“Lá na frente, ela é desinflacionária, é positiva para o crescimento. No curto prazo, acaba dando uma puxada para cima”, afirmou.
+
+Além das mudanças na tributação, as empresas terão de se adaptar a um novo modelo de recolhimento de impostos: o " split payment" .
+
+💵 O mecanismo prevê que o valor dos tributos seja separado automaticamente no momento em que uma operação é paga. Ou seja, a empresa recebe o valor da venda já descontado dessa quantia.
+
+A ferramenta faz parte do sistema tecnológico criado para viabilizar a cobrança da CBS e do IBS em tempo real e permitir que as empresas aproveitem os créditos tributários gerados nas etapas anteriores da produção.
+
+A expectativa é que o sistema também reduza a sonegação fiscal e acelere a devolução desses créditos às empresas.
+
+A implementação, porém, será gradual. A previsão inicial da Confederação Nacional das Instituições Financeiras (Fin) era que 98% das transações entre empresas, conhecidas como B2B, estivessem cobertas pelo mecanismo a partir de outubro de 2027.
+
+Em agosto, no entanto, a Receita Federal informou ao g1 que o uso obrigatório só deverá ocorrer em 2028 , quando todos os meios de pagamento e as instituições financeiras responsáveis por eles estiverem integrados à plataforma.
+
+Na fase inicial, a adesão será opcional e ocorrerá por etapas, conforme os meios de pagamento forem incorporados ao sistema. Enquanto o split payment não for obrigatório, as empresas continuarão pagando os tributos pelo modelo atual: ao fim do mês, recolhem os valores devidos e recebem os créditos relativos aos impostos pagos anteriormente em até dois meses.
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+São Paulo Compras em marketplaces e pedidos de comida e corridas por aplicativo podem ficar mais caros com a taxação das big techs aprovada pelo Congresso na quinta-feira (10).
+
+A medida faz parte do pacote de ajuste fiscal do governo Lula (PT) e segue para sanção presidencial. Caso a lei seja publicada ainda neste ano, a cobrança começará em abril de 2027.
+
+O projeto cria a Cide-Digital (Contribuição de Intervenção no Domínio Econômico sobre Serviços Digitais), com alíquota de 5% sobre as receitas obtidas pelas grandes empresas de tecnologia com publicidade digital, intermediação de bens, serviços e conteúdos e exploração econômica de dados de usuários.
+
+Serão atingidos grupos econômicos que tenham registrado, no ano anterior, receita bruta global de pelo menos 750 milhões de euros (R$ 4,64 bilhões) e receita de ao menos R$ 100 milhões com serviços digitais ligados ao Brasil.
+
+Uma das exceções previstas no projeto é a venda de produtos e serviços pelas próprias empresas, sem intermediação de terceiros. É o caso de assinaturas de ferramentas de inteligência artificial , como ChatGPT , Claude e Gemini , de armazenamento em nuvem, como iCloud e Dropbox, e de programas de computador, como o Microsoft 365.
+
+Há também exclusões específicas para serviços de telecomunicações, serviços financeiros e de pagamento prestados por instituições autorizadas pelo Banco Central ou pela CVM (Comissão de Valores Mobiliários), atividades de segurança cibernética, nas condições do projeto, e intermediação de acesso a atividades físicas e de bem-estar, como o Wellhub (antigo Gympass) e o TotalPass, do grupo Smartfit.
+
+Serviços de streaming de vídeo e música também têm previsão de exclusão, nas condições estabelecidas pelo projeto. A exceção não se estende ao conteúdo publicado por usuários.
+
+Uma mesma empresa poderá ter receitas sujeitas à contribuição e outras excluídas da cobrança.
+
+No caso da Amazon , por exemplo, a receita obtida com a venda de mercadorias de seu próprio estoque fica fora da tributação direta, ao contrário da remuneração que ela possui com a intermediação de vendas de lojistas parceiros.
+
+A forma de contratação também pode fazer diferença, afirma Luiz Eduardo Costa Lucas, sócio do Martinelli Advogados. A assinatura de um serviço de streaming ou de inteligência artificial adquirida por meio de uma loja de aplicativos pode gerar uma comissão para a loja sujeita à contribuição, ainda que a assinatura em si esteja excluída.
+
+Serviços que escapam da cobrança direta também podem sofrer reajustes decorrentes de efeitos indiretos do tributo, como o aumento dos custos com publicidade digital.
+
+Nas operações de intermediação, a contribuição incidirá sobre a remuneração da plataforma, e não sobre o valor integral pago pelo consumidor.
+
+Luiz Roberto Peroba, sócio do Pinheiro Neto Advogados, afirma que a contribuição pode ou não ser repassada, "dependendo da elasticidade da demanda e decisão individual das empresas".
+
+Peroba destaca que o projeto permite ao governo reduzir a alíquota em até 75%, chegando a 1,25%, para empresas que empreguem intensivamente mão de obra com vínculo empregatício no Brasil.
+
+"Ainda não temos esses detalhes, mas esse ponto pode reduzir de forma expressa o recolhimento dessa contribuição", diz o advogado, em referência à regulamentação do tributo.
+
+Como mostrou a Folha , o Instituto Food Service, que reúne empresas da cadeia de alimentação, estima que o custo adicional da contribuição no setor equivaleria a entre 0,5% e 1,25% do valor de cada pedido de delivery.
+
+O iFood estima que o encarecimento poderá levar a uma redução de 180 milhões de pedidos por ano, com perda de cerca de R$ 9 bilhões no faturamento dos estabelecimentos que vendem pela plataforma.
+
+A criação da Cide ocorre paralelamente à implementação da reforma tributária do consumo, que substituirá PIS, Cofins, ISS e ICMS por CBS e IBS.
+
+Segundo Peroba, essa substituição já pode resultar em uma carga tributária maior para o setor de serviços, mesmo sem a criação da Cide.
+
+A nova contribuição representará um custo adicional para as plataformas. A própria forma de cálculo do tributo pode levar a um reajuste superior à sua alíquota, caso as empresas decidam repassá-lo integralmente aos clientes.
+
+"Como a Cide incide sobre o faturamento, a plataforma precisaria elevar o preço em pouco mais de 5% para manter a mesma receita líquida", afirma Lucas.
+
+Outra diferença está na possibilidade de recuperação dos tributos pagos pelas empresas. A reforma tributária permite, sob determinadas condições, que elas descontem os valores de CBS e IBS pagos na aquisição de bens e serviços dos tributos que devem recolher sobre suas vendas. A Cide não gera esses créditos.
+
+"Quem contrata a plataforma (restaurante, lojista, anunciante) não recupera a Cide embutida no preço. Ela vira custo e pode se propagar pela cadeia", diz Lucas.
+
+Estudo da LCA Consultoria , encomendado pela Câmara Brasileira da Economia Digital (camara-e.net), estima que os efeitos combinados da Cide e da reforma tributária poderão elevar o preço de um serviço digital sujeito à contribuição em quase 9% em 2027.
+
+A alta acumulada chegaria a 21% em 2033, quando estará concluída a transição para o novo sistema de tributação do consumo. A projeção pressupõe o repasse integral do aumento da carga tributária aos clientes.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Proposta prevê assembleia permanente de mil cidadãos sorteados para estabelecer limites ao desenvolvimento do setor
+
+Conceito conhecido como adicionalidade energética busca evitar que megaprojetos encareçam conta de luz dos consumidores
+
+Curtailment, baterias e transição energética são alguns do temas abordados na obra coletiva
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: Corte de 20% de benefícios pode se transformar na medida mais potente da PEC do ajuste fiscal
+Deram: Folha, G1 (2 veículos)
+Resumo: A redução de 20% dos benefícios tributários pode se transformar na iniciativa de maior potência fiscal do pacote de ajuste nas contas públicas do governo . O impacto vai depender da velocidade de aplicação da medida pela equipe econômica do quarto mandato do presidente Lula (PT).
+Links: Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/corte-de-20-de-beneficios-pode-se-transformar-na-medida-mais-potente-da-pec-do-ajuste-fiscal.shtml | G1: https://g1.globo.com/economia/noticia/2026/12/13/ajuste-fiscal-mira-concessoes-de-beneficios-sociais-por-decisao-judicial-entenda.ghtml
+
+--- Texto da reportagem (Folha) ---
+Na Folha desde janeiro de 2024, já trabalhou na cobertura econômica da Agência O Globo, Agência Estado e do jornal O Estado de S. Paulo. Começou a profissão na cobertura de ciência e tecnologia e meio ambiente. Especializou-se em assuntos macroeconômicos. Revelou as investigações sobre as manobras fiscais do governo Dilma Rousseff e o caso das joias dadas pelo governo da Arábia Saudita ao ex-presidente Jair Bolsonaro e à ex-primeira-dama Michelle. \r\n", "image": "https://f.i.uol.com.br/fotografia/2024/01/22/170594055065ae9646b44a1_1705940550_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/adriana-fernandes.shtml","https://twitter.com/AFernandes"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/11/17969587916b1b6a47795eb_1796958791_3x2_md.jpg", "creditText": "Divulgação/XP", "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/11/17970325686b1c8a780ea3b_1797032568_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Pedro Ladeira - 11.dez.2026" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884325060420303", "articlePublishTime": "2026-12-12T20:30:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Adriana Fernandes", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A redução de 20% dos benefícios tributários pode se transformar na iniciativa de maior potência fiscal do pacote de ajuste nas contas públicas do governo . O impacto vai depender da velocidade de aplicação da medida pela equipe econômica do quarto mandato do presidente Lula (PT).
+
+O corte nos benefícios tributários, conhecidos tecnicamente como gastos tributários , foi incluído na PEC (proposta de emenda à Constituição) do ajuste fiscal promulgada pelo Congresso na última sexta-feira (11).
+
+Pelo texto aprovado, a redução do benefício poderá ser feita por ato do Poder Executivo, sem passar pelo Congresso Nacional .
+
+A medida teve destaque modesto durante a tramitação no Legislativo, porque o governo não divulgou o potencial de arrecadação futuro ao anunciar seu pacote de ajuste fiscal.
+
+O Congresso reduziu o alcance da medida apresentada originalmente pelo governo. Foram retirados os benefícios previstos na Constituição, como o da Zona Franca de Manaus , o Simples Nacional, fundos constitucionais e a desoneração de produtos da cesta básica .
+
+Pelos cálculos da área fiscal da XP Investimentos, a medida pode representar um acréscimo de R$ 48 bilhões em receitas, já descontadas as exceções acrescidas ao texto pelos parlamentares.
+
+--- Texto da reportagem (G1) ---
+Na segunda-feira (7), a equipe econômica propôs mudanças para reduzir a concessão judicial de benefícios sociais. A alteração está prevista na emenda do ajuste fiscal.
+
+Em 2026, mais de 1 em cada 5 novos benefícios decorreu de decisões judiciais. A despesa prevista para o programa é de R$ 133,7 bilhões.
+
+Técnicos do governo explicam que a judicialização ocorre por divergências de critérios entre o Executivo e o Judiciário. As diferenças envolvem a avaliação da deficiência e renda.
+
+No sábado (12), o Conselho Federal da OAB acionou o STF contra a emenda. O IBDP também criticou a medida por limitar o acesso à Justiça.
+
+Mais de um em cada cinco novos Benefícios de Prestação Continuada (BPC) concedidos em 2026 resultou de decisão judicial.
+
+Em 2025, as concessões do benefício por determinação da Justiça representaram 35,5% do total. Nos 11 primeiros meses deste ano, o percentual caiu para 22,6%, segundo dados do Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS).
+
+Apesar da redução, o governo ainda considera elevado o volume de benefícios concedidos pela via judicial.
+
+Na última segunda-feira (7), a equipe econômica propôs mudanças para reduzir a judicialização da concessão de benefícios sociais e previdenciários. E, depois de passar pela análise do Congresso Nacional, as alterações estão agora previstas na Emenda Constitucional do ajuste fiscal.
+
+Representante do Instituto Brasileiro de Direito Previdenciário (IBDP) e o Conselho Federal da Ordem dos Advogados do Brasil fizeram críticas ao texto (detalhes abaixo) .
+
+⏩ O BPC, no valor de um salário mínimo por mês, é pago a pessoas com 65 anos ou mais ou com algum tipo de deficiência. Além disso, o benefício é destinado a quem vive em situação de vulnerabilidade social e não tem meios de prover a própria manutenção, nem sua família ( veja aqui ) .
+
+⏩ Em 2025, os pagamentos do BPC totalizaram R$ 120,6 bilhões. Em 2026, a previsão de despesas com o benefício é de R$ 133,7 bilhões, um crescimento de 10,8%. Até novembro, foram concedidos 1,09 milhão de novos benefícios, dos quais 246,9 mil por decisão judicial.
+
+a concessão de benefícios assistenciais e previdenciários começará a partir da data do "requerimento administrativo". Isso significa que não haverá concessão retroativa do benefício e o segurado só poderá procurar a Justiça após passar pelo processo administrativo do INSS; as avaliações periciais, médicas ou biopsicossociais feitas pela Justiça terão que adotar os mesmos critérios de análise do INSS; quando a decisão judicial refutar as conclusões do laudo do INSS, ela precisará estar fundamentada com "razões técnicas ou científicas que justifiquem a divergência"; se, durante o processo na Justiça, um documento novo, que não constava da análise do INSS, for apresentado, a ação ficará suspensa por até 60 dias. E o INSS terá que reanalisar o caso.
+
+Congresso conclui votação do pacote fiscal; veja como ficaram a PEC do corte de gastos e o projeto que aumenta impostos Desidratada em relação ao texto original, PEC do ajuste fiscal é promulgada pelo Congresso
+
+Segundo técnicos do governo ouvidos pelo g1 , a judicialização do BPC é elevada e a razão para isso é a diferença entre os critérios utilizados pelo Executivo e pelo Poder Judiciário para conceder o benefício.
+
+Uma das divergências está na avaliação da deficiência. Enquanto o Executivo utiliza um modelo biopsicossocial, que considera tanto as condições de saúde quanto as barreiras enfrentadas pela pessoa, o Judiciário costuma recorrer a perícias baseadas no modelo biomédico, centrado nas condições clínicas do solicitante.
+
+Outro ponto de divergência é o critério de renda, utilizado para verificar se o solicitante está em situação de vulnerabilidade social.
+
+De acordo com esses mesmos técnicos, o Judiciário tende a fazer uma análise mais individualizada das condições socioeconômicas de cada pessoa.
+
+Já na esfera administrativa, o reconhecimento de determinadas despesas depende da comprovação de gastos que não são cobertos pelo Sistema Único de Saúde (SUS) ou pelo Sistema Único de Assistência Social (Suas).
+
+Alexandre Triches, do Instituto Brasileiro de Direito Previdenciário (IBDP), aponta o risco de restrição à Justiça e questiona a unificação das regras para perícias médicas e biopsicossociais.
+
+Para ele, a medida pode limitar a autonomia dos juízes para avaliar as provas e considerar as particularidades de cada segurado. "A independência judicial e a possibilidade de formação do convencimento a partir do conjunto probatório são pressupostos inafastáveis do acesso à justiça", disse.
+
+"A proposta corre o risco de produzir justamente o efeito contrário ao pretendido: em vez de conferir maior eficiência ao sistema, poderá aprofundar seus problemas estruturais, ampliar a demora na prestação jurisdicional e comprometer ainda mais a efetividade dos direitos previdenciários", complementou.
+
+No sábado (12), o Conselho Federal da Ordem dos Advogados do Brasil entrou com uma ação no Supremo Tribunal Federal (STF) contra a emenda constitucional do ajuste fiscal.
+
+O conselho defende que as famílias possam comprovar sua situação de vulnerabilidade por outros meios de prova, com amplo acesso à Justiça, para ter acesso ao BPC.
+
+A ação pede também que se preserve "a autonomia das perícias judiciais e que a reanálise administrativa de novos documentos não impeça o juiz de decidir pedidos urgentes".
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Armas, fogos e caixas de som: os itens proibidos nas praias do Rio, que passam a ter revistas a partir deste domingo
+
+UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos
+
+Carol Dantas curte viagem em Noronha com Davi Lucca e exibe bronzeado em fotos de biquíni
+
+Jangada construída com botijões de gás ajudou tripulantes após naufrágio
+
+Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: Alcolumbre reconhece Senado como instituição científica e abre caminho para despesas fora do arcabouço
+Deram: Folha, Valor (2 veículos)
+Resumo: O presidente do Senado , Davi Alcolumbre ( União Brasil -AP), editou um ato para classificar o órgão como uma ICT (Instituição Científica, Tecnológica e de Inovação) pública. A medida abre caminho para o uso de receitas próprias ou oriundas de convênios para bancar despesas fora do limite de gastos do arcabouço fiscal .
+Links: Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/alcolumbre-reconhece-senado-como-instituicao-cientifica-e-abre-caminho-para-despesas-fora-do-arcabouco.shtml | Valor: https://valor.globo.com/politica/noticia/2026/12/12/alcolumbre-reconhece-senado-como-instituicao-cientifica-e-abre-caminho-para-despesas-fora-do-arcabouco.ghtml
+
+--- Texto da reportagem (Folha) ---
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O presidente do Senado , Davi Alcolumbre ( União Brasil -AP), editou um ato para classificar o órgão como uma ICT (Instituição Científica, Tecnológica e de Inovação) pública. A medida abre caminho para o uso de receitas próprias ou oriundas de convênios para bancar despesas fora do limite de gastos do arcabouço fiscal .
+
+O ato, revelado pelo jornal O Estado de S. Paulo, foi assinado por Alcolumbre em 3 de novembro e publicado no boletim administrativo do Senado três dias depois.
+
+A decisão foi tomada após a Advocacia do Senado Federal apontar, em parecer de 1º de outubro deste ano, a viabilidade jurídica do enquadramento do órgão como ICT. No dia 5 do mesmo mês, uma nota técnica da Conorf (Consultoria de Orçamentos, Fiscalização e Controle) detalhou os possíveis efeitos da designação.
+
+As despesas das ICTs custeadas com receitas próprias ou oriundas de doações, convênios ou contratos —celebrados com entes da federação ou até mesmo entidades privadas— foram excluídas do limite de gastos pela emenda constitucional 126, mais conhecida como PEC da Transição . A medida foi aprovada no fim de 2022, logo após a eleição do presidente Luiz Inácio Lula da Silva (PT) para seu terceiro mandato.
+
+Ela foi inicialmente concebida para permitir que universidades e institutos federais tivessem maior flexibilidade para gerir seus orçamentos, já que, sob a regra anterior do teto de gastos, recursos captados por meio de convênios para pesquisa ficavam travados pela norma, desincentivando a prática.
+
+A partir da aprovação da emenda, porém, diversos órgãos federais buscaram o enquadramento como ICT, entre eles AGU (Advocacia-Geral da União) e TCU (Tribunal de Contas da União).
+
+Receba no seu email o que de mais importante acontece na capital federal
+
+Segundo um ofício enviado na sexta-feira (11) pela diretora-geral do Senado, Ilana Trombka, ao relator-geral do Orçamento de 2027, senador Eduardo Braga (MDB-AM), o reconhecimento da Casa como uma ICT vai fazer com que, na largada, o órgão sofra uma redução de R$ 858,6 mil nas dotações para o ano que vem.
+
+Isso acontece porque, ao excluir do limite as despesas custeadas por receitas próprias, a metodologia criada pela SOF (Secretaria de Orçamento Federal) prevê o recálculo da base do arcabouço desde 2023, para descontar os gastos que agora ficarão de fora.
+
+Com isso, foram deduzidos R$ 28,6 milhões do limite de despesas do Senado para o ano que vem. Já as receitas próprias foram estimadas em R$ 27,8 milhões, que poderão financiar gastos nesse mesmo montante, agora sem esbarrar no teto de gastos.
+
+Apesar do prejuízo econômico no primeiro momento, a mudança pode se mostrar vantajosa para o Senado caso, no futuro, o órgão consiga firmar novos convênios e contratos, inclusive com entidades privadas, para captar novos recursos.
+
+"A segunda hipótese [convênios] amplia de modo relevante as possibilidades de atuação do Senado como ICT, pois não pressupõe que os recursos tenham sido gerados pela própria instituição", diz a nota técnica da Conorf.
+
+Segundo a consultoria, ela permite que projetos de pesquisa, desenvolvimento tecnológico e inovação sejam financiados com recursos aportados por estados e municípios ou entidades privadas, "mediante convênios, contratos, acordos de parceria ou outros instrumentos congêneres."
+
+"Podem enquadrar-se nessa sistemática, por exemplo, projetos cooperativos de pesquisa aplicada, desenvolvimento e compartilhamento de soluções tecnológicas, transferência de tecnologia, produção e análise de dados, desenvolvimento de sistemas e outras iniciativas vinculadas às atividades que fundamentaram o enquadramento do Senado como ICT", afirma.
+
+Outras atividades que podem ser financiadas por meio do instrumento incluem cursos de capacitação, sistemas e produtos digitais, soluções de inteligência artificial, governança de dados e aperfeiçoamentos tecnológicos dos processos institucionais.
+
+Os consultores frisaram que a utilização dessa segunda via exige rastreabilidade própria. "O instrumento deverá permitir identificar o projeto financiado, o valor dos recursos recebidos, sua destinação e as despesas correspondentes", diz a nota.
+
+Além disso, os gastos não poderão superar as receitas obtidas naquele exercício, uma vez que, mesmo fora dos limites, as ações continuarão sendo contabilizadas no esforço do governo para cumprir a meta fiscal (diferença entre receitas e despesas, descontado o serviço da dívida).
+
+Os técnicos afirmam ainda que o órgão pode usar o Funsen (Fundo Especial do Senado Federal) como instrumento de gestão e segregação dos recursos destinados às atividades de ICT.
+
+Em nota, a Presidência do Senado disse que a classificação do órgão como ICT "não autoriza novas despesas nem amplia automaticamente a margem de gastos da Casa".
+
+"O efeito sobre o limite de gastos do Senado depende da identificação das despesas elegíveis e da revisão da base de cálculo de 2023, em articulação com a Secretaria de Orçamento Federal. A realização de qualquer despesa continua sujeita à autorização orçamentária e às regras fiscais aplicáveis", diz o Senado, em nota.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Mais de 180 reportagens e análises publicadas a cada dia. Um time com mais de 200 colunistas e blogueiros. Um jornalismo profissional que fiscaliza o poder público, veicula notícias proveitosas e inspiradoras, faz contraponto à intolerância das redes sociais e traça uma linha clara entre verdade e mentira. Quanto custa ajudar a produzir esse conteúdo?
+
+Os comentários não representam a opinião do jornal; a responsabilidade é do autor da mensagem.
+
+De 2ª a 6ª pela manhã, receba o boletim gratuito com notícias e análises de economia
+
+--- Texto da reportagem (Valor) ---
+O presidente do Senado, Davi Alcolumbre (União Brasil-AP), editou um ato para classificar o órgão como uma ICT (Instituição Científica, Tecnológica e de Inovação) pública. A medida abre caminho para o uso de receitas próprias ou oriundas de convênios para bancar despesas fora do limite de gastos do arcabouço fiscal.
+
+O ato foi assinado por Alcolumbre em 3 de novembro e publicado no boletim administrativo do Senado três dias depois.
+
+A decisão foi tomada após a Advocacia do Senado Federal apontar, em parecer de 1º de outubro deste ano, a viabilidade jurídica do enquadramento do órgão como ICT. No dia 5 do mesmo mês, uma nota técnica da Conorf (Consultoria de Orçamentos, Fiscalização e Controle) detalhou os possíveis efeitos da designação.
+
+As despesas das ICTs custeadas com receitas próprias ou oriundas de doações, convênios ou contratos --celebrados com entes da federação ou até mesmo entidades privadas-- foram excluídas do limite de gastos pela emenda constitucional 126, mais conhecida como PEC da Transição. A medida foi aprovada no fim de 2022, logo após a eleição do presidente Luiz Inácio Lula da Silva (PT) para seu terceiro mandato.
+
+Ela foi inicialmente concebida para permitir que universidades e institutos federais tivessem maior flexibilidade para gerir seus orçamentos, já que, sob a regra anterior do teto de gastos, recursos captados por meio de convênios para pesquisa ficavam travados pela norma, desincentivando a prática.
+
+A partir da aprovação da emenda, porém, diversos órgãos federais buscaram o enquadramento como ICT, entre eles AGU (Advocacia-Geral da União) e TCU (Tribunal de Contas da União).
+
+Segundo um ofício enviado na sexta-feira (11) pela diretora-geral do Senado, Ilana Trombka, ao relator-geral do Orçamento de 2027, senador Eduardo Braga (MDB-AM), o reconhecimento da Casa como uma ICT vai fazer com que, na largada, o órgão sofra uma redução de R$ 858,6 mil nas dotações para o ano que vem.
+
+Isso acontece porque, ao excluir do limite as despesas custeadas por receitas próprias, a metodologia criada pela SOF (Secretaria de Orçamento Federal) prevê o recálculo da base do arcabouço desde 2023, para descontar os gastos que agora ficarão de fora.
+
+Com isso, foram deduzidos R$ 28,6 milhões do limite de despesas do Senado para o ano que vem. Já as receitas próprias foram estimadas em R$ 27,8 milhões, que poderão financiar gastos nesse mesmo montante, agora sem esbarrar no teto de gastos.
+
+Apesar do prejuízo econômico no primeiro momento, a mudança pode se mostrar vantajosa para o Senado caso, no futuro, o órgão consiga firmar novos convênios e contratos, inclusive com entidades privadas, para captar novos recursos.
+
+"A segunda hipótese [convênios] amplia de modo relevante as possibilidades de atuação do Senado como ICT, pois não pressupõe que os recursos tenham sido gerados pela própria instituição", diz a nota técnica da Conorf.
+
+Segundo a consultoria, ela permite que projetos de pesquisa, desenvolvimento tecnológico e inovação sejam financiados com recursos aportados por estados e municípios ou entidades privadas, "mediante convênios, contratos, acordos de parceria ou outros instrumentos congêneres."
+
+"Podem enquadrar-se nessa sistemática, por exemplo, projetos cooperativos de pesquisa aplicada, desenvolvimento e compartilhamento de soluções tecnológicas, transferência de tecnologia, produção e análise de dados, desenvolvimento de sistemas e outras iniciativas vinculadas às atividades que fundamentaram o enquadramento do Senado como ICT", afirma.
+
+Outras atividades que podem ser financiadas por meio do instrumento incluem cursos de capacitação, sistemas e produtos digitais, soluções de inteligência artificial, governança de dados e aperfeiçoamentos tecnológicos dos processos institucionais.
+
+Os consultores frisaram que a utilização dessa segunda via exige rastreabilidade própria. "O instrumento deverá permitir identificar o projeto financiado, o valor dos recursos recebidos, sua destinação e as despesas correspondentes", diz a nota.
+
+Além disso, os gastos não poderão superar as receitas obtidas naquele exercício, uma vez que, mesmo fora dos limites, as ações continuarão sendo contabilizadas no esforço do governo para cumprir a meta fiscal (diferença entre receitas e despesas, descontado o serviço da dívida).
+
+Os técnicos afirmam ainda que o órgão pode usar o Funsen (Fundo Especial do Senado Federal) como instrumento de gestão e segregação dos recursos destinados às atividades de ICT.
+
+Em nota, a Presidência do Senado disse que a classificação do órgão como ICT "não autoriza novas despesas nem amplia automaticamente a margem de gastos da Casa".
+
+"O efeito sobre o limite de gastos do Senado depende da identificação das despesas elegíveis e da revisão da base de cálculo de 2023, em articulação com a Secretaria de Orçamento Federal. A realização de qualquer despesa continua sujeita à autorização orçamentária e às regras fiscais aplicáveis", diz o Senado, em nota.
+
+Nas redes sociais, presidente da Comissão Europeia, Ursula von der Leyen, diz ter conversado com novo premiê israelense
+
+Consenso para o ano que vem é de continuidade de relativa tranquilidade nos mercados como um todo, mas com episódios pontuais de fortes picos de volatilidade em algumas ações
+
+Ainda de acordo com a Guarda Revolucionária, as forças armadas dos EUA perderam outro drone MQ-9 durante a noite
+
+O domínio dos EUA em IA dá ao país vantagem sobre a China, mas a dependência da economia americana da Nvidia criou um ponto de estrangulamento interno
+
+Ator americano, que sonhava na juventude em ser jogador de futebol americano, foi indicado ao Globo de Ouro
+
+Levantamento realizado pelo escritório Martinelli Advogados aponta e explica pendências setoriais e técnicas
+
+Desastre feriu mais de 1,7 mil e deixou moradores vasculhando os escombros de suas casas destruídas
+
+=== NOTÍCIA 8 · editoria sugerida: Direito ===
+Título: OAB questiona PEC do ajuste no STF e fala em calote de precatórios e de direitos previdenciários
+Deram: Folha, G1 (2 veículos)
+Resumo: A OAB acionou o STF (Supremo Tribunal Federal) contra a PEC do ajuste fiscal aprovada pelo Congresso Nacional .
+Links: Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/oab-questiona-pec-do-ajuste-no-stf-e-fala-em-calote-de-precatorios-e-de-direitos-previdenciarios.shtml | G1: https://g1.globo.com/politica/noticia/2026/12/12/ajuste-fiscal-oab-questiona-no-stf-novas-regras-para-precatorios-e-acoes-previdenciarias.ghtml
+
+--- Texto da reportagem (Folha) ---
+Jornalista há mais de 13 anos. Passou por redações, como CBN e Band. Cobriu de perto as eleições presidenciais desde 2018. \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/03/03/177257774169a763cd1ac31_1772577741_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/gabriela-echenique.shtml"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/12/17971193086b1ddd4c6e43c_1797119308_3x2_md.jpg", "creditText": "Folhapress", "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884416468450260", "articlePublishTime": "2026-12-12T21:00:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Gabriela Echenique", "categories": "Painel", "hierarchy": "/colunas/painel/", "section": "Painel", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Editado por Fábio Zanini, espaço traz notícias e bastidores da política. Com Carlos Petrocilo e Gabriela Echenique
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A OAB acionou o STF (Supremo Tribunal Federal) contra a PEC do ajuste fiscal aprovada pelo Congresso Nacional .
+
+Na ação, a entidade questiona as novas regras de pagamento de precatórios e as restrições ao acesso à Justiça previdenciária.
+
+A OAB afirma que a economia prevista pelo governo não vem da extinção de dívidas indevidas, mas do adiamento e do deságio de créditos já reconhecidos por sentenças transitadas em julgado.
+
+O questionamento se refere a forma como os critérios serão definidos, pelo próprio governo, além da falta de prazo para uma decisão de pagamento. Para a OAB, "acordo cuja recusa é punida com atraso deixa de ser acordo e passa a ser coerção".
+
+Na área previdenciária, a OAB contesta a exigência de que o segurado esgote a via administrativa antes de recorrer à Justiça.
+
+A entidade ainda questiona a vinculação das perícias judiciais a critérios administrativos e a suspensão dos processos sempre que surge documento novo.
+
+LINK PRESENTE: Gostou deste texto? Assinante pode liberar sete acessos gratuitos de qualquer link por dia. Basta clicar no F azul abaixo.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Mais de 180 reportagens e análises publicadas a cada dia. Um time com mais de 200 colunistas e blogueiros. Um jornalismo profissional que fiscaliza o poder público, veicula notícias proveitosas e inspiradoras, faz contraponto à intolerância das redes sociais e traça uma linha clara entre verdade e mentira. Quanto custa ajudar a produzir esse conteúdo?
+
+Os comentários não representam a opinião do jornal; a responsabilidade é do autor da mensagem.
+
+Na página Colunas da Folha você encontra opinião e crônicas de colunistas como Mônica Bergamo , Elio Gaspari , Djamila Ribeiro , Tati Bernardi , Dora Kramer , Ruy Castro , Muniz Sodré , Txai Suruí , José Simão , Thiago Amparo , Antonio Prata e muito mais.
+
+--- Texto da reportagem (G1) ---
+Congresso aprova pacote de ajuste, mas reduz a economia prevista pelo governo
+
+O Conselho Federal da Ordem dos Advogados do Brasil (OAB) entrou neste sábado (12) com uma ação no Supremo Tribunal Federal ( STF ) questionando trechos da emenda constitucional do ajuste fiscal , promulgada na sexta-feira (11).
+
+A entidade pede que o STF analise os trechos da emenda que alteram as regras para precatórios e para julgamentos de concessão e revisão de benefícios do INSS, como aposentadorias e o Benefício de Prestação Continuada (BPC). ( entenda mais abaixo )
+
+Segundo a OAB, as medidas previstas na emenda atrasam o cumprimento de decisões judiciais e dificultam o acesso a benefícios essenciais.
+
+"O mesmo segurado pode, assim, ter o processo suspenso para nova análise administrativa, obter sentença definitiva, enfrentar nova discussão antes da expedição da requisição e, se sujeito ao regime de precatórios, ainda perder o exercício de pagamento por força de incidente instaurado após a expedição", diz o texto.
+
+Na ação, a OAB pede, entre outras medidas, que o STF considere inconstitucionais os trechos contestados e suspenda em caráter liminar – e antes do começo do recesso do Judiciário – as regras questionadas.
+
+A PEC estabeleceu novas regras para o pagamento de precatórios de alto valor da União.
+
+🔎 Precatórios são dívidas do poder público reconhecidas pela Justiça em decisões definitivas, ou seja, que não podem mais ser contestadas por recursos.
+
+Câmara durante votação da PEC do ajuste fiscal — Foto: Bruno Spada/Câmara dos Deputados
+
+Pelo texto, os precatórios de alto valor deverão passar por uma câmara de conciliação antes de serem incluídos no orçamento federal para pagamento.
+
+O governo ainda precisará definir quais valores serão considerados altos. As propostas de acordo deverão ser publicadas até 1º de março de cada ano. Cada precatório poderá passar apenas uma vez pela câmara de negociação.
+
+Segundo a OAB, as regras estabelecidas pela emenda constitucional reduzem o valor pago, mesmo quando o crédito for confirmado pela conciliação, e podem pressionar quem tem direito ao dinheiro a aceitar valores menores.
+
+"A emenda transfere ao credor o risco da demora administrativa e dá ao devedor um meio de induzir a renúncia a parte do crédito", diz a o texto.
+
+Sede do Conselho Federal da Ordem dos Advogados do Brasil — Foto: Raul Spinassé/CFOAB
+
+Na concessão de beneficiários assistenciais e previdenciários, como aposentadorias e o BPC, a emenda estabeleceu regras como:
+
+a concessão de benefícios assistenciais e previdenciários começará a partir da data do "requerimento administrativo". Isso significa que não haverá concessão retroativa do benefício e o segurado só poderá procurar a Justiça após passar pelo processo administrativo do INSS ; as avaliações periciais, médicas ou biopsicossociais feitas pela Justiça terão que adotar os mesmos critérios de análise do INSS ; quando a decisão judicial refutar as conclusões do laudo do INSS, ela precisará estar fundamentada por "razões técnicas ou científicas que justifiquem a divergência"; se, durante o processo na Justiça, um documento novo, que não constava da análise do INSS, for apresentado, a ação ficará suspensa por até 60 dias . Neste caso, o INSS terá que reanalisar o caso.
+
+A OAB critica as novas normas, pedindo que o STF preserve a autonomia das perícias judiciais e que a análise de novos documentos não impeça os juízes de decidir pedidos urgentes.
+
+"A uniformização deve ser compreendida como a adoção de uma referência técnica mínima, resguardadas a autonomia técnica do perito, a indicação de assistentes técnicos, os quesitos suplementares e a produção de nova prova", diz a ação.
+
+Segundo a entidade, a Constituição não permite "que a projeção global opere como cota de indeferimentos, suspensões ou cessações, sequer pela avaliação de agentes e peritos em função do montante individualmente economizado".
+
+A emenda constitucional questionada pela OAB integra um pacote de medidas anunciadas pelo governo Lula e aprovadas pelo Congresso Nacional ao longo das últimas semanas.
+
+🔎 A equipe econômica apresentou dois textos: uma Proposta de Emenda à Constituição (PEC), com medidas de contenção de gastos, e um Projeto de Lei (PL), com propostas de aumento de arrecadação.
+
+O governo estimou inicialmente o impacto global da PEC e do PL em R$ 100,4 bilhões em 2027, dos quais R$ 78,4 bilhões viriam com a redução de despesas e R$ 22 bilhões com o aumento de impostos.
+
+O ministro do Planejamento, Bruno Moretti, calcula que, com as mudanças feitas por deputados e senadores, esse montante caia para R$ 92 bilhões.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Armas, fogos e caixas de som: os itens proibidos nas praias do Rio, que passam a ter revistas a partir deste domingo
+
+UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos
+
+Carol Dantas curte viagem em Noronha com Davi Lucca e exibe bronzeado em fotos de biquíni
+
+Jangada construída com botijões de gás ajudou tripulantes após naufrágio
+
+Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça
+
+Papa anuncia primeiros novos cardeais de seu pontificado; veja quem são
+
+=== NOTÍCIA 9 · editoria sugerida: Direito ===
+Título: AGU defende que STF mantenha data de entrada em vigor da escala 5x2; STF se prepara para julgar pedido de adiamento
+Deram: G1, Valor (2 veículos)
+Resumo: Lula diz que não há necessidade nenhuma de adiar início da escala 5x2 A Advocacia-Geral da União (AGU) defendeu neste sábado (12) que o Supremo Tribunal Federal (STF) mantenha a data de entrada em vigor da emenda constitucional que estabeleceu a escala de trabalho 5x2 e preserve os atos já editados para regulamentar o assunto A manifestação foi feita em uma das ações que tramita no STF pedindo que o prazo para adequação às novas regras trabalhistas seja ampliado e a entrada em vigor da nova escala, adiado. (veja mais abaixo) Segundo a emenda aprovada, as novas regras devem começar a ser...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/12/agu-defende-que-stf-mantenha-data-de-entrada-em-vigor-da-escala-5x2-stf-se-prepara-para-julgar-pedido-de-adiamento.ghtml | Valor: https://valor.globo.com/brasil/noticia/2026/12/12/agu-defende-que-stf-mantenha-data-de-entrada-em-vigor-da-escala-5x2.ghtml
+
+--- Texto da reportagem (G1) ---
+A Advocacia-Geral da União (AGU) defendeu neste sábado (12) que o Supremo Tribunal Federal ( STF ) mantenha a data de entrada em vigor da emenda constitucional que estabeleceu a escala de trabalho 5x2 e preserve os atos já editados para regulamentar o assunto
+
+A manifestação foi feita em uma das ações que tramita no STF pedindo que o prazo para adequação às novas regras trabalhistas seja ampliado e a entrada em vigor da nova escala, adiado. ( veja mais abaixo )
+
+Segundo a emenda aprovada, as novas regras devem começar a ser implementadas no dia quarta (16).
+
+O julgamento das ações que questionam o período de transição de dois meses fixados pelo Congresso Nacional será retomado no plenário virtual na próxima segunda-feira (14). Na sexta-feira (11), a Procuradoria-Geral da República (PGR) se manifestou a favor do adiamento em uma das ações.
+
+Na manifestação, a PGR defende que o prazo dado inicialmente para as mudanças seja reconhecido como insuficiente e seja escolhida uma nova data comum para:
+
+a exigibilidade do teto de 42 horas semanais; a exigibilidade do segundo repouso semanal remunerado, a perda de eficácia das cláusulas coletivas incompatíveis com os limites da primeira etapa da reforma.
+
+A manifestação da AGU foi feita em ação apresentada pela Confederação Nacional dos Estabelecimentos de Ensino (CONFENEN).
+
+AGU se manifestou em ação que questiona a emenda e regulamentação da escala 5x2 — Foto: Jornal Nacional/ Reprodução
+
+Nela, a entidade faz questionamentos não só à emenda constitucional que estabeleceu a escala como ao decreto editado pelo presidente da República regulamentando o tema e a uma das portarias publicadas pelo Ministério do Trabalho com as normas para cumprimento das novas regras.
+
+A AGU enfatizou que o decreto e a portaria apenas regulamentam o novo texto constitucional, sem significar novos direitos. E destacou que esta é uma competência do Poder Executivo.
+
+Neste sábado, o presidente Luiz Inácio Lula da Silva (PT) utilizou uma transmissão ao vivo para fazer críticas às ações que pedem o adiamento da entrada em vigor da nova escala.
+
+Presidente Lula e o deputado André Janones durante Live no Palácio da Alvorada. — Foto: Ricardo Stuckert / PR
+
+"O ministro do Trabalho já fez todas as portarias regulamentando, sabe? Não tem necessidade nenhuma de atrasar. Necessidade nenhuma de atrasar. Sabe, se tiver algum problema, se resolve numa mesa de conversação", disse o presidente.
+
+Na mesma transmissão, Lula anunciou que enviaria um projeto de lei para acabar com os mecanismos — conhecidos como penduricalhos — que permitem ao servidores públicos terem vencimentos acima do teto constitucional, os chamados supersalários . Ele também defendeu uma reforma política e do Poder Judiciário.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Armas, fogos e caixas de som: os itens proibidos nas praias do Rio, que passam a ter revistas a partir deste domingo
+
+UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos
+
+Carol Dantas curte viagem em Noronha com Davi Lucca e exibe bronzeado em fotos de biquíni
+
+Jangada construída com botijões de gás ajudou tripulantes após naufrágio
+
+Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça
+
+Papa anuncia primeiros novos cardeais de seu pontificado; veja quem são
+
+--- Texto da reportagem (Valor) ---
+A Advocacia-Geral da União (AGU) defendeu neste sábado (12) que o Supremo Tribunal Federal (STF) mantenha a data de entrada em vigor da emenda constitucional que estabeleceu a escala de trabalho 5x2 e preserve os atos já editados para regulamentar o assunto
+
+A manifestação foi feita em uma das ações que tramita no STF pedindo que o prazo para adequação às novas regras trabalhistas seja ampliado e a entrada em vigor da nova escala, adiado.
+
+Segundo a emenda aprovada, as novas regras devem começar a ser implementadas no dia 16 de dezembro (quarta).
+
+O julgamento das ações que questionam o período de transição de dois meses fixados pelo Congresso Nacional será retomado no plenário virtual na próxima segunda-feira (14). Na sexta-feira (11), a Procuradoria-Geral da República (PGR) se manifestou a favor do adiamento em uma das ações.
+
+Na manifestação, a PGR defende que o prazo dado inicialmente para as mudanças seja reconhecido como insuficiente e seja escolhida uma nova data comum para:
+
+a exigibilidade do teto de 42 horas semanais; a exigibilidade do segundo repouso semanal remunerado, a perda de eficácia das cláusulas coletivas incompatíveis com os limites da primeira etapa da reforma.
+
+A manifestação da AGU foi feita em ação apresentada pela Confederação Nacional dos Estabelecimentos de Ensino (CONFENEN).
+
+Nela, a entidade faz questionamentos não só à emenda constitucional que estabeleceu a escala como ao decreto editado pelo presidente da República regulamentando o tema e a uma das portarias publicadas pelo Ministério do Trabalho com as normas para cumprimento das novas regras.
+
+A AGU enfatizou que o decreto e a portaria apenas regulamentam o novo texto constitucional, sem significar novos direitos. E destacou que esta é uma competência do Poder Executivo.
+
+Nas redes sociais, presidente da Comissão Europeia, Ursula von der Leyen, diz ter conversado com novo premiê israelense
+
+Consenso para o ano que vem é de continuidade de relativa tranquilidade nos mercados como um todo, mas com episódios pontuais de fortes picos de volatilidade em algumas ações
+
+Ainda de acordo com a Guarda Revolucionária, as forças armadas dos EUA perderam outro drone MQ-9 durante a noite
+
+O domínio dos EUA em IA dá ao país vantagem sobre a China, mas a dependência da economia americana da Nvidia criou um ponto de estrangulamento interno
+
+Ator americano, que sonhava na juventude em ser jogador de futebol americano, foi indicado ao Globo de Ouro
+
+Levantamento realizado pelo escritório Martinelli Advogados aponta e explica pendências setoriais e técnicas
+
+Desastre feriu mais de 1,7 mil e deixou moradores vasculhando os escombros de suas casas destruídas
+
+=== NOTÍCIA 10 · editoria sugerida: Direito ===
+Título: Gilmar sustenta que afastamento de diretores da PF cabe ao Plenário do STF
+Deram: Metrópoles (1 veículo)
+Resumo: Decano do STF afirma que decisão sobre Andrei Rodrigues e Leandro Almada deve ficar com o Plenário, e não com a Segunda Turma
+Links: Metrópoles: https://www.metropoles.com/colunas/grande-angular/gilmar-sustenta-que-afastamento-de-diretores-da-pf-cabe-ao-plenario-do-stf
+
+--- Texto da reportagem (Metrópoles) ---
+Você quer ficar por dentro das notícias mais importantes e receber notificações em tempo real?
+
+Decano do Supremo Tribunal Federal ( STF ), Gilmar Mendes sustenta que cabe ao Plenário da Corte decidir sobre o afastamento do diretor-geral da Polícia Federal, Andrei Rodrigues, e do diretor de Inteligência Policial, Leandro Almada. A medida havia sido determinada pelo ministro André Mendonça em 8 de setembro de 2026.
+
+Em despacho apresentado no sábado (12/12), Gilmar afirma que o referendo da decisão de Mendonça pela Segunda Turma perdeu o objeto.
+
+Na ocasião, Mendonça determinou o afastamento dos integrantes da cúpula da PF e submeteu a decisão ao referendo da Segunda Turma. Gilmar pediu vista do processo. No dia seguinte, o presidente do STF, Edson Fachin, suspendeu os efeitos da medida e encaminhou a controvérsia ao Plenário.
+
+O julgamento começou em 15 de setembro, mas foi interrompido após pedido de vista do ministro Flávio Dino. Até a manifestação de Gilmar, o Plenário não havia retomado a análise.
+
+Em 10 de dezembro, Gilmar devolveu o processo à Secretaria do STF, encerrando seu pedido de vista. Na mesma data, Fachin determinou que as investigações da Operação Compliance Zero voltassem à relatoria de André Mendonça.
+
+Gilmar argumenta que o retorno das investigações a Mendonça não incluiu a discussão sobre o afastamento dos dirigentes da PF. Segundo ele, Fachin preservou a competência do Plenário para analisar as questões pendentes nas Petições 16.662 e 16.704.
+
+Para Gilmar, a Segunda Turma não pode retomar o referendo porque isso contrariaria a decisão de Fachin. O ministro argumenta que o Regimento Interno do STF atribui ao Plenário a análise de recursos contra decisões do presidente da Corte.
+
+Já leu todas as notas e reportagens da coluna hoje? Acesse a coluna do Metrópoles .
+
+=== NOTÍCIA 11 · editoria sugerida: Rio de Janeiro ===
+Título: Rio: lenda do jornalismo policial, Luarlindo Ernesto morre aos 82 anos
+Deram: G1 Rio, Agência Brasil (2 veículos)
+Resumo: O jornalista Luarlindo Ernesto, um dos repórteres investigativos mais antigos em atividade no Rio de Janeiro, morreu nesse sábado (12), aos 82 anos. Luar, como era carinhosamente chamado, estava internado com uma infecção pulmonar desde quinta-feira (10), no Hospital AmericanCor, na zona norte do Rio. Ele deixa três filhos. O Sindicato dos Jornalistas Profissionais do Município do Rio de Janeiro manifestou pesar por meio de nota. A entidade lembrou que Luarlindo começou a trabalhar aos 14 anos, no Jornal Última Hora , e passou por grandes redações ao longo da carreira, laureada com três...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/rio-lenda-do-jornalismo-policial-luarlindo-ernesto-morre-aos-82-anos | G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/12/luarlindo-ernesto-um-dos-jornalistas-investigativos-mais-antigos-em-atividade-morre-aos-82-anos-no-rio.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O jornalista Luarlindo Ernesto, um dos repórteres investigativos mais antigos em atividade no Rio de Janeiro, morreu nesse sábado (12), aos 82 anos. Luar, como era carinhosamente chamado, estava internado com uma infecção pulmonar desde quinta-feira (10), no Hospital AmericanCor, na zona norte do Rio. Ele deixa três filhos.
+
+O Sindicato dos Jornalistas Profissionais do Município do Rio de Janeiro manifestou pesar por meio de nota. A entidade lembrou que Luarlindo começou a trabalhar aos 14 anos, no Jornal Última Hora , e passou por grandes redações ao longo da carreira, laureada com três prêmios Esso – um dos maiores reconhecimentos dados a repórteres investigativos.
+
+O sindicato destacou, entre as coberturas premiadas de Luarlindo, a do atentado ao Riocentro, em 1981, sobre a vida do mafioso italiano Tommaso Buscetta, no Brasil, nos anos 1980, além do caso Amarildo. O pedreiro desapareceu após ser torturado por 12 policiais militares, na Favela da Rocinha, em 2013.
+
+O profissional ainda mantinha uma coluna em Jornal O Dia , publicada aos sábados com histórias da profissão, até precisar se afastar por causa da saúde. A última edição é de 29 de setembro.
+
+Nota no jornal revela que ele era apaixonado pela profissão e sua marca era o bom humor. "O prazer em exercer a profissão foi um dos principais motivos para que continuasse na ativa, mantendo o mesmo entusiasmo e disposição de quando começou."
+
+O repórter também participou, mais recentemente, da série da TV Globo Vale o Escrito , na qual compartilhou sua opinião sobre o crime, no Rio, e do podcast República de Milícias.
+
+Em maio de 2026, foi lançada a biografia Luar – O Último Repórter dos Anos de Chumbo , escrita por Elenilce Bottari. Sua história também foi retratada no documentário Com as Próprias Mãos (2023), dirigido por José Francisco Tapajós.
+
+O corpo será velado na segunda-feira (14), a partir das 10h, no 9º andar da Associação Brasileira de Imprensa (ABI), no centro do Rio de Janeiro. Em seguida, será cremado no Cemitério de São João Batista, na zona sul da cidade.
+
+--- Texto da reportagem (G1 Rio) ---
+O jornalista Luarlindo Ernesto morreu neste sábado (12), aos 82 anos, no Rio de Janeiro. Ele estava internado com infecção pulmonar.
+
+Com 68 anos de carreira no jornalismo, ele conquistou 3 prêmios Esso. Luarlindo participou de coberturas históricas como o atentado ao Riocentro, em 1981.
+
+Ele mantinha a coluna dominical "Histórias do Luar" no jornal O Dia. Sua trajetória começou em 1958, aos 14 anos, no jornal Última Hora.
+
+Em maio deste ano, ele foi homenageado com o livro "Luar: O último repórter dos Anos de Chumbo". O evento ocorreu na Associação Brasileira de Imprensa.
+
+Morreu neste sábado (12), aos 82 anos, o jornalista Luarlindo Ernesto, um dos mais antigos repórteres investigativos em atividade no Rio de Janeiro. Conhecido como Luar entre amigos e colegas de profissão, ele estava internado desde quinta-feira (10) no Hospital AmericanCor, no Engenho de Dentro, na Zona Norte do Rio.
+
+Segundo o jornal O Dia, onde trabalhou durante décadas, Luarlindo enfrentava uma infecção pulmonar e estava bastante debilitado. A confirmação da morte foi dada ao jornal pela mulher dele, Josefa e, posteriormente, também à TV Globo.
+
+Com 68 anos dedicados ao jornalismo, Luarlindo participou de coberturas históricas e conquistou três prêmios Esso, uma das principais premiações do jornalismo brasileiro durante várias décadas.
+
+Entre os episódios que acompanhou estão o atentado ao Riocentro, em 1981, e a prisão do mafioso italiano Tommaso Buscetta.
+
+Luarlindo mantinha no jornal O Dia a coluna dominical "Histórias do Luar", criada em setembro de 2019, na qual compartilhava episódios vividos ao longo da carreira. Ele precisou se afastar da publicação por problemas de saúde. A última coluna foi publicada em 29 de setembro deste ano.
+
+Além do imenso talento como repórter, Luar também era lembrado pelo carisma, pelo carinho com os profissionais em início de carreira e por usar o bordão "Brahma na jogada!" nas redações.
+
+A Prefeitura do Rio postou um story no Instagram homenageando o jornalista: "Hoje nos despedimos de Luarlindo Ernesto, o querido Luar. Lenda da reportagem policial, testemunha de momentos históricos e referência para gerações de jornalistas. Seu legado jamais será esquecido", dizia o texto.
+
+Prefeitura do Rio posta story em homenagem a Luarlindo Ernesto — Foto: Reprodução
+
+Luarlindo começou a trabalhar no jornalismo em 1958, aos 14 anos, no extinto jornal Última Hora. Sua função era telefonar para delegacias durante a madrugada em busca de informações que pudessem render reportagens.
+
+Depois de uma passagem pelo Exército, tornou-se repórter aos 19 anos e passou a cobrir ocorrências no Hospital Municipal Miguel Couto, no Leblon, na Zona Sul do Rio.
+
+Ao longo da carreira, trabalhou em diferentes veículos e teve três passagens pelo jornal O Dia. Desde 1992, atuava ininterruptamente na publicação.
+
+Na redação, exerceu diferentes funções. Foi pauteiro, chegando ao trabalho às 3h para acompanhar os acontecimentos da madrugada, e trabalhou na escuta de frequências de rádio da polícia e de hospitais.
+
+No Jornal do Brasil, conquistou dois prêmios Esso por reportagens realizadas em equipe. Um deles foi pela cobertura do atentado ao Riocentro, em 1981.
+
+O outro foi concedido a uma série de reportagens em que jornalistas passaram a morar em comunidades do Rio para mostrar o cotidiano dos moradores.
+
+Mesmo depois de se aposentar, Luarlindo continuou trabalhando e escrevendo sobre as histórias que acumulou durante décadas de reportagem.
+
+Recentemente, Luarlindo também participou da série Vale o Escrito, do Globoplay, na qual compartilhou seu conhecimento sobre o submundo carioca, e do podcast República de Milícias.
+
+O jornalista ainda integrou a produção da série Homens Sem Lei, do History Channel, que abordou a atuação da Scuderie Le Cocq, organização ligada ao Esquadrão da Morte, criada após o assassinato do detetive Milton Le Cocq.
+
+Capa do livro 'Luar: O último repórter dos Anos de Chumbo' — Foto: Reprodução
+
+Em maio deste ano, Luarlindo foi homenageado com o lançamento do livro 'Luar: O último repórter dos Anos de Chumbo', escrito pela jornalista Elenilce Bottari.
+
+O lançamento aconteceu na sede da Associação Brasileira de Imprensa (ABI), no Centro do Rio, e reuniu dezenas de jornalistas, amigos e admiradores.
+
+O corpo de Luarlindo Ernesto será velado na segunda-feira (14), a partir das 10h, no 9º andar da Associação Brasileira de Imprensa (ABI), no Centro do Rio. Em seguida, será cremado no Cemitério de São João Batista, em Botafogo, Zona Sul do Rio.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Armas, fogos e caixas de som: os itens proibidos nas praias do Rio, que passam a ter revistas a partir deste domingo
+
+UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos
+
+Carol Dantas curte viagem em Noronha com Davi Lucca e exibe bronzeado em fotos de biquíni
+
+Jangada construída com botijões de gás ajudou tripulantes após naufrágio
+
+Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça
+
+Papa anuncia primeiros novos cardeais de seu pontificado; veja quem são
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Dia do Forró: Rio de Janeiro ganha "mapa" dos forrozeiros no estado
+Deram: Agência Brasil (1 veículo)
+Resumo: Neste 13 de dezembro é celebrado o Dia Nacional do Forró, data que marca o aniversário do Rei do Baião, Luiz Gonzaga, que em 2026 completaria 114 anos. O gênero musical recebeu um reforço para a preservação desse patrimônio do país. Uma pesquisa realizada pelo Centro Nacional de Folclore e Cultura Popular (CNFCP), em parceria com as universidades Federal Fluminense (UFF) e do Estado do Rio de Janeiro (UERJ), mapeou a forte presença do forró no estado do Rio de Janeiro, que tem origem na migração de nordestinos para a região. Notícias relacionadas: Bezerra da Silva cantava visão popular sobre...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/cultura/noticia/2026-12/dia-do-forro-rio-de-janeiro-ganha-mapa-dos-forrozeiros-no-estado
+
+--- Texto da reportagem (Agência Brasil) ---
+Neste 13 de dezembro é celebrado o Dia Nacional do Forró, data que marca o aniversário do Rei do Baião, Luiz Gonzaga, que em 2026 completaria 114 anos. O gênero musical recebeu um reforço para a preservação desse patrimônio do país.
+
+Uma pesquisa realizada pelo Centro Nacional de Folclore e Cultura Popular (CNFCP), em parceria com as universidades Federal Fluminense (UFF) e do Estado do Rio de Janeiro (UERJ), mapeou a forte presença do forró no estado do Rio de Janeiro, que tem origem na migração de nordestinos para a região.
+
+Durante dois anos e meio de estudos, os pesquisadores constataram a presença do forró nas regiões Metropolitana, Costa Verde, Baixadas Litorâneas e Serrana do estado. Foram identificados mestres, grupos, espaços culturais, festivais e quadrilhas.
+
+A pesquisa denominada Mapeamento das Matrizes Tradicionais do Forró no Estado do Rio de Janeiro é o primeiro projeto virtual do Inventário Nacional de Referências Culturais (INRC), metodologia usada pelo Instituto do Patrimônio Histórico e Artístico Nacional (Iphan) para a identificação, documentação e organização das informações sobre bens culturais, comunidades e territórios.
+
+O mapeamento inclui conteúdos em formato de documentário e podcast, além dos dados coletados.
+
+“Os dados colhidos sobre os forrozeiros, espaços culturais, festivais, feiras e quadrilhas juninas, sobre todos os aspectos envolvendo o forró, foram inseridos na plataforma”, explicou o pesquisador e professor da UFF, Edilberto José de Macedo Fonseca.
+
+A pesquisa não é um censo e, por isso, não traz números absolutos. Na avaliação de Edilberto, seria praticamente impossível mapear toda a ampla rede forrozeira do estado, mas considerou que as 130 entrevistas realizadas refletem uma amostragem “bem representativa".
+
+“O fluxo migratório nordestino durante a segunda metade do século 20 para cá foi muito intenso. Gerou, de fato, uma cultura nordestina aqui no Rio muito forte”, completou.
+
+Os inventários são formados por fichas com informações sobre o bem cultural. No caso do Forró no Rio de Janeiro, foram 200 registros, que ainda podem aumentar. Isso porque, a plataforma abrirá a possibilidade de os detentores de saberes criarem fichas próprias.
+
+“Existe uma dinâmica muito grande nos bens de natureza imaterial. As pessoas formam grupos e se mudam, então, vão poder manter atualizadas as informações”, afirmou a antropóloga Ana Carolina Nascimento, da coordenação do CNFCP.
+
+Na análise do forró no estado, não só como um gênero musical, mas como espaço de articulação da comunidade nordestina, a pesquisa identificou a Feira de São Cristóvão, na Zona Norte do Rio, como um local determinante.
+
+Na visão do pesquisador, a história do espaço, que concentra estabelecimentos como restaurantes e lojas de artigos nordestinos, entre outros produtos, se confunde com a trajetória de Luiz Gonzaga, que também veio para o Rio no final da década de 40.
+
+“Aos poucos a feira foi ganhando legitimidade no em torno do Pavilhão até que em 2003 é criado, no local, o Centro Luiz Gonzaga de Tradições Nordestinas”, lembrou o pesquisador.
+
+O Pavilhão, projetado pelo arquiteto Sérgio Bernardes, foi inaugurado em 1962 para ser um local de exposições nacionais e internacionais e se transformou em ponto de encontro dos nordestinos.
+
+De acordo com Fonseca, a feira tem atualmente mais visitantes que o Pão de Açúcar, cartão-postal do Rio.
+
+De acordo com o Edilberto, uma especificidade encontrada na pesquisa foi uma variação do gênero, especialmente na Costa Verde e na Região Serrana do estado. Além das raízes nordestinas, nesses locais há influência de outros gêneros como o calango e as folias de reis, nos quais o uso da sanfona também é muito popularizado.
+
+“A gente sente que, nessas localidades, há uma influência de outras culturas mais do interior, já não mais marcadamente nordestinas”, afirmou Fonseca.
+
+O compositor e cantor Marcus Lucenna, que morreu em março deste ano, foi o primeiro entrevistado para a pesquisa na Região Serrana. “Fizemos ao todo cerca de 130 entrevistas e o primeiro foi ele, que era uma referência para toda essa cultura das matrizes tradicionais do forró no estado do Rio”, lamentou.
+
+Em dezembro de 2021, as Matrizes Tradicionais do Forró receberam do Iphan o reconhecimento como Patrimônio Cultural Imaterial do Brasil. Agora, aguarda a decisão da Organização das Nações Unidas para a Educação, a Ciência e a Cultura (Unesco) para o reconhecimento do Forró como Patrimônio Cultural Imaterial da Humanidade.
+
+De acordo com Ana Carolina, em razão das próprias regras da Unesco, essa avaliação deve ocorrer em 2030. Ela acredita que o mapeamento realizado no Rio vai dar suporte a essa análise.
+
+Também conhecido como Forró de Raiz, o Forró Tradicional é descrito pelo Iphan como “uma expressão cultural conformada por tradições seculares de música e dança originárias da região Nordeste do país, como baião, xote, xaxado, arrasta-pé, rojão e coco”. Em geral, se apresenta com conjuntos musicais formados com sanfona, zabumba e triângulo, chamados de trios de forró, mas também tem mestres rabequeiros e bandas de pífano.
+
+Quando o Iphan faz o registro de um bem como Patrimônio Cultural do Brasil, de acordo com Ana Carolina, se dá o início a um processo de salvaguarda. Isso é feito a partir de um coletivo formado pelos detentores dos saberes, junto com instituições que, de alguma forma, têm potencial de serem parceiros e colaboradores desse bem.
+
+No caso da pesquisa fluminense, a ideia do mapeamento surgiu de uma demanda do Fórum de Forrozeiros do Rio de Janeiro. O trabalho se concretizou a partir de um edital do Iphan, em parceria com a Associação Cultural de Amigos do Museu do Folclore Edison Carneiro (Acamufec).
+
+=== NOTÍCIA 13 · editoria sugerida: Mundo ===
+Título: Trump pressiona Zelensky e o incentiva a ir a Moscou para negociar com Putin
+Deram: Valor, G1, Poder360 (3 veículos)
+Resumo: Durante uma tensa conversa telefônica com Volodymyr Zelensky na sexta-feira, Donald Trump elevou o tom de voz, acusando o presidente ucraniano de obstruir os esforços para pôr fim à guerra da Rússia e questionando se Kiev estava comprometida com a paz, de acordo com autoridades ucranianas e europeias informadas sobre a discussão. Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+Links: Valor: https://valor.globo.com/mundo/noticia/2026/12/12/trump-pressiona-zelensky-e-o-incentiva-a-ir-a-moscou-para-negociar-com-putin.ghtml | G1: https://g1.globo.com/mundo/noticia/2026/12/13/trump-diz-que-putin-participara-do-g20-por-video-zelensky-lamenta-exclusao-da-ucrania.ghtml | Poder360: https://www.poder360.com.br/poder-internacional/trump-eleva-a-voz-com-zelensky-e-pede-negociacao-em-moscou-diz-jornal/
+
+--- Texto da reportagem (Valor) ---
+Durante uma tensa conversa telefônica com Volodymyr Zelensky na sexta-feira, Donald Trump elevou o tom de voz, acusando o presidente ucraniano de obstruir os esforços para pôr fim à guerra da Rússia e questionando se Kiev estava comprometida com a paz, de acordo com autoridades ucranianas e europeias informadas sobre a discussão.
+
+Nas redes sociais, presidente da Comissão Europeia, Ursula von der Leyen, diz ter conversado com novo premiê israelense
+
+Consenso para o ano que vem é de continuidade de relativa tranquilidade nos mercados como um todo, mas com episódios pontuais de fortes picos de volatilidade em algumas ações
+
+Ainda de acordo com a Guarda Revolucionária, as forças armadas dos EUA perderam outro drone MQ-9 durante a noite
+
+O domínio dos EUA em IA dá ao país vantagem sobre a China, mas a dependência da economia americana da Nvidia criou um ponto de estrangulamento interno
+
+Ator americano, que sonhava na juventude em ser jogador de futebol americano, foi indicado ao Globo de Ouro
+
+Levantamento realizado pelo escritório Martinelli Advogados aponta e explica pendências setoriais e técnicas
+
+Desastre feriu mais de 1,7 mil e deixou moradores vasculhando os escombros de suas casas destruídas
+
+--- Texto da reportagem (G1) ---
+O presidente da Rússia, Vladimir Putin, o presidente da China, Xi Jinping, e o presidente dos Estados Unidos, Donald Trump, chegam para uma reunião trilateral na Villa Kylin, em 19 de novembro de 2026, em Shenzhen, na China. — Foto: Win McNamee / Reuters
+
+O presidente da Rússia, Vladimir Putin, participará da cúpula do G20 de forma remota, por videoconferência. A informação foi confirmada neste domingo (13) pelo porta-voz do Kremlin, Dmitry Peskov, à agência estatal russa Tass, e pelo presidente dos Estados Unidos, Donald Trump, anfitrião do evento.
+
+A cúpula será realizada nos dias 14 e 15 de dezembro, em Miami. Segundo Peskov, a participação virtual foi uma sugestão feita por Trump durante uma conversa telefônica entre os dois líderes na sexta-feira (11).
+
+"Agora estamos acertando os detalhes técnicos com os organizadores", afirmou o porta-voz russo.
+
+No sábado (12), ao desembarcar na Flórida, Trump confirmou a jornalistas que Putin "estará trabalhando e participará via Zoom".
+
+Apesar da ausência física de Putin, a delegação oficial russa em Miami será chefiada pelo ministro das Relações Exteriores, Sergei Lavrov.
+
+O grupo também incluirá Kirill Dmitriev, enviado especial de Putin para investimentos e principal negociador russo junto ao governo Trump.
+
+Segundo fontes da agência Reuters, Dmitriev já está em Miami para reuniões bilaterais com autoridades americanas.
+
+A guerra na Ucrânia deve ser um dos temas centrais das discussões no G20. No sábado, Trump afirmou ter conversado por telefone com o presidente ucraniano, Volodymyr Zelensky.
+
+O republicano descreveu a ligação de forma positiva, mas expressou frustração com a falta de um acordo de paz.
+
+"Foi um tom muito bom", disse Trump a repórteres. "Eu disse a eles: 'Vocês precisam fechar o acordo, precisam assiná-lo e finalizá-lo. Vocês precisam acabar com uma guerra na qual 25 mil pessoas estão sendo mortas por mês'."
+
+Em uma rede social, Zelensky confirmou a conversa de 50 minutos com Trump. O líder ucraniano afirmou ter aceitado uma proposta americana para uma "trégua de feriado" e revelou que a maior troca de prisioneiros em quase seis anos de guerra está sendo preparada, com mediação dos EUA.
+
+Segundo Zelensky, o cessar-fogo ajudará a fortalecer a diplomacia e oferecerá uma oportunidade para "negociar uma paz duradoura".
+
+No entanto, o jornal Financial Times relatou uma versão diferente do telefonema. Segundo a publicação, a conversa foi tensa: Trump teria acusado Zelensky de obstruir os esforços de paz e pressionado o líder ucraniano a viajar a Moscou para negociações diretas com Putin.
+
+A Casa Branca não comentou a reportagem. O enviado especial dos EUA, Steve Witkoff, tem tentado negociar o fim do conflito há quase dois anos, com poucos avanços.
+
+Em entrevista à emissora britânica Sky News, Zelensky expressou frustração por não ter sido convidado para a cúpula do G20 no resort de Trump em Miami.
+
+"O G20 é uma oportunidade. Para mim, significa que, se eles não convidarem a Ucrânia, então a Ucrânia não estará no centro da agenda deles, da agenda mundial", disse o presidente ucraniano.
+
+Questionado sobre a ausência de Kiev, Trump justificou: "Veja, há uma diferença: a Rússia é membro do G20, Zelensky não é".
+
+Apesar da declaração, vários países que não compõem o bloco foram convidados para o evento.
+
+Diplomatas europeus e autoridades americanas confirmaram que a guerra será amplamente discutida pelos líderes estrangeiros durante a cúpula.
+
+Zelensky teme que, sem a presença da Ucrânia, a Rússia assuma o controle da narrativa sobre o conflito. Na semana passada, em Londres, ele cobrou de Washington decisões mais rápidas sobre ajuda financeira e defesa aérea para enfrentar o rigoroso inverno ucraniano.
+
+Os presidentes dos Estados Unidos, Donald Trump, e da China, Xi Jinping, devem se reunir na terça-feira (15), após a cúpula do G20, em Miami , em meio a novas tensões comerciais e tecnológicas entre as duas maiores economias do mundo.
+
+A reunião ocorre às vésperas do fim de uma trégua comercial, previsto para 10 de janeiro. Trump afirmou que o acordo será prorrogado, mas o governo chinês ainda não confirmou a extensão.
+
+A Casa Branca informou que não espera grandes anúncios e que o principal objetivo é avaliar o estado das relações bilaterais.
+
+Entre os principais pontos de atrito estão as restrições americanas à exportação de chips avançados de inteligência artificial, as suspeitas de espionagem envolvendo a Nvidia e o domínio chinês sobre a produção de terras raras, minerais essenciais para a indústria tecnológica e militar.
+
+A situação de Taiwan também aumenta a pressão sobre as negociações. Parlamentares americanos cobram a liberação de um pacote bilionário de ajuda militar à ilha, considerada pela China parte de seu território.
+
+Apesar dos esforços diplomáticos, analistas alertam que as divergências estruturais permanecem sem solução e podem provocar uma nova escalada de tensões entre Washington e Pequim em 2027.
+
+Logotipo do G20 Miami 2026 é exibido durante o G20 Global Business Leaders Summit, evento que reúne líderes empresariais em Doral, na Flórida (EUA), antes da cúpula do G20. — Foto: REUTERS/Kylie Cooper/Pool
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Armas, fogos e caixas de som: os itens proibidos nas praias do Rio, que passam a ter revistas a partir deste domingo
+
+UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos
+
+Carol Dantas curte viagem em Noronha com Davi Lucca e exibe bronzeado em fotos de biquíni
+
+Jangada construída com botijões de gás ajudou tripulantes após naufrágio
+
+Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça
+
+Papa anuncia primeiros novos cardeais de seu pontificado; veja quem são
+
+=== NOTÍCIA 14 · editoria sugerida: Mundo ===
+Título: Trump receberá Xi para um jantar no encerramento da cúpula do G20
+Deram: Valor, Folha, Poder360 (3 veículos)
+Resumo: O presidente dos Estados Unidos, Donald Trump, jantará com o presidente da China, Xi Jinping, na noite de terça-feira (15), no encerramento da cúpula do G20 em Miami, informou a Casa Branca neste sábado (12). Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+Links: Valor: https://valor.globo.com/mundo/noticia/2026/12/12/trump-receber-xi-para-um-jantar-no-encerramento-da-cpula-do-g20.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/trump-tenta-moldar-g20-a-sua-imagem-em-cupula-marcada-pelo-personalismo.shtml | Poder360: https://www.poder360.com.br/poder-internacional/trump-confirma-participacao-remota-de-putin-em-cupula-do-g20/
+
+--- Texto da reportagem (Valor) ---
+O presidente dos Estados Unidos , Donald Trump , jantará com o presidente da China , Xi Jinping , na noite de terça-feira (15), no encerramento da cúpula do G20 em Miami, informou a Casa Branca neste sábado (12).
+
+Nas redes sociais, presidente da Comissão Europeia, Ursula von der Leyen, diz ter conversado com novo premiê israelense
+
+Consenso para o ano que vem é de continuidade de relativa tranquilidade nos mercados como um todo, mas com episódios pontuais de fortes picos de volatilidade em algumas ações
+
+Ainda de acordo com a Guarda Revolucionária, as forças armadas dos EUA perderam outro drone MQ-9 durante a noite
+
+O domínio dos EUA em IA dá ao país vantagem sobre a China, mas a dependência da economia americana da Nvidia criou um ponto de estrangulamento interno
+
+Ator americano, que sonhava na juventude em ser jogador de futebol americano, foi indicado ao Globo de Ouro
+
+Levantamento realizado pelo escritório Martinelli Advogados aponta e explica pendências setoriais e técnicas
+
+Desastre feriu mais de 1,7 mil e deixou moradores vasculhando os escombros de suas casas destruídas
+
+--- Texto da reportagem (Folha) ---
+é correspondente nos Estados Unidos. Na Folha desde 2017, trabalhou na Ilustrada, Guia Folha e Cotidiano. Participou da cobertura das eleições municipais em 2024. Em 2025, contribuiu para a Folha a partir de Berlim, Alemanha. \r\n\r\n \r\n", "image": "https://f.i.uol.com.br/fotografia/2022/04/19/1650389346625ef1623d0fe_1650389346_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/isabella-menon.shtml"], "workLocation": { "@type": "Place", "name": "Washington" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884388744568586", "articlePublishTime": "2026-12-12T23:00:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Isabella Menon", "categories": "Mundo", "hierarchy": "/mundo/", "section": "Mundo", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O presidente dos Estados Unidos , Donald Trump , reúne na segunda (14) e na terça (15), em seu resort de golfe em Doral, na região de Miami , na Flórida, líderes das principais economias do mundo para uma cúpula do G20 marcada pela tentativa do americano de remodelar um dos principais fóruns de cooperação multilateral à imagem de sua política externa.
+
+Após quatro anos de presidências de países do Sul Global, os EUA restringiram a agenda de discussões, barraram a participação de um membro fundador do grupo, a África do Sul , e deixaram de convidar dirigentes de organismos internacionais como o Fundo Monetário Internacional e o Banco Mundial.
+
+O encontro deve ter como um de seus principais acontecimentos uma reunião fora da programação multilateral: um jantar entre Trump e o líder chinês, Xi Jinping , na terça-feira, anunciado pela Casa Branca neste sábado (12). O americano também deve assinar um acordo comercial com o Vietnã e se reunir com o presidente da Turquia , Recep Tayyip Erdogan.
+
+O Brasil, que presidiu o G20 em 2024, chega à Flórida disposto a fazer contrapontos às propostas americanas. Também tem bilateral confirmada com Xi, segundo o anunciado por Lula em live com o deputado federal André Janones , e uma trilateral com a presidente do México , Claudia Sheinbaum , e o premiê do Canadá , Mark Carney.
+
+A avaliação do governo brasileiro é que dificilmente haverá uma declaração conjunta e que o país poderá rejeitar o documento final caso ele contrarie suas posições , mesmo que fique isolado no grupo.
+
+Criado em 1999, o G20 ganhou protagonismo na crise de 2008, ao reunir chefes de Estado para coordenar respostas à economia mundial. Nas últimas quatro presidências — Indonésia , Índia , Brasil e África do Sul —, tiveram destaque na agenda do G20 temas como combate à fome e à desigualdade , mudanças climáticas e reforma da governança global.
+
+Sob Trump, o número de grupos de trabalho da chamada "trilha de sherpas", responsável pelas negociações entre os representantes dos líderes, caiu de 15 para 4. Áreas como saúde, agricultura, desenvolvimento e empoderamento feminino deixaram de contar com grupos de trabalho próprios.
+
+=== NOTÍCIA 15 · editoria sugerida: Mundo ===
+Título: Senado dos EUA aprova financiamento para evitar paralisação do governo
+Deram: G1, Folha, Valor (3 veículos)
+Resumo: O presidente dos Estados Unidos, Donald Trump, durante conversa com jornalistas em 20 de outubro de 2026 REUTERS/Kevin Lamarque O Senado dos Estados Unidos aprovou, na noite desta sexta-feira (11), um projeto de lei que garante recursos para manter o governo federal em funcionamento e evitar uma paralisação durante as festas de fim de ano. A votação ocorreu poucas horas antes do fim do prazo. O texto, aprovado na quarta-feira (9) pela Câmara dos Representantes, garante recursos para manter a maior parte dos órgãos federais funcionando até 19 de março de 2027. A proposta segue para a assinatura...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/12/senado-dos-eua-aprova-financiamento-para-evitar-paralisacao-do-governo.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/congresso-dos-eua-aprova-lei-de-financiamento-para-evitar-paralisacao-do-governo.shtml | Valor: https://valor.globo.com/mundo/noticia/2026/12/12/senado-dos-eua-aprova-projeto-de-lei-para-evitar-paralisao-do-governo-e-o-encaminha-a-trump.ghtml
+
+--- Texto da reportagem (G1) ---
+O presidente dos Estados Unidos, Donald Trump, durante conversa com jornalistas em 20 de outubro de 2026 — Foto: REUTERS/Kevin Lamarque
+
+O Senado dos Estados Unidos aprovou, na noite desta sexta-feira (11), um projeto de lei que garante recursos para manter o governo federal em funcionamento e evitar uma paralisação durante as festas de fim de ano. A votação ocorreu poucas horas antes do fim do prazo.
+
+O texto, aprovado na quarta-feira (9) pela Câmara dos Representantes, garante recursos para manter a maior parte dos órgãos federais funcionando até 19 de março de 2027. A proposta segue para a assinatura do presidente Donald Trump .
+
+A medida evita uma paralisação imediata, mas mantém para março a necessidade de um novo acordo sobre o financiamento de grande parte do governo federal.
+
+O projeto foi aprovado no Senado por 82 votos a 14. Na Câmara dos Representantes, havia recebido 344 votos favoráveis e 74 contrários, com apoio de republicanos e democratas.
+
+A aprovação deixou os Estados Unidos perto de evitar uma nova paralisação do governo, conhecida como shutdown. O país enfrentou, há pouco mais de um ano, uma interrupção recorde de 43 dias, que deixou centenas de milhares de funcionários federais sem receber salários e afetou o funcionamento de serviços públicos.
+
+🔎 A paralisação ocorre quando o Congresso não aprova a liberação de recursos para manter o governo funcionando. Com isso, serviços federais considerados não essenciais podem ser interrompidos, e funcionários públicos podem ser afastados temporariamente ou obrigados a trabalhar sem receber salários.
+
+Trump manifestou apoio à proposta horas antes da votação, reduzindo o risco de uma paralisação prolongada dos serviços federais e de transtornos nas viagens de fim de ano.
+
+O projeto garante recursos para todo o ano fiscal a programas destinados a veteranos das Forças Armadas , obras de infraestrutura militar e ao funcionamento do Congresso. Para a maior parte dos demais órgãos federais, mantém os níveis atuais de financiamento até 19 de março de 2027.
+
+O líder democrata no Senado, Chuck Schumer, pediu aos colegas que apoiassem a proposta, embora tenha reconhecido que ela está "longe de ser perfeita". Segundo ele, o texto representa uma"solução viável" para evitar a paralisação do governo.
+
+A aprovação ocorreu após semanas de negociações marcadas por divergências entre republicanos e democratas. Dentro do Partido Republicano, também havia discordâncias sobre a inclusão de outras propostas legislativas no pacote temporário de financiamento.
+
+Já o líder republicano no Senado, John Thune, defendia um pacote mais amplo, que reunia o financiamento do governo, a legislação anual de defesa, um projeto com medidas para o setor agrícola pelos próximos cinco anos, a renovação de autorizações de vigilância e recursos adicionais para o Pentágono, sede do Departamento de Defesa dos Estados Unidos .
+
+Os democratas, por sua vez, condicionavam a aprovação de recursos adicionais para o Pentágono à imposição de restrições ao uso desse dinheiro em operações militares ofensivas contra o Irã. As negociações, porém, não avançaram.
+
+Na quarta-feira (9), o Senado não conseguiu reunir os votos necessários para avançar com o pacote mais amplo defendido por Thune. O resultado aumentou a pressão para que os republicanos aceitassem a proposta mais enxuta apresentada pelo presidente da Câmara dos Representantes, Mike Johnson.
+
+O projeto aprovado nesta sexta-feira deixou de fora tanto as restrições ao uso de recursos em operações militares ofensivas contra o Irã quanto a verba adicional para o Pentágono.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Armas, fogos e caixas de som: os itens proibidos nas praias do Rio, que passam a ter revistas a partir deste domingo
+
+UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos
+
+Carol Dantas curte viagem em Noronha com Davi Lucca e exibe bronzeado em fotos de biquíni
+
+Jangada construída com botijões de gás ajudou tripulantes após naufrágio
+
+Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça
+
+Papa anuncia primeiros novos cardeais de seu pontificado; veja quem são
+
+--- Texto da reportagem (Folha) ---
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O Senado dos Estados Unidos aprovou na noite desta sexta-feira (11) uma lei de financiamento para evitar a paralisação do governo federal durante as festas de fim de ano, poucas horas antes do fim do prazo.
+
+O texto, aprovado no começo da semana pela Câmara dos Representantes, financia a maior parte das agências federais até 19 de março. A iniciativa será enviada ao presidente Donald Trump para promulgação.
+
+A votação deixou Washington a um passo para evitar outro "shutdown", um ano depois de uma paralisação recorde de 43 dias que deixou centenas de milhares de funcionários federais sem salário e prejudicou os serviços públicos.
+
+Trump sinalizou seu apoio horas antes da votação, evitando as consequências de uma interrupção prolongada nos serviços federais e de distúrbios nas viagens de fim de ano.
+
+A votação no Senado foi de 82 a 14, após a Câmara aprovar o projeto na quarta-feira por 344 votos a 74, com o apoio de ambos os partidos.
+
+A lei inclui financiamento para todo o ano destinado a programas para veteranos, construções militares e operações do Congresso, ao mesmo tempo em que prorroga a maior parte dos demais financiamentos governamentais nos níveis atuais até 19 de março.
+
+O líder democrata no Senado, Chuck Schumer, havia solicitado aos colegas que apoiassem a medida, que, segundo ele, está "longe de ser perfeita", mas é uma "solução viável" para evitar o congelamento.
+
+O avanço ocorreu após semanas de negociações tensas. Os republicanos se dividiram sobre se deveriam incluir leis de alcance maior na prorrogação temporária do financiamento.
+
+O líder do Senado republicano, John Thune, tentou promover um pacote que combinava o financiamento do governo com uma lei anual de política de defesa, uma lei agrícola de cinco anos, uma renovação dos poderes de vigilância e recursos adicionais para o Pentágono.
+
+Receba no seu email o que de mais importante acontece na economia; aberta para não assinantes.
+
+Os democratas, por outro lado, prometeram restrições ao financiamento de operações militares e ofensivas contra o Irã em troca da aprovação de verbas adicionais para o Pentágono, mas as negociações fracassaram.
+
+O Senado não conseguiu avançar na quarta-feira no pacote legislativo proposto por Thune, o que aumentou a pressão sobre os republicanos para que aceitassem uma alternativa mais limitada defendida pelo presidente da Câmara dos Representantes, Mike Johnson.
+
+A lei aprovada nesta sexta-feira exclui tanto as restrições às operações militares contra o Irã quanto o financiamento adicional para o Pentágono.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Mais de 180 reportagens e análises publicadas a cada dia. Um time com mais de 200 colunistas e blogueiros. Um jornalismo profissional que fiscaliza o poder público, veicula notícias proveitosas e inspiradoras, faz contraponto à intolerância das redes sociais e traça uma linha clara entre verdade e mentira. Quanto custa ajudar a produzir esse conteúdo?
+
+Os comentários não representam a opinião do jornal; a responsabilidade é do autor da mensagem.
+
+De 2ª a 6ª pela manhã, receba o boletim gratuito com notícias e análises de economia
+
+De 2ª a 6ª pela manhã, receba o boletim gratuito com notícias e análises de economia
+
+Lobistas afirmam que a possibilidade de financiar novamente campanhas políticas será um mecanismo para reagir à pressão do governo Lula por alta de impostos
+
+Exigência cumpre decreto do ECA Digital e atinge contas que monetizam com a imagem dos menores
+
+Renata dos Santos comanda finanças de Alagoas até janeiro, quando assume cargo no Rio Grande do Norte
+
+O jornal Folha de S.Paulo (1921 - 2026) é publicado pela Empresa Folha da Manhã S.A. CNPJ: 60.579.703/0001-48
+
+=== NOTÍCIA 16 · editoria sugerida: Religião ===
+Título: Leão XIV anuncia a criação de sete novos cardeais em 22 de fevereiro
+Deram: Vatican News, G1, CNN Brasil, Folha, InfoMoney (5 veículos)
+Resumo: O Papa Leão XIV anuncia a criação de sete novos cardeais no próximo Consistório, marcado para 22 de fevereiro, confiando os futuros membros do Colégio Cardinalício à proteção de Maria, Mãe da Igreja. Entre eles, dom José Manuel Imbamba, arcebispo de Saurimo, em Angola, e presidente da Conferência Episcopal de Angola e São Tomé. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/papa/news/2026-12/leao-xiv-anuncia-nomes-cardeais-consistorio-fevereiro-2027.html | G1: https://g1.globo.com/mundo/noticia/2026/12/13/papa-leao-xiv-anuncia-novos-cardeais-de-seu-pontificado.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/internacional/leao-xiv-anuncia-primeira-nomeacao-de-novos-cardeais-do-papado/ | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/papa-leao-14-anuncia-nomeacao-dos-sete-primeiros-cardeais-de-seu-pontificado.shtml
+
+--- Texto da reportagem (Vatican News) ---
+Com alegria anuncio que, no próximo dia 22 de fevereiro, no primeiro dia do Consistório já convocado, procederei à criação de sete novos membros do Colégio Cardinalício.
+
+O Papa Leão XIV anunciou neste domingo, 13 de dezembro, após a oração do Angelus , que criará sete novos cardeais no próximo dia 22 de fevereiro, primeiro dia do Consistório já convocado. A decisão ampliará o Colégio Cardinalício com novos membros chamados a colaborar mais estreitamente com o Pontífice no serviço à Igreja universal.
+
+Ao anunciar os nomes, Leão XIV convidou os fiéis a acompanharem os futuros cardeais com a oração: “Rezemos por estes nossos irmãos, confiando-os à proteção da Virgem Maria, Mãe da Igreja”.
+
+José Manuel Imbamba , arcebispo de Saurimo, em Angola, e presidente da Conferência Episcopal de Angola e São Tomé;
+
+Richard Charles Moth , arcebispo de Westminster, nomeado em dezembro de 2025 e empossado em fevereiro de 2026;
+
+Ronald Hicks , arcebispo de Nova York, também nomeado em dezembro de 2025 e empossado em fevereiro de 2026;
+
+Tesfaye Tadesse Gebresilasie , arcebispo de Adis Abeba, que iniciou seu ministério em setembro de 2026.
+
+Temos, portanto, um nome da Cúria Romana, o de Dom Iannone, e depois pastores de terras visitadas por Leão XIV, como no caso de Saurimo, durante a viagem à áfrica, em abril, ou que serão visitadas proximamente, como Zagreb, durante a viagem à Croácia, em maio. O Pontífice concede a púrpura cardinalícia aos arcebispos de grandes dioceses, como Paris, Westminster e Nova York. Mas não se esquece também de terras distantes, onde os católicos são minoria, como a Etiópia, concedendo a púrpura ao arcebispo de Adis Abeba, sede metropolitana da Igreja Católica etíope, que conta com mais de 11 mil batizados em uma população de 16 milhões de habitantes.
+
+Como anunciado pelo Papa, a criação dos sete novos cardeais acontecerá no início do terceiro Consistório de seu pontificado, que terá duração de quatro dias — dois a mais em relação aos anteriores. Durante esse período, o Colégio Cardinalício poderá reunir-se em torno do Sucessor de Pedro para “escutar-se, rezar, discernir e caminhar juntos”.
+
+Trata-se de um instrumento do qual Leão XIV lançou mão desde o início de seu pontificado, explicando que deseja “contar” com os cardeais para trabalhar e discernir “juntos”, favorecendo uma maior colegialidade e, ao mesmo tempo, o conhecimento mútuo entre os cardeais provenientes das mais diversas regiões do mundo.
+
+Sobre a composição do Sacro Colégio e a possibilidade de criar novos cardeais, o próprio Papa Leão havia se pronunciado durante a coletiva de imprensa no avião, no retorno da América Latina. Na ocasião, ao responder a uma pergunta, afirmou: “Nenhum comentário sobre os futuros cardeais. Ainda há cardeais suficientes, acredito que atualmente o número esteja em torno de 116; chegaremos a esse número no final”.
+
+No Angelus deste domingo, porém, veio a surpresa, celebrada pelos fiéis de todo o mundo e, em particular, pelas comunidades das dioceses às quais pertencem os futuros purpurados.
+
+Em 2027, serão 12 os cardeais que completarão 80 anos e, portanto, passarão à condição de não eleitores. O primeiro será Thomas Christopher Collins, em 16 de janeiro.
+
+No dia 22 de fevereiro, data do Consistório, haverá 122 cardeais eleitores e 124 não eleitores, totalizando 246 cardeais.
+
+Já no dia 25 de fevereiro, o número de eleitores cairá para 121, pois o cardeal Giuseppe Betori completará 80 anos. Depois disso, outros dez cardeais alcançarão essa idade, sendo o último o cardeal Müller, em 31 de dezembro.
+
+De acordo com a distribuição geográfica, a Europa contará com 111 cardeais, dos quais 45 eleitores; as Américas terão 66, sendo 35 eleitores; a ásia contará com 36, dos quais 22 eleitores; a áfrica terá 29, sendo 16 eleitores; e a Oceania contará com quatro cardeais, todos eleitores.
+
+O cardeal mais idoso é o italiano Angelo Acerbi, de 101 anos, enquanto o mais jovem é Mykola Bychok, bispo da Eparquia dos Santos Pedro e Paulo de Melbourne, para os católicos ucranianos na Austrália, com 46 anos.
+
+--- Texto da reportagem (G1) ---
+O papa Leão XIV anunciou neste domingo (13) a nomeação dos primeiros 7 cardeais de seu pontificado. Entre os escolhidos está o arcebispo de Nova York, Ronald Hicks.
+
+Atualmente, o Colégio Cardinalício tem 239 integrantes, sendo 116 eleitores. A maioria desses membros votantes foi nomeada pelo papa Francisco.
+
+Em maio de 2025, 133 eleitores escolheram Leão XIV. Dos novos nomeados, apenas o italiano Filippo Iannone atua na Cúria Romana.
+
+Papa Leão XIV lidera a oração do Angelus de uma janela do Palácio Apostólico, no Vaticano, em 13 de dezembro de 2026 — Foto: Francesco Fotia / REUTERS
+
+O papa Leão XIV anunciou neste domingo (13) a nomeação dos primeiros novos cardeais de seu pontificado. Ao todo, sete religiosos foram escolhidos para integrar o alto escalão da Igreja Católica que, entre suas atribuições, tem a responsabilidade de eleger o próximo papa.
+
+Os cardeais são os funcionários de mais alto escalão na Igreja Católica, depois do papa. Com a morte ou renúncia do pontífice, os menores de 80 anos têm a tarefa de participar de um conclave para eleger seu sucessor.
+
+"Tenho a alegria de anunciar que, no próximo dia 22 de fevereiro, durante o primeiro dia do consistório já convocado, procederei à criação de sete novos membros do Colégio Cardinalício", declarou o pontífice durante a tradicional oração semanal do meio-dia, na Praça de São Pedro, diante de peregrinos.
+
+Ronald Aldon Hicks (59), arcebispo Metropolitano de Nova York (EUA); Filippo Iannone (68), alto funcionário do Vaticano , prefeito do Dicastério (ministério) para os Bispos; Laurent Ulrich (75), arcebispo de Paris; Charles Moth (68), arcebispo de Westminster, na Inglaterra; José Manuel Imbamba (61), arcebispo de Saurimo, em Angola; Drazen Kutlesa (58), arcebispo de Zagreb, na Croácia; Tesfaye Tadesse Gebresilasie (57), arcebispo de Adis Abeba, na Etiópia.
+
+Papa Leão XIV lidera a oração do Angelus de uma janela do Palácio Apostólico, no Vaticano, em 13 de dezembro de 2026 — Foto: Francesco Fotia / REUTERS
+
+O Colégio Cardinalício conta atualmente com 239 integrantes, dos quais 116 têm direito a voto em um eventual conclave por terem menos de 80 anos. A maioria foi nomeada pelo papa Francisco.
+
+Em maio de 2025, 133 cardeais eleitores participaram do conclave que resultou na escolha de Leão XIV.
+
+A nomeação de cardeais é uma atribuição exclusiva do papa, que define os escolhidos conforme seus próprios critérios e as prioridades de seu pontificado.
+
+Enquanto alguns cardeais atuam na Cúria Romana, responsável pela administração central da Igreja Católica, a maior parte permanece à frente de suas dioceses. Entre os futuros cardeais, apenas o italiano Filippo Iannone ocupa um cargo na Cúria.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Armas, fogos e caixas de som: os itens proibidos nas praias do Rio, que passam a ter revistas a partir deste domingo
+
+UFC 335: Poatan nocauteia Pavlovich no 2º round e desabafa contra críticos
+
+Carol Dantas curte viagem em Noronha com Davi Lucca e exibe bronzeado em fotos de biquíni
+
+Jangada construída com botijões de gás ajudou tripulantes após naufrágio
+
+Ajuste fiscal mira concessão de benefícios sociais por decisões da Justiça
+
+Papa anuncia primeiros novos cardeais de seu pontificado; veja quem são
+
+=== NOTÍCIA 17 · editoria sugerida: Religião ===
+Título: Proximidade do Papa às vítimas de explosão na Sérvia
+Deram: Vatican News, CNN Brasil (2 veículos)
+Resumo: Autoridades evacuam cerca de 6 mil moradores de cidade próxima a Belgrado. Governo decreta três dias de luto nacional e investiga as causas da tragédia. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/papa/news/2026-12/papa-leao-xiv-angelus-servia-virtimas-explosao-belgrado.html | CNN Brasil: https://www.cnnbrasil.com.br/internacional/papa-leao-xiv-reza-por-vitimas-de-explosoes-em-fabrica-na-servia/
+
+--- Texto da reportagem (Vatican News) ---
+Após rezar o Angelus, o Papa Leão XIV assegurou suas orações pelas pessoas que morreram e pelos numerosos feridos em consequência da explosão ocorrida ontem nas proximidades de Belgrado, capital da Sérvia.
+
+O Pontífice expressou sua proximidade às famílias atingidas pela tragédia e a toda a população do país, invocando o conforto de Deus neste momento de sofrimento:
+
+O número de mortos nas explosões ocorridas em uma fábrica de explosivos na Sérvia subiu para 13 neste domingo, 13 de dezembro. Duas novas vítimas foram encontradas pelas equipes de resgate durante as buscas nos escombros. Mais de 1.700 pessoas ficaram feridas, segundo informações divulgadas pelas autoridades. A tragédia aconteceu na madrugada de sábado, na unidade industrial Prva Iskra, localizada em Barič, nas proximidades de Belgrado, capital sérvia. A sequência de explosões provocou incêndios, destruiu instalações da fábrica e danificou numerosas residências e edifícios da região.
+
+A primeira explosão ocorreu pouco depois das 3h da madrugada de sábado, seguida por uma série de fortes detonações. O Instituto Republicano de Sismologia da Sérvia registrou mais de dez explosões em um intervalo de 15 minutos. A intensidade dos abalos foi equivalente à de um terremoto de magnitude 2,8. Os efeitos foram sentidos não apenas em Barič, mas também em localidades vizinhas e em diferentes áreas de Belgrado. Moradores relataram que portas e janelas foram arrancadas pela força das explosões.
+
+O desastre provocou a retirada de aproximadamente 6 mil moradores de Barič, por causa do risco de novas explosões. As equipes de emergência continuam trabalhando na área, onde ainda foram registradas pequenas detonações. As autoridades orientaram os moradores a não retornarem às suas casas até que a região seja considerada segura. Também foram emitidas recomendações para que a população da região de Obrenovac mantenha as janelas fechadas e evite utilizar a água da rede local para beber ou preparar alimentos. A produção da fábrica foi suspensa.
+
+Entre as vítimas estão integrantes do Ministério do Interior, um bombeiro e uma agente da Gendarmaria. O governo sérvio decretou três dias de luto nacional, de 13 a 15 de dezembro. As causas da tragédia ainda estão sendo investigadas. O ministro interino da Defesa, Bratislav Gasic, afirmou que nenhuma hipótese foi descartada, inclusive a possibilidade de sabotagem, mas até o momento não foram apresentadas provas de uma ação intencional. A Promotoria de Combate ao Crime Organizado participa das investigações, juntamente com a polícia e os serviços de segurança.
+
+--- Texto da reportagem (CNN Brasil) ---
+O papa Leão XIV rezou neste domingo (13) pelas vítimas de uma série de explosões em uma fábrica de explosivos perto de Belgrado, capital da Sérvia, que matou 13 pessoas e feriu mais de 1.700 .
+
+O epicentro da explosão inicial de sábado (12) , em uma instalação administrada por uma empresa estatal de fabricação de produtos químicos e de defesa, era uma ruína fumegante, com centenas de casas severamente danificadas em um raio de vários quilômetros .
+
+"Que o Senhor console as famílias afetadas e toda a nação", disse Leão, dirigindo-se aos fiéis reunidos na Praça de São Pedro para a oração semanal.
+
+O papa também expressou preocupação com os efeitos das condições climáticas severas na América Latina e no Caribe, pedindo a Nossa Senhora de Guadalupe, padroeira do México e das Américas, que proteja as populações afetadas .
+
+Durante sua mensagem, na qual também anunciou a criação de sete novos cardeais , o papa Leão XIV abençoou as figuras do Menino Jesus no presépio, tradicionalmente trazidas pelas crianças ao Vaticano no terceiro domingo do Advento.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- **10:00, Senado:** sessão especial, Celebrar os 50 anos da Universidade Estadual Paulista - Unesp.
+- **14:00, Senado:** sessão não deliberativa
+Câmara:
+- **11:00, PLEN:** Sessão Não Deliberativa Solene. Homenagem aos 48 anos de fundação da Comunidade Canção Nova e aos 25 anos da Casa de Missão da Canção Nova em Brasília Homenagem aos 48 anos de fundação da Comu
+- **09:00, PLEN:** Sessão Não Deliberativa Solene. Homenagem aos 30 anos do SIMPLES e aos 20 anos do SIMPLES NACIONAL Homenagem aos 30 anos do SIMPLES e aos 20 anos do SIMPLES NACIONAL
+- **18:00, PLEN:** Sessão Deliberativa. Sessão Deliberativa Extraordinária Semipresencial (AM nº 123/2020)
+  - PL 8754/2017: Dispõe sobre o uso e a proteção do emblema da cruz vermelha, do crescente vermelho e do cristal vermelho, em conformidade com o direito internacional humanitário.
+  - PL 565/2020: Altera a Lei nº 8.080, de 19 de setembro de 1990, para tratar de ações de educação em saúde executadas pelos profissionais do Sistema Único de Saúde.
+  - PL 5974/2023: Dispõe sobre a permissão de reprodução adaptada de obras para pessoas com deficiência intelectual.
+  - PL 4724/2024: Acrescenta o § 1º ao artigo 299 da Lei nº 4.737, de 15 de julho de 1965 (Código Eleitoral), para prever causa de aumento de pena quando o crime for cometido por meio de a
+  - PL 464/2026: Altera a Lei nº 10.406, de 10 de janeiro de 2002 (Código Civil) e a Lei nº 10.741, de 1º de outubro de 2003 (Estatuto da Pessoa Idosa) para dispor sobre a responsabilizaç
+  - REQ 4572/2026: Requer a urgência na Mensagem Nº 878 de 2026
+  - REQ 4591/2026: Requer regime de urgência para o Projeto de Lei nº 6.569, de 2025, que institui o Programa Nacional de Incentivo à Leitura na Primeira Infância – “Ler desde o Berço”.
+  - REQ 4603/2026: Requer regime de urgência para do Projeto de Lei nº 6.063, de 2026, que “altera o art. 40 da Lei nº 9.096, de 19 de setembro de 1995, para determinar a consignação da pre
+- **15:00, CMO:** Reunião Deliberativa. Continuação da 14ª Reunião Deliberativa Extraordinária...
+- **18:00, CMO:** Reunião Deliberativa. Discussão e votação de propostas legislativas
