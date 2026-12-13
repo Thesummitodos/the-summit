@@ -239,4 +239,6 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Testado aqui: montador + posts com a edição de 10/12 (10 slides, 5 stories, 4 posts; imagens conferidas). Token da Meta conferido pelo GitHub.
 - Henrique pediu: **só de segunda a sexta**. Hoje (domingo) nada foi postado.
 - Secret do Claude: o nome no GitHub está `CLAUDE_CODE__OAUTH_TOKEN` (dois sublinhados) e foi colado com quebra de linha. Os workflows aceitam os dois nomes e limpam espaços/quebras. Depois disso a prévia automática completa funcionou (seleção 20 s, Claude 3,5 min, montagem 1 min). Prévia da Nº 22 mostrada ao Henrique: https://claude.ai/artifact/TT4M7Cd1gKHgQPhFvZF53S
+- Fotos pelo contexto (tema do título primeiro, sem retrato de quem não está na notícia, sem cédula fora de matéria de dinheiro) e newsletter com todas as matérias e o fim igual ao edital.
+- **Henrique aprovou (13/12): a automação começa segunda 14/12, 4h27, de segunda a sexta.**
 
