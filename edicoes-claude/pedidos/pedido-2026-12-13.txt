@@ -221,11 +221,11 @@ dia_coberto: sábado, 12 de dezembro
 === MERCADO (fechamento de hoje) ===
 | Indicador | Valor | Variação | Fonte |
 |---|---|---|---|
-| Dólar PTAX | indisponível | | HTTP 503 |
+| Dólar PTAX (venda) | R$ 5,7407 | +0,11% sobre 10/12/2026 | Banco Central, 11/12/2026 |
 | Dólar comercial | R$ 5,7448 | -0,57% | Yahoo Finanças (teste), 14h39 |
 | Ibovespa | 165.174 pontos | -0,24% | Yahoo Finanças (teste), 18h21 |
-| Selic | indisponível | | HTTP 503 |
-| IPCA 12 meses | indisponível | | HTTP 503 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
 
 === NOTÍCIA 1 · editoria sugerida: Brasil ===
 Título: Michelle responde a cobrança de Flávio sobre não apoiar Rogério Marinho: 'Minha aliança é com meu marido'
@@ -254,11 +254,11 @@ Os bolsonaristas colocam suas fichas no discurso de fortalecer os freios e contr
 
 Alessandro Vieira vê ‘acordão' entre Poderes para evitar punições de ministros do STF no caso Master
 
-Aliados de Flávio se irritam com atitudes e alertam para grupo de Nikolas ocupando vácuo de poder
+Flávio diz ter pedido a Valdemar comando de fundação milionária e cargos estratégicos no PL
 
 Tereza Cristina: É preciso deixar a ‘poeira assentar’ para reorganizar oposição para 2030
 
-Michelle rebate Flávio Bolsonaro: ‘Continuo cuidando e amando o meu marido’
+Tereza Cristina quer diálogo com governo Lula, mudar impeachment e Senado respeitado
 
 --- Texto da reportagem (Folha) ---
 Jornalista formada pelo Centro Universitário de Brasília e pós-graduanda em Política e Sociedade pela UERJ. Com passagens por Poder360, CNN, JOTA e O Tempo. \r\n", "image": "", "sameAs": ["https://www1.folha.uol.com.br/autores/anna-julia-lopes.shtml","https://www.linkedin.com/in/annajulialopes/"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884415708744384", "articlePublishTime": "2026-12-12T21:37:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Anna Júlia Lopes", "categories": "Brasília Hoje", "hierarchy": "/blogs/brasilia-hoje/", "section": "Brasília Hoje", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
@@ -1453,7 +1453,7 @@ Lobistas afirmam que a possibilidade de financiar novamente campanhas políticas
 
 Exigência cumpre decreto do ECA Digital e atinge contas que monetizam com a imagem dos menores
 
-Renata dos Santos comanda finanças de Alagoas até janeiro, quando assume cargo no Rio Grande do Norte
+OUTRO LADO: prefeitura diz monitorar ocupações momentâneas e que não há uma nova cena aberta de uso; governo estadual afirma combater o crime e prestar assistência a dependentes
 
 O jornal Folha de S.Paulo (1921 - 2026) é publicado pela Empresa Folha da Manhã S.A. CNPJ: 60.579.703/0001-48
 
