@@ -6,7 +6,16 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 ---
 
-## Estado atual (atualizado em 08/12/2026)
+## Estado atual (atualizado em 13/12/2026)
+
+### Edição e Instagram AUTOMÁTICOS, de segunda a sexta (13/12)
+- **Ninguém toca em botão.** `.github/workflows/diario.yml` roda às 4h27 de Brasília (seg a sex): seleção das notícias mais importantes (sem esperar ✅) + pedido → o Claude escreve (skill /edicao, secret `CLAUDE_CODE_OAUTH_TOKEN`) → o robô monta o edital (PDF modelo B, sem a arte da semana, termina com "Siga o The Summit / Notícia nova todo dia") → `bot/montador/posts.mjs` faz o carrossel (10 slides), 5 stories e 1 post de 3 slides por notícia → publica no site num commit só, junto com as imagens em `public/insta/<carimbo>/` (a pasta do dia anterior sai no mesmo commit) → newsletter sai sozinha → grava a fila do Instagram no Gist (`instagram.json`).
+- **Instagram pela API da Meta** (`bot/robo/instagram-api.mjs`, `bot/robo/instagram-fila.mjs`, workflow `instagram.yml` às 6h, 9h, 12h, 15h, 18h e 21h, seg a sex): 6h carrossel + 5 stories; 9h, 12h, 15h, 18h um post por notícia (no máximo 1 por rodada). **Nunca repete:** cada item tem chave (`AAAA-MM-DD/carrossel`, `/story-N`, `/noticia-N`) gravada no Gist antes de publicar. Erro no próprio publicar = marca "conferir" e não tenta de novo.
+- Secrets: `INSTAGRAM_TOKEN` (SUAT, não vence) e `INSTAGRAM_ID`. Token conferido em 13/12: OK (@thesummitodos).
+- No Telegram: só o aviso final (PDF + links) e cada "✅ Postado no Instagram" com link; se algo falha, "⚠️ ... parou" e nada sai pela metade. Já publicada no site = não roda de novo.
+- **Na mão:** Actions → "Edição automática do dia" → Run workflow (data; modo `tudo`, `site` ou `previa`; `reescrever=sim` refaz seleção e Claude). Actions → "Instagram (fila do dia)" posta o que deu a hora. Os botões do Telegram continuam iguais.
+- Skill /edicao, FORMATO e receita pedem `resumo:` (90 a 110 palavras, ` // ` separa 2 parágrafos), `em_uma_linha:`, `chamada_insta:` e `numeros:` em cada matéria.
+
 
 ### Minuto The Summit (07-08/12; robô @minutosummitbot, só do Henrique, separado da revista)
 - Jornal de 1 minuto sobre **o que mexe no bolso e nos direitos** (apps, golpes, trabalho, consumidor, bolso, direitos; sem meme/fofoca/futebol/eleição). Código em `minuto/` (guia `minuto/LEIA-ME.md`, ajustes em `minuto/config.json`), workflow `minuto.yml` (todo dia ~6h07 e Run workflow com opções vídeo/repetir).
@@ -67,6 +76,9 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 ---
 
 ## Pendências
+000. **Acompanhar a 1ª edição automática (segunda 14/12, 4h27):** aviso no Telegram ~5h; carrossel às 6h. Conferir no Actions se o Claude escreveu e quanto tempo levou.
+000a. Henrique: adicionar a permissão `instagram_manage_insights` no app "The Summit Robô" (Editar permissões) para o robô ler métricas depois.
+000b. As imagens do Instagram (~27 por dia) entram no histórico do git; se o repositório crescer demais, trocar por outro lugar público.
 00. ✅ **Menu do Minuto LIGADO (08/12):** botão fixo 📋 Menu no rodapé do @minutosummitbot abre 🎬 Gerar agora (com vídeo) / 📰 Só notícias; comandos /menu /minuto /noticias. Função `functions/api/minuto.js` (Cloudflare). Sem secret novo: o segredo do webhook é SHA-256 de "minuto-webhook|" + `MINUTO_TELEGRAM_TOKEN` (o secret do token tem espaço no fim; o workflow limpa). Trocou o token? Rodar Actions → Configurar Minuto e copiar o "resumo do segredo" do log para `SEGREDO_SHA` na função. O robô não usa mais getUpdates.
 00a. **Minuto:** ouvir o vídeo e ajustar pronúncia (`pronuncia` no config), atraso dos quadrinhos (`ANTES` em `video.mjs`) e a trilha. Reddit: criar app em reddit.com/prefs/apps e secrets `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` (podem pedir aprovação). Fotos 🔴 entram no vídeo com crédito (decisão do Henrique: "não importa a origem"); risco de direito autoral avisado.
 00b. ✅ (07/12) Regra da data corrigida: edição montada antes do meio-dia leva a data de hoje e cobre as notícias de ontem. Antes: **Número da edição no Gist:** a Nº 13 (27/11) saiu do robô como Nº 14 de 28/11 e foi corrigida à mão no PDF e no site. Conferir/ajustar o `numero.json` do Gist e a regra de data do robô (`proximaEdicao()` em `bot/robo/robo.mjs` sempre usa "amanhã", errado quando a edição é montada de madrugada).
@@ -220,4 +232,10 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Vídeo: testadas as vozes do Piper (Faber, Cadu, Jeff, Edresson); **Henrique escolheu Faber, 1,5x**, reloginho em vez de barrinhas, quadrinhos explicativos, tudo **sem IA**. Trilha: a animada (124 BPM) não agradou; trocada por lo-fi 100 BPM. Quadrinhos sincronizados com a palavra falada (tempo estimado por fonemas; a voz Faber não dá alinhamento).
 - GitHub não traz mais ffmpeg: vem do pacote `ffmpeg-static` em `minuto/`. Este PC não tem nome no git configurado: commits feitos com `-c user.name=henriqueneves2311`.
 - Demonstrações em `~/Vídeos/minuto-demo/` (v2, v3, v4 sincronizado com lo-fi).
+
+### Sessão de 13/12/2026 (nuvem): tudo automático
+- Juntados no main: `posts.mjs` e o edital novo (ramo claude/posts-edital), `instagram-api.mjs` e o `apagar` do `gravarNoGitHub` (ramo claude/revista-4x5-carrossel; a revista 4:5 dele ficou descartada).
+- Criados `diario.yml` (edição automática), `instagram.yml` e `instagram-fila.mjs` (fila sem repetir). No robô: modo quieto (Telegram só com avisos), data forçada por `EDICAO_DATA`, pedido gravado direto para o Claude, `autoPublicar` (edital + posts + site + fila).
+- Testado aqui: montador + posts com a edição de 10/12 (10 slides, 5 stories, 4 posts; imagens conferidas). Token da Meta conferido pelo GitHub.
+- Henrique pediu: **só de segunda a sexta**. Hoje (domingo) nada foi postado; rodada a prévia do caminho automático (modo previa, data 13/12).
 
