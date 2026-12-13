@@ -877,7 +877,7 @@ async function autoPublicar(u) {
   }
   estado.edicaoResumo = resumo;
   estado.ultimoPdfNome = basename(pdf, '.pdf');
-  await chamarNewsletter(pub.dataIso);
+  const newsAgora = await chamarNewsletter(pub.dataIso);
   // 4. a fila do Instagram e o que já deu a hora
   let erroIg = '';
   if (postar) {
@@ -918,6 +918,7 @@ async function autoPublicar(u) {
   const legenda =
     `✅ <b>Edição Nº ${esc(pub.numero)} no ar</b> (${pub.qtd} matérias)\n🌐 ${site}` +
     (pub.slugManchete ? `\n📰 ${site}/materia/${pub.slugManchete}` : '') +
+    `\n📧 Newsletter: ${newsAgora ? 'saindo agora' : 'sai às 6h10'} (a mesma edição, em rolagem)` +
     linhaIg;
   const enviado = await enviarArquivo(chat, pdf, legenda, DEPOIS_PDF).catch(async (e) => (console.log('Telegram:', e.message), enviar(chat, legenda, VOLTAR).catch(() => null)));
   estado.ultimoPdfId = enviado?.document?.file_id || estado.ultimoPdfId;

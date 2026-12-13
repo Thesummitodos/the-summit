@@ -39,6 +39,9 @@ for (const f of readdirSync(dirMat).filter((f) => f.endsWith('.md'))) {
 }
 const vistos = new Set();
 const materias = (ed.paginas || []).map((p) => p.materia && porSlug.get(p.materia)).filter((m) => m && !vistos.has(m.slug) && vistos.add(m.slug));
+// matéria da edição sem página marcada no PDF (o montador não achou o título) também entra: a newsletter é a
+// edição inteira (13/12: a das bets ficava de fora na Nº 21)
+for (const m of porSlug.values()) if ((m.edicao instanceof Date ? m.edicao.toISOString() : String(m.edicao || '')).slice(0, 10) === data && !vistos.has(m.slug) && !/coluna/i.test(m.editoria || '')) vistos.add(m.slug) && materias.push(m);
 if (!materias.length) throw new Error(`A edição ${data} não tem matérias publicadas.`);
 
 // ---------- texto informal, sem IA ----------
@@ -282,8 +285,10 @@ function montarHtmlEdital({ cot, edicaoUrl, emPrevia }) {
     <div style="font:16px/1.6 ${SERIF};color:${C.preto};text-align:center">A edição de hoje foi imparcial? O que achou? Responda este e-mail: a gente lê todas as respostas, e o melhor comentário sai na próxima edição.</div>
     <div style="text-align:center;margin-top:16px"><a href="${edicaoUrl}" style="display:inline-block;border:1px solid ${C.preto};padding:11px 18px;font:700 13px/1 ${SANS};color:${C.preto};text-decoration:none">Ver a revista em PDF no site</a></div>`)}
   <tr><td style="background:${C.preto};padding:28px">
-    <div style="font:700 28px/1.1 ${SERIF};color:${C.creme}">até amanhã</div>
-    <div style="font:15px/1.55 ${SERIF};color:#cfc6b6;margin-top:6px">A próxima edição chega às 6h, no site, no Instagram e no seu e-mail. Gostou? Encaminhe para alguém que precisa ficar por dentro.</div>
+    <div style="font:700 13px/1.2 ${SANS};color:${C.ouro};text-transform:uppercase;letter-spacing:1px">Siga o The Summit</div>
+    <div style="font:700 28px/1.1 ${SERIF};color:${C.creme};margin-top:4px">Notícia nova todo dia</div>
+    <div style="font:15px/1.55 ${SERIF};color:#cfc6b6;margin-top:6px">O que mexe no seu bolso e nos seus direitos, de segunda a sexta às 6h, no site, no Instagram e no seu e-mail. Ao longo do dia, cada notícia explicada num post no <a href="https://www.instagram.com/thesummitodos/" style="color:${C.ouro}">@thesummitodos</a>.</div>
+    <div style="background:${C.verm};color:#fff;font:700 17px/1.3 ${SERIF};padding:14px 16px;margin-top:14px">Gostou? Encaminhe esta edição para quem precisa saber.</div>
     <div style="border-top:1px solid #3a342d;margin-top:18px;padding-top:12px;font:12px/1.6 ${SANS};color:#cfc6b6">
       <b style="font:700 16px ${SERIF};color:${C.creme}">THE SUMMIT</b> · <a href="${SITE}/?${utm}" style="color:${C.ouro};text-decoration:none">thesummitbrasil.com.br</a> · política, economia, religião e direito<br>
       Você recebe este e-mail porque se inscreveu na newsletter do The Summit. <a href="${descadastro}" style="color:#cfc6b6">Não quero mais receber</a> · Instituto Direito de Todos
