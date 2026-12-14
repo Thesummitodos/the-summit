@@ -244,6 +244,8 @@ jobs:
           LINKS_YOUTUBE: ${{ inputs.links }}
         run: |
           ls videos-saida/montados-*.json > /dev/null 2>&1 || { echo "Nenhum vídeo ficou pronto."; exit 1; }
+          # ffmpeg: recodifica o Reel que a Meta recusar
+          (sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1) || true
           node bot/video/videos.mjs publicar "$D" "$PWD/videos-saida" || [ $? = 2 ]
       - uses: actions/upload-artifact@v4
         with:
