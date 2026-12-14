@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+const contato = 'thesummitodos@gmail.com';
+---
+<Base title="Política de privacidade" description="Como o The Summit trata os dados de leitores, assinantes da newsletter e das contas ligadas aos nossos canais.">
+  <article class="pagev priv">
+    <div class="tag">The Summit</div>
+    <h1 class="h">Política de privacidade</h1>
+    <p class="fina">Atualizada em 14 de dezembro de 2026.</p>
+
+    <h2>Quem somos</h2>
+    <p>O The Summit é uma revista digital diária de política, economia, religião e direito, mantida pelo Instituto Direito de Todos. Este documento vale para o site thesummitbrasil.com.br, a newsletter e as ferramentas automáticas que usamos para publicar nos nossos canais (Instagram e YouTube).</p>
+
+    <h2>Leitores do site</h2>
+    <p>Você pode ler o site sem cadastro. Não usamos cookies de propaganda. A hospedagem (Cloudflare) registra dados técnicos de acesso, como endereço IP e navegador, para segurança e estatísticas de visitas, sem identificar quem é o leitor.</p>
+
+    <h2>Newsletter</h2>
+    <p>Quem assina informa só o e-mail. Ele é guardado no Brevo, o serviço que envia a newsletter, e usado apenas para mandar as edições do The Summit. Toda mensagem tem um link para cancelar a assinatura, e o e-mail sai da lista na hora. Não vendemos nem repassamos a lista a ninguém.</p>
+
+    <h2>Ferramentas de publicação e dados do Google</h2>
+    <p>O aplicativo "The Summit Robô" publica os vídeos da própria revista no canal do The Summit no YouTube, por meio da YouTube Data API. Ele só acessa a conta do próprio The Summit, com autorização dada pela revista, e usa essa permissão apenas para enviar vídeos e conferir qual canal está conectado. Não acessa dados de leitores nem de outros usuários do Google, não guarda dados do YouTube além do necessário para saber o que já foi publicado e não compartilha nada com terceiros.</p>
+    <p>O uso de informações recebidas das APIs do Google segue a <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado. Ao usar o YouTube, valem também os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Termos de Serviço do YouTube</a> e a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>. A autorização pode ser retirada a qualquer momento em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</p>
+
+    <h2>Seus direitos</h2>
+    <p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir acesso, correção ou exclusão dos seus dados. Basta escrever para <a href={`mailto:${contato}`}>{contato}</a>.</p>
+  </article>
+</Base>
+
+<style>
+  .priv{max-width:760px}
+  .priv h2{font-size:1.25rem;margin:1.6em 0 .4em}
+  .priv p{line-height:1.6;margin:0 0 .9em}
+</style>
