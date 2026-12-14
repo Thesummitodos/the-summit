@@ -6,7 +6,7 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 ---
 
-## Estado atual (atualizado em 13/12/2026)
+## Estado atual (atualizado em 14/12/2026)
 
 ### Despertador da Cloudflare (14/12)
 - O relógio do GitHub atrasou ~3 h e pulou horários em 14/12 (a edição das 4h27 não rodou; o post das 9h não saiu). Agora o Worker **`the-summit-despertador`** (conta Cloudflare da marca, código em `cloudflare/despertador/`, cron `4,27,34 * * * *` UTC) chama o GitHub na hora exata, de seg a sex: `diario.yml` às 4h27; `instagram.yml` às 6h, 9h, 12h, 15h, 18h, 21h e 7h30/10h30/13h30/16h30/19h30 (Reels, quando houver). Os horários do próprio GitHub ficam como reserva (rodar duas vezes não repete nada).
@@ -23,7 +23,14 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Skill /edicao, FORMATO e receita pedem `resumo:` (90 a 110 palavras, ` // ` separa 2 parágrafos), `em_uma_linha:`, `chamada_insta:` e `numeros:` em cada matéria.
 
 
-### Vídeo por notícia no YouTube + Shorts + Reels (14/12: código no GitHub, prévia no GitHub; `automatico: false` até o ok do Henrique)
+### VÍDEOS LIGADOS NO AUTOMÁTICO (14/12, noite; `automatico: true`)
+- **Fluxo diário (seg a sex, sem PC):** `diario.yml` (edição, 3h17/4h47) → `videos.yml`: 1 máquina por notícia, em paralelo: agente **roteirista** (`.claude/agents/roteirista-video.md`: pesquisa + FALA e TELA de cada cena, `roteiro-N.md`) → agente **animador** (`animador-video.md`: `noticia-N.json` da lousa, olha a folha de fotos) → monta (lousa contínua `bot/video/lousa.mjs` + `lousa-runtime.js`, voz edge-tts pt-BR-AntonioNeural com a Faber de reserva, fotos e retratos do Commons) → 1 máquina publica: YouTube (vídeo + Short), Reel à Meta → fila do Instagram (Reels 7h30, 10h30, 13h30, 16h30, 19h30) → links no Telegram. A 2ª rodada da edição não refaz (passo `feito`). Cerca de 20 min no total.
+- **Sem story** (pedido do Henrique). Short e Reel terminam com "Vídeo completo no YouTube · Canal The Summit Brasil"; a legenda do Reel chama para o canal.
+- **YouTube ainda trava os envios da API como privados** (falta a auditoria). Combinado com o Henrique: ele muda para Público pelo app YouTube Studio no celular. Na hora de postar a notícia no Instagram, `instagram-fila.mjs` confere se o vídeo já está público e, se estiver, põe o link na legenda. Respostas do formulário da auditoria prontas em `~/Documentos/auditoria-youtube-the-summit.md` (o Henrique envia). O login automático do Google no Brave (puppeteer) é recusado: não tentar.
+- **Toda notícia com foto** (pedido do Henrique, vale a partir de 15/12): `montar.mjs` tenta de novo pelo tema (mpox = vírus/vacinação, dengue, vacina, hospital) e pela seção se a notícia ficou sem foto.
+- Reel recusado pela Meta ("ProcessingFailedError") é recodificado com ffmpeg e reenviado. Na mão: Actions → "Vídeos das notícias" → data, modo `tudo`, `so` (ex.: 1); `links` aceita vídeos subidos à mão pelo Studio.
+
+### Vídeo por notícia no YouTube + Shorts + Reels (histórico do desenvolvimento, 13-14/12)
 - **Padrão aprovado pelo Henrique (14/12, à tarde):** estilo das 4 referências do canal Finanças Ilustradas (`~/Vídeos/referencias/ref-*.mp4`): desenhos coloridos com sombra, bonecos de palito fazendo ações, personagens de terno com crachá para pessoas reais, título do capítulo no alto com sublinhado vermelho, carimbos, folhinhas, fotos de polaroide; **7 a 10 minutos por notícia**, com o Claude **pesquisando na internet** (WebSearch/WebFetch, só fatos de fontes lidas, listadas em `fontes`); **estrutura fixa INÍCIO (a origem do assunto, quem começou a falar disso) → MEIO (a notícia de hoje) → FIM (o que vem e como pesa no bolso)**, explicando do zero sempre; **miniatura chamativa** (fundo escuro, frase ambígua/pergunta com tarja vermelha, foto de licença livre da pessoa famosa citada, puxada do verbete da Wikipédia, com crédito na capa e na descrição) e título do YouTube no mesmo tom, sem mentir. Voz Faber 1,15x. Prévia aprovada: `~/Vídeos/previa-the-summit-3/` (8min24, notícia da escala 5x2 de 14/12).
 - Piper + voz Faber instalados no PC para prévias: `~/.local/opt/piper` (venv) e `~/piper-vozes/`. Rodar local: `PIPER_PYTHON=~/.local/opt/piper/bin/python PIPER_VOZ=~/piper-vozes/pt_BR-faber-medium.onnx CHROME=/usr/bin/brave-browser FFMPEG=~/.local/opt/ffmpeg-nvenc/bin/ffmpeg` (com teto de memória).
 - Pedido do Henrique: de segunda a sexta, ligado à edição (`diario.yml` → `edicoes-claude/AAAA-MM-DD.txt`), um vídeo para o YouTube de até 15 min feito sozinho com as notícias do dia. Dele saem cortes 9:16 de até 60 s, que vão para o YouTube Shorts e, os mesmos, como Reels no @thesummitodos. Tudo sem botão; no Telegram chegam só os links (ou o erro, e aí nada sai pela metade). Nunca repetir post: chaves gravadas no Gist do robô, como em `instagram-fila.mjs`.
@@ -98,6 +105,7 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 ---
 
 ## Pendências
+00000. **Vídeos (14/12):** (a) Henrique: enviar o formulário da auditoria do YouTube (`~/Documentos/auditoria-youtube-the-summit.md`); até lá, mudar os vídeos para Público no celular todo dia; (b) acompanhar a 1ª rodada automática de 15/12 (vídeos prontos antes das 9h? link no post?); (c) verificar o canal por telefone (youtube.com/verify) para a miniatura própria valer; (d) o Short da mpox teve poucas fotos: se o Henrique achar fraco, pedir ao animador mais fotos no corte em pé.
 0000. **Vídeo/Shorts/Reels (13/12):** (a) Henrique: mandar o layout do vídeo e responder se é 1 vídeo por dia ou 1 por notícia; (b) ✅ Google Cloud e (c) ✅ secrets do YouTube (13/12); verificar o canal novo por telefone em youtube.com/verify (miniatura própria e vídeo de mais de 15 min); (d) ✅ código do vídeo, cortes e fila feito (só no PC); falta: Henrique opinar sobre a 2ª prévia; voz (pedir para baixar Piper ~30 MB + voz Faber ~63 MB no PC, ou testar já no GitHub); depois commit/push (com o ok dele) e prévia no GitHub com o Claude escrevendo os roteiros; só então `automatico: true` em `bot/video/config.json`; (e) pedir a auditoria do YouTube depois que estiver rodando; (f) commitar `bot/youtube/` e a mudança no `instagram-api.mjs`.
 000. **Acompanhar a 1ª edição automática (segunda 14/12, 4h27):** aviso no Telegram ~5h; carrossel às 6h. Conferir no Actions se o Claude escreveu e quanto tempo levou.
 000a. Henrique: adicionar a permissão `instagram_manage_insights` no app "The Summit Robô" (Editar permissões) para o robô ler métricas depois.
@@ -279,3 +287,9 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Henrique mandou o layout (vídeo "Desenhando Por Que a Equatorial..." do canal Finanças Ilustradas, baixado em `~/Vídeos/referencias/` com o yt-dlp atualizado em `~/.local/bin/yt-dlp`), pediu só a paleta do The Summit e **1 vídeo por notícia**, com o corte em pé no story e o link do YouTube na legenda do post da notícia.
 - Feito em `bot/video/` + `videos.yml` + mudanças em `instagram-api.mjs` (vídeo por arquivo: Reels e stories), `instagram-fila.mjs` (tipos `reel`/`storyvideo`, `atualizarFila`) e `instagram.yml` (horários dos Reels). Cota de envio de vídeo do YouTube: 100/dia (separada).
 - 1ª prévia reprovada (texto demais); 2ª com desenhos em `~/Vídeos/previa-the-summit/`. Nada commitado: o Henrique quer ver a prévia antes de subir. Próximo: opinião dele, voz, push e prévia no GitHub.
+
+### Sessão de 14/12/2026 (PC, tarde e noite): vídeos na lousa, agentes e automático
+- O Henrique reprovou a cara de slide e a voz Faber; pediu um agente só de roteiro (fala + o que aparece na tela), fotos do que se fala com setas, miniatura sempre com foto. Feito: lousa contínua com câmera, agentes roteirista e animador, voz edge-tts (Antonio), conferidores, folha de fotos. Prévia da notícia 4 (praia) aprovada: "tá maravilhoso".
+- Pedidos dele: vídeos 1, 2 e 3 de hoje e upload hoje; de amanhã em diante tudo automático de madrugada; Short no YouTube e Reel chamando para o YouTube; sem story; link do YouTube na legenda do post da notícia; toda notícia com foto (a da mpox saiu sem).
+- Os 3 roteiros e as 3 animações foram feitos pelos agentes neste PC; tudo enviado pelo GitHub (`videos.yml` novo, uma máquina por notícia). 4 vídeos + 4 Shorts no YouTube (privados; o Henrique deixa público no celular); Reels 2, 3 e 4 na fila; o Reel 1 foi recusado pela Meta e o robô passou a recodificar e reenviar.
+
