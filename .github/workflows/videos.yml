@@ -120,25 +120,34 @@ jobs:
           npm install -g @anthropic-ai/claude-code > /dev/null
           [ "${{ inputs.reescrever }}" = "sim" ] && rm -f "$P"/noticia-*.json
           FERR="Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(ls:*),Bash(cat:*),Bash(wc:*),Bash(node bot/video/videos.mjs conferir:*)"
-          # um Claude por notícia (cada uma com pesquisa na internet, 7 a 10 minutos)
-          for M in "$P"/materia-*.txt; do
-            N=$(basename "$M" .txt | sed 's/materia-//'); J="$P/noticia-$N.json"
-            [ -s "$J" ] && continue
-            claude -p "Escreva o roteiro do vídeo da notícia $N do The Summit. Leia e siga à risca bot/video/ROTEIRO-VIDEO.md (7 a 10 minutos, 1.100 a 1.500 palavras, INÍCIO com a origem do assunto, MEIO com a notícia de hoje, FIM com o que vem e como pesa no bolso, capítulos, mais desenho que texto) e veja o exemplo bot/video/exemplo-roteiro.json. A notícia está em $M. Pesquise na internet o contexto (WebSearch e WebFetch) e use só fatos de fontes que você leu, listadas em fontes. Não invente nada. Sem travessão. Grave $J. Depois rode node bot/video/videos.mjs conferir $D e corrija o que aparecer sobre noticia-$N. NÃO faça commit nem push e não mexa em outros arquivos." \
-              --permission-mode acceptEdits --allowedTools "$FERR" --max-turns 120 --output-format text > /dev/null || echo "Claude parou na notícia $N"
+          # um Claude por notícia (cada uma com pesquisa na internet, 7 a 10 minutos); a saída dele fica no log
+          escrever() {
+            local N="$1" M="$2" J="$3" LOG="$RUNNER_TEMP/claude-$1.log"
+            claude -p "Escreva o roteiro do vídeo da notícia $N do The Summit. Leia e siga à risca bot/video/ROTEIRO-VIDEO.md (7 a 10 minutos, 1.100 a 1.500 palavras, INÍCIO com a origem do assunto, MEIO com a notícia de hoje, FIM com o que vem e como pesa no bolso, capítulos, mais desenho que texto) e veja o exemplo bot/video/exemplo-roteiro.json. A notícia está em $M. Pesquise na internet o contexto (WebSearch e WebFetch, no máximo umas 12 buscas) e use só fatos de fontes que você leu, listadas em fontes. Não invente nada. Sem travessão. IMPORTANTE: grave $J assim que tiver um primeiro roteiro completo (mesmo que precise melhorar) e depois melhore o mesmo arquivo. No fim rode node bot/video/videos.mjs conferir $D e corrija o que aparecer sobre noticia-$N. NÃO faça commit nem push e não mexa em outros arquivos." \
+              --permission-mode acceptEdits --allowedTools "$FERR" --max-turns 200 --output-format text > "$LOG" 2>&1
+            echo "== Claude, notícia $N (saída $?): últimas linhas"; tail -n 12 "$LOG"
+          }
+          for rodada in 1 2; do
+            for M in "$P"/materia-*.txt; do
+              N=$(basename "$M" .txt | sed 's/materia-//'); J="$P/noticia-$N.json"
+              [ -s "$J" ] || escrever "$N" "$M" "$J"
+            done
           done
+          OK=sim
           for tentativa in 1 2; do
-            if OUT=$(node bot/video/videos.mjs conferir "$D"); then echo "$OUT"; break; fi
-            echo "$OUT"
-            [ $tentativa = 2 ] && exit 1
-            claude -p "Os roteiros em $P têm problemas. Corrija SÓ o que está listado abaixo, seguindo bot/video/ROTEIRO-VIDEO.md (pode pesquisar mais na internet), sem inventar nada e sem travessão. Não faça commit.
-          $OUT" --permission-mode acceptEdits --allowedTools "$FERR" --max-turns 120 --output-format text > /dev/null || true
+            if OUT=$(node bot/video/videos.mjs conferir "$D"); then echo "$OUT"; OK=sim; break; fi
+            echo "$OUT"; OK=nao
+            [ $tentativa = 2 ] && break
+            claude -p "Os roteiros em $P têm problemas. Corrija SÓ o que está listado abaixo, seguindo bot/video/ROTEIRO-VIDEO.md (pode pesquisar mais na internet), sem inventar nada e sem travessão. Se um noticia-N.json não existe, escreva-o a partir de $P/materia-N.txt. Não faça commit.
+          $OUT" --permission-mode acceptEdits --allowedTools "$FERR" --max-turns 200 --output-format text > "$RUNNER_TEMP/claude-corrige.log" 2>&1 || true
+            tail -n 12 "$RUNNER_TEMP/claude-corrige.log"
           done
           git config user.name "Robô The Summit"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$P"
           git commit -q -m "Roteiros dos vídeos de $D (Claude, automático)" || true
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep $((i*5)); done
+          [ "$OK" = sim ] || { echo "Os roteiros não passaram na conferência (os prontos ficaram salvos)."; exit 1; }
 
       - name: 3. Montar os vídeos
         if: steps.dia.outputs.pular != 'sim'
