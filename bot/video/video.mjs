@@ -190,6 +190,18 @@ function tempos(tela, fala, audio, durCena) {
       break;
     }
   }
+  // a tela nunca fica vazia: o primeiro desenho entra logo no começo da cena (os outros seguem a fala)
+  const grupos = [t.elementos, t.itens, t.fatias, t.marcos, t.passos, t.atores, t.esquerda && t.direita ? [t.esquerda, t.direita] : null].filter((g) => Array.isArray(g) && g.length);
+  for (const g of grupos) {
+    const com = g.filter((e) => e && typeof e.at === 'number');
+    if (!com.length) continue;
+    const primeiro = com.reduce((a, b) => (b.at < a.at ? b : a));
+    if (primeiro.at > 0.6) {
+      const desloc = primeiro.at - 0.35;
+      primeiro.at = 0.35;
+      if (primeiro.balao?.at) primeiro.balao.at = Math.max(0.8, primeiro.balao.at - desloc);
+    }
+  }
   return t;
 }
 
@@ -361,17 +373,18 @@ export async function miniatura(roteiro, { pasta, chrome, editoria }) {
 *{margin:0;box-sizing:border-box}body{width:1280px;height:720px;background:#191612;font-family:'PT Sans Narrow';position:relative;overflow:hidden;color:#F2EEE7}
 .foto{position:absolute;right:0;top:0;width:620px;height:720px;background-size:cover;background-position:center 20%;filter:contrast(1.08) saturate(1.05)}
 .sombra{position:absolute;right:0;top:0;width:620px;height:720px;background:linear-gradient(90deg,#191612 0%,rgba(25,22,18,.7) 14%,rgba(25,22,18,0) 38%)}
-.ico{position:absolute;right:70px;top:150px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.disco{position:absolute;right:50px;top:150px;width:420px;height:420px;border-radius:50%;background:#F2EEE7;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.disco .ico{filter:drop-shadow(0 10px 12px rgba(25,22,18,.25))}
 .bar{position:absolute;left:0;right:0;top:0;height:16px;background:#B3321F}
-.txt{position:absolute;left:64px;top:0;bottom:0;width:${foto ? 720 : 760}px;display:flex;flex-direction:column;justify-content:center}
+.txt{position:absolute;left:64px;top:0;bottom:0;width:${foto ? 720 : 640}px;display:flex;flex-direction:column;justify-content:center}
 .ed{display:inline-block;align-self:flex-start;background:#E2A23B;color:#191612;font-size:32px;letter-spacing:3px;padding:6px 18px;text-transform:uppercase;margin-bottom:22px}
-h1{font-size:${tam}px;line-height:.98;text-transform:uppercase;text-shadow:0 6px 18px rgba(0,0,0,.5)}
+h1{font-size:${foto ? tam : Math.round(tam * 0.86)}px;line-height:.98;text-transform:uppercase;text-shadow:0 6px 18px rgba(0,0,0,.5)}
 h1 em{font-style:normal;background:#B3321F;color:#F2EEE7;padding:0 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 p{font:700 40px/1.2 'PT Serif',serif;color:#D6CDBF;margin-top:24px}
 .lg{position:absolute;left:64px;bottom:34px;font:700 34px 'PT Serif',serif;letter-spacing:6px;color:#F2EEE7}
 .cred{position:absolute;right:14px;bottom:10px;font-size:15px;color:#F2EEE7;opacity:.85;text-shadow:0 1px 4px #000;max-width:600px;text-align:right}
 </style></head><body>
-${foto ? `<div class="foto" style="background-image:url(${foto.dataUrl})"></div><div class="sombra"></div><div class="cred">Imagem: ${esc(foto.credito)}</div>` : icone(m.icone || 'tribunal', 470)}
+${foto ? `<div class="foto" style="background-image:url(${foto.dataUrl})"></div><div class="sombra"></div><div class="cred">Imagem: ${esc(foto.credito)}</div>` : `<div class="disco">${icone(m.icone || 'tribunal', 300)}</div>`}
 <div class="bar"></div><div class="txt">${editoria ? `<div class="ed">${esc(editoria)}</div>` : ''}<h1>${esc(txt).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</h1>${m.apoio ? `<p>${esc(m.apoio)}</p>` : ''}</div><div class="lg">THE SUMMIT</div></body></html>`;
   const { default: puppeteer } = await import(requerer.resolve('puppeteer-core'));
   const nav = await puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
