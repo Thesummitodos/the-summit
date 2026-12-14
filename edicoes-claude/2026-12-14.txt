@@ -1,0 +1,263 @@
+=== EDIÇÃO ===
+numero: 22
+data: 14/12/2026
+dia_coberto: domingo, 13 de dezembro
+abertura_titulo: jornada em votação
+abertura: bom dia. o STF julga hoje a escala 5x2, que pode começar na quarta, economistas veem o IPCA de 2027 até 5,6%, e o Rio soma a 3ª morte por mpox.
+capa_destaque: 16 dez
+capa_manchete: O STF julga a escala 5x2, que pode começar na quarta
+capa_foto: Fachada do Supremo Tribunal Federal, em Brasília | Imagem: a definir
+chamadas:
+- Direitos | STF julga a escala 5x2, que pode começar na quarta
+- Seu bolso | Economistas veem IPCA de até 5,6% em 2027
+- Saúde | Rio registra a 3ª morte por mpox e recebe 25 mil doses
+- Direitos | Operação Verão no Rio divide trabalhadores e turistas
+---
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Trabalho
+titulo: STF julga a escala 5x2, que pode começar na quarta (16)
+linha_fina: O relator, Flávio Dino, votou para manter a data. A PGR pede mais prazo, e o plenário virtual decide até terça (15)
+autor: Redação The Summit
+foto: Fachada do Supremo Tribunal Federal, em Brasília | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Federal Supreme Court Brazil plenary
+numeros:
+- 42 h | Jornada semanal na transição
+- 8h24 | Limite diário sem acordo
+- 16 dez | Início da transição
+- 15 dez | Fim do julgamento virtual
+citacao: Não vislumbro razões de ordem constitucional que justifiquem a prorrogação generalizada do termo inicial de aplicação do regime de transição. | Flávio Dino, ministro do STF
+resumo: O ministro Flávio Dino, do STF, antecipou no domingo (13) o voto para manter em 16 de dezembro o início da escala 5x2. Na primeira etapa, a jornada cai de 44 para 42 horas semanais, com dois dias de descanso e sem redução salarial. // O plenário virtual julga as ações desde as 9h desta segunda (14) até as 23h59 de terça (15). A PGR quer adiar a data, e a AGU defende mantê-la. Se não houver acordo coletivo até terça, vale o limite de 8h24 por dia, sem hora extra pelos 24 minutos.
+em_uma_linha: Se o STF seguir Dino, a jornada de 42 horas e os dois dias de descanso começam na quarta (16).
+chamada_insta: O STF julga a escala 5x2, e a jornada pode cair para 42 horas já na quarta (16).
+fontes:
+- CNN Brasil: voto de Dino e calendário do julgamento (13/12/2026)
+- G1: detalhes do voto e das ações da CNI e da CNC (13/12/2026)
+- Valor: o que muda e as portarias do Ministério do Trabalho (14/12/2026)
+---
+O ministro Flávio Dino, do Supremo Tribunal Federal (STF), antecipou neste domingo (13) o voto sobre a escala 5x2. Ele defende manter o início da transição em 16 de dezembro, na próxima quarta-feira. Na primeira etapa, a jornada máxima cai de 44 para 42 horas semanais, com dois dias de descanso remunerado e sem redução salarial.
+
+## Como será o julgamento
+
+O plenário virtual começa a analisar as ações às 9h desta segunda (14). O prazo termina às 23h59 de terça (15). As ações foram propostas pela Confederação Nacional da Indústria (CNI) e pela Confederação Nacional do Comércio (CNC), que questionam pontos da transição. Se a Corte não concluir até a data, continua valendo a liminar de Dino, que manteve o dia 16.
+
+## O que Dino propõe
+
+Se patrões e sindicatos não fecharem acordo coletivo até 15 de dezembro, as 42 horas podem ser distribuídas em cinco dias de até 8 horas e 24 minutos. Os 24 minutos acima de 8 horas não geram adicional de hora extra. Isso vale só na etapa de transição, até 15 de dezembro de 2027.
+
+## O outro lado
+
+A Procuradoria-Geral da República (PGR) disse que a emenda é constitucional, mas que o prazo de dois meses para a primeira fase é insuficiente. Pediu o adiamento. A Advocacia-Geral da União (AGU) enviou parecer contra as ações que tentam suspender ou adiar a escala.
+
+## O que isso muda pra você
+
+Quem recebe por hora, dia, tarefa ou peça não pode ter perda de ganho: a portaria nº 2.184 manda ajustar o valor da unidade para manter o salário mensal. A escala 12x36 e o banco de horas continuam, mas precisam seguir os novos limites. Para telemarketing, há regras próprias de transição.
+
+:::quadro Para acompanhar
+- **Segunda (14), 9h:** o plenário virtual começa a julgar.
+- **Terça (15), 23h59:** fim do prazo do julgamento.
+- **Quarta (16):** data de início da transição.
+:::
+
+## O que muda agora
+
+Se o STF seguir o relator, a jornada de 42 horas e os dois dias de descanso começam na quarta. Se aceitar o pedido da PGR, a data pode ser empurrada.
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Preços
+titulo: Economistas veem IPCA de até 5,6% em 2027, acima do teto da meta
+linha_fina: Fim da escala 6x1, reforma tributária, El Niño e dólar pressionam os preços. A desaceleração do consumo pode aliviar
+autor: Redação The Summit
+foto: Consumidor compra alimentos em supermercado | Imagem: a definir
+busca_foto: Supermercado preços | Mercado Municipal de São Paulo | Posto de combustível
+numeros:
+- 5,6% | IPCA 2027, maior projeção (Warren)
+- 4,47% | Menor projeção (GO Associados)
+- 4,5% | Teto de tolerância da meta
+- 0,4 p.p. | Efeito da 6x1 no IPCA, na XP
+citacao: Dificilmente isso não vai ter um rebote inflacionário nos primeiros meses. | Rodolpho Sartori, economista da Buysidebrazil
+resumo: A inflação oficial pode fechar 2027 com alta de até 5,6%, acima da meta de 3% e do teto de tolerância, de 4,5%, segundo projeções ouvidas pelo InfoMoney. A menor estimativa é de 4,47%, da GO Associados. No meio do caminho, o Asa projeta 5% e a XP, 5,5%. // Pesam o fim da escala 6x1, a reforma tributária, o El Niño e o dólar. A XP calcula até 0,4 ponto percentual do fim da 6x1. A Warren vê 0,27 ponto da reforma tributária. Juros altos e a devolução dos preços dos alimentos podem segurar os reajustes.
+em_uma_linha: Serviços, combustíveis e alimentos devem pesar mais no começo de 2027, e os juros altos podem segurar parte da alta.
+chamada_insta: A inflação de 2027 pode passar do teto da meta, e o seu bolso sente primeiro.
+fontes:
+- InfoMoney: "Inflação em 2027: El Niño, fim da escala 6×1 e reforma tributária pressionam preços" (14/12/2026)
+- Poder360: agenda da semana e o fim da escala 6x1 (14/12/2026)
+---
+A inflação oficial do país pode encerrar 2027 com alta de até 5,6%, segundo projeções ouvidas pelo InfoMoney. O número fica acima da meta de 3% e também acima do teto de tolerância, de 4,5%. A estimativa mais baixa é de 4,47%, da consultoria GO Associados. No intervalo, o Asa projeta 5% e a XP Investimentos, 5,5%.
+
+## O que pressiona
+
+O fim da escala 6x1 é um dos principais vetores. A transição começa em 16 de dezembro e vai até dezembro de 2027. Para Gesner Oliveira, da GO Associados, o custo do trabalho formal sobe 8% por unidade produzida, e o repasse pode elevar os preços em 1,2% na transição, sobretudo em serviços e comércio. A XP calcula até 0,4 ponto percentual no IPCA de 2027. O banco Daycoval vê 0,5 ponto percentual em 2027 como fator de risco.
+
+## Impostos, combustível e escola
+
+A reforma tributária também entra na conta. A Warren incorporou 0,27 ponto percentual, com a cobrança da CBS a partir de 8 de janeiro, junto com o fim da desoneração dos combustíveis. Soma-se o reajuste de 9,24% nas mensalidades dos cursos regulares, que deve adicionar 0,10 ponto percentual, segundo a Warren.
+
+## O outro lado
+
+O consumo mais fraco por causa dos juros restritivos, a devolução das altas nos preços dos alimentos e uma possível melhora no cenário fiscal e geopolítico podem aliviar. O El Niño pode pesar nos dois sentidos, e economistas dizem que ainda é difícil medir o efeito.
+
+## O que isso muda pra você
+
+Serviços e alimentos in natura devem pesar mais no começo do ano. Os alimentos in natura seguem pressionados pelo menos até o início do segundo trimestre, diz Rodolfo Margato, da XP.
+
+:::quadro Onde a conta pode pesar
+- **Serviços e comércio:** repasse do custo de trabalho.
+- **Combustíveis:** CBS a partir de 8 de janeiro.
+- **Escola:** reajuste de 9,24% nas mensalidades.
+:::
+
+## O que muda agora
+
+Na terça (15), o Banco Central publica a ata do Copom, e o mercado vai ler o recado sobre juros. Antes de fechar compras grandes no início de 2027, vale pesquisar preço.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Saúde
+titulo: RJ registra a 3ª morte por mpox e recebe 25 mil doses de vacina
+linha_fina: A vítima tinha cerca de 27 anos, era de Magé e estava internada na Fiocruz. O estado soma 769 casos confirmados
+autor: Redação The Summit
+foto: Frascos de vacina em unidade de saúde | Imagem: a definir
+busca_foto: Fundação Oswaldo Cruz | Mpox vaccine | Instituto Nacional de Infectologia Evandro Chagas
+numeros:
+- 769 | Casos confirmados no RJ
+- 3 | Mortes por mpox no estado
+- 25 mil | Doses recebidas pelo SUS
+- 118 | Infecções em 2025 no RJ
+citacao: É fundamental evitar qualquer forma de preconceito, discriminação ou estigmatização contra pacientes, crianças e famílias afetadas. | INI/Fiocruz
+resumo: O estado do Rio registrou a 3ª morte por mpox. O homem, de cerca de 27 anos, morava em Magé e morreu no sábado (12), internado na Fiocruz. O estado tem 2.787 notificações e 769 casos confirmados, contra 118 infecções em 2025. // O Ministério da Saúde recebeu na quinta (10) 25 mil doses da vacina, que podem imunizar mais de 60 mil pessoas em duas doses. Não há data para a distribuição aos estados. Em Magé, são cinco moradores com a doença. Com lesões na pele, procure atendimento e fique em isolamento até o resultado.
+em_uma_linha: Com lesões suspeitas na pele, procure atendimento médico e mantenha o isolamento até o resultado do exame.
+chamada_insta: O Rio registra a 3ª morte por mpox. Saiba os sinais e o que fazer.
+fontes:
+- G1 Rio: "RJ registra 3ª morte por mpox; nova vítima era de Magé" (13/12/2026)
+- CNN Brasil: "Rio de Janeiro confirma terceira morte por mpox" (13/12/2026)
+---
+O estado do Rio de Janeiro registrou a terceira morte por mpox. A vítima, um homem de cerca de 27 anos, morava em Magé, na Baixada Fluminense, e estava internada na Fundação Oswaldo Cruz (Fiocruz). Ele morreu no sábado (12). O Instituto Nacional de Infectologia Evandro Chagas (INI/Fiocruz) e a Secretaria de Saúde de Magé confirmaram o óbito no domingo (13).
+
+## Os números do estado
+
+O Rio tem 2.787 notificações. Desse total, 769 casos foram confirmados, sendo 726 em homens e 43 em mulheres. Outros 1.420 foram descartados, 29 tiveram exames inconclusivos ou não coletados e 569 seguem em investigação. Em 2025, foram 118 infecções. Magé tem cinco moradores com a doença. A primeira morte do ano no Brasil ocorreu na capital fluminense, em outubro, e foi confirmada em novembro.
+
+## Como a doença se transmite
+
+O vírus passa principalmente pelo contato direto com lesões na pele, fluidos ou secreções de uma pessoa infectada, pelo contato próximo e prolongado e por objetos contaminados, como toalhas e roupas de cama. Segundo o INI, a maioria dos casos é leve, mas quem tem imunidade comprometida pode ter quadros graves.
+
+## O que isso muda pra você
+
+Se aparecerem manchas que viram bolhas e crostas, com ou sem febre, ínguas, dor de cabeça ou cansaço, procure um médico e fique em isolamento até o resultado do exame. Se confirmado, o isolamento vai até as lesões cicatrizarem, de duas a quatro semanas. Evite compartilhar objetos pessoais e lave bem as mãos.
+
+:::quadro Vacina
+- **Lote:** 25 mil doses chegaram na quinta (10).
+- **Rendimento:** cada frasco dá até cinco aplicações, para mais de 60 mil pessoas em duas doses.
+- **Distribuição:** sem data para os estados.
+:::
+
+## O que muda agora
+
+A Secretaria estadual de Saúde ainda não comentou o novo caso. A vacina depende da distribuição do Ministério da Saúde. Enquanto isso, a Fiocruz pede atenção aos sintomas e respeito aos pacientes.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Segurança
+titulo: Operação Verão no Rio divide trabalhadores da areia e turistas
+linha_fina: No 1º dia, a revista nos acessos das praias foi elogiada por quem passeia e criticada por quem trabalha na orla
+autor: Redação The Summit
+foto: Orla de Copacabana, no Rio de Janeiro | Imagem: a definir
+busca_foto: Praia de Copacabana | Calçadão de Copacabana | Praia de Botafogo
+numeros:
+- 60 | Pontos de checagem
+- 10 | Regiões da orla
+- 2.635 | Ocorrências nos bairros
+- 11% | Ocorrências nas praias
+citacao: Não podemos aceitar que o endereço de alguém, a cor ou condição social sejam transformados em justificativa para o constrangimento. | Luciana Boiteux, deputada estadual eleita (PSOL)
+resumo: A Operação Tolerância Zero Contra o Crime no Verão nas Praias começou no domingo (13), no Rio, e vai até fevereiro de 2027. Guardas municipais e policiais militares fazem cerca de 60 pontos de checagem, com detectores de metal, nos acessos às praias das zonas sul e sudoeste. // Turistas elogiam a sensação de segurança. Trabalhadores da areia reclamam de abordagens discriminatórias. A prefeitura diz que 11% das 2.635 ocorrências nos bairros da operação foram nas praias, número também questionado. A deputada eleita Luciana Boiteux (PSOL) critica o risco de revistas pela cor da pele.
+em_uma_linha: A operação vai até fevereiro de 2027, e há críticas a abordagens que podem se basear em cor da pele e endereço.
+chamada_insta: A Operação Verão começou no Rio. Turistas aprovam, e trabalhadores falam em abordagem injusta.
+fontes:
+- Agência Brasil: "Operação Verão no Rio: críticas de trabalhadores, elogios de turistas" (13/12/2026)
+---
+O tempo nublado afastou banhistas das praias do Rio neste domingo (13), primeiro dia da Operação Tolerância Zero Contra o Crime no Verão nas Praias, da prefeitura. Desde as 7h, agentes ficaram nos acessos às praias das zonas sul e sudoeste. A ação deve durar até fevereiro de 2027, e o objetivo é reduzir furtos e roubos.
+
+## Como funciona
+
+Guardas municipais e policiais militares fazem cerca de 60 pontos de checagem, com apoio de trabalhadores terceirizados que usam detectores de metal. A fiscalização busca armas de fogo, facas, drogas, fogos de artifício e caixas de som, proibidas nas praias. Há ainda blitzes de trânsito e fiscalização de ambulantes e de estacionamento irregular. A orla foi dividida em dez regiões.
+
+## Quem critica
+
+Entre os trabalhadores da praia, a queixa é de abordagem discriminatória, que atrapalha quem circula entre o calçadão e a areia. O entregador Jefferson, nome fictício, diz que é parado mesmo de capacete. A vendedora Paula, também nome fictício, afirma que a operação é "tolerância zero só com trabalhador". Procurada, a Polícia Militar não comentou as declarações dos camelôs sobre segurança na areia.
+
+## Quem elogia
+
+Turistas e moradores disseram que a presença policial passa segurança. A turista Suelen Cristina Francisco Leite, de 29 anos, afirmou que a operação é importante. Clara Lessa de Jesus, de 51 anos, disse que se sente mais tranquila.
+
+## O que os dados mostram
+
+Segundo a prefeitura, houve 2.635 ocorrências nos bairros da operação: 2.108 furtos (80%) e 527 roubos (20%). Só 11% delas aconteceram nas praias, e esse número também é questionado.
+
+## O que isso muda pra você
+
+Quem for à praia pode ser parado e revistado nos acessos. Leve o necessário e evite caixa de som e objetos proibidos. Se achar que a abordagem foi abusiva ou discriminatória, anote o local, o horário e, se possível, a identificação dos agentes.
+
+:::quadro Nos acessos
+- **Procurado:** armas, facas, drogas, fogos e caixas de som.
+- **Onde:** praias das zonas sul e sudoeste.
+- **Até quando:** fevereiro de 2027.
+:::
+
+## O que muda agora
+
+A operação segue por todo o verão. A discussão sobre abordagens e sobre o uso dos dados deve continuar.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: Selic a 13,75%: o juro real pesa mais que a inflação
+linha_fina: O Copom manteve a taxa, o Focus mostra preço subindo e economia devagar. Quem manda no seu mês, por ora, é o crédito caro.
+chamada_insta: Selic a 13,75%: o juro real pesa mais que a inflação
+numeros:
+- 13,75% | Selic, ao ano
+- 5,18% | IPCA 2026 no Focus
+- 0,71% | PIB 2027 no Focus
+- R$ 5,749 | Dólar nesta manhã
+em_uma_linha: Com juro real perto de 8%, o crédito segue caro e o alívio demora. Antes de parcelar, faça a conta.
+resumo: O Copom manteve a Selic em 13,75% ao ano, e o mercado acompanha hoje o primeiro Boletim Focus depois da decisão. Pelo Focus de 4 de dezembro, o IPCA de 2026 fica em 5,18%, o que deixa o juro real perto de 8% ao ano. // Para o seu bolso, juro real alto significa cartão, cheque especial e financiamento caros. O Focus também baixou o PIB de 2027 para 0,71%, então o corte de juros não deve vir rápido. Se der para adiar compra parcelada com juro, adie.
+fontes:
+- Money Times: Copom mantém a Selic em 13,75% e o Focus da semana (14/12/2026)
+- Banco Central: Boletim Focus de 4 de dezembro de 2026
+- Exame: agenda da semana e ata do Copom (14/12/2026)
+- Poder360: ata do Copom na terça (15) e prazo do 13º (14/12/2026)
+---
+Vamos direto ao ponto. O Copom manteve a Selic em 13,75% ao ano, e o mercado olha hoje o primeiro Focus depois da decisão, segundo a Money Times. Parece assunto de gente de terno, mas essa taxa define quanto custa o seu cartão, o seu financiamento e o seu cheque especial.
+
+## O juro real, na prática
+
+Faça a conta: o Focus de 4 de dezembro projeta IPCA de 5,18% para 2026. Com a Selic em 13,75%, sobra um juro real perto de 8% ao ano. Juro real é o que fica depois de descontada a inflação. Traduzindo: o dinheiro está caro, e quem deve paga essa diferença.
+
+## O que o mercado espera
+
+Em uma semana, o Focus subiu a previsão de IPCA para 2027 de 5,19% para 5,32% e baixou a de PIB de 0,90% para 0,71%. Preço subindo e economia andando devagar não dão pressa para o Banco Central cortar. A Selic projetada para 2027 é de 13,00%.
+
+## Dólar e petróleo
+
+Por volta das 6h42 desta segunda, o dólar valia R$ 5,749, e o petróleo Brent, US$ 83,83. O Focus vê o dólar em R$ 5,60 no fim de 2026. Câmbio e petróleo mexem na gasolina e nos importados, mas hoje não são o centro do seu mês. Se o dólar subir, o que é importado, ou leva insumo importado, fica mais caro junto.
+
+## O que isso muda pra você
+
+Se der para adiar compra parcelada com juro, adie. Antes de fechar crédito, compare o custo efetivo total, que reúne juros e taxas. E dívida de cartão e de cheque especial vem primeiro na fila para pagar, porque é onde o juro cobra mais. Comprar parcelado com juro é o jeito mais caro de levar qualquer coisa para casa.
+
+:::quadro Para acompanhar
+- **Terça (15):** o Banco Central publica a ata do Copom.
+- **Terça (15), 14h:** a CMO da Câmara se reúne para votar propostas.
+- **Sexta (18):** prazo final da 2ª parcela do 13º salário.
+:::
+
+Minha leitura: com juro real perto de 8%, o crédito segue caro e o alívio demora. Antes de parcelar, faça a conta.
+
+=== AGENDA ===
+---
+- **Segunda (14), 9h:** o plenário virtual do STF começa a julgar a escala 5x2; o prazo vai até terça (15), 23h59.
+- **Terça (15):** o Banco Central publica a ata do Copom.
+- **Quarta (16):** data prevista para o início da transição da escala 5x2.
