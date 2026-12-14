@@ -1,6 +1,6 @@
 # INSTAGRAM AUTOMÁTICO (13/12/2026): publica o que já deu a hora na fila do dia (bot/robo/instagram-fila.mjs).
 # A fila é gravada pela edição automática (diario.yml) no Gist do robô: 6h carrossel do edital + 5 stories;
-# 9h, 12h, 15h e 18h um post por notícia. Nunca posta a mesma coisa duas vezes (as chaves postadas ficam no Gist).
+# 9h, 12h, 15h e 18h um post por notícia (com o story em vídeo dela); Reels às 7h30, 10h30, 13h30, 16h30 e 19h30. Nunca posta a mesma coisa duas vezes (as chaves postadas ficam no Gist).
 # Roda nos horários abaixo (UTC; Brasília = UTC-3) e quando a edição automática termina.
 name: Instagram (fila do dia)
 
@@ -9,6 +9,7 @@ on:
     # de hora em hora (o GitHub atrasa os agendados): cada rodada só posta o que já deu a hora
     - cron: '4 9-23 * * 1-5' # 6h às 20h de Brasília, de segunda a sexta
     - cron: '4 0 * * 2-6' # 21h de Brasília
+    - cron: '34 10,13,16,19,22 * * 1-5' # Reels dos vídeos das notícias: 7h30, 10h30, 13h30, 16h30 e 19h30 (videos.yml)
   workflow_dispatch:
     inputs:
       antecipar:

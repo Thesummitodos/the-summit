@@ -1,0 +1,25 @@
+{
+  "_leia": "Ajustes dos vídeos das notícias (bot/video). automatico=false: só monta a prévia (nada vai ao ar). Depois do ok do Henrique na 1ª prévia, automatico=true. youtubePrivacidade: public (enquanto o Google não aprovar a auditoria, o YouTube trava em privado sozinho). horariosReel: Reels nos horários vagos do Instagram (um por notícia, na ordem). O story de cada notícia (o corte em pé) sai junto com o post da notícia. A pronúncia soma a do minuto/config.json.",
+  "automatico": false,
+  "velocidade": 1.15,
+  "youtubePrivacidade": "public",
+  "shorts": true,
+  "reels": true,
+  "stories": true,
+  "horariosReel": ["07:30", "10:30", "13:30", "16:30", "19:30"],
+  "maxNoticias": 6,
+  "pronuncia": {
+    "AGU": "A G U",
+    "PGR": "P G R",
+    "Confenen": "Confenén",
+    "TCU": "T C U",
+    "CNJ": "C N J",
+    "OAB": "O A B",
+    "TSE": "T S E",
+    "SUS": "sus",
+    "PF": "P F",
+    "BC": "Banco Central",
+    "5x2": "cinco por dois",
+    "6x1": "seis por um"
+  }
+}
