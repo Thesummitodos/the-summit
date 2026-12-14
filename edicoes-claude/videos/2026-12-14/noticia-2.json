@@ -1,75 +1,2683 @@
 {
-"noticia":2,
-"titulo":"Economistas veem IPCA de até 5,6% em 2027, acima do teto da meta",
-"editoria":"Economia e Mercados · Seu bolso",
-"manchete":"Inflação de 2027 pode chegar a 5,6%",
-"fontes":[
-{"veiculo":"The Summit","titulo":"Economistas veem IPCA de até 5,6% em 2027, acima do teto da meta","url":"https://thesummitbrasil.com.br"},
-{"veiculo":"InfoMoney","titulo":"Inflação em 2027: El Niño, fim da escala 6x1 e reforma tributária pressionam preços","url":"https://www.infomoney.com.br/economia/inflacao-2027-escala-6x1-reforma-tributaria-projecoes/"},
-{"veiculo":"InfoMoney","titulo":"IPCA: inflação sobe 0,36% em novembro, praticamente em linha com o esperado","url":"https://www.infomoney.com.br/economia/ipca-inflacao-novembro-2026-dados-ibge/"},
-{"veiculo":"NeoFeed","titulo":"El Niño pode esquentar a inflação para até 6% e travar a Selic","url":"https://neofeed.com.br/negocios/el-nino-pode-esquentar-a-inflacao-para-ate-6-e-travar-a-selic/"},
-{"veiculo":"Agência Brasil","titulo":"CMN fixa em 3% meta de inflação para 2024","url":"https://agenciabrasil.ebc.com.br/economia/noticia/2021-06/cmn-fixa-em-3-meta-de-inflacao-para-2024"},
-{"veiculo":"FGV IBRE","titulo":"25 anos do Plano Real","url":"https://blogdoibre.fgv.br/posts/25-anos-do-plano-real"},
-{"veiculo":"Migalhas","titulo":"Fim da escala 6x1: quando começa a valer e o que muda?","url":"https://www.migalhas.com.br/quentes/466606/fim-da-escala-6x1-quando-comeca-a-valer-e-o-que-muda"}
-],
-"youtube":{
-"titulo":"Inflação de 2027 pode chegar a 5,6%? O que vai pesar no seu bolso",
-"descricao":"A inflação de 2027 pode passar do teto da meta? Economistas ouvidos pelo InfoMoney projetam um IPCA entre 4,47% e 5,6%, com o teto da meta em 4,5%.\n\nPesam o fim da escala 6x1, a reforma tributária (com a CBS a partir de 8 de janeiro), o El Niño e o dólar. Do outro lado, o consumo mais fraco e a devolução dos preços dos alimentos podem aliviar.\n\nNeste vídeo: como era a inflação antes do Plano Real, como funciona a meta de inflação, onde estamos em 2026 (IPCA de 4,82% em 12 meses em novembro), o que pressiona os preços em 2027 e o que isso muda no seu bolso.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\n\nFontes: The Summit; InfoMoney; NeoFeed; Agência Brasil; FGV IBRE; Migalhas.",
-"tags":["inflação 2027","IPCA","meta de inflação","escala 6x1","reforma tributária","El Niño","Selic","preços","economia","The Summit"]
-},
-"miniatura":{"texto":"Inflação de 2027 *passa do teto*?","apoio":"O que pesa no seu bolso","pessoa":"","icone":"carrinho"},
-"short":{"manchete":"Inflação de 2027: até 5,6%?","cenas":[0,19,23,42]},
-"cenas":[
-{"ato":"inicio","capitulo":"O preço que *sobe*.","fala":"Você vai ao mercado e o carrinho de sempre está mais caro. Isso tem nome: inflação. E a notícia de hoje é sobre o tamanho dela em 2027. Mas, para entender, vale voltar no tempo.","rodape":"Tudo mais caro?","tela":{"tipo":"esquema","elementos":[{"id":"v","boneco":"mao_na_cabeca","pos":2,"rotulo":"Você","em":"Você vai","balao":{"texto":"Tá *mais caro*","em":"mais caro"}},{"id":"c","icone":"carrinho","pos":4,"tam":"g","em":"carrinho de sempre"}]}},
-{"ato":"inicio","capitulo":"O preço que *sobe*.","fala":"Inflação é o aumento geral dos preços: o dinheiro é o mesmo, mas compra menos. No Brasil, quem mede isso é o IBGE, com um índice chamado IPCA.","rodape":"O que é inflação","tela":{"tipo":"esquema","elementos":[{"id":"n","icone":"nota","pos":1,"rotulo":"Mesmo dinheiro","em":"o dinheiro é o mesmo"},{"id":"c","icone":"carrinho","pos":3,"rotulo":"Compra menos","em":"compra menos"},{"id":"g","icone":"grafico","pos":5,"rotulo":"IPCA, do IBGE","em":"IPCA"}],"setas":[{"de":"n","para":"c","em":"mas","fluxo":"moeda","cor":"vermelho"}]}},
-{"ato":"inicio","capitulo":"Os anos de *5.000%*.","fala":"Nem sempre foi assim. Em junho de 1994, a inflação em 12 meses chegou a quase 5.000%.","rodape":"Junho de 1994","tela":{"tipo":"numero","valor":"5.000%","rotulo":"Inflação em 12 meses, junho de 1994","em":"quase 5.000%"}},
-{"ato":"inicio","capitulo":"Os anos de *5.000%*.","fala":"Antes disso, cinco planos de estabilização fracassaram entre 1986 e 1991: o Cruzado, o Bresser, o Verão e os dois planos Collor.","rodape":"Cinco planos fracassaram","tela":{"tipo":"esquema","elementos":[{"id":"a","icone":"documento","pos":1,"rotulo":"Cruzado","em":"Cruzado"},{"id":"b","icone":"documento","pos":2,"rotulo":"Bresser","em":"Bresser"},{"id":"c","icone":"documento","pos":3,"rotulo":"Verão","em":"Verão"},{"id":"d","icone":"documento","pos":4,"rotulo":"Collor I e II","em":"dois planos Collor"},{"id":"x","icone":"carimbo","pos":5,"tam":"g","texto":"Fracassaram","em":"fracassaram"}]}},
-{"ato":"inicio","capitulo":"Os anos de *5.000%*.","fala":"Em 1994, veio a URV, a Unidade Real de Valor, criada para travar a inflação. Salários e contratos do setor público foram convertidos primeiro.","rodape":"A URV, em 1994","tela":{"tipo":"esquema","elementos":[{"id":"u","icone":"folhinha","pos":2,"tam":"g","texto":"MAR|1994","rotulo":"URV","em":"URV"},{"id":"s","icone":"nota","pos":4,"rotulo":"Salários em URV","em":"Salários"}]}},
-{"ato":"inicio","capitulo":"Os anos de *5.000%*.","fala":"Em 1º de julho de 1994, a URV virou o real, a R$ 1,00. Nascia a nova moeda.","rodape":"1º de julho de 1994","tela":{"tipo":"esquema","elementos":[{"id":"j","icone":"folhinha","pos":2,"tam":"g","texto":"JUL|1","em":"1º de julho de 1994"},{"id":"r","icone":"caixa","pos":4,"tam":"g","texto":"R$ 1,00","rotulo":"Real","em":"R$ 1,00"}],"setas":[{"de":"j","para":"r","em":"virou","fluxo":"moeda","cor":"verde"}]}},
-{"ato":"inicio","capitulo":"Os anos de *5.000%*.","fala":"Era quase 5.000% em junho. Um ano depois, caiu para cerca de 30%. E 1995 fechou em 22,4%.","rodape":"Da loucura ao controle","tela":{"tipo":"antes_depois","antes":{"titulo":"Junho de 1994","valor":"5.000%","rotulo":"em 12 meses","em":"5.000%"},"depois":{"titulo":"Fim de 1995","valor":"22,4%","rotulo":"em 12 meses","em":"22,4%"}}},
-{"ato":"inicio","capitulo":"Os anos de *5.000%*.","fala":"Mesmo assim, segundo Gustavo Franco, a inflação só ficou abaixo de 5% em janeiro de 1998.","rodape":"Só em janeiro de 1998","tela":{"tipo":"esquema","elementos":[{"id":"g","personagem":{"oculos":false},"pos":1,"rotulo":"Gustavo Franco","em":"Gustavo Franco"},{"id":"x","icone":"caixa","pos":3,"tam":"g","texto":"Abaixo de 5%","em":"abaixo de 5%"},{"id":"f","icone":"folhinha","pos":5,"tam":"g","texto":"JAN|1998","em":"janeiro de 1998"}]}},
-{"ato":"inicio","capitulo":"Quem *vigia* o preço.","fala":"Em 1999, o Brasil criou o regime de metas de inflação, junto com o câmbio flutuante e uma mudança no regime fiscal.","rodape":"Regime de metas, 1999","tela":{"tipo":"esquema","elementos":[{"id":"a","icone":"folhinha","pos":2,"tam":"g","texto":"ANO|1999","em":"1999"},{"id":"l","icone":"lei","pos":4,"tam":"g","rotulo":"Regime de metas","em":"regime de metas"}]}},
-{"ato":"inicio","capitulo":"Quem *vigia* o preço.","fala":"Funciona assim: o Conselho Monetário Nacional, o CMN, fixa a meta. Hoje ela é de 3%, com tolerância de 1,5 ponto para cima ou para baixo.","rodape":"Meta de 3%, com 1,5 de folga","tela":{"tipo":"esquema","elementos":[{"id":"g","icone":"governo","pos":1,"rotulo":"CMN","em":"Conselho Monetário Nacional"},{"id":"m","icone":"caixa","pos":3,"tam":"g","texto":"3%","rotulo":"Meta","em":"3%"},{"id":"t","icone":"caixa","pos":5,"tam":"g","texto":"±1,5","rotulo":"Tolerância","em":"1,5 ponto"}],"setas":[{"de":"g","para":"m","rotulo":"fixa","em":"fixa a meta","fluxo":"documento","cor":"preto"}]}},
-{"ato":"inicio","capitulo":"Quem *vigia* o preço.","fala":"Ela tem um piso de 1,5%, uma meta de 3% e um teto de 4,5%. Passou do teto, a inflação está fora da faixa.","rodape":"Piso, meta e teto","tela":{"tipo":"barras","titulo":"A faixa da meta","itens":[{"rotulo":"Piso","valor":1.5,"texto":"1,5%","cor":"verde","em":"1,5%"},{"rotulo":"Meta","valor":3,"texto":"3%","cor":"dourado","em":"3%"},{"rotulo":"Teto","valor":4.5,"texto":"4,5%","cor":"vermelho","em":"4,5%"}]}},
-{"ato":"inicio","capitulo":"Quem *vigia* o preço.","fala":"Quem persegue a meta é o Banco Central, com a taxa Selic. Quando o Copom sobe os juros, esfria a demanda e segura os preços. Quando baixa, o crédito fica mais barato.","rodape":"Juros contra a inflação","tela":{"tipo":"esquema","elementos":[{"id":"b","icone":"banco","pos":1,"rotulo":"Banco Central","em":"Banco Central"},{"id":"s","icone":"caixa","pos":3,"tam":"g","texto":"Selic","em":"taxa Selic"},{"id":"d","icone":"carrinho","pos":5,"rotulo":"Demanda","em":"demanda"}],"setas":[{"de":"b","para":"s","rotulo":"juros","em":"sobe os juros","cor":"preto"},{"de":"s","para":"d","rotulo":"esfria","em":"esfria","cor":"vermelho"}]}},
-{"ato":"inicio","capitulo":"Onde *estamos*.","fala":"De 1996 a 2018, a inflação média foi de 6,4% ao ano, segundo a Fundação Getulio Vargas.","rodape":"Média de 6,4% ao ano","tela":{"tipo":"numero","valor":"6,4%","rotulo":"Inflação média por ano, de 1996 a 2018","em":"6,4%"}},
-{"ato":"inicio","capitulo":"Onde *estamos*.","fala":"E como estamos agora? Em outubro, a inflação em 12 meses era de 4,63%. Em novembro, subiu para 4,82%, segundo o IBGE.","rodape":"Outubro e novembro de 2026","tela":{"tipo":"antes_depois","antes":{"titulo":"Outubro","valor":"4,63%","rotulo":"em 12 meses","em":"4,63%"},"depois":{"titulo":"Novembro","valor":"4,82%","rotulo":"em 12 meses","em":"4,82%"}}},
-{"ato":"inicio","capitulo":"Onde *estamos*.","fala":"É o maior nível desde setembro de 2025, e passa do teto de 4,5%.","rodape":"Acima do teto","tela":{"tipo":"esquema","elementos":[{"id":"n","icone":"caixa","pos":2,"tam":"g","texto":"4,82%","em":"maior nível"},{"id":"c","icone":"carimbo","pos":4,"tam":"g","texto":"Acima do teto","em":"passa do teto"}]}},
-{"ato":"inicio","capitulo":"Onde *estamos*.","fala":"O vilão do mês foi a comida. Alimentação e bebidas subiram 1,70%, a maior alta desde abril de 2022.","rodape":"A comida pesou","tela":{"tipo":"esquema","elementos":[{"id":"c","icone":"cesta","pos":2,"tam":"g","rotulo":"Alimentação e bebidas","em":"comida"},{"id":"e","icone":"etiqueta","pos":4,"tam":"g","texto":"+1,70%","em":"1,70%"}]}},
-{"ato":"inicio","capitulo":"Onde *estamos*.","fala":"O tomate subiu 43,36% só em novembro, e 172,04% em 2026. Segundo o IBGE, o clima atrasou a maturação e reduziu a oferta.","rodape":"O tomate disparou","tela":{"tipo":"numero","valor":"43,36%","rotulo":"Tomate, só em novembro","em":"43,36%"}},
-{"ato":"inicio","capitulo":"Onde *estamos*.","fala":"Os serviços também esquentaram: 5,42% em 12 meses. E o boletim Focus, que reúne projeções do mercado, aponta 5,18% de inflação para 2026.","rodape":"Serviços e Focus","tela":{"tipo":"esquema","elementos":[{"id":"t","icone":"trabalhador","pos":1,"rotulo":"Serviços","em":"serviços"},{"id":"a","icone":"caixa","pos":2,"texto":"5,42%","rotulo":"12 meses","em":"5,42%"},{"id":"f","icone":"caixa","pos":5,"tam":"g","texto":"5,18%","rotulo":"Focus, 2026","em":"5,18%"}]}},
-{"ato":"inicio","capitulo":"Onde *estamos*.","fala":"E o Banco Central manteve a Selic em 13,75%. Os juros seguem altos justamente para segurar os preços.","rodape":"Selic em 13,75%","tela":{"tipo":"esquema","elementos":[{"id":"b","icone":"banco","pos":2,"tam":"g","em":"Banco Central"},{"id":"s","icone":"caixa","pos":4,"tam":"g","texto":"13,75%","rotulo":"Selic","em":"13,75%"}]}},
-{"ato":"meio","capitulo":"A conta de *2027*.","fala":"Até aqui, a história. Agora, a notícia de hoje: economistas ouvidos pelo InfoMoney veem a inflação de 2027 chegando a até 5,6%.","rodape":"A notícia de hoje","tela":{"tipo":"esquema","elementos":[{"id":"a","icone":"folhinha","pos":2,"tam":"g","texto":"ANO|2027","em":"notícia de hoje"},{"id":"n","icone":"caixa","pos":4,"tam":"g","texto":"5,6%","rotulo":"Maior projeção","em":"5,6%"}]}},
-{"ato":"meio","capitulo":"A conta de *2027*.","fala":"O 5,6% da Warren fica acima da meta de 3% e acima do teto de 4,5%, o limite de tolerância.","rodape":"Acima do teto","tela":{"tipo":"barras","titulo":"IPCA de 2027 e a meta","itens":[{"rotulo":"Warren","valor":5.6,"texto":"5,6%","cor":"vermelho","em":"5,6%"},{"rotulo":"Meta","valor":3,"texto":"3%","cor":"dourado","em":"3%"},{"rotulo":"Teto","valor":4.5,"texto":"4,5%","cor":"cinza","em":"4,5%"}]}},
-{"ato":"meio","capitulo":"A conta de *2027*.","fala":"Veja o leque de projeções. A GO Associados prevê 4,47%. O Asa, 5%. A XP, 5,5%. E a Warren, 5,6%.","rodape":"As projeções para 2027","tela":{"tipo":"barras","titulo":"Projeções para o IPCA de 2027","itens":[{"rotulo":"GO Associados","valor":4.47,"texto":"4,47%","cor":"bege","em":"4,47%"},{"rotulo":"Asa","valor":5,"texto":"5%","cor":"dourado","em":"5%"},{"rotulo":"XP","valor":5.5,"texto":"5,5%","cor":"dourado","em":"5,5%"},{"rotulo":"Warren","valor":5.6,"texto":"5,6%","cor":"vermelho","em":"5,6%"}]}},
-{"ato":"meio","capitulo":"A conta de *2027*.","fala":"Outros bancos também subiram as contas. O Itaú BBA projetava 6,1% em 30 de outubro, segundo a NeoFeed. E o boletim Focus já está em 5,32% para 2027, segundo o InfoMoney.","rodape":"Itaú BBA e Focus","tela":{"tipo":"esquema","elementos":[{"id":"i","icone":"caixa","pos":2,"tam":"g","texto":"6,1%","rotulo":"Itaú BBA, 30/10","em":"6,1%"},{"id":"f","icone":"caixa","pos":4,"tam":"g","texto":"5,32%","rotulo":"Focus, 2027","em":"5,32%"}]}},
-{"ato":"meio","capitulo":"A conta de *2027*.","fala":"Por trás desses números, quatro pressões: o fim da escala 6x1, a reforma tributária, o El Niño e o dólar.","rodape":"Quatro pressões","tela":{"tipo":"esquema","elementos":[{"id":"t","icone":"trabalhador","pos":1,"rotulo":"Fim da 6x1","em":"escala 6x1"},{"id":"i","icone":"imposto","pos":2,"rotulo":"Reforma tributária","em":"reforma tributária"},{"id":"n","icone":"nuvem","pos":4,"rotulo":"El Niño","em":"El Niño"},{"id":"d","icone":"moeda","pos":5,"rotulo":"Dólar","em":"dólar"}]}},
-{"ato":"meio","capitulo":"A pressão da *6x1*.","fala":"Primeira pressão: o fim da escala 6x1. A transição começa em 16 de dezembro e vai até dezembro de 2027.","rodape":"A transição da 6x1","tela":{"tipo":"esquema","elementos":[{"id":"a","icone":"folhinha","pos":2,"tam":"g","texto":"DEZ|16","rotulo":"Começa","em":"16 de dezembro"},{"id":"b","icone":"folhinha","pos":4,"tam":"g","texto":"DEZ|2027","rotulo":"Termina","em":"dezembro de 2027"}],"setas":[{"de":"a","para":"b","em":"vai até","cor":"preto"}]}},
-{"ato":"meio","capitulo":"A pressão da *6x1*.","fala":"A emenda garante dois dias de descanso por semana, um deles de preferência no domingo, e proíbe cortar salário. O texto passou no Senado por 75 votos a 1.","rodape":"Duas folgas, sem corte de salário","tela":{"tipo":"esquema","elementos":[{"id":"f","icone":"folhinha","pos":2,"tam":"g","texto":"FOLGAS|2","rotulo":"Dois dias de descanso","em":"dois dias de descanso"},{"id":"v","icone":"caixa","pos":4,"tam":"g","texto":"75 x 1","rotulo":"Votos no Senado","em":"75 votos a 1"}]}},
-{"ato":"meio","capitulo":"A pressão da *6x1*.","fala":"O salário mensal não pode cair, mas o valor da hora de trabalho aumenta, como explica a advogada Paula Santone, ouvida pela Migalhas.","rodape":"Salário igual, hora mais cara","tela":{"tipo":"esquema","elementos":[{"id":"s","icone":"pilha_dinheiro","pos":1,"rotulo":"Salário igual","em":"salário mensal"},{"id":"h","icone":"etiqueta","pos":3,"tam":"g","texto":"Hora ↑","em":"aumenta"},{"id":"p","personagem":{"mulher":true},"pos":5,"rotulo":"Paula Santone","em":"Paula Santone"}]}},
-{"ato":"meio","capitulo":"A pressão da *6x1*.","fala":"Para Gesner Oliveira, da GO Associados, o custo do trabalho formal sobe 8% por unidade produzida. Isso pode virar um repasse de 1,2% nos preços durante a transição.","rodape":"Custo do trabalho +8%","tela":{"tipo":"esquema","elementos":[{"id":"g","personagem":{"oculos":true},"pos":1,"rotulo":"Gesner Oliveira","em":"Gesner Oliveira"},{"id":"c","icone":"etiqueta","pos":3,"tam":"g","texto":"+8%","rotulo":"Custo do trabalho","em":"sobe 8%"},{"id":"p","icone":"etiqueta","pos":5,"tam":"g","texto":"+1,2%","rotulo":"Preços","em":"1,2%"}],"setas":[{"de":"c","para":"p","rotulo":"repasse","em":"repasse","fluxo":"moeda","cor":"vermelho"}]}},
-{"ato":"meio","capitulo":"A pressão da *6x1*.","fala":"O repasse deve ser maior em serviços e comércio, que usam muita mão de obra.","rodape":"Serviços e comércio","tela":{"tipo":"esquema","elementos":[{"id":"r","icone":"restaurante","pos":2,"tam":"g","rotulo":"Serviços","em":"serviços"},{"id":"l","icone":"loja","pos":4,"tam":"g","rotulo":"Comércio","em":"comércio"}]}},
-{"ato":"meio","capitulo":"A pressão da *6x1*.","fala":"A XP calcula que o fim da 6x1 pode somar até 0,4 ponto percentual ao IPCA de 2027. Ou seja, uma inflação de 5% iria para 5,4%. O Daycoval vê 0,5 ponto, como risco.","rodape":"XP: até 0,4 ponto","tela":{"tipo":"esquema","elementos":[{"id":"x","icone":"caixa","pos":1,"tam":"g","texto":"0,4 p.p.","rotulo":"XP","em":"0,4 ponto percentual"},{"id":"r","icone":"caixa","pos":3,"tam":"g","texto":"5,4%","rotulo":"Em vez de 5%","em":"5,4%"},{"id":"d","icone":"caixa","pos":5,"tam":"g","texto":"0,5 p.p.","rotulo":"Daycoval","em":"0,5 ponto"}]}},
-{"ato":"meio","capitulo":"A pressão dos *impostos*.","fala":"Segunda pressão: a reforma tributária. A cobrança da CBS começa em 8 de janeiro, junto com o fim da desoneração dos combustíveis.","rodape":"CBS a partir de 8 de janeiro","tela":{"tipo":"esquema","elementos":[{"id":"c","icone":"folhinha","pos":2,"tam":"g","texto":"JAN|8","rotulo":"CBS","em":"8 de janeiro"},{"id":"b","icone":"barril","pos":4,"tam":"g","rotulo":"Combustíveis","em":"combustíveis"}]}},
-{"ato":"meio","capitulo":"A pressão dos *impostos*.","fala":"A Warren calcula que essa mudança soma 0,27 ponto percentual à inflação de 2027.","rodape":"Mais 0,27 ponto","tela":{"tipo":"esquema","elementos":[{"id":"i","icone":"imposto","pos":2,"tam":"g","em":"essa mudança"},{"id":"e","icone":"etiqueta","pos":4,"tam":"g","texto":"+0,27 p.p.","em":"0,27 ponto percentual"}]}},
-{"ato":"meio","capitulo":"A pressão dos *impostos*.","fala":"E tem mais um empurrão: o reajuste de 9,24% nas mensalidades dos cursos regulares, que soma 0,10 ponto, segundo a Warren.","rodape":"Mensalidades +9,24%","tela":{"tipo":"esquema","elementos":[{"id":"e","icone":"escola","pos":2,"tam":"g","rotulo":"Mensalidades","em":"mensalidades"},{"id":"t","icone":"etiqueta","pos":4,"tam":"g","texto":"+9,24%","em":"9,24%"}]}},
-{"ato":"meio","capitulo":"A pressão do *clima*.","fala":"Terceira pressão: o El Niño, um fenômeno climático. Hoje, ele pesa nos alimentos in natura, como tomate e batata.","rodape":"El Niño e a comida","tela":{"tipo":"esquema","elementos":[{"id":"n","icone":"nuvem","pos":2,"tam":"g","rotulo":"El Niño","em":"El Niño"},{"id":"c","icone":"cesta","pos":4,"tam":"g","rotulo":"Tomate e batata","em":"tomate e batata"}],"setas":[{"de":"n","para":"c","rotulo":"pesa","em":"pesa","cor":"vermelho"}]}},
-{"ato":"meio","capitulo":"A pressão do *clima*.","fala":"O risco maior está nos grãos. Um atraso no plantio da soja pode reduzir a safrinha de milho, e isso encarece a ração e as carnes de frango e de porco.","rodape":"O risco nos grãos","tela":{"tipo":"esquema","elementos":[{"id":"s","icone":"terra","pos":1,"rotulo":"Soja atrasa","em":"plantio da soja"},{"id":"m","icone":"pacote","pos":3,"rotulo":"Menos milho","em":"safrinha de milho"},{"id":"c","icone":"cesta","pos":5,"rotulo":"Frango e porco","em":"frango e de porco"}],"setas":[{"de":"s","para":"m","rotulo":"reduz","em":"reduzir","cor":"preto"},{"de":"m","para":"c","rotulo":"encarece","em":"encarece","cor":"vermelho"}]}},
-{"ato":"meio","capitulo":"A pressão do *clima*.","fala":"Mas a conta do El Niño é a mais incerta. Para a Warren, o efeito líquido em 2027 é de queda de 0,22 ponto, porque a alta dos alimentos se concentra no fim de 2026 e os preços voltam no segundo semestre.","rodape":"Efeito incerto","tela":{"tipo":"versus","esquerda":{"texto":"Fim de 2026","sub":"alimentos sobem","em":"fim de 2026"},"direita":{"texto":"2º semestre","sub":"preços voltam","em":"segundo semestre"}}},
-{"ato":"meio","capitulo":"A pressão do *dólar*.","fala":"Quarta pressão: o dólar. Com o real mais fraco, insumos e produtos importados ficam mais caros. O Asa atribui essa pressão, em boa parte, às incertezas sobre a política fiscal.","rodape":"Real mais fraco","tela":{"tipo":"esquema","elementos":[{"id":"m","icone":"moeda","pos":1,"rotulo":"Real mais fraco","em":"real mais fraco"},{"id":"w","icone":"mundo","pos":3,"rotulo":"Importados","em":"produtos importados"},{"id":"c","icone":"carrinho","pos":5,"rotulo":"Mais caro","em":"mais caros"}],"setas":[{"de":"m","para":"w","rotulo":"insumos","em":"insumos","cor":"preto"},{"de":"w","para":"c","rotulo":"repasse","em":"ficam","cor":"vermelho"}]}},
-{"ato":"meio","capitulo":"O que *alivia*.","fala":"Nem tudo empurra para cima. O consumo mais fraco, por causa dos juros altos e do endividamento das famílias, limita os repasses das empresas.","rodape":"Consumo fraco segura preço","tela":{"tipo":"esquema","elementos":[{"id":"f","boneco":"preocupado","pos":2,"rotulo":"Família endividada","em":"endividamento das famílias"},{"id":"l","icone":"loja","pos":4,"rotulo":"Empresa","em":"empresas","balao":{"texto":"Sem *repasse*","em":"limita os repasses"}}]}},
-{"ato":"meio","capitulo":"O que *alivia*.","fala":"A Warren também vê os carros novos e usados puxando a inflação 0,15 ponto para baixo, e a energia elétrica 2,5% mais barata no acumulado de 2027.","rodape":"Carros e energia aliviam","tela":{"tipo":"esquema","elementos":[{"id":"c","icone":"carro","pos":2,"tam":"g","rotulo":"Carros","em":"carros novos e usados"},{"id":"e","icone":"energia","pos":4,"tam":"g","rotulo":"Energia, -2,5%","em":"energia elétrica"}]}},
-{"ato":"meio","capitulo":"O que *alivia*.","fala":"O economista Rodolpho Sartori, da Buysidebrazil, diz que o primeiro trimestre de 2027 será decisivo: dificilmente isso não vai ter um rebote inflacionário nos primeiros meses.","rodape":"O primeiro trimestre decide","tela":{"tipo":"citacao","texto":"Dificilmente isso não vai ter um rebote inflacionário nos primeiros meses.","autor":"Rodolpho Sartori, economista da Buysidebrazil"}},
-{"ato":"fim","capitulo":"O que vem *agora*.","fala":"E o que vem agora? Na terça, dia 15, o Banco Central publica a ata do Copom, e o mercado vai ler o recado sobre os juros.","rodape":"Ata do Copom na terça","tela":{"tipo":"esquema","elementos":[{"id":"d","icone":"folhinha","pos":2,"tam":"g","texto":"DEZ|15","em":"dia 15"},{"id":"b","icone":"banco","pos":4,"tam":"g","rotulo":"Ata do Copom","em":"ata do Copom"}]}},
-{"ato":"fim","capitulo":"O que vem *agora*.","fala":"Para a XP, a Selic fica em 13,75% até o fim de 2027. O ABC Brasil avalia que a atividade fraca não justifica alta, mas a inflação impede cortes.","rodape":"Juros: sem cortes à vista","tela":{"tipo":"esquema","elementos":[{"id":"s","icone":"caixa","pos":2,"tam":"g","texto":"13,75%","rotulo":"Selic até 2027","em":"13,75%"},{"id":"c","icone":"carimbo","pos":4,"tam":"g","texto":"Sem cortes","em":"impede cortes"}]}},
-{"ato":"fim","capitulo":"O que vem *agora*.","fala":"Dois cenários. Se os choques vierem juntos, a inflação pode ir a 5,6%. Se o consumo fraco e a queda dos alimentos pesarem mais, pode ficar em 4,47%.","rodape":"Dois cenários","tela":{"tipo":"caminho","passos":[{"texto":"Choques juntos","em":"choques vierem juntos"},{"texto":"Até 5,6%","em":"5,6%"},{"texto":"Alívio pesa mais","em":"consumo fraco"},{"texto":"Perto de 4,47%","em":"4,47%"}]}},
-{"ato":"fim","capitulo":"No seu *bolso*.","fala":"E na prática? Se a inflação chegar a 5,6%, o que hoje custa R$ 100 passa a custar R$ 105,60 ao longo de 2027.","rodape":"R$ 100 viram R$ 105,60","tela":{"tipo":"antes_depois","antes":{"titulo":"Hoje","valor":"R$ 100","rotulo":"um item","em":"R$ 100"},"depois":{"titulo":"Em 2027","valor":"R$ 105,60","rotulo":"com inflação de 5,6%","em":"R$ 105,60"}}},
-{"ato":"fim","capitulo":"No seu *bolso*.","fala":"Serviços e alimentos in natura devem pesar mais no começo do ano. Segundo Rodolfo Margato, da XP, os in natura seguem pressionados pelo menos até o início do segundo trimestre.","rodape":"Começo do ano mais pesado","tela":{"tipo":"esquema","elementos":[{"id":"t","icone":"trabalhador","pos":1,"rotulo":"Serviços","em":"Serviços"},{"id":"c","icone":"cesta","pos":3,"rotulo":"In natura","em":"alimentos in natura"},{"id":"r","personagem":{"oculos":false},"pos":5,"rotulo":"Rodolfo Margato","em":"Rodolfo Margato"}]}},
-{"ato":"fim","capitulo":"No seu *bolso*.","fala":"Onde a conta pode pesar: serviços e comércio, pelo custo do trabalho. Combustíveis, pela CBS a partir de 8 de janeiro. E escola, com o reajuste de 9,24% nas mensalidades.","rodape":"Onde a conta pesa","tela":{"tipo":"esquema","elementos":[{"id":"l","icone":"loja","pos":1,"rotulo":"Serviços e comércio","em":"serviços e comércio"},{"id":"b","icone":"barril","pos":3,"rotulo":"Combustíveis","em":"Combustíveis"},{"id":"e","icone":"escola","pos":5,"rotulo":"Escola","em":"escola"}]}},
-{"ato":"fim","capitulo":"No seu *bolso*.","fala":"Do outro lado, pode haver alívio em carros, em energia elétrica e, no segundo semestre, em alimentos.","rodape":"Onde pode aliviar","tela":{"tipo":"esquema","elementos":[{"id":"c","icone":"carro","pos":1,"rotulo":"Carros","em":"carros"},{"id":"e","icone":"energia","pos":3,"rotulo":"Energia","em":"energia elétrica"},{"id":"a","icone":"cesta","pos":5,"rotulo":"Alimentos","em":"alimentos"}]}},
-{"ato":"fim","capitulo":"No seu *bolso*.","fala":"Uma dica da matéria: antes de fechar compras grandes no começo de 2027, vale pesquisar preço.","rodape":"Pesquise antes de comprar","tela":{"tipo":"esquema","elementos":[{"id":"v","boneco":"apontando","pos":2,"rotulo":"Você","em":"Uma dica"},{"id":"l","icone":"lupa","pos":4,"tam":"g","rotulo":"Pesquise o preço","em":"pesquisar preço"}]}},
-{"ato":"fim","capitulo":"No seu *bolso*.","fala":"Essas projeções mudam. A XP, por exemplo, tinha 4,4% e hoje projeta 5,5%.","rodape":"Projeção muda rápido","tela":{"tipo":"antes_depois","antes":{"titulo":"XP antes","valor":"4,4%","rotulo":"para 2027","em":"4,4%"},"depois":{"titulo":"XP hoje","valor":"5,5%","rotulo":"para 2027","em":"5,5%"}}},
-{"ato":"fim","capitulo":"*Resumindo*.","fala":"Resumindo. Economistas veem o IPCA de 2027 entre 4,47% e 5,6%, com o teto da meta em 4,5%.","rodape":"Entre 4,47% e 5,6%","tela":{"tipo":"versus","esquerda":{"texto":"4,47%","sub":"menor projeção","em":"4,47%"},"direita":{"texto":"5,6%","sub":"maior projeção","em":"5,6%"}}},
-{"ato":"fim","capitulo":"*Resumindo*.","fala":"Pesam o fim da 6x1, a CBS, o El Niño e o dólar. Aliviam o consumo fraco e a queda dos alimentos. A gente acompanha e conta o que o Banco Central disser na terça.","rodape":"O que pesa e o que alivia","tela":{"tipo":"esquema","elementos":[{"id":"p","icone":"seta_alta","pos":2,"tam":"g","rotulo":"Pesam","em":"Pesam"},{"id":"a","icone":"seta_baixa","pos":4,"tam":"g","rotulo":"Aliviam","em":"Aliviam"}]}}
-]
+ "formato": "lousa",
+ "noticia": 2,
+ "titulo": "Economistas veem IPCA de até 5,6% em 2027, acima do teto da meta",
+ "editoria": "Economia e Mercados · Seu bolso",
+ "manchete": "Inflação de 2027 pode passar do teto da meta",
+ "youtube": {
+  "titulo": "A inflação vai estourar a meta em 2027? O que a escala 6x1 tem a ver com o seu bolso",
+  "descricao": "Economistas ouvidos pelo InfoMoney projetam que a inflação oficial, o IPCA, pode fechar 2027 em até 5,6%, acima da meta de 3% e do teto de 4,5%. A menor projeção é de 4,47%, da GO Associados. O Asa vê 5%, a XP, 5,5%, e a Warren, 5,6%.\n\nQuatro coisas pesam ao mesmo tempo: o fim da escala 6x1, que começa a valer em 16 de dezembro, a reforma tributária, com a CBS cobrada a partir de 8 de janeiro, o El Niño e o dólar. Do outro lado, os juros altos, o consumo mais fraco e a volta dos preços dos alimentos podem segurar parte da alta.\n\nNeste vídeo, a história desde a hiperinflação e o Plano Real, como funciona a meta de inflação, o que os economistas calcularam e o que deve pesar mais no seu bolso: serviços, comida, combustível e escola.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\n\nFontes: InfoMoney, Agência Brasil, Agência Gov, Senado Notícias, Planalto, IBGE, Folha de Pernambuco, Jovem Pan, B3 Bora Investir, SBT News, O Povo, INMET, Portal da Reforma Tributária, Acessa.com.",
+  "tags": [
+   "inflação",
+   "IPCA",
+   "meta de inflação",
+   "escala 6x1",
+   "reforma tributária",
+   "CBS",
+   "El Niño",
+   "Banco Central",
+   "Selic",
+   "preços"
+  ]
+ },
+ "miniatura": {
+  "texto": "A inflação vai *estourar* em 2027?",
+  "apoio": "6x1, imposto e El Niño pesam nos preços",
+  "foto": "Brazilian supermarket shelves with prices"
+ },
+ "short": {
+  "manchete": "Inflação de 2027 pode passar do teto da meta",
+  "cenas": [
+   0,
+   28,
+   40,
+   54
+  ]
+ },
+ "fontes": [
+  {
+   "veiculo": "InfoMoney",
+   "titulo": "Inflação em 2027: El Niño, fim da escala 6x1 e reforma tributária pressionam preços (14/12/2026)",
+   "url": "https://www.infomoney.com.br/economia/inflacao-2027-escala-6x1-reforma-tributaria-projecoes/"
+  },
+  {
+   "veiculo": "InfoMoney",
+   "titulo": "IPCA: inflação sobe 0,36% em novembro (11/12/2026)",
+   "url": "https://www.infomoney.com.br/economia/ipca-inflacao-novembro-2026-dados-ibge/"
+  },
+  {
+   "veiculo": "Jovem Pan",
+   "titulo": "IPCA sobe 0,36% em novembro e acumula alta de 4,82% em 12 meses",
+   "url": "https://jovempan.com.br/economia/ipca-sobe-036-em-novembro-e-acumula-alta-de-482-em-12-meses/"
+  },
+  {
+   "veiculo": "Senado Notícias",
+   "titulo": "Antes do Plano Real, inflação no Brasil chegou a 2.500% ao ano",
+   "url": "https://www12.senado.leg.br/noticias/especiais/arquivo-s/antes-do-plano-real-inflacao-no-brasil-chegou-a-2-500-ao-ano"
+  },
+  {
+   "veiculo": "Agência Brasil",
+   "titulo": "Meta de inflação passa a ser contínua a partir de 2025 (29/06/2023)",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2023-06/meta-de-inflacao-passa-a-ser-continua-a-partir-de-2025"
+  },
+  {
+   "veiculo": "Planalto",
+   "titulo": "Decreto nº 12.079, de 26 de junho de 2024",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/D12079.htm"
+  },
+  {
+   "veiculo": "Planalto",
+   "titulo": "Decreto nº 3.088, de 21 de junho de 1999",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto/D3088.htm"
+  },
+  {
+   "veiculo": "B3 Bora Investir",
+   "titulo": "Na última reunião do ano, Copom mantém Selic em 13,75% ao ano",
+   "url": "https://borainvestir.b3.com.br/noticias/na-ultima-reuniao-do-ano-copom-mantem-selic-em-1375-ao-ano/"
+  },
+  {
+   "veiculo": "SBT News",
+   "titulo": "Banco Central diz que fim da escala 6x1 pressiona a inflação",
+   "url": "https://sbtnews.sbt.com.br/noticia/economia/banco-central-diz-que-fim-da-escala-6x1-pressiona-a-inflacao"
+  },
+  {
+   "veiculo": "Folha de Pernambuco (Agência O Globo)",
+   "titulo": "Entenda o decreto que regulamenta o fim da escala 6x1",
+   "url": "https://www.folhape.com.br/economia/entenda-o-decreto-que-regulamenta-o-fim-da-escala-6x1/525173/"
+  },
+  {
+   "veiculo": "O Povo",
+   "titulo": "Fim da escala 6x1: entenda quem será impactado pela mudança (16/10/2026)",
+   "url": "https://mais.opovo.com.br/jornal/economia/2026/10/16/fim-da-escala-6x1-entenda-quem-sera-impactado-pela-mudanca.html"
+  },
+  {
+   "veiculo": "O Povo",
+   "titulo": "Entenda a reforma tributária promulgada nesta quarta (20/12/2023)",
+   "url": "https://www.opovo.com.br/noticias/brasil/2023/12/20/amp/entenda-a-reforma-tributaria-promulgada-nesta-quarta.html"
+  },
+  {
+   "veiculo": "Agência Gov",
+   "titulo": "Reforma tributária: entenda as regras que passam a valer a partir de 2027",
+   "url": "https://agenciagov.ebc.com.br/noticias/202611/reforma-tributaria-entenda-as-regras-que-passam-a-valer-a-partir-de-2027-1"
+  },
+  {
+   "veiculo": "Portal da Reforma Tributária",
+   "titulo": "Governo passará uma semana sem cobrar CBS sobre combustíveis em 2027",
+   "url": "https://www.reformatributaria.com/governo/governo-passara-uma-semana-sem-cobrar-cbs-sobre-combustiveis-em-2027/"
+  },
+  {
+   "veiculo": "Acessa.com",
+   "titulo": "Desoneração de gasolina e etanol é prorrogada até fim do ano",
+   "url": "https://www.acessa.com/economia/2026/12/345903-desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano.html"
+  },
+  {
+   "veiculo": "INMET",
+   "titulo": "El Niño deve atingir sua intensidade máxima no trimestre novembro-dezembro-janeiro",
+   "url": "https://portal.inmet.gov.br/noticias/el-niño-deve-atingir-sua-intensidade-máxima-no-trimestre-novembro-dezembro-janeiro-e-deve-persistir-até-o-outono-de-2027"
+  }
+ ],
+ "cenas": [
+  {
+   "ato": "inicio",
+   "capitulo": "Uma ida ao *mercado*.",
+   "quadro": "novo",
+   "fala": "Sábado de manhã. Você vai ao mercado e para na frente da caixa de tomates.",
+   "elementos": [
+    {
+     "id": "voce",
+     "boneco": "andando",
+     "onde": "esq",
+     "em": "Você",
+     "item": "sacola",
+     "tam": "g",
+     "rotulo": "Você",
+     "vai_para": {
+      "onde": "centro",
+      "em": "mercado"
+     }
+    },
+    {
+     "id": "mercado",
+     "foto": "Supermarket aisle",
+     "onde": "dir_alto",
+     "em": "mercado",
+     "legenda": "Supermercado",
+     "reserva": "carrinho"
+    },
+    {
+     "id": "tomates",
+     "foto": "Tomatoes market stall",
+     "onde": "dir_baixo",
+     "em": "tomates",
+     "tam": "p",
+     "legenda": "Tomates",
+     "reserva": "cesta"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Uma ida ao *mercado*.",
+   "quadro": "mesmo",
+   "fala": "Só em novembro, o tomate subiu mais de 43%. A pergunta: no ano que vem, os preços vão continuar subindo assim?",
+   "elementos": [
+    {
+     "id": "etq43",
+     "icone": "etiqueta",
+     "texto_icone": "+43%",
+     "onde": "baixo",
+     "em": "43%",
+     "tam": "p",
+     "dx": 130,
+     "dy": 40
+    },
+    {
+     "id": "duvida",
+     "boneco": "pensando",
+     "onde": "esq_alto",
+     "em": "pergunta",
+     "tam": "p",
+     "balao": {
+      "texto": "Vai *subir*?",
+      "em": "pergunta",
+      "tipo": "pensa"
+     }
+    }
+   ],
+   "setas": [
+    {
+     "de": "etq43",
+     "para": "tomates",
+     "em": "43%",
+     "cor": "vermelho",
+     "curva": 0
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Uma ida ao *mercado*.",
+   "quadro": "mesmo",
+   "fala": "Os economistas já fizeram as contas para 2027. Mas, para entender o problema, a gente precisa voltar uns 30 anos no tempo.",
+   "elementos": [
+    {
+     "id": "ampulheta",
+     "icone": "ampulheta",
+     "onde": "esq_baixo",
+     "em": "voltar",
+     "tam": "p"
+    }
+   ],
+   "setas": [
+    {
+     "de": "voce",
+     "para": "ampulheta",
+     "em": "tempo"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Quando o preço *corria*.",
+   "quadro": "novo",
+   "fala": "Antes do Plano Real, de 1994, o Brasil vivia uma inflação que hoje parece impossível: chegou perto de 2.500% em um ano.",
+   "elementos": [
+    {
+     "id": "f1994",
+     "icone": "folhinha",
+     "texto_icone": "ANTES|1994",
+     "onde": "esq",
+     "em": "1994"
+    },
+    {
+     "id": "n2500",
+     "numero": "2.500%",
+     "onde": "centro",
+     "em": "2.500%",
+     "rotulo": "em *um ano*"
+    },
+    {
+     "id": "sobe1",
+     "icone": "seta_alta",
+     "onde": "dir_alto",
+     "em": "chegou"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Quando o preço *corria*.",
+   "quadro": "mesmo",
+   "fala": "Nos supermercados, funcionários passavam o dia trocando as etiquetas com a maquininha de remarcar preço. O pão subia de uma semana para a outra.",
+   "elementos": [
+    {
+     "id": "etiquetadora",
+     "foto": "Pricing gun",
+     "onde": "esq_baixo",
+     "em": "maquininha",
+     "tam": "p",
+     "legenda": "Remarcadora",
+     "reserva": "etiqueta"
+    },
+    {
+     "id": "func",
+     "boneco": "segurando",
+     "onde": "dir_baixo",
+     "em": "funcionários",
+     "item": "documento",
+     "tam": "p",
+     "espelhar": true,
+     "balao": {
+      "texto": "Preço *novo*!",
+      "em": "trocando",
+      "tipo": "fala"
+     }
+    },
+    {
+     "id": "pao",
+     "icone": "lanche",
+     "onde": "baixo",
+     "em": "pão",
+     "tam": "p",
+     "dx": 150
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Quando o preço *corria*.",
+   "quadro": "novo",
+   "fala": "Em junho de 1994, último mês da moeda antiga, o cruzeiro real, a inflação foi de 47,5% num único mês.",
+   "elementos": [
+    {
+     "id": "cruzeiro",
+     "foto": "Cruzeiro real banknote",
+     "onde": "esq_alto",
+     "em": "cruzeiro real",
+     "tam": "p",
+     "dy": 20,
+     "legenda": "Cruzeiro real",
+     "reserva": "nota"
+    },
+    {
+     "id": "fjun94",
+     "icone": "folhinha",
+     "texto_icone": "JUN|1994",
+     "onde": "alto",
+     "em": "junho"
+    },
+    {
+     "id": "n475",
+     "numero": "47,5%",
+     "onde": "dir",
+     "em": "47,5%",
+     "dy": -60,
+     "rotulo": "em *um mês*"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Quando o preço *corria*.",
+   "quadro": "mesmo",
+   "fala": "Aí veio o Plano Real, montado pela equipe do então ministro Fernando Henrique Cardoso, no governo Itamar Franco. A nova moeda entrou em 1º de julho de 1994.",
+   "elementos": [
+    {
+     "id": "fhc",
+     "rosto": "Fernando Henrique Cardoso",
+     "rotulo": "Fernando Henrique Cardoso",
+     "onde": "esq_baixo",
+     "em": "Fernando Henrique"
+    },
+    {
+     "id": "itamar",
+     "rosto": "Itamar Franco",
+     "rotulo": "Itamar Franco",
+     "onde": "baixo",
+     "em": "Itamar"
+    },
+    {
+     "id": "real",
+     "foto": "Brazilian real banknotes",
+     "onde": "dir_baixo",
+     "em": "nova moeda",
+     "tam": "p",
+     "legenda": "Real",
+     "reserva": "nota"
+    }
+   ],
+   "setas": [
+    {
+     "de": "cruzeiro",
+     "para": "real",
+     "em": "nova moeda",
+     "rotulo": "troca",
+     "curva": -1
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Quando o preço *corria*.",
+   "quadro": "novo",
+   "fala": "Em julho, a inflação caiu para 6,8% no mês. E, nos 30 anos seguintes, raramente passou de 1,5% num mês.",
+   "elementos": [
+    {
+     "id": "gqueda",
+     "grafico": {
+      "tipo": "linha",
+      "pontos": [
+       {
+        "rotulo": "JUN 1994",
+        "valor": 47.5,
+        "texto": "47,5%"
+       },
+       {
+        "rotulo": "JUL 1994",
+        "valor": 6.8,
+        "texto": "6,8%"
+       }
+      ],
+      "destaque": 1
+     },
+     "onde": "centro",
+     "em": "caiu"
+    },
+    {
+     "id": "queda1",
+     "icone": "queda",
+     "onde": "dir",
+     "em": "caiu"
+    },
+    {
+     "id": "e15mes",
+     "icone": "etiqueta",
+     "texto_icone": "1,5%/mês",
+     "onde": "esq",
+     "em": "1,5%",
+     "tam": "p",
+     "rotulo": "raramente *passou*"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "gqueda",
+     "tipo": "circulo",
+     "em": "6,8%",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "A regra da *meta*.",
+   "quadro": "novo",
+   "fala": "Em 1999, o governo criou o sistema de metas de inflação. A meta é uma promessa: um número que a inflação deve seguir.",
+   "elementos": [
+    {
+     "id": "f1999",
+     "icone": "folhinha",
+     "texto_icone": "JUN|1999",
+     "onde": "esq",
+     "em": "1999"
+    },
+    {
+     "id": "sistema",
+     "icone": "documento",
+     "onde": "centro",
+     "em": "sistema",
+     "rotulo": "Metas de *inflação*"
+    },
+    {
+     "id": "placameta",
+     "icone": "placa",
+     "texto_icone": "META",
+     "onde": "dir",
+     "em": "promessa"
+    }
+   ],
+   "setas": [
+    {
+     "de": "sistema",
+     "para": "placameta",
+     "em": "promessa"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "A regra da *meta*.",
+   "quadro": "mesmo",
+   "fala": "E quem mede a inflação oficial é o IBGE, o instituto de estatística do governo, com um índice chamado IPCA.",
+   "elementos": [
+    {
+     "id": "ibge",
+     "foto": "Instituto Brasileiro de Geografia e Estatística",
+     "onde": "esq_baixo",
+     "em": "IBGE",
+     "tam": "p",
+     "legenda": "IBGE",
+     "reserva": "predio"
+    },
+    {
+     "id": "ipca",
+     "icone": "caixa",
+     "texto_icone": "IPCA",
+     "onde": "dir_baixo",
+     "em": "IPCA"
+    }
+   ],
+   "setas": [
+    {
+     "de": "ibge",
+     "para": "ipca",
+     "em": "IPCA",
+     "rotulo": "mede",
+     "curva": 0
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "A regra da *meta*.",
+   "quadro": "novo",
+   "fala": "Quem tem que cumprir a meta é o Banco Central. Se falha, o presidente do banco escreve uma carta ao ministro da Fazenda explicando o porquê.",
+   "elementos": [
+    {
+     "id": "bc",
+     "icone": "banco",
+     "onde": "esq",
+     "em": "Banco Central",
+     "tam": "g",
+     "rotulo": "Banco *Central*"
+    },
+    {
+     "id": "presbc",
+     "personagem": {
+      "oculos": false,
+      "mulher": false
+     },
+     "rotulo": "Presidente do BC",
+     "onde": "centro",
+     "em": "presidente"
+    },
+    {
+     "id": "gov1",
+     "icone": "governo",
+     "onde": "dir",
+     "em": "ministro",
+     "rotulo": "Ministro da *Fazenda*"
+    }
+   ],
+   "setas": [
+    {
+     "de": "presbc",
+     "para": "gov1",
+     "em": "carta",
+     "rotulo": "carta",
+     "fluxo": "documento"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "A regra da *meta*.",
+   "quadro": "novo",
+   "fala": "Em junho de 2023, os ministros Fernando Haddad e Simone Tebet anunciaram uma mudança: a meta passaria a ser contínua, a partir de 2025.",
+   "elementos": [
+    {
+     "id": "fjun23",
+     "icone": "folhinha",
+     "texto_icone": "JUN|2023",
+     "onde": "alto",
+     "em": "2023"
+    },
+    {
+     "id": "haddad",
+     "rosto": "Fernando Haddad",
+     "rotulo": "Fernando Haddad",
+     "onde": "esq",
+     "em": "Haddad"
+    },
+    {
+     "id": "tebet",
+     "rosto": "Simone Tebet",
+     "rotulo": "Simone Tebet",
+     "onde": "dir",
+     "em": "Tebet"
+    },
+    {
+     "id": "continua",
+     "icone": "carimbo",
+     "texto_icone": "CONTÍNUA",
+     "onde": "baixo",
+     "em": "contínua"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "A regra da *meta*.",
+   "quadro": "novo",
+   "fala": "O alvo ficou em 3% ao ano, com uma margem de 1,5 ponto para cima ou para baixo. Ou seja: tudo entre 1,5% e 4,5% está dentro da regra.",
+   "elementos": [
+    {
+     "id": "n3",
+     "numero": "3%",
+     "onde": "centro",
+     "em": "3%",
+     "tam": "g",
+     "rotulo": "a *meta*"
+    },
+    {
+     "id": "e15",
+     "icone": "etiqueta",
+     "texto_icone": "1,5%",
+     "onde": "esq",
+     "em": "1,5%"
+    },
+    {
+     "id": "e45",
+     "icone": "etiqueta",
+     "texto_icone": "4,5%",
+     "onde": "dir",
+     "em": "4,5%"
+    },
+    {
+     "id": "teto",
+     "icone": "placa",
+     "texto_icone": "TETO",
+     "onde": "dir_alto",
+     "em": "4,5%"
+    }
+   ],
+   "setas": [
+    {
+     "de": "n3",
+     "para": "e15",
+     "em": "baixo",
+     "rotulo": "-1,5",
+     "curva": 0
+    },
+    {
+     "de": "n3",
+     "para": "e45",
+     "em": "cima",
+     "rotulo": "+1,5",
+     "curva": 0
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "A regra da *meta*.",
+   "quadro": "mesmo",
+   "fala": "Pela regra atual, a meta é considerada descumprida quando a inflação fica fora dessa faixa por seis meses seguidos. Aí o Banco Central tem que publicar uma carta aberta.",
+   "elementos": [
+    {
+     "id": "cal6",
+     "icone": "calendario",
+     "onde": "esq_baixo",
+     "em": "seis meses",
+     "rotulo": "6 *meses*"
+    },
+    {
+     "id": "cartaab",
+     "icone": "documento",
+     "onde": "dir_baixo",
+     "em": "carta aberta",
+     "rotulo": "Carta aberta"
+    },
+    {
+     "id": "descump",
+     "icone": "carimbo",
+     "texto_icone": "DESCUMPRIDA",
+     "onde": "baixo",
+     "em": "descumprida"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "teto",
+     "tipo": "circulo",
+     "em": "fora",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como o BC *freia*.",
+   "quadro": "novo",
+   "fala": "E como o Banco Central segura os preços? Com os juros. A Selic alta encarece o crédito, as pessoas compram menos e fica mais difícil subir preço.",
+   "elementos": [
+    {
+     "id": "selic",
+     "icone": "caixa",
+     "texto_icone": "SELIC",
+     "onde": "esq",
+     "em": "Selic",
+     "tam": "g"
+    },
+    {
+     "id": "cartao",
+     "icone": "cartao",
+     "onde": "centro",
+     "em": "crédito",
+     "rotulo": "Crédito"
+    },
+    {
+     "id": "carrinho1",
+     "icone": "carrinho",
+     "onde": "dir",
+     "em": "compram menos"
+    },
+    {
+     "id": "queda2",
+     "icone": "queda",
+     "onde": "dir_alto",
+     "em": "compram menos",
+     "tam": "p"
+    }
+   ],
+   "setas": [
+    {
+     "de": "selic",
+     "para": "cartao",
+     "em": "encarece",
+     "rotulo": "encarece"
+    },
+    {
+     "de": "cartao",
+     "para": "carrinho1",
+     "em": "compram menos"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como o BC *freia*.",
+   "quadro": "mesmo",
+   "fala": "Hoje, a Selic está em 13,75% ao ano. O Comitê de Política Monetária do Banco Central, o Copom, manteve a taxa no dia 9 de dezembro.",
+   "elementos": [
+    {
+     "id": "n1375",
+     "numero": "13,75%",
+     "onde": "baixo",
+     "em": "13,75%",
+     "rotulo": "Selic *ao ano*"
+    },
+    {
+     "id": "fdez9",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|9",
+     "onde": "dir_baixo",
+     "em": "9 de dezembro"
+    },
+    {
+     "id": "copom",
+     "icone": "banco",
+     "onde": "esq_baixo",
+     "em": "Copom",
+     "tam": "p",
+     "rotulo": "Copom"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como o BC *freia*.",
+   "quadro": "novo",
+   "fala": "Mesmo assim, a inflação de 12 meses chegou a 4,82% em novembro, segundo o IBGE. Já está acima do teto de 4,5%.",
+   "elementos": [
+    {
+     "id": "n482",
+     "numero": "4,82%",
+     "onde": "centro",
+     "em": "4,82%",
+     "tam": "g",
+     "rotulo": "IPCA em *12 meses*"
+    },
+    {
+     "id": "teto2",
+     "icone": "placa",
+     "texto_icone": "TETO 4,5%",
+     "onde": "dir",
+     "em": "teto"
+    }
+   ],
+   "setas": [
+    {
+     "de": "n482",
+     "para": "teto2",
+     "em": "acima",
+     "cor": "vermelho",
+     "rotulo": "acima"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como o BC *freia*.",
+   "quadro": "mesmo",
+   "fala": "Em outubro, esse número estava em 4,63%. E o que mais pesou em novembro foi a comida: alimentação e bebidas subiram 1,70% no mês.",
+   "elementos": [
+    {
+     "id": "eout",
+     "icone": "etiqueta",
+     "texto_icone": "OUT 4,63%",
+     "onde": "esq",
+     "em": "outubro",
+     "tam": "p"
+    },
+    {
+     "id": "feira",
+     "foto": "Feira livre São Paulo",
+     "onde": "dir_baixo",
+     "em": "comida",
+     "tam": "p",
+     "legenda": "Alimentação",
+     "reserva": "cesta"
+    },
+    {
+     "id": "e170",
+     "icone": "etiqueta",
+     "texto_icone": "+1,70%",
+     "onde": "baixo",
+     "em": "1,70%",
+     "tam": "p",
+     "dx": 100
+    }
+   ],
+   "setas": [
+    {
+     "de": "eout",
+     "para": "n482",
+     "em": "novembro",
+     "curva": 0
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como o BC *freia*.",
+   "quadro": "geral",
+   "fala": "Esse é o ponto de partida: juros altos, inflação acima do teto e comida mais cara.",
+   "elementos": [],
+   "setas": [
+    {
+     "de": "n482",
+     "para": "teto",
+     "em": "acima do teto",
+     "cor": "vermelho"
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "feira",
+     "tipo": "circulo",
+     "em": "comida",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Três *mudanças*.",
+   "quadro": "novo",
+   "fala": "A primeira grande mudança é na jornada: o fim da escala 6x1, seis dias de trabalho para um de folga.",
+   "elementos": [
+    {
+     "id": "f6x1",
+     "icone": "folhinha",
+     "texto_icone": "ESCALA|6x1",
+     "onde": "esq",
+     "em": "6x1"
+    },
+    {
+     "id": "trab",
+     "boneco": "carregando",
+     "onde": "centro",
+     "em": "trabalho",
+     "item": "pacote",
+     "rotulo": "Trabalhador"
+    },
+    {
+     "id": "cal2",
+     "icone": "calendario",
+     "onde": "dir",
+     "em": "folga",
+     "rotulo": "1 *folga*"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "f6x1",
+     "tipo": "x",
+     "em": "fim",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Três *mudanças*.",
+   "quadro": "mesmo",
+   "fala": "A proposta que virou regra foi a PEC 221 de 2019, do deputado Reginaldo Lopes. O Congresso promulgou a emenda em 16 de outubro.",
+   "elementos": [
+    {
+     "id": "reginaldo",
+     "rosto": "Reginaldo Lopes",
+     "rotulo": "Reginaldo Lopes",
+     "onde": "esq_baixo",
+     "em": "Reginaldo Lopes",
+     "tam": "p"
+    },
+    {
+     "id": "congresso",
+     "foto": "Congresso Nacional Brasília",
+     "onde": "baixo",
+     "em": "Congresso",
+     "tam": "p",
+     "dy": 40,
+     "legenda": "Congresso",
+     "reserva": "congresso"
+    },
+    {
+     "id": "promulg",
+     "icone": "carimbo",
+     "texto_icone": "PROMULGADA",
+     "onde": "dir_baixo",
+     "em": "promulgou"
+    },
+    {
+     "id": "fout16",
+     "icone": "folhinha",
+     "texto_icone": "OUT|16",
+     "onde": "dir_alto",
+     "em": "16 de outubro"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Três *mudanças*.",
+   "quadro": "novo",
+   "fala": "Segundo o Ministério do Trabalho, cerca de 14,8 milhões de trabalhadores com carteira estão nessa escala. Em 16 de dezembro, o limite cai de 44 para 42 horas semanais.",
+   "elementos": [
+    {
+     "id": "grupo1",
+     "icone": "grupo",
+     "onde": "esq",
+     "em": "trabalhadores",
+     "rotulo": "Com carteira"
+    },
+    {
+     "id": "n148",
+     "numero": "14,8 mi",
+     "onde": "centro",
+     "em": "14,8",
+     "rotulo": "na escala *6x1*"
+    },
+    {
+     "id": "fdez16",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|16",
+     "onde": "dir",
+     "em": "16 de dezembro"
+    },
+    {
+     "id": "e42h",
+     "icone": "etiqueta",
+     "texto_icone": "44h > 42h",
+     "onde": "dir_alto",
+     "em": "42 horas",
+     "tam": "p"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Três *mudanças*.",
+   "quadro": "mesmo",
+   "fala": "Em dezembro de 2027, cai para 40 horas. São dois dias de descanso por semana, e o salário não pode diminuir.",
+   "elementos": [
+    {
+     "id": "fdez27",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|2027",
+     "onde": "dir_baixo",
+     "em": "2027",
+     "tam": "p",
+     "rotulo": "*40* horas"
+    },
+    {
+     "id": "trabfeliz",
+     "boneco": "comemorando",
+     "onde": "baixo",
+     "em": "descanso",
+     "tam": "p",
+     "rotulo": "2 folgas"
+    },
+    {
+     "id": "cadeado",
+     "icone": "cadeado",
+     "onde": "esq_baixo",
+     "em": "salário",
+     "tam": "p",
+     "rotulo": "Salário *sem corte*"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Três *mudanças*.",
+   "quadro": "novo",
+   "fala": "A segunda mudança é a reforma tributária. Ela foi promulgada em dezembro de 2023, depois de cerca de 30 anos de discussão.",
+   "elementos": [
+    {
+     "id": "lei",
+     "icone": "lei",
+     "onde": "centro",
+     "em": "reforma tributária",
+     "rotulo": "Reforma *tributária*"
+    },
+    {
+     "id": "fdez23",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|2023",
+     "onde": "esq",
+     "em": "2023"
+    },
+    {
+     "id": "amp30",
+     "icone": "ampulheta",
+     "onde": "dir",
+     "em": "30 anos",
+     "rotulo": "30 anos"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Três *mudanças*.",
+   "quadro": "mesmo",
+   "fala": "Ela junta quatro tributos em dois novos. Em 1º de janeiro de 2027, o PIS e a Cofins deixam de existir, e entra a CBS, a Contribuição sobre Bens e Serviços.",
+   "elementos": [
+    {
+     "id": "pis",
+     "icone": "caixa",
+     "texto_icone": "PIS",
+     "onde": "esq_baixo",
+     "em": "PIS",
+     "tam": "p",
+     "dx": -80
+    },
+    {
+     "id": "cofins",
+     "icone": "caixa",
+     "texto_icone": "COFINS",
+     "onde": "esq_baixo",
+     "em": "Cofins",
+     "tam": "p",
+     "dx": 90
+    },
+    {
+     "id": "cbs",
+     "icone": "caixa",
+     "texto_icone": "CBS",
+     "onde": "dir_baixo",
+     "em": "CBS",
+     "rotulo": "*nova*"
+    },
+    {
+     "id": "receita",
+     "icone": "receita",
+     "onde": "baixo",
+     "em": "Contribuição",
+     "tam": "p"
+    }
+   ],
+   "setas": [
+    {
+     "de": "cofins",
+     "para": "cbs",
+     "em": "entra",
+     "curva": 0
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "pis",
+     "tipo": "x",
+     "em": "deixam de existir",
+     "cor": "vermelho"
+    },
+    {
+     "alvo": "cofins",
+     "tipo": "x",
+     "em": "deixam de existir",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Três *mudanças*.",
+   "quadro": "novo",
+   "fala": "A terceira mudança vem do mar: o El Niño, o aquecimento das águas do Oceano Pacífico. O nome foi dado por pescadores do Peru.",
+   "elementos": [
+    {
+     "id": "pacifico",
+     "foto": "Paracas National Reserve coast",
+     "onde": "esq",
+     "em": "Pacífico",
+     "dy": -60,
+     "legenda": "Oceano Pacífico",
+     "reserva": "mundo"
+    },
+    {
+     "id": "termo",
+     "icone": "termometro",
+     "onde": "centro",
+     "em": "aquecimento"
+    },
+    {
+     "id": "pescador",
+     "boneco": "apontando",
+     "onde": "dir",
+     "em": "pescadores",
+     "espelhar": true,
+     "rotulo": "Pescadores do *Peru*"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Três *mudanças*.",
+   "quadro": "mesmo",
+   "fala": "Segundo o Inmet, o instituto de meteorologia, o fenômeno deve atingir o pico entre novembro e janeiro, com mais chuva no Sul e risco de seca no Norte e no Nordeste.",
+   "elementos": [
+    {
+     "id": "mapa",
+     "icone": "mapa_brasil",
+     "onde": "baixo",
+     "em": "Inmet"
+    },
+    {
+     "id": "chuva",
+     "icone": "nuvem",
+     "onde": "baixo",
+     "em": "chuva",
+     "tam": "p",
+     "dx": 180,
+     "dy": 80
+    },
+    {
+     "id": "seca",
+     "icone": "fogo",
+     "onde": "baixo",
+     "em": "seca",
+     "tam": "p",
+     "dx": 180,
+     "dy": -80
+    },
+    {
+     "id": "fnovjan",
+     "icone": "folhinha",
+     "texto_icone": "NOV|JAN",
+     "onde": "esq_baixo",
+     "em": "pico",
+     "tam": "p"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Três *mudanças*.",
+   "quadro": "geral",
+   "fala": "Jornada, imposto e clima. Três mudanças ao mesmo tempo, e todas mexem nos preços.",
+   "elementos": [],
+   "setas": [
+    {
+     "de": "trab",
+     "para": "cbs",
+     "em": "imposto"
+    },
+    {
+     "de": "cbs",
+     "para": "mapa",
+     "em": "clima"
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "trab",
+     "tipo": "circulo",
+     "em": "Jornada",
+     "cor": "vermelho"
+    },
+    {
+     "alvo": "cbs",
+     "tipo": "circulo",
+     "em": "imposto",
+     "cor": "vermelho"
+    },
+    {
+     "alvo": "mapa",
+     "tipo": "circulo",
+     "em": "clima",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "As contas de *hoje*.",
+   "quadro": "novo",
+   "fala": "Até aqui, a história. Agora, a notícia. Nesta segunda, 14 de dezembro, o InfoMoney ouviu economistas sobre a inflação de 2027.",
+   "elementos": [
+    {
+     "id": "fdez14",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|14",
+     "onde": "centro",
+     "em": "14 de dezembro",
+     "tam": "g"
+    },
+    {
+     "id": "infomoney",
+     "icone": "notebook",
+     "onde": "esq",
+     "em": "InfoMoney",
+     "rotulo": "InfoMoney"
+    },
+    {
+     "id": "lupa1",
+     "icone": "lupa",
+     "onde": "dir",
+     "em": "economistas",
+     "rotulo": "Economistas"
+    }
+   ],
+   "setas": [
+    {
+     "de": "infomoney",
+     "para": "lupa1",
+     "em": "ouviu",
+     "curva": -1
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "As contas de *hoje*.",
+   "quadro": "novo",
+   "fala": "E o resultado preocupa: a maior projeção é de 5,6% para o IPCA de 2027, da Warren. Acima da meta de 3% e acima do teto de 4,5%.",
+   "elementos": [
+    {
+     "id": "n56",
+     "numero": "5,6%",
+     "onde": "centro",
+     "em": "5,6%",
+     "tam": "g",
+     "rotulo": "IPCA *2027*"
+    },
+    {
+     "id": "teto3",
+     "icone": "placa",
+     "texto_icone": "TETO 4,5%",
+     "onde": "dir",
+     "em": "teto"
+    },
+    {
+     "id": "meta3",
+     "icone": "caixa",
+     "texto_icone": "META 3%",
+     "onde": "esq",
+     "em": "meta"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "teto3",
+     "tipo": "x",
+     "em": "acima do teto",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "As contas de *hoje*.",
+   "quadro": "novo",
+   "fala": "A menor estimativa é de 4,47%, da GO Associados, quase no teto. No meio do caminho, o Asa projeta 5% e a XP Investimentos, 5,5%.",
+   "elementos": [
+    {
+     "id": "gproj",
+     "grafico": {
+      "tipo": "barras",
+      "pontos": [
+       {
+        "rotulo": "GO",
+        "valor": 4.47,
+        "texto": "4,47%"
+       },
+       {
+        "rotulo": "Asa",
+        "valor": 5,
+        "texto": "5%"
+       },
+       {
+        "rotulo": "XP",
+        "valor": 5.5,
+        "texto": "5,5%"
+       },
+       {
+        "rotulo": "Warren",
+        "valor": 5.6,
+        "texto": "5,6%"
+       }
+      ],
+      "destaque": 3
+     },
+     "onde": "centro",
+     "em": "4,47%"
+    },
+    {
+     "id": "teto4",
+     "icone": "caixa",
+     "texto_icone": "TETO 4,5%",
+     "onde": "esq",
+     "em": "quase no teto",
+     "tam": "p"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "gproj",
+     "tipo": "circulo",
+     "em": "quase no teto",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "As contas de *hoje*.",
+   "quadro": "mesmo",
+   "fala": "Nenhuma projeção fica abaixo do teto com folga. Vamos ver de onde vem cada pedaço da conta.",
+   "elementos": [
+    {
+     "id": "lupa2",
+     "icone": "lupa",
+     "onde": "dir_alto",
+     "em": "cada pedaço",
+     "tam": "p"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "teto4",
+     "tipo": "sublinha",
+     "em": "Nenhuma",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "A conta da *6x1*.",
+   "quadro": "novo",
+   "fala": "Primeiro, a jornada. Para Gesner Oliveira, da GO Associados e professor da FGV, o custo do trabalho por unidade produzida sobe 8% no país.",
+   "elementos": [
+    {
+     "id": "gesner",
+     "personagem": {
+      "oculos": false,
+      "mulher": false
+     },
+     "rotulo": "Gesner Oliveira",
+     "onde": "esq",
+     "em": "Gesner Oliveira"
+    },
+    {
+     "id": "fabrica",
+     "icone": "fabrica",
+     "onde": "centro",
+     "em": "unidade produzida"
+    },
+    {
+     "id": "e8",
+     "icone": "etiqueta",
+     "texto_icone": "+8%",
+     "onde": "dir",
+     "em": "8%",
+     "rotulo": "custo do *trabalho*"
+    }
+   ],
+   "setas": [
+    {
+     "de": "gesner",
+     "para": "e8",
+     "em": "8%",
+     "curva": -1
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "A conta da *6x1*.",
+   "quadro": "mesmo",
+   "fala": "Nas microempresas, com até quatro empregados, a alta chega a 8,6%. E o repasse desse custo pode subir os preços ao consumidor em 1,2% durante a transição.",
+   "elementos": [
+    {
+     "id": "loja1",
+     "icone": "loja",
+     "onde": "esq_baixo",
+     "em": "microempresas",
+     "tam": "p",
+     "dy": 20,
+     "rotulo": "*+8,6%*"
+    },
+    {
+     "id": "carrinho2",
+     "icone": "carrinho",
+     "onde": "dir_baixo",
+     "em": "consumidor",
+     "tam": "p"
+    },
+    {
+     "id": "n12",
+     "numero": "1,2%",
+     "onde": "alto",
+     "em": "1,2%",
+     "rotulo": "nos preços"
+    }
+   ],
+   "setas": [
+    {
+     "de": "loja1",
+     "para": "carrinho2",
+     "em": "repasse",
+     "rotulo": "repasse",
+     "fluxo": "moeda",
+     "curva": 0
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "A conta da *6x1*.",
+   "quadro": "novo",
+   "fala": "O efeito deve aparecer mais nos serviços e no comércio, que usam muita mão de obra.",
+   "elementos": [
+    {
+     "id": "padaria",
+     "foto": "Padaria brasileira pão francês",
+     "onde": "esq",
+     "em": "serviços",
+     "legenda": "Padaria brasileira pão francês",
+     "reserva": "lanche"
+    },
+    {
+     "id": "restaurante",
+     "foto": "Restaurant Brazil",
+     "onde": "centro",
+     "em": "comércio",
+     "legenda": "Restaurante",
+     "reserva": "restaurante"
+    },
+    {
+     "id": "loja",
+     "foto": "Rua 25 de Março São Paulo",
+     "onde": "dir",
+     "em": "muita",
+     "legenda": "Comércio de rua",
+     "reserva": "loja"
+    },
+    {
+     "id": "tmao",
+     "texto": "muita *mão de obra*",
+     "onde": "alto",
+     "em": "mão de obra"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "A conta da *6x1*.",
+   "quadro": "novo",
+   "fala": "Rodolfo Margato, da XP, calcula que a mudança pode somar até 0,4 ponto percentual ao IPCA de 2027. A XP colocou metade disso, 0,2 ponto, no cenário principal.",
+   "elementos": [
+    {
+     "id": "margato",
+     "personagem": {
+      "oculos": false,
+      "mulher": false
+     },
+     "rotulo": "Rodolfo Margato",
+     "onde": "esq",
+     "em": "Rodolfo Margato"
+    },
+    {
+     "id": "n04",
+     "numero": "+0,4",
+     "onde": "centro",
+     "em": "0,4",
+     "rotulo": "ponto no *IPCA 2027*"
+    },
+    {
+     "id": "e02",
+     "icone": "etiqueta",
+     "texto_icone": "0,2",
+     "onde": "dir",
+     "em": "metade",
+     "dy": -60,
+     "rotulo": "cenário da XP"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "A conta da *6x1*.",
+   "quadro": "mesmo",
+   "fala": "O banco Daycoval vê 0,5 ponto em 2027 e mais 0,4 em 2028. Em três anos, o impacto somado chega a 0,9 ponto.",
+   "elementos": [
+    {
+     "id": "daycoval",
+     "icone": "banco",
+     "onde": "esq_baixo",
+     "em": "Daycoval",
+     "tam": "p",
+     "dy": 20,
+     "rotulo": "Daycoval"
+    },
+    {
+     "id": "gday",
+     "grafico": {
+      "tipo": "barras",
+      "pontos": [
+       {
+        "rotulo": "2027",
+        "valor": 0.5,
+        "texto": "0,5"
+       },
+       {
+        "rotulo": "2028",
+        "valor": 0.4,
+        "texto": "0,4"
+       }
+      ]
+     },
+     "onde": "dir_baixo",
+     "tam": "p",
+     "em": "0,5"
+    },
+    {
+     "id": "c09",
+     "icone": "caixa",
+     "texto_icone": "0,9",
+     "onde": "baixo",
+     "em": "0,9",
+     "rotulo": "em 3 anos"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "c09",
+     "tipo": "circulo",
+     "em": "impacto somado",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "A conta da *6x1*.",
+   "quadro": "novo",
+   "fala": "E o economista Rodolpho Sartori, da Buysidebrazil, resume o temor do mercado para o começo do ano.",
+   "elementos": [
+    {
+     "id": "sartori",
+     "personagem": {
+      "oculos": false,
+      "mulher": false
+     },
+     "rotulo": "Rodolpho Sartori",
+     "onde": "esq",
+     "em": "Rodolpho Sartori"
+    },
+    {
+     "id": "micro",
+     "icone": "microfone",
+     "onde": "centro",
+     "em": "resume",
+     "tam": "p",
+     "dx": -80
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "A conta da *6x1*.",
+   "quadro": "mesmo",
+   "fala": "Nas palavras dele: \"Dificilmente isso não vai ter um rebote inflacionário nos primeiros meses.\"",
+   "elementos": [
+    {
+     "id": "cit",
+     "citacao": {
+      "texto": "Dificilmente isso não vai ter um rebote inflacionário nos primeiros meses.",
+      "autor": "Rodolpho Sartori, Buysidebrazil"
+     },
+     "onde": "dir",
+     "dx": -40,
+     "em": "Dificilmente"
+    }
+   ],
+   "setas": [
+    {
+     "de": "sartori",
+     "para": "cit",
+     "em": "palavras",
+     "curva": 0
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "cit",
+     "tipo": "sublinha",
+     "em": "rebote",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Imposto e *gasolina*.",
+   "quadro": "novo",
+   "fala": "E o imposto? A Warren calcula que a reforma tributária soma 0,27 ponto ao IPCA de 2027, de forma direta.",
+   "elementos": [
+    {
+     "id": "imposto1",
+     "icone": "imposto",
+     "onde": "esq",
+     "em": "imposto"
+    },
+    {
+     "id": "warren",
+     "icone": "empresa",
+     "onde": "centro",
+     "em": "Warren",
+     "rotulo": "Warren"
+    },
+    {
+     "id": "n027",
+     "numero": "+0,27",
+     "onde": "dir",
+     "em": "0,27",
+     "rotulo": "ponto no IPCA"
+    }
+   ],
+   "setas": [
+    {
+     "de": "imposto1",
+     "para": "warren",
+     "em": "reforma tributária"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Imposto e *gasolina*.",
+   "quadro": "novo",
+   "fala": "A conta mais sensível é a do combustível. Hoje, a gasolina e o etanol estão sem os tributos federais, uma desoneração que vai até 31 de dezembro.",
+   "elementos": [
+    {
+     "id": "posto",
+     "foto": "Gas station Petrobras",
+     "onde": "alto",
+     "em": "combustível",
+     "dy": 20,
+     "legenda": "Combustível",
+     "reserva": "barril"
+    },
+    {
+     "id": "semimp",
+     "icone": "carimbo",
+     "texto_icone": "SEM IMPOSTO FEDERAL",
+     "onde": "esq_alto",
+     "em": "desoneração",
+     "dx": 20
+    },
+    {
+     "id": "fdez31",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|31",
+     "onde": "dir_alto",
+     "em": "31 de dezembro"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Imposto e *gasolina*.",
+   "quadro": "mesmo",
+   "fala": "O PIS e a Cofins acabam em 1º de janeiro. Mas, por causa de um prazo obrigatório de espera, a CBS dos combustíveis só começa a ser cobrada em 8 de janeiro.",
+   "elementos": [
+    {
+     "id": "piscof",
+     "icone": "caixa",
+     "texto_icone": "PIS/COFINS",
+     "onde": "esq",
+     "em": "PIS",
+     "tam": "p"
+    },
+    {
+     "id": "fjan1",
+     "icone": "folhinha",
+     "texto_icone": "JAN|1",
+     "onde": "esq_baixo",
+     "em": "1º de janeiro"
+    },
+    {
+     "id": "amp2",
+     "icone": "ampulheta",
+     "onde": "baixo",
+     "em": "prazo"
+    },
+    {
+     "id": "fjan8",
+     "icone": "folhinha",
+     "texto_icone": "JAN|8",
+     "onde": "dir_baixo",
+     "em": "8 de janeiro",
+     "rotulo": "CBS *cobrada*"
+    }
+   ],
+   "setas": [
+    {
+     "de": "amp2",
+     "para": "fjan8",
+     "em": "8 de janeiro",
+     "curva": 0
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "piscof",
+     "tipo": "x",
+     "em": "acabam",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Imposto e *gasolina*.",
+   "quadro": "novo",
+   "fala": "É aí que acaba, na prática, a gasolina sem imposto federal. Pela Warren, a gasolina mais cara soma 0,34 ponto ao IPCA. E um aumento do ICMS em fevereiro, mais 0,08.",
+   "elementos": [
+    {
+     "id": "barril",
+     "icone": "barril",
+     "onde": "esq",
+     "em": "gasolina",
+     "rotulo": "*+0,34*"
+    },
+    {
+     "id": "ffev",
+     "icone": "folhinha",
+     "texto_icone": "FEV|2027",
+     "onde": "centro",
+     "em": "fevereiro"
+    },
+    {
+     "id": "icms",
+     "icone": "caixa",
+     "texto_icone": "ICMS",
+     "onde": "dir",
+     "em": "ICMS",
+     "rotulo": "*+0,08*"
+    },
+    {
+     "id": "preco",
+     "icone": "etiqueta",
+     "texto_icone": "PREÇO",
+     "onde": "alto",
+     "em": "aumento"
+    }
+   ],
+   "setas": [
+    {
+     "de": "barril",
+     "para": "preco",
+     "em": "mais cara",
+     "cor": "vermelho"
+    },
+    {
+     "de": "icms",
+     "para": "preco",
+     "em": "aumento",
+     "cor": "vermelho",
+     "curva": -1
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Imposto e *gasolina*.",
+   "quadro": "mesmo",
+   "fala": "Tem também a alíquota final do novo imposto, que pode chegar perto de 30%. Margato lembra que o plano original era de 28%, e serviços podem pagar mais.",
+   "elementos": [
+    {
+     "id": "e28",
+     "icone": "etiqueta",
+     "texto_icone": "28%",
+     "onde": "esq_baixo",
+     "em": "28%"
+    },
+    {
+     "id": "e30",
+     "icone": "etiqueta",
+     "texto_icone": "~30%",
+     "onde": "dir_baixo",
+     "em": "30%"
+    }
+   ],
+   "setas": [
+    {
+     "de": "e28",
+     "para": "e30",
+     "em": "pagar mais",
+     "curva": 0
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "e28",
+     "tipo": "x",
+     "em": "plano original",
+     "cor": "vermelho"
+    },
+    {
+     "alvo": "margato",
+     "tipo": "circulo",
+     "em": "Margato",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Imposto e *gasolina*.",
+   "quadro": "novo",
+   "fala": "E a escola. O reajuste de 9,24% nas mensalidades dos cursos regulares deve somar mais 0,10 ponto ao índice, segundo a Warren.",
+   "elementos": [
+    {
+     "id": "escola",
+     "foto": "Sala de aula",
+     "onde": "esq",
+     "em": "escola",
+     "legenda": "Escola",
+     "reserva": "escola"
+    },
+    {
+     "id": "e924",
+     "icone": "etiqueta",
+     "texto_icone": "+9,24%",
+     "onde": "centro",
+     "em": "9,24%",
+     "rotulo": "mensalidade"
+    },
+    {
+     "id": "n010",
+     "numero": "+0,10",
+     "onde": "dir",
+     "em": "0,10",
+     "rotulo": "ponto no IPCA"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Clima e *dólar*.",
+   "quadro": "novo",
+   "fala": "O El Niño é a parte mais difícil de medir. Para Gesner Oliveira, o clima deve encarecer a comida e a conta de luz.",
+   "elementos": [
+    {
+     "id": "termo2",
+     "icone": "termometro",
+     "onde": "esq",
+     "em": "El Niño",
+     "rotulo": "El Niño"
+    },
+    {
+     "id": "cesta1",
+     "icone": "cesta",
+     "onde": "alto",
+     "em": "comida"
+    },
+    {
+     "id": "luz",
+     "icone": "energia",
+     "onde": "dir",
+     "em": "conta de luz",
+     "rotulo": "Conta de *luz*"
+    }
+   ],
+   "setas": [
+    {
+     "de": "termo2",
+     "para": "cesta1",
+     "em": "comida"
+    },
+    {
+     "de": "termo2",
+     "para": "luz",
+     "em": "conta de luz",
+     "curva": -1
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Clima e *dólar*.",
+   "quadro": "mesmo",
+   "fala": "Margato, da XP, diz que os alimentos in natura, como frutas e verduras, devem seguir pressionados pelo menos até o começo do segundo trimestre.",
+   "elementos": [
+    {
+     "id": "mercadao",
+     "foto": "Mercado Municipal de São Paulo",
+     "onde": "esq_baixo",
+     "em": "alimentos",
+     "tam": "p",
+     "dy": 40,
+     "legenda": "Frutas e verduras",
+     "reserva": "cesta"
+    },
+    {
+     "id": "fabr",
+     "icone": "folhinha",
+     "texto_icone": "ABR|2027",
+     "onde": "dir_baixo",
+     "em": "segundo trimestre"
+    }
+   ],
+   "setas": [
+    {
+     "de": "mercadao",
+     "para": "fabr",
+     "em": "pressionados",
+     "curva": 0
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Clima e *dólar*.",
+   "quadro": "novo",
+   "fala": "A Warren vê um El Niño mais forte, porém mais curto, e a comida devolvendo as altas no segundo semestre. Soja e milho, diz Margato, não sofreram danos graves.",
+   "elementos": [
+    {
+     "id": "forte",
+     "icone": "seta_alta",
+     "onde": "centro",
+     "em": "mais forte",
+     "dx": -110,
+     "tam": "p",
+     "rotulo": "mais forte"
+    },
+    {
+     "id": "devolve",
+     "icone": "seta_baixa",
+     "onde": "centro",
+     "em": "devolvendo",
+     "dx": 110,
+     "tam": "p",
+     "rotulo": "comida"
+    },
+    {
+     "id": "f2sem",
+     "icone": "folhinha",
+     "texto_icone": "2º SEM|2027",
+     "onde": "dir",
+     "em": "segundo semestre"
+    },
+    {
+     "id": "soja",
+     "foto": "Soybean field",
+     "onde": "esq",
+     "em": "Soja",
+     "tam": "p",
+     "legenda": "Soja",
+     "reserva": "cesta"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Clima e *dólar*.",
+   "quadro": "mesmo",
+   "fala": "Na conta da Warren, o efeito do clima no ano todo fica até negativo, de 0,22 ponto. Ou seja: o El Niño pode pesar para os dois lados.",
+   "elementos": [
+    {
+     "id": "n022",
+     "numero": "-0,22",
+     "onde": "baixo",
+     "em": "0,22",
+     "rotulo": "clima no *ano todo*"
+    },
+    {
+     "id": "balanca",
+     "icone": "balanca",
+     "onde": "dir_baixo",
+     "em": "dois lados"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "balanca",
+     "tipo": "circulo",
+     "em": "dois lados",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Clima e *dólar*.",
+   "quadro": "novo",
+   "fala": "E o dólar: com o real mais fraco, os importados ficam mais caros. Para Leandro Padulla, do Asa, isso vem das dúvidas sobre as contas do governo.",
+   "elementos": [
+    {
+     "id": "porto",
+     "foto": "Port of Santos containers",
+     "onde": "esq",
+     "em": "importados",
+     "legenda": "Importados",
+     "reserva": "pacote"
+    },
+    {
+     "id": "dolar",
+     "icone": "dinheiro",
+     "onde": "centro",
+     "em": "dólar",
+     "rotulo": "Dólar"
+    },
+    {
+     "id": "sobe2",
+     "icone": "seta_alta",
+     "onde": "alto",
+     "em": "mais caros",
+     "tam": "p"
+    },
+    {
+     "id": "padulla",
+     "personagem": {
+      "oculos": false,
+      "mulher": false
+     },
+     "rotulo": "Leandro Padulla",
+     "onde": "dir",
+     "em": "Leandro Padulla",
+     "balao": {
+      "texto": "Contas do *governo*",
+      "em": "dúvidas",
+      "tipo": "pensa"
+     }
+    }
+   ],
+   "setas": [
+    {
+     "de": "dolar",
+     "para": "porto",
+     "em": "mais caros",
+     "cor": "vermelho"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "O outro *lado*.",
+   "quadro": "novo",
+   "fala": "O outro lado: com juros altos e famílias endividadas, fica mais difícil para as empresas repassar os custos.",
+   "elementos": [
+    {
+     "id": "selic2",
+     "icone": "caixa",
+     "texto_icone": "SELIC 13,75%",
+     "onde": "esq",
+     "em": "juros"
+    },
+    {
+     "id": "endiv",
+     "boneco": "mao_na_cabeca",
+     "onde": "centro",
+     "em": "endividadas",
+     "rotulo": "Famílias"
+    },
+    {
+     "id": "loja2",
+     "icone": "loja",
+     "onde": "dir",
+     "em": "empresas",
+     "rotulo": "Empresas"
+    }
+   ],
+   "setas": [
+    {
+     "de": "endiv",
+     "para": "loja2",
+     "em": "repassar",
+     "rotulo": "compra menos"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "O outro *lado*.",
+   "quadro": "mesmo",
+   "fala": "A Warren espera queda no preço dos carros, novos e usados, que tiraria 0,15 ponto do índice. E a energia elétrica pode cair 2,5% em 2027, depois de uma alta em janeiro.",
+   "elementos": [
+    {
+     "id": "carros",
+     "foto": "Used car lot",
+     "onde": "esq_baixo",
+     "em": "carros",
+     "tam": "p",
+     "legenda": "-0,15 ponto",
+     "reserva": "carro"
+    },
+    {
+     "id": "energia2",
+     "icone": "energia",
+     "onde": "dir_baixo",
+     "em": "energia",
+     "rotulo": "*-2,5%*"
+    },
+    {
+     "id": "queda3",
+     "icone": "queda",
+     "onde": "baixo",
+     "em": "cair",
+     "tam": "p",
+     "dx": 170
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "O outro *lado*.",
+   "quadro": "novo",
+   "fala": "E, se os conflitos no Oriente Médio acabarem, o petróleo pode ficar mais barato. Sartori acrescenta: medidas fiscais com credibilidade podem fortalecer o real.",
+   "elementos": [
+    {
+     "id": "plataforma",
+     "foto": "Petrobras platform",
+     "onde": "esq",
+     "em": "petróleo",
+     "legenda": "Mais barato",
+     "reserva": "barril"
+    },
+    {
+     "id": "sartori2",
+     "personagem": {
+      "oculos": false,
+      "mulher": false
+     },
+     "rotulo": "Rodolpho Sartori",
+     "onde": "dir",
+     "em": "Sartori"
+    },
+    {
+     "id": "real2",
+     "icone": "dinheiro",
+     "onde": "centro",
+     "em": "real",
+     "rotulo": "Real mais *forte*"
+    }
+   ],
+   "setas": [
+    {
+     "de": "sartori2",
+     "para": "real2",
+     "em": "real",
+     "cor": "verde"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "O outro *lado*.",
+   "quadro": "mesmo",
+   "fala": "Por isso, segundo ele, os três primeiros meses de 2027 vão ser decisivos para medir a força desses choques.",
+   "elementos": [
+    {
+     "id": "f1tri",
+     "icone": "folhinha",
+     "texto_icone": "JAN-MAR|2027",
+     "onde": "baixo",
+     "em": "três primeiros meses",
+     "rotulo": "*decisivos*"
+    }
+   ],
+   "setas": [
+    {
+     "de": "sartori2",
+     "para": "f1tri",
+     "em": "decisivos",
+     "curva": -1
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "Daqui para *frente*.",
+   "quadro": "novo",
+   "fala": "Nesta terça, dia 15, o Banco Central publica a ata do Copom, e o mercado vai ler o recado sobre os juros.",
+   "elementos": [
+    {
+     "id": "fdez15",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|15",
+     "onde": "esq",
+     "em": "terça"
+    },
+    {
+     "id": "bc2",
+     "icone": "banco",
+     "onde": "centro",
+     "em": "Banco Central",
+     "rotulo": "Banco Central"
+    },
+    {
+     "id": "ata",
+     "icone": "documento",
+     "onde": "dir",
+     "em": "ata",
+     "rotulo": "Ata do *Copom*"
+    },
+    {
+     "id": "lupa3",
+     "icone": "lupa",
+     "onde": "dir_alto",
+     "em": "recado",
+     "tam": "p"
+    }
+   ],
+   "setas": [
+    {
+     "de": "bc2",
+     "para": "ata",
+     "em": "publica",
+     "curva": 0
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "Daqui para *frente*.",
+   "quadro": "mesmo",
+   "fala": "Na quarta, 16, começa a jornada de 42 horas. Em 8 de janeiro, a CBS chega à gasolina. E em 12 de janeiro, sai a inflação fechada de 2026.",
+   "elementos": [
+    {
+     "id": "fdez16b",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|16",
+     "onde": "esq_baixo",
+     "em": "quarta",
+     "rotulo": "42 horas"
+    },
+    {
+     "id": "fjan8b",
+     "icone": "folhinha",
+     "texto_icone": "JAN|8",
+     "onde": "baixo",
+     "em": "8 de janeiro",
+     "dy": 20,
+     "rotulo": "CBS"
+    },
+    {
+     "id": "fjan12",
+     "icone": "folhinha",
+     "texto_icone": "JAN|12",
+     "onde": "dir_baixo",
+     "em": "12 de janeiro",
+     "rotulo": "IPCA *2026*"
+    }
+   ],
+   "setas": [
+    {
+     "de": "fdez16b",
+     "para": "fjan8b",
+     "em": "8 de janeiro",
+     "curva": 0
+    },
+    {
+     "de": "fjan8b",
+     "para": "fjan12",
+     "em": "12 de janeiro",
+     "curva": 0
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "Daqui para *frente*.",
+   "quadro": "novo",
+   "fala": "Se a inflação seguir acima de 4,5% por seis meses seguidos, o Banco Central vai ter que explicar ao governo, em carta aberta, o que deu errado.",
+   "elementos": [
+    {
+     "id": "cal3",
+     "icone": "calendario",
+     "onde": "esq",
+     "em": "seis meses",
+     "rotulo": "6 meses"
+    },
+    {
+     "id": "presbc2",
+     "personagem": {
+      "oculos": false,
+      "mulher": false
+     },
+     "rotulo": "Banco Central",
+     "onde": "centro",
+     "em": "Banco Central"
+    },
+    {
+     "id": "gov2",
+     "icone": "governo",
+     "onde": "dir",
+     "em": "governo",
+     "rotulo": "Governo"
+    },
+    {
+     "id": "acima45",
+     "icone": "etiqueta",
+     "texto_icone": "acima de 4,5%",
+     "onde": "alto",
+     "em": "4,5%",
+     "tam": "p"
+    }
+   ],
+   "setas": [
+    {
+     "de": "presbc2",
+     "para": "gov2",
+     "em": "carta aberta",
+     "rotulo": "carta aberta",
+     "fluxo": "documento"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "No seu *bolso*.",
+   "quadro": "novo",
+   "fala": "E no seu bolso? O que deve pesar mais no começo do ano são os serviços, a comida fresca, o combustível e a mensalidade da escola.",
+   "elementos": [
+    {
+     "id": "voce2",
+     "boneco": "segurando",
+     "onde": "centro",
+     "em": "seu bolso",
+     "item": "sacola",
+     "rotulo": "Você"
+    },
+    {
+     "id": "restaur",
+     "icone": "restaurante",
+     "onde": "esq_alto",
+     "em": "serviços",
+     "tam": "p",
+     "rotulo": "Serviços"
+    },
+    {
+     "id": "cesta2",
+     "icone": "cesta",
+     "onde": "dir_alto",
+     "em": "comida",
+     "tam": "p",
+     "rotulo": "Comida"
+    },
+    {
+     "id": "carro",
+     "icone": "carro",
+     "onde": "esq_baixo",
+     "em": "combustível",
+     "tam": "p",
+     "rotulo": "Combustível"
+    },
+    {
+     "id": "escola2",
+     "icone": "escola",
+     "onde": "dir_baixo",
+     "em": "escola",
+     "tam": "p",
+     "rotulo": "Escola"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "No seu *bolso*.",
+   "quadro": "novo",
+   "fala": "Para quem trabalha na escala 6x1, a notícia boa: mais folga e hora mais valiosa. Num salário de R$ 3 mil, a hora sobe de R$ 13,64 para R$ 14,29.",
+   "elementos": [
+    {
+     "id": "trab2",
+     "boneco": "comemorando",
+     "onde": "esq",
+     "em": "trabalha",
+     "rotulo": "Na *6x1*"
+    },
+    {
+     "id": "e1364",
+     "icone": "etiqueta",
+     "texto_icone": "R$ 13,64",
+     "onde": "centro",
+     "em": "13,64"
+    },
+    {
+     "id": "e1429",
+     "icone": "etiqueta",
+     "texto_icone": "R$ 14,29",
+     "onde": "dir",
+     "em": "14,29"
+    },
+    {
+     "id": "nota",
+     "icone": "nota",
+     "onde": "alto",
+     "em": "salário",
+     "tam": "p",
+     "rotulo": "R$ 3 mil"
+    }
+   ],
+   "setas": [
+    {
+     "de": "e1364",
+     "para": "e1429",
+     "em": "14,29",
+     "rotulo": "por hora",
+     "curva": 0,
+     "cor": "verde"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "No seu *bolso*.",
+   "quadro": "mesmo",
+   "fala": "O que dá para fazer? Antes de compras grandes no começo de 2027, vale pesquisar preço.",
+   "elementos": [
+    {
+     "id": "voce3",
+     "boneco": "segurando",
+     "onde": "dir_baixo",
+     "em": "pesquisar",
+     "item": "celular",
+     "tam": "p",
+     "dy": 60,
+     "espelhar": true,
+     "balao": {
+      "texto": "Compara *preço*",
+      "em": "pesquisar",
+      "tipo": "fala"
+     }
+    },
+    {
+     "id": "lupa4",
+     "icone": "lupa",
+     "onde": "baixo",
+     "em": "preço",
+     "tam": "p",
+     "dx": 150
+    },
+    {
+     "id": "ecompras",
+     "icone": "etiqueta",
+     "texto_icone": "compras grandes",
+     "onde": "esq_baixo",
+     "em": "compras",
+     "tam": "p"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "*Resumindo*.",
+   "quadro": "novo",
+   "fala": "Resumindo. Os economistas projetam a inflação de 2027 entre 4,47% e 5,6%, quase tudo acima do teto da meta, de 4,5%.",
+   "elementos": [
+    {
+     "id": "gproj2",
+     "grafico": {
+      "tipo": "barras",
+      "pontos": [
+       {
+        "rotulo": "GO",
+        "valor": 4.47,
+        "texto": "4,47%"
+       },
+       {
+        "rotulo": "Asa",
+        "valor": 5,
+        "texto": "5%"
+       },
+       {
+        "rotulo": "XP",
+        "valor": 5.5,
+        "texto": "5,5%"
+       },
+       {
+        "rotulo": "Warren",
+        "valor": 5.6,
+        "texto": "5,6%"
+       }
+      ],
+      "destaque": 3
+     },
+     "onde": "centro",
+     "tam": "p",
+     "em": "projetam"
+    },
+    {
+     "id": "n56b",
+     "numero": "5,6%",
+     "onde": "dir",
+     "em": "5,6%",
+     "rotulo": "a maior"
+    },
+    {
+     "id": "teto5",
+     "icone": "caixa",
+     "texto_icone": "TETO 4,5%",
+     "onde": "esq",
+     "em": "teto",
+     "tam": "p"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "teto5",
+     "tipo": "circulo",
+     "em": "teto",
+     "cor": "vermelho"
+    }
+   ]
+  },
+  {
+   "ato": "fim",
+   "capitulo": "*Resumindo*.",
+   "quadro": "novo",
+   "fala": "Pesam a 6x1, a reforma tributária, a gasolina, o El Niño e o dólar. Do outro lado, os juros altos seguram o consumo.",
+   "elementos": [
+    {
+     "id": "f6x1b",
+     "icone": "folhinha",
+     "texto_icone": "ESCALA|6x1",
+     "onde": "esq_alto",
+     "em": "6x1",
+     "tam": "p"
+    },
+    {
+     "id": "cbs2",
+     "icone": "caixa",
+     "texto_icone": "CBS",
+     "onde": "alto",
+     "em": "reforma",
+     "tam": "p"
+    },
+    {
+     "id": "barril2",
+     "icone": "barril",
+     "onde": "dir_alto",
+     "em": "gasolina",
+     "tam": "p"
+    },
+    {
+     "id": "termo3",
+     "icone": "termometro",
+     "onde": "esq",
+     "em": "El Niño",
+     "tam": "p"
+    },
+    {
+     "id": "dolar2",
+     "icone": "dinheiro",
+     "onde": "centro",
+     "em": "dólar",
+     "tam": "p"
+    },
+    {
+     "id": "selic3",
+     "icone": "caixa",
+     "texto_icone": "SELIC",
+     "onde": "esq_baixo",
+     "em": "juros",
+     "tam": "p"
+    },
+    {
+     "id": "carrinho3",
+     "icone": "carrinho",
+     "onde": "dir_baixo",
+     "em": "consumo",
+     "tam": "p",
+     "rotulo": "Consumo"
+    }
+   ],
+   "setas": [
+    {
+     "de": "selic3",
+     "para": "carrinho3",
+     "em": "seguram",
+     "cor": "verde",
+     "rotulo": "segura",
+     "curva": 0
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "*Resumindo*.",
+   "quadro": "geral",
+   "fala": "Mais de 30 anos depois do Plano Real, a pergunta voltou ao carrinho do mercado: quanto o seu dinheiro vai comprar no ano que vem?",
+   "elementos": [],
+   "setas": [
+    {
+     "de": "real",
+     "para": "voce",
+     "em": "seu dinheiro",
+     "cor": "vermelho"
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "tomates",
+     "tipo": "circulo",
+     "em": "carrinho",
+     "cor": "vermelho"
+    }
+   ]
+  }
+ ]
 }
