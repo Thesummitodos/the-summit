@@ -59,7 +59,7 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - **Tudo foi para dentro do repositório do site:** `site/bot/montador/` (montar.mjs, molde.css), `site/bot/robo/` (robo.mjs, redator.mjs), `site/bot/pauta-do-dia/`, `site/radar/insta/` (fotos-extras.mjs, pauta.mjs, posts e vídeos). A pasta `testes/` é a versão antiga.
 - **Robô do Telegram roda na nuvem:** a Cloudflare (`functions/api/telegram.js`) recebe as mensagens e chama o workflow "Robô do Telegram" (`.github/workflows/robo.yml`), que roda `node bot/robo/robo.mjs --nuvem`. Memória do robô num Gist secreto da conta da marca ("The Summit: memória do robô do Telegram", arquivos estado.json, numero.json, radar.json). O PDF montado vai só para o Telegram (não fica guardado no GitHub); dá para baixá-lo de novo pelo `ultimoPdfId` do estado.json + token do robô (`testes/robo/.env`).
 - **Revista sem IA:** o robô reescreve os textos das agências com variáveis (`redator.mjs`). Edição Nº 10 (24/11) foi a última montada.
-- **Repositório é privado** (2.000 min/mês grátis de GitHub Actions).
+- **Repositório PÚBLICO desde 14/12/2026** (decisão do Henrique, para os vídeos de 7-10 min não estourarem os 2.000 min/mês do privado; público = minutos grátis e ilimitados). Antes de abrir: nenhuma chave no histórico (só falsos positivos em base64 de `docs/`), sem telefone/CPF, só e-mails da marca. Os secrets continuam escondidos; só colaboradores (Thesummitodos, henriqueneves2311) alteram; nenhum workflow roda por pull request de estranho. **Nunca commitar senha, token, .env ou dado pessoal: tudo aqui é visível.**
 
 ### O site
 - **No ar:** https://thesummitbrasil.com.br (e www). Painel: https://thesummitbrasil.com.br/admin
