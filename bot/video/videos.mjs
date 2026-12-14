@@ -247,7 +247,9 @@ async function publicar(dia, saida) {
           const r = spawnSync(process.env.FFMPEG || 'ffmpeg', ['-v', 'error', '-y', '-i', m.short.mp4, '-c:v', 'libx264', '-profile:v', 'main', '-level', '4.0', '-pix_fmt', 'yuv420p', '-r', '30', '-b:v', '4M', '-maxrate', '5M', '-bufsize', '8M', '-c:a', 'aac', '-ar', '48000', '-b:a', '128k', '-movflags', '+faststart', alt]);
           if (r.status !== 0) throw e;
           console.log(`  ${k}: a Meta recusou o Reel; mando de novo recodificado`);
-          return { container: await ig.enviarVideoIg(cfgIg, alt, { tipo: 'REELS', legenda: leg }), recodificado: true };
+          // 2ª tentativa também com a legenda curta (título + chamada), caso o problema seja o texto
+          const curta = `${info.titulo}\n\n▶️ Vídeo completo no YouTube, no canal The Summit Brasil${longo?.publico ? `: ${longo.url}` : '.'}\n\n#TheSummit`;
+          return { container: await ig.enviarVideoIg(cfgIg, alt, { tipo: 'REELS', legenda: curta }), recodificado: true };
         }
       });
     }
