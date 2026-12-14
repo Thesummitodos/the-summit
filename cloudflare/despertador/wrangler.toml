@@ -1,0 +1,11 @@
+# DESPERTADOR (14/12/2026): o relógio do GitHub atrasou ~3 h e pulou a edição das 4h27 em 14/12. Este Worker da
+# Cloudflare (grátis) acorda na hora certa e manda o GitHub rodar os workflows. Os horários do próprio GitHub ficam
+# como reserva: rodar duas vezes não repete nada (a edição pula se já está no site; o Instagram tem as chaves no Gist).
+# Publicar: npx wrangler deploy (nesta pasta). Chave: npx wrangler secret put GITHUB_TOKEN
+name = "the-summit-despertador"
+main = "despertador.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# UTC. Um gatilho só (o plano grátis limita); o código decide o que rodar em cada minuto.
+crons = ["4,27,34 * * * *"]

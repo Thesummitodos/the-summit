@@ -6,7 +6,7 @@
 //   09h, 12h, 15h, 18h  um post por notícia (3 slides cada)
 // Este arquivo publica o que já deu a hora. Roda no fim da edição automática e pelo workflow instagram.yml
 // (6h, 9h, 12h, 15h, 18h e 21h de Brasília). No máximo 1 post de notícia por rodada, para espaçar. A coluna de
-// economia do Henrique (post próprio de 5 slides, posts.mjs) sai às 21h.
+// economia do Henrique (post próprio de 5 slides, posts.mjs) sai logo depois do carrossel (antes dos stories).
 //
 // Sem repetir: cada item tem uma chave (ex.: 2026-12-14/carrossel) e o Gist guarda as chaves já postadas.
 // A chave é gravada ANTES do media_publish ("publicando"): se a rodada cair no meio, o item não volta a ser tentado
@@ -23,7 +23,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const ig = await import(pathToFileURL(join(AQUI, 'instagram-api.mjs')).href);
 const ARQ = 'instagram.json';
-const HORAS = { carrossel: 6, noticias: [9, 12, 15, 18], coluna: 21 }; // horário de Brasília (coluna de economia do Henrique: 21h)
+const HORAS = { carrossel: 6, noticias: [9, 12, 15, 18] }; // horário de Brasília (a coluna de economia do Henrique sai junto com o carrossel, logo depois dele: pedido dele em 14/12)
 const VALIDADE_H = 14; // item que passou disso sem sair é deixado de lado (as imagens saem do site no dia seguinte)
 
 // ------------------------------------------------------------ Gist
@@ -87,17 +87,16 @@ export function filaDoDia({ dia, numero, base, carrossel, stories, noticias, col
   const atrasado = dia <= hoje && horaBr(agora) >= HORAS.carrossel;
   const quandoCar = atrasado ? agora.toISOString() : as(dia, HORAS.carrossel);
   itens.push({ chave: `${dia}/carrossel`, tipo: 'carrossel', quando: quandoCar, titulo: `Carrossel do edital Nº ${numero}`, imagens: carrossel.map((f) => `${base}/${f}`), legenda: legendas.carrossel });
+  // a coluna de economia do Henrique: o post logo depois do carrossel (mesmo horário; a fila respeita a ordem)
+  colunas.forEach((c, k) =>
+    itens.push({ chave: `${dia}/coluna-${k + 1}`, tipo: 'coluna', quando: quandoCar, titulo: `Coluna: ${c.titulo}`, imagens: c.imagens.map((f) => `${base}/${f}`), legenda: (legendas.colunas || [])[k] || '' }),
+  );
   stories.forEach((f, k) => itens.push({ chave: `${dia}/story-${k + 1}`, tipo: 'story', quando: quandoCar, titulo: `Story ${k + 1}`, imagens: [`${base}/${f}`] }));
   // horários das notícias: os padrões que ainda não passaram; faltando, 21h
   let slots = HORAS.noticias.map((h) => as(dia, h)).filter((q) => Date.parse(q) > Date.parse(quandoCar));
   while (slots.length < noticias.length) slots.push(as(dia, 21));
   noticias.forEach((n, k) =>
     itens.push({ chave: `${dia}/noticia-${k + 1}`, tipo: 'noticia', quando: slots[k], titulo: n.titulo, imagens: n.imagens.map((f) => `${base}/${f}`), legenda: legendas.noticias[k] }),
-  );
-  // post próprio da coluna de economia (5 slides): às 21h, ou na hora se a edição sair depois disso
-  const quandoCol = Date.parse(as(dia, HORAS.coluna)) > Date.parse(quandoCar) ? as(dia, HORAS.coluna) : quandoCar;
-  colunas.forEach((c, k) =>
-    itens.push({ chave: `${dia}/coluna-${k + 1}`, tipo: 'coluna', quando: quandoCol, titulo: `Coluna: ${c.titulo}`, imagens: c.imagens.map((f) => `${base}/${f}`), legenda: (legendas.colunas || [])[k] || '' }),
   );
   return { dia, numero, base, itens };
 }
@@ -108,6 +107,15 @@ export async function gravarFilaDoDia(nova) {
   const jaFoi = nova.itens.filter((i) => fila.postados[i.chave]);
   await gravarFila({ ...fila, ...nova, postados: fila.postados });
   return jaFoi.length;
+}
+
+// mexe na fila com segurança (lê, muda, grava). Usado pelos vídeos (bot/video/videos.mjs): Reels, stories em vídeo e
+// o link do YouTube na legenda do post da notícia.
+export async function atualizarFila(fn) {
+  const fila = await lerFila();
+  const r = await fn(fila);
+  await gravarFila(fila);
+  return r;
 }
 
 // ------------------------------------------------------------ postar o que deu a hora
@@ -126,13 +134,19 @@ export async function postarFila({ agora = new Date(), so = null } = {}) {
   const erros = [];
   for (const item of vez) {
     try {
-      // a Meta baixa as imagens do site: confere que estão no ar
-      for (const u of [item.imagens[0], item.imagens.at(-1)]) if (!(await ig.aguardarNoAr(u, 6))) throw new Error(`a imagem ainda não está no site (${u})`);
+      const video = item.tipo === 'reel' || item.tipo === 'storyvideo';
+      // vídeo: já foi enviado à Meta (contêiner, vale 24 h). Imagem: a Meta baixa do site, então confere que está no ar
+      if (video && Date.now() - Date.parse(item.criado || 0) > 23.5 * 3600e3) throw new Error('o vídeo enviado à Meta venceu (mais de 24 h)');
+      if (!video) for (const u of [item.imagens[0], item.imagens.at(-1)]) if (!(await ig.aguardarNoAr(u, 6))) throw new Error(`a imagem ainda não está no site (${u})`);
       const marcar = async () => {
         fila.postados[item.chave] = { status: 'publicando', quando: new Date().toISOString() };
         await gravarFila(fila);
       };
-      const r = item.tipo === 'story' ? await ig.publicarStory(cfg, item.imagens[0], marcar) : await ig.publicarCarrossel(cfg, item.imagens, item.legenda || '', marcar);
+      const r = video
+        ? await ig.publicarContainer(cfg, item.container, marcar)
+        : item.tipo === 'story'
+          ? await ig.publicarStory(cfg, item.imagens[0], marcar)
+          : await ig.publicarCarrossel(cfg, item.imagens, item.legenda || '', marcar);
       fila.postados[item.chave] = { status: 'ok', id: r.id, link: r.link, quando: new Date().toISOString() };
       await gravarFila(fila);
       feitos.push({ ...item, link: r.link });
@@ -163,6 +177,9 @@ export function textoDoResultado({ feitos, erros }) {
   if (st) l.push(`📱 Stories: ${st}`);
   for (const n of feitos.filter((f) => f.tipo === 'noticia')) l.push(`📰 ${esc(n.titulo)}: ${esc(n.link)}`);
   for (const n of feitos.filter((f) => f.tipo === 'coluna')) l.push(`✍️ ${esc(n.titulo)}: ${esc(n.link)}`);
+  for (const n of feitos.filter((f) => f.tipo === 'reel')) l.push(`🎬 Reel: ${esc(n.titulo)}: ${esc(n.link)}`);
+  const sv = feitos.filter((f) => f.tipo === 'storyvideo').length;
+  if (sv) l.push(`📱 Story em vídeo: ${sv}`);
   for (const e of erros) l.push(`⚠️ ${esc(e.titulo)}: ${esc(e.erro.slice(0, 200))}${e.talvez ? ' (pode ter saído; confira no perfil, não vou repetir)' : ' (tento de novo no próximo horário)'}`);
   return l.join('\n');
 }
