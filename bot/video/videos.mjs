@@ -235,7 +235,21 @@ async function publicar(dia, saida) {
     if (cfgIg.pronto && CFG.reels) {
       // o Reel chama para o vídeo completo no YouTube (pedido do Henrique, 14/12)
       const leg = `${info.titulo}\n\n${info.descricao.split('\n')[0]}\n\n▶️ Quer entender a história toda? O vídeo completo está no YouTube, no canal The Summit Brasil${longo?.publico ? `: ${longo.url}` : '.'}\n\nSiga o The Summit. Notícia nova todo dia.\n\n#TheSummit #SeuBolso #SeusDireitos #Notícias`;
-      await uma(`${k}/reel`, async () => ({ container: await ig.enviarVideoIg(cfgIg, m.short.mp4, { tipo: 'REELS', legenda: leg }) }));
+      await uma(`${k}/reel`, async () => {
+        try {
+          return { container: await ig.enviarVideoIg(cfgIg, m.short.mp4, { tipo: 'REELS', legenda: leg }) };
+        } catch (e) {
+          // a Meta às vezes recusa um vídeo bom ("ProcessingFailedError", 14/12): recodifica no formato mais comum do
+          // Instagram (H.264 main, 48 kHz, taxa fixa) e tenta mais uma vez
+          if (!/ProcessingFailed|processing failed/i.test(e.message)) throw e;
+          const { spawnSync } = await import('node:child_process');
+          const alt = m.short.mp4.replace(/\.mp4$/, '-ig.mp4');
+          const r = spawnSync(process.env.FFMPEG || 'ffmpeg', ['-v', 'error', '-y', '-i', m.short.mp4, '-c:v', 'libx264', '-profile:v', 'main', '-level', '4.0', '-pix_fmt', 'yuv420p', '-r', '30', '-b:v', '4M', '-maxrate', '5M', '-bufsize', '8M', '-c:a', 'aac', '-ar', '48000', '-b:a', '128k', '-movflags', '+faststart', alt]);
+          if (r.status !== 0) throw e;
+          console.log(`  ${k}: a Meta recusou o Reel; mando de novo recodificado`);
+          return { container: await ig.enviarVideoIg(cfgIg, alt, { tipo: 'REELS', legenda: leg }), recodificado: true };
+        }
+      });
     }
     if (cfgIg.pronto && CFG.stories) await uma(`${k}/story`, async () => ({ container: await ig.enviarVideoIg(cfgIg, m.short.mp4, { tipo: 'STORIES' }) }));
   }
