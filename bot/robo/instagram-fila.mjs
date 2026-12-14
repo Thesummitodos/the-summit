@@ -119,10 +119,12 @@ export async function atualizarFila(fn) {
 }
 
 // ------------------------------------------------------------ postar o que deu a hora
-export async function postarFila({ agora = new Date(), so = null } = {}) {
+export async function postarFila({ agora = new Date(), so = null, antecipar = [] } = {}) {
   const cfg = ig.configInstagram();
   if (!cfg.pronto) throw new Error('faltam os secrets INSTAGRAM_TOKEN e INSTAGRAM_ID');
   const fila = await lerFila();
+  // "postar agora" (Run workflow com antecipar=coluna, por exemplo): o que ainda não saiu desses tipos vai agora
+  for (const i of fila.itens) if (antecipar.includes(i.tipo) && !fila.postados[i.chave] && Date.parse(i.quando) > agora.getTime()) i.quando = agora.toISOString();
   const devidos = fila.itens
     .filter((i) => !fila.postados[i.chave] && Date.parse(i.quando) <= agora.getTime() && agora - Date.parse(i.quando) < VALIDADE_H * 3600e3)
     .filter((i) => !so || so.includes(i.tipo))
@@ -196,7 +198,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const f = await lerFila();
     for (const i of f.itens) console.log(`${i.quando}  ${(f.postados[i.chave]?.status || '-').padEnd(10)} ${i.chave}  ${i.titulo}`);
   } else {
-    const r = await postarFila();
+    const r = await postarFila({ antecipar: (process.env.ANTECIPAR || '').split(',').map((x) => x.trim()).filter(Boolean) });
     console.log(`Postados: ${r.feitos.length} · erros: ${r.erros.length} · ainda na fila: ${r.pendentes}`);
     if (r.feitos.length || r.erros.length) await aviso(`${r.erros.length && !r.feitos.length ? '⚠️ <b>Instagram</b>' : '✅ <b>Postado no Instagram</b>'}\n${textoDoResultado(r)}`);
     if (r.erros.length && !r.feitos.length) process.exitCode = 1;

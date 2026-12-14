@@ -10,6 +10,10 @@ on:
     - cron: '4 9-23 * * 1-5' # 6h às 20h de Brasília, de segunda a sexta
     - cron: '4 0 * * 2-6' # 21h de Brasília
   workflow_dispatch:
+    inputs:
+      antecipar:
+        description: 'Postar já, sem esperar o horário (ex.: coluna; noticia; coluna,noticia). Vazio = só o que deu a hora'
+        required: false
 
 permissions:
   contents: read
@@ -37,6 +41,7 @@ jobs:
           ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTECIPAR: ${{ inputs.antecipar }}
         run: |
           node bot/robo/instagram-fila.mjs --ver || true
           node bot/robo/instagram-fila.mjs
