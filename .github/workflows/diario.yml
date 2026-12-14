@@ -8,7 +8,9 @@ name: Edição automática do dia
 
 on:
   schedule:
-    - cron: '27 7 * * 1-5' # 4h27 de Brasília, de segunda a sexta (o GitHub costuma atrasar alguns minutos)
+    # o GitHub atrasa os horários agendados (até 2h em 14/12): duas tentativas; a 2ª pula se a edição já saiu
+    - cron: '17 6 * * 1-5' # 3h17 de Brasília
+    - cron: '47 7 * * 1-5' # 4h47 de Brasília
   workflow_dispatch:
     inputs:
       data:
