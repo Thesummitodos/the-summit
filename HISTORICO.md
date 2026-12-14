@@ -241,4 +241,5 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Secret do Claude: o nome no GitHub está `CLAUDE_CODE__OAUTH_TOKEN` (dois sublinhados) e foi colado com quebra de linha. Os workflows aceitam os dois nomes e limpam espaços/quebras. Depois disso a prévia automática completa funcionou (seleção 20 s, Claude 3,5 min, montagem 1 min). Prévia da Nº 22 mostrada ao Henrique: https://claude.ai/artifact/TT4M7Cd1gKHgQPhFvZF53S
 - Fotos pelo contexto (tema do título primeiro, sem retrato de quem não está na notícia, sem cédula fora de matéria de dinheiro) e newsletter com todas as matérias e o fim igual ao edital.
 - **Henrique aprovou (13/12): a automação começa segunda 14/12, 4h27, de segunda a sexta.**
+- 14/12: o agendado das 4h27 não rodou a tempo (o GitHub atrasa os horários em até 2h). Disparei na mão às 6h41: Nº 22 publicada, carrossel + 5 stories postados às 6h50, newsletter enviada. Horários trocados: edição tenta 3h17 e 4h47 (a 2ª pula se já saiu); fila do Instagram roda de hora em hora das 6h às 21h.
 
