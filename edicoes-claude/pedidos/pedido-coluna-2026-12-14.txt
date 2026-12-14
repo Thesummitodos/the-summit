@@ -1,0 +1,80 @@
+PEDIDO DA COLUNA DE ECONOMIA · segunda-feira, 14/12/2026
+Dados para a coluna de economia de Henrique Neves na edição do dia. Siga coluna/INSTRUCOES-EDITAL.md.
+
+=== MERCADO (por volta das 06h42) ===
+Dólar: R$ 5,749 ▼ -0,46%
+Euro: R$ 6,192 ▼ -0,25%
+Ibovespa: 165.174 pts ▼ -0,24%
+S&P 500: 7.066 pts ▲ +0,28%
+Petróleo Brent: US$ 83,83 ▼ -1,11%
+
+=== BOLETIM FOCUS (04/12/2026; seta = mudança em 1 semana) ===
+IPCA 2026: 5,18% ↑ · 2027: 5,32% ↑
+Selic 2026: 13,75% · 2027: 13,00%
+PIB 2026: 1,70% · 2027: 0,71% ↓
+Dólar 2026: R$ 5,60 · 2027: R$ 5,50
+Mudanças relevantes: o mercado subiu a previsão de IPCA para 2027 de 5,19% para 5,32% em uma semana (Focus); o mercado baixou a previsão de PIB para 2027 de 0,90% para 0,71% em uma semana (Focus)
+
+=== NOTÍCIAS MAIS REPERCUTIDAS (da mais para a menos repercutida) ===
+
+1. Dino antecipa voto sobre a 5×2 e reafirma transição a partir de 16/12; julgamento começa nesta segunda-feira  [5 veículos: Money Times, InfoMoney, Estadão, Folha, Valor]
+   - Money Times: "Dino antecipa voto sobre a 5×2 e reafirma transição a partir de 16/12; julgamento começa nesta segunda-feira" — O ministro Flávio Dino, do Supremo Tribunal Federal (STF), antecipou seu voto sobre as ações que questionam a escala de trabalho 5×2 e reafirmou o início da transição da redução da jornada de trabalho a partir de quarta-feira (16). Dino votou no sentido de que as empresas possam distribuir de forma não uniforme as 42 […]
+     https://www.moneytimes.com.br/dino-antecipa-voto-sobre-a-5x2-e-reafirma-transicao-a-partir-de-16-12-julgamento-comeca-nesta-segunda-feira-fets/
+   - InfoMoney: "Dino antecipa voto para manter início da jornada 5×2 em 16 de dezembro" — Relator no STF propõe preservar a transição para 42 horas semanais, sem redução salarial; julgamento no plenário virtual começa nesta segunda-feira The post Dino antecipa voto para manter início da jornada 5×2 em 16 de dezembro appeared first on InfoMoney .
+     https://www.infomoney.com.br/politica/dino-antecipa-voto-para-manter-inicio-da-jornada-5x2-em-16-de-dezembro/
+   - Estadão: "Dino antecipa voto e propõe manter início da 5x2 no dia 16, com jornada de 8h24 durante transição"
+     https://www.estadao.com.br/economia/dino-antecipa-voto-e-propoe-manter-inicio-da-5x2-no-dia-16-com-jornada-de-8h24-durante-transicao/
+   - Folha: "Flávio Dino antecipa voto e defende manter início da escala 5x2 na quarta (16)" — O ministro Flávio Dino , do STF (Supremo Tribunal Federal), antecipou neste domingo (13) o seu voto no julgamento sobre a transição da escala 6x1 e defendeu manter o início da redução da jornada para a quarta-feira (16). Leia mais (12/13/2026 - 17h56)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/flavio-dino-antecipa-voto-e-defende-manter-inicio-da-escala-5x2-na-quarta-16.shtml
+   - Valor: "Dino se antecipa a julgamento no STF e vota para não adiar o fim da escala 6x1" — O ministro Flávio Dino, do Supremo Tribunal Federal (STF) antecipou neste domingo (13) seu voto nas ações que questionam a implementação da escala 5x2 e se manifestou contra o adiamento da implementação do novo regime de trabalho, previsto para entrar em vigor na próxima quarta-feira (16). O ministro apresentou seu voto nas quatro ações movidas por entidades empresariais que questionam pontos da m
+     https://valor.globo.com/brasil/noticia/2026/12/13/dino-se-antecipa-a-julgamento-no-stf-e-vota-para-nao-adiar-o-fim-da-escala-6x1.ghtml
+
+2. Congresso terá semana de esforço para aprovar Orçamento de 2027  [2 veículos: Valor, CNN Brasil]
+   - Valor: "Após pacote, Congresso concentra esforços no Orçamento" — Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+     https://valor.globo.com/politica/noticia/2026/12/14/apos-pacote-congresso-concentra-esforcos-no-orcamento.ghtml
+   - CNN Brasil: "Congresso terá semana de esforço para aprovar Orçamento de 2027" — Deputados e senadores têm recesso marcado para começar no dia 23 de dezembro, mas Parlamento tenta finalizar trabalhos no dia 18 e concluir votação de outros temas pendentes
+     https://www.cnnbrasil.com.br/politica/congresso-tera-semana-de-esforco-para-aprovar-orcamento-de-2027/
+
+3. Inflação em 2027: El Niño, fim da escala 6×1 e reforma tributária pressionam preços  [2 veículos: Poder360, InfoMoney]
+   - Poder360: "Agenda da semana: Lula no G20 e fim da escala 6 X 1" — Semana tem participação do presidente na cúpula em Miami, entrada em vigor do fim da escala 6 X 1 e publicação das atas do Copom
+     https://www.poder360.com.br/poder-governo/agenda-da-semana-lula-no-g20-e-fim-da-escala-6-x-1/
+   - InfoMoney: "Inflação em 2027: El Niño, fim da escala 6×1 e reforma tributária pressionam preços" — Economistas projetam alta de até 5,6% para o IPCA no próximo ano, acima do teto da meta, mas apontam que perda de fôlego no consumo e devolução no preço dos alimentos podem conter os reajustes The post Inflação em 2027: El Niño, fim da escala 6×1 e reforma tributária pressionam preços appeared first on InfoMoney .
+     https://www.infomoney.com.br/economia/inflacao-2027-escala-6x1-reforma-tributaria-projecoes/
+
+4. Tempo real: Ibovespa acompanha primeiro Focus após Copom manter Selic a 13,75%  [2 veículos: Money Times, Exame]
+   - Money Times: "Tempo real: Ibovespa acompanha primeiro Focus após Copom manter Selic a 13,75%" — Resumo: O Ibovespa (IBOV) acompanha o primeiro Relatório Focus após a decisão do Comitê de Política Monetária (Copom) manter a Selic em 13,75% ao ano. Cenário fiscal continua no radar. Destaques: Confira os principais temas do Ibovespa e dos mercados em tempo real:
+     https://www.moneytimes.com.br/tempo-real-14-12-26-lils-davs/
+   - Exame: "Ibovespa acompanha hoje encontro do G20, Focus e relatório da Opep" — Mercado também monitora indicadores de atividade da China; ao longo da semana, ata do Copom, inflação americana e decisões de juros de bancos centrais estarão no radar
+     https://exame.com/invest/mercados/ibovespa-hoje-14-12-2026/
+
+5. Um Trump enfraquecido vai ao G20 na Flórida em busca de uma vitória  [2 veículos: Money Times, G1]
+   - Money Times: "Um Trump enfraquecido vai ao G20 na Flórida em busca de uma vitória" — Quando o presidente dos Estados Unidos, Donald Trump, sediar a cúpula do G20 na Flórida nesta semana, haverá muitas cenas do tipo que ele tanto aprecia: jantar com líderes mundiais, caminhar com o presidente chinês, Xi Jinping, e transmitir uma aura de poder. Mas, nos bastidores, Trump precisa de uma cúpula que ganhe as manchetes, […]
+     https://www.moneytimes.com.br/um-trump-enfraquecido-vai-ao-g20-na-florida-em-busca-de-uma-vitoria-fets/
+   - G1: "Enfraquecido, Trump abre cúpula do G20 em busca de holofotes" — Donald Trump, Presidente dos EUA Kylie Cooper / REUTERS Enfraquecido em casa após perder o controle do Congresso nas eleições de meio de mandato, o presidente dos Estados Unidos, Donald Trump, recebe nesta segunda e terça-feira (14 e 15/12) em seu resort de golfe em Miami líderes mundiais para a cúpula do G20. O encontro dos governos que representam 85% do PIB global e dois terços da população mun
+     https://g1.globo.com/mundo/noticia/2026/12/13/trump-g20.ghtml
+
+6. AstraZeneca se aproxima de acordo para comprar Rhythm, de medicamentos para obesidade, por US$ 10 bilhões  [2 veículos: Money Times, Folha]
+   - Money Times: "AstraZeneca se aproxima de acordo para comprar Rhythm, de medicamentos para obesidade, por US$ 10 bilhões" — A farmacêutica britânica AstraZeneca está prestes a fechar um acordo de cerca de US$ 10 bilhões para adquirir a Rhythm Pharmaceuticals, fabricante de medicamentos para obesidade, informou o Financial Times neste domingo (13). As empresas estão discutindo um acordo ligeiramente melhorado em comparação com a oferta de US$ 10 bilhões feita pela AstraZeneca em outubro […]
+     https://www.moneytimes.com.br/astrazeneca-se-aproxima-de-acordo-para-comprar-rhythm-de-medicamentos-para-obesidade-por-us-10-bilhoes-fets/
+   - Folha: "AstraZeneca negocia compra de fabricante de medicamento contra obesidade por US$ 10 bi" — A AstraZeneca está perto de fechar um acordo de cerca de US$ 10 bilhões (R$ 57,4 bilhões) para comprar a Rhythm Pharmaceuticals, empresa de biotecnologia especializada em doenças raras, em uma operação que pode impulsionar os esforços da farmacêutica britânica para ampliar suas receitas. Leia mais (12/13/2026 - 17h30)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/astrazeneca-negocia-compra-de-fabricante-de-medicamento-contra-obesidade-por-us-10-bi.shtml
+
+7. A cidade em Goiás que está no centro da disputa entre EUA e China por terras raras  [2 veículos: BBC Brasil, Valor]
+   - BBC Brasil: "A cidade em Goiás que está no centro da disputa entre EUA e China por terras raras" — Compra de mineradora por empresa dos EUA mudou o destino da produção brasileira de terras raras, em meio à disputa com a China; documentário mostra como a atividade afeta a vida dos moradores de Minaçu.
+     https://www.bbc.com/portuguese/watch/cm2kl70ygw0xo?at_medium=RSS&at_campaign=rss
+   - Valor: "Acesso dos EUA a terras raras da China melhora, mas licenças seguem como gargalo" — O acesso dos Estados Unidos a terras raras e minerais críticos da China melhorou de forma modesta, mas os atrasos nas análises de licenças persistem um ano depois de Pequim prometer flexibilizar as restrições às exportações desses materiais, essenciais para a manufatura avançada. A conclusão é de uma pesquisa do Conselho de Negócios EUA-China (USCBC), grupo de lobby empresarial com sede em Washing
+     https://valor.globo.com/mundo/noticia/2026/12/14/acesso-dos-eua-a-terras-raras-da-china-melhora-mas-licenas-seguem-como-gargalo.ghtml
+
+8. Funcionários chineses sobem em telhado da BYD para cobrar salários  [2 veículos: Poder360, CNN Brasil]
+   - Poder360: "Chineses sobem em telhado da BYD em protesto por salários"
+     https://news.google.com/rss/articles/CBMiowFBVV95cUxQRjB4UEY5enU4TzRLdUN0SFhFU0MzX3dUUmZHZmhWd3JOekJJS0ZieU5yNXpod3U3OHpVN2xsb19WSk1QbFdCcHV3VTdPb0Rra2dpZUFUbGRodDc1VzQ0U2czNDFwN0o3UHhvQzAyOXdmaS1WVjVuX3puSURXd3NzTlN3eXdHMGVZck05ckVWNWc2V3YwMmdFRVBiTnJtOG9lNlVN?oc=5
+   - CNN Brasil: "Funcionários chineses sobem em telhado da BYD para cobrar salários" — Caso aconteceu na última sexta-feira (11) em Camaçari, na Região Metropolitana de Salvador (BA); BYD afirmou que trabalhadores são funcionários de empresas terceirizadas responsáveis por obras da fábrica
+     https://www.cnnbrasil.com.br/nacional/nordeste/ba/funcionarios-chineses-sobem-em-telhado-da-byd-para-cobrar-salarios/
+
+=== AGENDA (próximos 7 dias) ===
+- terça-feira 15/12/2026: IBGE divulga Prognóstico da Safra (2º prognóstico)
+- terça-feira 15/12/2026: IBGE divulga Levantamento Sistemático da Produção Agrícola
+- terça-feira 15/12/2026 14h00: Câmara (CFT): Impactos do Projeto de Lei Complementar nº 16, de 2025 Convidados: 1) Ministério da Fazenda - MF 2) Secretaria Extraordinária da Reforma Tributária 3)...
+- terça-feira 15/12/2026 14h00: Câmara (CMO): Discussão e votação de propostas legislativas
+- terça-feira 15/12/2026 16h00: Câmara (CDE): Bioeconomia e saúde: inovação em açúcares de algas e oportunidades industriais para o Brasil 1) CECÍLIA FARINASSO (a Confirmar) Sec. Ciência...
+- segunda-feira 21/12/2026 8h30: Banco Central divulga o Boletim Focus

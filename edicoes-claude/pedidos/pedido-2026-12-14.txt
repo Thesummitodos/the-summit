@@ -1,0 +1,1333 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 22
+data: 14/12/2026
+dia_coberto: domingo, 13 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX | indisponível | | HTTP 503 |
+| Dólar comercial | R$ 5,7492 | +0,08% | Yahoo Finanças (teste), 04h30 |
+| Ibovespa | 165.174 pontos | -0,24% | Yahoo Finanças (teste), 18h21 |
+| Selic | indisponível | | HTTP 503 |
+| IPCA 12 meses | indisponível | | HTTP 503 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Lula chega nos EUA para G20 com encontro previsto com Xi, mas não com Trump
+Deram: Folha, G1, Metrópoles, Valor, BBC Brasil (5 veículos)
+Resumo: O presidente Lula (PT) desembarcou na tarde deste domingo (13) em Miami, nos Estados Unidos , onde participa da cúpula de líderes do G20 . O petista estava acompanhado do ministro das Relações Exteriores, Mauro Vieira.
+Links: Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/lula-chega-nos-eua-para-g20-com-encontro-previsto-com-xi-mas-nao-com-trump.shtml | G1: https://g1.globo.com/politica/noticia/2026/12/13/lula-chega-em-miami-nos-eua-para-participar-da-cupula-do-g20.ghtml | Metrópoles: https://www.metropoles.com/brasil/lula-prepara-discurso-firme-e-com-contrapontos-a-trump-no-g20 | Valor: https://valor.globo.com/brasil/noticia/2026/12/14/lula-e-trump-vao-ao-g20-sem-perspectiva-de-dialogo-bilateral.ghtml
+
+--- Texto da reportagem (Folha) ---
+é correspondente nos Estados Unidos. Na Folha desde 2017, trabalhou na Ilustrada, Guia Folha e Cotidiano. Participou da cobertura das eleições municipais em 2024. Em 2025, contribuiu para a Folha a partir de Berlim, Alemanha. \r\n\r\n \r\n", "image": "https://f.i.uol.com.br/fotografia/2022/04/19/1650389346625ef1623d0fe_1650389346_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/isabella-menon.shtml"], "workLocation": { "@type": "Place", "name": "Washington" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/13/17971955786b1f073aa5609_1797195578_3x2_md.jpg", "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884496409768108", "articlePublishTime": "2026-12-13T18:50:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Isabella Menon", "categories": "Mundo", "hierarchy": "/mundo/", "section": "Mundo", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O presidente Lula (PT) desembarcou na tarde deste domingo (13) em Miami, nos Estados Unidos , onde participa da cúpula de líderes do G20 . O petista estava acompanhado do ministro das Relações Exteriores, Mauro Vieira.
+
+Lula tem uma reunião bilateral prevista com o líder chinês, Xi Jinping , e outra, trilateral, com a presidente do México , Claudia Sheinbaum , e o primeiro-ministro do Canadá , Mark Carney. Hospedado no hotel Ritz, localizado em Coconut Grove , o presidente chegou ao local sem falar com a imprensa.
+
+Não há até o momento, segundo o governo brasileiro, nenhum pedido por parte da administração de Donald Trump para uma reunião bilateral com Lula —o petista também não solicitou um encontro com o republicano.
+
+O brasileiro recebeu cerca de dez outros pedidos de reuniões bilaterais e também foi convidado para uma recepção oferecida por Trump em Mar-a-Lago, na segunda-feira (14), a todos os líderes presentes no evento. Sua participação ainda não foi confirmada.
+
+A chegada de Lula ocorre em meio a divergências nas negociações sobre a declaração final do G20 . Segundo fontes diplomáticas, o Brasil mantém reservas ao texto e está disposto a defender suas posições mesmo que fique isolado no grupo.
+
+As negociações concentram-se em quatro eixos: crescimento e desregulamentação, energia , inovação e comércio, prioridades da presidência americana do grupo ao longo deste ano.
+
+Das reuniões ministeriais realizadas sob a gestão americana nessas áreas, apenas a de inovação produziu uma declaração consensual, o que dificulta o trabalho dos negociadores na reta final da cúpula.
+
+--- Texto da reportagem (G1) ---
+O presidente Luiz Inácio Lula da Silva (PT) chegou em Miami, nos Estados Unidos, por volta das 18h30 deste domingo (13). Ele participará da cúpula do G20, marcada para segunda (14) e terça-feira (15).
+
+Lula disse que vai se reunir com o presidente da China, Xi Jinping, e com representantes de sindicatos americanos durante a viagem.
+
+Também afirmou que terá um encontro trilateral com os líderes do Canadá e do México para discutir as relações entre os três países.
+
+🔎 O G20 reúne as principais economias do mundo e funciona como um fórum de discussão sobre temas como crescimento econômico, comércio internacional e energia.
+
+Lula passa Presidência para o vice, Geraldo Alckmin, antes de embarcar para Miami, nos EUA — Foto: Ricardo Stuckert/PR
+
+O presidente anunciou a agenda neste sábado (12) durante transmissão ao vivo nas redes sociais ao lado do deputado federal André Janones (Rede-MG). A live foi divulgada pelo canal "Exército do Lula".
+
+"Em um cenário internacional marcado por conflitos e medidas unilaterais, será uma oportunidade de, mais uma vez, defender a posição do Brasil em favor da paz, do multilateralismo e do diálogo como caminhos para resolver divergências e construir soluções negociadas. Também será um momento importante para conversar com outros líderes que compartilham dessa visão e fortalecer a cooperação internacional", escreveu o petista em uma rede social.
+
+Outra atividade anunciada por Lula é uma reunião com dirigentes sindicais dos Estados Unidos. O presidente disse que pretende receber entre 15 e 20 representantes dos trabalhadores americanos para discutir as condições de trabalho no país.
+
+Não há encontro marcado entre Lula e Donald Trump até o momento, mas existe uma expectativa de que eles se reúnam.
+
+Em novembro, o ministro do Desenvolvimento, Indústria e Comércio, Márcio Elias Rosa, afirmou considerar "muito provável" que o brasileiro e o americano se encontrem em Miami.
+
+Na ocasião, Elias Rosa explicou que uma reunião prevista durante a cúpula da Associação de Nações do Sudeste Asiático (Asean), nas Filipinas, não havia ocorrido por incompatibilidade de agendas.
+
+Lula, no entanto, não mencionou uma reunião com Trump ao apresentar seus compromissos durante a transmissão deste sábado.
+
+A viagem é realizada em meio a divergências entre Brasil e Estados Unidos sobre propostas que serão discutidas na cúpula do G20. O governo brasileiro tem resistido a propostas americanas relacionadas à energia e ao comércio internacional.
+
+Na área energética, os Estados Unidos defendem ampliar a oferta de energia, mas sem incluir referências às fontes alternativas e à transição energética, consideradas prioridades pelo Brasil.
+
+No comércio, o governo Trump propõe reduzir exigências regulatórias que, para ele, dificultam as trocas internacionais. O Brasil, por sua vez, critica a resistência americana em discutir as tarifas impostas por Washington a produtos estrangeiros.
+
+As divergências dificultam a construção de um consenso e aumentam a possibilidade de a cúpula terminar sem um comunicado final conjunto.
+
+A presença de Xi Jinping na cúpula foi confirmada pelo Ministério das Relações Exteriores da China na sexta-feira (11).
+
+Segundo o governo chinês, Xi fará um discurso sobre as propostas de Pequim para estimular o crescimento econômico mundial .
+
+A participação ocorre em um momento de negociações comerciais entre China e EUA. Trump anunciou uma prorrogação da trégua comercial entre os dois países, mas o governo chinês não confirmou a extensão do acordo.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Funcionários chineses sobem em telhado da fábrica da BYD na Bahia para cobrar salários
+
+Coritiba define troca de fornecedora esportiva para 2027; veja detalhes
+
+Deborah Secco diz que maternidade influenciou decisão de evitar cenas picantes: 'Dói mais'
+
+G20 começa hoje com Brasil podendo liderar resistência à agenda de Trump
+
+Terceirizado da PF ajudou criminosos a comprar fuzis para a milícia no RJ
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Doutor Cria quer ser professor e ajudar mais pessoas “das quebradas”
+Deram: Agência Brasil (1 veículo)
+Resumo: “Eu vou procurar, sei que vou encontrar / Você não bota uma fé, mas eu vou atrás / Da minha fórmula mágica da paz”. A música predileta do engenheiro físico Gregory Alexandre Ferreira, paulista de 32 anos, ajuda a traduzir o caminho dele, que ficou conhecido como Dr. Cria. O apelido remete a ser “cria da favela”. Os versos de rap, dos Racionais MCs, ajudam a traduzir um caminho que não ocorreu por mágica, mas pela busca obstinada e complexa como as teorias quânticas que estuda. “Para tudo o que os versos falam, parece que eu vivi a mesma coisa”, disse à Agência Brasil o rapaz que ficou...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/educacao/noticia/2026-12/doutor-cria-quer-ser-professor-e-ajudar-mais-pessoas-das-quebradas
+
+--- Texto da reportagem (Agência Brasil) ---
+“Eu vou procurar, sei que vou encontrar / Você não bota uma fé, mas eu vou atrás / Da minha fórmula mágica da paz”. A música predileta do engenheiro físico Gregory Alexandre Ferreira, paulista de 32 anos, ajuda a traduzir o caminho dele, que ficou conhecido como Dr. Cria. O apelido remete a ser “cria da favela”. Os versos de rap, dos Racionais MCs, ajudam a traduzir um caminho que não ocorreu por mágica, mas pela busca obstinada e complexa como as teorias quânticas que estuda.
+
+“Para tudo o que os versos falam, parece que eu vivi a mesma coisa”, disse à Agência Brasil o rapaz que ficou conhecido por uma foto informal na chamada para a defesa da tese de doutorado em física na Universidade Estadual de Campinas (Unicamp).
+
+O Cria Greg quer ser professor universitário. O próximo passo é o pós-doutorado. Ele aguarda ansiosamente, ainda neste ano, o resultado da Fundação de Amparo à Pesquisa do Estado de São Paulo (Fapesp). A vaga seria para a Universidade de São Paulo (USP), no campus de São Carlos.
+
+Nascido em São Caetano do Sul (SP) e criado entre becos, vielas e prédios de um conjunto habitacional no bairro de Heliópolis, em São Paulo (SP), Greg, como costuma ser chamado pelos mais próximos, carrega na voz e no estilo a identidade da periferia.
+
+Boné, brincos, corrente, óculos espelhados. Se tem poesia e identidade na alma, na mente estão as teorias quânticas que ajudaram a moldar o futuro e o desejo de ajudar. Na última semana, ele foi a Brasília conversou com o ministro da Educação, Leonardo Barchini, e contou sua história de vida com uma fórmula que deu resultado: o “não desistir” somado a “estudar sempre” e “lutar”, multiplicado por “aproveitar cada oportunidade”.
+
+Outro item da equação é que, agora, quer dividir com mais pessoas tudo o que aprendeu. Ele ouviu do ministro o resultado do primeiro censo da pós-graduação : 55% das pessoas que chegam a esse degrau avançado de estudo são como ele, as primeiras pessoas de suas famílias a entrar numa sala universitária.
+
+Doutor pela Unicamp, o desejo de Gregory é seguir para sempre na sala de aula como professor e colocar seu espírito solidário a serviço de mais e mais pessoas . Quer fazer vídeos nas redes sociais sobre ensino de física, além de outros assuntos. Para ele, ensinar é uma via de mão dupla e o componente para sua curiosidade eterna. “Não pretendo parar de estudar e dar aula. Porque quando dou aula, aprendo também”, afirma.
+
+Quanto mais estuda, descobre que menos sabe. “Não acho que chegará um momento em que vou estar satisfeito com o estudo da física. Sempre tem mais para aprender e isso me mantém interessado”.
+
+Movido por essa vontade de estender a mão, ele pretende ir além dos eventos e palestras para os quais vem sendo procurado: “Meu objetivo é ajudar minha comunidade e a sociedade a diminuir a desigualdade social e mostrar para as pessoas a minha visão”.
+
+Com esse espírito solidário, Greg já planeja gravar vídeos para democratizar o conhecimento, falando não apenas de física para os “parças” (é assim que ele se direciona aos seus quase 500 mil seguidores), mas também de outras áreas e temas que atravessam o cotidiano. “Outros ‘baguios’ importantes”, disse em um dos vídeos com mais de 5 milhões de visualizações.
+
+A ideia é unir a vivência nas ruas ao rigor acadêmico para abrir diálogos necessários.
+
+“Divulgando, conversando com as pessoas sobre política, religião, ciência, de forma a diminuir a polarização política, o preconceito religioso e racial. Com uma mente mais de cientista, mas com muito contato com a sociedade, isso vai me permitir dar uma contribuição”.
+
+Para ele, o caminho é o da educação que transforma. “Isso transforma não só o mundo fisicamente a partir da tecnologia, mas também o jeito que as pessoas olham para o mundo”, filosofa o físico .
+
+Essa visão foi formada desde cedo, embalada pelo rap e pelo funk, que nunca foram apenas trilha sonora, mas também reflexos. A infância foi dividida entre as brincadeiras de rua e os cadernos.
+
+A história dele é interligada por fios da resiliência familiar. Filho de pai piauiense, José Ferreira, que trabalhou em garimpo, e de uma mãe artesã, Patrícia Alexandre Pereira, de 52 anos, que enfrentou uma juventude sem oportunidades de estudar, Greg cresceu ouvindo relatos de superação.
+
+“Ela saiu de casa na oitava série e chegou a ficar na rua por uns dias. Foi ali que conheceu meu pai”, disse olhando para a mãe durante a visita deles a Brasília. Patrícia deixou um emprego de atendente de padaria neste ano. Ela foi ao Ministério da Educação com o filho, neste momento de “sonho” que está vivendo.
+
+Patrícia testemunha que o rapaz se dedicava muito em sala de aula, desde criança, nas escolas públicas que frequentou . Quando soube que ele entrou na faculdade, a mãe inicialmente foi aos prantos. “Eu disse: ‘filho, como que a gente vai ajudar você com a nossa vida financeira?’ A gente conseguiu emprestar dinheiro e fazer vaquinha na empresa”.
+
+Quando ele voltava para visitar, a mãe colocava dentro da bolsa um saco de arroz e outro de feijão. E ele dizia: "Mãe, não precisa, vai faltar para vocês". A mãe não entendia os conceitos de física, mas sabia que era necessário apoiar o garoto. “Por mais dificuldade que os pais tenham, é necessário lutar e dar o melhor para o filho”.
+
+Eles lembram que, antes de Greg seguir para a faculdade em Lorena, moravam as seis pessoas da família em um apartamento pequeno de dois quartos, onde os quatro irmãos dividiam duas beliches. A infância acontecia entre o futebol na quadra, a pipa, o pião, a bolinha de gude, o truco e o forró dos mais velhos.
+
+Enquanto buscava sua própria “fórmula mágica”, o menino Gregory encontrou nas fórmulas da física um universo tão fascinante quanto o das telas. Sua curiosidade científica nasceu diretamente da ficção e dos super-heróis.
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Operação Verão no Rio: críticas de trabalhadores, elogios de turistas
+Deram: Agência Brasil (1 veículo)
+Resumo: O tempo nublado, apesar do calor úmido, afastou banhistas das praias neste domingo (13), primeiro dia da Operação Tolerância Zero Contra o Crime no Verão nas Praias, da prefeitura do Rio de Janeiro. Desde as 7h, agentes de segurança estavam posicionados nos acessos às praias das zonas sul e sudoeste para fiscalizar a entrada e a saída de pessoas. O objetivo da ação, prevista para durar até fevereiro de 2027, é reduzir furtos e roubos. As abordagens foram realizadas em cerca de 60 pontos de checagem por guardas municipais e policiais militares, com o apoio de trabalhadores terceirizados que...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/operacao-verao-no-rio-criticas-de-trabalhadores-elogios-de-turistas
+
+--- Texto da reportagem (Agência Brasil) ---
+O tempo nublado, apesar do calor úmido, afastou banhistas das praias neste domingo (13), primeiro dia da Operação Tolerância Zero Contra o Crime no Verão nas Praias, da prefeitura do Rio de Janeiro. Desde as 7h, agentes de segurança estavam posicionados nos acessos às praias das zonas sul e sudoeste para fiscalizar a entrada e a saída de pessoas. O objetivo da ação, prevista para durar até fevereiro de 2027, é reduzir furtos e roubos.
+
+As abordagens foram realizadas em cerca de 60 pontos de checagem por guardas municipais e policiais militares, com o apoio de trabalhadores terceirizados que utilizaram detectores de metal. A fiscalização busca apreender armas de fogo, facas, outros objetos perfurocortantes, drogas ilícitas, fogos de artifício e caixas de som, cujo uso é proibido nas praias.
+
+A operação inclui ainda blitzes de trânsito e fiscalização do comércio ambulante e da cobrança de estacionamento irregulares na orla, que foi dividida em dez regiões:
+
+Com cercas e barreiras instaladas, a Operação Verão divide opiniões entre moradores, turistas e trabalhadores. Na Praia de Botafogo, por exemplo, as intervenções afetam o acesso a trechos da orla que integram a paisagem cultural do Rio, reconhecida como Patrimônio Mundial pela Organização das Nações Unidas para a Educação, a Ciência e a Cultura (Unesco) em 2012.
+
+Entre os trabalhadores da praia, uma das principais críticas é a de discriminação nas abordagens , que, segundo eles, dificultam a circulação de quem transita entre o calçadão e a areia e precisa atravessar as barreiras policiais.
+
+Jefferson* faz entregas tanto para barraqueiros quanto para turistas e afirma que a fiscalização prejudica o trabalho. “Está atrapalhando muito a gente. Eles param para ‘orientar’ sobre o uso de capacete, mas, mesmo estando com capacete, eles param também”, reclamou. Para ele, os trabalhadores são abordados com mais frequência do que outras pessoas que circulam pela orla.
+
+Há 15 anos empregado em uma barraca na Praia de Copacabana, Nivaldo* também considera insuficiente o policiamento nos acessos para impedir os crimes. Ele diz que a segurança na areia é garantida, em grande parte, pelos próprios camelôs e barraqueiros, que recorrem a "acordos" para inibir a ação de ladrões.
+
+“A polícia, infelizmente, não traz paz, só traz guerra, só atrapalha a gente a passar”, disse Nivaldo, enquanto atravessava a Rua Rodolfo Dantas carregando três pacotes de cerveja nas costas.
+
+“São os trabalhadores da areia que fazem a segurança da praia. Cansei de ver furto de celular e a polícia não faz nada”, afirmou. Segundo ele, policiais evitam registrar ocorrências e encaminhar detidos à delegacia. Procurada, a Polícia Militar não comentou as declarações.
+
+Carlos*, camelô que trabalha há quatro anos em Copacabana, compartilha dessa avaliação. Ele afirma que, na Praia, os arrastões — ações em que grupos abordam banhistas para cometer roubos e furtos em sequência — deixaram de ocorrer graças à própria atuação de camelôs e barraqueiros.
+
+“Se não fossem os camelôs aqui na praia, não ia ter segurança para banhista e turista”, disse o jovem vendedor de biscoito. “Infelizmente, aqui foi na força da mão: quem vinha roubar aqui, a gente metia a porrada. Agora, quem vem curtir conhece o melhor da orla”.
+
+O camelô também defende que a prefeitura amplie a concessão de licenças para trabalhadores informais nas areias e evite apreender mercadorias de carrocinhas que vendem queijo e milho, por exemplo . “A areia tem espaço para todo mundo”, avaliou.
+
+Vendedora de marmitas, Paula* ressalta que muitos trabalhadores dependem das vendas para sustentar a família. “Eles [agentes de segurança] atrasam nosso trabalho. Querem pegar nossas coisas, esculachar. Essa operação é tolerância zero só com trabalhador, que eu vejo eles pararem”, reclamou.
+
+No calçadão, a avaliação é diferente. Turistas e moradores elogiaram a iniciativa, por considerar que o policiamento pode inibir crimes e aumentar a sensação de segurança, especialmente após a circulação de imagens de episódios de violência nos meios de comunicação.
+
+“Essa operação passa uma segurança, sim, porque a gente fica receoso de vir, não sabe se pode ou não andar com celular na mão, com bijuteria. Então, eu acho importante”, disse a turista Suelen Cristina Francisco Leite, de 29 anos, que mora no interior de São Paulo e está de férias no Rio.
+
+Também do interior paulista, Clara Lessa de Jesus, de 51 anos, afirmou que se sente mais tranquila com a presença dos agentes. “A gente, que vem do interior, tem medo de acontecer alguma coisa, como vemos nos jornais, mas estamos gostando e sentindo tranquilidade”, disse. “Nós vimos muita polícia desde que chegamos”.
+
+Moradora do bairro, a estudante Mariana Fernanda, de 24 anos, avalia que a presença policial pode ajudar a controlar o fluxo de pessoas e inibir assaltos e furtos, principalmente no fim da tarde, quando a orla fica mais movimentada.
+
+Nas redes sociais, a deputada estadual eleita Luciana Boiteux (PSOL), que faz oposição à prefeitura, criticou a ação e sugeriu uma discussão mais ampla sobre a medida, citando racismo nas abordagens e defendendo o direito à cidade. Advogada e professora de Direito da Universidade Federal do Rio de Janeiro (UFRJ), ela questiona o risco de as revistas serem orientadas pela cor da pele e pelo local de moradia.
+
+“Não podemos aceitar que o endereço de alguém, a cor ou condição social sejam transformados em justificativa para o constrangimento”, afirmou Boiteux, que foi vereadora do Rio até 2024.
+
+Os dados apresentados pela prefeitura também são objeto de questionamento. Segundo os números divulgados, apenas 11% das ocorrências registradas nos bairros abrangidos pela operação aconteceram nas praias. Ao todo, foram contabilizadas 2.635 ocorrências, das quais 2.108 foram furtos (80%) e 527, roubos (20%).
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Título da Copinha coroa ano histórico da Ferroviária na base feminina
+Deram: Agência Brasil (1 veículo)
+Resumo: A conquista do título inédito da Copinha F Petrobras no último sábado (12), ao golear o Fluminense por 4 a 0 no Canindé, em São Paulo, corou uma temporada histórica da Associação Ferroviária de Esportes no futebol feminino de base. Foram seis finais em sete possíveis e quatro títulos – sendo um nacional e três estaduais – atingidos pelo tradicional clube de Araraquara (SP), que é dono de dois títulos brasileiros (2014 e 2019) e da Libertadores (2015 e 2020) e de uma Copa do Brasil (2014) na modalidade. As Guerreiras Grenás chegaram a todas as finais dos torneios de base organizados pela...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/titulo-da-copinha-coroa-ano-historico-da-ferroviaria-na-base-feminina
+
+--- Texto da reportagem (Agência Brasil) ---
+A conquista do título inédito da Copinha F Petrobras no último sábado (12), ao golear o Fluminense por 4 a 0 no Canindé, em São Paulo, corou uma temporada histórica da Associação Ferroviária de Esportes no futebol feminino de base.
+
+Foram seis finais em sete possíveis e quatro títulos – sendo um nacional e três estaduais – atingidos pelo tradicional clube de Araraquara (SP), que é dono de dois títulos brasileiros (2014 e 2019) e da Libertadores (2015 e 2020) e de uma Copa do Brasil (2014) na modalidade.
+
+As Guerreiras Grenás chegaram a todas as finais dos torneios de base organizados pela Federação Paulista de Futebol (FPF). Ergueram a taça nos estaduais sub-13 e sub-20 e na própria Copinha F e ficaram com o vice no sub-15 e no sub-17. Nos campeonatos brasileiros, o time do interior foi campeão sub-17 e semifinalista no sub-20 – única competição em que não alcançou a decisão.
+
+A trajetória da Ferrinha foi acompanhada de perto pela TV Brasil . A Tela do Futebol Feminino transmitiu as finais do Brasileirão sub-17, dos estaduais sub-15 e sub-17, as semifinais e a decisão do sub-20, além da Copinha F.
+
+A queda no Brasileirão, aliás, marcou a "virada de chave", nas palavras da zagueira e capitã Ana Elisa, da equipe sub-20 da Ferroviária no ano. A derrota por 4 a 2 para o São Paulo, na Arena da Fonte Luminosa, em Araraquara, pelo jogo de volta das semifinais, em 20 de maio, foi a última da equipe no ano. De lá para cá, foram 22 jogos, com 20 vitórias e dois empates.
+
+Ao longo da temporada, o sub-20 das Guerreiras Grenás fez 105 gols em apenas 32 jogos, média de quase 3,3 por partida. Com 17 bolas na rede, a centroavante Gabi Pusch terminou como artilheira, seguida pela atacante Lívia (13) e pela meia Nogueira (12).
+
+Em contrapartida, a equipe foi vazada somente 17 vezes, sendo 11 no Brasileiro da categoria. Ou seja, nos quase sete meses seguintes, considerando Paulista F Sub-20 Petrobras e Copinha F, o time comandado pelo técnico Anderson Clayton sofreu apenas seis gols em 22 jogos.
+
+"Foi um ano difícil, mas que uniu muito o grupo. Tivemos a mudança de ciclo, em que passamos [sub-20] a trabalhar com as meninas [nascidas em] 2009 e 2010 [do sub-17], então demorou um pouco se adaptar. Mas quando pegamos o jeito, e o Brasileiro foi essa virada de chave, serviu para unir o grupo, crescer e nos trazer força", contou Ana Elisa, em entrevista coletiva na última sexta-feira (11), que antecedeu a decisão no Canindé.
+
+Quis o destino que a goleadora da final da Copinha F – que é sub-20 – fosse uma jovem de 17 anos. Lara entrou em campo aos 12 minutos do segundo tempo, quando a Ferroviária já vencia por 2 a 0, mesmo atuando com uma a menos.
+
+Três minutos depois, acertou um belo chute de fora da área, em que a bola ainda bateu no travessão antes de entrar no gol. Já aos 33, aproveitou um lançamento perfeito de Nogueira, cabeceando para as redes na saída da goleira Thainá.
+
+A mesma Lara já havia se destacado na final do Brasileirão sub-17, diante do Internacional. No jogo de ida, em Araraquara, a meia fez três dos quatro gols das Guerreiras Grenás no empate por 4 a 4 com as gaúchas. Na volta, o time paulista venceu por 2 a 1 no Passo d'Areia, em Porto Alegre, garantindo o título inédito.
+
+A base é parte fundamental do projeto da Ferroviária. Das jogadoras que figuram no profissional, 16 passaram pelas categorias de formação do clube, desde o início ou parcialmente. Isso representa quase metade (48%) do elenco. Do grupo da Copinha, seis estão no time principal: a goleira Isa Faichel, a zagueira e lateral Sarah, a meia Diana Benítez e as atacantes Rhaissa, Dudinha e Tainá – que, inclusive, fez o primeiro gol da final de sábado.
+
+As duas últimas, além de Nogueira, representaram a Ferroviária na Copa do Mundo sub-20 deste ano, na Polônia. Já no Mundial sub-17, em Marrocos, o clube foi o que mais teve jogadoras na seleção brasileira: seis. Foram convocadas a goleira Dossena, a zagueira Yasmin Queiroz, a lateral Nany, a volante Andreyna e as atacantes Greise e Marcelinha - Dossena, Yasmin Queiroz, Andreyna e Greise integraram a equipe campeã da Copinha.
+
+O torcedor da Ferroviária ainda pode celebrar mais um título em 2026. Também no último sábado, as Guerreiras Grenás se classificaram para a final do Paulistão F Petrobras ao vencerem, em Araraquara, o Red Bull Bragantino por 2 a 0, no segundo jogo da semifinal – a zagueira Luana, formada na base, fez um dos gols. Na ida, disputada no Estádio Cícero de Souza Marques, em Bragança Paulista (SP), a equipe já tinha vencido por 1 a 0.
+
+Na final, prevista para os dias 16 (jogo de ida) e 20 (volta) de dezembro, em horários e locais a serem confirmados, a Ferrinha terá pela frente quem avançar entre São Paulo e Palmeiras. O Verdão, com quatro títulos, é o maior campeão do Paulistão F, ao lado de Santos, Corinthians e Juventus. O time de Araraquara, com três conquistas (2004, 2005 e 2013), pode se igualar na estatística.
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: Inflação em 2027: El Niño, fim da escala 6×1 e reforma tributária pressionam preços
+Deram: InfoMoney, Poder360 (2 veículos)
+Resumo: Economistas projetam alta de até 5,6% para o IPCA no próximo ano, acima do teto da meta, mas apontam que perda de fôlego no consumo e devolução no preço dos alimentos podem conter os reajustes The post Inflação em 2027: El Niño, fim da escala 6×1 e reforma tributária pressionam preços appeared first on InfoMoney .
+Links: InfoMoney: https://www.infomoney.com.br/economia/inflacao-2027-escala-6x1-reforma-tributaria-projecoes/ | Poder360: https://www.poder360.com.br/poder-governo/agenda-da-semana-lula-no-g20-e-fim-da-escala-6-x-1/
+
+--- Texto da reportagem (InfoMoney) ---
+A inflação oficial do país deve encerrar 2027 com alta de até 5,6% , não só acima da meta de 3%, mas também além do limite de tolerância, de 4,5%. Essa pressão sobre os preços será impulsionada pelo fim da escala de trabalho 6×1, pela transição da reforma tributária, por fatores climáticos como o El Niño, e pela valorização do dólar que encarece a importação e afeta a cadeia de produtos.
+
+As projeções para o Índice Nacional de Preços ao Consumidor Amplo ( IPCA ) variam entre 4,47%, estimativa da consultoria GO Associados — praticamente no teto da meta de 4,5% —, e 5,60%, segundo a Warren Rena. No intervalo, aparecem o Asa, com previsão de 5%, e a XP Investimentos, com 5,5%.
+
+Apesar desta pressão sobre o custo de vida no início do ano, os analistas apontam que a desaceleração do consumo interno devido aos juros restritivos, a devolução das altas nos preços dos alimentos e uma eventual melhora no cenário fiscal e geopolítico podem aliviar os reajustes.
+
+Um dos principais vetores de pressão identificados pelos especialistas é o encerramento da jornada de trabalho 6×1, que terá uma transição começando em 16 de dezembro e se estenderá até dezembro de 2027.
+
+Segundo Gesner Oliveira, economista, sócio da GO Associados e professor da Fundação Getulio Vargas (FGV), a mudança deve elevar o custo do trabalho formal em 8% por unidade produzida na média nacional, atingindo 8,6% nas microempresas com até quatro funcionários.
+
+“O repasse desse custo ao longo da cadeia pode elevar os preços ao consumidor em 1,2% durante a transição”, afirma Oliveira. Na análise do economista, o efeito tende a se concentrar nos setores de serviços e comércio, que são intensivos em mão de obra e nos quais a inflação já apresenta maior resistência. Esta pressão é reforçada por um mercado de trabalho em que os salários avançam acima da produtividade.
+
+Rodolfo Margato, economista da XP Investimentos, calcula que o fim da escala 6×1 pode adicionar até 0,4 ponto percentual ao IPCA de 2027. Diante das incertezas sobre a adaptação das empresas, a instituição incorporou, por enquanto, metade desse impacto (0,20 ponto percentual) em seu cenário base.
+
+Um estudo do banco Daycoval avalia que o fim da escala 6×1 pode somar 0,5 p.p. ao IPCA em 2027 e 0,4 p.p. ao de 2028. “Como a incerteza é grande, tratamos esse efeito como fator de risco, fora das nossas projeções do cenário-base: com ele, o IPCA iria de 5,3% para 5,8% em 2027 e de 3,8% para 4,2% em 2028. O impacto acumulado em três anos, de 0,9 p.p.”, avalia o banco, em relatório.
+
+Rodolpho Sartori, economista da consultoria Buysidebrazil, avalia que o impacto inicial sobre os preços é inevitável, mesmo que a medida traga ganhos no longo prazo. “Dificilmente isso não vai ter um rebote inflacionário nos primeiros meses”, diz Sartori.
+
+A entrada em vigor da reforma tributária também deve provocar reajustes logo nos primeiros meses de 2027. A Warren Investimentos — em relatório assinado pelas analistas Andréa Angelo, Laís Camargo e Júlia Freitas — incorporou ao cenário base um impacto direto de 0,27 ponto percentual no IPCA do próximo ano. A conta considera a cobrança da Contribuição sobre Bens e Serviços (CBS) a partir de 8 de janeiro, que deve coincidir com o fim da desoneração dos combustíveis. Assumindo um repasse de 70% para o consumidor, a corretora estima alta de 0,34 ponto percentual pela gasolina e de 0,02 ponto percentual pelo etanol, além de 0,08 ponto percentual decorrente do aumento do ICMS em fevereiro.
+
+Rodolfo Margato, da XP, acrescenta que a definição de uma alíquota final do Imposto sobre Valor Agregado (IVA) mais próxima de 30% — acima dos 28% previstos originalmente, considerando a soma total do imposto — tende a alterar os preços relativos da economia.
+
+Com isso, o setor de serviços pode sofrer elevação de carga tributária e repassar parte desse custo ao consumidor, com efeito potencial de até 0,15 ponto percentual no IPCA de 2027, dos quais 0,05 ponto percentual já estão incorporados pela XP. Leandro Padulla, do Asa, também aponta que a indefinição sobre as alíquotas finais mantém um viés de alta para a inflação do próximo ano.
+
+Na área de combustíveis e energia, a volatilidade do petróleo e a defasagem dos preços domésticos em relação ao mercado internacional seguem no radar.
+
+Margato chama atenção para o risco de reajuste no preço do óleo diesel no curto prazo, diante do balanço complexo envolvendo margens das distribuidoras e o fim de subsídios.
+
+Somam-se a esse quadro o reajuste de 9,24% nas mensalidades dos cursos regulares, que deve adicionar 0,10 ponto percentual ao IPCA segundo a Warren, e a atualização dos pesos da cesta de consumo pelo Instituto Brasileiro de Geografia e Estatística (IBGE) com base na nova Pesquisa de Orçamentos Familiares (POF), que pode ampliar o peso dos serviços no indicador oficial, explica Margato.
+
+A desvalorização do real frente ao dólar aparece como outro fator de encarecimento de insumos e de produtos importados. Padulla observa que a pressão sobre o câmbio vem em grande parte das incertezas domésticas quanto à condução da política fiscal.
+
+O fenômeno climático El Niño está tanto entre os fatores de pressão sobre os preços quanto entre as possíveis fontes de alívio ao longo de 2027. Segundo economistas, ainda é difícil saber qual será o peso do fenômeno sobre os preços, e o aumento ou a queda da inflação vai depender da intensidade com que a alteração climática irá afetar os custos de produção.
+
+Gesner Oliveira destaca que os efeitos do clima devem encarecer alimentos e energia elétrica. Os alimentos in natura — de ciclo curto de produção — devem seguir pressionados pelo menos até o início do segundo trimestre, pontua Margato.
+
+--- Texto da reportagem (Poder360) ---
+Semana tem participação do presidente na cúpula em Miami, entrada em vigor do fim da escala 6 X 1 e publicação das atas do Copom
+
+O jornal digital Poder360 traz nesta 2ª feira (14.dez.2026) uma seleção dos assuntos que devem ser destaque na agenda do poder e da política nesta semana, que vai até 18 de dezembro.
+
+Na economia, o destaque principal é a participação do presidente Luiz Inácio Lula da Silva (PT) na cúpula do G20 , um dos principais fóruns de cooperação econômica internacional, realizada em Miami, nos Estados Unidos. O Banco Central publica a ata das reuniões do Comitê de Política Monetária na 3ª feira (15.dez) e, na 4ª feira, (16.dez), entra em vigor o fim da escala 6 X 1.
+
+No campo regulatório, a Agência Nacional de Vigilância Sanitária discute a importação e manipulação de canetas emagrecedoras na 4ª feira (16.dez). No rescaldo das eleições, o Tribunal Superior Eleitoral analisa ações de Lula e Flávio Bolsonaro (PL).
+
+Nesta 2ª feira (14.dez), além da cúpula do G20, o Supremo Tribunal Federal retoma o julgamento das ações sobre as regras da escala 5 X 2 . Chega ao fim o prazo do pedido de vista de Flávio Dino sobre o caso envolvendo Alexandre de Moraes e o Banco Master . Na economia, o Tesouro Nacional publica o Balanço Geral da União do 3º trimestre.
+
+Na 3ª feira (15.dez), o Congresso Nacional analisa vetos presidenciais e o projeto da Lei de Diretrizes Orçamentárias de 2027 . A 1ª Turma do STF julga o deputado federal e senador eleito Marcel van Hattem (Novo-RS) por críticas ao delegado da Polícia Federal Fábio Schor. Em Miami, Lula participa pelo 2º dia da cúpula do G20.
+
+Na 4ª feira (16.dez), o presidente retorna a Brasília. Na política energética, Brasil e Paraguai discutem a tarifa da Usina de Itaipu . No campo internacional, Índia e União Europeia assinam acordo de livre comércio.
+
+Na 5ª feira (17.dez), o Conselho Monetário Nacional realiza reunião virtual. Além disso, a Instituição Fiscal Independente , ligada ao Senado Federal , publica o Relatório de Acompanhamento Fiscal de dezembro. O governo também realiza o leilão da concessão da ferrovia Minas-Rio e do Aeroporto de Brasília.
+
+Na 6ª feira (18.dez), a Justiça Eleitoral diploma eleitos em 10 Estados e no Distrito Federal. O PT também deve filiar Guilherme Boulos , ministro da Secretaria Geral da Presidência, e seu grupo político, que deixa o Psol . A Agência Nacional de Transportes Terrestres leiloa a concessão de 653 km rodovias federais na Bahia. O BC divulga as estatísticas de novembro do setor externo. A data também marca o prazo final para o pagamento da 2ª parcela do 13º salário.
+
+Disponível em: https://www.poder360.com.br/poder-governo/agenda-da-semana-lula-no-g20-e-fim-da-escala-6-x-1/
+
+Este conteúdo pode ter sido atualizado após a impressão. Consulte a versão online para a mais recente.
+
+a) Para receber as informações solicitadas, você nos autoriza a usar o seu nome, endereço de e-mail e/ou telefone e assuntos de interesse (a depender da opção assinalada e do interesse indicado). Independentemente da sua escolha, note que o Poder360 poderá lhe contatar para assuntos regulares.
+
+b) Caso não deseje oferecer o seu consentimento para as divulgações do Poder360, é possível seguir sem receber as informações assinaladas acima. Você poderá, a qualquer momento, se descadastrar de nossos contatos ou revogar o consentimento dado abaixo pelos nossos canais de atendimento.
+
+c) O Poder360 garantirá o exercício de quaisquer direitos e prerrogativas de proteção de dados pessoais em conformidade com a Lei 13.709/2018.
+
+O Poder360 enviou um e-mail para você confirmar a inscrição. Clique no link enviado para o seu e-mail para concluir o cadastro.
+
+Não chegou ainda? Dê uma olhada na caixa de spam se a mensagem não tiver aparecido em alguns minutos.
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: Congresso terá semana de esforço para aprovar Orçamento de 2027
+Deram: CNN Brasil, Valor (2 veículos)
+Resumo: Deputados e senadores têm recesso marcado para começar no dia 23 de dezembro, mas Parlamento tenta finalizar trabalhos no dia 18 e concluir votação de outros temas pendentes
+Links: CNN Brasil: https://www.cnnbrasil.com.br/politica/congresso-tera-semana-de-esforco-para-aprovar-orcamento-de-2027/ | Valor: https://valor.globo.com/impresso/noticia/2026/12/14/congresso-se-concentra-para-aprovacao-de-orcamento-2027.ghtml
+
+--- Texto da reportagem (CNN Brasil) ---
+O Congresso Nacional fará um esforço , nesta semana, para votar e aprovar o Orçamento de 2027 . Regimentalmente, o recesso parlamentar se inicia no dia 23 de dezembro, mas deputados e senadores querem concluir os trabalhos na próxima sexta-feira (18).
+
+A votação do Orçamento é o próximo passo após os parlamentares concluírem a análise da segunda rodada do pacote de ajuste fiscal enviada pelo governo . O ministro do Planejamento, Bruno Moretti, estima que as medidas devem gerar uma economia de R$ 92 bilhões em 2027.
+
+Para alinhar essas novas medidas fiscais à peça orçamentária do próximo ano, o relator do Orçamento, senador Eduardo Braga (MDB-AM), já se reuniu com Moretti na semana passada e deve ter novos encontros nos próximos dias. A expectativa é que o Congresso vote o Orçamento até o dia 17 de dezembro.
+
+Para o Orçamento ser votado, os parlamentares precisam analisar primeiro o PLDO (Projeto de Lei de Diretrizes Orçamentárias) de 2027, que define as regras para o uso do dinheiro público. O texto-base já foi aprovado na CMO (Comissão Mista de Orçamento).
+
+O presidente do Congresso, senador Davi Alcolumbre (União-AP), reforçou que a expectativa é votar o Orçamento na próxima semana. “Eu estava tentando votar na terça, mas eles [presidente da CMO e relator do Orçamento] acham que não vai dar tempo. Se não der na terça, vai ser na quarta, quinta ou sexta”, afirmou.
+
+Na Câmara, os deputados seguem em esforço concentrado, com expectativa de votações em plenário de segunda a sexta. No Senado, o presidente também confirmou a possibilidade de sessões plenárias durante toda a semana para votar matérias pendentes.
+
+Entre os temas a ser votados pelos senadores, Alcolumbre manifestou interesse em incluir na pauta o projeto que pune discriminação bancária contra políticos e o que reduz o período de quarentena definido para atividades político-partidárias antes da posse em cargos de direção em agências reguladoras.
+
+Nesta segunda-feira (14), a expectativa é por uma reunião entre o deputado Aluísio Mendes (Republicanos-MA), o relator da PEC (proposta de emenda à Constituição) que reduz a maioridade penal de 18 anos para 16 anos, Mendonça Filho (PL-PE), e o presidente da Câmara, Hugo Motta (Republicanos-PB), para definir o calendário de votação do texto. A possibilidade de votação em plenário também deve ser discutida entre os líderes na próxima terça-feira (15).
+
+A proposta foi aprovada na comissão especial na semana passada. Para jovens de 16 e 17 anos, foram asseguradas duas garantias: privação de liberdade em estabelecimentos separados de adultos e tratamento menos gravoso na aplicação e na execução da pena.
+
+O projeto que inclui a misoginia entre os crimes previstos na Lei do Racismo está na pauta de votação do plenário da Câmara dos Deputados desta segunda-feira. A medida voltou a ser discutida após ter ficado quatro meses parada por falta de acordo.
+
+A principal resistência vem de parlamentares das bancadas católica e evangélica, e também alcança parlamentares do centrão, o que tem dificultado a construção de um acordo. A relatora é a deputada Tabata Amaral (PSB-SP), que tenta reduzir os impasses ao redor do projeto.
+
+Outra matéria que pode voltar a ser discutida na próxima semana é a regulamentação da Inteligência Artificial. O relator, deputado Aguinaldo Ribeiro (PP-PB), pode apresentar o parecer na comissão especial, que foi criada em 2025 para discutir o tema.
+
+Além do Orçamento, o governo também tem como prioridade votar nesta semana um projeto de lei com a regulamentação dos supersalários do funcionalismo público. A matéria, no entanto, ainda não foi enviada pelo Executivo ao Congresso Nacional. Durante uma live realizada no último sábado (12), o presidente Luiz Inácio Lula da Silva (PT) voltou a dizer que a iniciativa seria enviada ao Parlamento neste segunda.
+
+Em outra frente, o Planalto também trabalha PARA aprovar a MP (Medida Provisória) que proíbe as apostas online, as bets, no país. No entanto, a comissão mista para analisar a matéria ainda não foi instalada.
+
+Por fim, o governo ainda pretende votar o projeto de lei que cria regras de concorrência para as big techs e regulamenta os mercados digitais. A matéria foi aprovada na Câmara neste mês e depende do aval do Senado para seguir para sanção presidencial.
+
+--- Texto da reportagem (Valor) ---
+Após aprovar o pacote de ajuste fiscal do governo, composto de uma proposta de emenda à Constituição (PEC) que visa a reduzir despesas e um projeto de lei destinado ao aumento de receitas, o Congresso deve concentrar esforços nesta semana para votar o orçamento de 2027 antes do recesso parlamentar - 23 de dezembro a 1º de fevereiro. A expectativa é que a Lei Orçamentária Anual (LOA) e a Lei de Diretrizes Orçamentárias (LDO) sejam aprovadas até sexta-feira. Paralelamente, há uma articulação da base governista para que o Congresso instale uma comissão mista para analisar a medida provisória que proibiu as bets no país. Além disso, o presidente do Congresso, Davi Alcolumbre (União-AP), convocou para amanhã uma sessão conjunta de deputados e senadores para a análise de mais de 30 vetos presidenciais e de outros projetos de lei.
+
+Iniciativa vai selecionar seis propostas de profissionais, criadores e pesquisadores para integrar a agenda oficial do hub paulista; inscrições começam em 16 de dezembro
+
+Tecnologia permite fiscalizar estruturas de até 120 metros de altura com transmissão de imagens em tempo real, reduzindo a exposição de funcionários a áreas de risco e agilizando a elaboração de relatórios
+
+Exame da política comercial dos EUA ocorre na terça e quinta-feira na Organização Mundial do Comércio
+
+A colunista Sofia Esteves defende que empresas e gestores se questionem sobre como oferecer uma experiência profissional que justifique o tempo investido pelas pessoas
+
+Condição para chegar a essa situação rara é alterar dinâmica da dívida pública com credibilidade
+
+Volta do financiamento empresarial de campanhas mostra como insistimos em fazer políticas públicas sem evidências e debate público
+
+Após R$ 4,8 bi contratados nos últimos dias, setor terá quatro grandes leilões de concessões
+
+Teto de limitação estimado em R$ 18 bilhões para 2027 considerando apenas as regras da primeira rodada de ajuste fiscal poderá ser ampliado com as mudanças promovidas na PEC aprovada semana passada
+
+O que determina a recuperação de um crédito é haver patrimônio localizável e alguém com incentivo para localizá-lo. E é esse incentivo que o provimento reduz
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: Estados terão de fazer ajuste fiscal e rever prioridades em 2027, diz secretária de Fazenda
+Deram: Folha, CNN Brasil (2 veículos)
+Resumo: Os governos estaduais precisam aproveitar o início de 2027 para reorganizar suas finanças , rever prioridades e buscar maior equilíbrio fiscal, em um movimento que não significa necessariamente cortar despesas.
+Links: Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/estados-terao-de-fazer-ajuste-fiscal-e-rever-prioridades-em-2027-diz-secretaria-de-fazenda.shtml | CNN Brasil: https://www.cnnbrasil.com.br/economia/money/macroeconomia/congresso-vota-nesta-semana-orcamento-de-2027-com-medidas-de-ajuste-fiscal/
+
+--- Texto da reportagem (Folha) ---
+Baiana, é jornalista formada pela ESPM-SP. Também é advogada especializada em direito público pela Faculdade Baiana de Direito. Foi trainee do 69º Programa de Treinamento em Jornalismo Diário. \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/09/04/17885532586a9b282a0b1d0_1788553258_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/marcia-magalhaes.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } },{ "@type": "Person", "name": "Eduardo Cucolo", "description": " Jornalista com MBA em finanças. Começou a trabalhar na Folha em 1999. Foi repórter de economia e secretário de Redação na Sucursal de Brasília, onde se dedicou à cobertura de Ministério da Fazenda e Banco Central. Especializou-se em macroeconomia e tributação, com destaque para assuntos relacionados a contas públicas, política monetária, sistema financeiro e reforma tributária. Também é responsável pelo blog Que imposto é Esse. \r\n", "image": "https://f.i.uol.com.br/fotografia/2024/10/14/1728923837670d48bd343ac_1728923837_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/eduardo-cucolo.shtml","https://twitter.com/ecucolo"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1882321267521358", "articlePublishTime": "2026-12-13T12:00:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Márcia Magalhães,Eduardo Cucolo", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Os governos estaduais precisam aproveitar o início de 2027 para reorganizar suas finanças , rever prioridades e buscar maior equilíbrio fiscal, em um movimento que não significa necessariamente cortar despesas.
+
+A avaliação é da economista Renata dos Santos , atual secretária da Fazenda de Alagoas e futura titular da mesma pasta no Rio Grande do Norte .
+
+Para ela, o próximo ano será de ajustes nas administrações estaduais diante de um cenário nacional de juros elevados e pressões sobre as contas públicas, que exige maior atenção à sustentabilidade fiscal.
+
+"Início de gestão é sempre o melhor momento para você reorganizar as coisas. Quando falo isso, não quer dizer cortar em si, é reorganizar mesmo, ver o que é prioridade. Se é um governo mais progressista, que tem como objetivo fazer mais investimentos na área social, óbvio que isso vai ser a última coisa a ser cortada, mas ela pode ser melhor alocada", afirmou em entrevista à Folha .
+
+A discussão sobre o equilíbrio das contas tem sido recorrente no governo federal, que busca sinalizar compromisso com o ajuste fiscal em meio a cobranças do mercado por maior controle das despesas e à preocupação de setores progressistas com a preservação dos investimentos e das políticas sociais.
+
+"O governo está dando uma sinalização. É a sinalização que o mercado queria? Não. A sinalização que as pessoas mais progressistas queriam? Não. Mas é uma sinalização que demonstra, a meu ver, uma vontade de dialogar", afirmou.
+
+--- Texto da reportagem (CNN Brasil) ---
+O Congresso Nacional deve votar nesta semana o Orçamento de 2027, primeiro ano do quarto mandato do presidente Luiz Inácio Lula da Silva (PT). A previsão é de que a análise da proposta seja concluída na quinta-feira (17), após a incorporação das medidas do novo pacote de ajuste fiscal do governo.
+
+Antes disso, o texto precisa passar pela CMO (Comissão Mista de Orçamento), que deve votar, na quarta-feira (16), o relatório final do senador Eduardo Braga (MDB-AM).
+
+A proposta estabelece as estimativas de arrecadação e as despesas da União para o próximo ano e terá de ser compatibilizada com a meta fiscal de superávit primário de 0,5% do PIB (Produto Interno Bruto), equivalente a R$ 73,2 bilhões.
+
+A expectativa é de que o parecer de Braga incorpore os efeitos das duas rodadas de ajuste fiscal aprovadas pelo Congresso nas últimas semanas, que incluem medidas de contenção de despesas obrigatórias, revisão de benefícios tributários e ampliação das receitas da União.
+
+A conclusão da votação do Orçamento antes do recesso parlamentar é uma das prioridades da equipe econômica do governo.
+
+A segunda rodada do pacote de ajuste fiscal teve a tramitação concluída no Congresso na última sexta-feira (11) . Entre as medidas aprovadas está a criação de um gatilho de contenção de despesas públicas, acionado em caso de aumento da dívida bruta em relação ao PIB.
+
+O mecanismo prevê a redução do limite de crescimento real das despesas públicas e um corte de 10% nas emendas parlamentares, com exceções. A previsão é de que o gatilho já tenha efeitos sobre o Orçamento de 2027.
+
+O pacote também inclui medidas para reduzir despesas com precatórios, combater irregularidades na concessão de benefícios sociais e ampliar a tributação de grandes empresas de tecnologia, instituições financeiras e títulos de investimento atualmente isentos .
+
+Na apresentação das medidas, o Ministério da Fazenda estimou um impacto positivo de cerca de R$ 100 bilhões nas contas públicas em 2027, além de até R$ 60 bilhões provenientes da primeira rodada do ajuste fiscal, sancionada em novembro.
+
+Os valores, contudo, consideravam as propostas antes das alterações feitas pelo Congresso durante a tramitação. A dimensão dos efeitos das medidas sobre as contas públicas do próximo ano deverá ser detalhada no relatório final do Orçamento.
+
+A proposta original do Orçamento de 2027, encaminhada pelo governo ao Congresso no fim de agosto, prevê um total de R$ 7,45 trilhões em despesas, incluídos os gastos financeiros, como os relacionados à dívida pública.
+
+Em novembro, a Comissão Mista de Orçamento aprovou uma revisão das estimativas de arrecadação, com um acréscimo de R$ 37,1 bilhões nas receitas primárias em relação ao projeto encaminhado pelo Executivo. Descontadas as transferências constitucionais para estados e municípios, o ganho líquido estimado é de R$ 17,6 bilhões.
+
+A revisão considerou mudanças na legislação e a atualização de parâmetros macroeconômicos, entre eles a redução da estimativa de crescimento do PIB em 2027, de 2,5% para 1,8%.
+
+Os valores ainda poderão sofrer alterações no parecer final do relator. A comissão já aprovou os 16 relatórios setoriais do Orçamento, que distribuem os recursos entre as diferentes áreas da administração pública federal.
+
+A saúde foi a principal beneficiada pelas emendas parlamentares nessa etapa da tramitação, com um acréscimo de R$ 26,3 bilhões.
+
+Antes da conclusão da análise do Orçamento, deputados e senadores devem votar o projeto da LDO (Lei de Diretrizes Orçamentárias) de 2027. A proposta está na pauta da sessão do Congresso Nacional convocada para esta terça-feira (15), às 10h.
+
+A LDO estabelece as regras para a elaboração e a execução do Orçamento, além das metas fiscais e das prioridades do governo para o próximo ano.
+
+O parecer do senador Eduardo Gomes (PL-TO), aprovado na Comissão Mista de Orçamento na última quarta-feira (9), mantém a meta de superávit primário de R$ 73,2 bilhões, com uma margem de tolerância de 0,25 ponto percentual do PIB para cima ou para baixo.
+
+Na prática, o governo terá de registrar um superávit de pelo menos R$ 36,6 bilhões, consideradas as exclusões de despesas autorizadas pela legislação, para cumprir a meta fiscal.
+
+O texto também incorpora mecanismos da primeira rodada do ajuste fiscal, entre eles a possibilidade de contingenciamento adicional de despesas do Executivo para alcançar o centro da meta e a abertura de créditos adicionais para investimentos estruturantes fora do limite de despesas primárias.
+
+Após a aprovação pelo Congresso Nacional, tanto a LDO quanto o Orçamento de 2027 seguirão para sanção presidencial.
+
+=== NOTÍCIA 8 · editoria sugerida: Direito ===
+Título: Dino antecipa voto e defende manter início da 5×2 no dia 16 de dezembro
+Deram: CNN Brasil, G1, Folha, JOTA, InfoMoney, Metrópoles, Valor (7 veículos)
+Resumo: Julgamento no plenário virtual do STF começa nesta segunda-feira (14), a dois dias do início da transição da nova jornada
+Links: CNN Brasil: https://www.cnnbrasil.com.br/politica/dino-antecipa-voto-e-defende-manter-inicio-da-5x2-no-dia-16-de-dezembro/ | G1: https://g1.globo.com/politica/noticia/2026/12/13/dino-antecipa-voto-e-propoe-manter-inicio-da-escala-5x2-para-dia-16-com-jornada-de-8-horas-e-24-minutos-durante-transicao.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/flavio-dino-antecipa-voto-e-defende-manter-inicio-da-escala-5x2-na-quarta-16.shtml | JOTA: https://www.jota.info/stf/do-supremo/dino-vota-para-que-implementacao-da-5x2-comece-em-16-de-dezembro
+
+--- Texto da reportagem (CNN Brasil) ---
+O ministro Flávio Dino, do STF (Supremo Tribunal Federal), defendeu a manutenção do início da transição para a escala 5x2 em 16 de dezembro, próxima quarta-feira. Na primeira etapa, a jornada cai de 44 para 42 horas semanais, com dois dias de descanso remunerado e sem redução salarial.
+
+Dino argumentou que não há razão suficiente para declarar a nulidade da emenda constitucional aprovada pelo Congresso Nacional, tratando-se de “deliberações válidas e legítimas do poder constituinte derivado”. O ministro alegou que o Judiciário só pode afastar critérios temporais definidos pelo Legislativo diante da demonstração cabal de violação ao princípio da proporcionalidade.
+
+“Portanto, são constitucionais as previsões sobre a transição com jornada semanal de 42 horas, bem como acerca das legislações especiais e da incidência da negociação coletiva, não havendo possibilidade nem necessidade de adiamentos”, apontou o magistrado.
+
+Na última sexta-feira (11), a PGR (Procuradoria-Geral da República) disse que a emenda aprovada pelo Congresso é constitucional e deve ser mantida, mas argumentou que o prazo de dois meses para a primeira fase da nova escala era "insuficiente". Nesse sentido, defendeu que o STF adiasse o início das regras.
+
+No sábado (12), a AGU (Advocacia-Geral da União) enviou um parecer à Suprema Corte contra as ações que tentam suspender ou adiar o início da escala de trabalho 5x2 e o fim da jornada 6x1.
+
+Em seu voto, Dino ressaltou que a emenda constitucional contém algumas contradições e insuficiências. No entanto, explicou que é "impossível impedir o cumprimento da decisão do Congresso Nacional quanto à vigência das 42 horas semanais durante a transição de um ano, ressalvadas as jornadas inferiores".
+
+O ministro Edson Fachin, presidente do STF, marcou para a próxima segunda-feira (14) o julgamento das ações que questionam a escala de trabalho 5x2 . Na ocasião, os ministros vão decidir se referendam ou não a nova decisão de Flávio Dino.
+
+O julgamento será realizado no plenário virtual do STF, em caráter extraordinário, a partir das 9h de segunda. O término está previsto para terça-feira (15), às 23h59, às vésperas do prazo definido em lei para o início da vigência das novas regras da escala, previsto para 16 de dezembro.
+
+Caso a Corte não chegue a uma conclusão até a data, continuará valendo a liminar concedida por Dino em novembro. A decisão do ministro manteve o dia 16 de dezembro para o início da escala 5x2, com flexibilização da distribuição de folgas por meio de negociações coletivas.
+
+--- Texto da reportagem (G1) ---
+O ministro Flávio Dino, do Supremo Tribunal Federal ( STF ), antecipou seu voto no julgamento sobre a escala 5x2 , que será realizado no plenário virtual da Corte nesta segunda (14) e na terça-feira (15). Dino reafirmou as diretrizes de sua decisão liminar de 12 de novembro e propôs manter o início da nova jornada em 16 de dezembro .
+
+Dino também propôs manter a autorização para que empregadores distribuam a jornada intermediária de 42 horas semanais pelos 5 dias de trabalho, com expedientes diários de até 8 horas e 24 minutos , sem a incidência de adicional de hora extra pelos 24 minutos que ultrapassam as 8 horas habituais.
+
+Essa autorização vale especificamente para a etapa de transição prevista na emenda constitucional do fim da escala 6x1.
+
+A emenda reduziu a jornada máxima de trabalho de 44 para 40 horas semanais e garantiu dois dias de descanso semanal remunerado.
+
+Presidida por Dino, STF faz audiência para debater implementação da escala 5x2
+
+As ações que serão analisadas pelo STF foram propostas pela Confederação Nacional da Indústria (CNI) e pela Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC), que questionam pontos da transição para a nova escala de trabalho.
+
+O presidente do Supremo, ministro Edson Fachin, anunciou na sexta (11) que o julgamento no plenário virtual seria reiniciado nesta segunda-feira.
+
+Havia expectativa de que os processos fossem julgados no plenário presencial porque o ministro Luiz Fux havia pedido destaque, mas ele mudou de ideia na semana passada.
+
+Na sexta-feira, o procurador-geral da República, Paulo Gonet, defendeu mais tempo para a jornada 5x2 entrar em vigor .
+
+"A insuficiência do prazo concentra-se na primeira etapa, quando as empresas integrantes de diferentes setores econômicos terão de assegurar o segundo repouso semanal, substituir as escalas incompatíveis e, conforme o caso, negociar a distribuição das 42 horas de trabalho em cinco dias", disse Gonet em manifestação ao STF.
+
+O procurador-geral argumentou que a "exiguidade" do prazo compromete a possibilidade de serem feitas negociações coletivas.
+
+"A extensão do prazo, nessa perspectiva, não se destina a preservar o regime anterior, mas a assegurar condições para a efetivação da reforma constitucional, com observância da segurança jurídica e respeito à autonomia coletiva", afirmou Gonet.
+
+Para o ministro relator das ações no Supremo, porém, não há motivos constitucionais para se prorrogar o prazo de início das mudanças .
+
+"Não vislumbro razões de ordem constitucional que justifiquem a prorrogação generalizada do termo inicial de aplicação do regime de transição, devendo ser preservado, como regra, o cronograma estabelecido pela EC [Emenda Constitucional] nº. 141/2026", afirmou Dino em seu voto.
+
+"Eventuais dificuldades de implementação devem ser equacionadas na medida das especificidades que as ensejam, sem que se convertam em fundamento para o adiamento generalizado da concretização do direito fundamental à jornada de trabalho adequada", completou.
+
+"Quanto à distribuição da jornada intermediária de 42 horas, sua implementação em cinco dias de trabalho não deve ensejar, como consequência necessária, o pagamento, durante o regime de transição, de horas extraordinárias pelos 24 minutos excedentes ao limite diário ordinário", reafirmou o ministro.
+
+Esse entendimento já estava na decisão provisória de Dino, de novembro.
+
+O ministro também afirmou que "não há obstáculo constitucional à distribuição não uniforme da carga horária semanal, observado o limite diário" previsto Consolidação das Leis do Trabalho (CLT), "sem incidência do adicional de horas extraordinárias sobre as horas regularmente compensadas".
+
+"Na eventualidade de não ser celebrado acordo ou convenção coletiva até 15 de dezembro de 2026, entendo cabível, durante a etapa intermediária — isto é, até 15 de dezembro de 2027 —, a distribuição das 42 horas semanais em cinco jornadas diárias de até 8 horas e 24 minutos, sem incidência do adicional de horas extraordinárias (quanto aos 24 minutos mencionados)", afirmou Dino.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Funcionários chineses sobem em telhado da fábrica da BYD na Bahia para cobrar salários
+
+Coritiba define troca de fornecedora esportiva para 2027; veja detalhes
+
+Deborah Secco diz que maternidade influenciou decisão de evitar cenas picantes: 'Dói mais'
+
+G20 começa hoje com Brasil podendo liderar resistência à agenda de Trump
+
+Terceirizado da PF ajudou criminosos a comprar fuzis para a milícia no RJ
+
+=== NOTÍCIA 9 · editoria sugerida: Direito ===
+Título: STF começa a discutir proposta de proibir policiais e militares como funcionários de gabinetes de ministros
+Deram: G1, CNN Brasil (2 veículos)
+Resumo: O Supremo Tribunal Federal (STF) começa a analisar uma proposta que busca proibir que policiais e militares possam atuar nos gabinetes dos ministros como servidores cedidos nesta segunda-feira (14). A discussão será feita no plenário virtual do Supremo, quando os votos são inseridos no sistema eletrônico, de 0h até 23h59 desta segunda. A proposta de mudança no Regimento do STF foi apresentada pelo ministro Gilmar Mendes. A mudança é vista como fator que pode ampliar os embates e desgastes internos no Supremo em meio à escalada da crise em torno de atos dos ministros Alexandre de Moraes e André...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/14/stf-comeca-a-discutir-proposta-de-proibir-policiais-e-militares-como-funcionarios-de-gabinetes-de-ministros.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/stf-comeca-a-analisar-hoje-veto-a-delegados-da-pf-em-gabinetes-de-ministros/
+
+--- Texto da reportagem (G1) ---
+O Supremo Tribunal Federal ( STF ) começa a analisar uma proposta que busca proibir que policiais e militares possam atuar nos gabinetes dos ministros como servidores cedidos nesta segunda-feira (14).
+
+A discussão será feita no plenário virtual do Supremo, quando os votos são inseridos no sistema eletrônico, de 0h até 23h59 desta segunda. A proposta de mudança no Regimento do STF foi apresentada pelo ministro Gilmar Mendes .
+
+A mudança é vista como fator que pode ampliar os embates e desgastes internos no Supremo em meio à escalada da crise em torno de atos dos ministros Alexandre de Moraes e André Mendonça .
+
+Na proposta formalizada, o ministro expande a proibição para outras forças policiais e militares. Estão abrangidas pela proposta:
+
+militares das Forças Armadas; Polícia Federal ; Polícia Rodoviária Federal; polícias civis dos estados; polícias militares e corpos de bombeiros militares dos estados; e polícias penais federal, estaduais e distrital.
+
+A possível saída de delegados dos gabinetes foi um dos motivos do embate entre Mendonça e o diretor-geral da PF, Andrei Rodrigues. Segundo interlocutores, Mendonça identificava a tentativa de retirar delegados de seu gabinete como uma busca de interferir nas investigações em andamento.
+
+Uma das críticas à permanência de delegados no Supremo é de que eles poderiam acabar interferindo no ritmo das investigações, sendo que cabe ao ministro do Supremo fazer a supervisão dos inquéritos.
+
+A interlocutores, o ministro Gilmar Mendes disse que os gabinetes de ministros do STF estariam se transformando em delegacias de polícia, com decisões de investigações passando a ser tomadas pelo tribunal, e não pela Polícia Federal.
+
+Gilmar Mendes esteve na última terça-feira (1º) com o presidente Lula para uma conversa sobre a "crise Master" no STF, que vem atingindo também a PF.
+
+Segundo apurou o blog, o ministro do STF disse a Lula considerar que o governo demorou a agir para evitar que a crise entre o gabinete do ministro André Mendonça e o diretor-geral da PF, Andrei Rodrigues, se agravasse. O que acabou acontecendo.
+
+A Justiça, escultura localizada em frente ao palácio do Supremo Tribunal Federal (STF) — Foto: Gustavo Moreno/STF
+
+Lula também conversou com o presidente do STF, Edson Fachin, na terça-feira (1º). O petista conversou com os magistrados para sentir a temperatura da crise dentro do Supremo.
+
+O presidente da República deve dar declarações, em breve, reconhecendo o clima de crise e defendendo uma reforma no Judiciário e na política. Dirá ainda que ninguém pode estar "acima da lei", sem se referir diretamente ao ministro Alexandre de Moraes.
+
+O ministro André Mendonça retirou o sigilo de um relatório da PF sobre troca de mensagens entre o banqueiro Daniel Vorcaro e o ministro Alexandre de Moraes depois de ser criticado por solicitar à Procuradoria-Geral da República parecer sobre o documento elaborado pelos investigadores. Nele, a PF diz que o destinatário das mensagens do banqueiro era, sim, Moraes.
+
+A PGR respondeu ao relator do caso Master considerar o procedimento nulo , alegando que apenas a PF e o Ministério Público podem solicitar uma investigação de um ministro do STF, que precisa ser aprovada pelo plenário do Supremo.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Funcionários chineses sobem em telhado da fábrica da BYD na Bahia para cobrar salários
+
+Coritiba define troca de fornecedora esportiva para 2027; veja detalhes
+
+Deborah Secco diz que maternidade influenciou decisão de evitar cenas picantes: 'Dói mais'
+
+G20 começa hoje com Brasil podendo liderar resistência à agenda de Trump
+
+Terceirizado da PF ajudou criminosos a comprar fuzis para a milícia no RJ
+
+--- Texto da reportagem (CNN Brasil) ---
+O STF (Supremo Tribunal Federal) começa a analisar nesta segunda-feira (14) a proposta do ministro Gilmar Mendes que proíbe delegados da PF (Polícia Federal) e outros policiais e militares de atuarem como assessores nos gabinetes da Corte . A sessão é administrativa e virtual, com duração prevista de 24 horas. Pode haver pedido de vista, que daria mais tempo de análise e adiaria a conclusão.
+
+A pauta foi definida pelo presidente do tribunal, Edson Fachin, na noite de quinta-feira (10) . No mesmo dia, ele devolveu ao ministro André Mendonça a relatoria do caso Master, como mostrou a CNN .
+
+Gilmar formalizou a proposta de mudança no Regimento Interno do STF em setembro. A ideia inicial era restringir apenas a presença de delegados federais, mas o texto final foi além e alcançou militares das Forças Armadas e integrantes das carreiras policiais previstas na Constituição.
+
+Pela regra, esses servidores não poderiam ocupar cargos em comissão ou funções comissionadas nos gabinetes, mesmo que estejam licenciados ou cedidos por seus órgãos de origem.
+
+A única exceção é para atividades de segurança. Ainda assim, policiais e militares ficariam proibidos de participar da instrução de inquéritos e processos e de exercer assessoramento jurídico.
+
+O STF tem ao menos cinco delegados federais cedidos. Quatro atuam em gabinetes de ministros e um está na Secretaria de Polícia Judicial. Os gabinetes de Alexandre de Moraes e de André Mendonça contam com delegados da PF.
+
+Entre eles está Fábio Shor, que comandou a investigação que levou à condenação de Jair Bolsonaro (PL) na trama golpista e que atua na equipe de Moraes. Já Mendonça passou a contar com delegados cedidos ao STF em meio à condução de investigações como as fraudes nos descontos de aposentados do INSS e o caso do Banco Master .
+
+Esses profissionais dão aos ministros experiência em investigações e conhecimento da estrutura da PF para auxiliar na condução de inquéritos. Em julho, o Ministério da Justiça chegou a determinar o retorno de 52 servidores da PF que estavam cedidos a outros órgãos, mas preservou os que trabalhavam como assessores de ministros do Supremo.
+
+Segundo apuração da CNN , a avaliação da pasta era de que a atuação desses servidores era necessária para auxiliar os gabinetes na condução de inquéritos .
+
+O diretor-geral da PF, Andrei Rodrigues , manifestou apoio à proposta de Gilmar. Na avaliação dele, a proibição pode afastar dúvidas sobre a possibilidade de delegados cedidos aos gabinetes passarem a atuar como investigadores e reduzir suspeitas de atuação política.
+
+Em 15 de setembro, durante a sessão que analisou o relatório da PF sobre mensagens entre Moraes e Daniel Vorcaro, Gilmar voltou a criticar a presença de delegados em gabinetes de ministros .
+
+Mendonça e Luiz Fux apontaram a existência de uma "PF paralela" que seria voltada ao monitoramento de integrantes da Corte. A ideia foi rejeitada por Moraes que classificou a alegação como "patética" . O rótulo de "PF paralela" também foi criticado pela cúpula da PF . A corporação sustenta que cumpre ordens judiciais.
+
+=== NOTÍCIA 10 · editoria sugerida: Direito ===
+Título: Escala 5x2 pode entrar em vigor nesta semana se STF rejeitar pedido da PGR; veja o que muda
+Deram: Valor (1 veículo)
+Resumo: A primeira etapa da transição para escala 5x2 pode começar a valer nesta semana, caso o Supremo Tribunal Federal (STF) rejeite o pedido da Procuradoria-Geral da República (PGR) para adiar a implementação. O tema deve começar a ser julgado nesta segunda-feira (14) e deve ser concluído na terça (15), a menos que haja pedido de vista ou destaque de um dos ministros. Se o pedido da PGR for rejeitado, a jornada de trabalho será reduzida na quarta (16) de 44 para 42 horas semanais, com dois dias obrigatórios de descanso. A escala 5x2 é prevista pela Emenda Constitucional nº 141, que colocou fim à...
+Links: Valor: https://valor.globo.com/legislacao/noticia/2026/12/14/escala-5x2-pode-entrar-em-vigor-nesta-semana-se-stf-rejeitar-pedido-da-pgr-veja-o-que-muda.ghtml
+
+--- Texto da reportagem (Valor) ---
+A primeira etapa da transição para escala 5x2 pode começar a valer nesta semana, caso o Supremo Tribunal Federal ( STF ) rejeite o pedido da Procuradoria-Geral da República ( PGR ) para adiar a implementação. O tema deve começar a ser julgado nesta segunda-feira (14) e deve ser concluído na terça (15), a menos que haja pedido de vista ou destaque de um dos ministros. Se o pedido da PGR for rejeitado, a jornada de trabalho será reduzida na quarta (16) de 44 para 42 horas semanais, com dois dias obrigatórios de descanso.
+
+A escala 5x2 é prevista pela Emenda Constitucional nº 141 , que colocou fim à escala 6x1 . "Como regra geral, a jornada máxima semanal passa de 44 para 42 horas, e o trabalhador passa a ter direito a dois dias de repouso semanal remunerado, que não precisam necessariamente coincidir com sábado e domingo, tudo isso sem redução salarial. O que pode variar é a forma como essas mudanças serão implementadas", afirma Bruna Maske Böhm Donato, advogada trabalhista do escritório SCA Scalzilli Althaus.
+
+Na prática, segundo a especialista, a percepção de mudança para o trabalhador pode não ser tão clara, pois a lei prevê a redução da carga horária e os dois dias de descanso, mas não especifica como isso deve ser feito. Com isso, a empresa e os sindicatos poderão organizar as escalas dentro dos limites legais, o que não ocasiona um expediente diário mais curto e nem que os dois dias de folga vão cair necessariamente no fim de semana, ainda de acordo com Donato.
+
+Se um o pedido da PGR for negado e um Acordo Coletivo de Trabalho não for definido até esta terça-feira (15), o STF determinou que as 42 horas semanais sejam distribuídas em cinco jornadas diárias de até oito horas e 24 minutos, sem pagamento adicional pelos 24 minutos excedentes.
+
+Pelas portarias nº 2.041/2026 e nº 2.141/2026, o Ministério do Trabalho e Emprego (MTE) estabeleceu regras específicas para alguns setores profissionais.
+
+A primeira estabelece a duração do trabalho, repousos semanais remunerados, cálculo do salário-hora, remuneração, normas coletivas, saúde e segurança do trabalho, fiscalização trabalhista e prestação de informações ao eSocial, explica a advogada. Já a segunda traz novas regras aos trabalhadores que, devido às características de suas atividades, terão dificuldade na implementação da nova escala .
+
+"O artigo 3º da nova portaria contempla expressamente os telefonistas, operadores de teleatendimento e telemarketing, trabalhadores em minas subterrâneas, artistas e técnicos em espetáculos de diversões, radialistas, trabalhadores em serviços auxiliares de transporte aéreo e jornalistas. Para essas categorias, admite-se, excepcionalmente, a compensação da jornada mediante acordo ou convenção coletiva de trabalho, observados os parâmetros de duração do trabalho, a apuração da média no mês-calendário, os repousos devidos e as normas específicas de proteção à saúde e à segurança dos trabalhadores", explica Donato.
+
+Ela informa ainda que, no caso de profissões em que o trabalhador tem que cumprir expediente por sete dias consecutivos ou mais, é permitido que os acordos coletivos organizem repousos de acordo com os ciclos de trabalho, com descansos até no mês subsequente.
+
+O banco de horas e escala 12x36 não serão extintos pela Emenda Constitucional, mas deverão observar os novos parâmetros de jornada e descanso com a nova legislação.
+
+No caso da escala 12x36, as horas excedentes deverão ser compensadas ou remuneradas como extras, nos termos estabelecidos no Acordo Coletivo de Trabalho, explica a especialista.
+
+A Portaria nº 2.141/2026 traz ainda regras específicas de transição para o setor de teleatendimento e telemarketing, em que:
+
+Entre 16 de dezembro de 2026 e 15 de dezembro de 2027: pode ser adotado regime compensatório com jornada diária de sete horas e 12 minutos, com limite de 36 horas semanais de atividade, mediante acordo ou convenção coletiva de trabalho; Entre 16 de dezembro de 2027 e 15 de dezembro de 2028: a jornada diária de seis horas e 48 minutos, respeitado o limite de 34 horas semanais (ainda no regime compensatório); A partir de 16 de dezembro de 2028: limite de seis horas diárias e 30 horas semanais de atividade, incluindo pausas regulamentares e sem prejuízo da remuneração.
+
+Publicada na sexta-feira (11), a portaria nº 2.184 ampliou o regime de compensação dos dias trabalhados , que poderá ser negociado por acordo ou convenção coletiva em outras categorias. A possibilidade, contudo, só vale quando condições técnicas ou operacionais inviabilizarem, de forma transitória, a concessão de dois dias de repouso na mesma semana.
+
+A portaria nº 2.184 também proíbe a redução de salário de quem é remunerado por hora, dia, tarefa ou peça. Pelo novo texto, o valor da unidade de remuneração será ajustado para manter o ganho mensal anterior, considerando a jornada menor e o repouso semanal maior.
+
+"Para os empregados remunerados por hora, dia, tarefa ou peça, o valor da unidade de remuneração será ajustado de modo a assegurar a manutenção da remuneração mensal anteriormente percebida, consideradas a redução da duração normal do trabalho e a ampliação do repouso semanal", diz o texto.
+
+Iniciativa vai selecionar seis propostas de profissionais, criadores e pesquisadores para integrar a agenda oficial do hub paulista; inscrições começam em 16 de dezembro
+
+Tecnologia permite fiscalizar estruturas de até 120 metros de altura com transmissão de imagens em tempo real, reduzindo a exposição de funcionários a áreas de risco e agilizando a elaboração de relatórios
+
+Exame da política comercial dos EUA ocorre na terça e quinta-feira na Organização Mundial do Comércio
+
+A colunista Sofia Esteves defende que empresas e gestores se questionem sobre como oferecer uma experiência profissional que justifique o tempo investido pelas pessoas
+
+Condição para chegar a essa situação rara é alterar dinâmica da dívida pública com credibilidade
+
+=== NOTÍCIA 11 · editoria sugerida: Rio de Janeiro ===
+Título: Oscar do Turismo: Rio é eleito melhor destino de praia sul-americano
+Deram: G1 Rio, Agência Brasil (2 veículos)
+Resumo: Conhecida no mundo pela orla de Copacabana, com seu calçado icônico de pedras portuguesas, a cidade do Rio de Janeiro recebeu nesse sábado (12) dois prêmios internacionais de turismo concedidos pelo World Travel Awards. A premiação internacional reconhece destinos e empresas do setor e é conhecida como o "Oscar do Turismo". A cidade venceu nas categorias South America's Leading Beach Destination (principal destino de praia da América do Sul) – pela segunda vez consecutiva – e South America's Leading Sports Tourism Destination (principal destino de turismo esportivo), superando Buenos Aires, na...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/oscar-do-turismo-rio-e-eleito-melhor-destino-de-praia-sul-americano | G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/13/rio-e-eleito-melhor-destino-de-praia-e-turismo-esportivo-da-america-do-sul.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+Conhecida no mundo pela orla de Copacabana, com seu calçado icônico de pedras portuguesas, a cidade do Rio de Janeiro recebeu nesse sábado (12) dois prêmios internacionais de turismo concedidos pelo World Travel Awards. A premiação internacional reconhece destinos e empresas do setor e é conhecida como o "Oscar do Turismo".
+
+A cidade venceu nas categorias South America's Leading Beach Destination (principal destino de praia da América do Sul) – pela segunda vez consecutiva – e South America's Leading Sports Tourism Destination (principal destino de turismo esportivo), superando Buenos Aires, na Argentina, Lima, no Peru, entre outros destinos.
+
+No Rio, a premiação ainda reconheceu o Bondinho do Pão de Açúcar como o melhor teleférico do mundo, um prêmio inédito . A atração superou concorrentes do Vietnã, da África do Sul e da Armênia.
+
+Maldivas foi a grande vencedora da edição de 2026 do prêmio, liderando a categoria World's Leading Destination. Já o Chile foi o mais votado como World's Leading Adventura Tourism Destination. A cidade portuguesa de Algarve foi escolhida a World’s Leading Beach Destination.
+
+Os vencedores foram definidos por votação on-line aberta a profissionais do turismo e ao público, embora o voto de especialistas tenha peso diferenciado. As categorias abrangem desde destino turísticos até atrativos e hotéis.
+
+--- Texto da reportagem (G1 Rio) ---
+O Rio de Janeiro foi eleito o melhor destino de praia e de turismo esportivo da América do Sul em 2026. A cidade venceu no World Travel Awards.
+
+Na mesma premiação, a cidade do Rio acumulou 5 conquistas. O Copacabana Palace e o Fasano Rio de Janeiro venceram categorias nacionais específicas do Brasil.
+
+Outros estabelecimentos brasileiros foram premiados na América do Sul, como o Aeroporto de Florianópolis. A LATAM venceu como melhor companhia aérea e melhor marca.
+
+Nas categorias brasileiras, os destaques incluíram o Samoa Beach Resort e a Localiza. A Decolar foi eleita a melhor agência de viagens on-line.
+
+O Rio de Janeiro foi eleito o melhor destino de praia e o melhor destino de turismo esportivo da América do Sul em 2026. A cidade venceu as duas categorias no World Travel Awards , premiação internacional que reconhece destinos, hotéis e empresas do setor de turismo.
+
+A premiação é a mesma que reconheceu o Bondinho do Pão de Açucar como o melhor teleférico do mundo.
+
+Além dos dois títulos conquistados pela cidade, o Rio teve outros três reconhecimentos nas categorias exclusivas do Brasil. O Copacabana Palace foi eleito o melhor hotel do país, enquanto o Fasano Rio de Janeiro recebeu o prêmio de melhor hotel boutique.
+
+Bondinho do Pão de Açúcar é o 1º das Américas a ganhar prêmio de melhor teleférico do mundo
+
+O Copacabana Palace também venceu na categoria de melhor suíte de hotel do Brasil, com a Penthouse Suite.
+
+Ao todo, o Rio acumulou cinco premiações, considerando as categorias sul-americanas e nacionais.
+
+Melhor destino de praia: Rio de Janeiro. Melhor destino de turismo esportivo: Rio de Janeiro.
+
+Melhor hotel: Copacabana Palace. Melhor hotel boutique: Fasano Rio de Janeiro. Melhor suíte de hotel: Penthouse Suite, do Copacabana Palace.
+
+Além do Rio, outros destinos e estabelecimentos brasileiros foram reconhecidos nas categorias sul-americanas.
+
+O Aeroporto Internacional de Florianópolis, em Santa Catarina, foi eleito o melhor aeroporto da América do Sul. Já o W Airport Rooms Recife, em Pernambuco, venceu como melhor hotel de aeroporto.
+
+O W Premium Lounge Curitiba, no Paraná, recebeu o prêmio de melhor sala VIP de aeroporto, enquanto o Grand Hyatt São Paulo foi escolhido como melhor hotel de negócios da América do Sul.
+
+A LATAM Airlines também foi premiada em duas categorias: melhor companhia aérea e melhor marca de companhia aérea da América do Sul.
+
+Nas categorias nacionais, outros vencedores foram o Samoa Beach Resort, eleito melhor resort do Brasil; o Blue Tree Thermas de Lins, escolhido como melhor resort familiar; e o Meliá Jardim Europa, premiado como melhor hotel de negócios.
+
+A lista brasileira também inclui a Localiza, eleita melhor locadora de veículos, e a Decolar, escolhida como melhor agência de viagens on-line.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Funcionários chineses sobem em telhado da fábrica da BYD na Bahia para cobrar salários
+
+Coritiba define troca de fornecedora esportiva para 2027; veja detalhes
+
+Deborah Secco diz que maternidade influenciou decisão de evitar cenas picantes: 'Dói mais'
+
+G20 começa hoje com Brasil podendo liderar resistência à agenda de Trump
+
+Terceirizado da PF ajudou criminosos a comprar fuzis para a milícia no RJ
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: RJ registra 3ª morte por mpox; nova vítima era de Magé
+Deram: G1 Rio, CNN Brasil (2 veículos)
+Resumo: Mpox Reprodução O estado do Rio de Janeiro registrou a 3ª morte por mpox. A nova vítima era da cidade de Magé, na Baixada Fluminense, e estava internada na Fundação Oswaldo Cruz (Fiocruz), onde recebia tratamento contra a doença. O RJ tem 769 casos da doença. O homem, de cerca de 27 anos, morreu neste sábado (12). A informação foi confirmada pelo Instituto Nacional de Infectologia Evandro Chagas e pela Secretaria Municipal de Saúde de Magé neste domingo (13). Em nota, o município informou que o paciente era acompanhado remotamente pela Vigilância Epidemiológica Municipal. Atualmente, 5...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/13/morte-por-mpox-no-rj.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/nacional/sudeste/rj/rio-de-janeiro-confirma-terceira-morte-por-mpox-vitima-era-de-mage/
+
+--- Texto da reportagem (G1 Rio) ---
+O Rio de Janeiro registrou a 3ª morte por mpox. A vítima morava em Magé e estava internada na Fundação Oswaldo Cruz (Fiocruz) para tratamento.
+
+A Secretaria de Saúde de Magé confirmou o óbito do homem, de cerca de 27 anos, que ocorreu neste sábado (12). O município tem 5 moradores com a doença.
+
+O estado do Rio acumula 2.787 notificações, com 769 casos confirmados, sendo 726 em homens e 43 em mulheres. Em 2025, foram registradas 118 infecções.
+
+O estado do Rio de Janeiro registrou a 3ª morte por mpox . A nova vítima era da cidade de Magé , na Baixada Fluminense, e estava internada na Fundação Oswaldo Cruz (Fiocruz), onde recebia tratamento contra a doença. O RJ tem 769 casos da doença.
+
+O homem, de cerca de 27 anos, morreu neste sábado (12). A informação foi confirmada pelo Instituto Nacional de Infectologia Evandro Chagas e pela Secretaria Municipal de Saúde de Magé neste domingo (13).
+
+Em nota, o município informou que o paciente era acompanhado remotamente pela Vigilância Epidemiológica Municipal. Atualmente, 5 moradores de Magé estão com a doença.
+
+A primeira morte do ano no Brasil ocorreu na capital fluminense , no mês de outubro, e foi confirmada em novembro.
+
+Procurada, a Secretaria estadual de Saúde do RJ ainda não comentou o novo caso.
+
+Segundo dados do sistema de monitoramento da mpox, o estado do Rio de Janeiro registrou 2.787 notificações da doença . Desse total, 769 casos foram confirmados, sendo 726 em homens e 43 em mulheres.
+
+769 casos foram confirmados ; 1.420 casos foram descartados ; 29 casos tiveram exames inconclusivos ou não coletados ; 569 casos permanecem em investigação .
+
+A doença é causada por um vírus e pode provocar febre, dores no corpo, aumento dos gânglios linfáticos e lesões na pele. A transmissão ocorre principalmente pelo contato próximo com pessoas infectadas, incluindo o contato direto com as lesões.
+
+O Ministério da Saúde recebeu, na quinta-feira (10), um lote de 25 mil doses da vacina contra a mpox para reforçar os estoques do Sistema Único de Saúde (SUS). Ainda não há previsão para o início da distribuição aos estados, informou a pasta ao g1 .
+
+Com a aplicação intradérmica (na camada superficial da pele), cada frasco permite até cinco aplicações. Dessa forma, o novo lote tem potencial para imunizar mais de 60 mil pessoas, considerando o esquema vacinal de duas doses.
+
+🟩O g1 Rio está no GloboPop , o novo aplicativo de vídeos curtos verticais da Globo, disponível gratuitamente no seu celular. Lá no app, você pode seguir o palco do g1 Rio para não perder nenhum episódio. Baixe o GloboPop .
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Funcionários chineses sobem em telhado da fábrica da BYD na Bahia para cobrar salários
+
+Coritiba define troca de fornecedora esportiva para 2027; veja detalhes
+
+Deborah Secco diz que maternidade influenciou decisão de evitar cenas picantes: 'Dói mais'
+
+G20 começa hoje com Brasil podendo liderar resistência à agenda de Trump
+
+Terceirizado da PF ajudou criminosos a comprar fuzis para a milícia no RJ
+
+--- Texto da reportagem (CNN Brasil) ---
+O Rio de Janeiro registrou, neste domingo (13), a terceira morte por mpox. A vítima era da cidade de Magé, localizada na região metropolitana da capital, e estava internada na Fiocruz.
+
+A Prefeitura de Magé, divulgou uma nota lamentando a morte. Também informou, que já somam cinco casos confirmados por mpox em 2026 na cidade, segundo dados da Vigilância Epidemiológica Municipal.
+
+A confirmação do óbito foi obtida através do Instituto Nacional de Infectologia Evandro Chagas (INI/Fiocruz), que é referência no estado do Rio de Janeiro para o diagnóstico e o atendimento de pessoas com a doença.
+
+Segundo o Instituto, a maioria das pessoas com a doença apresenta evolução clínica leve e autolimitada. Porém, aquelas com a imunidade já comprometida o mpox pode evoluir para quadros mais graves.
+
+A transmissão da mpox, de acordo com a Fiocruz, ocorre principalmente pelo contato direto com lesões na pele, fluidos ou secreções de uma pessoa infectada, pelo contato próximo e prolongado e pelo compartilhamento de objetos contaminados, como toalhas, roupas de cama e brinquedos.
+
+Caso note lesões suspeitas na pele, que podem evoluir de manchas para bolhas, pústulas e crostas, acompanhadas ou não de febre, aumento das ínguas, dor de cabeça, dores no corpo ou cansaço, a orientação é procurar avaliação médica e manter o isolamento domiciliar até a conclusão da investigação laboratorial.
+
+Se for confirmado, o isolamento da pessoa deve ser mantido até que todas as lesões estejam completamente cicatrizadas, o que pode levar de duas a quatro semanas.
+
+Algumas das prevenções são: evitar contato com pessoas infectadas, não compartilhar objetos pessoais e higienizar bem as mãos.
+
+"O INI/Fiocruz reforça que é fundamental evitar qualquer forma de preconceito, discriminação ou estigmatização contra pacientes, crianças e famílias afetadas. A identificação de casos de mpox deve orientar a adoção de medidas sanitárias preventivas e proporcionais ao risco — nunca o isolamento social indiscriminado ou a exclusão de pessoas assintomáticas", destaca a Fiocruz.
+
+=== NOTÍCIA 13 · editoria sugerida: Mundo ===
+Título: Terremoto de magnitude 5,8 deixa 61 mortos e mais de 100 feridos na China
+Deram: G1, CNN Brasil, Valor, Folha, Metrópoles (5 veículos)
+Resumo: Terremoto deixa dezenas de mortos na China Um terremoto de magnitude 5,8 atingiu a província de Gansu, no noroeste da China, nesta segunda-feira (14) e deixou 61 mortos e 121 feridos, segundo a agência estatal chinesa Xinhua. ✅ Siga o canal de notícias internacionais do g1 no WhatsApp O tremor atingiu o condado de Huining, na cidade de Baiyin, por volta das 5h13 no horário local (18h13 de domingo no horário de Brasília), segundo a rede sismológica chinesa, que registrou magnitude 5,8. Já outros institutos sismológicos, como o Serviço Geológico dos Estados Unidos (USGS) e o Centro Alemão de...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/13/terremoto-china-gansu.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/internacional/terremoto-magnitude-54-china-deixa-morts/ | Valor: https://valor.globo.com/mundo/noticia/2026/12/13/terremoto-de-magnitude-58-mata-39-pessoas-no-noroeste-da-china.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/terremoto-mata-ao-menos-16-pessoas-e-fere-66-na-china.shtml
+
+--- Texto da reportagem (G1) ---
+Um terremoto de magnitude 5,8 atingiu a província de Gansu, no noroeste da China , nesta segunda-feira (14) e deixou 61 mortos e 121 feridos, segundo a agência estatal chinesa Xinhua.
+
+O tremor atingiu o condado de Huining, na cidade de Baiyin, por volta das 5h13 no horário local (18h13 de domingo no horário de Brasília), segundo a rede sismológica chinesa, que registrou magnitude 5,8.
+
+Já outros institutos sismológicos, como o Serviço Geológico dos Estados Unidos (USGS) e o Centro Alemão de Pesquisa em Geociências (GFZ), reportaram magnitude 5,4. Ambos afirmaram que o tremor ocorreu a 10 quilômetros de profundidade, considerado bem próximo à superfície.
+
+O abalo provocou o desabamento de mais de 6,3 mil casas casas e deixou moradores presos nos escombros, segundo a Xinhua. Equipes de emergência foram mobilizadas para realizar buscas e correm contra o tempo para resgatar as vítimas por conta das baixas temperaturas.
+
+O presidente da China, Xi Jinping, que está em Miami para a cúpula do G20, determinou a realização de "todos os esforços possíveis para o resgate" após o terremoto.
+
+Nesta foto fornecida pela agência de notícias chinesa Xinhua, policiais ajudam na evacuação de um morador da cidade de Pingtouchuan, no condado de Huining, cidade de Baiyin, na província de Gansu, noroeste da China. — Foto: Departamento de Segurança Pública da província de Gansu/Xinhua via AP
+
+Após o terremoto, as autoridades da província de Gansu acionaram uma resposta de emergência de nível 3 para coordenar os trabalhos de resgate.
+
+Segundo informações divulgadas pela imprensa estatal chinesa, cerca de 600 bombeiros foram mobilizados para atuar nas áreas atingidas. As equipes também enfrentam dificuldades provocadas pela neve, que afeta as condições de deslocamento na região.
+
+O terremoto também provocou danos em estradas e imóveis. Algumas construções apresentaram rachaduras, enquanto outras desabaram. Moradores que ficaram presos foram retirados por equipes de resgate e encaminhados para atendimento médico.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Funcionários chineses sobem em telhado da fábrica da BYD na Bahia para cobrar salários
+
+Coritiba define troca de fornecedora esportiva para 2027; veja detalhes
+
+Deborah Secco diz que maternidade influenciou decisão de evitar cenas picantes: 'Dói mais'
+
+G20 começa hoje com Brasil podendo liderar resistência à agenda de Trump
+
+Terceirizado da PF ajudou criminosos a comprar fuzis para a milícia no RJ
+
+--- Texto da reportagem (CNN Brasil) ---
+Um terremoto de magnitude 5,4 atingiu a região central da China neste domingo (13), segundo o USGS (Serviço Geológico dos Estados Unidos).
+
+De acordo com a agência estatal chinesa Xinhua, ao menos 61 pessoas morreram devido ao tremor. O USGS informou que o tremor ocorreu a uma profundidade de 10 km, considerada rasa.
+
+O tremor atingiu uma área rural e montanhosa da província de Gansu às 5h13 de segunda-feira (18h13 de domingo, no horário de Brasília), próximo à fronteira com a região vizinha de Ningxia, a uma profundidade de 10 quilômetros, informou o CENC (Centro de Redes de Terremotos da China).
+
+Pelo menos 59 pessoas morreram em Gansu e outras 116 ficaram feridas até o meio-dia desta segunda-feira, segundo autoridades locais. Em Ningxia, duas pessoas morreram e outras cinco ficaram feridas.
+
+As operações de busca e resgate em Gansu estavam praticamente concluídas, informou a agência estatal de notícias Xinhua, citando autoridades locais. Um levantamento preliminar confirmou que mais de 6.300 casas foram danificadas ou destruídas na província.
+
+Ainda de acordo com a Xinhua, o Comando Provincial de Resposta a Terremotos de Gansu acionou o nível três de resposta emergencial para auxílio às vítimas .
+
+As avaliações continuam para determinar a extensão total dos estragos. Mais de mil profissionais de resgate e equipes de atendimento médico de emergência foram mobilizados, segundo a imprensa estatal.
+
+O presidente chinês, Xi Jinping, que está em Miami para participar da cúpula do G20, determinou a realização de "todos os esforços possíveis" nas operações de resgate após o terremoto.
+
+Os trabalhos de socorro, no entanto, foram prejudicados pela continuidade da queda de neve na região, além de bloqueios em estradas rurais provocados por desabamentos e deslizamentos de terra após o tremor, informou a imprensa estatal.
+
+A previsão é de que as temperaturas permaneçam abaixo de zero na região, com mínimas entre -15°C e -7°C.
+
+Vídeos divulgados pelas autoridades locais mostram equipes de resgate retirando pessoas de prédios danificados em macas, enquanto uma nova camada de neve cobria os escombros.
+
+O epicentro do terremoto ficou no condado de Huining, em Gansu, uma região semiárida caracterizada por montanhas íngremes, vales profundos e comunidades rurais dispersas. O local fica a 143 quilômetros de Lanzhou, capital da província, segundo o CENC.
+
+=== NOTÍCIA 14 · editoria sugerida: Mundo ===
+Título: Morre Paul Martin, ex-primeiro-ministro do Canadá, aos 88 anos
+Deram: G1, CNN Brasil, Valor, Folha (4 veículos)
+Resumo: Primeiro-ministro canadense Paul Martin faz um discurso a altos funcionários públicos no Museu da Civilização em Gatineau, Quebec, Canadá, 20 de setembro de 2005 REUTERS/Chris Wattie/Foto de arquivo O ex-primeiro-ministro do Canadá Paul Martin morreu aos 88 anos. A morte foi anunciada neste domingo (13) pelo atual chefe de governo canadense, Mark Carney. “Hoje, me uno aos canadenses para lamentar a perda do muito honrado Paul Martin, 21º primeiro-ministro do Canadá”, escreveu Carney em uma publicação na rede social X. Martin governou o Canadá entre 2003 e 2006, após uma longa trajetória...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/13/paul-martin-morre.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/internacional/ex-premie-do-canada-paul-martin-morre-aos-88-anos/ | Valor: https://valor.globo.com/mundo/noticia/2026/12/13/paul-martin-ex-premi-canadense-que-ajudou-a-criar-o-g20-morre-aos-88-anos.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/ex-primeiro-ministro-canadense-paul-martin-morre-aos-88-anos.shtml
+
+--- Texto da reportagem (G1) ---
+Primeiro-ministro canadense Paul Martin faz um discurso a altos funcionários públicos no Museu da Civilização em Gatineau, Quebec, Canadá, 20 de setembro de 2005 — Foto: REUTERS/Chris Wattie/Foto de arquivo
+
+O ex-primeiro-ministro do Canadá Paul Martin morreu aos 88 anos . A morte foi anunciada neste domingo (13) pelo atual chefe de governo canadense, Mark Carney.
+
+“Hoje, me uno aos canadenses para lamentar a perda do muito honrado Paul Martin, 21º primeiro-ministro do Canadá”, escreveu Carney em uma publicação na rede social X.
+
+Martin governou o Canadá entre 2003 e 2006, após uma longa trajetória política no Partido Liberal.
+
+Em 1990, disputou a liderança do partido, mas foi derrotado por Jean Chrétien, que se tornaria primeiro-ministro em 1993 e permaneceria no cargo por uma década.
+
+Durante o governo de Chrétien, Martin foi nomeado ministro das Finanças, função que exerceu até 2002.
+
+➡️ Nesse período, teve papel importante na estabilização da dívida pública canadense e ajudou a afastar o risco de uma crise financeira no país.
+
+Em 2003, sucedeu Chrétien como primeiro-ministro. No ano seguinte, convocou eleições para consolidar sua legitimidade à frente do governo.
+
+Durante seus três anos no poder, Martin também adotou medidas para combater a discriminação e os maus-tratos enfrentados pelas comunidades indígenas do Canadá.
+
+O primeiro-ministro canadense Paul Martin ouve uma pergunta de um repórter após uma reunião de gabinete em Parliament Hill em Ottawa, Canadá, 22 de novembro de 2005. — Foto: REUTERS/Chris Wattie/Foto de arquivo
+
+O ex-premier ainda teve participação importante na criação do G20 , grupo que reúne as principais economias do mundo. A iniciativa foi lançada em 1999, quando Martin era ministro das Finanças, com o apoio do então secretário do Tesouro dos Estados Unidos, Larry Summers.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Funcionários chineses sobem em telhado da fábrica da BYD na Bahia para cobrar salários
+
+Coritiba define troca de fornecedora esportiva para 2027; veja detalhes
+
+Deborah Secco diz que maternidade influenciou decisão de evitar cenas picantes: 'Dói mais'
+
+G20 começa hoje com Brasil podendo liderar resistência à agenda de Trump
+
+Terceirizado da PF ajudou criminosos a comprar fuzis para a milícia no RJ
+
+--- Texto da reportagem (CNN Brasil) ---
+Morreu aos 88 anos o ex-primeiro-ministro canadense Paul Martin, anunciou o governo do Canadá neste domingo (13).
+
+"Hoje, uno-me aos canadenses no luto pela perda do Honorável Paul Martin, o 21º primeiro-ministro do Canadá", declarou o primeiro-ministro Mark Carney em um comunicado.
+
+O comunicado de Carney não informou a data do falecimento de Martin nem a causa da morte.
+
+Ministro das Finanças por um longo período, Martin foi uma das figuras-chave na criação do G20 (Grupo dos 20) em 1999, uma iniciativa voltada para lidar com uma série de calotes de dívidas em mercados emergentes.
+
+Filho do ex-ministro das Relações Exteriores liberal Paul Martin Sr. — que tentou, sem sucesso, tornar-se primeiro-ministro três vezes —, Martin acumulou uma fortuna como magnata do setor de transporte marítimo antes de ingressar na política. Em 1990, ele disputou a liderança do Partido Liberal, mas foi derrotado por Jean Chrétien, com quem viria a manter uma tensa rivalidade política.
+
+Nomeado ministro das Finanças em 1993, Martin permaneceu no cargo por quase uma década, implementando cortes drásticos nos gastos federais que ajudaram a reduzir o enorme déficit orçamentário do Canadá .
+
+Sob crescente pressão dos apoiadores de Martin, Chrétien concordou em deixar o cargo. Martin assumiu o posto em dezembro de 2003, mas logo se viu rodeado por um escândalo de favorecimento político.
+
+Um relatório divulgado em fevereiro revelou que 100 milhões de dólares canadenses em verbas públicas foram destinados a agências de publicidade com ligações estreitas ao Partido Liberal durante o mandato de Chrétien como primeiro-ministro.
+
+Martin anunciou prontamente a abertura de uma investigação oficial sobre o caso e percorreu o país, declarando aos canadenses que estava "furioso" com o ocorrido.
+
+Ele convocou eleições em junho de 2004, mas perdeu a maioria parlamentar, passando a depender dos partidos de oposição para governar. Ele presidiu a aprovação de uma legislação, em 2005, que permitia o casamento entre pessoas do mesmo sexo; contudo, fora isso, nunca conseguiu definir uma lista clara de prioridades, o que lhe rendeu o apelido de "Sr. Indeciso" pela revista The Economist.
+
+Ele permaneceu no cargo sob críticas constantes relacionadas ao escândalo de favorecimento político, até ser derrubado em novembro de 2005.
+
+O Partido Liberal perdeu a eleição seguinte, em janeiro de 2006, para o Partido Conservador, e Martin abandonou a política imediatamente. Ele criou uma fundação para apoiar jovens indígenas.
+
+Martin nasceu em 28 de agosto de 1938. Ele e sua esposa, Sheila, tiveram três filhos.
+
+=== NOTÍCIA 15 · editoria sugerida: Mundo ===
+Título: Terremoto no noroeste da China mata pelo menos 61 pessoas
+Deram: Al Jazeera, BBC, NYT, Reuters (4 veículos)
+Resumo: Terremoto em Gansu mata pelo menos 59 pessoas na província e mais duas na região vizinha de Ningxia, informou a mídia estatal.
+Links: Al Jazeera: https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39?traffic_source=rss | BBC: https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&at_campaign=rss | NYT: https://www.nytimes.com/2026/12/14/world/asia/china-earthquake-gansu.html | Reuters: https://news.google.com/rss/articles/CBMisgFBVV95cUxNX2c5MFV1QzhIektpejJhSUhwNEdXUjdfcDJqaDNLcHZvbkNKczR1Q3hzbWRyUGI3SFM3THpsczZiamt4QXdVUGJPbXBEeUVkclBZaHFLdUJjMFR0d3BSRlItdkdHNFVjUEtUZVdCajFCbm5IMnAzV3htRVEzLVVIVGRqTVFueF9xSksyc3BJeXJIWHFYcVNDYkRNeGg5MWdiSU9jMnNrSlNjWlZSdVdWZ2F3?oc=5
+
+--- Texto da reportagem (Al Jazeera) ---
+Quake in Gansu kills at least 59 in the province and two more in the neighbouring region of Ningxia, state media report.
+
+⁠A ⁠⁠strong earthquake in northwestern China’s Gansu province has killed at least ⁠⁠61 people and injured 116, ⁠⁠according to state⁠ media.
+
+The earthquake struck Huining county in the city of Baiyin at 5:13am on Monday (21:13 GMT on Sunday) at a depth of 10km (6.2 miles).
+
+State media, citing the China Earthquake Networks Center, said the quake had a magnitude of 5.8 while the United States Geological Survey put it at 5.4.
+
+At least 59 people died in Gansu and two more died in the neighbouring region of Ningxia, state media reported, citing local authorities.
+
+Other people remained trapped under collapsed buildings, and more than 6,300 houses have been confirmed damaged or destroyed in Gansu.
+
+The Xinhua state news agency said a rescue team of more than 900 people was deployed with 202 vehicles and 26 sniffer dogs.
+
+President Xi Jinping, who is in Miami for the Group of 20 summit, ordered “all-out” efforts to rescue survivors, minimise casualties, and ensure those impacted are “kept warm in the cold weather”, state media reported.
+
+Footage from state broadcaster CCTV and local authorities showed entire buildings collapsed into piles of stone and rescue workers battling snow as they lifted survivors from snow-covered rubble in mountainous rural areas of Gansu.
+
+The Ministry of Emergency Management said authorities were sending relief items to Gansu and Ningxia, including winter tents, stoves and heavy coats, and were working to evacuate residents and provide temporary shelter, according to Xinhua.
+
+Relief operations have been hampered by snowfall, freezing temperatures of about minus 3 degrees Celsius (27 degrees Fahrenheit) at midday and rural roads blocked by debris and landslides after the quake, state media reported.
+
+Gansu borders both Qinghai and Inner Mongolia, and a large part of the province lies at an altitude of more than 1,000 metres (3,280ft).
+
+Reporting from Beijing, Al Jazeera’s Katrina Yu said Gansu was one of China’s “most seismically active” regions.
+
+In the last five years, more than 28 earthquakes have struck in Gansu, including a 2023 quake that killed 150 people.
+
+A magnitude 7 earthquake killed at least 16 people in China’s Tibet Autonomous Region in October.
+
+While seismic activity is normal in this part of China, preparing for future earthquakes represents a “far greater challenge”, Chris Elders, Structural Geologist at Australia’s Curtin University, told Al Jazeera.
+
+“It comes down to the way buildings are constructed,” Elders said. “If homes haven’t been constructed according to the latest standards they are more prone to collapse, and that’s probably what’s happened in this particular place.”
+
+Al Jazeera’s Yu said that Beijing has been trying to improve living standards in the area so that residents might be better prepared for these kinds of disasters.
+
+However, “because these are such remote, mountainous communities, because they are relatively poor, incidents like this are a reminder of how vulnerable these communities are,” Yu said.
+
+--- Texto da reportagem (BBC) ---
+The BBC's China correspondent Laura Bicker says rescue teams are working in snowy conditions
+
+At least 61 people have died and more than 100 others are injured after a magnitude 5.8 earthquake struck the mountainous province of Gansu in China's north-west, state media report.
+
+The quake hit Huining county in Baiyin city at 05:13 local time Monday (21:13 GMT Sunday). It had a depth of 10km, Chinese authorities say.
+
+Thousands of buildings and homes in the rural region have been damaged and a number have collapsed, leaving dozens of people trapped, authorities say.
+
+Hundreds of emergency responders have been dispatched to the scene, but snowy weather and icy roads are complicating search and rescue operations, state media report.
+
+Among the casualties, 59 were in Gansu province, while two died in the nearby autonomous region of Ningxia.
+
+The number of injured people rose to 121 over the course of Monday, according to state broadcaster CCTV.
+
+Rescuers are racing to free survivors from rubble, battling snowy weather and freezing temperatures. As many as 44 people are believed to be trapped, according to CCTV.
+
+More than 6,300 houses had been damaged or destroyed by the quake, Xinhua news agency reported.
+
+The earthquake hit a region of rugged mountainous terrain and arid weather. Temperatures on Monday are sub-zero, and security camera footage show clumps of snow being shaken off rooftops during the tremors.
+
+The bitterly cold weather is adding to the difficulties facing those affected, particularly those left without shelter. In Baiyin, temperatures are around -3°C, feeling closer to -8°C in the wind, with light snow showers.
+
+December is typically cold and dry in this region, with freezing temperatures common and relatively little snowfall. Overnight temperatures regularly fall well below freezing.
+
+The cold weather is expected to continue throughout the week, with overnight lows potentially falling to -14°C by Saturday, posing further challenges for those displaced by the earthquake.
+
+Chinese President Xi Jinping, who is in the US to attend the G20 Leaders' Summit, has called for "all-out efforts search and rescue efforts" and "minimise casualties to the greatest extent possible".
+
+Disaster relief teams are sending housing units, tents, stoves and clothes to help survivors withstand freezing temperatures.
+
+Nicknamed the Copper City, Baiyin was a boomtown that emerged in the 1950s out of sprawling copper and metal mining operations. Today it has a population of around 1.5 million people - about 400,000 of whom live in Huining county, where the quake struck.
+
+Gansu provincial authorities have allocated 20 million Chinese yuan ($3m; £2.3m) to rescue and disaster relief efforts in Huining county.
+
+Joanne Young tells BBC her 13-year drug-rape ordeal 'could happen to anybody'
+
+Russia 'almost certainly' carried out cyber-attack on British energy sector in June, says UK
+
+What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma
+
+Watch Joanne Young in BBC interview: 'I could have died' Video Watch Joanne Young in BBC interview: 'I could have died'
+
+Christmas travel and last day for post: Your essential guide to the festive period
+
+Joanne Young tells BBC her 13-year drug-rape ordeal 'could happen to anybody'
+
+MPs urge home secretary to 'urgently review' Prince Harry's family security
+
+What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma
+
+Andy was given HIV from infected blood aged seven – now he's got weeks to live
+
+China earthquake kills 61 as rescuers search for survivors in freezing weather
+
+Copyright © 2026 BBC. The BBC is not responsible for the content of external sites. Read about our approach to external linking.
+
+=== NOTÍCIA 16 · editoria sugerida: Religião ===
+Título: Leão XIV anuncia a criação de sete novos cardeais em 22 de fevereiro
+Deram: Vatican News, G1, Folha (3 veículos)
+Resumo: O Papa Leão XIV anuncia a criação de sete novos cardeais no próximo Consistório, marcado para 22 de fevereiro, confiando os futuros membros do Colégio Cardinalício à proteção de Maria, Mãe da Igreja. Entre eles, dom José Manuel Imbamba, arcebispo de Saurimo, em Angola, e presidente da Conferência Episcopal de Angola e São Tomé. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/papa/news/2026-12/leao-xiv-anuncia-nomes-cardeais-consistorio-fevereiro-2027.html | G1: https://g1.globo.com/mundo/noticia/2026/12/13/papa-leao-xiv-anuncia-novos-cardeais-de-seu-pontificado.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/papa-leao-14-anuncia-nomeacao-dos-sete-primeiros-cardeais-de-seu-pontificado.shtml
+
+--- Texto da reportagem (Vatican News) ---
+Com alegria anuncio que, no próximo dia 22 de fevereiro, no primeiro dia do Consistório já convocado, procederei à criação de sete novos membros do Colégio Cardinalício.
+
+O Papa Leão XIV anunciou neste domingo, 13 de dezembro, após a oração do Angelus , que criará sete novos cardeais no próximo dia 22 de fevereiro, primeiro dia do Consistório já convocado. A decisão ampliará o Colégio Cardinalício com novos membros chamados a colaborar mais estreitamente com o Pontífice no serviço à Igreja universal.
+
+Ao anunciar os nomes, Leão XIV convidou os fiéis a acompanharem os futuros cardeais com a oração: “Rezemos por estes nossos irmãos, confiando-os à proteção da Virgem Maria, Mãe da Igreja”.
+
+José Manuel Imbamba , arcebispo de Saurimo, em Angola, e presidente da Conferência Episcopal de Angola e São Tomé;
+
+Richard Charles Moth , arcebispo de Westminster, nomeado em dezembro de 2025 e empossado em fevereiro de 2026;
+
+Ronald Hicks , arcebispo de Nova York, também nomeado em dezembro de 2025 e empossado em fevereiro de 2026;
+
+Tesfaye Tadesse Gebresilasie , arcebispo de Adis Abeba, que iniciou seu ministério em setembro de 2026.
+
+Temos, portanto, um nome da Cúria Romana, o de Dom Iannone, e depois pastores de terras visitadas por Leão XIV, como no caso de Saurimo, durante a viagem à áfrica, em abril, ou que serão visitadas proximamente, como Zagreb, durante a viagem à Croácia, em maio. O Pontífice concede a púrpura cardinalícia aos arcebispos de grandes dioceses, como Paris, Westminster e Nova York. Mas não se esquece também de terras distantes, onde os católicos são minoria, como a Etiópia, concedendo a púrpura ao arcebispo de Adis Abeba, sede metropolitana da Igreja Católica etíope, que conta com mais de 11 mil batizados em uma população de 16 milhões de habitantes.
+
+Como anunciado pelo Papa, a criação dos sete novos cardeais acontecerá no início do terceiro Consistório de seu pontificado, que terá duração de quatro dias — dois a mais em relação aos anteriores. Durante esse período, o Colégio Cardinalício poderá reunir-se em torno do Sucessor de Pedro para “escutar-se, rezar, discernir e caminhar juntos”.
+
+Trata-se de um instrumento do qual Leão XIV lançou mão desde o início de seu pontificado, explicando que deseja “contar” com os cardeais para trabalhar e discernir “juntos”, favorecendo uma maior colegialidade e, ao mesmo tempo, o conhecimento mútuo entre os cardeais provenientes das mais diversas regiões do mundo.
+
+Sobre a composição do Sacro Colégio e a possibilidade de criar novos cardeais, o próprio Papa Leão havia se pronunciado durante a coletiva de imprensa no avião, no retorno da América Latina. Na ocasião, ao responder a uma pergunta, afirmou: “Nenhum comentário sobre os futuros cardeais. Ainda há cardeais suficientes, acredito que atualmente o número esteja em torno de 116; chegaremos a esse número no final”.
+
+No Angelus deste domingo, porém, veio a surpresa, celebrada pelos fiéis de todo o mundo e, em particular, pelas comunidades das dioceses às quais pertencem os futuros purpurados.
+
+Em 2027, serão 12 os cardeais que completarão 80 anos e, portanto, passarão à condição de não eleitores. O primeiro será Thomas Christopher Collins, em 16 de janeiro.
+
+No dia 22 de fevereiro, data do Consistório, haverá 122 cardeais eleitores e 124 não eleitores, totalizando 246 cardeais.
+
+Já no dia 25 de fevereiro, o número de eleitores cairá para 121, pois o cardeal Giuseppe Betori completará 80 anos. Depois disso, outros dez cardeais alcançarão essa idade, sendo o último o cardeal Müller, em 31 de dezembro.
+
+De acordo com a distribuição geográfica, a Europa contará com 111 cardeais, dos quais 45 eleitores; as Américas terão 66, sendo 35 eleitores; a ásia contará com 36, dos quais 22 eleitores; a áfrica terá 29, sendo 16 eleitores; e a Oceania contará com quatro cardeais, todos eleitores.
+
+O cardeal mais idoso é o italiano Angelo Acerbi, de 101 anos, enquanto o mais jovem é Mykola Bychok, bispo da Eparquia dos Santos Pedro e Paulo de Melbourne, para os católicos ucranianos na Austrália, com 46 anos.
+
+--- Texto da reportagem (G1) ---
+O papa Leão XIV anunciou neste domingo (13) a nomeação dos primeiros 7 cardeais de seu pontificado. Entre os escolhidos está o arcebispo de Nova York, Ronald Hicks.
+
+Atualmente, o Colégio Cardinalício tem 239 integrantes, sendo 116 eleitores. A maioria desses membros votantes foi nomeada pelo papa Francisco.
+
+Em maio de 2025, 133 eleitores escolheram Leão XIV. Dos novos nomeados, apenas o italiano Filippo Iannone atua na Cúria Romana.
+
+Papa Leão XIV lidera a oração do Angelus de uma janela do Palácio Apostólico, no Vaticano, em 13 de dezembro de 2026 — Foto: Francesco Fotia / REUTERS
+
+O papa Leão XIV anunciou neste domingo (13) a nomeação dos primeiros novos cardeais de seu pontificado. Ao todo, sete religiosos foram escolhidos para integrar o alto escalão da Igreja Católica que, entre suas atribuições, tem a responsabilidade de eleger o próximo papa.
+
+Os cardeais são os funcionários de mais alto escalão na Igreja Católica, depois do papa. Com a morte ou renúncia do pontífice, os menores de 80 anos têm a tarefa de participar de um conclave para eleger seu sucessor.
+
+"Tenho a alegria de anunciar que, no próximo dia 22 de fevereiro, durante o primeiro dia do consistório já convocado, procederei à criação de sete novos membros do Colégio Cardinalício", declarou o pontífice durante a tradicional oração semanal do meio-dia, na Praça de São Pedro, diante de peregrinos.
+
+Ronald Aldon Hicks (59), arcebispo Metropolitano de Nova York (EUA); Filippo Iannone (68), alto funcionário do Vaticano , prefeito do Dicastério (ministério) para os Bispos; Laurent Ulrich (75), arcebispo de Paris; Charles Moth (68), arcebispo de Westminster, na Inglaterra; José Manuel Imbamba (61), arcebispo de Saurimo, em Angola; Drazen Kutlesa (58), arcebispo de Zagreb, na Croácia; Tesfaye Tadesse Gebresilasie (57), arcebispo de Adis Abeba, na Etiópia.
+
+Papa Leão XIV lidera a oração do Angelus de uma janela do Palácio Apostólico, no Vaticano, em 13 de dezembro de 2026 — Foto: Francesco Fotia / REUTERS
+
+O Colégio Cardinalício conta atualmente com 239 integrantes, dos quais 116 têm direito a voto em um eventual conclave por terem menos de 80 anos. A maioria foi nomeada pelo papa Francisco.
+
+Em maio de 2025, 133 cardeais eleitores participaram do conclave que resultou na escolha de Leão XIV.
+
+A nomeação de cardeais é uma atribuição exclusiva do papa, que define os escolhidos conforme seus próprios critérios e as prioridades de seu pontificado.
+
+Enquanto alguns cardeais atuam na Cúria Romana, responsável pela administração central da Igreja Católica, a maior parte permanece à frente de suas dioceses. Entre os futuros cardeais, apenas o italiano Filippo Iannone ocupa um cargo na Cúria.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Funcionários chineses sobem em telhado da fábrica da BYD na Bahia para cobrar salários
+
+Coritiba define troca de fornecedora esportiva para 2027; veja detalhes
+
+Deborah Secco diz que maternidade influenciou decisão de evitar cenas picantes: 'Dói mais'
+
+G20 começa hoje com Brasil podendo liderar resistência à agenda de Trump
+
+Terceirizado da PF ajudou criminosos a comprar fuzis para a milícia no RJ
+
+=== NOTÍCIA 17 · editoria sugerida: Religião ===
+Título: Igreja angolana em júbilo com a nomeação de Dom Imbamba ao Colégio Cardinalício
+Deram: Vatican News (1 veículo)
+Resumo: A Igreja Católica em Angola manifesta satisfação com o anúncio do Papa Leão XIV de incluir o arcebispo de Saurimo, Dom José Manuel Imbamba, entre os sete novos cardeais da Igreja Católica. O prelado, que também preside à Conferência Episcopal de Angola e São Tomé (CEAST, considera que a escolha representa o reconhecimento do crescimento e da maturidade da comunidade cristã angolana. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/igreja/news/2026-12/angola-dom-imbamba-anuncio-cardeal-consistorio-reacao-igreja.html
+
+--- Texto da reportagem (Vatican News) ---
+Dom José Manuel Imbamba garante que vai continuar a exercer o seu ministério pastoral com a mesma dedicação, embora passe a estar também mais disponível para as missões que lhe forem confiadas pelo Santo Padre.
+
+O arcebispo assegura que continuará a residir em Saurimo e a cumprir as suas responsabilidades à frente da CEAST até ao fim do mandato, previsto para setembro de 2027.
+
+Entre as reações ao anúncio, o bispo do Sumbe, Dom Firmino David, manifesta satisfação pela escolha, considerando-a um motivo de alegria para a Igreja em Angola. O prelado espera que o futuro cardeal continue comprometido com a promoção do bem comum no país e na Igreja Universal.
+
+Por sua vez, o bispo auxiliar de Luanda, Dom António Lunguieki Pedro Bengue, destaca a importância pastoral e eclesial da integração de Dom José Manuel Imbamba no Colégio Cardinalício, sublinhando o papel dos cardeais enquanto conselheiros do Papa. O Prelado apela igualmente à oração pelo novo cardeal e pela sua missão.
+
+Na mesma linha, o frei Silva António, da Ordem dos Frades Menores Capuchinhos, considera que a escolha representa um reconhecimento da história da evangelização em Angola, que ultrapassa cinco séculos, bem como da vitalidade da Igreja no país.
+
+Já a irmã Beatriz Teresa, das Irmãs de Santa Doroteia, classifica o anúncio como uma surpresa recebida com alegria e um motivo de festa para a comunidade católica angolana.
+
+Já o filosofo Albino Pakisi, destaca o percurso e a intervenção pública de Dom José Manuel Imbamba, particularmente nas homilias, nas atividades da CEAST, no diálogo com a juventude e nas suas intervenções sobre os desafios da sociedade angolana.
+
+Nascido em 1965, na província do Moxico, Dom José Manuel Imbamba estudou Teologia no Seminário Maior de Luanda e foi ordenado sacerdote a 29 de dezembro de 1991.
+
+Ao longo do seu percurso eclesiástico, exerceu diversas funções pastorais e académicas, tendo sido nomeado bispo do Dundo pelo Papa Bento XVI, a 6 de outubro de 2008.
+
+Em 2011, na sequência da elevação de Saurimo à categoria de arquidiocese, foi nomeado o seu primeiro arcebispo, tendo tomado posse a 31 de julho do mesmo ano.
+
+Com o anúncio do Papa Leão XIV, Dom José Manuel Imbamba passa a integrar o Colégio Cardinalício, reforçando a representação angolana na estrutura de aconselhamento do Santo Padre e torna-se, assim, no terceiro cardeal da história da Igreja angolana, depois de Dom Alexandre Cardeal do Nascimento, de feliz memória, e de Dom Eugénio Cardeal Dal Corso, também de feliz memoria.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- **10:00, Senado:** sessão especial, Celebrar os 80 anos da criação da Diretoria-Geral do Senado Federal.
+- **14:00, Senado:** sessão deliberativa ordinária
+  - PL 1361/2025: Altera a Lei nº 14.260, de 8 de dezembro de 2021, para tornar permanentes os incentivos à indústria da reciclagem e ampliar o limite de dedução do imposto sobre a renda devido por...
+  - PLS 49/2015: Institui a Política Nacional do Livro e regulação de preços.
+  - PL 3630/2025: Altera a Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais), para permitir o tratamento e a divulgação de dados pessoais, inclusive por meio de...
+  - PL 4133/2023: Dispõe sobre a política industrial, tecnológica, de inovação e de comércio exterior brasileira; altera as Leis nºs 15.122, de 11 de abril de 2025, 14.133, de 1º de abril de 2021...
+  - PL 6047/2026: Denomina "Lago Senador Eunício Oliveira" o reservatório do Açude Público Fronteiras, conhecido como Lago de Fronteiras, no Município de Crateús, no Estado do Ceará.
+  - PL 2720/2023: Tipifica crimes de discriminação contra pessoas expostas politicamente, contra pessoas que estejam respondendo a investigação preliminar, a termo circunstanciado, a inquérito ou a...
+  - PL 5017/2019: Altera a Lei nº 10.438, de 26 de abril de 2002, para conceder descontos especiais nas tarifas de energia elétrica utilizada para atividade de irrigação, aquicultura e exploração de...
+  - PL 2926/2023: Dispõe sobre as instituições operadoras de infraestruturas do mercado financeiro no âmbito do Sistema de Pagamentos Brasileiro; altera o Decreto-Lei nº 73, de 21 de novembro de...
+Câmara:
+- **10:00, PLEN:** Sessão Não Deliberativa Solene. Medalha Prefeitos pela Alfabetização das Crianças
+- **14:00, CFT:** Audiência Pública. Impactos do Projeto de Lei Complementar nº 16, de 2025 Convidados: 1) Ministério da Fazenda - MF 2) Secretaria Extraordinária da Reforma Tributária 3) Comitê Na
+- **15:30, CCJC:** Audiência Pública. Instruir o PL 4227/2019, que "confere ao Município de Jaguaratema/CE, o título de Capital Nacional do Espiritismo 1) LUCIANO PINHEIRO KLEIN FILHO | Autor do liv
+- **14:30, CCJC:** Reunião Deliberativa. Discussão e votação de propostas legislativas
+- **14:00, CMO:** Reunião Deliberativa. Discussão e votação de propostas legislativas
+- **18:00, CMO:** Reunião Deliberativa. Discussão e votação de propostas legislativas
