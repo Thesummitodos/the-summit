@@ -1,11 +1,12 @@
 {
-  "_leia": "Ajustes dos vídeos das notícias (bot/video). automatico=false: só monta a prévia (nada vai ao ar). Depois do ok do Henrique na 1ª prévia, automatico=true. youtubePrivacidade: public (enquanto o Google não aprovar a auditoria, o YouTube trava em privado sozinho). horariosReel: Reels nos horários vagos do Instagram (um por notícia, na ordem). O story de cada notícia (o corte em pé) sai junto com o post da notícia. A pronúncia soma a do minuto/config.json.",
-  "automatico": false,
+  "_leia": "Ajustes dos vídeos das notícias (bot/video). automatico=true (ok do Henrique em 14/12): posta sozinho; false = só monta a prévia (nada vai ao ar). youtubePrivacidade: public (enquanto o Google não aprovar a auditoria, o YouTube trava em privado sozinho). horariosReel: Reels nos horários vagos do Instagram (um por notícia, na ordem). stories=false (pedido do Henrique, 14/12): sem story; o corte em pé vai como Short e Reel chamando para o vídeo completo no YouTube. A pronúncia soma a do minuto/config.json. voz: a voz neural do edge-tts (nome: pt-BR-AntonioNeural, pt-BR-FranciscaNeural, pt-BR-ThalitaMultilingualNeural...; ritmo: \"+5%\" fala 5% mais rápido); se ela falhar, entra a Faber do Piper com a velocidade abaixo.",
+  "automatico": true,
+  "voz": { "motor": "edge", "nome": "pt-BR-AntonioNeural", "ritmo": "+5%" },
   "velocidade": 1.15,
   "youtubePrivacidade": "public",
   "shorts": true,
   "reels": true,
-  "stories": true,
+  "stories": false,
   "horariosReel": ["07:30", "10:30", "13:30", "16:30", "19:30"],
   "maxNoticias": 6,
   "pronuncia": {

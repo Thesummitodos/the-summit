@@ -2,14 +2,16 @@
 // Fluxo (workflow videos.yml, depois da edição automática, de segunda a sexta):
 //   preparar  separa cada notícia da edição (edicoes-claude/AAAA-MM-DD.txt) em edicoes-claude/videos/AAAA-MM-DD/
 //             materia-N.txt (N = mesma numeração dos posts avulsos do Instagram: as matérias que não são opinião)
-//   (o Claude escreve noticia-N.json para cada uma, seguindo bot/video/ROTEIRO-VIDEO.md)
-//   conferir  confere os roteiros (formato, travessão, duração do short); erro = o Claude corrige
+//   (dois agentes do Claude, em .claude/agents/: o roteirista pesquisa e escreve roteiro-N.md, com a FALA e a TELA de
+//    cada cena; o animador transforma em noticia-N.json, que o programa desenha na lousa)
+//   conferir-roteiro / conferir [N]  confere o roteiro do roteirista / o do animador (conferir.mjs); erro = o agente corrige
+//   fotos N   diz quais fotos e retratos do noticia-N.json não existem no Commons
 //   montar    monta todos os vídeos (deitado, em pé e miniatura). Se UM falhar, nada é postado.
 //   publicar  YouTube (vídeo + miniatura + Short) e envio dos vídeos à Meta (Reel e story, para publicar depois).
 //             Cada envio tem chave no Gist do robô (videos.json): nunca repete.
 //   fila      põe Reels e stories na fila do Instagram e o link do YouTube no post da notícia (só se o vídeo estiver
 //             público) e manda os links no Telegram.
-// Uso: node bot/video/videos.mjs <passo> AAAA-MM-DD [pasta-de-saída]
+// Uso: node bot/video/videos.mjs <passo> AAAA-MM-DD [N ou pasta-de-saída]
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -20,7 +22,6 @@ const RAIZ = join(AQUI, '..', '..');
 const CFG = JSON.parse(readFileSync(join(AQUI, 'config.json'), 'utf8'));
 const PRON = { ...(JSON.parse(readFileSync(join(RAIZ, 'minuto', 'config.json'), 'utf8')).pronuncia || {}), ...CFG.pronuncia };
 const ehOpiniao = (m) => /coluna|editorial|convidado|briefing/i.test(m.secao || ''); // igual ao bot/montador/posts.mjs
-const TIPOS = ['esquema', 'versus', 'grafico_linha', 'foto', 'frase', 'numero', 'barras', 'pizza', 'antes_depois', 'calendario', 'linha_do_tempo', 'caminho', 'atores', 'lados', 'citacao', 'lista', 'cena', 'desenho'];
 const pastaDia = (dia) => join(RAIZ, 'edicoes-claude', 'videos', dia);
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -43,76 +44,75 @@ async function preparar(dia) {
   console.log(`${ms.length} notícias: ${ms.map((m, i) => `${i + 1}. ${m.titulo}`).join(' | ')}`);
 }
 
-// ------------------------------------------------------------ conferir (o Claude corrige o que aparecer aqui)
-function conferir(dia) {
-  const lista = JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8'));
+// ------------------------------------------------------------ conferir (o agente corrige o que aparecer aqui)
+// conferir-roteiro: o roteiro do agente roteirista (roteiro-N.md); conferir: o do agente animador (noticia-N.json).
+// Sem N: todas as notícias do dia.
+async function conferirDia(dia, n, qual) {
+  const { conferirRoteiro, conferirProducao } = await import(pathToFileURL(join(AQUI, 'conferir.mjs')).href);
+  const lista = JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')).filter((x) => !n || x.n === +n);
   const erros = [];
-  for (const { n } of lista) {
-    const arq = join(pastaDia(dia), `noticia-${n}.json`);
+  for (const { n: k } of lista) {
+    const arq = join(pastaDia(dia), qual === 'roteiro' ? `roteiro-${k}.md` : `noticia-${k}.json`);
+    const nome = arq.split('/').pop();
     if (!existsSync(arq)) {
-      erros.push(`noticia-${n}.json não existe`);
+      erros.push(`${nome} não existe`);
       continue;
     }
-    let r;
-    try {
-      r = JSON.parse(readFileSync(arq, 'utf8'));
-    } catch (e) {
-      erros.push(`noticia-${n}.json não é JSON válido (${e.message})`);
-      continue;
-    }
-    const e = (m) => erros.push(`noticia-${n}.json: ${m}`);
-    const txt = JSON.stringify(r);
-    if (/[—–]/.test(txt)) e('tem travessão (— ou –)');
-    if (!r.youtube?.titulo || r.youtube.titulo.length > 100) e('youtube.titulo vazio ou com mais de 100 caracteres');
-    if (!r.youtube?.descricao) e('falta youtube.descricao');
-    if (!Array.isArray(r.cenas) || r.cenas.length < 40) e('precisa de 45 a 75 cenas (7 a 10 minutos)');
-    (r.cenas || []).forEach((c, i) => {
-      if (!c.fala || c.fala.split(/\s+/).length > 45) e(`cena ${i}: fala vazia ou longa demais (até ~40 palavras)`);
-      if (!TIPOS.includes(c.tela?.tipo)) e(`cena ${i}: tela.tipo "${c.tela?.tipo}" não existe`);
-      const t = c.tela || {};
-      const precisa = { frase: ['texto'], numero: ['valor'], barras: ['itens'], pizza: ['fatias'], antes_depois: ['antes', 'depois'], calendario: ['dia', 'mes'], linha_do_tempo: ['marcos'], caminho: ['passos'], atores: ['atores'], lados: ['esquerda', 'direita'], citacao: ['texto'], lista: ['itens'], desenho: ['svg'], esquema: ['elementos'], versus: ['esquerda', 'direita'], grafico_linha: ['pontos'], foto: ['busca'] }[t.tipo] || [];
-      for (const k of precisa) if (!t[k]) e(`cena ${i} (${t.tipo}): falta "${k}"`);
-    });
-    // duração estimada do short (2,5 palavras por segundo + 1 s por cena)
-    const sc = (r.short?.cenas || []).filter((i) => r.cenas?.[i]);
-    const dur = sc.reduce((s, i) => s + r.cenas[i].fala.split(/\s+/).length / 2.5 + 1, 0);
-    if (!sc.length) e('short.cenas vazio');
-    else if (dur > 52) e(`o short passa de 50 s (estimado ${Math.round(dur)} s): tire cenas de short.cenas`);
-    // início, meio e fim (pedido do Henrique, 14/12)
-    const atos = (r.cenas || []).map((c) => c.ato);
-    const ordem = { inicio: 0, meio: 1, fim: 2 };
-    if (atos.some((a) => !(a in ordem))) e('toda cena precisa de "ato": "inicio", "meio" ou "fim"');
-    else if (atos.some((a, i) => i && ordem[a] < ordem[atos[i - 1]])) e('os atos estão fora de ordem (primeiro todo o início, depois o meio, depois o fim)');
+    let es;
+    if (qual === 'roteiro') es = conferirRoteiro(readFileSync(arq, 'utf8'));
     else {
-      const pal = { inicio: 0, meio: 0, fim: 0 };
-      (r.cenas || []).forEach((c) => (pal[c.ato] += (c.fala || '').split(/\s+/).length));
-      const tot = pal.inicio + pal.meio + pal.fim || 1;
-      if (pal.inicio / tot < 0.25) e(`o início (a origem do assunto) está curto: ${Math.round((pal.inicio / tot) * 100)}% do vídeo (mínimo 25%, ideal 40%)`);
-      if (pal.meio / tot < 0.25) e(`o meio (a notícia de hoje) está curto: ${Math.round((pal.meio / tot) * 100)}% (mínimo 25%)`);
-      if (pal.fim / tot < 0.12) e(`o fim (o que vem e como pesa no bolso) está curto: ${Math.round((pal.fim / tot) * 100)}% (mínimo 12%, ideal 20%)`);
+      try {
+        es = conferirProducao(JSON.parse(readFileSync(arq, 'utf8')));
+      } catch (e) {
+        es = [`não é JSON válido (${e.message})`];
+      }
     }
-    const tipos = (r.cenas || []).map((c) => c.tela?.tipo);
-    const desenho = tipos.filter((x) => ['esquema', 'caminho', 'atores'].includes(x)).length;
-    if (tipos.length && desenho / tipos.length < 0.6) e(`pouco desenho: só ${desenho} de ${tipos.length} cenas são esquema/caminho/atores (mínimo 2 de cada 3). Troque telas de texto por esquemas`);
-    if (tipos.filter((x) => x === 'frase').length > 2) e('mais de 2 telas "frase": mostre com esquema em vez de escrever');
-    (r.cenas || []).forEach((c, i) => c.tela?.tipo === 'esquema' && (c.tela.elementos || []).length < 2 && e(`cena ${i} (esquema): precisa de pelo menos 2 elementos`));
-    const palavras = (r.cenas || []).reduce((s, c) => s + (c.fala || '').split(/\s+/).length, 0);
-    if (palavras < 1050) e(`o vídeo ficou curto demais (${palavras} palavras; precisa de 1.100 a 1.500, de 7 a 10 minutos): pesquise mais contexto na internet e acrescente cenas`);
-    if (palavras > 1600) e(`o vídeo ficou longo demais (${palavras} palavras; máximo ~1.500, 10 minutos)`);
-    if (!Array.isArray(r.fontes) || r.fontes.filter((x) => x.url).length < 3) e('liste pelo menos 3 fontes (com url) em "fontes"');
-    if ((r.cenas || []).filter((c) => c.capitulo).length < (r.cenas || []).length * 0.8) e('preencha "capitulo" em todas as cenas');
+    erros.push(...es.map((x) => `${nome}: ${x}`));
   }
   if (erros.length) {
-    console.log('PROBLEMAS NOS ROTEIROS:\n' + erros.map((x) => '- ' + x).join('\n'));
+    console.log(`PROBLEMAS (${erros.length}):\n` + erros.slice(0, 80).map((x) => '- ' + x).join('\n'));
     process.exitCode = 1;
-  } else console.log(`Roteiros OK (${lista.length}).`);
+  } else console.log(`${qual === 'roteiro' ? 'Roteiros' : 'Roteiros de produção'} OK (${lista.length}).`);
   return erros;
+}
+
+// fotos: busca cada foto e retrato do noticia-N.json no Commons e diz quais não existem (o animador troca a busca)
+async function conferirFotos(dia, n) {
+  const { fotosDoRoteiro, PASTA_FOTOS } = await import(pathToFileURL(join(AQUI, 'video.mjs')).href);
+  const r = JSON.parse(readFileSync(join(pastaDia(dia), `noticia-${n}.json`), 'utf8'));
+  const falta = await fotosDoRoteiro(r, PASTA_FOTOS);
+  const els = (r.cenas || []).flatMap((c, i) => (c.elementos || []).map((e) => ({ ...e, cena: i })));
+  const total = els.filter((e) => e.foto || e.rosto).length;
+  // folha com todas as fotos, para o animador OLHAR (a busca às vezes traz outra coisa com o mesmo nome)
+  const com = els.filter((e) => e.dataUrl);
+  if (com.length) {
+    const { createRequire } = await import('node:module');
+    const { ferramentas } = await import(pathToFileURL(join(AQUI, 'video.mjs')).href);
+    const req = createRequire(join(RAIZ, 'minuto', 'package.json'));
+    const { default: pp } = await import(req.resolve('puppeteer-core'));
+    const html = `<body style="margin:0;padding:8px;display:grid;grid-template-columns:repeat(5,300px);gap:8px;font:15px sans-serif;background:#fff">${com.map((e) => `<div><div style="width:300px;height:180px;background:url(${e.dataUrl}) center/cover"></div><b>${e.id}</b> (cena ${e.cena}): ${esc(e.foto || e.rosto)}</div>`).join('')}</body>`;
+    const nav = await pp.launch({ executablePath: ferramentas().chrome, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+    try {
+      const pg = await nav.newPage();
+      await pg.setViewport({ width: 1560, height: 600 });
+      await pg.setContent(html, { waitUntil: 'load' });
+      const arq = join(PASTA_FOTOS, `folha-${dia}-${n}.jpg`);
+      await pg.screenshot({ path: arq, type: 'jpeg', quality: 75, fullPage: true });
+      console.log(`Folha com as fotos: ${arq}\nABRA a folha (Read) e confira se cada foto mostra o que a cena fala (lugar certo, cidade certa, nada de mapa, banda, interior de prédio ou outro país). Troque a busca das que estiverem erradas e rode de novo.`);
+    } finally {
+      await nav.close();
+    }
+  }
+  if (falta.length) console.log(`Sem foto livre no Wikimedia Commons (${falta.length} de ${total}): ${falta.join(', ')}. Troque a busca (termo mais simples, nome do verbete) ou use um ícone.`);
+  else console.log(`Todas as ${total} fotos e retratos foram encontrados.`);
 }
 
 // ------------------------------------------------------------ montar
 async function montar(dia, saida) {
   const { montarVideos } = await import(pathToFileURL(join(AQUI, 'video.mjs')).href);
-  const lista = JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8'));
+  // SO=2 (ou 1,3): só estas notícias (no GitHub, cada notícia é montada numa máquina, em paralelo)
+  const so = (process.env.SO || '').split(',').filter(Boolean).map(Number);
+  const lista = JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')).filter((x) => !so.length || so.includes(x.n));
   const res = [];
   for (const { n, titulo, etiqueta, secao } of lista) {
     const r = JSON.parse(readFileSync(join(pastaDia(dia), `noticia-${n}.json`), 'utf8').replace(/ *[—–] */g, ', '));
@@ -120,7 +120,9 @@ async function montar(dia, saida) {
     console.log(`Notícia ${n}: ${titulo}`);
     const v = await montarVideos(r, {
       pasta: join(saida, `noticia-${n}`),
-      cfg: { velocidade: CFG.velocidade, pronuncia: PRON },
+      cfg: { velocidade: CFG.velocidade, pronuncia: PRON, voz: CFG.voz },
+      // reserva da miniatura: as buscas de foto que a edição já tem para a matéria
+      buscas: (readFileSync(join(pastaDia(dia), `materia-${n}.txt`), 'utf8').match(/^busca_foto:(.*)$/m)?.[1] || '').split('|').map((x) => x.trim()).filter(Boolean),
       editoria: r.editoria || etiqueta || secao || '',
       manchete: r.short?.manchete || r.manchete || titulo,
     });
@@ -162,6 +164,12 @@ async function gravarEnviados(env) {
   await gist({ files: { 'videos.json': { content: JSON.stringify(env, null, 1) } } });
 }
 
+// montados.json (uma máquina) ou montados-N.json (uma por notícia, juntados no passo de publicar)
+function lerMontados(saida) {
+  if (existsSync(join(saida, 'montados.json'))) return JSON.parse(readFileSync(join(saida, 'montados.json'), 'utf8'));
+  return readdirSync(saida).filter((f) => /^montados-\d+\.json$/.test(f)).flatMap((f) => JSON.parse(readFileSync(join(saida, f), 'utf8'))).sort((a, b) => a.n - b.n);
+}
+
 // ------------------------------------------------------------ publicar
 async function publicar(dia, saida) {
   const yt = await import(pathToFileURL(join(AQUI, 'youtube.mjs')).href);
@@ -169,7 +177,7 @@ async function publicar(dia, saida) {
   const cfgYt = yt.configYoutube();
   const cfgIg = ig.configInstagram();
   if (!cfgYt.pronto) throw new Error('faltam os secrets do YouTube (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN)');
-  const montados = JSON.parse(readFileSync(join(saida, 'montados.json'), 'utf8'));
+  const montados = lerMontados(saida);
   const env = await lerEnviados();
   const erros = [];
   // um envio com chave: já feito = pula; "enviando" de uma rodada que caiu = não repete (pode ter saído)
@@ -194,13 +202,24 @@ async function publicar(dia, saida) {
       return null;
     }
   }
+  // LINKS_YOUTUBE="1=https://youtu.be/x,1s=https://youtube.com/shorts/y": vídeos que já subiram pelo YouTube Studio
+  // (à mão, públicos, enquanto a API trava os envios em privado): conta como enviado e não sobe de novo
+  for (const par of (process.env.LINKS_YOUTUBE || '').split(',').map((x) => x.trim()).filter(Boolean)) {
+    const [, n, s, url] = par.match(/^(\d+)(s?)=(https:\/\/\S+)$/) || [];
+    if (!n) continue;
+    const ch = `${dia}/${n}/${s ? 'short' : 'youtube'}`;
+    if (env[ch]?.status !== 'ok') env[ch] = { status: 'ok', url, publico: true, studio: true, quando: new Date().toISOString() };
+  }
+  if (process.env.LINKS_YOUTUBE) await gravarEnviados(env);
   for (const m of montados) {
     const k = `${dia}/${m.n}`;
     const info = m.youtube;
     const longo = await uma(`${k}/youtube`, async () => {
-      // crédito da foto da miniatura (licença livre pede atribuição) vai no fim da descrição
-      const cred = m.miniatura && existsSync(join(dirname(m.miniatura), 'miniatura-credito.txt')) ? readFileSync(join(dirname(m.miniatura), 'miniatura-credito.txt'), 'utf8').trim() : '';
-      const r = await yt.enviarVideo(cfgYt, m.longo.mp4, { titulo: info.titulo, descricao: info.descricao + (cred ? `\n\n${cred}` : ''), tags: info.tags, privacidade: CFG.youtubePrivacidade });
+      // créditos das fotos do vídeo e da miniatura (licença livre pede atribuição) vão no fim da descrição
+      const arqCred = join(dirname(m.longo.mp4), 'creditos.txt');
+      const cred = existsSync(arqCred) ? readFileSync(arqCred, 'utf8').trim() : '';
+      const descricao = (info.descricao + (cred ? `\n\n${cred}` : '')).slice(0, 4900);
+      const r = await yt.enviarVideo(cfgYt, m.longo.mp4, { titulo: info.titulo, descricao, tags: info.tags, privacidade: CFG.youtubePrivacidade });
       if (m.miniatura) await yt.enviarMiniatura(cfgYt, r.id, m.miniatura).catch((e) => console.log(`  miniatura: ${e.message}`));
       return r;
     });
@@ -214,7 +233,8 @@ async function publicar(dia, saida) {
         }),
       );
     if (cfgIg.pronto && CFG.reels) {
-      const leg = `${info.titulo}\n\n${info.descricao.split('\n')[0]}\n\n${longo?.publico ? `Vídeo completo no YouTube: ${longo.url}\n\n` : ''}Siga o The Summit. Notícia nova todo dia.`;
+      // o Reel chama para o vídeo completo no YouTube (pedido do Henrique, 14/12)
+      const leg = `${info.titulo}\n\n${info.descricao.split('\n')[0]}\n\n▶️ Quer entender a história toda? O vídeo completo está no YouTube, no canal The Summit Brasil${longo?.publico ? `: ${longo.url}` : '.'}\n\nSiga o The Summit. Notícia nova todo dia.\n\n#TheSummit #SeuBolso #SeusDireitos #Notícias`;
       await uma(`${k}/reel`, async () => ({ container: await ig.enviarVideoIg(cfgIg, m.short.mp4, { tipo: 'REELS', legenda: leg }) }));
     }
     if (cfgIg.pronto && CFG.stories) await uma(`${k}/story`, async () => ({ container: await ig.enviarVideoIg(cfgIg, m.short.mp4, { tipo: 'STORIES' }) }));
@@ -228,7 +248,7 @@ async function publicar(dia, saida) {
 const as = (ymd, hm) => new Date(Date.parse(`${ymd}T${hm}:00-03:00`)).toISOString();
 async function fila(dia, saida) {
   const fl = await import(pathToFileURL(join(RAIZ, 'bot', 'robo', 'instagram-fila.mjs')).href);
-  const montados = JSON.parse(readFileSync(join(saida, 'montados.json'), 'utf8'));
+  const montados = lerMontados(saida);
   const env = await lerEnviados();
   const { erros = [] } = existsSync(join(saida, 'publicado.json')) ? JSON.parse(readFileSync(join(saida, 'publicado.json'), 'utf8')) : {};
   const agora = new Date().toISOString();
@@ -238,11 +258,13 @@ async function fila(dia, saida) {
       const k = `${dia}/${m.n}`;
       const nota = f.itens.find((x) => x.chave === `${dia}/noticia-${m.n}`);
       const yt = env[`${k}/youtube`];
+      // o post guarda o link: se o vídeo ficar público depois (o Henrique muda no Studio), o link entra na hora de postar
+      if (nota && yt?.url && !f.postados[nota.chave]) nota.youtube = yt.url;
       // link do YouTube no post da notícia (só se o vídeo estiver público e o post ainda não saiu)
       if (nota && yt?.publico && !f.postados[nota.chave] && !(nota.legenda || '').includes(yt.url)) {
         const p = (nota.legenda || '').split('\n\n');
         const tags = p.length > 1 && /^#/.test(p.at(-1)) ? p.pop() : null;
-        nota.legenda = [...p, `▶️ Vídeo completo no YouTube: ${yt.url}`, ...(tags ? [tags] : [])].join('\n\n');
+        nota.legenda = [...p, `▶️ Fizemos um vídeo explicando essa história do começo ao fim. Assista no YouTube, no canal The Summit Brasil: ${yt.url}`, ...(tags ? [tags] : [])].join('\n\n');
       }
       const reel = env[`${k}/reel`];
       const hr = CFG.horariosReel[i] || CFG.horariosReel.at(-1);
@@ -262,24 +284,33 @@ async function fila(dia, saida) {
     l.push(`${m.n}. ${esc(m.titulo)}\n   YouTube: ${yt?.url || '—'}${sh?.url ? `\n   Short: ${sh.url}` : ''}`);
   }
   if (privado) l.push('\n🔒 O YouTube deixou os vídeos privados: o projeto ainda não passou pela auditoria do Google. O link não vai para o Instagram até eles ficarem públicos.');
-  if (env[`${dia}/1/reel`]) l.push(`\n📲 Reels na fila do Instagram: ${CFG.horariosReel.slice(0, montados.length).join(', ')}. Stories junto com o post de cada notícia.`);
+  if (montados.some((m) => env[`${dia}/${m.n}/reel`])) l.push(`\n📲 Reels na fila do Instagram: ${CFG.horariosReel.slice(0, montados.length).join(', ')}.${CFG.stories ? ' Stories junto com o post de cada notícia.' : ''}`);
   if (erros.length) l.push(`\n⚠️ Problemas:\n${erros.map((e) => '• ' + esc(e.slice(0, 200))).join('\n')}`);
   await fl.aviso(l.join('\n').replace(/—/g, '-'));
 }
 
 // ------------------------------------------------------------ principal
-const [passo, dia, saida = join(RAIZ, 'bot', 'video', 'saida', dia || '')] = process.argv.slice(2);
+const [passo, dia, arg3] = process.argv.slice(2);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(dia || '')) {
-  console.log('Uso: node bot/video/videos.mjs preparar|conferir|montar|publicar|fila AAAA-MM-DD [pasta]');
+  console.log('Uso: node bot/video/videos.mjs preparar|conferir-roteiro|conferir|fotos|montar|publicar|fila AAAA-MM-DD [N ou pasta]');
   process.exit(1);
 }
-mkdirSync(saida, { recursive: true });
+const saida = arg3 && !/^\d+$/.test(arg3) ? arg3 : join(RAIZ, 'bot', 'video', 'saida', dia);
+if (['montar', 'publicar', 'fila'].includes(passo)) mkdirSync(saida, { recursive: true });
 if (passo === 'preparar') await preparar(dia);
-else if (passo === 'conferir') conferir(dia);
+else if (passo === 'conferir-roteiro') await conferirDia(dia, arg3, 'roteiro');
+else if (passo === 'conferir') await conferirDia(dia, arg3, 'producao');
+else if (passo === 'fotos') await conferirFotos(dia, arg3);
 else if (passo === 'montar') await montar(dia, saida);
 else if (passo === 'publicar') {
   const erros = await publicar(dia, saida);
   if (erros.length) process.exitCode = 2; // o passo "fila" roda mesmo assim e conta no Telegram
 } else if (passo === 'fila') await fila(dia, saida);
 else if (passo === 'automatico') console.log(CFG.automatico ? 'sim' : 'nao');
+else if (passo === 'feito') {
+  // todos os vídeos do dia já foram para o YouTube? (a edição roda 2 vezes de madrugada: a 2ª não refaz os vídeos)
+  const lista = existsSync(join(pastaDia(dia), 'lista.json')) ? JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')) : [];
+  const env = await lerEnviados().catch(() => ({}));
+  console.log(lista.length && lista.every((x) => env[`${dia}/${x.n}/youtube`]?.status === 'ok') ? 'sim' : 'nao');
+}
 else throw new Error(`passo desconhecido: ${passo}`);

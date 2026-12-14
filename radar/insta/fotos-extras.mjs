@@ -177,6 +177,14 @@ const TEMAS = [
   [/prefeitura do rio|cavaliere|rio de janeiro|carioca/i, ['Eduardo Cavaliere', 'Palácio da Cidade Rio de Janeiro']],
   [/pol[íi]cia federal|\bpf\b/i, ['Polícia Federal do Brasil']],
   [/temporal|enchente|chuva|inunda/i, ['Brazil flood']],
+  // SAÚDE (14/12: o post da mpox saiu sem foto): doença = a foto do vírus/mosquito, vacina = a vacinação
+  [/\bmpox\b|monkeypox|vari[óo]la dos macacos/i, ['Monkeypox virus', 'Mpox vaccine', 'Vaccination Brazil']],
+  [/dengue|chikungunya|\bzika\b|aedes/i, ['Aedes aegypti', 'Dengue virus']],
+  [/covid|coronav[íi]rus|sars-cov/i, ['SARS-CoV-2', 'Vaccination Brazil']],
+  [/gripe|influenza|h1n1|h5n1/i, ['Influenza virus', 'Vaccination Brazil']],
+  [/sarampo/i, ['Measles virus', 'Vaccination Brazil']],
+  [/vacina|vacina[çc][ãa]o|imuniza/i, ['Vaccination Brazil', 'Vaccine vial']],
+  [/hospital|\bsus\b|sa[úu]de p[úu]blica|minist[ée]rio da sa[úu]de|epidemia|surto|v[íi]rus/i, ['Hospital Brazil', 'Ministério da Saúde Brasília']],
 ];
 // RETRATO DE QUEM NÃO ESTÁ NA NOTÍCIA (13/12: a matéria da escala 5x2 saiu com o retrato do ministro André
 // Mendonça, que nem é citado): foto de pessoa só se o nome dela estiver no título, na linha fina ou no texto.

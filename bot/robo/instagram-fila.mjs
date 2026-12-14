@@ -140,6 +140,21 @@ export async function postarFila({ agora = new Date(), so = null, antecipar = []
       // vídeo: já foi enviado à Meta (contêiner, vale 24 h). Imagem: a Meta baixa do site, então confere que está no ar
       if (video && Date.now() - Date.parse(item.criado || 0) > 23.5 * 3600e3) throw new Error('o vídeo enviado à Meta venceu (mais de 24 h)');
       if (!video) for (const u of [item.imagens[0], item.imagens.at(-1)]) if (!(await ig.aguardarNoAr(u, 6))) throw new Error(`a imagem ainda não está no site (${u})`);
+      // post da notícia com vídeo no YouTube: se o vídeo já está público, o link entra na legenda (pedido do Henrique, 14/12)
+      if (item.tipo === 'noticia' && item.youtube && !(item.legenda || '').includes(item.youtube)) {
+        try {
+          const yt = await import('../video/youtube.mjs');
+          const c = yt.configYoutube();
+          const id = item.youtube.split('/').pop();
+          if (c.pronto && (await yt.estaPublico(c, id))) {
+            const p = (item.legenda || '').split('\n\n');
+            const tags = p.length > 1 && /^#/.test(p.at(-1)) ? p.pop() : null;
+            item.legenda = [...p, `▶️ Fizemos um vídeo explicando essa história do começo ao fim. Assista no YouTube, no canal The Summit Brasil: ${item.youtube}`, ...(tags ? [tags] : [])].join('\n\n');
+          }
+        } catch (e) {
+          console.log(`YouTube: não consegui conferir o vídeo (${e.message}); o post sai sem o link.`);
+        }
+      }
       const marcar = async () => {
         fila.postados[item.chave] = { status: 'publicando', quando: new Date().toISOString() };
         await gravarFila(fila);

@@ -1,69 +1,86 @@
-// VÍDEO DE UMA NOTÍCIA (14/12/2026): monta o vídeo deitado (YouTube) e o corte em pé (Shorts/Reels, até 60 s) a
-// partir do roteiro que o Claude escreveu (bot/video/ROTEIRO-VIDEO.md explica o formato). Sem IA aqui.
-//   1. narra cada cena com a voz Faber (Piper, minuto/voz.py) e descobre o instante de cada palavra;
-//   2. cada elemento da tela entra na palavra em que é falado ("em" no roteiro);
-//   3. página HTML com render(t) (pagina.mjs); o Chrome fotografa só os quadros que mudam; o ffmpeg junta com a
-//      voz e a trilha.
-// Sem Piper (teste visual no PC): ESTIMAR=1 usa tempo estimado e vídeo mudo.
+// VÍDEO DE UMA NOTÍCIA: monta o vídeo deitado (YouTube), o corte em pé (Shorts/Reels, até 60 s) e a miniatura a
+// partir do roteiro de produção (noticia-N.json), que o agente animador escreve a partir do roteiro do agente
+// roteirista (.claude/agents/). Sem IA aqui.
+//   1. baixa as fotos (lugares, prédios) e os retratos (pessoas) de licença livre do Wikimedia Commons;
+//   2. narra cada cena com a voz neural (edge-tts; se falhar, a Faber do Piper) e descobre o instante de cada palavra;
+//   3. cada desenho entra na palavra em que é falado ("em" no roteiro);
+//   4. página da LOUSA (lousa.mjs, 15/12/2026): uma folha só, a câmera passeia pelos quadros; o Chrome fotografa só
+//      os quadros que mudam; o ffmpeg junta com a voz e a trilha.
+// Teste visual sem voz: ESTIMAR=1 (tempo estimado e vídeo mudo).
 
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { homedir, tmpdir } from 'node:os';
 import { prepararFala, wav } from '../../minuto/falar.mjs';
-import { pagina } from './pagina.mjs';
+import { paginaLousa, ONDE, origemQuadro } from './lousa.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..', '..');
 const requerer = createRequire(join(RAIZ, 'minuto', 'package.json')); // puppeteer-core e ffmpeg-static vêm do minuto/
 const FPS = 30;
-const ANTES = 0.15; // o elemento entra um pouco antes da palavra (o olho precisa de tempo)
-const ENTRADA = 0.25; // a voz começa logo depois de a cena entrar
-const RESPIRO = 0.5; // silêncio depois de cada fala (ritmo calmo, como nas referências)
-const MIN_CENA = 3;
+const ANTES = 0.15; // o desenho entra um pouco antes da palavra (o olho precisa de tempo)
+const ENTRADA = 0.3; // a voz começa logo depois de a cena começar
+const ENTRA_NOVO = 0.9; // quadro novo: a câmera chega antes da voz
+const RESPIRO = 0.45; // silêncio depois de cada fala
+const MIN_CENA = 2.6;
 const MAX_SHORT = 58;
 
 export const FECHO = {
-  deitado: { fala: 'Leia a matéria completa no site do The Summit. E se inscreva no canal para não perder a próxima.', tela: { tipo: 'fecho', texto: 'Leia a matéria *completa*', apoio: 'thesummitbrasil.com.br' } },
-  empe: { fala: 'Vídeo completo no canal do The Summit.', tela: { tipo: 'fecho', texto: 'Vídeo completo *no canal*', apoio: 'The Summit no YouTube' } },
+  deitado: { fala: 'Leia a matéria completa no site do The Summit. E se inscreva no canal para não perder a próxima.', texto: 'Leia a matéria *completa*', apoio: 'thesummitbrasil.com.br' },
+  // o corte em pé (Shorts e Reels) termina chamando para o vídeo completo (pedido do Henrique, 14/12)
+  empe: { fala: 'Quer entender a história toda? O vídeo completo está no YouTube, no canal The Summit Brasil.', texto: 'Vídeo completo *no YouTube*', apoio: 'Canal The Summit Brasil' },
 };
 
 const norm = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\*/g, '');
 const palavras = (fala) => [...fala.matchAll(/\S+/g)].map((m) => ({ w: m[0], pos: m.index }));
 
 // ------------------------------------------------------------ narração
-// todas as falas de uma vez (Python + Piper). Devolve para cada uma: pcm, taxa, dur e o instante de cada palavra.
-export function narrar(falas, { python, voz, velocidade = 1.3, pronuncia = {}, pasta }) {
+// todas as falas de uma vez. Devolve para cada uma: pcm, taxa, dur e o instante de cada palavra.
+export function narrar(falas, { fx, cfg = {}, pasta }) {
   const dir = join(pasta, 'falas');
   mkdirSync(dir, { recursive: true });
-  if (process.env.ESTIMAR === '1' || !python || !voz) {
-    // estimativa: ~15 caracteres falados por segundo na velocidade 1,3
-    const cps = 11.5 * velocidade, taxa = 22050;
+  const pronuncia = cfg.pronuncia || {};
+  if (process.env.ESTIMAR === '1') {
+    const cps = 14, taxa = 24000;
     return falas.map((f) => {
       const ws = palavras(f);
       const dur = Math.max(1, prepararFala(f, pronuncia).length / cps);
       return { taxa, dur, pcm: Buffer.alloc(Math.round(dur * taxa) * 2), tempos: ws.map((w) => (w.pos / Math.max(1, f.length)) * dur * 0.97) };
     });
   }
-  const pedido = {
-    voz, velocidade, pasta: dir,
+  const pedido = (extra) => JSON.stringify({
+    ...extra, pasta: dir,
     falas: falas.map((f, i) => ({ id: `f${i}`, texto: prepararFala(f, pronuncia), marcas: palavras(f).map((w) => prepararFala(f.slice(0, w.pos), pronuncia)) })),
+  });
+  const ler = (r, nome) => {
+    if (r.status !== 0) throw new Error(`${nome}: ${String(r.stderr || r.error).slice(-400)}`);
+    return JSON.parse(String(r.stdout)).map((x) => ({ ...x, tempos: x.marcas, pcm: readFileSync(join(dir, `${x.id}.raw`)) }));
   };
-  const r = spawnSync(python, [join(RAIZ, 'minuto', 'voz.py')], { input: JSON.stringify(pedido), maxBuffer: 256e6 });
-  if (r.status !== 0) throw new Error(`voz.py: ${String(r.stderr).slice(-400)}`);
-  return JSON.parse(String(r.stdout)).map((x) => ({ ...x, tempos: x.marcas, pcm: readFileSync(join(dir, `${x.id}.raw`)) }));
+  const v = cfg.voz || {};
+  if (v.motor === 'edge' && fx.edgePython) {
+    try {
+      const r = spawnSync(fx.edgePython, ['-I', join(AQUI, 'voz_edge.py')], { input: pedido({ voz: v.nome || 'pt-BR-AntonioNeural', ritmo: v.ritmo || '+0%', ffmpeg: fx.ffmpeg }), maxBuffer: 256e6, timeout: 15 * 60e3 });
+      const res = ler(r, 'voz_edge.py');
+      console.log(`  voz: ${v.nome}`);
+      return res;
+    } catch (e) {
+      console.log(`  a voz neural falhou (${e.message.slice(0, 200)}); usando a Faber`);
+    }
+  }
+  if (!fx.python || !fx.voz) throw new Error('sem voz: nem edge-tts nem Piper disponíveis');
+  return ler(spawnSync(fx.python, [join(RAIZ, 'minuto', 'voz.py')], { input: pedido({ voz: fx.voz, velocidade: cfg.velocidade ?? 1.15 }), maxBuffer: 256e6 }), 'voz.py');
 }
 
-// ------------------------------------------------------------ quando cada elemento entra
-// "em" = trecho da fala em que o elemento aparece. Achou: instante da palavra. Não achou: espalha pela fala.
+// ------------------------------------------------------------ em que instante da fala está o trecho "em"
 function quando(fala, audio, em, depoisDe = 0) {
   if (!em) return null;
   const f = norm(fala), alvo = norm(em).trim();
   let pos = f.indexOf(alvo, depoisDe);
   if (pos < 0) pos = f.indexOf(alvo);
   if (pos < 0) {
-    // tenta só a primeira palavra "forte" do trecho
     const forte = alvo.split(/\s+/).find((w) => w.length >= 4);
     pos = forte ? f.indexOf(forte, depoisDe) : -1;
     if (pos < 0 && forte) pos = f.indexOf(forte);
@@ -75,146 +92,161 @@ function quando(fala, audio, em, depoisDe = 0) {
   return { t: audio.tempos[k] ?? 0, pos };
 }
 
-// preenche .at (segundos desde o começo da cena) em todos os elementos da tela
-function tempos(tela, fala, audio, durCena) {
-  const t = structuredClone(tela);
-  const voz0 = ENTRADA;
-  const fim = voz0 + audio.dur;
-  const at = (x) => Math.max(0.05, voz0 + x - ANTES);
-  // lista de elementos em ordem: os que têm "em" acham sua palavra; os outros ficam espalhados entre os vizinhos
-  const marcar = (els, ini = 0.1, ateFrac = 0.7) => {
+// ------------------------------------------------------------ linha do tempo da lousa
+// itens: cenas do roteiro com .audio. Devolve elementos (com x, y, t0), setas, marcas, cenas (com câmera) e o áudio.
+export function linhaLousa(itens, { abertura = 0, fecho = null } = {}) {
+  const elementos = [], setas = [], marcas = [], cenas = [], trechos = [];
+  const atual = {}; // id do roteiro -> id único na página (o mais recente com aquele nome)
+  const porId = {};
+  const doQuadro = []; // quadro -> ids
+  const doCapitulo = {}; // capítulo -> quadros
+  let t = abertura, q = -1, n = 0;
+  itens.forEach((c, i) => {
+    const tipo = i === 0 || q < 0 || c.quadro === 'novo' ? 'novo' : c.quadro === 'geral' ? 'geral' : 'mesmo';
+    if (tipo === 'novo') doQuadro[++q] = [];
+    (doCapitulo[c.capitulo || ''] ||= new Set()).add(q);
+    const entrada = tipo === 'novo' ? ENTRA_NOVO : tipo === 'geral' ? 0.8 : ENTRADA;
+    const { audio, fala } = c;
+    const dur = Math.max(MIN_CENA, entrada + audio.dur + RESPIRO);
+    const at = (x) => Math.max(0.05, entrada + x - ANTES);
+    const lim = (x) => Math.min(x, dur - 0.9);
+    // quando cada elemento entra: na palavra "em"; sem "em", espalhado entre os vizinhos
+    const els = (c.elementos || []).filter((e) => e && typeof e === 'object');
     let cursor = 0;
-    const achados = els.map((e) => {
-      const q = quando(fala, audio, e?.em, cursor);
-      if (q) cursor = q.pos + 1;
-      return q ? at(q.t) : null;
+    const ach = els.map((e) => {
+      if (e.rapido != null) return 0.15 + e.rapido * 0.18;
+      const r = quando(fala, audio, e.em, cursor);
+      if (r) cursor = r.pos + 1;
+      return r ? at(r.t) : null;
     });
-    const n = els.length;
-    for (let i = 0; i < n; i++) {
-      if (achados[i] != null) continue;
-      const antes = achados.slice(0, i).reverse().find((x) => x != null);
-      const depoisI = achados.findIndex((x, j) => j > i && x != null);
-      const a = antes ?? ini, b = depoisI >= 0 ? achados[depoisI] : Math.max(a + 0.4, voz0 + audio.dur * ateFrac);
-      const gapIdx = depoisI >= 0 ? depoisI : n;
-      const ultimoAntes = achados.slice(0, i).reduce((acc, x, j) => (x != null ? j : acc), -1);
-      achados[i] = a + ((b - a) * (i - ultimoAntes)) / (gapIdx - ultimoAntes);
+    for (let j = 0; j < ach.length; j++) {
+      if (ach[j] != null) continue;
+      const ka = ach.slice(0, j).reduce((acc, x, m) => (x != null ? m : acc), -1);
+      const a = ka >= 0 ? ach[ka] : entrada - 0.1;
+      const kb = ach.findIndex((x, m) => m > j && x != null);
+      const b = kb >= 0 ? ach[kb] : Math.max(a + 0.5, entrada + audio.dur * 0.7);
+      ach[j] = a + ((b - a) * (j - ka)) / ((kb >= 0 ? kb : ach.length) - ka);
     }
-    els.forEach((e, i) => e && typeof e === 'object' && (e.at = Math.min(achados[i], durCena - 1.4)));
-    return achados;
-  };
-  switch (t.tipo) {
-    case 'frase': {
-      // cada palavra da tela entra quando é falada (ou espalhada até 80% da fala)
-      const ws = t.texto.split(/\s+/).filter(Boolean).map((w) => ({ w, em: w.replace(/[*.,:;!?"“”]/g, '') }));
-      marcar(ws, voz0, 0.8);
-      t.palavras = ws;
-      t.apoioAt = Math.min(fim, durCena - 1, (ws.at(-1)?.at ?? 0.5) + 0.5);
-      break;
+    // quadro novo nunca fica vazio: o 1º desenho chega junto com a câmera
+    if (tipo === 'novo' && ach.length) {
+      const m = Math.min(...ach);
+      if (m > entrada + 0.5) ach[ach.indexOf(m)] = entrada - 0.15;
     }
-    case 'numero': {
-      const m = String(t.valor).match(/^(.*?)(\d[\d.]*(?:,\d+)?)(.*)$/);
-      if (m) {
-        t.prefixo ??= m[1];
-        t.sufixo ??= m[3];
-        t.v = Number(m[2].replace(/\.(?=\d{3}\b)/g, '').replace(',', '.'));
-        t.dec = (m[2].split(',')[1] || '').length;
-      } else t.v = '';
-      marcar([t], voz0, 0.1);
-      break;
-    }
-    case 'calendario':
-    case 'citacao':
-    case 'foto':
-    case 'grafico_linha':
-      marcar([t], voz0, 0.1);
-      break;
-    case 'versus':
-      marcar([t.esquerda, t.direita], voz0, 0.5);
-      break;
-    case 'barras':
-      marcar(t.itens, voz0 + 0.2);
-      break;
-    case 'pizza':
-      marcar(t.fatias, voz0 + 0.2);
-      break;
-    case 'caminho':
-      marcar(t.passos, voz0 + 0.2);
-      break;
-    case 'linha_do_tempo':
-      marcar(t.marcos, voz0 + 0.2);
-      break;
-    case 'lista':
-      marcar(t.itens, voz0 + 0.2);
-      break;
-    case 'antes_depois':
-      marcar([t.antes, t.depois], voz0, 0.55);
-      break;
-    case 'lados': {
-      const els = [t.esquerda, ...(t.esquerda.itens || []), t.direita, ...(t.direita.itens || [])].map((x) => (typeof x === 'string' ? { texto: x } : x));
-      t.esquerda.itens = (t.esquerda.itens || []).map((x) => (typeof x === 'string' ? { texto: x } : x));
-      t.direita.itens = (t.direita.itens || []).map((x) => (typeof x === 'string' ? { texto: x } : x));
-      marcar([t.esquerda, ...t.esquerda.itens, t.direita, ...t.direita.itens], voz0, 0.8);
-      void els;
-      break;
-    }
-    case 'esquema': {
-      const els = t.elementos || [];
-      marcar(els, voz0, 0.6);
-      const porId = Object.fromEntries(els.map((e, i) => [e.id || `e${i}`, e]));
-      for (const e of els) {
-        if (e.vai_para) {
-          const q = quando(fala, audio, e.vai_para.em);
-          e.vai_para.at = Math.min(durCena - 1.6, q ? Math.max(at(q.t), e.at + 0.8) : e.at + 1.2);
-        }
-        if (e.balao) {
-          const q = quando(fala, audio, e.balao.em);
-          e.balao.at = Math.min(durCena - 1, q ? Math.max(at(q.t), e.at + 0.4) : e.at + 0.8);
-        }
+    const [ox, oy] = origemQuadro(q);
+    els.forEach((e0, j) => {
+      const e = { ...e0 };
+      const nome = String(e.id || `c${i}e${j}`);
+      e.id = `${nome.replace(/[^\w-]/g, '_')}_${n++}`;
+      atual[nome] = e.id;
+      porId[e.id] = e;
+      const [px, py] = ONDE[e.onde] || ONDE.centro;
+      e.x = Math.round(ox + px + (+e.dx || 0));
+      e.y = Math.round(oy + py + (+e.dy || 0));
+      e.t0 = t + lim(ach[j]);
+      if (e.balao) {
+        const r = quando(fala, audio, e.balao.em);
+        e.balao = { ...e.balao, t0: t + lim(r ? Math.max(at(r.t), ach[j] + 0.4) : ach[j] + 0.7) };
       }
-      (t.setas || []).forEach((sx) => {
-        const q = quando(fala, audio, sx.em);
-        const base = Math.max(porId[sx.de]?.at ?? 0, porId[sx.para]?.at ?? 0) + 0.4;
-        sx.at = Math.min(durCena - 1.4, q ? Math.max(at(q.t), base) : base + 0.3);
-      });
-      break;
+      if (e.vai_para && ONDE[e.vai_para.onde]) {
+        const r = quando(fala, audio, e.vai_para.em);
+        const [vx, vy] = ONDE[e.vai_para.onde];
+        e.vai = { dx: vx - px, dy: vy - py, t0: t + Math.min(dur - 1.5, r ? Math.max(at(r.t), ach[j] + 0.8) : ach[j] + 1.2) };
+      }
+      elementos.push(e);
+      doQuadro[q].push(e.id);
+    });
+    const idDe = (x) => atual[String(x)];
+    const focoExtra = [];
+    for (const s0 of c.setas || []) {
+      const de = idDe(s0.de), para = idDe(s0.para);
+      if (!de || !para) continue;
+      const r = quando(fala, audio, s0.em);
+      const base = Math.max(porId[de].t0, porId[para].t0) - t + 0.35;
+      setas.push({ de, para, rotulo: s0.rotulo || '', fluxo: s0.fluxo || '', cor: s0.cor || '', curva: s0.curva, t0: t + lim(r ? Math.max(at(r.t), base) : base + 0.2), ate: t + dur });
+      focoExtra.push(de, para);
     }
-    case 'cena':
-      break;
-    case 'atores': {
-      marcar(t.atores, voz0);
-      (t.setas || []).forEach((s) => {
-        const q = quando(fala, audio, s.em);
-        const base = Math.max(t.atores[s.de]?.at ?? 0, t.atores[s.para]?.at ?? 0) + 0.3;
-        s.at = Math.min(durCena - 1.2, q ? Math.max(at(q.t), base) : base + 0.4);
-      });
-      break;
+    for (const m0 of c.marcas || []) {
+      const alvo = idDe(m0.alvo);
+      if (!alvo) continue;
+      const r = quando(fala, audio, m0.em);
+      const base = porId[alvo].t0 - t + 0.4;
+      marcas.push({ tipo: m0.tipo || 'circulo', alvo, cor: m0.cor || 'vermelho', t0: t + lim(r ? Math.max(at(r.t), base) : base + 0.3) });
+      focoExtra.push(alvo);
     }
+    const foco = [...new Set([...(tipo === 'geral' ? [...doCapitulo[c.capitulo || '']].flatMap((k) => doQuadro[k]) : doQuadro[q]), ...focoExtra])];
+    const ws = palavras(fala);
+    // em pé a tela é estreita: a câmera enquadra só o que a cena desenha (e o que as setas dela ligam)
+    const focoCena = [...new Set([...elementos.filter((e) => e.t0 >= t).map((e) => e.id), ...focoExtra])];
+    cenas.push({ ini: t, dur, capitulo: c.capitulo || '', cam: { tipo, foco, focoCena }, legenda: ws.map((w, k) => [w.w.replace(/[<>&*]/g, ''), +(entrada + (audio.tempos[k] ?? 0)).toFixed(3)]) });
+    trechos.push([t + entrada, audio.pcm]);
+    t += dur;
+  });
+  let fim = null;
+  if (fecho) {
+    const dur = Math.max(MIN_CENA, 1.2 + fecho.audio.dur + 0.8);
+    const ws = palavras(fecho.fala);
+    cenas.push({ ini: t, dur, capitulo: '', cam: { tipo: 'geral', tudo: true }, legenda: ws.map((w, k) => [w.w, +(1.2 + (fecho.audio.tempos[k] ?? 0)).toFixed(3)]) });
+    trechos.push([t + 1.2, fecho.audio.pcm]);
+    fim = { t0: t + 1.6, texto: fecho.texto, apoio: fecho.apoio };
+    t += dur;
   }
-  // a tela nunca fica vazia: o primeiro desenho entra logo no começo da cena (os outros seguem a fala)
-  const grupos = [t.elementos, t.itens, t.fatias, t.marcos, t.passos, t.atores, t.esquerda && t.direita ? [t.esquerda, t.direita] : null].filter((g) => Array.isArray(g) && g.length);
-  for (const g of grupos) {
-    const com = g.filter((e) => e && typeof e.at === 'number');
-    if (!com.length) continue;
-    const primeiro = com.reduce((a, b) => (b.at < a.at ? b : a));
-    if (primeiro.at > 0.6) {
-      const desloc = primeiro.at - 0.35;
-      primeiro.at = 0.35;
-      if (primeiro.balao?.at) primeiro.balao.at = Math.max(0.8, primeiro.balao.at - desloc);
+  return { elementos, setas, marcas, cenas, trechos, abertura, fecho: fim, total: t + 0.3, taxa: itens[0]?.audio.taxa || 24000 };
+}
+
+// corte em pé: as cenas escolhidas, cada uma com o que já estava desenhado no quadro dela (entra rapidinho)
+function cenasDoShort(itens, idx) {
+  const quadroDe = [];
+  let q = -1;
+  itens.forEach((c, i) => { if (i === 0 || c.quadro === 'novo') q++; quadroDe[i] = q; });
+  const out = [];
+  let ultimoQ = null;
+  const ja = new Set();
+  for (const i of idx) {
+    const qi = quadroDe[i];
+    const ctx = [];
+    for (let j = 0; j < i; j++) {
+      if (quadroDe[j] !== qi) continue;
+      for (const e of itens[j].elementos || []) if (!ja.has(e)) ctx.push(e);
     }
+    const contexto = ctx.map((e, k) => {
+      const { balao, vai_para, ...resto } = e;
+      return { ...resto, onde: vai_para?.onde || e.onde, em: null, rapido: k };
+    });
+    ctx.forEach((e) => ja.add(e));
+    (itens[i].elementos || []).forEach((e) => ja.add(e));
+    out.push({ ...itens[i], quadro: qi === ultimoQ ? 'mesmo' : 'novo', elementos: [...contexto, ...(itens[i].elementos || [])] });
+    ultimoQ = qi;
   }
-  return t;
+  return out;
+}
+
+function mixarVoz({ total, trechos, taxa }) {
+  const buf = Buffer.alloc(Math.ceil(total * taxa) * 2);
+  for (const [ini, pcm] of trechos) pcm.copy(buf, Math.round(ini * taxa) * 2, 0, Math.max(0, Math.min(pcm.length, buf.length - Math.round(ini * taxa) * 2)));
+  return wav(buf, taxa);
 }
 
 // ------------------------------------------------------------ fotos (só licença livre do Wikimedia Commons)
 const LICENCA_OK = /^(cc0|public domain|pd|cc by(-sa)? [\d.]+)/i;
-const semTags = (x = '') => String(x).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-const UA_FOTO = { 'user-agent': 'TheSummitVideo/1.0 (thesummitbrasil.com.br)' };
-async function api(url, tent = 4) {
+const NAO_FOTO = /\b(map|mapa|logo|flag|bandeira|bras[aã]o|coat of arms|diagram|diagrama|chart|gr[aá]fico|seal|icon|locator|localiza)/i;
+const semTags = (x = '') => String(x).replace(/<[^>]+>/g, '').replace(/\[https?:\/\/\S+\s*([^\]]*)\]?/g, '$1').replace(/https?:\/\/\S+/g, '').replace(/\uFFFD/g, '').replace(/\s+/g, ' ').trim();
+const UA_FOTO = { 'user-agent': 'TheSummitVideo/1.0 (https://thesummitbrasil.com.br; robô dos vídeos da revista)' };
+// a Wikimedia limita quem pede rápido demais: um pedido por vez, com intervalo, e espera longa quando ela reclama
+let ultimoPedido = 0;
+async function devagar(ms) {
+  const falta = ultimoPedido + ms - Date.now();
+  if (falta > 0) await new Promise((ok) => setTimeout(ok, falta));
+  ultimoPedido = Date.now();
+}
+async function api(url, tent = 6) {
   for (let t = 1; ; t++) {
-    const j = await fetch(url, { headers: UA_FOTO, signal: AbortSignal.timeout(30000) }).then((r) => r.json()).catch((e) => ({ error: { code: e.message } }));
+    await devagar(1200);
+    const j = await fetch(url, { headers: UA_FOTO, signal: AbortSignal.timeout(30000) })
+      .then(async (r) => (r.ok ? r.json() : { error: { code: `HTTP ${r.status}` } }))
+      .catch((e) => ({ error: { code: e.message } }));
     if (!j.error) return j;
     if (t >= tent) throw new Error(`Commons: ${j.error.code}`);
-    await new Promise((ok) => setTimeout(ok, 4000 * t)); // "too busy": espera e tenta de novo
+    await new Promise((ok) => setTimeout(ok, 6000 * t)); // "too busy"/limite: espera e tenta de novo
   }
 }
 const urlApi = (base, q) => {
@@ -224,70 +256,92 @@ const urlApi = (base, q) => {
 };
 const licOk = (i) => LICENCA_OK.test(i?.extmetadata?.LicenseShortName?.value || '') && !/\b(nc|nd)\b/i.test(i?.extmetadata?.LicenseShortName?.value || '');
 async function baixar(i) {
+  await devagar(600);
   const r = await fetch(i.thumburl.split('?')[0], { headers: UA_FOTO, signal: AbortSignal.timeout(30000) }).catch(() => null);
   if (!r?.ok || !/image/.test(r.headers.get('content-type') || '')) return null;
   const b = Buffer.from(await r.arrayBuffer());
   const autor = semTags(i.extmetadata?.Artist?.value).slice(0, 60) || 'autor desconhecido';
-  return { dataUrl: `data:${r.headers.get('content-type')};base64,${b.toString('base64')}`, credito: `${autor} / Wikimedia Commons (${i.extmetadata.LicenseShortName.value})` };
+  return { fonte: i.thumburl.split('?')[0], dataUrl: `data:${r.headers.get('content-type')};base64,${b.toString('base64')}`, credito: `${autor} / Wikimedia Commons (${i.extmetadata.LicenseShortName.value})` };
 }
-// retrato de pessoa conhecida: a foto principal do verbete na Wikipédia (pt, depois en), se a licença for livre
-async function retratoWikipedia(nome) {
+// a foto principal do verbete na Wikipédia (pt, depois en), se a licença for livre: retrato de pessoa conhecida ou,
+// na falta de resultado na busca do Commons, a foto de um lugar ("Ipanema", "Supremo Tribunal Federal")
+async function retratoWikipedia(nome, { lugar = false } = {}) {
   for (const wiki of ['pt', 'en']) {
     const j = await api(urlApi(`https://${wiki}.wikipedia.org/w/api.php`, { action: 'query', format: 'json', titles: nome, redirects: '1', prop: 'pageimages', piprop: 'name' }));
     const arq = Object.values(j.query?.pages || {})[0]?.pageimage;
-    if (!arq) continue;
+    if (!arq || (lugar && (NAO_FOTO.test(arq) || /\.svg$/i.test(arq)))) continue;
     const k = await api(urlApi('https://commons.wikimedia.org/w/api.php', { action: 'query', format: 'json', titles: `File:${arq}`, prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: '900', iiextmetadatafilter: 'Artist|LicenseShortName' }));
     const i = Object.values(k.query?.pages || {})[0]?.imageinfo?.[0];
     if (i?.thumburl && licOk(i)) return baixar(i);
   }
   return null;
 }
-export async function buscarFoto(termo, pasta, { retrato = false } = {}) {
+// as fotos ficam guardadas numa pasta só (o teste "fotos" do animador e a montagem usam a mesma)
+export const PASTA_FOTOS = process.env.FOTOS_CACHE || join(tmpdir(), 'the-summit-fotos-video');
+// a mesma foto pode vir em tamanhos diferentes: compara pelo nome do arquivo
+const nomeArquivo = (u = '') => decodeURIComponent(String(u).split('?')[0]).split('/').pop().replace(/^\d+px-/, '');
+const chaveFoto = (f) => (f?.fonte ? nomeArquivo(f.fonte) : String(f?.dataUrl || '').slice(-120));
+// foto de lugar: a foto principal do verbete que a Wikipédia acha para o termo ("Leblon Rio de Janeiro" -> verbete Leblon)
+async function fotoDoVerbete(termo, evitar) {
+  for (const wiki of ['pt', 'en']) {
+    const j = await api(urlApi(`https://${wiki}.wikipedia.org/w/api.php`, { action: 'query', format: 'json', generator: 'search', gsrsearch: termo, gsrlimit: '3', prop: 'pageimages', piprop: 'name' }));
+    // só vale o verbete cujo nome está no termo pedido ("Leblon" para "Leblon Rio de Janeiro"; "Boardwalk" para
+    // "Calçadão de Copacabana" não) e só foto de verdade (JPG: mapas e desenhos costumam ser PNG/SVG)
+    const termoN = ` ${norm(termo).replace(/[^\p{L}\p{N}]+/gu, ' ')} `;
+    const bate = (titulo) => norm(titulo).replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ').filter((w) => w.length > 2).every((w) => termoN.includes(` ${w} `));
+    const arqs = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index).filter((p) => bate(p.title)).map((p) => p.pageimage).filter((a) => a && /\.jpe?g$/i.test(a) && !NAO_FOTO.test(a) && !evitar?.has(nomeArquivo(a)));
+    for (const arq of arqs.slice(0, 2)) {
+      const k = await api(urlApi('https://commons.wikimedia.org/w/api.php', { action: 'query', format: 'json', titles: `File:${arq}`, prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: '1280', iiextmetadatafilter: 'Artist|LicenseShortName' }));
+      const i = Object.values(k.query?.pages || {})[0]?.imageinfo?.[0];
+      if (i?.thumburl && licOk(i) && i.width >= 800 && i.width >= i.height) return baixar(i);
+    }
+  }
+  return null;
+}
+// evitar: fotos já usadas no mesmo vídeo (a busca pega a próxima da lista, para não repetir a mesma imagem)
+export async function buscarFoto(termo, pasta = PASTA_FOTOS, { retrato = false, evitar = null } = {}) {
   mkdirSync(join(pasta, 'fotos'), { recursive: true });
   const cache = join(pasta, 'fotos', (retrato ? 'r-' : '') + termo.replace(/[^\p{L}\p{N}]+/gu, '-').slice(0, 60) + '.json');
-  if (existsSync(cache)) return JSON.parse(readFileSync(cache, 'utf8'));
-  let res = retrato ? await retratoWikipedia(termo) : null;
+  if (existsSync(cache)) {
+    const c = JSON.parse(readFileSync(cache, 'utf8'));
+    if (!c || !evitar?.has(chaveFoto(c))) return c;
+  }
+  let falhou = null;
+  let res = retrato ? await retratoWikipedia(termo) : await fotoDoVerbete(termo, evitar).catch((e) => ((falhou = e), null));
   if (!res) {
-    const j = await api(urlApi('https://commons.wikimedia.org/w/api.php', { action: 'query', format: 'json', generator: 'search', gsrsearch: `filetype:bitmap ${retrato ? `"${termo}"` : termo}`, gsrnamespace: '6', gsrlimit: '12', prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: '1280', iiextmetadatafilter: 'Artist|LicenseShortName' }));
+    if (!res) falhou = null;
+    const j = await api(urlApi('https://commons.wikimedia.org/w/api.php', { action: 'query', format: 'json', generator: 'search', gsrsearch: `filetype:bitmap ${retrato ? `"${termo}"` : termo}`, gsrnamespace: '6', gsrlimit: '15', prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiurlwidth: '1280', iiextmetadatafilter: 'Artist|LicenseShortName' })).catch((e) => ((falhou = e), {}));
     const cands = Object.values(j.query?.pages || {})
       .map((pg) => ({ pg, i: pg.imageinfo?.[0] }))
-      .filter(({ i }) => i && i.thumburl && licOk(i) && i.width >= (retrato ? 500 : 800) && (retrato || i.width >= i.height))
+      .filter(({ i, pg }) => i && i.thumburl && licOk(i) && !NAO_FOTO.test(pg.title) && i.width >= (retrato ? 500 : 800) && (retrato || i.width >= i.height))
       // retrato: o sobrenome tem que estar no nome do arquivo (evita foto de outra pessoa)
       .filter(({ pg }) => !retrato || norm(pg.title).includes(norm(termo.trim().split(/\s+/).pop())))
       .sort((a, b) => a.pg.index - b.pg.index);
-    for (const { i } of cands) if ((res = await baixar(i))) break;
+    for (const { i } of cands) {
+      if (evitar?.has(nomeArquivo(i.thumburl))) continue;
+      if ((res = await baixar(i))) break;
+    }
   }
+  if (res && evitar?.has(chaveFoto(res))) res = null;
+  if (!res && falhou) throw falhou; // o Commons não respondeu: não guarda "sem foto"
+  if (evitar && existsSync(cache)) return res || null; // a 1ª escolha continua guardada para outros vídeos
   writeFileSync(cache, JSON.stringify(res || null)); // só chega aqui se a busca respondeu (erro do Commons não fica guardado)
   return res || null;
 }
-
-// ------------------------------------------------------------ linha do tempo
-// itens: [{ fala, rodape, tela, audio }]; abertura: segundos sem voz no começo (só a marca)
-function linha(itens, { abertura = 0, editoria = '' } = {}) {
-  const cenas = [];
-  let t = 0;
-  const trechos = []; // [inicio_em_segundos, pcm]
-  if (abertura) {
-    cenas.push({ ini: 0, dur: abertura, tela: { tipo: 'abertura', editoria }, legenda: [] });
-    t = abertura;
-  }
-  for (const it of itens) {
-    const dur = Math.max(MIN_CENA, ENTRADA + it.audio.dur + RESPIRO);
-    const ws = palavras(it.fala);
-    cenas.push({
-      ini: t, dur, rodape: it.rodape || '', capitulo: it.capitulo || '', tela: tempos(it.tela, it.fala, it.audio, dur),
-      legenda: ws.map((w, k) => [w.w.replace(/[<>&]/g, ''), +(ENTRADA + (it.audio.tempos[k] ?? 0)).toFixed(3)]),
-    });
-    trechos.push([t + ENTRADA, it.audio.pcm]);
-    t += dur;
-  }
-  return { cenas, total: t + 0.3, trechos, taxa: itens[0]?.audio.taxa || 22050 };
-}
-
-function mixarVoz({ total, trechos, taxa }) {
-  const buf = Buffer.alloc(Math.ceil(total * taxa) * 2);
-  for (const [ini, pcm] of trechos) pcm.copy(buf, Math.round(ini * taxa) * 2, 0, Math.min(pcm.length, buf.length - Math.round(ini * taxa) * 2));
-  return wav(buf, taxa);
+// fotos e retratos de todos os elementos (sem foto livre: a foto vira o ícone de reserva; o retrato, o personagem)
+export async function fotosDoRoteiro(roteiro, pasta) {
+  const falta = [];
+  const usadas = new Set(); // a mesma foto não aparece duas vezes no vídeo (o mesmo retrato pode)
+  for (const c of roteiro.cenas || [])
+    for (const e of c.elementos || []) {
+      if (!e.foto && !e.rosto) continue;
+      let erro = '';
+      const f = await buscarFoto(String(e.foto || e.rosto), pasta, { retrato: !!e.rosto, evitar: e.foto ? usadas : null }).catch((x) => ((erro = x.message), null));
+      if (f && e.foto) usadas.add(chaveFoto(f));
+      if (f) Object.assign(e, { dataUrl: f.dataUrl, credito: semTags(f.credito) });
+      else falta.push(`${e.foto ? `foto "${e.foto}"` : `retrato "${e.rosto}"`}${erro ? ` (o Commons não respondeu: ${erro})` : ''}`);
+    }
+  return falta;
 }
 
 // ------------------------------------------------------------ ferramentas (GitHub ou PC)
@@ -298,7 +352,8 @@ export function ferramentas() {
   if (!ffmpeg) try { ffmpeg = requerer('ffmpeg-static'); } catch {}
   const python = process.env.PIPER_PYTHON || ['python3', 'python'].find((p) => spawnSync(p, ['-c', 'import piper']).status === 0) || null;
   const voz = process.env.PIPER_VOZ && existsSync(process.env.PIPER_VOZ) ? process.env.PIPER_VOZ : null;
-  return { chrome, ffmpeg, python, voz };
+  const edgePython = [process.env.EDGE_PYTHON, join(homedir(), '.local/opt/edge-tts/bin/python'), 'python3'].filter(Boolean).find((p) => spawnSync(p, ['-c', 'import edge_tts']).status === 0) || null;
+  return { chrome, ffmpeg, python, voz, edgePython };
 }
 
 // ------------------------------------------------------------ gravar
@@ -315,16 +370,17 @@ async function gravar(html, { W, H, total, wavVoz, trilha, mp4, chrome, ffmpeg, 
   pg.on('pageerror', (e) => errosPg.push(e.message));
   await pg.setViewport({ width: W, height: H });
   await pg.goto('file://' + arqHtml, { waitUntil: 'networkidle0', timeout: 120000 });
-  await pg.evaluate(() => document.fonts.ready);
-  if (!(await pg.evaluate(() => typeof window.render === 'function'))) {
+  await pg.waitForFunction(() => typeof window.render === 'function' || window.ERRO_LOUSA, { timeout: 60000 }).catch(() => {});
+  const erro = await pg.evaluate(() => (typeof window.render === 'function' ? '' : window.ERRO_LOUSA || 'render não existe'));
+  if (erro) {
     await nav.close();
-    throw new Error(`a página do vídeo tem erro: ${errosPg.join(' | ').slice(0, 300) || 'render não existe'}`);
+    throw new Error(`a página do vídeo tem erro: ${(errosPg.join(' | ') + ' ' + erro).slice(0, 400)}`);
   }
   const nvenc = /nvenc/.test(ffmpeg);
   const temTrilha = trilha && existsSync(trilha);
   const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', arqVoz,
     ...(temTrilha ? ['-stream_loop', '-1', '-i', trilha] : []),
-    '-filter_complex', `[1:a]volume=1.5,apad[voz]` + (temTrilha ? `;[2:a]volume=0.07,afade=t=in:st=0:d=1,afade=t=out:st=${(total - 2).toFixed(2)}:d=2[mus];[voz][mus]amix=inputs=2:duration=first:normalize=0[a]` : ';[voz]anull[a]'),
+    '-filter_complex', `[1:a]volume=1.4,apad[voz]` + (temTrilha ? `;[2:a]volume=0.07,afade=t=in:st=0:d=1,afade=t=out:st=${(total - 2).toFixed(2)}:d=2[mus];[voz][mus]amix=inputs=2:duration=first:normalize=0[a]` : ';[voz]anull[a]'),
     '-map', '0:v', '-map', '[a]', '-t', total.toFixed(2),
     ...(nvenc ? ['-c:v', 'h264_nvenc', '-preset', 'p5', '-cq', '23'] : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-threads', '2']),
     '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', mp4];
@@ -336,7 +392,7 @@ async function gravar(html, { W, H, total, wavVoz, trilha, mp4, chrome, ffmpeg, 
   let ultimo = null, animAntes = true, fotos = 0;
   for (let i = 0; i < quadros; i++) {
     const anim = await pg.evaluate((x) => window.render(x), i / FPS);
-    // parado e já fotografado parado: repete o último quadro (economiza ~80% do tempo)
+    // parado e já fotografado parado: repete o último quadro (economiza muito tempo)
     if (anim || animAntes || !ultimo) {
       ultimo = await pg.screenshot({ type: 'jpeg', quality: 90 });
       fotos++;
@@ -351,36 +407,45 @@ async function gravar(html, { W, H, total, wavVoz, trilha, mp4, chrome, ffmpeg, 
   } finally {
     await nav.close();
   }
+  if (errosPg.length) console.log(`  avisos da página: ${errosPg.join(' | ').slice(0, 300)}`);
   return { quadros, fotos };
 }
 
-// MINIATURA DO YOUTUBE (1280x720), chamativa (pedido do Henrique, 14/12): fundo escuro, frase grande e ambígua com uma
-// palavra em destaque vermelho e, quando o vídeo cita uma figura conhecida, a foto dela (licença livre do Commons,
-// sempre com "Imagem:"). Sem foto: o desenho principal do vídeo, grande.
-export async function miniatura(roteiro, { pasta, chrome, editoria }) {
+// MINIATURA DO YOUTUBE (1280x720), chamativa: fundo escuro, frase grande e ambígua com uma palavra em tarja vermelha
+// e SEMPRE uma foto de verdade (pedido do Henrique, 15/12: "nunca figura animada"). Ordem: a pessoa citada, a foto
+// pedida no roteiro, as buscas de foto da matéria, a primeira foto do vídeo. Só sem nenhuma foto vai o desenho.
+export async function miniatura(roteiro, { pasta, chrome, editoria, buscas = [] }) {
   const m = roteiro.miniatura || { texto: roteiro.youtube?.titulo || '' };
   const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  let foto = null;
+  let foto = null, retrato = false;
   for (const nome of [m.pessoa, ...(m.pessoas || [])].filter(Boolean)) {
-    foto = await buscarFoto(nome, pasta, { retrato: true }).catch(() => null);
-    if (foto) break;
+    foto = await buscarFoto(nome, PASTA_FOTOS, { retrato: true }).catch(() => null);
+    if (foto) { retrato = true; foto.credito = semTags(foto.credito); break; }
   }
-  if (!foto && m.busca) foto = await buscarFoto(m.busca, pasta).catch(() => null);
+  for (const b of [m.foto, ...buscas].filter(Boolean)) {
+    if (foto) break;
+    foto = await buscarFoto(b, PASTA_FOTOS).catch(() => null);
+  }
+  if (!foto) {
+    const e = (roteiro.cenas || []).flatMap((c) => c.elementos || []).find((x) => x.dataUrl);
+    if (e) { foto = { dataUrl: e.dataUrl, credito: e.credito }; retrato = !!e.rosto; }
+  }
+  if (foto) foto = { ...foto, credito: semTags(foto.credito) };
   const { icone } = await import('./icones.mjs');
   const txt = String(m.texto || '');
   const tam = txt.length > 34 ? 86 : txt.length > 22 ? 104 : 124;
+  const larguraFoto = retrato ? 620 : 760;
   const html = `<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@700&family=PT+Serif:wght@700&display=block" rel="stylesheet"><style>
 *{margin:0;box-sizing:border-box}body{width:1280px;height:720px;background:#191612;font-family:'PT Sans Narrow';position:relative;overflow:hidden;color:#F2EEE7}
-.foto{position:absolute;right:0;top:0;width:620px;height:720px;background-size:cover;background-position:center 20%;filter:contrast(1.08) saturate(1.05)}
-.sombra{position:absolute;right:0;top:0;width:620px;height:720px;background:linear-gradient(90deg,#191612 0%,rgba(25,22,18,.7) 14%,rgba(25,22,18,0) 38%)}
+.foto{position:absolute;right:0;top:0;width:${larguraFoto}px;height:720px;background-size:cover;background-position:center ${retrato ? '20%' : '50%'};filter:contrast(1.1) saturate(1.12)}
+.sombra{position:absolute;right:0;top:0;width:${larguraFoto}px;height:720px;background:linear-gradient(90deg,#191612 0%,rgba(25,22,18,.75) 16%,rgba(25,22,18,0) 42%)}
 .disco{position:absolute;right:50px;top:150px;width:420px;height:420px;border-radius:50%;background:#F2EEE7;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.disco .ico{filter:drop-shadow(0 10px 12px rgba(25,22,18,.25))}
 .bar{position:absolute;left:0;right:0;top:0;height:16px;background:#B3321F}
-.txt{position:absolute;left:64px;top:0;bottom:0;width:${foto ? 720 : 640}px;display:flex;flex-direction:column;justify-content:center}
+.txt{position:absolute;left:64px;top:0;bottom:0;width:${foto ? 700 : 640}px;display:flex;flex-direction:column;justify-content:center}
 .ed{display:inline-block;align-self:flex-start;background:#E2A23B;color:#191612;font-size:32px;letter-spacing:3px;padding:6px 18px;text-transform:uppercase;margin-bottom:22px}
-h1{font-size:${foto ? tam : Math.round(tam * 0.86)}px;line-height:.98;text-transform:uppercase;text-shadow:0 6px 18px rgba(0,0,0,.5)}
+h1{font-size:${foto ? tam : Math.round(tam * 0.86)}px;line-height:.98;text-transform:uppercase;text-shadow:0 6px 18px rgba(0,0,0,.6)}
 h1 em{font-style:normal;background:#B3321F;color:#F2EEE7;padding:0 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-p{font:700 40px/1.2 'PT Serif',serif;color:#D6CDBF;margin-top:24px}
+p{font:700 40px/1.2 'PT Serif',serif;color:#D6CDBF;margin-top:24px;text-shadow:0 4px 12px rgba(0,0,0,.6)}
 .lg{position:absolute;left:64px;bottom:34px;font:700 34px 'PT Serif',serif;letter-spacing:6px;color:#F2EEE7}
 .cred{position:absolute;right:14px;bottom:10px;font-size:15px;color:#F2EEE7;opacity:.85;text-shadow:0 1px 4px #000;max-width:600px;text-align:right}
 </style></head><body>
@@ -395,29 +460,24 @@ ${foto ? `<div class="foto" style="background-image:url(${foto.dataUrl})"></div>
     await pg.evaluate(() => document.fonts.ready);
     const arq = join(pasta, 'miniatura.jpg');
     writeFileSync(arq, await pg.screenshot({ type: 'jpeg', quality: 92 }));
-    if (foto) writeFileSync(join(pasta, 'miniatura-credito.txt'), `Imagem da miniatura: ${foto.credito}`);
-    return arq;
+    return { arq, credito: foto?.credito || '' };
   } finally {
     await nav.close();
   }
 }
 
 // ------------------------------------------------------------ principal
-// roteiro: o JSON do Claude. Gera pasta/longo.mp4, pasta/short.mp4 e pasta/miniatura.jpg
-export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', manchete = '', so = null }) {
+// roteiro: o noticia-N.json. Gera pasta/longo.mp4, pasta/short.mp4, pasta/miniatura.jpg e pasta/creditos.txt
+export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', manchete = '', so = null, buscas = [] }) {
   mkdirSync(pasta, { recursive: true });
   const fx = ferramentas();
   if (!fx.chrome || !fx.ffmpeg) throw new Error(`faltam ferramentas: ${[!fx.chrome && 'Chrome', !fx.ffmpeg && 'ffmpeg'].filter(Boolean).join(', ')}`);
-  const cenas = roteiro.cenas.filter((c) => c.fala && c.tela);
-  // fotos de polaroide: baixa antes (sem foto livre, a cena vira uma frase com a legenda)
-  for (const c of cenas)
-    if (c.tela.tipo === 'foto') {
-      const f = c.tela.busca ? await buscarFoto(c.tela.busca, pasta).catch(() => null) : null;
-      if (f) Object.assign(c.tela, f);
-      else c.tela = { tipo: 'frase', texto: c.tela.legenda || c.rodape || '' };
-    }
+  roteiro = structuredClone(roteiro);
+  const cenas = roteiro.cenas.filter((c) => c.fala);
+  const falta = await fotosDoRoteiro({ cenas }, PASTA_FOTOS);
+  if (falta.length) console.log(`  sem foto livre (vira desenho): ${falta.join(', ')}`);
   const falas = [...cenas.map((c) => c.fala), FECHO.deitado.fala, FECHO.empe.fala];
-  const audios = narrar(falas, { python: fx.python, voz: fx.voz, velocidade: cfg.velocidade ?? 1.3, pronuncia: cfg.pronuncia, pasta });
+  const audios = narrar(falas, { fx, cfg, pasta });
   const itens = cenas.map((c, i) => ({ ...c, audio: audios[i] }));
   const fechoD = { ...FECHO.deitado, audio: audios[cenas.length] };
   const fechoE = { ...FECHO.empe, audio: audios[cenas.length + 1] };
@@ -425,8 +485,8 @@ export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', ma
   const res = {};
 
   if (!so || so === 'longo') {
-    const L = linha([...itens, fechoD], { abertura: 1.8, editoria });
-    const html = pagina(L.cenas, { formato: 'deitado', editoria });
+    const L = linhaLousa(itens, { abertura: 1.8, fecho: fechoD });
+    const html = paginaLousa(L, { formato: 'deitado', editoria });
     const mp4 = join(pasta, 'longo.mp4');
     const g = await gravar(html, { W: 1920, H: 1080, total: L.total, wavVoz: mixarVoz(L), trilha, mp4, ...fx, pasta });
     res.longo = { mp4, dur: L.total, ...g };
@@ -434,35 +494,45 @@ export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', ma
   }
 
   if (!so || so === 'short') {
-    // corte em pé: as cenas que o roteiro escolheu, até ~58 s com o fecho
     let idx = (roteiro.short?.cenas || []).filter((i) => itens[i]);
     if (!idx.length) idx = itens.map((_, i) => i);
     const sel = [];
-    let soma = Math.max(MIN_CENA, ENTRADA + fechoE.audio.dur + RESPIRO);
+    let soma = Math.max(MIN_CENA, 1.2 + fechoE.audio.dur + 0.8);
     for (const i of idx) {
-      const d = Math.max(MIN_CENA, ENTRADA + itens[i].audio.dur + RESPIRO);
+      const d = Math.max(MIN_CENA, ENTRA_NOVO + itens[i].audio.dur + RESPIRO);
       if (soma + d > MAX_SHORT) break;
-      sel.push(itens[i]);
+      sel.push(i);
       soma += d;
     }
     if (!sel.length) throw new Error('o corte em pé não coube em 60 s (a 1ª cena do short é longa demais)');
-    const L = linha([...sel, fechoE]);
-    const html = pagina(L.cenas, { formato: 'empe', editoria, manchete: roteiro.short?.manchete || manchete });
+    const L = linhaLousa(cenasDoShort(itens, sel), { fecho: fechoE });
+    const html = paginaLousa(L, { formato: 'empe', editoria, manchete: roteiro.short?.manchete || manchete });
     const mp4 = join(pasta, 'short.mp4');
     const g = await gravar(html, { W: 1080, H: 1920, total: L.total, wavVoz: mixarVoz(L), trilha, mp4, ...fx, pasta });
     res.short = { mp4, dur: L.total, ...g };
     console.log(`  short: ${L.total.toFixed(1)} s, ${g.fotos}/${g.quadros} quadros fotografados`);
   }
 
-  if (!so || so === 'miniatura') res.miniatura = await miniatura(roteiro, { pasta, chrome: fx.chrome, editoria }).catch((e) => (console.log('  miniatura falhou:', e.message), null));
+  let credMini = '';
+  if (!so || so === 'miniatura') {
+    const mi = await miniatura({ ...roteiro, cenas }, { pasta, chrome: fx.chrome, editoria, buscas }).catch((e) => (console.log('  miniatura falhou:', e.message), null));
+    res.miniatura = mi?.arq || null;
+    credMini = mi?.credito || '';
+  }
+  // créditos de todas as fotos (vão na descrição do YouTube)
+  const creds = [...new Set(cenas.flatMap((c) => c.elementos || []).filter((e) => e.credito).map((e) => e.credito))];
+  const linhas = [credMini && `Imagem da miniatura: ${credMini}`, creds.length && `Imagens do vídeo: ${creds.join('; ')}`].filter(Boolean);
+  writeFileSync(join(pasta, 'creditos.txt'), linhas.join('\n'));
   writeFileSync(join(pasta, 'falado.txt'), falas.join('\n'));
   return res;
 }
 
-// teste: node bot/video/video.mjs roteiro.json pasta [longo|short|miniatura]
+// teste: node bot/video/video.mjs noticia-N.json pasta [longo|short|miniatura]
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [arq, pasta, so] = process.argv.slice(2);
   const r = JSON.parse(readFileSync(arq, 'utf8'));
-  const res = await montarVideos(r, { pasta, editoria: r.editoria || '', manchete: r.manchete || '', so });
+  const cfgArq = JSON.parse(readFileSync(join(AQUI, 'config.json'), 'utf8'));
+  const pron = { ...(JSON.parse(readFileSync(join(RAIZ, 'minuto', 'config.json'), 'utf8')).pronuncia || {}), ...cfgArq.pronuncia };
+  const res = await montarVideos(r, { pasta, cfg: { ...cfgArq, pronuncia: pron }, editoria: r.editoria || '', manchete: r.manchete || '', so });
   console.log(JSON.stringify(res, null, 1));
 }

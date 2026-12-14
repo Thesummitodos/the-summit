@@ -1352,6 +1352,10 @@ function ajustar(estado, medida, ed) {
 
 // termos de busca de foto para matéria que não trouxe busca_foto: pelo assunto e pela seção
 const TEMAS = [
+  [/\bmpox\b|monkeypox|vari[óo]la dos macacos/i, 'Monkeypox virus'],
+  [/dengue|chikungunya|\bzika\b/i, 'Aedes aegypti'],
+  [/vacina|imuniza/i, 'Vaccination Brazil'],
+  [/hospital|\bsus\b|sa[úu]de|epidemia|surto|v[íi]rus/i, 'Hospital Brazil'],
   [/\brio de janeiro\b|\bno rio\b|\bo rio\b|carioca|\bmaré\b|baixada/i, 'Rio de Janeiro cityscape'],
   [/escola|educa[çc]|aluno/i, 'Escola pública Brasil sala de aula'],
   [/automa|tecnolog|intelig[eê]ncia artificial|\bIA\b|algoritmo|digital/i, 'Data center servers'],
@@ -1466,6 +1470,25 @@ if (FOTOS_EXTRAS) {
     if (FOTOS[m.titulo] || !EXTRAS[i]?.length) return;
     PRINCIPAL.set(m, EXTRAS[i].shift());
   });
+  // TODA NOTÍCIA COM FOTO (pedido do Henrique, 14/12: o post da mpox saiu só com texto). Notícia que ficou sem
+  // foto tenta de novo pelo tema (vírus, vacina, STF, Banco Central...) e, no fim, pela seção
+  const opiniao = (m) => /coluna|editorial|convidado|briefing/i.test(m.secao || '');
+  const semFoto = ed.materias.map((m, i) => i).filter((i) => !opiniao(ed.materias[i]) && !resumida(ed.materias[i]) && !arquivoFoto(ed.materias[i]));
+  if (semFoto.length) {
+    const copias = semFoto.map((i) => {
+      // termos do tema + o da seção; postos também na "foto pedida" para não serem descartados por não estarem no texto
+      const t = termosDoAssunto(ed.materias[i]);
+      return { ...ed.materias[i], busca_foto: t.join(' | '), foto: t.join(' ') };
+    });
+    const achadas = await buscarFotosExtras(copias, pastaFotos, { usadas, porMateria: 1 }).catch((e) => (console.log(`Aviso: busca de reserva falhou (${e.message})`), {}));
+    semFoto.forEach((i, k) => {
+      const f = achadas[k]?.[0];
+      if (f) {
+        PRINCIPAL.set(ed.materias[i], f);
+        console.log(`Foto de reserva para "${ed.materias[i].titulo.slice(0, 60)}": ${f.termo}`);
+      } else console.log(`Aviso: "${ed.materias[i].titulo.slice(0, 60)}" ficou sem foto mesmo na reserva.`);
+    });
+  }
   if (process.env.DEBUG_FOTOS) console.log("antes do filtro:", Object.values(EXTRAS).map((l) => l.length).join(","));
   // sem foto repetida (pedido do Henrique: 3 fotos do Planalto não, basta uma): fica no máximo uma
   // candidata por assunto, e nenhuma parecida com a foto principal de qualquer matéria nem com as já escolhidas

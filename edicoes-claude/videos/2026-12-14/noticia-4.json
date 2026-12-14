@@ -1,82 +1,1834 @@
 {
+ "formato": "lousa",
  "noticia": 4,
  "titulo": "Operação Verão no Rio divide trabalhadores da areia e turistas",
- "editoria": "Rio de Janeiro · Seus direitos · Segurança",
- "manchete": "Revista na praia do Rio: quem aprova, quem critica",
- "fontes": [
-  {"veiculo": "The Summit", "titulo": "Operação Verão no Rio divide trabalhadores da areia e turistas", "url": "https://thesummitbrasil.com.br"},
-  {"veiculo": "Agência Brasil", "titulo": "Operação Verão no Rio: críticas de trabalhadores, elogios de turistas (13/12/2026)", "url": "https://agenciabrasil.ebc.com.br"},
-  {"veiculo": "Agência Brasil", "titulo": "Rio terá política de ordenamento urbano nas praias da zona sul", "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-07/rio-tera-politica-de-ordenamento-urbano-nas-praias-da-zona-sul"},
-  {"veiculo": "Agência Brasil", "titulo": "Dia nublado e menor frequência nas praias não reduzem esquema da Operação Verão (2015)", "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2015-09/dia-nublado-e-menor-frequencia-praias-nao-reduzem-esquema-da-operacao-verao"},
-  {"veiculo": "InfoMoney", "titulo": "Rio terá 60 dias de revistas e patrulhamento reforçado nas praias", "url": "https://www.infomoney.com.br/brasil/rio-tera-60-dias-de-revistas-e-patrulhamento-reforcado-nas-praias/"},
-  {"veiculo": "Correio da Manhã", "titulo": "Rio terá controle de acesso às praias e reforço na segurança no verão", "url": "https://www.correiodamanha.com.br/rio-de-janeiro/2026/12/342840-rio-tera-controle-de-acesso-as-praias-e-reforco-na-seguranca-no-verao.html"},
-  {"veiculo": "Diário do Rio", "titulo": "Praias do Rio terão controle de acesso com revistas e gradis durante o verão", "url": "https://diariodorio.com/ordem-publica/2026/12/11/praias-do-rio-terao-controle-de-acesso-com-revistas-e-gradis-durante-o-verao.html"},
-  {"veiculo": "Diário do Centro do Mundo", "titulo": "Artigo sobre os arrastões nas praias do Rio (2015)", "url": "https://www.diariodocentrodomundo.com.br/?p=113395"}
- ],
+ "editoria": "Rio de Janeiro · Segurança",
+ "manchete": "Revista na praia: proteção ou constrangimento?",
  "youtube": {
   "titulo": "Revista na praia do Rio: proteção para o turista ou abordagem injusta?",
-  "descricao": "Desde domingo (13), quem vai às praias das zonas sul e sudoeste do Rio pode ser parado e revistado nos acessos. É a Operação Tolerância Zero Contra o Crime no Verão nas Praias, da prefeitura.\n\nTuristas elogiam a sensação de segurança. Trabalhadores da orla falam em abordagem discriminatória. A prefeitura diz que 11% das 2.635 ocorrências dos bairros da operação foram nas praias, número que também é questionado.\n\nNeste vídeo: de onde vem a Operação Verão (dos arrastões de 1992 ao esquema de 2015), o programa de julho contra o comércio ilegal na orla, como funciona a revista, o que dizem os dois lados e o que você deve levar, deixar em casa e fazer se achar que a abordagem foi abusiva.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\n\nFontes: The Summit; Agência Brasil; InfoMoney; Correio da Manhã; Diário do Rio; Diário do Centro do Mundo.",
-  "tags": ["Operação Verão", "praias do Rio", "revista nas praias", "Tolerância Zero", "Copacabana", "Eduardo Cavaliere", "abordagem policial", "Rio de Janeiro", "The Summit"]
+  "descricao": "Desde o domingo, 13 de dezembro, quem chega às praias das zonas sul e sudoeste do Rio pode ser revistado. A Operação Tolerância Zero Contra o Crime no Verão nas Praias tem cerca de 60 pontos de checagem, com guardas, policiais e detectores de metal.\n\nTuristas e moradores aprovam a sensação de segurança. Trabalhadores da areia falam em abordagem discriminatória. E os números da prefeitura mostram que só 11% das 2.635 ocorrências nos bairros da orla foram na areia.\n\nNeste vídeo, a história desde o arrastão de 1992, o que diz a regra, quem aprova, quem critica e o que muda para quem vai à praia.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\n\nFontes: Agência Brasil, Diário do Rio, InfoMoney, Correio da Manhã, revista Confins.",
+  "tags": [
+   "Rio de Janeiro",
+   "praia",
+   "Operação Verão",
+   "Tolerância Zero",
+   "segurança pública",
+   "Copacabana",
+   "Ipanema",
+   "Eduardo Cavaliere",
+   "arrastão"
+  ]
  },
  "miniatura": {
   "texto": "Revista na praia: *justa*?",
-  "apoio": "Turistas aprovam, orla critica",
+  "apoio": "O Rio dividido na areia",
   "pessoa": "Eduardo Cavaliere",
-  "icone": "policia"
+  "foto": "Copacabana beach crowd"
  },
- "short": {"manchete": "Revista nas praias do Rio: o que muda", "cenas": [0, 23, 32, 41]},
+ "short": {
+  "manchete": "Revista na praia: proteção ou constrangimento?",
+  "cenas": [
+   0,
+   1,
+   20,
+   39
+  ]
+ },
+ "fontes": [
+  {
+   "veiculo": "Agência Brasil",
+   "titulo": "Operação Verão no Rio: críticas de trabalhadores, elogios de turistas (13/12/2026)",
+   "url": "https://agenciabrasil.ebc.com.br"
+  },
+  {
+   "veiculo": "Agência Brasil",
+   "titulo": "Rio terá política de ordenamento urbano nas praias da zona sul",
+   "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-07/rio-tera-politica-de-ordenamento-urbano-nas-praias-da-zona-sul"
+  },
+  {
+   "veiculo": "Agência Brasil",
+   "titulo": "Dia nublado e menor frequência nas praias não reduzem esquema da Operação Verão (2015)",
+   "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2015-09/dia-nublado-e-menor-frequencia-praias-nao-reduzem-esquema-da-operacao-verao"
+  },
+  {
+   "veiculo": "Diário do Rio",
+   "titulo": "Praias do Rio terão controle de acesso com revistas e gradis durante o verão",
+   "url": "https://diariodorio.com/ordem-publica/2026/12/11/praias-do-rio-terao-controle-de-acesso-com-revistas-e-gradis-durante-o-verao.html"
+  },
+  {
+   "veiculo": "InfoMoney",
+   "titulo": "Rio terá 60 dias de revistas e patrulhamento reforçado nas praias",
+   "url": "https://www.infomoney.com.br/brasil/rio-tera-60-dias-de-revistas-e-patrulhamento-reforcado-nas-praias/"
+  },
+  {
+   "veiculo": "Correio da Manhã",
+   "titulo": "Rio terá controle de acesso às praias e reforço na segurança no verão",
+   "url": "https://www.correiodamanha.com.br/rio-de-janeiro/2026/12/342840-rio-tera-controle-de-acesso-as-praias-e-reforco-na-seguranca-no-verao.html"
+  },
+  {
+   "veiculo": "Revista Confins",
+   "titulo": "O verão do arrastão (artigo acadêmico)",
+   "url": "https://doaj.org/article/eb1300b9e15e40649f2a3403932f682d"
+  }
+ ],
  "cenas": [
-  {"ato": "inicio", "capitulo": "Como tudo *começou*.", "fala": "Você chega à praia, no Rio, com a mochila nas costas. Na entrada, um agente pede para olhar o que tem dentro. Isso é novo? Para entender, a gente precisa voltar no tempo.", "rodape": "Revista na entrada da praia", "tela": {"tipo": "esquema", "elementos": [{"id": "t", "boneco": "pensando", "pos": 2, "rotulo": "Você", "em": "Você chega", "balao": {"texto": "Posso *entrar*?", "em": "olhar o que tem dentro"}}, {"id": "m", "icone": "sacola", "pos": 4, "tam": "g", "rotulo": "Mochila", "em": "mochila"}]}},
-  {"ato": "inicio", "capitulo": "Como tudo *começou*.", "fala": "A praia é um dos lugares mais democráticos do Rio. Gente de todos os bairros desce para a mesma areia.", "rodape": "A mesma areia", "tela": {"tipo": "esquema", "elementos": [{"id": "g", "icone": "grupo", "pos": 1, "tam": "g", "rotulo": "Vários bairros", "em": "todos os bairros"}, {"id": "a", "icone": "guarda_chuva", "pos": 4, "tam": "g", "rotulo": "A mesma areia", "em": "mesma areia"}], "setas": [{"de": "g", "para": "a", "em": "desce", "cor": "preto"}]}},
-  {"ato": "inicio", "capitulo": "Como tudo *começou*.", "fala": "Mas, com o calor, vêm também os furtos e os roubos. Em 1992, a palavra arrastão ficou conhecida no país, depois de uma onda de roubos nas praias do Rio.", "rodape": "1992: nasce o arrastão", "tela": {"tipo": "esquema", "elementos": [{"id": "c", "icone": "folhinha", "texto": "ANO|1992", "pos": 2, "tam": "g", "em": "Em 1992"}, {"id": "a", "icone": "alerta", "pos": 4, "tam": "g", "rotulo": "Arrastão", "em": "arrastão"}]}},
-  {"ato": "inicio", "capitulo": "Como tudo *começou*.", "fala": "Desde então, o poder público responde com reforço de policiamento no verão. A política tem até nome: Operação Verão.", "rodape": "A Operação Verão", "tela": {"tipo": "esquema", "elementos": [{"id": "p", "icone": "policia", "pos": 2, "tam": "g", "rotulo": "Mais policiais", "em": "reforço de policiamento"}, {"id": "o", "icone": "placa", "texto": "Operação Verão", "pos": 4, "tam": "g", "em": "Operação Verão"}]}},
-  {"ato": "inicio", "capitulo": "Como tudo *começou*.", "fala": "Em setembro de 2015, a Operação Verão foi antecipada em sete dias, por causa dos arrastões do fim de semana anterior.", "rodape": "2015: começa sete dias antes", "tela": {"tipo": "esquema", "elementos": [{"id": "c", "icone": "folhinha", "texto": "SET|2015", "pos": 2, "tam": "g", "em": "setembro de 2015"}, {"id": "a", "icone": "ampulheta", "pos": 4, "tam": "g", "rotulo": "7 dias antes", "em": "sete dias"}], "setas": [{"de": "c", "para": "a", "rotulo": "antecipada", "em": "antecipada", "cor": "vermelho"}]}},
-  {"ato": "inicio", "capitulo": "Como tudo *começou*.", "fala": "Naquele sábado, cerca de 700 policiais militares estavam na operação. Mais 300 agentes da prefeitura e da Guarda Municipal ficavam em tendas na areia.", "rodape": "2015: 700 PMs e 300 agentes", "tela": {"tipo": "barras", "titulo": "Efetivo em um sábado de 2015", "itens": [{"rotulo": "PMs", "valor": 700, "texto": "700", "cor": "vermelho", "em": "700 policiais"}, {"rotulo": "Prefeitura e Guarda", "valor": 300, "texto": "300", "cor": "dourado", "em": "300 agentes"}]}},
-  {"ato": "inicio", "capitulo": "Como tudo *começou*.", "fala": "A polícia também abordava ônibus a caminho das praias: eram 34 pontos de abordagem, e o critério era a chamada fundada suspeita.", "rodape": "2015: ônibus abordados", "tela": {"tipo": "esquema", "elementos": [{"id": "o", "icone": "onibus", "pos": 1, "tam": "g", "rotulo": "Ônibus para a praia", "em": "ônibus"}, {"id": "n", "icone": "caixa", "texto": "34", "pos": 3, "tam": "g", "rotulo": "Pontos de abordagem", "em": "34 pontos"}, {"id": "p", "icone": "policia", "pos": 5, "tam": "g", "rotulo": "Fundada suspeita", "em": "fundada suspeita"}]}},
-  {"ato": "inicio", "capitulo": "Como tudo *começou*.", "fala": "Na época, o prefeito Eduardo Paes afirmou o seguinte.", "rodape": "Eduardo Paes, em 2015", "tela": {"tipo": "citacao", "texto": "Não vamos tratar quem instala clima de terror como questão social.", "autor": "Eduardo Paes, então prefeito, em 2015"}},
-  {"ato": "inicio", "capitulo": "Como tudo *começou*.", "fala": "Críticos diziam que tratar tudo como caso de polícia ignora a desigualdade que está por trás do problema.", "rodape": "A crítica de 2015", "tela": {"tipo": "esquema", "elementos": [{"id": "c", "personagem": {"oculos": true}, "pos": 2, "rotulo": "Crítico", "em": "Críticos", "balao": {"texto": "Só polícia *não basta*", "em": "caso de polícia"}}, {"id": "d", "icone": "casa", "pos": 4, "tam": "g", "rotulo": "Desigualdade", "em": "desigualdade"}]}},
-  {"ato": "inicio", "capitulo": "O verão de *2026*.", "fala": "Avançando para este ano. Em julho, a prefeitura, agora com o prefeito Eduardo Cavaliere, lançou o Programa Tolerância Zero.", "rodape": "Julho: Tolerância Zero", "tela": {"tipo": "esquema", "elementos": [{"id": "e", "personagem": {"oculos": false}, "pos": 2, "rotulo": "Eduardo Cavaliere", "em": "Eduardo Cavaliere"}, {"id": "p", "icone": "placa", "texto": "Tolerância Zero", "pos": 4, "tam": "g", "em": "Programa Tolerância Zero"}]}},
-  {"ato": "inicio", "capitulo": "O verão de *2026*.", "fala": "Começou no Leme, em Copacabana, em Ipanema e no Leblon, contra as atividades sem autorização na areia.", "rodape": "Leme ao Leblon", "tela": {"tipo": "esquema", "elementos": [{"id": "a", "icone": "pin", "pos": 1, "rotulo": "Leme", "em": "Leme"}, {"id": "b", "icone": "pin", "pos": 2, "rotulo": "Copacabana", "em": "Copacabana"}, {"id": "c", "icone": "pin", "pos": 4, "rotulo": "Ipanema", "em": "Ipanema"}, {"id": "d", "icone": "pin", "pos": 5, "rotulo": "Leblon", "em": "Leblon"}]}},
-  {"ato": "inicio", "capitulo": "O verão de *2026*.", "fala": "A prefeitura disse ter identificado mais de mil pontos de venda explorados ilegalmente nessas quatro praias.", "rodape": "Mais de mil pontos", "tela": {"tipo": "esquema", "elementos": [{"id": "l", "icone": "loja", "pos": 2, "tam": "g", "rotulo": "Pontos de venda", "em": "pontos de venda"}, {"id": "n", "icone": "caixa", "texto": "+1.000", "pos": 4, "tam": "g", "rotulo": "Sem autorização", "em": "mais de mil"}]}},
-  {"ato": "inicio", "capitulo": "O verão de *2026*.", "fala": "E calculou que essa estrutura movimenta cerca de 100 milhões de reais por ano, só com aluguel clandestino de pontos, depósitos e equipamentos.", "rodape": "R$ 100 milhões por ano", "tela": {"tipo": "esquema", "elementos": [{"id": "l", "icone": "loja", "pos": 1, "rotulo": "Aluguel clandestino", "em": "aluguel clandestino"}, {"id": "d", "icone": "pilha_dinheiro", "pos": 5, "tam": "g", "rotulo": "R$ 100 mi por ano", "em": "100 milhões de reais"}], "setas": [{"de": "l", "para": "d", "rotulo": "pontos e depósitos", "em": "depósitos e equipamentos", "fluxo": "moeda", "cor": "vermelho"}]}},
-  {"ato": "inicio", "capitulo": "O verão de *2026*.", "fala": "O secretário estadual de Segurança, Victor Santos, defendeu o programa como forma de combater o crime organizado, que explora pessoas nessas atividades.", "rodape": "Victor Santos, secretário", "tela": {"tipo": "esquema", "elementos": [{"id": "v", "personagem": {"oculos": false}, "pos": 2, "rotulo": "Victor Santos", "em": "Victor Santos", "balao": {"texto": "Contra o *crime*", "em": "crime organizado"}}, {"id": "g", "icone": "grupo", "pos": 4, "tam": "g", "rotulo": "Exploradas", "em": "explora pessoas"}]}},
-  {"ato": "inicio", "capitulo": "O verão de *2026*.", "fala": "A prefeitura também disse que protegeria quem trabalha dentro da lei, e indicou o portal Oportunidades Cariocas para quem quiser sair da informalidade.", "rodape": "Quem trabalha dentro da lei", "tela": {"tipo": "esquema", "elementos": [{"id": "t", "boneco": "segurando", "item": "sacola", "pos": 2, "rotulo": "Ambulante legal", "em": "dentro da lei"}, {"id": "p", "icone": "notebook", "pos": 4, "tam": "g", "rotulo": "Oportunidades Cariocas", "em": "Oportunidades Cariocas"}]}},
-  {"ato": "inicio", "capitulo": "Do calçadão ao *ônibus*.", "fala": "Outro motivo apresentado foi a depredação de ônibus. Em julho, cinco ônibus foram danificados em Copacabana, Ipanema e Arpoador.", "rodape": "Cinco ônibus danificados", "tela": {"tipo": "esquema", "elementos": [{"id": "o", "icone": "onibus", "pos": 2, "tam": "g", "rotulo": "5 ônibus", "em": "cinco ônibus"}, {"id": "a", "icone": "alerta", "pos": 4, "tam": "g", "rotulo": "Depredação", "em": "depredação"}]}},
-  {"ato": "inicio", "capitulo": "Do calçadão ao *ônibus*.", "fala": "O principal argumento, porém, são os números. Entre dezembro de 2025 e fevereiro de 2026, foram 2.635 registros de furtos e roubos em dez bairros da orla.", "rodape": "2.635 ocorrências", "tela": {"tipo": "numero", "valor": "2.635", "rotulo": "furtos e roubos em dez bairros da orla", "em": "2.635 registros"}},
-  {"ato": "inicio", "capitulo": "Do calçadão ao *ônibus*.", "fala": "Desses, 2.108 foram furtos e 527 foram roubos. Ou seja, 80% furtos e 20% roubos.", "rodape": "80% furtos, 20% roubos", "tela": {"tipo": "pizza", "titulo": "Ocorrências nos bairros", "fatias": [{"rotulo": "Furtos", "valor": 2108, "texto": "2.108", "cor": "dourado", "em": "2.108"}, {"rotulo": "Roubos", "valor": 527, "texto": "527", "cor": "vermelho", "em": "527"}]}},
-  {"ato": "inicio", "capitulo": "Do calçadão ao *ônibus*.", "fala": "Só 11% aconteceram nas praias. Copacabana lidera, com 869 crimes, dos quais 154 na beira-mar.", "rodape": "Copacabana: 154 na beira-mar", "tela": {"tipo": "barras", "titulo": "Copacabana", "itens": [{"rotulo": "No bairro", "valor": 869, "texto": "869", "cor": "cinza", "em": "869 crimes"}, {"rotulo": "Na beira-mar", "valor": 154, "texto": "154", "cor": "vermelho", "em": "154"}]}},
-  {"ato": "inicio", "capitulo": "Do calçadão ao *ônibus*.", "fala": "Esses dados incluem apenas casos registrados em delegacias. E o número de 11% nas praias, como vamos ver, também é questionado.", "rodape": "Só casos registrados", "tela": {"tipo": "esquema", "elementos": [{"id": "p", "icone": "documento", "pos": 2, "tam": "g", "rotulo": "Só casos registrados", "em": "registrados em delegacias"}, {"id": "l", "icone": "lupa", "pos": 4, "tam": "g", "rotulo": "11%?", "em": "questionado", "balao": {"texto": "*11%*?", "em": "11% nas praias"}}]}},
-  {"ato": "inicio", "capitulo": "O que a regra *diz*.", "fala": "Em 11 de dezembro, o prefeito e o secretário de Segurança Urbana, Brenno Carnevale, apresentaram a operação deste verão.", "rodape": "Apresentada em 11 de dezembro", "tela": {"tipo": "esquema", "elementos": [{"id": "c", "personagem": {"oculos": false}, "pos": 2, "rotulo": "Eduardo Cavaliere", "em": "o prefeito"}, {"id": "b", "personagem": {"oculos": true}, "pos": 4, "rotulo": "Brenno Carnevale", "em": "Brenno Carnevale"}]}},
-  {"ato": "inicio", "capitulo": "O que a regra *diz*.", "fala": "Carnevale disse que o verão passa a ser tratado como um evento, com controle de acesso nos locais mais cheios e revista na chegada.", "rodape": "O verão como evento", "tela": {"tipo": "esquema", "elementos": [{"id": "b", "personagem": {"oculos": true}, "pos": 2, "rotulo": "Brenno Carnevale", "em": "Carnevale", "balao": {"texto": "Verão é *evento*", "em": "um evento"}}, {"id": "g", "icone": "grupo", "pos": 4, "tam": "g", "rotulo": "Revista na chegada", "em": "revista na chegada"}]}},
-  {"ato": "inicio", "capitulo": "O que a regra *diz*.", "fala": "A revista é feita nos acessos às praias das zonas sul e sudoeste, em cerca de 60 pontos de checagem, com guardas, policiais e terceirizados com detectores de metal.", "rodape": "Cerca de 60 pontos de checagem", "tela": {"tipo": "esquema", "elementos": [{"id": "p", "icone": "policia", "pos": 1, "tam": "g", "rotulo": "Guardas e PMs", "em": "guardas, policiais"}, {"id": "n", "icone": "caixa", "texto": "60", "pos": 3, "tam": "g", "rotulo": "Pontos de checagem", "em": "60 pontos de checagem"}, {"id": "d", "icone": "chip", "pos": 5, "tam": "g", "rotulo": "Detector de metal", "em": "detectores de metal"}]}},
-  {"ato": "inicio", "capitulo": "O que a regra *diz*.", "fala": "O que eles procuram: armas de fogo, facas, drogas, fogos de artifício e caixas de som, que são proibidos nas praias.", "rodape": "O que é proibido", "tela": {"tipo": "esquema", "elementos": [{"id": "a", "icone": "alerta", "pos": 1, "rotulo": "Armas e facas", "em": "armas de fogo"}, {"id": "d", "icone": "pacote", "pos": 2, "rotulo": "Drogas", "em": "drogas"}, {"id": "f", "icone": "fogo", "pos": 4, "rotulo": "Fogos", "em": "fogos de artifício"}, {"id": "s", "icone": "megafone", "pos": 5, "rotulo": "Caixas de som", "em": "caixas de som"}]}},
-  {"ato": "inicio", "capitulo": "O que a regra *diz*.", "fala": "Há ainda blitzes de trânsito e fiscalização de ambulantes e de estacionamento irregular. A orla foi dividida em dez regiões.", "rodape": "Dez regiões da orla", "tela": {"tipo": "esquema", "elementos": [{"id": "c", "icone": "carro", "pos": 1, "rotulo": "Blitz", "em": "blitzes de trânsito"}, {"id": "l", "icone": "loja", "pos": 3, "rotulo": "Ambulantes", "em": "ambulantes"}, {"id": "m", "icone": "pin", "pos": 5, "tam": "g", "rotulo": "10 regiões", "em": "dez regiões"}]}},
-  {"ato": "inicio", "capitulo": "O que a regra *diz*.", "fala": "O período mais crítico, segundo a prefeitura, vai das 17h às 20h30, quando há mais tumultos e depredações.", "rodape": "Mais crítico: 17h às 20h30", "tela": {"tipo": "esquema", "elementos": [{"id": "r", "icone": "relogio", "pos": 2, "tam": "g", "rotulo": "17h às 20h30", "em": "17h às 20h30"}, {"id": "a", "icone": "alerta", "pos": 4, "tam": "g", "rotulo": "Tumultos", "em": "tumultos"}]}},
-  {"ato": "inicio", "capitulo": "O que a regra *diz*.", "fala": "Por isso, a frota das principais linhas de ônibus para a orla será reforçada em até 50%.", "rodape": "Ônibus: reforço de até 50%", "tela": {"tipo": "esquema", "elementos": [{"id": "o", "icone": "onibus", "pos": 2, "tam": "g", "rotulo": "Linhas para a orla", "em": "linhas de ônibus"}, {"id": "e", "icone": "etiqueta", "texto": "até +50%", "pos": 4, "tam": "g", "em": "50%"}], "setas": [{"de": "o", "para": "e", "em": "reforçada", "cor": "verde"}]}},
-  {"ato": "inicio", "capitulo": "O que a regra *diz*.", "fala": "A abordagem a crianças e adolescentes desacompanhados segue um protocolo definido com o Ministério Público.", "rodape": "Protocolo com o Ministério Público", "tela": {"tipo": "esquema", "elementos": [{"id": "a", "boneco": "parado", "pos": 2, "rotulo": "Adolescente", "em": "adolescentes desacompanhados"}, {"id": "d", "icone": "documento", "pos": 4, "tam": "g", "rotulo": "Protocolo", "em": "protocolo"}]}},
-  {"ato": "meio", "capitulo": "O primeiro *dia*.", "fala": "Até aqui, a história. Agora, o que aconteceu neste domingo, 13 de dezembro, o primeiro dia da operação.", "rodape": "Domingo, 13 de dezembro", "tela": {"tipo": "esquema", "elementos": [{"id": "c", "icone": "folhinha", "texto": "DEZ|13", "pos": 2, "tam": "g", "em": "13 de dezembro"}, {"id": "p", "icone": "policia", "pos": 4, "tam": "g", "rotulo": "Primeiro dia", "em": "primeiro dia"}]}},
-  {"ato": "meio", "capitulo": "O primeiro *dia*.", "fala": "O tempo nublado afastou banhistas das praias. Mesmo assim, desde as 7h, agentes ficaram nos acessos das zonas sul e sudoeste.", "rodape": "Agentes desde as 7h", "tela": {"tipo": "esquema", "elementos": [{"id": "n", "icone": "nuvem", "pos": 2, "tam": "g", "rotulo": "Tempo nublado", "em": "nublado"}, {"id": "p", "icone": "policia", "pos": 4, "tam": "g", "rotulo": "Desde as 7h", "em": "desde as 7h"}]}},
-  {"ato": "meio", "capitulo": "O primeiro *dia*.", "fala": "Segundo a Agência Brasil, a ação vai até fevereiro de 2027. Outras fontes falam em ao menos dois meses, com ações aos fins de semana. As fontes divergem.", "rodape": "Quanto tempo dura? Fontes divergem", "tela": {"tipo": "versus", "esquerda": {"texto": "Fev 2027", "sub": "Agência Brasil", "em": "fevereiro de 2027"}, "direita": {"texto": "2 meses", "sub": "Outras fontes", "em": "dois meses"}}},
-  {"ato": "meio", "capitulo": "Quem *elogia*.", "fala": "Quem passeia aprovou. A turista Suelen Cristina Francisco Leite, de 29 anos, disse que a operação é importante.", "rodape": "Turista: é importante", "tela": {"tipo": "esquema", "elementos": [{"id": "s", "boneco": "comemorando", "pos": 2, "rotulo": "Suelen, 29 anos", "em": "Suelen Cristina Francisco Leite", "balao": {"texto": "É *importante*", "em": "é importante"}}, {"id": "p", "icone": "policia", "pos": 4, "tam": "g", "rotulo": "Operação", "em": "operação"}]}},
-  {"ato": "meio", "capitulo": "Quem *elogia*.", "fala": "Clara Lessa de Jesus, de 51 anos, disse que se sente mais tranquila. Turistas e moradores falaram que a presença policial passa segurança.", "rodape": "Moradora: mais tranquila", "tela": {"tipo": "esquema", "elementos": [{"id": "c", "boneco": "acenando", "pos": 2, "rotulo": "Clara, 51 anos", "em": "Clara Lessa de Jesus", "balao": {"texto": "Mais *tranquila*", "em": "mais tranquila"}}, {"id": "p", "icone": "policia", "pos": 4, "tam": "g", "rotulo": "Presença policial", "em": "presença policial"}]}},
-  {"ato": "meio", "capitulo": "Quem *critica*.", "fala": "Já entre quem trabalha na orla, a queixa é de abordagem discriminatória, que atrapalha quem circula entre o calçadão e a areia.", "rodape": "Queixa: abordagem discriminatória", "tela": {"tipo": "esquema", "elementos": [{"id": "t", "boneco": "preocupado", "pos": 1, "rotulo": "Trabalhador da orla", "em": "quem trabalha na orla"}, {"id": "c", "icone": "ponte", "pos": 3, "rotulo": "Calçadão", "em": "calçadão"}, {"id": "a", "icone": "guarda_chuva", "pos": 5, "rotulo": "Areia", "em": "areia"}], "setas": [{"de": "t", "para": "a", "rotulo": "circula", "em": "circula", "cor": "preto"}]}},
-  {"ato": "meio", "capitulo": "Quem *critica*.", "fala": "O entregador Jefferson, nome fictício, diz que é parado mesmo de capacete.", "rodape": "Jefferson (nome fictício)", "tela": {"tipo": "esquema", "elementos": [{"id": "j", "boneco": "mao_na_cabeca", "pos": 2, "rotulo": "Jefferson", "em": "Jefferson", "balao": {"texto": "Parado até de *capacete*", "em": "mesmo de capacete"}}, {"id": "m", "icone": "moto", "pos": 4, "tam": "g", "rotulo": "Entregador", "em": "entregador"}]}},
-  {"ato": "meio", "capitulo": "Quem *critica*.", "fala": "A vendedora Paula, também nome fictício, afirma que a operação é tolerância zero só com trabalhador.", "rodape": "Paula (nome fictício)", "tela": {"tipo": "esquema", "elementos": [{"id": "p", "boneco": "preocupado", "pos": 2, "rotulo": "Paula", "em": "Paula", "balao": {"texto": "Só com *trabalhador*", "em": "só com trabalhador"}}, {"id": "l", "icone": "placa", "texto": "Tolerância Zero", "pos": 4, "tam": "g", "em": "tolerância zero"}]}},
-  {"ato": "meio", "capitulo": "Quem *critica*.", "fala": "Procurada, a Polícia Militar não comentou as declarações dos camelôs sobre segurança na areia.", "rodape": "PM não comentou", "tela": {"tipo": "esquema", "elementos": [{"id": "p", "icone": "policia", "pos": 2, "tam": "g", "rotulo": "Polícia Militar", "em": "Polícia Militar"}, {"id": "c", "icone": "carimbo", "texto": "Sem comentário", "pos": 4, "tam": "g", "em": "não comentou"}]}},
-  {"ato": "meio", "capitulo": "Quem *critica*.", "fala": "A deputada estadual eleita Luciana Boiteux, do PSOL, criticou o risco de revistas feitas pela cor da pele. Ela disse o seguinte.", "rodape": "Luciana Boiteux, PSOL", "tela": {"tipo": "esquema", "elementos": [{"id": "l", "personagem": {"mulher": true}, "pos": 2, "tam": "g", "rotulo": "Luciana Boiteux", "em": "Luciana Boiteux"}, {"id": "r", "icone": "alerta", "pos": 4, "tam": "g", "rotulo": "Cor da pele", "em": "cor da pele"}]}},
-  {"ato": "meio", "capitulo": "Quem *critica*.", "fala": "Não podemos aceitar que o endereço de alguém, a cor ou condição social sejam transformados em justificativa para o constrangimento.", "rodape": "Luciana Boiteux, deputada eleita", "tela": {"tipo": "citacao", "texto": "Não podemos aceitar que o endereço de alguém, a cor ou condição social sejam transformados em justificativa para o constrangimento.", "autor": "Luciana Boiteux, deputada estadual eleita (PSOL)"}},
-  {"ato": "meio", "capitulo": "O que diz o *prefeito*.", "fala": "Perguntado pela GloboNews se a medida poderia atingir negros e pobres, o prefeito Eduardo Cavaliere rejeitou. Disse que a democratização das praias é uma causa de vida.", "rodape": "Cavaliere rejeita a crítica", "tela": {"tipo": "esquema", "elementos": [{"id": "c", "personagem": {"oculos": false}, "pos": 2, "rotulo": "Eduardo Cavaliere", "em": "Eduardo Cavaliere", "balao": {"texto": "Causa de *vida*", "em": "causa de vida"}}, {"id": "m", "icone": "microfone", "pos": 4, "tam": "g", "rotulo": "GloboNews", "em": "GloboNews"}]}},
-  {"ato": "meio", "capitulo": "O que diz o *prefeito*.", "fala": "Ele afirmou que praias são de todo mundo, e que boa parte dos frequentadores vem de favelas, bairros populares e regiões mais distantes.", "rodape": "Praias são de todo mundo", "tela": {"tipo": "esquema", "elementos": [{"id": "g", "icone": "grupo", "pos": 1, "tam": "g", "rotulo": "Favelas e bairros populares", "em": "favelas, bairros populares"}, {"id": "p", "icone": "guarda_chuva", "pos": 5, "tam": "g", "rotulo": "De todo mundo", "em": "de todo mundo"}], "setas": [{"de": "g", "para": "p", "em": "regiões mais distantes", "cor": "verde"}]}},
-  {"ato": "meio", "capitulo": "Os *números*.", "fala": "Voltando aos dados: a prefeitura diz que só 11% das ocorrências foram nas praias. A matéria registra que esse número também é questionado.", "rodape": "Só 11% nas praias", "tela": {"tipo": "pizza", "titulo": "Onde ocorreram", "fatias": [{"rotulo": "Nas praias", "valor": 11, "texto": "11%", "cor": "vermelho", "em": "11%"}, {"rotulo": "Fora da areia", "valor": 89, "texto": "89%", "cor": "bege", "em": "questionado"}]}},
-  {"ato": "meio", "capitulo": "Os *números*.", "fala": "Quem defende a operação fala em garantir a entrada e a saída das praias com ordem. Quem questiona aponta que quase nove em cada dez ocorrências foram fora da areia.", "rodape": "Os dois lados", "tela": {"tipo": "lados", "esquerda": {"titulo": "Quem defende", "em": "defende a operação", "itens": [{"texto": "Ordem na entrada e saída", "em": "entrada e a saída"}, {"texto": "Ônibus mais seguros"}]}, "direita": {"titulo": "Quem questiona", "em": "questiona", "itens": [{"texto": "Só 11% na areia", "em": "nove em cada dez"}, {"texto": "Risco de abordagem por cor"}]}}},
-  {"ato": "fim", "capitulo": "O que vem *agora*.", "fala": "O que vem agora: a operação segue por todo o verão, e a discussão sobre as abordagens e sobre o uso dos dados deve continuar.", "rodape": "A operação segue", "tela": {"tipo": "caminho", "passos": [{"texto": "Revistas nos acessos", "em": "a operação segue"}, {"texto": "Verão inteiro", "em": "todo o verão"}, {"texto": "Debate continua", "em": "deve continuar"}]}},
-  {"ato": "fim", "capitulo": "O que vem *agora*.", "fala": "Ônibus fretados irregulares não poderão acessar a orla. E Prainha, Grumari e a praia de Guaratiba terão controle de lotação de veículos.", "rodape": "Fretados barrados, lotação controlada", "tela": {"tipo": "esquema", "elementos": [{"id": "o", "icone": "onibus", "pos": 1, "tam": "g", "rotulo": "Fretado irregular", "em": "fretados irregulares"}, {"id": "c", "icone": "carimbo", "texto": "Barrado", "pos": 3, "tam": "g", "em": "não poderão"}, {"id": "p", "icone": "carro", "pos": 5, "rotulo": "Controle de lotação", "em": "controle de lotação"}]}},
-  {"ato": "fim", "capitulo": "No seu *bolso*.", "fala": "E como isso pesa na sua vida? Se você vai à praia, pode ser parado e revistado nos acessos. Leve só o necessário.", "rodape": "Leve só o necessário", "tela": {"tipo": "esquema", "elementos": [{"id": "t", "boneco": "segurando", "item": "sacola", "pos": 2, "rotulo": "Você", "em": "na sua vida"}, {"id": "p", "icone": "policia", "pos": 4, "tam": "g", "rotulo": "Revista", "em": "revistado"}], "setas": [{"de": "t", "para": "p", "rotulo": "só o necessário", "em": "só o necessário", "cor": "preto"}]}},
-  {"ato": "fim", "capitulo": "No seu *bolso*.", "fala": "Evite caixa de som e qualquer objeto proibido, como faca, fogos ou drogas. Isso evita problema logo na entrada.", "rodape": "Deixe em casa o que é proibido", "tela": {"tipo": "esquema", "elementos": [{"id": "s", "icone": "megafone", "pos": 2, "rotulo": "Caixa de som", "em": "caixa de som"}, {"id": "c", "icone": "carimbo", "texto": "Proibido", "pos": 4, "tam": "g", "em": "objeto proibido"}]}},
-  {"ato": "fim", "capitulo": "No seu *bolso*.", "fala": "Para quem trabalha na orla, a prefeitura disse em julho que o ambulante legalizado continua trabalhando pelas regras do município.", "rodape": "Ambulante legalizado", "tela": {"tipo": "esquema", "elementos": [{"id": "a", "boneco": "segurando", "item": "sacola", "pos": 2, "rotulo": "Ambulante legalizado", "em": "ambulante legalizado"}, {"id": "r", "icone": "lei", "pos": 4, "tam": "g", "rotulo": "Regras do município", "em": "regras do município"}]}},
-  {"ato": "fim", "capitulo": "No seu *bolso*.", "fala": "E o prefeito disse que, sem legalização, ninguém pode exercer atividade econômica no espaço público. Vale conferir a sua situação.", "rodape": "Sem legalização, sem venda", "tela": {"tipo": "esquema", "elementos": [{"id": "c", "personagem": {"oculos": false}, "pos": 2, "rotulo": "Prefeito", "em": "o prefeito", "balao": {"texto": "Sem *legalização*, não", "em": "sem legalização"}}, {"id": "d", "icone": "documento", "pos": 4, "tam": "g", "rotulo": "Autorização", "em": "legalização"}]}},
-  {"ato": "fim", "capitulo": "No seu *bolso*.", "fala": "Se achar que a abordagem foi abusiva ou discriminatória, anote o local, o horário e, se possível, a identificação dos agentes.", "rodape": "Anote local, horário e agentes", "tela": {"tipo": "esquema", "elementos": [{"id": "t", "boneco": "segurando", "item": "documento", "pos": 2, "rotulo": "Você", "em": "anote"}, {"id": "n", "icone": "documento", "pos": 4, "tam": "g", "rotulo": "Local, hora, agentes", "em": "identificação dos agentes"}]}},
-  {"ato": "fim", "capitulo": "*Resumindo*.", "fala": "Resumindo. Desde domingo, quem entra nas praias das zonas sul e sudoeste do Rio pode ser revistado, com detectores de metal.", "rodape": "Resumindo", "tela": {"tipo": "versus", "esquerda": {"texto": "Antes", "sub": "Entrada livre", "em": "Desde domingo"}, "direita": {"texto": "Agora", "sub": "Revista nos acessos", "em": "pode ser revistado"}}},
-  {"ato": "fim", "capitulo": "*Resumindo*.", "fala": "Turistas aprovam, trabalhadores da orla falam em abordagem injusta, e a prefeitura diz que praia é de todo mundo. O debate deve continuar ao longo do verão.", "rodape": "O debate segue", "tela": {"tipo": "esquema", "elementos": [{"id": "t", "boneco": "comemorando", "pos": 1, "rotulo": "Turistas", "em": "Turistas aprovam"}, {"id": "w", "boneco": "preocupado", "pos": 3, "rotulo": "Trabalhadores", "em": "abordagem injusta"}, {"id": "p", "icone": "guarda_chuva", "pos": 5, "tam": "g", "rotulo": "De todo mundo", "em": "de todo mundo"}]}}
+  {
+   "ato": "inicio",
+   "capitulo": "Um domingo de *sol*.",
+   "quadro": "novo",
+   "fala": "Domingo de sol no Rio. Você desce para a praia com a mochila nas costas, a cadeira e o guarda-sol.",
+   "elementos": [
+    {
+     "id": "voce",
+     "boneco": "andando",
+     "item": "sacola",
+     "onde": "esq",
+     "tam": "g",
+     "rotulo": "Você",
+     "em": "Você",
+     "vai_para": {
+      "onde": "centro",
+      "em": "desce"
+     }
+    },
+    {
+     "id": "copa1",
+     "foto": "Copacabana beach",
+     "legenda": "Rio de Janeiro",
+     "onde": "dir_alto",
+     "em": "praia"
+    },
+    {
+     "id": "gsol",
+     "icone": "guarda_chuva",
+     "onde": "esq_alto",
+     "tam": "p",
+     "em": "guarda-sol"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Um domingo de *sol*.",
+   "quadro": "mesmo",
+   "fala": "Na entrada da areia, um agente pede para olhar o que tem dentro da mochila. Isso é novo?",
+   "elementos": [
+    {
+     "id": "agente",
+     "boneco": "apontando",
+     "espelhar": true,
+     "onde": "dir_baixo",
+     "rotulo": "Agente",
+     "em": "agente",
+     "balao": {
+      "texto": "Abre a *mochila*?",
+      "em": "olhar"
+     }
+    }
+   ],
+   "setas": [
+    {
+     "de": "agente",
+     "para": "voce",
+     "rotulo": "revista",
+     "cor": "vermelho",
+     "em": "mochila"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Um domingo de *sol*.",
+   "quadro": "mesmo",
+   "fala": "É e não é. Para entender essa revista na praia, a gente precisa voltar um pouco no tempo.",
+   "elementos": [
+    {
+     "id": "ampulheta",
+     "icone": "ampulheta",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "em": "tempo"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "agente",
+     "tipo": "circulo",
+     "em": "revista"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "novo",
+   "fala": "A praia é um dos lugares mais democráticos do Rio. Gente de todos os bairros desce para a mesma areia.",
+   "elementos": [
+    {
+     "id": "ipa1",
+     "foto": "Ipanema beach crowd",
+     "legenda": "Ipanema",
+     "onde": "centro",
+     "tam": "g",
+     "em": "praia"
+    },
+    {
+     "id": "grupo1",
+     "icone": "grupo",
+     "onde": "esq_baixo",
+     "em": "Gente"
+    },
+    {
+     "id": "onibus1",
+     "icone": "onibus",
+     "onde": "dir_baixo",
+     "em": "bairros"
+    }
+   ],
+   "setas": [
+    {
+     "de": "onibus1",
+     "para": "ipa1",
+     "em": "areia"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "mesmo",
+   "fala": "Mas, com o calor e a praia cheia, vêm também os furtos e os roubos.",
+   "elementos": [
+    {
+     "id": "alerta1",
+     "icone": "alerta",
+     "onde": "esq_alto",
+     "tam": "p",
+     "em": "furtos"
+    },
+    {
+     "id": "assustado",
+     "boneco": "mao_na_cabeca",
+     "onde": "dir_alto",
+     "tam": "p",
+     "em": "roubos"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "novo",
+   "fala": "Em outubro de 1992, um arrastão na praia de Ipanema marcou o país. Jovens em grupo cruzavam a areia levando os pertences dos banhistas.",
+   "elementos": [
+    {
+     "id": "f1992",
+     "icone": "folhinha",
+     "texto_icone": "OUT|1992",
+     "onde": "esq",
+     "em": "1992"
+    },
+    {
+     "id": "arpoador",
+     "foto": "Arpoador",
+     "legenda": "Ipanema e Arpoador",
+     "onde": "centro",
+     "dy": -40,
+     "em": "Ipanema"
+    },
+    {
+     "id": "grupo2",
+     "icone": "grupo",
+     "onde": "dir_baixo",
+     "em": "Jovens",
+     "vai_para": {
+      "onde": "baixo",
+      "em": "cruzavam"
+     }
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "mesmo",
+   "fala": "Foi aí que a palavra arrastão, que vem da pesca de arrasto, ficou conhecida em todo o Brasil.",
+   "elementos": [
+    {
+     "id": "brasil",
+     "icone": "mapa_brasil",
+     "onde": "dir",
+     "dy": -60,
+     "em": "Brasil"
+    }
+   ],
+   "setas": [
+    {
+     "de": "f1992",
+     "para": "brasil",
+     "rotulo": "arrastão",
+     "em": "conhecida",
+     "curva": -1
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "novo",
+   "fala": "Desde então, a resposta do poder público se repete todo verão: mais polícia na orla. A política ganhou até nome, Operação Verão.",
+   "elementos": [
+    {
+     "id": "gov1",
+     "icone": "governo",
+     "onde": "esq",
+     "rotulo": "Poder público",
+     "em": "poder"
+    },
+    {
+     "id": "pol1",
+     "icone": "policia",
+     "onde": "centro",
+     "em": "polícia"
+    },
+    {
+     "id": "opverao",
+     "icone": "carimbo",
+     "texto_icone": "Operação Verão",
+     "onde": "dir",
+     "em": "Operação"
+    }
+   ],
+   "setas": [
+    {
+     "de": "gov1",
+     "para": "pol1",
+     "em": "orla"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "mesmo",
+   "fala": "Em setembro de 2015, por exemplo, a Operação Verão foi antecipada em sete dias, por causa dos arrastões do fim de semana anterior.",
+   "elementos": [
+    {
+     "id": "f2015",
+     "icone": "folhinha",
+     "texto_icone": "SET|2015",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "em": "2015"
+    },
+    {
+     "id": "sete",
+     "icone": "etiqueta",
+     "texto_icone": "-7 dias",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "em": "sete"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "mesmo",
+   "fala": "Naquele sábado, cerca de 700 policiais militares estavam nas praias. E mais 300 agentes da prefeitura ficavam em tendas na areia.",
+   "elementos": [
+    {
+     "id": "n700",
+     "numero": "700",
+     "rotulo": "policiais",
+     "onde": "baixo",
+     "tam": "p",
+     "em": "700"
+    },
+    {
+     "id": "n300",
+     "numero": "300",
+     "rotulo": "da prefeitura",
+     "onde": "alto",
+     "tam": "p",
+     "dy": -20,
+     "em": "300"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "novo",
+   "fala": "A polícia também parava ônibus a caminho da praia. Eram 34 pontos de abordagem, com base no que a lei chama de fundada suspeita.",
+   "elementos": [
+    {
+     "id": "busrio",
+     "foto": "BRT bus Rio de Janeiro",
+     "legenda": "Ônibus para a orla",
+     "onde": "esq",
+     "em": "ônibus"
+    },
+    {
+     "id": "n34",
+     "numero": "34",
+     "rotulo": "pontos de abordagem",
+     "onde": "centro",
+     "tam": "p",
+     "em": "34"
+    },
+    {
+     "id": "lupa1",
+     "icone": "lupa",
+     "onde": "dir",
+     "rotulo": "Fundada *suspeita*",
+     "em": "fundada"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "mesmo",
+   "fala": "Pesquisadores que estudam o tema apontam que o rótulo de arrastão virou uma acusação contra os jovens do subúrbio.",
+   "elementos": [
+    {
+     "id": "jovem",
+     "boneco": "preocupado",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 30,
+     "rotulo": "Jovem",
+     "em": "jovens"
+    }
+   ],
+   "setas": [
+    {
+     "de": "lupa1",
+     "para": "jovem",
+     "cor": "vermelho",
+     "em": "acusação"
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "jovem",
+     "tipo": "circulo",
+     "em": "subúrbio"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Como tudo *começou*.",
+   "quadro": "geral",
+   "fala": "Ou seja, o problema é antigo, e a resposta também. O que muda em 2026 é o tamanho da operação.",
+   "elementos": [],
+   "setas": [
+    {
+     "de": "f1992",
+     "para": "opverao",
+     "em": "resposta"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O verão de *2026*.",
+   "quadro": "novo",
+   "fala": "Avançando para este ano. Em julho, o prefeito Eduardo Cavaliere lançou o programa Tolerância Zero nas praias da zona sul.",
+   "elementos": [
+    {
+     "id": "cav1",
+     "rosto": "Eduardo Cavaliere",
+     "rotulo": "Eduardo Cavaliere",
+     "onde": "esq",
+     "dy": -60,
+     "em": "Eduardo"
+    },
+    {
+     "id": "tz",
+     "icone": "carimbo",
+     "texto_icone": "Tolerância Zero",
+     "onde": "dir",
+     "dy": -60,
+     "em": "Tolerância"
+    }
+   ],
+   "setas": [
+    {
+     "de": "cav1",
+     "para": "tz",
+     "em": "lançou"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O verão de *2026*.",
+   "quadro": "mesmo",
+   "fala": "Ele começou no Leme, em Copacabana, em Ipanema e no Leblon, contra o comércio sem autorização na areia.",
+   "elementos": [
+    {
+     "id": "leme",
+     "foto": "Leme Rio de Janeiro",
+     "legenda": "Leme",
+     "onde": "alto",
+     "tam": "p",
+     "dy": -20,
+     "em": "Leme"
+    },
+    {
+     "id": "copa2",
+     "foto": "Praia de Copacabana Rio de Janeiro",
+     "legenda": "Copacabana",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "dy": 40,
+     "em": "Copacabana"
+    },
+    {
+     "id": "ipa2",
+     "foto": "Praia de Ipanema Rio de Janeiro",
+     "legenda": "Ipanema",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 40,
+     "em": "Ipanema"
+    },
+    {
+     "id": "leblon1",
+     "foto": "Leblon Rio de Janeiro",
+     "legenda": "Leblon",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "dy": 40,
+     "em": "Leblon"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O verão de *2026*.",
+   "quadro": "novo",
+   "fala": "A prefeitura disse ter encontrado mais de mil pontos de venda explorados ilegalmente nessas praias. E calcula que isso movimenta cerca de R$ 100 milhões por ano.",
+   "elementos": [
+    {
+     "id": "n1000",
+     "numero": "+1.000",
+     "rotulo": "pontos ilegais",
+     "onde": "esq",
+     "tam": "p",
+     "em": "mil"
+    },
+    {
+     "id": "pilha",
+     "icone": "pilha_dinheiro",
+     "onde": "centro",
+     "em": "movimenta"
+    },
+    {
+     "id": "n100",
+     "numero": "R$ 100 mi",
+     "rotulo": "por ano",
+     "onde": "dir",
+     "tam": "p",
+     "em": "100"
+    }
+   ],
+   "setas": [
+    {
+     "de": "n1000",
+     "para": "pilha",
+     "fluxo": "nota",
+     "em": "movimenta"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O verão de *2026*.",
+   "quadro": "mesmo",
+   "fala": "O lançamento teve, ao lado do prefeito, o secretário estadual de Segurança, Victor Santos.",
+   "elementos": [
+    {
+     "id": "victor",
+     "personagem": {
+      "oculos": true
+     },
+     "rotulo": "Victor Santos",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 20,
+     "em": "Victor"
+    }
+   ],
+   "setas": [
+    {
+     "de": "victor",
+     "para": "cav1",
+     "em": "secretário"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O verão de *2026*.",
+   "quadro": "mesmo",
+   "fala": "E, segundo a prefeitura, quem quiser sair da informalidade pode procurar o portal Oportunidades Cariocas, com cursos e vagas de emprego.",
+   "elementos": [
+    {
+     "id": "trab1",
+     "icone": "trabalhador",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "dy": 20,
+     "em": "informalidade"
+    },
+    {
+     "id": "portal",
+     "icone": "notebook",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "dy": 20,
+     "rotulo": "Oportunidades Cariocas",
+     "em": "portal"
+    }
+   ],
+   "setas": [
+    {
+     "de": "trab1",
+     "para": "portal",
+     "cor": "verde",
+     "em": "cursos"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Os *números*.",
+   "quadro": "novo",
+   "fala": "Mas o argumento principal são os números. Entre dezembro de 2025 e fevereiro de 2026, foram 2.635 furtos e roubos em dez bairros da orla.",
+   "elementos": [
+    {
+     "id": "fdez",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|2025",
+     "onde": "esq",
+     "tam": "p",
+     "em": "dezembro"
+    },
+    {
+     "id": "ffev",
+     "icone": "folhinha",
+     "texto_icone": "FEV|2026",
+     "onde": "dir",
+     "tam": "p",
+     "em": "fevereiro"
+    },
+    {
+     "id": "n2635",
+     "numero": "2.635",
+     "rotulo": "furtos e roubos",
+     "onde": "centro",
+     "em": "2.635"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Os *números*.",
+   "quadro": "novo",
+   "fala": "Desses, 2.108 foram furtos e 527 foram roubos. Ou seja, oito em cada dez casos foram furtos.",
+   "elementos": [
+    {
+     "id": "sacola1",
+     "icone": "sacola",
+     "onde": "esq",
+     "tam": "p",
+     "rotulo": "Furto",
+     "em": "furtos"
+    },
+    {
+     "id": "graf1",
+     "grafico": {
+      "tipo": "barras",
+      "pontos": [
+       {
+        "rotulo": "Furtos",
+        "valor": 2108,
+        "texto": "2.108"
+       },
+       {
+        "rotulo": "Roubos",
+        "valor": 527,
+        "texto": "527"
+       }
+      ],
+      "destaque": 0
+     },
+     "onde": "centro",
+     "tam": "p",
+     "em": "2.108"
+    },
+    {
+     "id": "alerta2",
+     "icone": "alerta",
+     "onde": "dir",
+     "tam": "p",
+     "rotulo": "Roubo",
+     "em": "roubos"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "graf1",
+     "tipo": "sublinha",
+     "em": "oito"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Os *números*.",
+   "quadro": "novo",
+   "fala": "E aqui vem o dado que mais chama atenção: só 11% dessas ocorrências aconteceram na areia. O resto foi nas ruas dos bairros.",
+   "elementos": [
+    {
+     "id": "areia",
+     "foto": "Copacabana beach umbrellas",
+     "legenda": "Na areia",
+     "onde": "esq",
+     "em": "areia"
+    },
+    {
+     "id": "n11",
+     "numero": "11%",
+     "rotulo": "na areia",
+     "onde": "centro",
+     "tam": "m",
+     "em": "11%"
+    },
+    {
+     "id": "ruas",
+     "icone": "predio",
+     "onde": "dir",
+     "rotulo": "O resto",
+     "em": "ruas"
+    }
+   ],
+   "setas": [
+    {
+     "de": "n11",
+     "para": "areia",
+     "em": "areia",
+     "cor": "vermelho"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Os *números*.",
+   "quadro": "novo",
+   "fala": "Copacabana lidera a lista, com 869 crimes no período. Mas só 154 deles foram na beira-mar.",
+   "elementos": [
+    {
+     "id": "atlantica",
+     "foto": "Avenida Atlântica Copacabana",
+     "legenda": "Copacabana",
+     "onde": "esq",
+     "em": "Copacabana"
+    },
+    {
+     "id": "n869",
+     "numero": "869",
+     "rotulo": "no bairro",
+     "onde": "centro",
+     "tam": "p",
+     "em": "869"
+    },
+    {
+     "id": "n154",
+     "numero": "154",
+     "rotulo": "na beira-mar",
+     "onde": "dir",
+     "tam": "p",
+     "em": "154"
+    }
+   ],
+   "setas": [
+    {
+     "de": "n869",
+     "para": "n154",
+     "em": "Mas"
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "n154",
+     "tipo": "circulo",
+     "em": "beira-mar"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Os *números*.",
+   "quadro": "mesmo",
+   "fala": "Em Ipanema, foram 48 casos na praia. E esses números contam só o que foi registrado na delegacia.",
+   "elementos": [
+    {
+     "id": "n48",
+     "numero": "48",
+     "rotulo": "em Ipanema",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "dy": 30,
+     "em": "48"
+    },
+    {
+     "id": "bo",
+     "icone": "documento",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 30,
+     "rotulo": "Registro",
+     "em": "registrado"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Os *números*.",
+   "quadro": "mesmo",
+   "fala": "E o número de 11% nas praias, como a própria reportagem registra, também é questionado.",
+   "elementos": [
+    {
+     "id": "lupa2",
+     "icone": "lupa",
+     "onde": "alto",
+     "tam": "p",
+     "em": "questionado"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "n11",
+     "tipo": "circulo",
+     "em": "11%"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "Os *números*.",
+   "quadro": "geral",
+   "fala": "Ou seja, a areia preocupa, mas a maior parte dos casos acontece fora dela, nas ruas do bairro.",
+   "elementos": [],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "ruas",
+     "tipo": "sublinha",
+     "em": "fora"
+    }
+   ]
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O que a regra *diz*.",
+   "quadro": "novo",
+   "fala": "Em 11 de dezembro, o prefeito e o secretário de Segurança Urbana, Brenno Carnevale, apresentaram o plano deste verão.",
+   "elementos": [
+    {
+     "id": "f11",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|11",
+     "onde": "centro",
+     "em": "11 de dezembro"
+    },
+    {
+     "id": "cav2",
+     "rosto": "Eduardo Cavaliere",
+     "rotulo": "Prefeito",
+     "onde": "esq",
+     "tam": "p",
+     "em": "prefeito"
+    },
+    {
+     "id": "carnevale",
+     "personagem": {},
+     "rotulo": "Brenno Carnevale",
+     "onde": "dir",
+     "tam": "p",
+     "em": "Brenno"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O que a regra *diz*.",
+   "quadro": "mesmo",
+   "fala": "O plano prevê controle de acesso em trechos da orla, com gradis, e revista de quem chega à praia.",
+   "elementos": [
+    {
+     "id": "gradis",
+     "icone": "cadeado",
+     "onde": "baixo",
+     "tam": "p",
+     "rotulo": "Gradis",
+     "em": "gradis"
+    },
+    {
+     "id": "agente2",
+     "boneco": "apontando",
+     "espelhar": true,
+     "onde": "dir_baixo",
+     "tam": "p",
+     "em": "revista"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O que a regra *diz*.",
+   "quadro": "novo",
+   "fala": "São cerca de 60 pontos de checagem nos acessos às praias das zonas sul e sudoeste, com guardas, policiais e detectores de metal.",
+   "elementos": [
+    {
+     "id": "n60",
+     "numero": "60",
+     "rotulo": "pontos de checagem",
+     "onde": "centro",
+     "tam": "m",
+     "dy": -20,
+     "em": "60"
+    },
+    {
+     "id": "leblon2",
+     "foto": "Leblon beach",
+     "legenda": "Zona sul",
+     "onde": "esq",
+     "tam": "p",
+     "dy": -40,
+     "em": "sul"
+    },
+    {
+     "id": "barra",
+     "foto": "Barra da Tijuca beach",
+     "legenda": "Zona sudoeste",
+     "onde": "dir",
+     "tam": "p",
+     "dy": -40,
+     "em": "sudoeste"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O que a regra *diz*.",
+   "quadro": "mesmo",
+   "fala": "A lista vai do Flamengo, Botafogo e Urca até o Recreio e Grumari, passando por Copacabana, Ipanema e Leblon.",
+   "elementos": [
+    {
+     "id": "botafogo",
+     "foto": "Botafogo beach",
+     "legenda": "Botafogo",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "dy": 40,
+     "em": "Botafogo"
+    },
+    {
+     "id": "grumari",
+     "foto": "Grumari",
+     "legenda": "Grumari",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "dy": 40,
+     "em": "Grumari"
+    }
+   ],
+   "setas": [
+    {
+     "de": "n60",
+     "para": "botafogo",
+     "em": "Flamengo"
+    },
+    {
+     "de": "n60",
+     "para": "grumari",
+     "em": "Recreio"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O que a regra *diz*.",
+   "quadro": "novo",
+   "fala": "O que eles procuram: armas de fogo, facas, drogas, fogos de artifício e caixas de som, que são proibidas nas praias.",
+   "elementos": [
+    {
+     "id": "detector",
+     "icone": "lupa",
+     "onde": "centro",
+     "tam": "g",
+     "rotulo": "Detector",
+     "em": "procuram"
+    },
+    {
+     "id": "fogos",
+     "icone": "fogo",
+     "onde": "esq",
+     "tam": "p",
+     "rotulo": "Fogos",
+     "em": "fogos"
+    },
+    {
+     "id": "som",
+     "icone": "megafone",
+     "onde": "dir",
+     "tam": "p",
+     "rotulo": "Caixa de som",
+     "em": "caixas"
+    },
+    {
+     "id": "proibido",
+     "icone": "carimbo",
+     "texto_icone": "Proibido",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 60,
+     "em": "proibidas"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O que a regra *diz*.",
+   "quadro": "mesmo",
+   "fala": "Também há blitzes de trânsito e fiscalização de ambulantes e de estacionamento irregular. A orla foi dividida em dez regiões.",
+   "elementos": [
+    {
+     "id": "carro1",
+     "icone": "carro",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "em": "trânsito"
+    },
+    {
+     "id": "n10",
+     "numero": "10",
+     "rotulo": "regiões",
+     "onde": "alto",
+     "tam": "p",
+     "dy": -60,
+     "em": "dez"
+    },
+    {
+     "id": "pin1",
+     "icone": "pin",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "em": "regiões"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O que a regra *diz*.",
+   "quadro": "novo",
+   "fala": "O horário mais crítico, segundo a prefeitura, vai das 17h às 20h30, na saída das praias, quando há mais tumulto e depredação.",
+   "elementos": [
+    {
+     "id": "relogio1",
+     "icone": "relogio",
+     "onde": "esq",
+     "rotulo": "17h às 20h30",
+     "em": "horário"
+    },
+    {
+     "id": "bus2",
+     "foto": "Rio de Janeiro bus line",
+     "legenda": "Saída da praia",
+     "onde": "dir",
+     "tam": "p",
+     "em": "saída"
+    }
+   ],
+   "setas": [
+    {
+     "de": "relogio1",
+     "para": "bus2",
+     "em": "tumulto",
+     "cor": "vermelho"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O que a regra *diz*.",
+   "quadro": "mesmo",
+   "fala": "Em 27 de julho, cinco ônibus foram depredados em Copacabana, Ipanema e no Arpoador.",
+   "elementos": [
+    {
+     "id": "fjul",
+     "icone": "folhinha",
+     "texto_icone": "JUL|27",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "em": "27"
+    },
+    {
+     "id": "n5",
+     "numero": "5",
+     "rotulo": "ônibus depredados",
+     "onde": "baixo",
+     "tam": "p",
+     "em": "cinco"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "inicio",
+   "capitulo": "O que a regra *diz*.",
+   "quadro": "mesmo",
+   "fala": "E crianças e adolescentes sem responsável são abordados seguindo um protocolo combinado com o Ministério Público.",
+   "elementos": [
+    {
+     "id": "mp",
+     "icone": "balanca",
+     "onde": "alto",
+     "tam": "p",
+     "rotulo": "Ministério Público",
+     "em": "Ministério"
+    },
+    {
+     "id": "crianca",
+     "boneco": "parado",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "em": "crianças"
+    }
+   ],
+   "setas": [
+    {
+     "de": "mp",
+     "para": "crianca",
+     "em": "protocolo"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "O primeiro *dia*.",
+   "quadro": "novo",
+   "fala": "Até aqui, a história. Agora, o que aconteceu neste domingo, 13 de dezembro, o primeiro dia da operação.",
+   "elementos": [
+    {
+     "id": "f13",
+     "icone": "folhinha",
+     "texto_icone": "DEZ|13",
+     "onde": "centro",
+     "tam": "g",
+     "em": "13"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "O primeiro *dia*.",
+   "quadro": "mesmo",
+   "fala": "O tempo nublado afastou os banhistas. Mesmo assim, desde as 7h, os agentes já estavam nos acessos às praias.",
+   "elementos": [
+    {
+     "id": "nuvem",
+     "icone": "nuvem",
+     "onde": "esq_alto",
+     "tam": "p",
+     "em": "nublado"
+    },
+    {
+     "id": "relogio2",
+     "icone": "relogio",
+     "onde": "esq",
+     "tam": "p",
+     "dy": 40,
+     "rotulo": "7h",
+     "em": "7h"
+    },
+    {
+     "id": "pol2",
+     "icone": "policia",
+     "onde": "dir",
+     "rotulo": "Agentes",
+     "em": "agentes"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "O primeiro *dia*.",
+   "quadro": "mesmo",
+   "fala": "Segundo a Agência Brasil, a operação vai até fevereiro de 2027. Outros veículos falam em 60 dias, só nos fins de semana. As fontes divergem.",
+   "elementos": [
+    {
+     "id": "ffev27",
+     "icone": "folhinha",
+     "texto_icone": "FEV|2027",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "dy": 30,
+     "em": "fevereiro"
+    },
+    {
+     "id": "c60",
+     "icone": "caixa",
+     "texto_icone": "60 dias",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "dy": 30,
+     "em": "60 dias"
+    },
+    {
+     "id": "diverge",
+     "icone": "balanca",
+     "onde": "dir_alto",
+     "tam": "p",
+     "em": "divergem"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Quem *aprova*.",
+   "quadro": "novo",
+   "fala": "Entre quem passeia, a operação foi bem recebida. A turista Suelen Cristina Francisco Leite, de 29 anos, disse que a operação é importante.",
+   "elementos": [
+    {
+     "id": "ipa3",
+     "foto": "Ipanema beach",
+     "legenda": "Quem passeia",
+     "onde": "esq",
+     "em": "passeia"
+    },
+    {
+     "id": "suelen",
+     "boneco": "comemorando",
+     "cor": "verde",
+     "onde": "dir",
+     "dy": 40,
+     "rotulo": "Turista",
+     "em": "Suelen",
+     "balao": {
+      "texto": "É *importante*",
+      "em": "importante"
+     }
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Quem *aprova*.",
+   "quadro": "mesmo",
+   "fala": "Clara Lessa de Jesus, de 51 anos, disse que se sente mais tranquila. Para turistas e moradores, ver a polícia por perto passa segurança.",
+   "elementos": [
+    {
+     "id": "clara",
+     "boneco": "parado",
+     "cor": "verde",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 30,
+     "em": "Clara",
+     "balao": {
+      "texto": "Mais *tranquila*",
+      "em": "tranquila"
+     }
+    },
+    {
+     "id": "pol3",
+     "icone": "policia",
+     "onde": "alto",
+     "tam": "p",
+     "em": "polícia"
+    }
+   ],
+   "setas": [
+    {
+     "de": "pol3",
+     "para": "suelen",
+     "cor": "verde",
+     "em": "segurança"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Quem *critica*.",
+   "quadro": "novo",
+   "fala": "Já entre quem trabalha na areia, a queixa é outra: abordagem discriminatória, que atrapalha quem vai e volta entre o calçadão e a praia.",
+   "elementos": [
+    {
+     "id": "calcadao",
+     "foto": "Calçadão de Copacabana",
+     "legenda": "O calçadão",
+     "onde": "esq",
+     "em": "calçadão"
+    },
+    {
+     "id": "vendedor",
+     "boneco": "carregando",
+     "onde": "centro",
+     "rotulo": "Quem trabalha",
+     "em": "trabalha"
+    }
+   ],
+   "setas": [
+    {
+     "de": "vendedor",
+     "para": "calcadao",
+     "em": "volta"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Quem *critica*.",
+   "quadro": "mesmo",
+   "fala": "O entregador Jefferson, nome fictício, diz que é parado mesmo de capacete.",
+   "elementos": [
+    {
+     "id": "jefferson",
+     "icone": "entregador",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "rotulo": "Jefferson",
+     "em": "entregador"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Quem *critica*.",
+   "quadro": "mesmo",
+   "fala": "A vendedora Paula, também nome fictício, resume assim: para ela, é tolerância zero só com trabalhador.",
+   "elementos": [
+    {
+     "id": "paula",
+     "boneco": "mao_na_cabeca",
+     "onde": "dir_alto",
+     "tam": "p",
+     "dy": 40,
+     "rotulo": "Paula",
+     "em": "Paula",
+     "balao": {
+      "texto": "Só com *trabalhador*",
+      "em": "trabalhador"
+     }
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Quem *critica*.",
+   "quadro": "mesmo",
+   "fala": "Procurada, a Polícia Militar não comentou o que disseram os trabalhadores.",
+   "elementos": [
+    {
+     "id": "mic",
+     "icone": "microfone",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 40,
+     "rotulo": "PM",
+     "em": "Procurada"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "mic",
+     "tipo": "x",
+     "em": "não comentou"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Quem *critica*.",
+   "quadro": "novo",
+   "fala": "A deputada estadual eleita Luciana Boiteux, do PSOL, criticou o risco de revistas feitas pela cor da pele. Ela disse o seguinte.",
+   "elementos": [
+    {
+     "id": "boiteux",
+     "rosto": "Luciana Boiteux",
+     "mulher": true,
+     "rotulo": "Luciana Boiteux",
+     "onde": "esq",
+     "em": "Luciana"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Quem *critica*.",
+   "quadro": "mesmo",
+   "fala": "Não podemos aceitar que o endereço de alguém, a cor ou condição social sejam transformados em justificativa para o constrangimento.",
+   "elementos": [
+    {
+     "id": "cit",
+     "citacao": {
+      "texto": "Não podemos aceitar que o endereço de alguém, a cor ou condição social sejam transformados em justificativa para o constrangimento.",
+      "autor": "Luciana Boiteux, deputada estadual eleita (PSOL)"
+     },
+     "onde": "dir",
+     "dx": -60,
+     "em": "Não podemos"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "cit",
+     "tipo": "sublinha",
+     "em": "constrangimento"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "O que diz a *prefeitura*.",
+   "quadro": "novo",
+   "fala": "Do outro lado, a prefeitura diz que o objetivo da operação é um só: reduzir os furtos e os roubos na orla durante o verão.",
+   "elementos": [
+    {
+     "id": "cav3",
+     "rosto": "Eduardo Cavaliere",
+     "rotulo": "Prefeitura",
+     "onde": "esq",
+     "em": "prefeitura"
+    },
+    {
+     "id": "menos",
+     "icone": "seta_baixa",
+     "onde": "dir",
+     "rotulo": "Furtos e roubos",
+     "em": "reduzir"
+    }
+   ],
+   "setas": [
+    {
+     "de": "cav3",
+     "para": "menos",
+     "em": "objetivo"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "O que diz a *prefeitura*.",
+   "quadro": "mesmo",
+   "fala": "A fiscalização também mira os ônibus fretados irregulares, que não vão poder chegar à orla.",
+   "elementos": [
+    {
+     "id": "fretado",
+     "icone": "onibus",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 30,
+     "rotulo": "Fretado irregular",
+     "em": "fretados"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "fretado",
+     "tipo": "x",
+     "em": "não vão"
+    }
+   ]
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Os dois *lados*.",
+   "quadro": "novo",
+   "fala": "Juntando tudo: de um lado, quem passeia e se sente mais seguro. Do outro, quem trabalha na areia e se sente alvo.",
+   "elementos": [
+    {
+     "id": "balanca2",
+     "icone": "balanca",
+     "onde": "centro",
+     "tam": "g",
+     "em": "Juntando"
+    },
+    {
+     "id": "lado1",
+     "boneco": "comemorando",
+     "cor": "verde",
+     "onde": "esq",
+     "rotulo": "Quem passeia",
+     "em": "passeia"
+    },
+    {
+     "id": "lado2",
+     "boneco": "preocupado",
+     "cor": "vermelho",
+     "onde": "dir",
+     "rotulo": "Quem trabalha",
+     "em": "trabalha"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Os dois *lados*.",
+   "quadro": "mesmo",
+   "fala": "E no meio, um dado que os dois lados vão usar: quase nove em cada dez ocorrências aconteceram fora da areia.",
+   "elementos": [
+    {
+     "id": "n89",
+     "numero": "89%",
+     "rotulo": "fora da areia",
+     "onde": "alto",
+     "tam": "p",
+     "dy": -60,
+     "em": "nove"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "meio",
+   "capitulo": "Os dois *lados*.",
+   "quadro": "geral",
+   "fala": "É esse o debate que a operação abriu no Rio neste verão.",
+   "elementos": [],
+   "setas": [
+    {
+     "de": "menos",
+     "para": "balanca2",
+     "em": "debate"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "O que vem *agora*.",
+   "quadro": "novo",
+   "fala": "Daqui para frente, a operação segue pelo verão, e a discussão sobre as abordagens e sobre os números deve continuar.",
+   "elementos": [
+    {
+     "id": "cal1",
+     "icone": "calendario",
+     "onde": "esq",
+     "rotulo": "Todo o verão",
+     "em": "verão"
+    },
+    {
+     "id": "praia9",
+     "foto": "Praia Vermelha Rio de Janeiro",
+     "legenda": "Verão no Rio",
+     "onde": "dir",
+     "tam": "p",
+     "dy": -40,
+     "em": "operação"
+    }
+   ],
+   "setas": [
+    {
+     "de": "cal1",
+     "para": "praia9",
+     "em": "discussão"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "O que vem *agora*.",
+   "quadro": "mesmo",
+   "fala": "Na zona oeste, Prainha, Grumari e a praia de Guaratiba terão controle de lotação de veículos.",
+   "elementos": [
+    {
+     "id": "prainha",
+     "foto": "Prainha Rio de Janeiro beach",
+     "legenda": "Prainha",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 30,
+     "em": "Prainha"
+    },
+    {
+     "id": "carro2",
+     "icone": "carro",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "dy": 30,
+     "em": "veículos"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "O que vem *agora*.",
+   "quadro": "mesmo",
+   "fala": "E a frota das principais linhas de ônibus que levam às praias será reforçada em até 50%.",
+   "elementos": [
+    {
+     "id": "n50",
+     "numero": "50%",
+     "rotulo": "mais ônibus",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "dy": 60,
+     "em": "50%"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "No seu *bolso*.",
+   "quadro": "novo",
+   "fala": "E como isso pesa na sua vida? Se você vai à praia, pode ser parado e revistado no acesso. Vale levar só o necessário.",
+   "elementos": [
+    {
+     "id": "voce2",
+     "boneco": "segurando",
+     "item": "sacola",
+     "onde": "esq",
+     "rotulo": "Você",
+     "em": "você"
+    },
+    {
+     "id": "porta",
+     "icone": "porta",
+     "onde": "centro",
+     "rotulo": "Acesso",
+     "em": "acesso"
+    },
+    {
+     "id": "pol4",
+     "icone": "policia",
+     "onde": "dir",
+     "em": "revistado"
+    }
+   ],
+   "setas": [
+    {
+     "de": "voce2",
+     "para": "porta",
+     "em": "necessário"
+    }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "No seu *bolso*.",
+   "quadro": "mesmo",
+   "fala": "Deixe em casa a caixa de som, e nada de faca ou fogos. Isso evita dor de cabeça logo na entrada.",
+   "elementos": [
+    {
+     "id": "som2",
+     "icone": "megafone",
+     "onde": "baixo",
+     "tam": "p",
+     "dy": 40,
+     "em": "caixa de som"
+    }
+   ],
+   "setas": [],
+   "marcas": [
+    {
+     "alvo": "som2",
+     "tipo": "x",
+     "em": "nada de"
+    }
+   ]
+  },
+  {
+   "ato": "fim",
+   "capitulo": "No seu *bolso*.",
+   "quadro": "mesmo",
+   "fala": "Se achar que a abordagem foi abusiva ou discriminatória, anote o local, o horário e, se der, a identificação dos agentes.",
+   "elementos": [
+    {
+     "id": "anote",
+     "icone": "documento",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "dy": 40,
+     "rotulo": "Anote",
+     "em": "anote"
+    },
+    {
+     "id": "pin2",
+     "icone": "pin",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "dy": 40,
+     "rotulo": "Local e hora",
+     "em": "local"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "*Resumindo*.",
+   "quadro": "novo",
+   "fala": "Resumindo. Desde domingo, quem chega às praias das zonas sul e sudoeste do Rio pode ser revistado, com detectores de metal.",
+   "elementos": [
+    {
+     "id": "resumo",
+     "foto": "Praia do Leme Rio de Janeiro",
+     "legenda": "Praias do Rio",
+     "onde": "centro",
+     "tam": "m",
+     "dy": -30,
+     "em": "praias"
+    },
+    {
+     "id": "lupa3",
+     "icone": "lupa",
+     "onde": "esq_baixo",
+     "tam": "p",
+     "em": "detectores"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "*Resumindo*.",
+   "quadro": "mesmo",
+   "fala": "Turistas aprovam. Trabalhadores da orla falam em abordagem injusta. E a prefeitura diz que quer menos furtos e roubos.",
+   "elementos": [
+    {
+     "id": "tur",
+     "boneco": "comemorando",
+     "cor": "verde",
+     "onde": "esq",
+     "tam": "p",
+     "dy": -40,
+     "em": "Turistas"
+    },
+    {
+     "id": "trab2",
+     "boneco": "preocupado",
+     "cor": "vermelho",
+     "onde": "dir",
+     "tam": "p",
+     "dy": -40,
+     "em": "Trabalhadores"
+    },
+    {
+     "id": "gov2",
+     "icone": "governo",
+     "onde": "dir_baixo",
+     "tam": "p",
+     "em": "prefeitura"
+    }
+   ],
+   "setas": [],
+   "marcas": []
+  },
+  {
+   "ato": "fim",
+   "capitulo": "*Resumindo*.",
+   "quadro": "geral",
+   "fala": "E a pergunta que fica é antiga: como deixar a praia segura sem que ela deixe de ser de todo mundo?",
+   "elementos": [],
+   "setas": [
+    {
+     "de": "resumo",
+     "para": "f1992",
+     "cor": "vermelho",
+     "em": "antiga"
+    }
+   ],
+   "marcas": [
+    {
+     "alvo": "resumo",
+     "tipo": "circulo",
+     "em": "todo mundo"
+    }
+   ]
+  }
  ]
 }
