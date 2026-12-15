@@ -327,6 +327,7 @@ else if (passo === 'feito') {
   // todos os vídeos do dia já foram para o YouTube? (a edição roda 2 vezes de madrugada: a 2ª não refaz os vídeos)
   const lista = existsSync(join(pastaDia(dia), 'lista.json')) ? JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')) : [];
   const env = await lerEnviados().catch(() => ({}));
-  console.log(lista.length && lista.every((x) => env[`${dia}/${x.n}/youtube`]?.status === 'ok') ? 'sim' : 'nao');
+  const daVez = lista.slice(0, CFG.videosPorDia || 3);
+  console.log(daVez.length && daVez.every((x) => env[`${dia}/${x.n}/youtube`]?.status === 'ok') ? 'sim' : 'nao');
 }
 else throw new Error(`passo desconhecido: ${passo}`);
