@@ -323,7 +323,13 @@ else if (passo === 'publicar') {
   if (erros.length) process.exitCode = 2; // o passo "fila" roda mesmo assim e conta no Telegram
 } else if (passo === 'fila') await fila(dia, saida);
 else if (passo === 'automatico') console.log(CFG.automatico ? 'sim' : 'nao');
-else if (passo === 'feito') {
+else if (passo === 'faltam') {
+  // números das notícias do dia (as videosPorDia primeiras) que ainda não foram para o YouTube, em JSON
+  const lista = existsSync(join(pastaDia(dia), 'lista.json')) ? JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')) : [];
+  const env = await lerEnviados().catch(() => null);
+  const daVez = lista.slice(0, CFG.videosPorDia || 3).map((x) => x.n);
+  console.log(JSON.stringify(env ? daVez.filter((n) => env[`${dia}/${n}/youtube`]?.status !== 'ok') : daVez));
+} else if (passo === 'feito') {
   // todos os vídeos do dia já foram para o YouTube? (a edição roda 2 vezes de madrugada: a 2ª não refaz os vídeos)
   const lista = existsSync(join(pastaDia(dia), 'lista.json')) ? JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')) : [];
   const env = await lerEnviados().catch(() => ({}));

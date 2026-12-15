@@ -15,6 +15,9 @@ on:
   workflow_run:
     workflows: ['Edição automática do dia']
     types: [completed]
+  # 2ª tentativa às 8h40 (a cota do Claude da madrugada já renovou): faz só os vídeos do dia que faltaram
+  schedule:
+    - cron: '40 11 * * 1-5'
   workflow_dispatch:
     inputs:
       data:
@@ -31,6 +34,10 @@ on:
       so:
         description: 'Só estas notícias (ex.: 1 ou 1,3). Vazio = todas'
         required: false
+      faltam:
+        description: 'sim = só os vídeos do dia que ainda não foram para o YouTube (o despertador usa às 8h34)'
+        required: false
+        default: 'nao'
       links:
         description: 'Vídeos já no YouTube pelo Studio (ex.: 1=https://youtu.be/x,1s=https://youtube.com/shorts/y)'
         required: false
@@ -44,7 +51,7 @@ concurrency:
 
 jobs:
   preparar:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -88,11 +95,10 @@ jobs:
         run: |
           node bot/video/videos.mjs preparar "$D"
           # rodada automática repetida (a edição roda 2 vezes): vídeos do dia já postados = nada a fazer
-          if [ "${{ github.event_name }}" = workflow_run ] && [ "$(node bot/video/videos.mjs feito "$D")" = sim ]; then
-            echo "Os vídeos de $D já foram para o YouTube."; echo "noticias=[]" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          # 3 vídeos por dia, as notícias principais (pedido do Henrique, 15/12: 5 de uma vez estouraram a cota do Claude)
-          L=$(node -e "const so=(process.env.SO||'').split(',').filter(Boolean).map(Number);const max=require('./bot/video/config.json').videosPorDia||3;const ns=require('./edicoes-claude/videos/$D/lista.json').map(x=>x.n);console.log(JSON.stringify(so.length?ns.filter(n=>so.includes(n)):ns.slice(0,max)))")
+          # 3 vídeos por dia, as notícias principais (pedido do Henrique, 15/12: 5 de uma vez estouraram a cota do Claude).
+          # Rodada automática (madrugada ou a 2ª tentativa das 8h40): só os que ainda não foram para o YouTube
+          if [ -n "$SO" ] || { [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.faltam }}" != sim ]; }; then FALTAM=todas; else FALTAM=$(node bot/video/videos.mjs faltam "$D"); fi
+          L=$(node -e "const so=(process.env.SO||'').split(',').filter(Boolean).map(Number);const max=require('./bot/video/config.json').videosPorDia||3;const ns=require('./edicoes-claude/videos/$D/lista.json').map(x=>x.n);const f='$FALTAM'==='todas'?null:JSON.parse('$FALTAM');console.log(JSON.stringify(so.length?ns.filter(n=>so.includes(n)):ns.slice(0,max).filter(n=>!f||f.includes(n))))")
           echo "noticias=$L" >> "$GITHUB_OUTPUT"
           echo "Notícias: $L"
 
