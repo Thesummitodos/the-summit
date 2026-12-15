@@ -1,0 +1,306 @@
+=== EDIÇÃO ===
+numero: 23
+data: 15/12/2026
+dia_coberto: segunda-feira, 14 de dezembro
+abertura_titulo: luto, banco e bolsa
+abertura: bom dia. morre o cacique raoni e lula decreta luto de três dias, o governo do df promete solução para o brb em poucos dias e a bolsa fecha no menor nível desde janeiro.
+capa_destaque: 3 dias
+capa_manchete: Morre o cacique Raoni, e Lula decreta luto oficial de três dias
+capa_foto: Cacique Raoni Metyktire | Imagem: a definir
+chamadas:
+- Direitos | Morre o cacique Raoni, e Lula decreta luto de três dias
+- Seu bolso | Juízes ganham mais em 23 tribunais, e o projeto dos supersalários espera
+- Seu bolso | Governadora do DF promete solução para o BRB em poucos dias
+- Seu bolso | Bolsa fecha no menor nível desde janeiro, e o dólar sobe a R$ 5,77
+---
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seus direitos · Povos indígenas
+titulo: Morre o cacique Raoni, e Lula decreta luto oficial de três dias
+linha_fina: Líder do povo Kayapó, ele lutava contra um câncer. Em novembro, viu o governo reconhecer os limites da terra onde nasceu
+autor: Redação The Summit
+foto: Cacique Raoni Metyktire | Imagem: a definir
+busca_foto: Raoni Metuktire | Cacique Raoni | Kayapó
+numeros:
+- 3 dias | Luto oficial decretado por Lula
+- 94 anos | Idade, segundo o JOTA
+- 362 mil | Hectares da Terra Kapôt Nhĩnore
+- 83% | Da terra com floresta preservada
+citacao: Raoni nos deixa, mas seu espírito corajoso e inabalável segue vivo. | Lula, em rede social
+resumo: O cacique Raoni Metyktire, líder do povo Mebêngôkre (Kayapó), morreu na segunda (14), em Mato Grosso, aos 94 anos, segundo o JOTA. Ele lutava contra um câncer no aparelho digestivo. O presidente Lula decretou luto oficial de três dias e o chamou de gigante e referência na defesa dos povos indígenas e do meio ambiente. // Em novembro, o governo reconheceu os limites da Terra Indígena Kapôt Nhĩnore, de 362 mil hectares, onde Raoni nasceu. O presidente da França, a Unesco e os comandos da Câmara e do Senado lamentaram a morte. Lula diz que a proteção dos territórios indígenas segue como compromisso do governo.
+em_uma_linha: O luto vale por três dias, e o governo diz que a proteção dos territórios indígenas segue como compromisso.
+chamada_insta: Morre o cacique Raoni, e Lula decreta luto oficial de três dias.
+fontes:
+- Agência Brasil: luto oficial e homenagens (14/12/2026)
+- BBC Brasil: reações no Brasil e no exterior (14/12/2026)
+- Valor: "Morre Raoni, o cacique que viveu entre dois mundos" (14/12/2026)
+- JOTA: idade e trajetória de Raoni (14/12/2026)
+---
+O cacique Raoni Metyktire, líder do povo Mebêngôkre (Kayapó), morreu nesta segunda-feira (14), em Mato Grosso. Ele lutava contra um câncer no aparelho digestivo, segundo o Valor. O JOTA informa que tinha 94 anos. O presidente Luiz Inácio Lula da Silva decretou luto oficial de três dias.
+
+## O que Lula disse
+
+Em rede social, Lula chamou Raoni de gigante e de referência na defesa dos povos indígenas e do meio ambiente. Lembrou o último encontro, em novembro, quando o Estado brasileiro reconheceu os limites da Terra Indígena Kapôt Nhĩnore, de 362 mil hectares, e a posse dela para o povo Mẽbêngôkre. "Este era um antigo sonho de Raoni e um avanço importante para a proteção de seu povo", escreveu.
+
+## As homenagens
+
+O presidente da França, Emmanuel Macron, disse que perdeu um amigo e que o país vai manter a promessa de continuar a luta de Raoni. A Unesco manifestou condolências ao povo Kayapó. Os presidentes do Senado, Davi Alcolumbre, e da Câmara, Hugo Motta, também lamentaram. A Articulação dos Povos Indígenas do Brasil (APIB) disse que Raoni "ancestralizou" e que a luta segue viva.
+
+## A terra onde ele nasceu
+
+A Terra Kapôt Nhĩnore fica na divisa entre Mato Grosso e Pará. Segundo o Valor, 83% da área preserva cobertura florestal. A demarcação era reivindicada há décadas por Raoni.
+
+:::quadro O que se sabe
+- **Luto:** três dias, por decreto de Lula.
+- **Despedida:** o corpo é velado em Mato Grosso e será levado à aldeia kayapó para um ritual, segundo o G1.
+- **Terra:** 362 mil hectares com limites reconhecidos em novembro.
+:::
+
+## O que muda agora
+
+Lula afirmou que a proteção dos territórios indígenas "seguirá sendo um compromisso de nosso governo". O luto oficial vale pelos próximos três dias.
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Dinheiro público
+titulo: Juízes ganham mais em 23 tribunais, e o projeto dos supersalários espera
+linha_fina: Estudo vê penduricalhos trocados de lugar depois da regra do STF. Alckmin ouve Motta e Alcolumbre antes de Lula decidir enviar o texto
+autor: Redação The Summit
+foto: Plenário do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Geraldo Alckmin
+numeros:
+- 23 de 40 | Tribunais com salário maior
+- 39% | Juízes que passaram a ganhar mais
+- R$ 442 mi | Acúmulo de função, ante R$ 151 mi
+- R$ 46.366 | Teto mensal do funcionalismo
+citacao: A decisão do STF não acabou com os supersalários, apenas trocou os penduricalhos de lugar. | Jessika Moreira, diretora do Movimento Pessoas à Frente
+resumo: Os salários de magistrados subiram em 23 dos 40 tribunais analisados depois da decisão do STF que limitou os penduricalhos, segundo estudo divulgado na segunda (14). Os tribunais cortaram R$ 731 milhões em verbas proibidas, mas outros pagamentos subiram R$ 723 milhões, e 39% dos juízes passaram a ganhar mais. // O teto do funcionalismo é de R$ 46.366,19. O vice Geraldo Alckmin ouviu Motta e Alcolumbre sobre o projeto contra supersalários, mas o governo ainda não decidiu quando enviá-lo ao Congresso. Seu contracheque não muda hoje; o que está em jogo é como o dinheiro público é gasto.
+em_uma_linha: Nada muda no seu contracheque hoje, mas o uso do dinheiro público depende de o projeto sair do papel.
+chamada_insta: Juízes ganham mais em 23 tribunais, e o projeto contra supersalários ainda espera.
+fontes:
+- G1: estudo sobre salários de juízes e reunião de Alckmin (14/12/2026)
+- Folha: levantamento sobre penduricalhos (14/12/2026)
+- CNN Brasil: reunião com Motta e Alcolumbre (14/12/2026)
+- Valor: reunião na vice-presidência (14/12/2026)
+---
+Os salários dos juízes subiram em 23 dos 40 tribunais analisados depois da decisão do Supremo Tribunal Federal (STF) que limitou os chamados penduricalhos. São verbas extras que permitem passar do teto do funcionalismo, hoje de R$ 46.366,19. Os dados são de um estudo da Transparência Brasil, do Movimento Pessoas à Frente e da República.org, divulgado nesta segunda (14).
+
+## O que o estudo mostra
+
+Na comparação de julho a setembro de 2026 com o mesmo período de 2025, os tribunais cortaram R$ 731 milhões em verbas proibidas. Outros pagamentos, porém, subiram R$ 723 milhões. Segundo o estudo, 39% dos magistrados passaram a receber mais. A gratificação por exercício cumulativo de jurisdição foi de R$ 151 milhões para R$ 442 milhões. Em setembro, só 592 de 17.805 juízes ficaram no teto ou abaixo dele. Receber acima do limite não é necessariamente irregular, porque a regra atual permite algumas parcelas.
+
+## O outro lado dos números
+
+O total líquido pago caiu 24,9%, mas principalmente porque os pagamentos retroativos foram suspensos. Eles podem voltar depois de auditoria e aval do STF. Sem os retroativos, a queda é de 6,4%.
+
+## O que o governo faz
+
+O presidente em exercício, Geraldo Alckmin (PSB), recebeu na segunda os presidentes da Câmara, Hugo Motta, e do Senado, Davi Alcolumbre, para discutir o projeto contra os supersalários. O ministro da Fazenda, Dario Durigan, queria enviar o texto ainda no mesmo dia. O governo preferiu ouvir antes os Poderes. Segundo o líder do governo na Câmara, Paulo Pimenta, Alckmin vai reportar a conversa a Lula, que decide se é a hora de encaminhar o projeto.
+
+## O que isso muda pra você
+
+Nada muda no seu contracheque hoje. O que está em jogo é o uso do dinheiro público: o pacote fiscal já deu até 60 dias para o Congresso definir quais pagamentos entram no cálculo do teto. O governo não disse se o novo projeto trata dos penduricalhos.
+
+:::quadro Onde está o assunto
+- **Projeto do governo:** ainda não foi enviado ao Congresso.
+- **Pacote fiscal:** prazo de até 60 dias para definir o que entra no teto.
+- **Retroativos dos juízes:** suspensos, mas podem voltar.
+:::
+
+## O que muda agora
+
+Alckmin segue a rodada de conversas antes de falar com Lula. A decisão sobre enviar o texto ainda não saiu.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Bancos
+titulo: Governadora do DF promete solução para o BRB em poucos dias
+linha_fina: Durigan descarta a compra pela Caixa. Celina Leão diz que há convergência e que medidas podem sair nesta terça (15)
+autor: Redação The Summit
+foto: Fachada da sede do Banco de Brasília | Imagem: a definir
+busca_foto: Banco de Brasília | Celina Leão | Dario Durigan
+numeros:
+- 16,7 bi | R$ movimentados com o Master
+- 12,2 bi | R$ com indícios de irregularidade
+- 6,6 bi | R$ de prejuízo, estimativa de 2026
+- 53% | Do capital com o governo do DF
+citacao: Nós estamos encaminhando uma solução definitiva em poucos dias. | Celina Leão, governadora do Distrito Federal
+resumo: A governadora do DF, Celina Leão, disse na segunda (14) que uma solução definitiva para o Banco de Brasília (BRB) sai em poucos dias. Ela se reuniu por mais de uma hora com o ministro da Fazenda, Dario Durigan, e não deu detalhes. Medidas podem ser anunciadas nesta terça (15). // Durigan descartou a compra do BRB pela Caixa. A crise vem de operações com o Banco Master: o BRB movimentou R$ 16,7 bilhões, e a PF vê indícios de irregularidade em ao menos R$ 12,2 bilhões. Celina falou para tranquilizar os correntistas. Até agora, nenhuma decisão foi tomada.
+em_uma_linha: Se você tem conta no BRB, acompanhe os comunicados do banco e do governo do DF nos próximos dias.
+chamada_insta: A governadora do DF promete solução para o BRB em poucos dias.
+fontes:
+- Agência Brasil: reunião com Durigan e dados da PF (14/12/2026)
+- G1: declarações de Celina Leão e de Durigan (14/12/2026)
+- Valor: reunião com Durigan e Trabuco (14/12/2026)
+- InfoMoney: encaminhamento da solução (14/12/2026)
+---
+Uma solução definitiva para o Banco de Brasília (BRB) sairá em poucos dias, disse nesta segunda-feira (14) a governadora do Distrito Federal, Celina Leão (PP), depois de se reunir com o ministro da Fazenda, Dario Durigan. Ela afirmou que nenhuma decisão foi tomada, mas que há convergência entre os envolvidos. O encontro durou cerca de uma hora e 20 minutos. O futuro ministro da Fazenda, Luiz Carlos Trabuco, participou por videoconferência.
+
+## O que Durigan descartou
+
+Mais cedo, Durigan disse que o caminho não é a compra do BRB pela Caixa Econômica Federal: "Não se trata de federalização do banco". Na quarta (9), a Câmara Legislativa do DF aprovou projetos que abrem caminho para federalizar ou privatizar o banco, com a federalização como opção preferencial.
+
+## Como chegamos aqui
+
+A crise está ligada ao Banco Master, liquidado pelo Banco Central em novembro de 2025. Segundo a Polícia Federal, o BRB movimentou R$ 16,7 bilhões em operações com o Master, e ao menos R$ 12,2 bilhões têm indícios de irregularidade. O prejuízo foi estimado em R$ 6,6 bilhões no início de 2026. O banco está com o registro suspenso na Comissão de Valores Mobiliários (CVM), impedido de negociar ações na B3, e não atualiza seus dados financeiros há mais de um ano. O governo do DF tem cerca de 53% do capital.
+
+## O que isso muda pra você
+
+Celina disse que decidiu falar para tranquilizar os correntistas. As reportagens não trazem mudança nas contas dos clientes. Se você tem conta ou investimento no BRB, acompanhe os comunicados oficiais do banco e do governo do DF.
+
+:::quadro Para acompanhar
+- **Terça (15):** possível anúncio de medidas e novo encontro com o governo federal.
+- **Em poucos dias:** a "solução definitiva", segundo a governadora.
+:::
+
+## O que muda agora
+
+Funcionários do BRB protestaram na portaria do Ministério da Fazenda com a faixa "Federalização sim! Privatização não!". Os detalhes da solução ainda não foram divulgados.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Mercados
+titulo: Bolsa fecha no menor nível desde janeiro, e o dólar sobe a R$ 5,77
+linha_fina: A queda da Vale puxou o Ibovespa, e a perspectiva de juros altos nos EUA pesou no câmbio
+autor: Redação The Summit
+foto: Painel de cotações da B3, em São Paulo | Imagem: a definir
+busca_foto: B3 São Paulo | Ibovespa
+numeros:
+- R$ 5,77 | Dólar, alta de 0,40%
+- 163,5 mil | Ibovespa, queda de 0,98%
+- 8,30% | Queda do Ibovespa em dezembro
+- 4,33% | Queda das ações da Vale
+citacao: Aceitar a "discriminação tarifária" entre países equivale a usar o "comércio como arma". | Lula, no G20, segundo o G1
+resumo: O dólar comercial fechou a segunda (14) em alta de 0,40%, a R$ 5,7733. O Ibovespa caiu 0,98%, para 163.550 pontos, o menor nível de fechamento desde 13 de janeiro, no terceiro pregão seguido de perdas. As ações da Vale recuaram 4,33%, com o minério de ferro em baixa na China. // Em dezembro, o dólar acumula alta de cerca de 3,7%, e o Ibovespa, queda de 8,30%. O Fed indicou possíveis novas altas de juros em 2027, o que costuma fortalecer o dólar. Para você, dólar mais caro pesa em importados e viagens. Quem investe em ações vê a carteira oscilar.
+em_uma_linha: Dólar mais caro pesa em importados e viagens; a queda da bolsa mexe com quem tem ações ou fundos.
+chamada_insta: A bolsa fecha no menor nível desde janeiro, e o dólar sobe a R$ 5,77.
+fontes:
+- Agência Brasil: fechamento do dólar e do Ibovespa (14/12/2026)
+- G1: Ibovespa, G20 e pacote fiscal (14/12/2026)
+- Money Times: queda da Vale e dos bancos (14/12/2026)
+---
+O dólar fechou em alta nesta segunda-feira (14), acompanhando a valorização da moeda americana no mercado internacional. O Ibovespa recuou quase 1% e renovou a mínima de fechamento desde janeiro.
+
+## O que aconteceu
+
+O dólar comercial subiu 0,40%, a R$ 5,7733. Durante o pregão, oscilou entre R$ 5,761 e R$ 5,79. Em dezembro, a moeda acumula valorização de cerca de 3,7%. O Ibovespa fechou em queda de 0,98%, aos 163.550 pontos, o menor nível desde 13 de janeiro, e perde 8,30% no mês. O ganho no ano caiu para 1,51%.
+
+## O que puxou a queda
+
+As ações da Vale caíram 4,33%, com a baixa do minério de ferro na China. Os papéis de bancos e da Petrobras também terminaram pressionados. No exterior, o Federal Reserve (Fed, banco central dos EUA) indicou a possibilidade de novos aumentos de juros em 2027. Juros altos nos EUA costumam fortalecer o dólar. O mercado também aguarda decisões de juros do Banco Central Europeu, do Banco do Japão e do Banco da Inglaterra.
+
+## O pano de fundo no Brasil
+
+O Congresso concluiu na semana passada a votação do pacote fiscal. O governo estimou inicialmente R$ 100,4 bilhões de impacto em 2027, mas o ministro do Planejamento, Bruno Moretti, calcula que as mudanças feitas pelos parlamentares reduzam o valor para R$ 92 bilhões.
+
+## O que isso muda pra você
+
+Dólar mais caro encarece produtos importados e passagens internacionais. Se você tem ações ou fundos de ações, a queda do mês aparece no saldo, mas oscilação não é perda definitiva. O vaivém de um dia não deve guiar decisões de longo prazo.
+
+:::quadro Números do dia
+- **Dólar:** R$ 5,7733, alta de 0,40%.
+- **Ibovespa:** 163.550 pontos, queda de 0,98%.
+- **Brent:** US$ 84,78 o barril, estável.
+:::
+
+## O que muda agora
+
+A cúpula do G20, em Miami, segue nesta terça (15), com debates sobre energia e tecnologia. O mercado olha as decisões de juros no exterior e os próximos passos do pacote fiscal.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Direitos humanos
+titulo: Estado pede desculpas pela chacina da Candelária e promete indenizar sobreviventes
+linha_fina: A reparação inclui dinheiro a sobreviventes e a familiares, com provas menos formais, e um censo da população de rua pelo IBGE
+autor: Redação The Summit
+foto: Igreja da Candelária, no centro do Rio de Janeiro | Imagem: a definir
+busca_foto: Igreja da Candelária | Candelária Rio de Janeiro
+numeros:
+- 8 | Mortos na chacina, em 1993
+- 33 anos | Da chacina ao pedido de desculpas
+- 1998 | Caso na Comissão Interamericana
+- 1ª vez | Governador em pedido assim
+citacao: Pelos meus companheiros que partiram, por nós que sobrevivemos e pelas crianças que ainda precisam ser protegidas, do maior para o menor: "Candelária nunca mais". | Érica Nunes, sobrevivente
+resumo: O Estado brasileiro pediu desculpas na segunda (14) pela Chacina da Candelária, de 1993, e por atentados contra sobreviventes. Em evento no MPF, no Rio, órgãos federais e estaduais pactuaram reparações, como indenizações em dinheiro a sobreviventes e a familiares das vítimas. // Quem não tiver documentos formais pode se habilitar com outras provas, como imagens, registros de saúde e recortes de jornal. Também estão previstos um plano de proteção a defensores de direitos humanos e um censo da população de rua feito pelo IBGE. O governador interino do Rio, Ricardo Couto, também pediu desculpas.
+em_uma_linha: Sobreviventes e familiares podem provar o direito à indenização com imagens e registros de saúde.
+chamada_insta: O Estado pede desculpas pela chacina da Candelária e promete indenizar sobreviventes.
+fontes:
+- Agência Brasil: pedido de desculpas e medidas de reparação (14/12/2026)
+- Comissão Interamericana de Direitos Humanos: condenação do Brasil, citada pela Agência Brasil
+---
+O Estado brasileiro pediu desculpas pela Chacina da Candelária, ocorrida em 1993, e por atentados contra sobreviventes. Em evento na sede do Ministério Público Federal (MPF), no Rio de Janeiro, nesta segunda-feira (14), órgãos federais e estaduais pactuaram medidas de reparação, como indenizações em dinheiro a sobreviventes e a familiares de vítimas e a formalização de políticas públicas.
+
+## O que aconteceu em 1993
+
+Em 23 de julho de 1993, oito crianças, adolescentes e jovens em situação de rua foram assassinados perto da Igreja da Candelária, no centro do Rio. Cerca de 40 pessoas dormiam no entorno da igreja naquele dia. Um dos sobreviventes, Wagner dos Santos, sofreu um novo atentado em 1994 e se tornou um marco no debate sobre proteção a testemunhas. Ele ainda vive no exterior. Organizações acompanham o caso desde 1998 na Comissão Interamericana de Direitos Humanos, que condenou o Brasil.
+
+## O que foi pactuado
+
+Além da indenização, haverá um plano estadual de proteção a defensores de direitos humanos, capacitação de promotores e juízes no início de carreira, atenção à saúde mental dos sobreviventes e um censo da população de rua, com registro de crianças e adolescentes, feito pelo IBGE. Um valor será reservado aos parentes de "Gambazinho", um dos mortos, que nunca teve o nome civil identificado. Pela primeira vez em um caso de condenação internacional, um governador participou do pedido de desculpas: o interino, Ricardo Couto.
+
+## O que isso muda pra você
+
+Terão direito à indenização sobreviventes e familiares de vítimas que comprovarem, com imagens, documentos de saúde ou registros de jornais, explicou Helena Rocha, do Centro pela Justiça e Direito Internacional (Cejil). Como as vítimas viviam na rua, há uma cláusula que aceita provas menos formais.
+
+:::quadro Medidas anunciadas
+- **Indenização:** a sobreviventes e a familiares das vítimas.
+- **Proteção:** plano estadual para defensores de direitos humanos.
+- **Censo:** população de rua, com crianças e adolescentes, pelo IBGE.
+:::
+
+## O que muda agora
+
+A ministra dos Direitos Humanos, Janine Mello, disse que a proteção da infância deve ter prioridade. Jurema Werneck, da Anistia Internacional, pediu mais agilidade do Estado e criticou a Operação Tolerância Zero da prefeitura do Rio.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: Focus vê inflação de 5,20%, e o crédito segue caro
+linha_fina: A previsão de preços subiu de novo e o PIB de 2027 encolheu. Com esse quadro, o juro alto veio para ficar mais um tempo.
+chamada_insta: Focus vê inflação de 5,20%, e o crédito segue caro
+numeros:
+- 5,20% | IPCA 2026 no Focus
+- 13,75% | Selic, ao ano
+- 0,70% | PIB 2027 no Focus
+- 13% | Selic no fim de 2027, no Focus
+em_uma_linha: Com a inflação subindo e o juro alto, o alívio no crédito não chega tão cedo. Antes de parcelar, faça a conta.
+resumo: O Boletim Focus desta segunda (14) subiu de 5,18% para 5,20% a previsão de inflação de 2026, a quarta alta seguida, segundo a Agência Brasil e o InfoMoney. O número está acima do teto da meta, de 4,5%. O mercado vê a Selic em 13,75% até o fim do ano e o PIB de 2027 em 0,70%. // Com a Selic em 13,75% e a inflação em 5,20%, o juro real fica acima de 8 pontos. Cartão, cheque especial e financiamento seguem caros, e o corte de juros não deve vir rápido. Se der para adiar compra parcelada com juro, adie, e compare o custo efetivo total antes de fechar crédito.
+fontes:
+- Agência Brasil: Boletim Focus e previsão de inflação (14/12/2026)
+- G1: Focus, Selic e PIB (14/12/2026)
+- InfoMoney: quarta alta seguida da projeção (14/12/2026)
+- Banco Central: Boletim Focus
+---
+Vamos direto ao ponto. O Boletim Focus de ontem (14) trouxe a quarta alta seguida na previsão de inflação de 2026: de 5,18% para 5,20%, segundo a Agência Brasil e o InfoMoney. O Focus é o relatório semanal em que o Banco Central reúne as apostas do mercado. O número está acima do teto da meta, de 4,5%, e é isso que segura o corte de juros.
+
+## O juro real, em português simples
+
+Faça a conta: com a Selic em 13,75% ao ano e a inflação em 5,20%, sobram mais de 8 pontos percentuais de juro real, que é o que fica depois de descontar os preços. Traduzindo: o dinheiro está caro, e quem deve paga a diferença no cartão, no cheque especial e no financiamento.
+
+## O que o mercado espera
+
+Segundo o G1, o Focus mantém a Selic em 13,75% até o fim de 2026 e vê 13% no fim de 2027. A projeção de PIB de 2027 foi de 0,71% para 0,70%. Inflação acima da meta e economia fraca não dão pressa ao Banco Central para cortar. Na prática, ele precisa ver os preços cedendo antes de baixar a Selic, e enquanto isso não acontece o crédito não fica mais barato.
+
+## Bolsa e dólar não são o centro
+
+Ontem (14), o dólar fechou a R$ 5,77, e o Ibovespa caiu 0,98%, para 163.550 pontos, segundo a Agência Brasil. É o humor do dia. O que pesa de verdade no seu mês é o preço no mercado e o juro na parcela.
+
+## O que isso muda pra você
+
+Se der para adiar compra parcelada com juro, adie. Antes de fechar qualquer crédito, compare o custo efetivo total, que soma juros e taxas. E dívida de cartão e de cheque especial vem primeiro na fila para pagar, porque é onde o juro cobra mais.
+
+:::quadro Para acompanhar
+- **Esta semana:** o Banco Central Europeu, o Banco do Japão e o Banco da Inglaterra devem definir os juros.
+- **Segunda (21), 8h30:** o Banco Central divulga o próximo Boletim Focus.
+:::
+
+Minha leitura: com a inflação subindo e o juro alto, o alívio no crédito não chega tão cedo. Antes de parcelar, faça a conta.
+
+=== AGENDA ===
+---
+- **Terça (15):** o governo do DF pode anunciar medidas para o BRB, e o STF termina o julgamento virtual sobre o 2º turno no Rio.
+- **Terça (15):** segundo dia da cúpula do G20, em Miami, com debates sobre energia e tecnologia.
+- **Segunda (21), 8h30:** o Banco Central divulga o Boletim Focus.
