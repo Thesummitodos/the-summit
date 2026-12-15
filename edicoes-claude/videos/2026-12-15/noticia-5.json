@@ -33,7 +33,7 @@
    "ato": "inicio", "capitulo": "Uma noite no *Centro*.", "quadro": "novo",
    "fala": "Imagine dormir na calçada, na frente de uma igreja, no meio da cidade. Sem casa, sem cama, só com os amigos por perto. Foi assim que muita gente dormiu em 1993.",
    "elementos": [
-    { "id": "igreja", "foto": "Igreja da Candelária Rio de Janeiro", "legenda": "Candelária", "onde": "esq", "tam": "g", "em": "igreja" },
+    { "id": "igreja", "foto": "Igreja da Candelária Rio", "legenda": "Candelária", "onde": "esq", "tam": "g", "em": "igreja" },
     { "id": "dorme", "boneco": "parado", "onde": "centro", "dy": 120, "tam": "m", "rotulo": "Dormindo", "em": "dormir" },
     { "id": "ami1", "boneco": "parado", "onde": "dir_baixo", "tam": "p", "em": "amigos" },
     { "id": "ami2", "boneco": "parado", "onde": "dir_alto", "tam": "p", "em": "amigos" }
@@ -41,7 +41,7 @@
    "setas": [], "marcas": []
   },
   {
-   "ato": "inicio", "capitulo": "Uma noite no *Centro*.", "quadro": "mesmo",
+   "ato": "inicio", "capitulo": "Uma noite no *Centro*.", "quadro": "novo",
    "fala": "Nesta segunda-feira, o Estado brasileiro olhou para essa noite e pediu desculpas. Trinta e três anos depois. Para entender por que demorou tanto, vamos voltar no tempo.",
    "elementos": [
     { "id": "f1214", "icone": "folhinha", "texto_icone": "DEZ|14", "onde": "alto", "tam": "p", "em": "segunda-feira" },
@@ -78,7 +78,7 @@
    "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
    "fala": "Na região da Candelária, perto da igreja, dormiam dezenas de crianças e adolescentes. Cerca de 40 deles estavam ali na noite do ataque, em 23 de julho.",
    "elementos": [
-    { "id": "igreja2", "foto": "Candelária Church Rio de Janeiro", "legenda": "Candelária", "onde": "alto", "tam": "m", "em": "Candelária" },
+    { "id": "igreja2", "foto": "Praça Pio X Rio de Janeiro", "legenda": "Praça Pio X", "onde": "alto", "tam": "m", "em": "Candelária" },
     { "id": "cx40", "icone": "caixa", "texto_icone": "40", "onde": "centro", "dy": 60, "tam": "p", "em": "40" },
     { "id": "d1", "boneco": "parado", "onde": "esq_baixo", "tam": "p", "em": "dormiam" },
     { "id": "d2", "boneco": "parado", "onde": "baixo", "dx": -100, "tam": "p", "em": "dormiam" },
@@ -100,7 +100,7 @@
    "marcas": []
   },
   {
-   "ato": "inicio", "capitulo": "A noite de *23 de julho*.", "quadro": "mesmo",
+   "ato": "inicio", "capitulo": "A noite de *23 de julho*.", "quadro": "novo",
    "fala": "Na madrugada de 23 de julho de 1993, policiais militares chegaram atirando. Oito crianças, adolescentes e jovens morreram. O mais novo tinha 11 anos.",
    "elementos": [
     { "id": "vit", "icone": "grupo", "onde": "dir_baixo", "tam": "m", "rotulo": "Vítimas", "em": "atirando" },
@@ -115,8 +115,8 @@
    "fala": "Um deles, conhecido só como Gambazinho, nunca teve o nome civil identificado. Morreu sem que o Estado soubesse quem ele era de verdade.",
    "elementos": [
     { "id": "gamba", "boneco": "parado", "cor": "cinza", "onde": "esq", "tam": "g", "rotulo": "Gambazinho", "em": "Gambazinho" },
-    { "id": "plgamba", "icone": "placa", "texto_icone": "Gambazinho, 17 anos", "onde": "esq_alto", "tam": "p", "em": "conhecido" },
-    { "id": "docciv", "icone": "documento", "onde": "dir", "tam": "m", "rotulo": "Nome civil", "em": "nome civil" }
+    { "id": "plgamba", "icone": "placa", "texto_icone": "Gambazinho, 17 anos", "onde": "dir_alto", "tam": "p", "em": "conhecido" },
+    { "id": "docciv", "icone": "documento", "onde": "centro", "dx": 80, "tam": "m", "rotulo": "Nome civil", "em": "nome civil" }
    ],
    "setas": [],
    "marcas": [ { "alvo": "docciv", "tipo": "x", "cor": "vermelho", "em": "nome civil" } ]
@@ -126,7 +126,7 @@
    "fala": "Um sobrevivente, Wagner dos Santos, levou quatro tiros e viveu. Ele virou a principal testemunha do caso.",
    "elementos": [
     { "id": "wag", "boneco": "parado", "onde": "dir_baixo", "tam": "m", "rotulo": "Wagner", "balao": { "texto": "testemunha", "em": "testemunha", "tipo": "pensa" }, "em": "Wagner" },
-    { "id": "n4", "numero": "4", "onde": "dir_alto", "tam": "m", "rotulo": "*tiros*", "em": "quatro tiros" }
+    { "id": "n4", "numero": "4", "onde": "baixo", "dx": 40, "tam": "m", "rotulo": "*tiros*", "em": "quatro tiros" }
    ],
    "setas": [], "marcas": []
   },
@@ -241,7 +241,7 @@
    "ato": "meio", "capitulo": "O *pedido* de desculpas.", "quadro": "novo",
    "fala": "Até aqui, a história. Agora, o que aconteceu nesta segunda-feira, 14 de dezembro. O Estado brasileiro reconheceu a responsabilidade e pediu desculpas pela Chacina da Candelária.",
    "elementos": [
-    { "id": "mpf", "foto": "Ministério Público Federal Rio de Janeiro Avenida Almirante Barroso", "legenda": "MPF no Rio", "onde": "centro", "tam": "m", "em": "segunda-feira" },
+    { "id": "mpf", "foto": "Ministério Público Federal Rio de Janeiro", "legenda": "MPF no Rio", "onde": "centro", "dy": -90, "tam": "m", "em": "segunda-feira" },
     { "id": "f1214b", "icone": "folhinha", "texto_icone": "DEZ|14", "onde": "dir_alto", "tam": "p", "em": "14 de dezembro" },
     { "id": "desc", "icone": "carimbo", "texto_icone": "DESCULPAS", "onde": "esq_alto", "tam": "m", "em": "desculpas" }
    ],
@@ -265,7 +265,7 @@
     { "id": "couto", "personagem": { "oculos": false, "mulher": false }, "onde": "esq", "tam": "m", "rotulo": "Ricardo Couto", "em": "Ricardo Couto" },
     { "id": "plcouto", "icone": "placa", "texto_icone": "Governador em exercício", "onde": "esq_alto", "tam": "p", "em": "governador em exercício" },
     { "id": "et1", "icone": "etiqueta", "texto_icone": "1ª vez", "onde": "esq_baixo", "tam": "p", "em": "primeira vez" },
-    { "id": "tj", "foto": "Tribunal de Justiça do Estado do Rio de Janeiro", "legenda": "TJRJ", "onde": "alto", "tam": "m", "em": "condenação internacional" }
+    { "id": "tj", "foto": "Palácio da Justiça Rio de Janeiro", "legenda": "TJRJ", "onde": "alto", "tam": "m", "em": "condenação internacional" }
    ],
    "setas": [],
    "marcas": [ { "alvo": "et1", "tipo": "circulo", "cor": "vermelho", "em": "primeira vez" } ]
@@ -316,7 +316,7 @@
    "marcas": []
   },
   {
-   "ato": "meio", "capitulo": "O que foi *pactuado*.", "quadro": "mesmo",
+   "ato": "meio", "capitulo": "O que foi *pactuado*.", "quadro": "novo",
    "fala": "A segunda é cuidado: atendimento de saúde, inclusive saúde mental dos sobreviventes. Quem viveu aquela noite carrega isso até hoje.",
    "elementos": [
     { "id": "hosp", "icone": "hospital", "onde": "esq_alto", "tam": "m", "rotulo": "Saúde", "em": "saúde" },
@@ -343,7 +343,7 @@
    "ato": "meio", "capitulo": "O que foi *pactuado*.", "quadro": "novo",
    "fala": "E a quarta: o primeiro Censo Nacional da População em Situação de Rua, feito pelo IBGE. A ideia é contar quem hoje não aparece direito nas estatísticas.",
    "elementos": [
-    { "id": "ibge", "foto": "Sede do IBGE Rio de Janeiro", "legenda": "IBGE", "onde": "esq", "tam": "m", "em": "IBGE" },
+    { "id": "ibge", "icone": "predio", "rotulo": "IBGE", "onde": "esq", "tam": "m", "em": "IBGE" },
     { "id": "c1", "boneco": "parado", "onde": "centro", "dx": 60, "tam": "p", "em": "contar quem" },
     { "id": "c2", "boneco": "parado", "onde": "dir", "tam": "p", "em": "contar quem" },
     { "id": "c3", "boneco": "parado", "cor": "cinza", "onde": "dir_baixo", "tam": "p", "rotulo": "Fora da conta", "em": "não aparece" },
@@ -441,7 +441,7 @@
    "marcas": []
   },
   {
-   "ato": "meio", "capitulo": "Os *dois lados*.", "quadro": "mesmo",
+   "ato": "meio", "capitulo": "Os *dois lados*.", "quadro": "novo",
    "fala": "Segundo a matéria, ela também criticou a Operação Tolerância Zero, da prefeitura do Rio. Para as organizações, o risco é a violência contra quem vive na rua continuar.",
    "elementos": [
     { "id": "pref", "icone": "predio", "onde": "baixo", "tam": "m", "rotulo": "Prefeitura", "em": "prefeitura do Rio" },
@@ -535,7 +535,7 @@
    "setas": [], "marcas": []
   },
   {
-   "ato": "fim", "capitulo": "O que *vem*.", "quadro": "mesmo",
+   "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo",
    "fala": "Sete em cada dez são pessoas negras, segundo o levantamento da UFMG. É o mesmo retrato das vítimas de 1993: em sua maioria, negras.",
    "elementos": [
     { "id": "n70", "numero": "70%", "onde": "alto", "tam": "m", "rotulo": "são negras", "em": "Sete em cada dez" }
