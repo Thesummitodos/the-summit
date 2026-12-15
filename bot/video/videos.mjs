@@ -120,7 +120,7 @@ async function montar(dia, saida) {
     console.log(`Notícia ${n}: ${titulo}`);
     const v = await montarVideos(r, {
       pasta: join(saida, `noticia-${n}`),
-      cfg: { velocidade: CFG.velocidade, pronuncia: PRON, voz: CFG.voz },
+      cfg: { velocidade: CFG.velocidade, pronuncia: PRON, voz: CFG.voz, youtube: CFG.youtube !== false },
       // reserva da miniatura: as buscas de foto que a edição já tem para a matéria
       buscas: (readFileSync(join(pastaDia(dia), `materia-${n}.txt`), 'utf8').match(/^busca_foto:(.*)$/m)?.[1] || '').split('|').map((x) => x.trim()).filter(Boolean),
       editoria: r.editoria || etiqueta || secao || '',
@@ -176,7 +176,7 @@ async function publicar(dia, saida) {
   const ig = await import(pathToFileURL(join(RAIZ, 'bot', 'robo', 'instagram-api.mjs')).href);
   const cfgYt = yt.configYoutube();
   const cfgIg = ig.configInstagram();
-  if (!cfgYt.pronto) throw new Error('faltam os secrets do YouTube (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN)');
+  if (CFG.youtube !== false && !cfgYt.pronto) throw new Error('faltam os secrets do YouTube (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN)');
   const montados = lerMontados(saida);
   const env = await lerEnviados();
   const erros = [];
@@ -214,7 +214,8 @@ async function publicar(dia, saida) {
   for (const m of montados) {
     const k = `${dia}/${m.n}`;
     const info = m.youtube;
-    const longo = await uma(`${k}/youtube`, async () => {
+    // youtube=false (pausa pedida pelo Henrique em 15/12, até o YouTube liberar o canal): só o Reel vai ao ar
+    const longo = CFG.youtube === false ? null : await uma(`${k}/youtube`, async () => {
       // créditos das fotos do vídeo e da miniatura (licença livre pede atribuição) vão no fim da descrição
       const arqCred = join(dirname(m.longo.mp4), 'creditos.txt');
       const cred = existsSync(arqCred) ? readFileSync(arqCred, 'utf8').trim() : '';
@@ -223,7 +224,7 @@ async function publicar(dia, saida) {
       if (m.miniatura) await yt.enviarMiniatura(cfgYt, r.id, m.miniatura).catch((e) => console.log(`  miniatura: ${e.message}`));
       return r;
     });
-    if (CFG.shorts)
+    if (CFG.shorts && CFG.youtube !== false)
       await uma(`${k}/short`, () =>
         yt.enviarVideo(cfgYt, m.short.mp4, {
           titulo: `${(m.youtube.short_titulo || info.titulo).slice(0, 88)} #Shorts`,
@@ -234,7 +235,8 @@ async function publicar(dia, saida) {
       );
     if (cfgIg.pronto && CFG.reels) {
       // o Reel chama para o vídeo completo no YouTube (pedido do Henrique, 14/12)
-      const leg = `${info.titulo}\n\n${info.descricao.split('\n')[0]}\n\n▶️ Quer entender a história toda? O vídeo completo está no YouTube, no canal The Summit Brasil${longo?.publico ? `: ${longo.url}` : '.'}\n\nSiga o The Summit. Notícia nova todo dia.\n\n#TheSummit #SeuBolso #SeusDireitos #Notícias`;
+      const chamada = CFG.youtube === false ? '' : `▶️ Quer entender a história toda? O vídeo completo está no YouTube, no canal The Summit Brasil${longo?.publico ? `: ${longo.url}` : '.'}\n\n`;
+      const leg = `${info.titulo}\n\n${info.descricao.split('\n')[0]}\n\n${chamada}Siga o The Summit. Notícia nova todo dia.\n\n#TheSummit #SeuBolso #SeusDireitos #Notícias`;
       await uma(`${k}/reel`, async () => {
         try {
           return { container: await ig.enviarVideoIg(cfgIg, m.short.mp4, { tipo: 'REELS', legenda: leg }) };
@@ -248,7 +250,7 @@ async function publicar(dia, saida) {
           if (r.status !== 0) throw e;
           console.log(`  ${k}: a Meta recusou o Reel; mando de novo recodificado`);
           // 2ª tentativa também com a legenda curta (título + chamada), caso o problema seja o texto
-          const curta = `${info.titulo}\n\n▶️ Vídeo completo no YouTube, no canal The Summit Brasil${longo?.publico ? `: ${longo.url}` : '.'}\n\n#TheSummit`;
+          const curta = `${info.titulo}\n\n${CFG.youtube === false ? 'Siga o The Summit. Notícia nova todo dia.' : `▶️ Vídeo completo no YouTube, no canal The Summit Brasil${longo?.publico ? `: ${longo.url}` : '.'}`}\n\n#TheSummit`;
           return { container: await ig.enviarVideoIg(cfgIg, alt, { tipo: 'REELS', legenda: curta }), recodificado: true };
         }
       });
@@ -297,8 +299,10 @@ async function fila(dia, saida) {
   for (const m of montados) {
     const yt = env[`${dia}/${m.n}/youtube`], sh = env[`${dia}/${m.n}/short`];
     if (yt && !yt.publico) privado = true;
-    l.push(`${m.n}. ${esc(m.titulo)}\n   YouTube: ${yt?.url || '—'}${sh?.url ? `\n   Short: ${sh.url}` : ''}`);
+    if (CFG.youtube === false) l.push(`${m.n}. ${esc(m.titulo)}\n   Reel: ${env[`${dia}/${m.n}/reel`]?.status === 'ok' ? 'na fila do Instagram' : 'não foi (veja abaixo)'}`);
+    else l.push(`${m.n}. ${esc(m.titulo)}\n   YouTube: ${yt?.url || '—'}${sh?.url ? `\n   Short: ${sh.url}` : ''}`);
   }
+  if (CFG.youtube === false) l.push('\n⏸️ YouTube em pausa (o canal está em análise): os vídeos ficam guardados para subir depois.');
   if (privado) l.push('\n🔒 O YouTube deixou os vídeos privados: o projeto ainda não passou pela auditoria do Google. O link não vai para o Instagram até eles ficarem públicos.');
   if (montados.some((m) => env[`${dia}/${m.n}/reel`])) l.push(`\n📲 Reels na fila do Instagram: ${CFG.horariosReel.slice(0, montados.length).join(', ')}.${CFG.stories ? ' Stories junto com o post de cada notícia.' : ''}`);
   if (erros.length) l.push(`\n⚠️ Problemas:\n${erros.map((e) => '• ' + esc(e.slice(0, 200))).join('\n')}`);
@@ -328,7 +332,8 @@ else if (passo === 'faltam') {
   const lista = existsSync(join(pastaDia(dia), 'lista.json')) ? JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')) : [];
   const env = await lerEnviados().catch(() => null);
   const daVez = lista.slice(0, CFG.videosPorDia || 3).map((x) => x.n);
-  console.log(JSON.stringify(env ? daVez.filter((n) => env[`${dia}/${n}/youtube`]?.status !== 'ok') : daVez));
+  const chave = CFG.youtube === false ? 'reel' : 'youtube';
+  console.log(JSON.stringify(env ? daVez.filter((n) => env[`${dia}/${n}/${chave}`]?.status !== 'ok') : daVez));
 } else if (passo === 'feito') {
   // todos os vídeos do dia já foram para o YouTube? (a edição roda 2 vezes de madrugada: a 2ª não refaz os vídeos)
   const lista = existsSync(join(pastaDia(dia), 'lista.json')) ? JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')) : [];

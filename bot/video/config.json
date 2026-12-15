@@ -1,5 +1,5 @@
 {
-  "_leia": "Ajustes dos vídeos das notícias (bot/video). videosPorDia: só as N primeiras notícias viram vídeo (3, pedido do Henrique em 15/12; cada vídeo gasta bastante da cota do Claude). automatico=true (ok do Henrique em 14/12): posta sozinho; false = só monta a prévia (nada vai ao ar). youtubePrivacidade: public (enquanto o Google não aprovar a auditoria, o YouTube trava em privado sozinho). horariosReel: Reels nos horários vagos do Instagram (um por notícia, na ordem). stories=false (pedido do Henrique, 14/12): sem story; o corte em pé vai como Short e Reel chamando para o vídeo completo no YouTube. A pronúncia soma a do minuto/config.json. voz: a voz neural do edge-tts (nome: pt-BR-AntonioNeural, pt-BR-FranciscaNeural, pt-BR-ThalitaMultilingualNeural...; ritmo: \"+5%\" fala 5% mais rápido); se ela falhar, entra a Faber do Piper com a velocidade abaixo.",
+  "_leia": "Ajustes dos vídeos das notícias (bot/video). youtube=false: PAUSA no YouTube (pedido do Henrique em 15/12, até o YouTube liberar o canal): os vídeos são feitos e os roteiros ficam no GitHub, só o Reel vai ao ar (terminando com \"Siga o The Summit\"); para voltar, youtube=true e rodar Vídeos das notícias com a data e so= para os dias que faltaram. videosPorDia: só as N primeiras notícias viram vídeo (3, pedido do Henrique em 15/12; cada vídeo gasta bastante da cota do Claude). automatico=true (ok do Henrique em 14/12): posta sozinho; false = só monta a prévia (nada vai ao ar). youtubePrivacidade: public (enquanto o Google não aprovar a auditoria, o YouTube trava em privado sozinho). horariosReel: Reels nos horários vagos do Instagram (um por notícia, na ordem). stories=false (pedido do Henrique, 14/12): sem story; o corte em pé vai como Short e Reel chamando para o vídeo completo no YouTube. A pronúncia soma a do minuto/config.json. voz: a voz neural do edge-tts (nome: pt-BR-AntonioNeural, pt-BR-FranciscaNeural, pt-BR-ThalitaMultilingualNeural...; ritmo: \"+5%\" fala 5% mais rápido); se ela falhar, entra a Faber do Piper com a velocidade abaixo.",
   "automatico": true,
   "voz": { "motor": "edge", "nome": "pt-BR-AntonioNeural", "ritmo": "+5%" },
   "velocidade": 1.15,
@@ -10,6 +10,7 @@
   "horariosReel": ["07:30", "10:30", "13:30", "16:30", "19:30"],
   "maxNoticias": 6,
   "videosPorDia": 3,
+  "youtube": false,
   "pronuncia": {
     "AGU": "A G U",
     "PGR": "P G R",

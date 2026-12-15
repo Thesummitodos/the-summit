@@ -298,6 +298,39 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: node bot/video/videos.mjs fila "${{ needs.preparar.outputs.data }}" "$PWD/videos-saida"
 
+  # ESTUDO SEM IA (pedido do Henrique, 15/12): depois dos vídeos, um agente barato (Haiku) lê o que a IA fez no dia e
+  # vai montando em estudos/sem-ia/ o plano para programar o fluxo sem IA. Se falhar, não atrapalha nada.
+  estudo:
+    needs: [preparar, video]
+    if: always() && needs.preparar.outputs.pular != 'sim' && github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    continue-on-error: true
+    env:
+      D: ${{ needs.preparar.outputs.data }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Estudo do dia (agente estudo-sem-ia)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.CLAUDE_CODE__OAUTH_TOKEN }}
+        run: |
+          [ -f "estudos/sem-ia/$D.md" ] && { echo "Estudo de $D já feito."; exit 0; }
+          export CLAUDE_CODE_OAUTH_TOKEN="$(printf %s "$CLAUDE_CODE_OAUTH_TOKEN" | tr -d '[:space:]')"
+          npm install -g @anthropic-ai/claude-code > /dev/null
+          mkdir -p estudos/sem-ia
+          claude -p "Você é o agente estudo-sem-ia do The Summit: leia .claude/agents/estudo-sem-ia.md e siga à risca. Estude o dia $D: a edição edicoes-claude/$D.txt e os arquivos de edicoes-claude/videos/$D/. Escreva estudos/sem-ia/$D.md e atualize estudos/sem-ia/PLANO.md. Gaste pouco." \
+            --model haiku --permission-mode acceptEdits --allowedTools "Read,Write,Edit,Glob,Grep" --max-turns 40 --output-format text | tail -n 15 || true
+          git config user.name "Robô The Summit"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add estudos/sem-ia
+          git commit -q -m "Estudo sem IA de $D (agente, automático)" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep $((i*7)); done
+
   avisar:
     needs: [preparar, video, publicar]
     if: failure()

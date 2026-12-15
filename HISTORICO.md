@@ -23,6 +23,13 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Skill /edicao, FORMATO e receita pedem `resumo:` (90 a 110 palavras, ` // ` separa 2 parágrafos), `em_uma_linha:`, `chamada_insta:` e `numeros:` em cada matéria.
 
 
+### Vídeos: mudanças de 15/12
+- **3 vídeos por dia** (as 3 notícias principais; `videosPorDia` no config), 2 máquinas de cada vez: em 15/12, 5 notícias de uma vez estouraram o limite de 5 h da assinatura do Claude (a mesma do Henrique). 2ª tentativa automática às 8h34 (despertador, `faltam=sim`) e 8h40 (GitHub): só os que faltaram.
+- **YouTube em PAUSA** (`"youtube": false`): o canal bateu no limite diário de envios ("exceeded the number of videos they may upload") e está em análise da verificação por vídeo selfie (recursos avançados). Até liberar, os vídeos são feitos, os roteiros ficam no GitHub e só o **Reel** vai ao ar (terminando com "Siga o The Summit"). Para voltar: `youtube: true` e rodar "Vídeos das notícias" com a data e `so=` dos dias que faltaram (os vídeos são montados de novo a partir do `noticia-N.json`). Os de 15/12 (Bolsa e Candelária) também estão em `~/Vídeos/the-summit-pendentes/2026-12-15/`.
+- **Agente estudo-sem-ia** (`.claude/agents/estudo-sem-ia.md`, modelo Haiku, job `estudo` do videos.yml): todo dia lê o que a IA fez e monta em `estudos/sem-ia/` (`AAAA-MM-DD.md` + `PLANO.md`) o plano para programar o fluxo sem IA (pedido do Henrique).
+- Banner do canal feito: `~/Imagens/banner-youtube-the-summit.jpg` (2560x1440; o Henrique sobe em Personalização → Branding, porque a API não tem permissão para isso).
+- O Reel da Candelária (15/12) e o da escala (14/12) foram recusados pela Meta mesmo recodificados ("ProcessingFailedError"); o da Bolsa passou recodificado.
+
 ### VÍDEOS LIGADOS NO AUTOMÁTICO (14/12, noite; `automatico: true`)
 - **Fluxo diário (seg a sex, sem PC):** `diario.yml` (edição, 3h17/4h47) → `videos.yml`: 1 máquina por notícia, em paralelo: agente **roteirista** (`.claude/agents/roteirista-video.md`: pesquisa + FALA e TELA de cada cena, `roteiro-N.md`) → agente **animador** (`animador-video.md`: `noticia-N.json` da lousa, olha a folha de fotos) → monta (lousa contínua `bot/video/lousa.mjs` + `lousa-runtime.js`, voz edge-tts pt-BR-AntonioNeural com a Faber de reserva, fotos e retratos do Commons) → 1 máquina publica: YouTube (vídeo + Short), Reel à Meta → fila do Instagram (Reels 7h30, 10h30, 13h30, 16h30, 19h30) → links no Telegram. A 2ª rodada da edição não refaz (passo `feito`). Cerca de 20 min no total.
 - **Sem story** (pedido do Henrique). Short e Reel terminam com "Vídeo completo no YouTube · Canal The Summit Brasil"; a legenda do Reel chama para o canal.

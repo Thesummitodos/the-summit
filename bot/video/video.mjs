@@ -31,6 +31,7 @@ const MAX_SHORT = 58;
 export const FECHO = {
   deitado: { fala: 'Leia a matéria completa no site do The Summit. E se inscreva no canal para não perder a próxima.', texto: 'Leia a matéria *completa*', apoio: 'thesummitbrasil.com.br' },
   // o corte em pé (Shorts e Reels) termina chamando para o vídeo completo (pedido do Henrique, 14/12)
+  semYoutube: { fala: 'Siga o The Summit para entender as notícias que mexem com a sua vida. Tem notícia nova todo dia.', texto: 'Siga o *The Summit*', apoio: 'Notícia nova todo dia' },
   empe: { fala: 'Quer entender a história toda? O vídeo completo está no YouTube, no canal The Summit Brasil.', texto: 'Vídeo completo *no YouTube*', apoio: 'Canal The Summit Brasil' },
 };
 
@@ -476,11 +477,13 @@ export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', ma
   const cenas = roteiro.cenas.filter((c) => c.fala);
   const falta = await fotosDoRoteiro({ cenas }, PASTA_FOTOS);
   if (falta.length) console.log(`  sem foto livre (vira desenho): ${falta.join(', ')}`);
-  const falas = [...cenas.map((c) => c.fala), FECHO.deitado.fala, FECHO.empe.fala];
+  // sem YouTube (pausa): o corte em pé termina chamando para seguir o perfil, não para o canal
+  const fEmpe = cfg.youtube === false ? FECHO.semYoutube : FECHO.empe;
+  const falas = [...cenas.map((c) => c.fala), FECHO.deitado.fala, fEmpe.fala];
   const audios = narrar(falas, { fx, cfg, pasta });
   const itens = cenas.map((c, i) => ({ ...c, audio: audios[i] }));
   const fechoD = { ...FECHO.deitado, audio: audios[cenas.length] };
-  const fechoE = { ...FECHO.empe, audio: audios[cenas.length + 1] };
+  const fechoE = { ...fEmpe, audio: audios[cenas.length + 1] };
   const trilha = cfg.trilha || join(RAIZ, 'minuto', 'trilha-minuto.m4a');
   const res = {};
 
