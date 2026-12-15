@@ -1,0 +1,90 @@
+PEDIDO DA COLUNA DE ECONOMIA · terça-feira, 15/12/2026
+Dados para a coluna de economia de Henrique Neves na edição do dia. Siga coluna/INSTRUCOES-EDITAL.md.
+
+=== MERCADO (por volta das 04h29) ===
+Dólar: R$ 5,765 ▲ +0,37%
+Euro: R$ 6,187 ▼ -0,08%
+Ibovespa: 163.550 pts ▼ -0,98%
+S&P 500: 6.985 pts ▼ -1,15%
+Petróleo Brent: US$ 84,85 ▲ +0,08%
+
+=== NOTÍCIAS MAIS REPERCUTIDAS (da mais para a menos repercutida) ===
+
+1. Ibovespa fecha no menor nível desde janeiro, pressionado pela Vale; dólar sobe e vai a R$ 5,77  [5 veículos: Agência Brasil, Valor, Money Times, Poder360, G1]
+   - Agência Brasil: "Dólar sobe 0,40% e fecha a R$ 5,77 com pressão externa" — O dólar fechou em alta nesta segunda-feira (14), acompanhando a valorização da moeda estadunidense no mercado internacional. A bolsa brasileira teve mais um pregão de perdas, pressionada principalmente pelas ações de mineradoras. O Ibovespa recuou quase 1%, para a faixa dos 163 mil pontos, e renovou a mínima de fechamento desde janeiro. O petróleo encerrou o dia praticamente estável, com leve alta
+     https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-sobe-040-e-fecha-r-577-com-pressao-externa
+   - Valor: "Ibovespa fecha em baixa, dólar avança para R$ 5,77 e juros recuam com fiscal e exterior"
+     https://valor.globo.com/financas/ao-vivo/2023/06/16/dolar-avanca-e-ibovespa-recua-em-dia-de-correcao-siga-os-mercados.ghtml
+   - Money Times: "Ibovespa fecha em queda de 0,98% com pressão de Vale (VALE3) e bancos; dólar sobe" — O Ibovespa encerrou o pregão desta segunda-feira (14) no vermelho, pressionado pela queda das ações da Vale (VALE3) e dos grandes bancos, em meio à deterioração das expectativas econômicas no Brasil. O principal índice da B3 fechou a sessão com recuo de 0,98%, aos 163.550,43 pontos. Já o dólar à vista encerrou o dia em […]
+     https://www.moneytimes.com.br/ibovespa-fecha-em-queda-de-098-com-pressao-de-vale-vale3-e-bancos-dolar-sobe-davs/
+   - Poder360: "Dólar sobe a R$ 5,77 e Ibovespa cai abaixo dos 164 mil pontos"
+     https://news.google.com/rss/articles/CBMipgFBVV95cUxNTDE1eUtiVy1SZ25teUplMTJ6WlZxMHhfcFBwUHJfa1JZdnlmZGM3RGliYWJZVUVzTUNRWWswQjRudmRoVmxvMndHQ2x1ZjBWWjFsdGRGLUV2MUZQSlFKLUhRQkQxbXZWRUpEeHI2dC1vVGZpT2NpMFZVdjhnUWtVTXl1bTM3WWQwT09XQ0tQTVA2VHc4THJmdUtGYU9DdWkyQUx2SFF3?oc=5
+   - G1: "Ibovespa fecha no menor nível desde janeiro, pressionado pela Vale; dólar sobe e vai a R$ 5,77" — Entenda o que faz o preço do dólar subir ou cair 1%a 9, referente que mede a abertura de vagas no mercado de trabalho do país. Outro indicador importante é o ISM industrial de novembro. Os dois dados podem trazer novos sinais sobre a força da economia americana e ajudar os investidores a calibrar suas apostas para os juros no país. O Ibovespa, principal índice da bolsa brasileira, fechou em queda
+     https://g1.globo.com/economia/noticia/2026/12/14/dolar-ibovespa.ghtml
+
+2. Orçamento 2027: Comissão aprova relatório de receitas com R$ 15 bi a mais após projeto de ajuste  [5 veículos: InfoMoney, Agência Brasil, Valor, Folha, Estadão]
+   - InfoMoney: "Comissão eleva em R$ 15,1 bi receita do Orçamento de 2027 após pacote fiscal" — Valor fica abaixo dos R$ 22 bilhões que o governo espera arrecadar com projeto de lei The post Comissão eleva em R$ 15,1 bi receita do Orçamento de 2027 após pacote fiscal appeared first on InfoMoney .
+     https://www.infomoney.com.br/economia/comissao-eleva-em-r-151-bi-receita-do-orcamento-de-2027-apos-pacote-fiscal/
+   - Agência Brasil: "Ajuste fiscal eleva previsão de receitas no Orçamento em R$ 15,1 bi" — A Comissão Mista de Orçamento (CMO) aprovou nesta segunda-feira (14) uma atualização na previsão de receitas do Orçamento de 2027, com acréscimo de R$ 15,1 bilhões na arrecadação. O aumento considera os efeitos das mudanças tributárias incluídas no pacote de ajuste fiscal aprovado pelo Congresso Nacional na semana passada. Notícias relacionadas: Entenda o que muda com o pacote de ajuste fiscal. Li
+     https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ajuste-fiscal-eleva-previsao-de-receitas-no-orcamento-em-r-151-bi
+   - Valor: "Comissão do Orçamento aprova aumento de R$ 15,1 bilhões na receita para 2027" — A Comissão Mista de Orçamento (CMO) aprovou, na segunda-feira (14), uma nova estimativa de receitas do Projeto de Lei Orçamentária Anual (PLOA) de 2027, que incorpora R$ 15,1 bilhões em arrecadação decorrente do texto aprovado na semana passada, que reúne as medidas tributárias da segunda etapa do ajuste fiscal do governo. O valor previsto pelo relator, deputado Neto Carletto (Avante-BA), é inferi
+     https://valor.globo.com/politica/noticia/2026/12/14/comissao-do-orcamento-aprova-relatorio-que-eleva-em-r-151-bi-previsao-da-arrecadacao-em-2027.ghtml
+   - Folha: "Relatório do Orçamento inclui R$ 15 bi em receitas extras após pacote; governo previa R$ 22 bi" — O novo relatório de receitas para o PLOA (Projeto de Lei Orçamentária Anual) para 2027 calcula que o pacote aprovado pelo governo de Luiz Inácio Lula da Silva (PT) na semana passada aumenta em R$ 15 bilhões a projeção de arrecadação para o ano que vem. Leia mais (12/14/2026 - 15h21)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/relatorio-do-orcamento-inclui-r-15-bi-em-receitas-extras-apos-pacote-governo-previa-r-22-bi.shtml
+   - Estadão: "Orçamento 2027: Comissão aprova relatório de receitas com R$ 15 bi a mais após projeto de ajuste"
+     https://www.estadao.com.br/economia/orcamento-2027-congresso-calcula-ganho-de-r-15-bilhoes-em-receitas-com-projeto-de-ajuste-fiscal/
+
+3. Crise do BRB: Durigan e Celina Leão se reúnem com Banco Central, Caixa e FGC nesta terça; possível solução é mantida em segredo  [4 veículos: G1, InfoMoney, Estadão, Valor]
+   - G1: "Crise do BRB: Durigan e Celina Leão se reúnem com Banco Central, Caixa e FGC nesta terça; possível solução é mantida em segredo" — Governadora do DF, Celina Leão, em reunião com o ministro da Fazenda, Dario Durigan, na segunda (14) Washington Costa/MF O ministro da Fazenda, Dario Durigan, e a governadora do Distrito Federal, Celina Leão (PP), voltam a se reunir em Brasília na manhã desta terça-feira (15) com um único assunto na pauta: a busca de uma solução para a crise do Banco de Brasília (BRB). Na segunda (14), Celina e Du
+     https://g1.globo.com/df/distrito-federal/noticia/2026/12/15/crise-do-brb-durigan-e-celina-leao-se-reunem-com-banco-central-caixa-e-fgc-nesta-terca-possivel-solucao-e-mantida-em-segredo.ghtml
+   - InfoMoney: "Após reunião com Durigan e Trabuco, Celina Leão vai encaminhar ‘solução’ para BRB" — Caixa não irá comprar o banco estatal do Distrito Federal The post Após reunião com Durigan e Trabuco, Celina Leão vai encaminhar ‘solução’ para BRB appeared first on InfoMoney .
+     https://www.infomoney.com.br/politica/apos-reuniao-com-durigan-e-trabuco-celina-leao-vai-encaminhar-solucao-para-brb/
+   - Estadão: "Celina diz que solução ao BRB será encaminhada ‘em poucos dias’, após reunião com Durigan e Trabuco"
+     https://www.estadao.com.br/economia/celina-diz-que-solucao-ao-brb-sera-encaminhada-em-poucos-dias-apos-reuniao-com-durigan-e-trabuco/
+   - Valor: "Após reunião com Durigan e Trabuco, Celina Leão diz que 'solução definitiva' para o BRB está encaminhada" — Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+     https://valor.globo.com/financas/noticia/2026/12/14/apos-reuniao-com-durigan-e-trabuco-celina-leao-diz-que-solucao-definitiva-para-o-brb-esta-encaminhada.ghtml
+
+4. Focus eleva projeção de inflação de 2026 pela quarta semana seguida, a 5,20%  [4 veículos: SBT News, Agência Brasil, Poder360, InfoMoney]
+   - SBT News: "Mercado eleva previsão de inflação para 5,2% em 2026"
+     https://news.google.com/rss/articles/CBMimAFBVV95cUxQRlBITG9IOUVQby1PamEtT2RRTmhYc29NS1pXRUV5Z01CMTIwOURzLTF6T04xNm1vOUs2dXd0WlZBWUZ3TEVibVNpNVFEWFNMMUU2NTBSTmI5WHRVRHdXejNHTEc5NGV3cVZRa2I2bVAyLUJHMGhkQVlpajFWeXBQLUEzWU5nX3Fob0hsRWp6LU5IQlNLM1FkZA?oc=5
+   - Agência Brasil: "Mercado financeiro eleva previsão da inflação para 5,2% este ano" — A previsão do mercado financeiro para o Índice Nacional de Preços ao Consumidor Amplo (IPCA), referência oficial da inflação no país, passou de 5,18% para 5,2% este ano. A estimativa está no Boletim Focus desta segunda-feira (14). O relatório é divulgado semanalmente pelo Banco Central (BC) com a expectativa de instituições financeiras para os principais indicadores econômicos. As tensões em torno
+     https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-financeiro-eleva-previsao-da-inflacao-para-52-este-ano
+   - Poder360: "Mercado eleva projeção de inflação para 5,20% em 2026"
+     https://news.google.com/rss/articles/CBMimwFBVV95cUxOcE1vTkdUWkVBLWNVdk82VHNsZVBQcUVOYTJPLWlSS0l5aURrN0R0cW5tbjVodGlyRWJ6eUp5V0ZuREhYaDJtcWVxRWNVNVBwNU5UOXpWbzBBT085UzFFNDRvbEVqT1NoRXNuSnN6RlYwcmxwTHA4RlFYM014cHp1Nzd5TFNVNWY3eF9HMVpyRlBKcjEzUjVKbWlxYw?oc=5
+   - InfoMoney: "Focus eleva projeção de inflação de 2026 pela quarta semana seguida, a 5,20%"
+     https://news.google.com/rss/articles/CBMie0FVX3lxTFAwZGZfNzFPc1VBMHEwZ0tKUm1JdTJhMFlyRTlnelAzUGRqa1d1U2tXTmtTc1FCTGQ5V1V6dGJndElUaFBxNHBPbm1nVVg3Y3ZSajkzZmI1dkpOeU9rZUM4NlF0aVVMYlhidThmNWdwUDlBMnhoZXFHLXkwUdIBgAFBVV95cUxNY0lydFB5dUNFYzFSUkhxeG9Qd0N5REdFcFJuZ0FLSXRiUHFnSVV0dG1zdDhHRHoySGFTUExjR3JIZzl5aU9MVGJwTjAyOFBHY1FoY3pIZWx1M3ViWS1TQWxZT1YyUDdCQlBBWWQtXzBFZWlvdjRWRFlKRkpOVGZRaA?oc=5
+
+5. Análise: Lula faz contraponto aos EUA sem citar Trump em discurso no G20  [3 veículos: CNN Brasil, Poder360, Valor]
+   - CNN Brasil: "Análise: Lula faz contraponto aos EUA sem citar Trump em discurso no G20" — No primeiro discurso na Cúpula do G20 em Miami, Lula criticou tarifas, guerras e a ausência da África do Sul, sem mencionar Trump pelo nome; análise é de Jussara Soares ao CNN Prime Time
+     https://www.cnnbrasil.com.br/internacional/analise-lula-faz-contraponto-aos-eua-sem-citar-trump-em-discurso-no-g20/
+   - Poder360: "No G20, Lula contrapõe Trump e chama tarifaço de arma comercial"
+     https://news.google.com/rss/articles/CBMiqAFBVV95cUxPN2hpdWdsdEZKUl9LcVQ4cG9KRi1PWWlPelVaLW5GU3pCb1NtV3NDdHA2bUhyMXpEOXRfbjItNlFES2w0aXRTakxnWHhZeXM3RnUtM09oTklrYkR6M0k1WWI2c0pfT1Bob1dNaVdFOXBaQ1pINUVtQUxsdjdvQTN2YmVURV9zakxYd3ZnbFl5aEh5WGU1RmZTems5c01xSjZrcVUyOW9HN04?oc=5
+   - Valor: "Lula diz no G20 que tarifas equivalem a usar comércio como arma" — O presidente Luiz Inácio Lula da Silva (PT) defendeu hoje em sua fala inicial na cúpula de líderes do G20, em Miami, que o grupo "precisa lançar luz sobre os lugares certos", citando a retomada do multilateralismo. "O G20 atua hoje como alguém que perde suas chaves em um ponto escuro da rua, mas decide procurá-las debaixo de um poste de luz, onde é mais fácil enxergar", afirmou Lula. Ele disse que
+     https://valor.globo.com/brasil/noticia/2026/12/14/lula-diz-no-g20-que-tarifas-equivalem-a-usar-comercio-como-arma.ghtml
+
+6. Alckmin reúne Motta e Alcolumbre para destravar Orçamento até 5ª feira  [3 veículos: Poder360, Valor, CNN Brasil]
+   - Poder360: "Alckmin reúne Motta e Alcolumbre para destravar Orçamento até 5ª feira" — Apesar das pendências nas Casas, líderes do governo no Congresso negaram a possibilidade de convocação extraordinária
+     https://www.poder360.com.br/poder-congresso/alckmin-reune-motta-e-alcolumbre-para-destravar-orcamento-ate-5a-feira/
+   - Valor: "Alckmin se reúne com Motta e Alcolumbre para discutir supersalários" — O vice-presidente Geraldo Alckmin se reuniu, na noite desta segunda-feira (14), com os presidentes da Câmara, Hugo Motta (Republicanos-PB), e do Senado, Davi Alcolumbre (União-AP), para debater sobre o projeto para limitar os supersalários no país, que o Executivo pretende enviar ao Congresso. O líder do PT na Câmara, Paulo Pimenta (PT-RS), contudo, afirmou que o presidente Luiz Inácio Lula da Sil
+     https://valor.globo.com/politica/noticia/2026/12/14/alckmin-se-reune-com-motta-e-alcolumbre-para-discutir-supersalarios.ghtml
+   - CNN Brasil: "Alckmin reúne Hugo e Alcolumbre para discutir projeto sobre supersalários" — Iniciativa é defendida por aliados do governo para reequilibrar as contas públicas; ministro da Fazenda disse que texto seria enviado ao Congresso ainda nesta segunda
+     https://www.cnnbrasil.com.br/politica/alckmin-reune-hugo-e-alcolumbre-para-discutir-projeto-sobre-supersalarios/
+
+7. Wall Street fecha em queda de mais de 1% com alta dos juros nos EUA e pressão do setor de tecnologia  [3 veículos: Money Times, InfoMoney, Folha]
+   - Money Times: "Wall Street fecha em queda de mais de 1% com alta dos juros nos EUA e pressão do setor de tecnologia" — As bolsas de Nova York fecharam no vermelho nesta segunda-feira (14), ampliando as perdas da semana anterior. Embora Wall Street tenha começado a sessão no campo positivo, a cautela diante da expectativa de juros elevados por mais tempo nos EUA pesou sobre os índices. Os investidores também estão à espera dos resultados trimestrais de empresas […]
+     https://www.moneytimes.com.br/wall-street-fecha-em-queda-de-mais-de-1-com-alta-dos-juros-nos-eua-e-pressao-do-setor-de-tecnologia-davs/
+   - InfoMoney: "Ibovespa fecha em queda de 1% e renova mínimas desde janeiro com pressão de Vale" — Aceno do Fed a novas altas de juros em 2027 e o ceticismo com o efeito do pacote fiscal aprovado no Brasil também estão no radar dos investidores The post Ibovespa fecha em queda de 1% e renova mínimas desde janeiro com pressão de Vale appeared first on InfoMoney .
+     https://www.infomoney.com.br/mercados/ibovespa-14122026-recua-abaixo-de-164-mil-pontos-com-pressao-de-vale/
+   - Folha: "Wall Street prevê alta de 20% para ações dos EUA em 2027" — Wall Street espera que as ações americanas registrem ganhos de dois dígitos em 2027, apesar dos alertas de que juros mais altos e uma possível desaceleração dos investimentos em inteligência artificial podem interromper o mercado de alta que impulsiona as ações de tecnologia nesta década. Leia mais (12/14/2026 - 11h38)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/wall-street-preve-alta-de-20-para-acoes-dos-eua-em-2027.shtml
+
+8. Governo deve encaminhar projeto para combater supersalários ao Congresso nesta segunda, diz ministro  [3 veículos: Estadão, Valor, G1]
+   - Estadão: "Alckmin vai conversar com Lula sobre projeto de combate aos supersalários, dizem líderes do governo"
+     https://www.estadao.com.br/economia/alckmin-vai-conversar-com-lula-sobre-projeto-de-combate-aos-supersalarios-dizem-lideres-do-governo/
+   - Valor: "Tarcísio defende 'caminhar junto' com governo Lula no combate ao crime organizado" — O governador de São Paulo, Tarcísio de Freitas (Republicanos), disse que está disposto a atuar em parceria com o governo federal para combater o crime organizado e cobrou a gestão do presidente Luiz Inácio Lula da Silva (PT) a garantir a vigilância das fronteiras e o monitoramento financeiro de organizações criminosas. Tarcísio fez as declarações ao participar, na segunda-feira (14), da primeira e
+     https://valor.globo.com/politica/noticia/2026/12/14/tarcisio-diz-que-dara-as-maos-para-o-governo-federal-para-combater-o-crime-organizado.ghtml
+   - G1: "Governo deve encaminhar projeto para combater supersalários ao Congresso nesta segunda, diz ministro" — O ministro da Fazenda, Dario Durigan, afirmou que o governo pretende enviar, ainda nesta segunda-feira (14), um projeto para combater os chamados supersalários, remunerações de servidores públicos que ultrapassam o teto constitucional. "A gente tem trabalhado no texto já há um tempo, o governo se incomoda muito com os supersalários que têm no país", disse ele, em rápida conversa com a imprensa apó
+     https://g1.globo.com/politica/noticia/2026/12/14/durigan-diz-que-governo-deve-encaminhar-projeto-para-combater-supersalarios-ao-congresso-nesta-segunda.ghtml
+
+=== AGENDA (próximos 7 dias) ===
+- segunda-feira 21/12/2026 8h30: Banco Central divulga o Boletim Focus

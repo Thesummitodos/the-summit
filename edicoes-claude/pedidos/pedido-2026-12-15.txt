@@ -1,0 +1,1747 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 23
+data: 15/12/2026
+dia_coberto: segunda-feira, 14 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX | indisponível | | Unexpected token '<', "<?xml vers"... is not valid JSON |
+| Dólar comercial | R$ 5,7652 | -0,09% | Yahoo Finanças (teste), 04h25 |
+| Ibovespa | 163.550 pontos | -0,98% | Yahoo Finanças (teste), 18h18 |
+| Selic | indisponível | | Unexpected token '<', "<?xml vers"... is not valid JSON |
+| IPCA 12 meses | indisponível | | Unexpected token '<', "<?xml vers"... is not valid JSON |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Lula decreta luto oficial de três dias pela morte do cacique Raoni
+Deram: BBC Brasil, Valor, Agência Brasil, Poder360 (4 veículos)
+Resumo: O presidente Luiz Inácio Lula da Silva lamentou nesta segunda-feira (14) a morte do cacique Raoni Metyktire , líder indígena do povo Mebêngôkre (Kayapó), e decretou luto oficial de três dias. Lula publicou em rede social que Raoni foi um gigante, referência na defesa dos povos indígenas e do meio ambiente. Disse que a voz do líder ultrapassou fronteiras brasileiras e que ele estava em pé de igualdade com qualquer chefe de Estado. Notícias relacionadas: Organizações e lideranças indígenas lamentam morte do cacique Raoni. Raoni morre aos 94 anos e deixa legado de luta pelos povos indígenas....
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/lula-decreta-luto-oficial-de-tres-dias-pela-morte-do-cacique-raoni | BBC Brasil: https://www.bbc.com/portuguese/articles/cmglr7j4xx4ko?at_medium=RSS&at_campaign=rss | Valor: https://valor.globo.com/brasil/noticia/2026/12/14/amigo-gigante-e-guerreiro-diz-presidente-lula-ao-lamentar-a-morte-de-raoni.ghtml | Poder360: https://www.poder360.com.br/poder-brasil/lula-decreta-luto-oficial-de-3-dias-pela-morte-do-cacique-raoni/
+
+--- Texto da reportagem (Agência Brasil) ---
+O presidente Luiz Inácio Lula da Silva lamentou nesta segunda-feira (14) a morte do cacique Raoni Metyktire , líder indígena do povo Mebêngôkre (Kayapó), e decretou luto oficial de três dias.
+
+Lula publicou em rede social que Raoni foi um gigante, referência na defesa dos povos indígenas e do meio ambiente. Disse que a voz do líder ultrapassou fronteiras brasileiras e que ele estava em pé de igualdade com qualquer chefe de Estado.
+
+“Convivi por décadas com Raoni em nossa jornada por este planeta. Foi uma honra tê-lo ao meu lado, há quatro anos, quando subi a rampa do Palácio do Planalto, na solenidade de posse de meu terceiro mandato”, diz um trecho da publicação.
+
+O presidente lembrou do último encontro com o líder indígena em novembro. Na ocasião, o Estado brasileiro reconheceu oficialmente os limites da Terra Indígena Kapôt Nhĩnore, de 362 mil hectares, e a posse dela para os povos Mẽbêngôkre (Kayapó), sobretudo do subgrupo Mẽtyktire e Yudjá (Juruna).
+
+“Este era um antigo sonho de Raoni e um avanço importante para a proteção de seu povo. Proteção que seguirá sendo um compromisso de nosso governo, estendido a todos os territórios e populações indígenas”, diz Lula.
+
+Também nas redes sociais, o presidente da França, Emmanuel Macron, homenageou Raoni, a quem chamou de amigo, e se comprometeu com a luta dos povos indígenas.
+
+“O mundo perde um grande defensor da Amazônia. Eu perco um amigo. Uma vida inteira de luta pelo seu povo e pela humanidade. Caro Raoni, a França manterá a promessa que lhe fiz: dar continuidade à sua luta pelos povos indígenas e pelo planeta”, disse Macron.
+
+A Organização das Nações Unidas para a Educação, a Ciência e a Cultura (Unesco) também disse lamentar profundamente a morte de Raoni e manifestou condolências ao povo Kayapó e a todos os indígenas do Brasil.
+
+“Ao longo de quase sete décadas de atuação, ele dedicou sua vida à proteção dos territórios indígenas, à valorização dos conhecimentos e das culturas dos povos originários e a conservação da floresta”, destacou em um dos trechos.
+
+O presidente do Senado, Davi Alcolumbre, publicou uma nota de pesar e citou que Raoni era reconhecido mundialmente pela atuação em defesa dos povos indígenas. Disse ainda que o legado de coragem e perseverança permanecerá no país.
+
+O presidente da Câmara dos Deputados, Hugo Motta, disse se tratar de um dia triste e que a morte de Raoni abre uma lacuna difícil de preencher. Segundo Motta, o líder indígena mostrou ao mundo que a proteção da Amazônia é parte do desenvolvimento do país.
+
+--- Texto da reportagem (BBC Brasil) ---
+Uma das lideranças indígenas mais importantes do Brasil, o cacique Raoni Metuktire foi lembrado pela imprensa internacional, lideranças políticas e familiares nesta segunda-feira (14/12), logo após a notícia de sua morte .
+
+O presidente Luiz Inácio Lula da Silva (PT) decretou luto oficial de três dias pela morte de Raoni. Nas redes sociais, o presidente o chamou de "gigante" e "referência na defesa do meio ambiente e dos povos que vivem em harmonia com a natureza".
+
+Lula destacou que conviveu por décadas com Raoni e lembrou o momento em que subiram juntos a rampa do Palácio do Planalto, na solenidade de posse de seu terceiro mandato. Em novembro, o presidente assinou o documento em que o Estado brasileiro reconhece oficialmente os limites da Terra Indígena Kapôt Nhĩnore, onde ele nasceu.
+
+"Raoni nos deixa, mas seu espírito corajoso e inabalável segue vivo. Está nas florestas que trazem vida ao nosso planeta. Nos povos que resistem às ameaças daqueles que só visam ao lucro. E nas batalhas de todos que cuidam do nosso futuro. Pois, como o próprio Raoni dizia, sua luta sempre foi pelas próximas gerações. Por aqueles que ainda não nasceram. Adeus, amigo. Adeus, guerreiro", escreveu o presidente.
+
+Neto de Raoni, Patxon Metuktire publicou uma despedida no Instagram: "Vovô Raoni, obrigado por tudo".
+
+O presidente da França, Emmanuel Macron, disse que perde um "amigo" e um grande defensor da Amazônia.
+
+"Querido Raoni, a França cumprirá a promessa que fiz a você: continuar sua luta pelos povos indígenas e pelo planeta", escreveu Macron, usando uma saudação da língua Mebêngôkre, do povo Kayapó; "Mejkumrej!".
+
+Em 2024, Macron concedeu a Raoni a Ordem Nacional da Legião de Honra, maior honraria concedida pela França a seus cidadãos e a estrangeiros que se destacam por suas atividades no cenário global.
+
+A Articulação dos Povos Indígenas do Brasil (APIB) disse que Raoni "ancestralizou", deixando um legado "de luta, resistência e defesa dos nossos direitos originários".
+
+"Raoni ancestralizou, mas sua luta permanece viva em cada um de nós. Honraremos sua memória dando continuidade à defesa dos nossos povos e territórios", declarou a nota da APIB nas redes sociais.
+
+Sônia Guajajara (PSOL), ex-ministra dos Povos Indígenas, também usou o termo "ancestralizou", explicando que, para os povos indígenas, "quem vira ancestral passa a caminhar com a gente de outro jeito, na memória e em cada luta que a gente leva adiante".
+
+O atual ministro, Luiz Eloy Terena, chamou Raoni de um "dos maiores líderes indígenas de todos os tempos" e exemplo de "resistência, dignidade e visão política".
+
+"A luta de Raoni pela demarcação territorial, pela preservação da Amazônia e pela afirmação dos direitos indígenas abriu caminhos históricos que hoje permitem a este Ministério atuar com maior força e legitimidade na defesa dos direitos indígenas", declarou Terena.
+
+A Fundação Nacional dos Povos Indígenas (Funai) disse que recebeu a notícia "com profunda consternação"
+
+"Sua trajetória foi marcada pela mobilização em defesa dos territórios indígenas, pela participação nas articulações que contribuíram para a garantia dos direitos indígenas na Constituição Federal de 1988 e pela denúncia de ameaças como o desmatamento, a mineração ilegal e grandes empreendimentos que afetam os povos e seus territórios", diz a nota da Funai.
+
+Já o ministro Guilherme Boulos (PT), da Secretaria Geral da Presidência, disse que o legado de Raoni é "imortal" e prestou solidariedade aos povos indígenas. "Foi a maior voz da luta dos povos indígenas no Brasil", disse Boulos.
+
+Líder do PT na Câmara, Pedro Uczai classificou a morte do líder como "perda imensa para os povos originários e para todos aqueles que defendem a vida, a democracia, a floresta em pé e o direito dos povos à sua terra e à cultura."
+
+E o ministro José Guimarães (PT), da Articulação Política, lembrou que Raoni viu há poucas semanas a demarcação de seu território, a Terra Indígena Kapôt Nhinore, durante uma visita do presidente Lula a Mato Grosso.
+
+O presidente do Senado, Davi Alcolumbre (União-AP), lamentou a morte em nome do Congresso Nacional, ressaltado um "legado de coragem e perseverança que permanecerá na história do Brasil".
+
+O jornal francês Le Figaro disse que Raoni era um "defensor emblemático da floresta amazônica e figura internacional da luta pelos direitos dos povos indígenas"
+
+A publicação lembra que líder do povo kayapó ganhou notoriedade na década de 1970 e se destacou especialmente por sua militância contra a construção da rodovia Transamazônica durante a ditadura militar. Também lembrou sua primeira viagem internacional, depois de receber o cantor britânico Sting na Amazônia.
+
+O espanhol El País chamou o cacique de "grande porta-voz da Amazônia e das causas ambientais".
+
+"Sua história se entrelaça com a do Brasil contemporâneo. Reuniu-se com todos os presidentes do período democrático (com exceção de Jair Bolsonaro), além de reis e papas. Era a voz que precisava ser ouvida para compreender as necessidades urgentes dos povos da floresta", disse o jornal.
+
+Do outro lado do mundo, o jornal australiano The Australian disse que a fama de Raoni "cresceu à medida que o mundo passou a tomar mais consciência da emergência climática e do papel crucial da Amazônia para conter o aquecimento global".
+
+A agência Bloomberg lembrou que Raoni, durante décadas, "fez apelos ao mundo para proteger a floresta amazônica e seus povos".
+
+Ja a NPR, rádio pública dos EUA, relembrou uma entrevista feita com Raoni, "um dos defensores do meio ambiente mais conhecidos do mundo."
+
+A reprodução deste formato de vídeo não é compatível com seu dispositivo
+
+© 2026 BBC. A BBC não se responsabiliza pelo conteúdo de sites externos. Leia sobre nossa política em relação a links externos.
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Lula e Trump: as arestas entre os presidentes que irão se encontrar no G20
+Deram: BBC Brasil, G1, JOTA, Folha, CNN Brasil (5 veículos)
+Resumo: Presidentes de Brasil e EUA chegam à Flórida em momentos distintos e com impasses persistentes; diplomatas e especialistas dizem ver espaço para normalização da relação bilateral.
+Links: BBC Brasil: https://www.bbc.com/portuguese/articles/cr894jw1j95eo?at_medium=RSS&at_campaign=rss | G1: https://g1.globo.com/mundo/noticia/2026/12/14/lula-e-trump-as-arestas-entre-os-presidentes-que-irao-se-encontrar-no-g20.ghtml | JOTA: https://www.jota.info/newsletters/jota-principal/lula-vai-ao-g20-contrapor-trump | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/lula-discursa-no-g20-sob-presidencia-de-trump-e-critica-tarifaco-e-guerras.shtml
+
+--- Texto da reportagem (BBC Brasil) ---
+Pouco mais de um mês após vencer as eleições que lhe garantiram um quarto mandato , o presidente Luiz Inácio Lula da Silva (PT) deverá encontrar, pela primeira vez desde sua reeleição, um dos poucos líderes mundiais que ainda não reconheceram sua vitória: o presidente dos Estados Unidos , Donald Trump .
+
+Lula e Trump estão em Miami , cidade onde será realizada a cúpula de líderes do G20 , grupo que reúne as 20 maiores economias do mundo, nesta segunda-feira (14/12) e nesta terça-feira (15/12).
+
+Haverá pelo menos cinco oportunidades em que os dois estarão juntos ao longo do evento. A diplomacia brasileira disse que Lula teria, inclusive, sido convidado para um jantar na famosa residência de Trump na Flórida , em Mar-a-Lago, mas que ainda não havia decidido se irá ou não.
+
+Se por um lado, não há previsão de reunião bilateral com Trump, Lula tem encontros confirmados com o presidente da China, Xi Jinping, do México, Cláudia Sheinbaum, e com o primeiro-ministro do Canadá, Mark Carney.
+
+Embora não haja previsão de uma reunião bilateral entre os dois, diplomatas brasileiros ouvidos pela BBC News Brasil sob anonimato não descartam que eles possam ter algum tipo de conversa reservada ao longo dos próximos dias.
+
+A reunião acontecerá em um momento distinto da trajetória política dos dois presidentes e de trocas de farpas entre ambos.
+
+Lula se prepara para iniciar um novo mandato após uma virada histórica nas urnas, que impôs uma derrota ao senador Flávio Bolsonaro (PL-RJ), visto pelo governo brasileiro como o candidato favorito da Casa Branca.
+
+Após a derrota, Flávio e sua família deixaram o Brasil e se mudaram para os Estados Unidos, onde foram acolhidos pelo governo norte-americano.
+
+Trump, por outro lado, vem de uma derrota do seu partido nas eleições legislativas de meio de mandato, em novembro, nas quais os republicanos perderam o comando das duas casas legislativas.
+
+Vivendo momentos diferentes, os dois trocaram farpas nas últimas semanas.
+
+Além de não reconhecer a vitória de Lula publicamente, Trump deu diversas declarações sem provas colocando em dúvida a legitimidade das eleições brasileiras.
+
+"Eu gosto dele (Lula), não gostei da eleição porque achei que não foi justa. Não apoiei ninguém, mas eu gosto do Lula, me dou muito bem com ele", disse Trump no dia 4 de dezembro.
+
+Após a derrota do republicano nas eleições de meio de mandato, foi a vez de Lula fazer declarações sobre o mau momento de Trump.
+
+"E eu terminei a eleição muito feliz. Primeiro porque eu ganhei da extrema-direita. Segundo porque o Netanyahu perdeu em Israel. E terceiro porque o Trump perdeu nos Estados Unidos", disse Lula durante a reunião de líderes do Mercosul, em Montevidéu.
+
+A BBC News Brasil ouviu diplomatas brasileiros e especialistas em relações internacionais sobre quais são as principais arestas nas relações entre Lula e Trump.
+
+Diplomatas brasileiros dizem que, provavelmente, não haverá tempo para abordar todos esses assuntos no plano bilateral, caso haja alguma conversa privada entre os dois, mas dizem que as discussões ao longo do G20 vão deixar evidentes essas diferenças sobre como Lula e Trump veem o mundo.
+
+A diplomacia brasileira trabalha, inclusive, com a possibilidade de que a cúpula deste ano termine sem uma declaração final dos líderes, o que, na linguagem diplomática, significa um grau de discordância elevado entre os participantes do encontro.
+
+Especialistas em relações internacionais ouvidos pela BBC News Brasil avaliam que o encontro de Lula e Trump em Miami poderá ajudar a reduzir as recentes tensões entre os dois países, mas eles dizem não acreditar em uma resolução rápida para os principais impasses.
+
+Eles apontam que, apesar das divergências políticas entre os dois presidentes, os interesses políticos e econômicos das duas partes podem favorecer uma reaproximação nos próximos meses.
+
+A imprevisibilidade do governo Trump e a influência de diferentes grupos políticos junto à Casa Branca, no entanto, ainda são vistas por eles como os principais obstáculos à normalização das relações entre Brasil e Estados Unidos.
+
+O episódio que ficou conhecido como "guerra fria dos vistos" é o impasse em torno da situação migratória da embaixadora do Brasil em Washington, Maria Luiza Viotti, e do indicado de Trump para exercer o cargo de embaixador no Brasil, Daniel Perez.
+
+Viotti teve seu visto revogado pelo governo norte-americano em agosto deste ano. Apesar de poder continuar a viver no país, ela teria de solicitar um novo visto caso deixasse os Estados Unidos em uma viagem pessoal ou de trabalho.
+
+Na época, o governo norte-americano disse que a medida era uma resposta à suposta demora do governo brasileiro na concessão de agrément a Daniel Perez . O "agrément" é o aval que o governo de um país precisa dar a um indicado como embaixador estrangeiro.
+
+Nos bastidores, os governos dos dois países vêm mantendo conversas para resolver o assunto. Havia a expectativa de que o caso pudesse ser solucionado até o final deste ano, mas o cronograma, agora, está incerto.
+
+"Dani Perez é nosso indicado e eles não deram o agrément. Isso tem que ser resolvido, e nós esperamos que eles resolvam isso, porque não achamos que seja de bom tom para o nosso relacionamento que eles não permitam nosso embaixador ir para o país (...) Eles têm uma embaixadora nos Estados Unidos, mas, em algum ponto, esse desequilíbrio não pode continuar", disse o secretário de Estado norte-americano Marco Rubio em novembro, após um breve encontro com o ministro das Relações Exteriores do Brasil, Mauro Vieira.
+
+Do lado brasileiro, um diplomata ouvido pela BBC News Brasil em caráter reservado disse que o governo estaria disposto a conceder o aval a Perez desde que a situação de Viotti fosse resolvida.
+
+--- Texto da reportagem (G1) ---
+Os presidentes dos Estados Unidos, Donald Trump, e do Brasil, Luiz Inácio Lula da Silva (PT), falam com jornalistas antes de reunião em Kuala Lumpur. — Foto: Evelyn Hockstein/Reuters
+
+Pouco mais de um mês após vencer as eleições que lhe garantiram um quarto mandato, o presidente Luiz Inácio Lula da Silva ( PT ) deverá encontrar, pela primeira vez desde sua reeleição, um dos poucos líderes mundiais que ainda não reconheceram sua vitória: o presidente dos Estados Unidos , Donald Trump .
+
+Lula e Trump estão em Miami , cidade onde será realizada a cúpula de líderes do G20 , grupo que reúne as 20 maiores economias do mundo, nesta segunda-feira (14) e nesta terça-feira (15).
+
+Haverá pelo menos cinco oportunidades em que os dois estarão juntos ao longo do evento. A diplomacia brasileira disse que Lula teria, inclusive, sido convidado para um jantar na famosa residência de Trump na Flórida, em Mar-a-Lago , mas que ainda não havia decidido se irá ou não.
+
+Se por um lado, não há previsão de reunião bilateral com Trump, Lula tem encontros confirmados com o presidente da China , Xi Jinping , do México , Claudia Sheinbaum , e com o primeiro-ministro do Canadá, Mark Carney .
+
+Embora não haja previsão de uma reunião bilateral entre os dois, diplomatas brasileiros ouvidos pela BBC News Brasil sob anonimato não descartam que eles possam ter algum tipo de conversa reservada ao longo dos próximos dias.
+
+A reunião acontecerá em um momento distinto da trajetória política dos dois presidentes e de trocas de farpas entre ambos.
+
+Lula se prepara para iniciar um novo mandato após uma virada histórica nas urnas, que impôs uma derrota ao senador Flávio Bolsonaro (PL-RJ) , visto pelo governo brasileiro como o candidato favorito da Casa Branca.
+
+Após a derrota, Flávio e sua família deixaram o Brasil e se mudaram para os Estados Unidos , onde foram acolhidos pelo governo norte-americano.
+
+Trump, por outro lado, vem de uma derrota do seu partido nas eleições legislativas de meio de mandato , em novembro, nas quais os republicanos perderam o comando das duas casas legislativas.
+
+Vivendo momentos diferentes, os dois trocaram farpas nas últimas semanas.
+
+Além de não reconhecer a vitória de Lula publicamente, Trump deu diversas declarações sem provas colocando em dúvida a legitimidade das eleições brasileiras .
+
+"Eu gosto dele ( Lula ), não gostei da eleição porque achei que não foi justa. Não apoiei ninguém, mas eu gosto do Lula , me dou muito bem com ele", disse Trump no dia 4 de dezembro.
+
+Após a derrota do republicano nas eleições de meio de mandato, foi a vez de Lula fazer declarações sobre o mau momento de Trump.
+
+"E eu terminei a eleição muito feliz. Primeiro porque eu ganhei da extrema-direita. Segundo porque o Netanyahu perdeu em Israel. E terceiro porque o Trump perdeu nos Estados Unidos ", disse Lula durante a reunião de líderes do Mercosul, em Montevidéu.
+
+A BBC News Brasil ouviu diplomatas brasileiros e especialistas em relações internacionais sobre quais são as principais arestas nas relações entre Lula e Trump.
+
+a indefinição sobre a situação dos embaixadores dos dois países; a falta de reconhecimento norte-americano do resultado das eleições; e a influência da família Bolsonaro junto ao governo Trump.
+
+as tarifas impostas pelos norte-americanos a produtos brasileiros desde julho de 2025 e a ameaça de novas taxas feita nas últimas semanas a produtos como aviões e açúcar; a atuação das big techs; e a recente imposição de barreiras à exportação de chips usados em data-centers que trabalham com inteligência artificial.
+
+Diplomatas brasileiros dizem que, provavelmente, não haverá tempo para abordar todos esses assuntos no plano bilateral, caso haja alguma conversa privada entre os dois, mas dizem que as discussões ao longo do G20 vão deixar evidentes essas diferenças sobre como Lula e Trump veem o mundo.
+
+A diplomacia brasileira trabalha, inclusive, com a possibilidade de que a cúpula deste ano termine sem uma declaração final dos líderes, o que, na linguagem diplomática, significa um grau de discordância elevado entre os participantes do encontro.
+
+Especialistas em relações internacionais ouvidos pela BBC News Brasil avaliam que o encontro de Lula e Trump em Miami poderá ajudar a reduzir as recentes tensões entre os dois países , mas eles dizem não acreditar em uma resolução rápida para os principais impasses.
+
+Eles apontam que, apesar das divergências políticas entre os dois presidentes, os interesses políticos e econômicos das duas partes podem favorecer uma reaproximação nos próximos meses.
+
+A imprevisibilidade do governo Trump e a influência de diferentes grupos políticos junto à Casa Branca, no entanto, ainda são vistas por eles como os principais obstáculos à normalização das relações entre Brasil e Estados Unidos .
+
+Após a derrota nas eleições, Flávio e sua família deixaram o Brasil e se mudaram para os Estados Unidos, onde foram acolhidos pelo governo norte-americano — Foto: REUTERS
+
+O episódio que ficou conhecido como "guerra fria dos vistos" é o impasse em torno da situação migratória da embaixadora do Brasil em Washington, Maria Luiza Viotti , e do indicado de Trump para exercer o cargo de embaixador no Brasil, Daniel Perez.
+
+Viotti teve seu visto revogado pelo governo norte-americano em agosto deste ano. Apesar de poder continuar a viver no país, ela teria de solicitar um novo visto caso deixasse os Estados Unidos em uma viagem pessoal ou de trabalho.
+
+Na época, o governo norte-americano disse que a medida era uma resposta à suposta demora do governo brasileiro na concessão de agrément a Daniel Perez. O "agrément" é o aval que o governo de um país precisa dar a um indicado como embaixador estrangeiro.
+
+Nos bastidores, os governos dos dois países vêm mantendo conversas para resolver o assunto. Havia a expectativa de que o caso pudesse ser solucionado até o final deste ano, mas o cronograma, agora, está incerto.
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Alckmin se reúne com Motta e Alcolumbre para discutir projeto contra supersalários
+Deram: G1, CNN Brasil, Valor, Poder360 (4 veículos)
+Resumo: O presidente em exercício Geraldo Alckmin (PSB) se reuniu nesta segunda-feira (14) com o presidente do Senado, Davi Alcolumbre (União-AP), e com o presidente da Câmara, Hugo Motta (Republicanos-PB), para discutir o projeto contra os chamados supersalários – remunerações de servidores públicos que ultrapassam o teto constitucional. O presidente Luiz Inácio Lula da Silva (PT) está em Miami nos Estados Unidos, para participar da cúpula do G20. A reunião entre Alckmin, Motta e Alcolumbre durou pouco mais de uma hora e aconteceu na sede da vice-presidência, em Brasília. Também participaram do...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/14/alckmin-se-reune-com-motta-e-alcolumbre-para-discutir-projeto-contra-supersalarios.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/alckmin-reune-hugo-e-alcolumbre-para-discutir-projeto-sobre-supersalarios/ | Valor: https://valor.globo.com/politica/noticia/2026/12/14/alckmin-se-reune-com-motta-e-alcolumbre-para-discutir-supersalarios.ghtml | Poder360: https://www.poder360.com.br/poder-congresso/alckmin-reune-motta-e-alcolumbre-para-destravar-orcamento-ate-5a-feira/
+
+--- Texto da reportagem (G1) ---
+Por Isabella Calzolari , Elisa Clavery , Gabriella Soares , g1 e GloboNews — Brasília
+
+O presidente em exercício Geraldo Alckmin (PSB) se reuniu nesta segunda-feira (14) com o presidente do Senado, Davi Alcolumbre (União-AP), e com o presidente da Câmara, Hugo Motta (Republicanos-PB), para discutir o projeto contra os chamados supersalários – remunerações de servidores públicos que ultrapassam o teto constitucional.
+
+O presidente Luiz Inácio Lula da Silva (PT) está em Miami nos Estados Unidos, para participar da cúpula do G20.
+
+A reunião entre Alckmin, Motta e Alcolumbre durou pouco mais de uma hora e aconteceu na sede da vice-presidência, em Brasília.
+
+Também participaram do encontro a ministra da Gestão e da Inovação em Serviços Públicos, Esther Dweck, o líder do governo na Câmara dos Deputados, Paulo Pimenta (PT-RS), e o líder do governo no Congresso, senador Randolfe Rodrigues (PT-AP).
+
+A reunião ocorreu dois dias depois de o presidente Lula afirmar que enviaria ao Congresso uma proposta para acabar com os mecanismos que permitem o pagamento de salários acima do teto constitucional.
+
+O ministro da Fazenda, Dario Durigan, chegou a afirmar que pretendia enviar, ainda nesta segunda, o projeto ao Congresso.
+
+Presidente Lula e o deputado André Janones durante Live no Palácio da Alvorada. — Foto: Ricardo Stuckert / PR
+
+No entanto, apesar de a equipe econômica ter finalizado o texto da proposta, interlocutores do governo afirmam que ainda era necessária uma análise política da matéria para que ela tenha chance de aprovação nas casas legislativas .
+
+"A decisão do presidente Alckmin foi ouvir representantes dos Poderes e das instituições diretamente envolvidas neste debate e ele ainda nao concluiu essa rodada de conversas. Após realizar essa rodada de conversas ele vai reportar isso ao presidente Lula para que eles possam tomar uma decisão sobre a conveniência a oportunidade de encaminhar o projeto agora", disse Pimenta após a reunião.
+
+O combate aos supersalários foi incluído no pacote de ajuste fiscal apresentado pelo governo em novembro .
+
+A proposta – posteriormente aprovada pelo Congresso e sancionada por Lula – reuniu medidas para conter o crescimento dos gastos públicos e aumentar a arrecadação.
+
+O texto estabelece um prazo de até 60 dias para que o Congresso Nacional aprove regras que definam quais pagamentos devem entrar no cálculo do teto salarial do funcionalismo público.
+
+A medida, entretanto, não acabou com os chamados penduricalhos, pagamentos adicionais que permitem que servidores recebam acima do limite constitucional. Para restringir esses valores, ainda é necessária uma regulamentação.
+
+O governo não detalhou se o projeto anunciado nesta segunda tratará especificamente dessa regulamentação.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Antes de ser morta por irmão, jovem gravou áudios denunciando ameaças e tentativa de estupro; OUÇA
+
+Neymar passeia de moto aquática de R$ 230 mil com Bruna Biancardi: 'Ela me deu'
+
+Corpo de Raoni é velado em MT e será levado a aldeia kayapó para ritual
+
+Autoridades, artistas e lideranças de todo planeta prestam homenagens a Raoni
+
+Bolsa cai ao menor nível desde janeiro, puxada pela Vale e bancos; dólar fecha em alta
+
+São Paulo confirma primeira morte por Mpox em 2026; estado tem 897 casos
+
+Estado brasileiro reconhece responsabilidade pela Chacina da Candelária, no Rio
+
+--- Texto da reportagem (CNN Brasil) ---
+O presidente em exercício Geraldo Alckmin se reuniu , na noite desta segunda-feira (14), com o presidente do Senado, Davi Alcolumbre (União-AP), e com o presidente da Câmara, Hugo Motta (Republicanos-PB), para discutir o projeto contra os chamados supersalários.
+
+O encontro durou pouco mais de uma hora e também contou com a presença do líder do governo na Câmara dos Deputados, Paulo Pimenta (PT-RS), e do líder do governo no Congresso, senador Randolfe Rodrigues (PT-AP).
+
+O corte nos chamados "supersalários" é uma das medidas defendidas por aliados do governo para reequilibrar as contas públicas.
+
+Atualmente, o teto constitucional do funcionalismo é de R$ 46.366,19 mensais, valor equivalente ao salário dos ministros do STF (Supremo Tribunal Federal). O pagamento de benefícios e verbas indenizatórias, conhecidos como “penduricalhos”, permite, contudo, que servidores e integrantes dos Poderes recebam acima desse limite.
+
+Na semana passada, o presidente Luiz Inácio Lula da Silva (PT) anunciou que enviaria uma proposta sobre o assunto ao Congresso Nacional antes do recesso legislativo. Mais cedo, o ministro da Fazenda, Dario Durigan, disse que pretendia enviar o projeto ao Congresso ainda nesta segunda, mas a avaliação interna do governo foi de que o texto ainda precisa ser mais debatido para ter amplo apoio no Parlamento.
+
+"A decisão do presidente Alckmin foi ouvir representantes dos Poderes e das instituições diretamente envolvidas neste debate e ele ainda nao concluiu essa rodada de conversas. Após realizar essa rodada de conversas ele vai reportar isso ao presidente Lula para que eles possam tomar uma decisão sobre a conveniência a oportunidade de encaminhar o projeto agora", disse Pimenta após a reunião.
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Lula convida presidente do partido de Tarcísio de Freitas para ministério
+Deram: Folha, G1, Valor (3 veículos)
+Resumo: O presidente Lula ( PT ) convidou o deputado federal e presidente do Republicanos , Marcos Pereira (SP), para ser ministro de Portos e Aeroportos de seu governo. Ele ainda não deu uma resposta definitiva ao convite, segundo relataram à Folha pessoas a par da discussão.
+Links: Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/lula-convida-presidente-do-partido-de-tarcisio-de-freitas-para-ministerio.shtml | G1: https://g1.globo.com/sp/sao-paulo/noticia/2026/12/14/a-gente-esta-disposto-a-cooperar-diz-tarcisio-ao-elogiar-novo-ministerio-da-seguranca-publica-de-lula.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/14/lula-convida-presidente-do-republicanos-partido-de-tarcisio-para-assumir-ministerio-no-4o-mandato.ghtml
+
+--- Texto da reportagem (Folha) ---
+é jornalista formado pela Universidade Federal de Santa Catarina e cobre política em Brasília \r\n", "image": "https://f.i.uol.com.br/fotografia/2025/09/26/175890912368d6d2c39fc2c_1758909123_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/caio-spechoto.shtml","https://x.com/caiospechoto"], "workLocation": { "@type": "Place", "name": "Brasília" } },{ "@type": "Person", "name": "Catia Seabra", "description": " Repórter especial da Folha, ganhou os prêmios Esso de jornalismo (2011), CNH e os internacionais IPYS (2012) e SIP (2014) \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/08/31/17881949936a95b0b1dc971_1788194993_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/catia-seabra.shtml","https://www.linkedin.com/in/catia-seabra-catilces-522548ab/","https://www.facebook.com/catia.seabra.7?locale=pt_BR","https://x.com/Catia_Seabra","https://www.instagram.com/catiaseabra/"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/14/17972798176b205049854d3_1797279817_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Pedro Ladeira - 1º.fev.24" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884584361865884", "articlePublishTime": "2026-12-14T18:13:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Caio Spechoto,Catia Seabra", "categories": "Poder", "hierarchy": "/poder/", "section": "Poder", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O presidente Lula ( PT ) convidou o deputado federal e presidente do Republicanos , Marcos Pereira (SP), para ser ministro de Portos e Aeroportos de seu governo. Ele ainda não deu uma resposta definitiva ao convite, segundo relataram à Folha pessoas a par da discussão.
+
+O Republicanos, partido presidido por Pereira, tem setores que apoiam Lula e outros que fazem oposição ao governo. Hugo Motta (Republicanos-PB), presidente da Câmara, por exemplo, é aliado do petista. O governador de São Paulo , Tarcísio de Freitas (Republicanos), é um dos expoentes da direita no Brasil e um dos principais cotados para liderar esse campo político na eleição presidencial de 2030.
+
+Antes de receber o convite, Pereira sinalizou a aliados que não aceitaria ser ministro de Lula por causa de sua condição de presidente do partido. Mas considera que não haveria problema se outro representante da sigla, como um deputado, se tornasse ministro. O raciocínio é que um deputado não carrega o peso institucional da legenda.
+
+O convite foi formalizado por Lula em conversa no último fim de semana. O presidente da República recusou o nome do advogado Anderson Pomini e perguntou se o próprio Pereira, que é autor da indicação, aceitaria o posto.
+
+--- Texto da reportagem (G1) ---
+O governador Tarcísio de Freitas afirmou nesta segunda-feira (14) estar disposto a cooperar com a segurança pública do governo federal. Ele elogiou a escolha de Geraldo Alckmin.
+
+Durante um evento fechado em São Paulo, Tarcísio defendeu a criação do novo ministério. Ele afirmou: "A gente está disposto a cooperar" de mãos dadas com Alckmin.
+
+A fala ocorre em meio a divergências públicas na direita. Lideranças ligadas à família Bolsonaro discordam de setores moderados sobre a postura em relação ao governo federal.
+
+O ex-deputado Eduardo Bolsonaro criticou Tarcísio por se afastar de pautas bolsonaristas. Eduardo questionou o recuo do governador em cobranças de anistia e enfrentamento ao STF.
+
+O governador de São Paulo, Tarcísio de Freitas (Republicanos), durante lançamento da 'Operação Verão', nesta sexta-feira, 11 de dezembro de 2026. — Foto: Pablo Jacob/GESP
+
+O governador de São Paulo, Tarcísio de Freitas (Republicanos), afirmou nesta segunda-feira (14) que está disposto a cooperar com o governo Lula (PT) na área da segurança pública e elogiou a criação do ministério dedicado ao setor e a escolha do vice-presidente Geraldo Alckmin (PSB) para comandar a pasta.
+
+A declaração foi dada durante um evento fechado para convidados na região do Butantã, na Zona Oeste de São Paulo.
+
+Ao defender a criação do ministério, Tarcísio destacou a experiência de Alckmin como governador de São Paulo.
+
+“A gente está disposto a cooperar. Um Ministério da Segurança Pública era necessário. Teremos como ministro Alckmin, que foi um governador que conhece bem a história do PCC, e a gente tem a oportunidade de fazer isso de mãos dadas”, afirmou o governador.
+
+A declaração ocorre em meio a uma disputa entre lideranças da direita sobre a postura a ser adotada em relação ao governo Lula. Nas últimas semanas, divergências entre a ala mais ligada à família Bolsonaro e setores mais moderados da direita vieram a público.
+
+Em live na semana passada, o ex-deputado Eduardo Bolsonaro criticou Tarcísio por, na avaliação dele, ter se afastado das pautas bolsonaristas. Também fez críticas ao deputado federal Nikolas Ferreira (PL-MG), que elogiou a escolha de Luiz Carlos Trabuco para comandar o Ministério da Fazenda.
+
+Eduardo questionou o compromisso de Tarcísio com pautas defendidas por bolsonaristas, como o enfrentamento ao Supremo Tribunal Federal (STF) e a anistia aos condenados pelos atos de 8 de Janeiro.
+
+Ele lembrou que, em um ato na Avenida Paulista no 7 de Setembro de 2025, o governador criticou o ministro Alexandre de Moraes e cobrou do presidente da Câmara, Hugo Motta (Republicanos-PB), que colocasse a anistia em votação. Na avaliação de Eduardo, Tarcísio recuou após o discurso.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Antes de ser morta por irmão, jovem gravou áudios denunciando ameaças e tentativa de estupro; OUÇA
+
+Neymar passeia de moto aquática de R$ 230 mil com Bruna Biancardi: 'Ela me deu'
+
+Corpo de Raoni é velado em MT e será levado a aldeia kayapó para ritual
+
+Autoridades, artistas e lideranças de todo planeta prestam homenagens a Raoni
+
+Bolsa cai ao menor nível desde janeiro, puxada pela Vale e bancos; dólar fecha em alta
+
+São Paulo confirma primeira morte por Mpox em 2026; estado tem 897 casos
+
+Estado brasileiro reconhece responsabilidade pela Chacina da Candelária, no Rio
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: Solução definitiva para BRB sai em poucos dias, diz governadora do DF
+Deram: G1, Valor, Agência Brasil, InfoMoney, CNN Brasil (5 veículos)
+Resumo: Uma solução definitiva para o Banco de Brasília (BRB) sairá em poucos dias, disse nesta segunda-feira (14) a governadora do Distrito Federal, Celina Leão. Após se reunir com o ministro da Fazenda, Dario Durigan, ela disse que nenhuma decisão foi tomada, mas afirmou que há "convergência" no diálogo. "Nós estamos encaminhando uma solução definitiva em poucos dias. Nós estamos estabelecendo um diálogo onde há uma convergência entre todas as pessoas envolvidas", declarou a governadora ao deixar o Ministério da Fazenda. Notícias relacionadas: Dario Durigan descarta compra do BRB pela Caixa. Governo...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/solucao-definitiva-para-brb-sai-em-poucos-dias-diz-governadora-do-df | G1: https://g1.globo.com/df/distrito-federal/noticia/2026/12/14/crise-do-brb-governadora-do-df-se-reune-com-durigan-e-trabuco-e-fala-em-convergencia-e-solucao-definitiva.ghtml | Valor: https://valor.globo.com/financas/noticia/2026/12/14/apos-reuniao-com-durigan-e-trabuco-celina-leao-diz-que-solucao-definitiva-para-o-brb-esta-encaminhada.ghtml | InfoMoney: https://www.infomoney.com.br/politica/apos-reuniao-com-durigan-e-trabuco-celina-leao-vai-encaminhar-solucao-para-brb/
+
+--- Texto da reportagem (Agência Brasil) ---
+Uma solução definitiva para o Banco de Brasília (BRB) sairá em poucos dias, disse nesta segunda-feira (14) a governadora do Distrito Federal, Celina Leão. Após se reunir com o ministro da Fazenda, Dario Durigan, ela disse que nenhuma decisão foi tomada, mas afirmou que há "convergência" no diálogo.
+
+"Nós estamos encaminhando uma solução definitiva em poucos dias. Nós estamos estabelecendo um diálogo onde há uma convergência entre todas as pessoas envolvidas", declarou a governadora ao deixar o Ministério da Fazenda.
+
+Sem dar detalhes sobre o encontro, que durou cerca de uma hora e 20 minutos, Celina informou que medidas poderão ser anunciadas nesta terça-feira (15).
+
+"É isso que posso falar. Minha fala é de agradecimento. Amanhã teremos um novo desdobramento disso", continuou a governadora.
+
+Inicialmente, a assessoria do Governo do Distrito Federal anunciou que Celina não falaria com a imprensa. A governadora, no entanto, disse que decidiu falar brevemente para "tranquilizar os correntistas", sem falar nada sobre os funcionários.
+
+Celina anunciou que haverá uma nova reunião com o governo federal, mas não mencionou detalhes.
+
+Além de Celina e Durigan, participaram do encontro o deputado Dr. Luizinho (PP-RJ), líder do partido de Celina na Câmara, e o secretário-executivo do Ministério da Fazenda, Rogério Ceron. Segundo Celina, o futuro ministro da Fazenda, Luiz Carlos Trabuco, participou do encontro por videoconferência.
+
+Durante a reunião, funcionários do BRB estenderam uma faixa na portaria do Ministério da Fazenda com a frase: "Federalização sim! Privatização não!"
+
+A federalização pela Caixa, no entanto, foi rejeitada pela equipe econômica, como anunciado mais cedo pelo ministro da Fazenda , Dario Durigan.
+
+A crise do BRB está relacionada a operações realizadas com o Banco Master, liquidado pelo Banco Central em novembro de 2025 . O banco de Brasília comprou ativos ligados à instituição privada que passaram a ser investigados por suspeitas de irregularidades.
+
+Segundo a Polícia Federal, o BRB movimentou R$ 16,7 bilhões em operações com o Master. Desse total, pelo menos R$ 12,2 bilhões apresentam indícios de irregularidades, de acordo com a investigação.
+
+O prejuízo relacionado às operações foi estimado em R$ 6,6 bilhões no início de 2026. A crise também comprometeu a situação financeira do banco, que está com o registro suspenso na Comissão de Valores Mobiliários (CVM) e impedido de negociar ações na B3.
+
+As investigações da Operação Compliance Zero avançaram sobre os negócios entre as duas instituições. Em abril deste ano, uma nova fase da operação levou à prisão do ex-presidente do BRB Paulo Henrique Costa . Segundo a PF, ele teria permitido operações sem lastro e sem observar práticas adequadas de governança.
+
+O banco também enfrenta questionamentos sobre sua gestão antes das operações com o Master. A ausência de informações financeiras e patrimoniais atualizadas amplia as dificuldades para avaliar sua situação e definir uma solução para a crise.
+
+--- Texto da reportagem (G1) ---
+A governadora reeleita do Distrito Federal, Celina Leão (PP), se reuniu nesta segunda-feira (14) com o ministro da Fazenda, Dario Durigan, e com o futuro ministro Luiz Carlos Trabuco para tratar das possíveis saídas para a crise do Banco de Brasília .
+
+Em uma fala rápida após o encontro, Celina Leão evitou detalhar os próximos passos – mas adotou um tom de "agradecimento" ao governo federal .
+
+"Quero agradecer ao ministro Durigan, ao Trabuco que participou da reunião, ao presidente Lula. Estamos encaminhando uma solução definitiva em pouco tempo, pouco dias. A fala é de agradecimento. Teremos outra reunião, em desdobramento dessa", declarou.
+
+"Tranquilizar as pessoas que fazem parte dos nossos correntistas do BRB. Estamos estabelecendo um diálogo onde há uma convergência entre todas as pessoas que estão envolvidas. Amanhã, teremos outro desdobramento disso", disse, sem detalhar e sem responder a perguntas.
+
+Governadora do DF, Celina Leão, em reunião com o ministro da Fazenda, Dario Durigan — Foto: Washington Costa/MF
+
+➡️ Ao longo de 2026, Celina entrou em confronto diversas vezes com o governo federal na busca de uma saída para o BRB. O governo do DF chegou a acionar o Supremo Tribunal Federal (STF) para acusar o governo Lula de "inação" no acordo que, inicialmente, previa um empréstimo para manter o governo do DF como acionista controlador.
+
+O presidente do BRB, Nelson Antônio de Souza, e o líder do PP na Câmara dos Deputados, Dr. Luizinho (RJ), também estiveram no encontro.
+
+CLDF aprova os projetos que autorizam o GDF a federalizar ou a privatizar o BRB
+
+Mais cedo, antes da reunião com Celina Leão, o ministro Dario Durigan havia descartado a ideia de resolver a crise do BRB por meio de uma aquisição pela Caixa Econômica Federal.
+
+'"A Caixa tem já concluído os estudos e o caminho não é a aquisição pela Caixa. [...] Quando a gente olha para a situação hoje dos bancos, da Caixa, não faz nenhum sentido trazer esse problema, que é um problema razoável que o BRB tem e o GDF, para a Caixa Econômica. Então não se trata de federalização do banco", declarou.
+
+Ministro da Economia nega a possibilidade de o BRB ser federalizado, e adquirido pela Caixa Econômica Federal
+
+Ao g1 , o GDF afirmou que não iria se pronunciar sobre a declaração . A Câmara Legislativa do Distrito Federal aprovou, na última quarta-feira (9), as propostas que abrem caminho para a privatização ou federalização do BRB.
+
+O projeto enviado pelo governo do DF diz que a federalização – transferência do BRB para uma entidade federal, como a Caixa ou o Banco do Brasil – é a opção preferencial.
+
+Se ela não acontecer, no entanto, o texto abre espaço para a privatização – ou seja, a venda para o setor privado. Planos além da federalização e privatização não foram detalhados pelo GDF.
+
+➡️ O governo do DF é o acionista controlador do banco. Segundo os balanços mais recentes, cerca de 53% do capital total do BRB pertencem ao governo. ➡️ O BRB, no entanto, enfrenta a maior crise de sua história e não atualiza seus dados financeiros e patrimoniais há mais de um ano (entenda abaixo). ➡️ O banco está, inclusive, com o registro suspenso na Comissão de Valores Mobiliários (CVM) e impedido de negociar na B3, o que reduz ainda mais o cardápio de soluções para a crise.
+
+Foto de 18 de novembro de 2025 mostra a fachada do prédio do Banco de Brasília (BRB) — Foto: Mateus Bonom/Reuters
+
+A atual crise do BRB está ligada às negociações e operações realizadas com o Banco Master.
+
+Em março de 2025, o banco público anunciou a intenção de comprar parte da instituição privada. A operação previa a compra de 49% das ações ordinárias e 100% das ações preferenciais do Master, após autorização aprovada pela Câmara Legislativa do DF. Em novembro do mesmo ano, o Banco Master passou a ser alvo da Operação Compliance Zero, da Polícia Federal, que investiga um esquema de fraudes financeiras. As investigações avançaram e passaram a analisar também negócios realizados entre BRB e Master. Segundo a Polícia Federal, o banco público adquiriu ativos ligados ao Master que hoje estão sob suspeita de irregularidades. O banco distrital injetou R$ 16,7 bilhões no Master. Segundo a Polícia Federal, pelo menos R$ 12,2 bilhões dessas operações apresentam indícios de irregularidades. Em abril deste ano, uma nova fase da investigação levou à prisão do ex-presidente do BRB Paulo Henrique Costa. A PF afirma que ele teria permitido negócios com o Master sem lastro e sem seguir práticas adequadas de governança.
+
+BRB: veja como cada deputado votou em projetos que autorizam governo a federalizar ou privatizar banco GOVERNADORA: 'Melhor saída é a federalização', diz Celina Leão sobre BRB
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Antes de ser morta por irmão, jovem gravou áudios denunciando ameaças e tentativa de estupro; OUÇA
+
+Neymar passeia de moto aquática de R$ 230 mil com Bruna Biancardi: 'Ela me deu'
+
+Corpo de Raoni é velado em MT e será levado a aldeia kayapó para ritual
+
+Autoridades, artistas e lideranças de todo planeta prestam homenagens a Raoni
+
+Bolsa cai ao menor nível desde janeiro, puxada pela Vale e bancos; dólar fecha em alta
+
+São Paulo confirma primeira morte por Mpox em 2026; estado tem 897 casos
+
+Estado brasileiro reconhece responsabilidade pela Chacina da Candelária, no Rio
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: Dólar sobe 0,40% e fecha a R$ 5,77 com pressão externa
+Deram: G1, Folha, Valor, InfoMoney, Agência Brasil (5 veículos)
+Resumo: O dólar fechou em alta nesta segunda-feira (14), acompanhando a valorização da moeda estadunidense no mercado internacional. A bolsa brasileira teve mais um pregão de perdas, pressionada principalmente pelas ações de mineradoras. O Ibovespa recuou quase 1%, para a faixa dos 163 mil pontos, e renovou a mínima de fechamento desde janeiro. O petróleo encerrou o dia praticamente estável, com leve alta nos contratos dos barris do tipo Brent e WTI. Notícias relacionadas: Dólar cai para R$ 5,75 nesta sexta-feira, mas sobe 0,74% na semana. Confira os principais números: Dólar: R$ 5,773 (+0,40%);...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dolar-sobe-040-e-fecha-r-577-com-pressao-externa | G1: https://g1.globo.com/economia/noticia/2026/12/14/dolar-ibovespa.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-acompanhando-avanco-da-moeda-americana-no-exterior.shtml | Valor: https://valor.globo.com/financas/ao-vivo/2023/06/16/dolar-avanca-e-ibovespa-recua-em-dia-de-correcao-siga-os-mercados.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O dólar fechou em alta nesta segunda-feira (14), acompanhando a valorização da moeda estadunidense no mercado internacional. A bolsa brasileira teve mais um pregão de perdas, pressionada principalmente pelas ações de mineradoras.
+
+O Ibovespa recuou quase 1%, para a faixa dos 163 mil pontos, e renovou a mínima de fechamento desde janeiro. O petróleo encerrou o dia praticamente estável, com leve alta nos contratos dos barris do tipo Brent e WTI.
+
+O dólar comercial encerrou a sessão desta segunda-feira em alta de 0,40%, cotado a R$ 5,7733. Com o resultado, a moeda estadunidense passou a acumular valorização de 3,70% em dezembro e de 5,18% no ano.
+
+Durante o pregão, a divisa oscilou entre a mínima de R$ 5,761 e a máxima de R$ 5,79, em uma sessão de variações relativamente estreitas e sem grandes indicadores econômicos no Brasil ou no exterior.
+
+O movimento acompanhou a valorização global da moeda estadunidense, em meio à expectativa de novas decisões sobre juros por bancos centrais de economias desenvolvidas.
+
+Ao longo da semana, os investidores aguardam definições do Banco Central Europeu (BCE), do Banco do Japão (BoJ) e do Banco da Inglaterra.
+
+O índice DXY, que mede o desempenho do dólar diante de uma cesta de seis moedas fortes, avançava 0,41%, aos 105,920 pontos, por volta das 17h.
+
+No cenário doméstico, o mercado acompanhou a divulgação do boletim Focus , do Banco Central. A mediana das projeções para o dólar permaneceu em R$ 5,60 para o encerramento de 2026 e em R$ 5,50 para o fim de 2027.
+
+O relatório também manteve a projeção de déficit primário de 0,50% do Produto Interno Bruto (PIB) em 2026. Para 2027, a estimativa passou de 0,40% para 0,31% do PIB.
+
+O Ibovespa fechou em queda de 0,98%, aos 163.550,43 pontos, no terceiro pregão consecutivo de perdas. O índice chegou a 163.294,22 pontos na mínima do dia e atingiu 165.145,05 pontos na máxima.
+
+Com o resultado, a bolsa brasileira registrou o menor fechamento desde 13 de janeiro. Em dezembro, a desvalorização acumulada chegou a 8,30%. O ganho no ano caiu para 1,51%.
+
+O volume financeiro somou R$ 24,41 bilhões, abaixo da média diária de R$ 28 bilhões registrada em dezembro e dos R$ 41 bilhões de novembro.
+
+Entre os principais destaques negativos estiveram ações de mineradoras, afetadas pela queda de 3,05% dos contratos futuros de minério de ferro negociados na Bolsa de Commodities de Dalian, na China.
+
+Os papéis de bancos e da Petrobras também terminaram pressionados, contribuindo para o desempenho negativo do índice.
+
+No cenário internacional, a perspectiva de juros elevados nos Estados Unidos também esteve no radar dos investidores, após o Federal Reserve (Fed, Banco Central estadunidense) indicar a possibilidade de novos aumentos das taxas em 2027.
+
+Os contratos futuros de petróleo fecharam em alta ou estáveis nesta segunda, recuperando parte das perdas expressivas registradas na sessão anterior.
+
+Os preços foram influenciados pelas novas tensões no Oriente Médio e pelos riscos à navegação no Estreito de Ormuz.
+
+Referência para as negociações internacionais, o barril do tipo Brent para janeiro ficou estável, avançando apenas 0,01%, para US$ 84,78.
+
+O petróleo WTI para janeiro, referência nos Estados Unidos subiu 0,41%, fechando a US$ 77,52 por barril.
+
+A movimentação ocorreu após os houthis reivindicarem ataques contra a Arábia Saudita durante o fim de semana, incluindo instalações de petróleo e gás. Nesta segunda, o Irã atacou uma base aérea no Kuwait usada por forças estadunidenses.
+
+Em relação à oferta e à demanda, a Organização dos Países Exportadores de Petróleo (Opep) reduziu a projeção de crescimento da demanda global pela commodity em 2026. A estimativa passou de 200 mil para 100 mil barris por dia.
+
+--- Texto da reportagem (G1) ---
+O Ibovespa , principal índice da bolsa brasileira, fechou em queda de 0,98% nesta segunda-feira (14), aos 163.550 pontos — o menor patamar desde 13 de janeiro . O recuo foi pressionado pela queda das ações da Vale e de grandes bancos. Já o dólar subiu 0,41% , cotado a R$ 5,7734 .
+
+A cúpula d o G20, que reúne líderes das maiores economias do mundo , foi um dos principais destaques do dia. No Brasil, os investidores ainda repercutiram as novas projeções do Boletim Focus e a aprovação, pelo Congresso Nacional, do pacote de ajuste fiscal do governo.
+
+▶️ A cúpula do G20 começou nesta segunda-feira, em Miami, nos Estados Unidos , com críticas do presidente Lula às tarifas comerciais e às medidas unilaterais. Em seu discurso, o brasileiro afirmou que aceitar a "discriminação tarifária" entre países equivale a usar o "comércio como arma".
+
+🔍 Lula também criticou a exclusão da África do Sul do encontro e alertou para o risco de uma bolha financeira ligada à inteligência artificial. A reunião também é marcada ainda pela expectativa de um encontro entre Donald Trump e Xi Jinping para discutir a prorrogação da trégua comercial entre Estados Unidos e China. ( leia mais abaixo )
+
+▶️ Nos negócios, o destaque foi a queda de 4,33% das ações da Vale, em meio à baixa dos preços do minério de ferro na China. Como a empresa tem um dos maiores pesos no Ibovespa, contribuiu para puxar o índice para o campo negativo nesta segunda-feira.
+
+▶️ O mercado financeiro voltou a elevar a previsão de inflação para 2026, de 5,18% para 5,20% , acima do teto da meta de 4,5%, segundo o Boletim Focus divulgado nesta segunda-feira pelo Banco Central . Os economistas mantiveram a expectativa de crescimento da economia brasileira em 1,70% neste ano, mas reduziram a projeção para 2027, de 0,71% para 0,70%.
+
+🔍 Em relação aos juros, a expectativa é que a Selic encerre 2026 no atual patamar de 13,75% ao ano e recue para 13% até o fim de 2027.
+
+▶️ Por aqui, o pacote fiscal do governo continuou no centro das atenções. O Congresso concluiu a votação do pacote de medidas na última sexta-feira. A equipe econômica apresentou dois textos: uma Proposta de Emenda à Constituição (PEC), com medidas de contenção de gastos, e um Projeto de Lei (PL), com propostas de aumento de arrecadação. ( saiba mais abaixo )
+
+Acumulado da semana: +0,41%; Acumulado do mês: +3,69%; Acumulado do ano: +5,19%.
+
+Acumulado da semana: -0,98%; Acumulado do mês: -8,30%; Acumulado do ano: +1,51%.
+
+Nesta semana, a cúpula do G20 em Miami, nos Estados Unidos, reúne líderes das principais economias do mundo para discutir comércio internacional, crescimento econômico, energia e tecnologia. O encontro ocorre em meio a tensões comerciais e conflitos geopolíticos.
+
+Durante seu discurso, o presidente Luiz Inácio Lula da Silva (PT) criticou os tarifaços e afirmou que aceitar a discriminação tarifária entre países equivale a usar o comércio como arma.
+
+A declaração ocorre em meio a divergências entre Brasil e Estados Unidos sobre as regras do comércio internacional e as tarifas aplicadas a produtos estrangeiros .
+
+Lula também condenou a exclusão da África do Sul da cúpula e alertou para o risco de formação de uma bolha financeira no setor de inteligência artificial.
+
+🛢️ Já o presidente dos EUA, Donald Trump, afirmou que trabalha para encerrar a guerra na Ucrânia e pretende negociar um acordo com a China na área de refino de petróleo. O republicano e o presidente chinês, Xi Jinping, também devem discutir a prorrogação da trégua comercial entre as duas potências.
+
+A cúpula prossegue nesta terça-feira (15), com debates sobre energia e inovação tecnológica. A agenda de Lula também prevê reuniões com Xi Jinping e com os líderes do Canadá e do México.
+
+O Congresso Nacional concluiu, na semana passada, a análise das propostas do novo pacote de ajuste fiscal do governo Lula.
+
+A equipe econômica apresentou dois textos: uma Proposta de Emenda à Constituição (PEC), com medidas de contenção de gastos , e um Projeto de Lei (PL), com propostas de aumento de arrecadação.
+
+O governo estimou inicialmente o impacto global da PEC e do PL em R$ 100,4 bilhões em 2027, dos quais R$ 78,4 bilhões viriam com a redução de despesas e R$ 22 bilhões com o aumento de impostos.
+
+O ministro do Planejamento, Bruno Moretti, calcula que, com as mudanças feitas por deputados e senadores, esse montante caia para R$ 92 bilhões.
+
+🔎O principal instrumento da PEC é o novo limite para o crescimento das despesas, de 1,8% ao ano, além da inflação, caso a dívida pública em relação ao Produto Interno Bruto (PIB) continue subindo — o que tem ocorrido ininterruptamente nos últimos anos.
+
+A PEC reduz também o espaço previsto no orçamento para os reajustes do funcionalismo público federal. Eles não poderão crescer acima da inflação do ano anterior.
+
+Passou a constar na Constituição Federal a regra que proíbe a criação de novas despesas sem a indicação de uma fonte de receita para financiá-las ou de um corte de outro gasto para compensá-las. A previsão já existia na Lei de Responsabilidade Fiscal (LRF).
+
+Por outro lado, o texto foi desidratado com a redução do corte das emendas parlamentares, a eliminação da diminuição dos recursos do fundo partidário e a retirada da proposta de usar recursos do Fundo de Manutenção e Desenvolvimento da Educação Básica (Fundeb) para financiar o transporte e a alimentação escolar.
+
+Além disso, a PEC retomou a doação de empresas a campanhas eleitorais , algo proibido desde 2015. A medida foi fortemente criticada por entidades ligadas ao combate à corrupção.
+
+🔎 O PL estabeleceu a taxação de big techs e o aumento da tribução sobre os bancos. O governo chegou a propor tributar em 10% de Imposto de Renda (IR) as grandes rendas do agronegócio, mas a medida foi derrubada ainda na Câmara, onde começou a tramitar.
+
+Para compensar, o relator do texto na Câmara, deputado Claudio Cajado (PP-BA), tentou incluir a legalização de cigarros eletrônicos, o que também não foi adiante.
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: Circle, dona da criptomoeda USDC, pede licença ao Banco Central para atuar no Brasil
+Deram: G1, Valor (2 veículos)
+Resumo: Brasília, 10/07/2024 - Prédio do Banco Central do Brasil. Raphael Ribeiro/BCB A fintech norte-americana Circle Internet Group solicitou ao Banco Central uma licença para atuar como prestadora de serviços de ativos virtuais no Brasil. A empresa também planeja abrir um escritório no Brasil no início de 2027, que funcionará como centro regional e terá cerca de 10 funcionários. As informações foram divulgadas nesta segunda-feira (14) pelo presidente-executivo da companhia, Jeremy Allaire. 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 A Circle é responsável pela emissão da USDC, uma das...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/14/dona-de-uma-das-maiores-stablecoins-do-mundo-circle-pede-licenca-ao-bc-e-prepara-escritorio-no-brasil.ghtml | Valor: https://valor.globo.com/financas/criptomoedas/noticia/2026/12/14/circle-pede-autorizacao-do-bc-para-atuar-no-brasil-e-mira-novas-parcerias-com-bancos.ghtml
+
+--- Texto da reportagem (G1) ---
+Brasília, 10/07/2024 - Prédio do Banco Central do Brasil. — Foto: Raphael Ribeiro/BCB
+
+A fintech norte-americana Circle Internet Group solicitou ao Banco Central uma licença para atuar como prestadora de serviços de ativos virtuais no Brasil.
+
+A empresa também planeja abrir um escritório no Brasil no início de 2027, que funcionará como centro regional e terá cerca de 10 funcionários. As informações foram divulgadas nesta segunda-feira (14) pelo presidente-executivo da companhia, Jeremy Allaire.
+
+A Circle é responsável pela emissão da USDC, uma das maiores stablecoins do mundo.
+
+🔎 Esse tipo de criptomoeda tem o valor vinculado a uma moeda tradicional, como o dólar, para reduzir as oscilações de preço. A empresa também oferece a Circle Payments Network, voltada a transferências internacionais de dinheiro, e a Arc, uma rede blockchain desenvolvida para operações empresariais.
+
+Segundo Allaire, o Brasil se tornou um dos principais mercados do mundo para ativos digitais e stablecoins e está entre os primeiros países a adotar a tecnologia blockchain.
+
+“O Brasil possui uma das infraestruturas mais maduras da região nos setores bancário, de pagamentos e de mercados de capitais”, afirmou o executivo.
+
+O novo escritório deverá ampliar a presença da Circle na região e fortalecer as parcerias que a empresa mantém com instituições financeiras brasileiras, como Nubank, BTG Pactual e Itaú Unibanco. Allaire, no entanto, não informou quanto a companhia pretende investir no país.
+
+“Estamos nos estágios iniciais desse mercado e acreditamos que seu tamanho acabará sendo uma ordem de magnitude maior dpio que é hoje. Investiremos acompanhando esse crescimento”, disse.
+
+Allaire também afirmou que a Circle considera o crescimento do PIX uma oportunidade de negócios, e não uma ameaça à sua atuação no Brasil.
+
+Segundo ele, a popularização do sistema brasileiro de pagamentos instantâneos mostra que empresas e instituições financeiras já esperam transferências rápidas e de baixo custo, características que também fazem parte da proposta da Circle.
+
+“Isso é atraente para nós porque as empresas e instituições financeiras no Brasil esperam que a infraestrutura para transferência de dinheiro seja instantânea e de baixo custo”, afirmou.
+
+O executivo ressaltou, porém, que o PIX atende a uma necessidade do mercado brasileiro, mas não resolve os desafios das transferências internacionais de dinheiro.
+
+“O PIX resolve um problema no Brasil. Não resolve um problema para o mundo inteiro”, disse.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Antes de ser morta por irmão, jovem gravou áudios denunciando ameaças e tentativa de estupro; OUÇA
+
+Neymar passeia de moto aquática de R$ 230 mil com Bruna Biancardi: 'Ela me deu'
+
+Corpo de Raoni é velado em MT e será levado a aldeia kayapó para ritual
+
+Autoridades, artistas e lideranças de todo planeta prestam homenagens a Raoni
+
+Bolsa cai ao menor nível desde janeiro, puxada pela Vale e bancos; dólar fecha em alta
+
+São Paulo confirma primeira morte por Mpox em 2026; estado tem 897 casos
+
+Estado brasileiro reconhece responsabilidade pela Chacina da Candelária, no Rio
+
+--- Texto da reportagem (Valor) ---
+A Circle, companhia americana de capital aberto e emissora da stablecoin USDC, pretende ampliar suas parcerias com grandes bancos brasileiros e expandir sua atuação no país, onde solicitou ao Banco Central (BC) autorização para funcionar como prestadora de serviços de ativos virtuais (PSAV). A empresa anunciou nesta segunda-feira (14) que também abrirá um escritório na região da Faria Lima, em São Paulo, no início de 2027.
+
+Em entrevista ao Valor, Jeremy Allaire, cofundador e CEO da Circle, afirmou que um número crescente de bancos está interessado em incorporar a tecnologia de ativos digitais às suas operações, movimento que também tem observado entre instituições financeiras brasileiras.
+
+“Nosso objetivo é trabalhar com as principais empresas do Brasil, com os principais bancos do Brasil”, disse Allaire, que espera anunciar novas iniciativas com grandes instituições financeiras do país.
+
+A companhia, que anunciou recentemente uma parceria com a plataforma de investimentos Avenue, já trabalha com instituições como o Nubank. Questionado sobre eventuais conversas com outros bancos brasileiros, o executivo não comentou negociações específicas.
+
+O pedido apresentado ao BC permitirá à Circle, caso seja aprovado, atender clientes no Brasil como uma prestadora de serviços de ativos virtuais regulada. Enquanto aguarda a análise do regulador, a companhia continuará trabalhando com seus parceiros locais.
+
+O executivo não revelou quanto a Circle pretende investir no país, mas afirmou que os aportes acompanharão o crescimento da demanda por seus produtos e serviços. Além da expansão da equipe, os investimentos envolvem parcerias comerciais e campanhas de marketing, como a realizada com a Binance Brasil, associada ao patrocínio global do USDC ao clube de futebol inglês Chelsea.
+
+“O Brasil é realmente o centro dessa atividade [na América Latina] e está liderando o caminho em termos de regulação”, afirmou Allaire.
+
+O executivo considera o BC brasileiro um dos mais voltados para a inovação entre aqueles com os quais a companhia trabalha, tanto pelo histórico de desenvolvimento dos sistemas de pagamentos quanto pela atuação na regulação dos ativos digitais.
+
+O avanço das discussões sobre a tributação das operações com stablecoins no Brasil, contudo, pode afetar a competitividade das empresas brasileiras, na avaliação de Allaire. O executivo afirmou, durante coletiva de imprensa, que é necessário encontrar um equilíbrio entre as necessidades de arrecadação do governo e os benefícios econômicos proporcionados pela tecnologia.
+
+“Se os impostos forem muito elevados, vocês podem acabar colocando as empresas brasileiras em desvantagem, enquanto outras empresas da região poderiam competir de maneira mais agressiva, beneficiando-se de custos menores”, disse.
+
+A expansão no Brasil ocorre em um momento em que a Circle, que estreou na Bolsa de Valores de Nova York (NYSE) em junho de 2025, amplia investimentos em infraestrutura para pagamentos internacionais, tokenização de ativos financeiros e inteligência artificial.
+
+Questionado pelo Valor sobre as mudanças na estratégia da companhia desde 2025, Allaire afirmou que a empresa executou projetos que já estavam previstos e introduziu novas frentes de atuação ao longo deste ano.
+
+Entre elas estão o lançamento da Arc, rede blockchain desenvolvida em conjunto com grandes instituições financeiras, em setembro, e a expansão da Circle Payments Network (CPN), rede que permite a liquidação de transações entre instituições financeiras.
+
+Segundo Allaire, o volume de pagamentos da CPN chegou a aproximadamente US$ 60 bilhões no último ano. A companhia também lançou uma plataforma de câmbio para a negociação de diferentes moedas em redes blockchain e passou a desenvolver infraestrutura para transações financeiras realizadas por agentes de inteligência artificial.
+
+A diversificação das atividades ocorre em meio à queda dos preços das criptomoedas e à volatilidade das ações de empresas de tecnologia. Allaire reconhece que a retração das negociações de ativos digitais tem reflexos nos negócios da Circle, uma vez que parte de suas atividades está exposta à demanda por dólares digitais utilizados nessas operações.
+
+“Isso pode provocar alguma desaceleração na demanda por dólares digitais nos mercados de negociação. Eu diria que é um impacto modesto”, afirmou.
+
+Na avaliação do executivo, a queda das criptomoedas está relacionada ao aumento da volatilidade nos mercados de capitais, ao aperto das condições financeiras nos mercados de dívida e à maior percepção de risco decorrente de ataques cibernéticos.
+
+“Temos uma bolha de inteligência artificial que talvez esteja desinflando, por exemplo. Os riscos associados a isso também são elevados”, disse.
+
+Questionado sobre as perspectivas para as ações da Circle em 2027, Allaire evitou fazer projeções. O executivo, que afirma ter construído três companhias de capital aberto ao longo de 35 anos, defende que as decisões empresariais sejam tomadas com base em uma visão de longo prazo, ainda que seja necessário ajustar a estratégia aos ciclos econômicos.
+
+“Se você olhar apenas para o que vem a seguir, não tomará as decisões corretas”, afirmou. “O preço das ações ou os fluxos de dinheiro no mercado de capitais vêm e vão.”
+
+O executivo avalia que as oportunidades de crescimento da Circle são maiores do que em qualquer outro momento da trajetória da companhia. Nos Estados Unidos, a sanção do Genius Act, em julho de 2025, tornou o segmento mais atrativo para novos participantes. Desde então, segundo Allaire, dezenas de stablecoins lastreadas em dólar foram lançadas, embora ainda enfrentem dificuldades para ganhar liquidez e volume de transações.
+
+O executivo espera que a concorrência aumente nos próximos anos, à medida que mais empresas desenvolvam produtos nesse segmento.
+
+=== NOTÍCIA 8 · editoria sugerida: Direito ===
+Título: Toffoli vota contra ação pelo 2º turno no RJ e amplia placar no STF para 3 a 1
+Deram: G1 Rio, Estadão, CNN Brasil (3 veículos)
+Resumo: Dias Toffoli, ministro do STF, em sessão do STF que julga caso Moraes Rosinei Coutinho/STF O ministro Dias Toffoli, do Supremo Tribunal Federal (STF), votou nesta segunda-feira (14) pela extinção da ação apresentada pelo PSD que pede a realização de um segundo turno na eleição para governador do Rio de Janeiro. Com o voto, o placar no Supremo chegou a 3 a 1 pela rejeição da ação, que questiona a decisão da Justiça Eleitoral que garantiu a vitória de Douglas Ruas (PL) no primeiro turno. 📱Baixe o app do g1 para ver notícias do RJ em tempo real e de graça Toffoli acompanhou o entendimento do...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/eleicoes/2026/noticia/2026/12/14/voto-stf-acao-do-psd-2o-turno-rj.ghtml | Estadão: https://www.estadao.com.br/politica/stf-placar-extinguir-acao-segundo-turno-governo-rj-nprp/ | CNN Brasil: https://www.cnnbrasil.com.br/politica/toffoli-vota-para-extinguir-acao-que-pede-segundo-turno-no-rio/
+
+--- Texto da reportagem (G1 Rio) ---
+O ministro Dias Toffoli votou nesta segunda-feira (14) contra a ação do PSD por um segundo turno no Rio de Janeiro. O placar no STF está 3 a 1.
+
+O PSD contesta a exclusão de 274.411 votos de Anthony Garotinho pelo TSE. Sem eles, Douglas Ruas atingiu 50,88% dos votos e venceu no primeiro turno.
+
+O relator Cristiano Zanin votou por extinguir a ação por considerá-la inadequada. Gilmar Mendes divergiu e defendeu a análise do caso pela Corte.
+
+Dias Toffoli, ministro do STF, em sessão do STF que julga caso Moraes — Foto: Rosinei Coutinho/STF
+
+O ministro Dias Toffoli, do Supremo Tribunal Federal (STF), votou nesta segunda-feira (14) pela extinção da ação apresentada pelo PSD que pede a realização de um segundo turno na eleição para governador do Rio de Janeiro . Com o voto, o placar no Supremo chegou a 3 a 1 pela rejeição da ação, que questiona a decisão da Justiça Eleitoral que garantiu a vitória de Douglas Ruas (PL) no primeiro turno.
+
+Toffoli acompanhou o entendimento do relator, Cristiano Zanin, que já havia votado pela extinção do processo , assim como Alexandre de Moraes. Até o momento, apenas Gilmar Mendes divergiu , defendendo que o Supremo analise o questionamento apresentado pelo PSD.
+
+STF julgará em plenário virtual, em dezembro, ação do PSD que pede 2º turno no RJ
+
+O julgamento ocorre no plenário virtual do STF, em que os ministros registram seus votos eletronicamente, sem necessidade de sessão presencial. A análise está prevista para terminar nesta terça-feira (15).
+
+A votação ainda não foi concluída. O Supremo tem dez ministros, e são necessários seis votos para formar maioria. Até agora, três ministros votaram pela extinção da ação, enquanto um defendeu que o processo seja analisado pela Corte.
+
+A discussão envolve a decisão do Tribunal Superior Eleitoral (TSE) que retirou do cálculo dos votos válidos os 274.411 votos recebidos por Anthony Garotinho (Republicanos) , cuja candidatura foi indeferida.
+
+Com a exclusão desses votos, o percentual de Douglas Ruas passou de 49,27% para 50,88%, permitindo que ele fosse proclamado eleito governador do Rio de Janeiro ainda no primeiro turno.
+
+O PSD, partido de Eduardo Paes, contesta essa mudança e argumenta que os votos recebidos por Garotinho deveriam continuar integrando a base de cálculo da maioria absoluta necessária para definir a eleição.
+
+Na última segunda-feira (7), Gilmar Mendes abriu divergência em relação ao entendimento de Cristiano Zanin e Alexandre de Moraes.
+
+Gilmar Mendes em sessão plenária do STF - 21/10/2026 — Foto: Gustavo Moreno/STF
+
+O ministro defendeu que o Supremo deve analisar a ação apresentada pelo PSD, por entender que a discussão ultrapassa o resultado específico da eleição para governador do Rio de Janeiro e envolve a interpretação de normas constitucionais que podem ser aplicadas em eleições futuras.
+
+Em seu voto, Gilmar afirmou que o partido apresentou uma tese "ampla e geral, aplicável aos casos futuros e a própria higidez constitucional do dispositivo legal que ampara a conclusão alcançada pelo TSE".
+
+O ministro também considerou que não existem outros meios processuais rápidos e eficientes para resolver a controvérsia de forma abrangente.
+
+"Na linha de tais considerações, entendo estar demonstrado que inexistem outros meios processuais ágeis e eficientes aptos a solucionar, de forma homogênea, a alegada ofensa aos preceitos fundamentais, estando plenamente atendido o requisito da subsidiariedade", afirmou.
+
+Com esse entendimento, Gilmar defendeu que a ação seja admitida pelo Supremo para que o questionamento apresentado pelo PSD possa ser examinado.
+
+O voto de Gilmar, porém, não representa uma decisão favorável à realização do segundo turno. O ministro se manifestou pela possibilidade de o STF analisar a ação, sem decidir, nessa etapa, se a eleição deveria ter uma nova votação.
+
+Relator do processo, Cristiano Zanin votou no dia 4 de dezembro pela extinção da ação. Para o ministro, o PSD utilizou um instrumento jurídico inadequado para tentar reverter a decisão da Justiça Eleitoral.
+
+Zanin argumentou que a Arguição de Descumprimento de Preceito Fundamental (ADPF) não pode ser utilizada como substituta dos recursos previstos no próprio processo eleitoral.
+
+“Nesse contexto, na minha compreensão, há inadequação da via eleita, pois houve a utilização indevida da ADPF como sucedâneo recursal”, afirmou o ministro.
+
+O relator destacou que a discussão ainda não foi encerrada no Tribunal Superior Eleitoral, onde existem embargos de declaração pendentes de análise.
+
+Segundo Zanin, o partido tenta obter diretamente no Supremo um resultado que ainda pode ser buscado por meio dos recursos disponíveis na Justiça Eleitoral.
+
+“Esta arguição é manejada como instrumento de impugnação paralela ao sistema recursal, com o propósito de obter do Supremo Tribunal Federal, pela via concentrada e mediante provimento dotado de eficácia geral, resultado que pode ser perseguido no processo eleitoral originário”, escreveu.
+
+Alexandre de Moraes acompanhou o entendimento do relator e também votou pela extinção do processo.
+
+Com o voto de Toffoli nesta segunda-feira, três ministros passaram a defender o encerramento da ação sem análise do mérito.
+
+A controvérsia começou após a eleição de 4 de outubro, quando Douglas Ruas (PL) recebeu inicialmente 49,27% dos votos válidos, enquanto Eduardo Paes (PSD) obteve 42,76%. Como nenhum candidato havia alcançado mais da metade dos votos válidos, o resultado inicial indicava a necessidade de um segundo turno.
+
+O cenário mudou após o Tribunal Superior Eleitoral confirmar o indeferimento da candidatura de Anthony Garotinho (Republicanos) e determinar a exclusão dos 274.411 votos recebidos pelo ex-governador.
+
+Com a nova totalização, o percentual de Douglas Ruas subiu para 50,88%, garantindo sua eleição no primeiro turno.
+
+--- Texto da reportagem (Estadão) ---
+O ministro Dias Toffoli , do Supremo Tribunal Federal (STF) , votou nesta segunda-feira, 14, para extinguir ação do PSD que pede a realização de segundo turno entre Eduardo Paes (PSD) e Douglas Ruas (PL) nas eleições para o governo do Rio de Janeiro . Ele acompanhou o relator, ministro Cristiano Zanin , no entendimento de que o instrumento de Arguição de Descumprimento de Preceito Fundamental (ADPF) foi utilizado indevidamente no processo.
+
+O placar da votação, que ocorre até terça-feira, 15, no plenário virtual da Corte, está em 3 a 1 pela extinção da ADPF. A divergência ficou por conta do ministro Gilmar Mendes , que defendeu que a Corte pode analisar a ação . A votação não decide se deve ou não haver segundo turno, mas se o STF aceita ou não a análise.
+
+Na avaliação de Zanin, a ADPF foi usada de forma indevida como um recurso contra decisão do Tribunal Superior Eleitoral (TSE) , uma vez que dois embargos de declaração ainda ainda estavam pendentes de análise pela Corte eleitoral.
+
+Segundo ele, após a conclusão do julgamento pelo TSE, a via adequada para levar o caso ao STF seria um recurso extraordinário. O relator votou pela extinção do processo sem resolução de mérito e foi acompanhado por Alexandre de Moraes e Toffoli.
+
+Já Gilmar Mendes defendeu em seu voto a validade do uso da ADPF, que considera um meio eficaz de sanar uma controvérsia constitucional relevante de forma ampla. Ele afirma que a jurisprudência do STF permite a análise do caso.
+
+Segundo o ministro, negar o pedido de Arguição significaria “contrariar a sólida e firme jurisprudência do Supremo Tribunal Federal a respeito do tema” e esvaziar “um dos mais importantes instrumentos do controle de constitucionalidade, o que, a um só tempo, enfraquece a força normativa da Constituição e a autoridade decisória deste STF”.
+
+Dias após o primeiro turno das eleições, o TSE decidiu pela rejeição da candidatura do ex-governador Anthony Garotinho (Republicanos), terceiro colocado para o governo do Estado. Com a decisão, os 274.411 votos recebidos por ele foram anulados e o segundo turno, que seria realizado entre Paes e Ruas, foi suspenso . Assim, o candidato do PL foi eleito para o cargo.
+
+Garotinho concorria sub judice, ou seja, a validade de sua candidatura ainda estava sob análise. Com a anulação dos votos, houve recontagem dos votos válidos e Ruas passou a ter 50,9% dos votos válidos, eleito então em primeiro turno.
+
+O PSD, partido de Paes, entrou então com ação para questionar a anulação dos votos e requerer a realização do segundo turno . A sigla argumenta que os votos conquistados por Garotinho não devem corresponder aos votos “nulos” previstos no diploma constitucional, mas sim considerados no cálculo.
+
+Segundo a peça, os votos nulos e brancos, excluídos no cálculo das porcentagens, são manifestações do eleitor que não quer destinar seu voto a nenhum dos representantes por decisão, protesto ou erro, o que não foi o caso no Rio. “O eleitor destinou o voto a alguém, e, se depois esse voto perde eficácia, a perda decorre de vício do candidato, não de escolha do eleitor”, afirma.
+
+Problema para a turma de Moraes não é a delegacia no gabinete de Mendonça, mas este não ser aliado
+
+Toffoli acompanha Zanin e Gilmar e também nega pedido para obrigar Senado a instalar CPI do Master
+
+Fux pauta afastamento de chefe da PF após Gilmar defender julgamento pelo plenário do STF
+
+‘Não atendi mesmo’, diz Tarcísio sobre indicações de partidos para o governo de SP
+
+Fux e Mendonça aproveitam embate sobre delegados no STF para exigir urgência no código de ética
+
+=== NOTÍCIA 9 · editoria sugerida: Direito ===
+Título: Salários de juízes aumentaram em 23 tribunais após decisão do STF sobre penduricalhos, diz estudo
+Deram: G1, Folha, Estadão (3 veículos)
+Resumo: Os salários de magistrados aumentaram em 23 dos 40 tribunais analisados após a decisão do Supremo Tribunal Federal (STF) que estabeleceu limites para o pagamento dos chamados "penduricalhos". Isso é o que aponta um levantamento da Transparência Brasil, do Movimento Pessoas à Frente e da República.org, divulgado nesta segunda-feira (14). Segundo o estudo, a redução de R$ 731 milhões em benefícios proibidos pela decisão foi quase compensada pelo crescimento de outros pagamentos, que somaram R$ 723 milhões entre julho e setembro de 2026, na comparação com o mesmo período do ano anterior. O...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/14/salarios-de-juizes-aumentaram-em-23-tribunais-apos-decisao-do-stf-sobre-penduricalhos-diz-estudo.ghtml | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/salarios-de-juizes-subiram-em-23-tribunais-apos-decisao-do-stf-sobre-penduricalhos-aponta-estudo.shtml | Estadão: https://www.estadao.com.br/politica/salarios-de-juizes-aumentaram-em-23-tribunais-apos-stf-limitar-penduricalhos/
+
+--- Texto da reportagem (G1) ---
+Os salários de magistrados aumentaram em 23 dos 40 tribunais analisados após a decisão do Supremo Tribunal Federal (STF) que estabeleceu limites para o pagamento dos chamados "penduricalhos".
+
+Isso é o que aponta um levantamento da Transparência Brasil, do Movimento Pessoas à Frente e da República.org, divulgado nesta segunda-feira (14).
+
+Segundo o estudo, a redução de R$ 731 milhões em benefícios proibidos pela decisão foi quase compensada pelo crescimento de outros pagamentos , que somaram R$ 723 milhões entre julho e setembro de 2026, na comparação com o mesmo período do ano anterior.
+
+O levantamento também identificou que 39% dos magistrados presentes nas folhas de pagamento dos dois períodos passaram a receber mais, apesar das restrições estabelecidas pelo Supremo em março.
+
+De acordo com as organizações, parte dos benefícios proibidos foi compensada pelo aumento de outros pagamentos, como gratificações por acúmulo de trabalho e adicionais por tempo de carreira.
+
+Em março de 2026, o STF estabeleceu novas regras para o pagamento de verbas extras a magistrados e integrantes do Ministério Público.
+
+Esses pagamentos são conhecidos como "penduricalhos" porque permitem que a remuneração ultrapasse o teto constitucional do funcionalismo público, atualmente de R$ 46.366,19.
+
+A decisão proibiu determinados benefícios, mas manteve outros e autorizou o pagamento de adicionais dentro de limites específicos.
+
+Segundo o levantamento, os 40 tribunais com dados comparáveis reduziram em R$ 731 milhões os pagamentos classificados em categorias de benefícios proibidos.
+
+Ao mesmo tempo, o aumento dos pagamentos por acúmulo de funções e dos adicionais por tempo de carreira somou R$ 723 milhões.
+
+Na avaliação das organizações, os números indicam que parte dos valores deixou de ser paga por determinadas categorias, mas foi compensada pelo crescimento de outras.
+
+Uma das principais mudanças ocorreu na gratificação por exercício cumulativo de jurisdição , paga a magistrados que acumulam determinadas atividades.
+
+De acordo com o estudo, o valor desembolsado com essa gratificação passou de R$ 151 milhões para R$ 442 milhões no período analisado.
+
+Outro pagamento que ganhou espaço foi a Parcela de Valorização por Tempo de Antiguidade na Carreira (PVTAC), criada pela decisão do STF.
+
+O benefício prevê um adicional de 5% do subsídio a cada cinco anos de atividade jurídica, respeitados os limites estabelecidos pelo Supremo.
+
+Sete entidades da sociedade civil pedem ao governo federal e ao Congresso prioridade no combate aos supersalários — Foto: Jornal Nacional/ Reprodução
+
+O levantamento identificou diferenças entre os segmentos do Judiciário.
+
+Nos 17 Tribunais Regionais do Trabalho com dados comparáveis, houve aumento da remuneração líquida mediana dos magistrados. Esse indicador representa o valor que divide os salários analisados em duas metades: uma recebe acima dele, e a outra, abaixo.
+
+Tribunal de Justiça do Rio de Janeiro: 21,4%; Tribunal de Justiça de Roraima: 17,5%; Tribunal de Justiça do Pará: 11,1%; Tribunal de Justiça do Espírito Santo: 10,3%; Tribunal de Justiça de Sergipe: 7,6%.
+
+Entre os 16.993 magistrados que constavam nas folhas de pagamento dos dois períodos, 6.683 tiveram aumento da remuneração líquida média mensal.
+
+Na Justiça do Trabalho, segundo o estudo, 84% passaram a receber mais. Quase metade dos magistrados desse segmento teve aumento superior a 20%.
+
+Apesar do aumento identificado em parte dos tribunais, o levantamento mostra que o valor total da remuneração líquida paga aos magistrados caiu 24,9% no período analisado.
+
+Segundo as organizações, essa redução foi provocada principalmente pela suspensão dos pagamentos retroativos.
+
+Esses valores correspondem a quantias que os tribunais reconhecem como devidas aos magistrados por períodos anteriores.
+
+De acordo com o estudo, os retroativos caíram de R$ 763 milhões para R$ 9,1 milhões, uma redução de 99%.
+
+A suspensão, porém, pode ser temporária . A decisão do STF permite a retomada desses pagamentos após auditoria dos órgãos de controle e aprovação pelo plenário do Supremo.
+
+Quando os retroativos são retirados da comparação, a redução da remuneração líquida total fica em 6,4%.
+
+Nesse cenário, a remuneração líquida mediana aumentou em 28 dos 40 tribunais analisados.
+
+O levantamento também aponta que, em setembro de 2026, apenas 592 dos 17.805 magistrados que receberam o subsídio integral tiveram remuneração bruta igual ou inferior ao teto constitucional.
+
+Isso significa que quase 97% receberam valores superiores ao limite de R$ 46.366,19.
+
+O estudo considera a remuneração bruta, que inclui parcelas cujo pagamento acima do teto é permitido pelas regras vigentes. Portanto, receber acima desse valor não significa necessariamente que houve irregularidade.
+
+O levantamento é divulgado nesta segunda-feira (14), quando o governo federal pretende encaminhar ao Congresso Nacional um projeto para combater os supersalários.
+
+O presidente Luiz Inácio Lula da Silva (PT) anunciou a intenção de apresentar a proposta, e o ministro da Fazenda, Dario Durigan, afirmou nesta segunda-feira que o governo trabalha para encaminhar o texto ainda hoje.
+
+As organizações responsáveis pelo estudo defendem a aprovação de uma lei nacional que estabeleça regras mais restritivas para os pagamentos acima do teto constitucional.
+
+Entre as recomendações estão a definição de uma lista fechada de verbas indenizatórias, a exigência de comprovação dos gastos e a adoção de critérios objetivos para o pagamento de benefícios.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Antes de ser morta por irmão, jovem gravou áudios denunciando ameaças e tentativa de estupro; OUÇA
+
+Neymar passeia de moto aquática de R$ 230 mil com Bruna Biancardi: 'Ela me deu'
+
+Corpo de Raoni é velado em MT e será levado a aldeia kayapó para ritual
+
+Autoridades, artistas e lideranças de todo planeta prestam homenagens a Raoni
+
+--- Texto da reportagem (Folha) ---
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A média remuneratória dos juízes aumentou em ao menos 23 tribunais após a decisão do STF (Supremo Tribunal Federal) de limitar o pagamento de penduricalhos a determinados benefícios.
+
+O dado está em levantamento feito em 40 cortes do país pelas entidades Transparência Brasil, Movimento Pessoas à Frente e República.org.
+
+Os números dizem respeito aos contracheques de juízes entre julho e setembro deste ano em comparação com o mesmo período do ano passado.
+
+A conclusão das entidades é de que a proibição pelo Supremo de determinadas verbas indenizatórias acabou sendo compensada por outros benefícios, e ao menos 39% dos magistrados passaram a ganhar mais do que recebiam anteriormente.
+
+O estudo considerou todos os tribunais do país que publicaram a íntegra dos valores repassados a seus integrantes no período analisado. Os 40 órgãos reúnem cerca de 70% dos magistrados do Brasil.
+
+No geral, o custo com a remuneração líquida da magistratura no período analisado caiu de R$ 3,8 bilhões para R$ 2,9 bilhões. As entidades alertam, porém, que a queda se deve principalmente à suspensão temporária de pagamentos retroativos que ainda podem ser retomados e, portanto, acabar com a economia registrada.
+
+Sem os retroativos, diz o levantamento, a diferença entre os períodos anterior e posterior à decisão do Supremo teria caído apenas 6,4%. "A efetiva economia decorrente da tese será colocada à prova quando os retroativos, atualmente suspensos até que ocorra auditoria do CNJ e referendo do STF , voltarem a ser pagos", afirma a nota técnica assinada pelas entidades.
+
+A redução de determinados benefícios, ao final, foi compensada pela criação de outros: o gasto com licença-compensatória, por exemplo, caiu de R$ 618 milhões para R$ 923 mil, enquanto a gratificação por exercício cumulativo de jurisdição quase triplicou e saltou de R$ 151 milhões para R$ 442 milhões.
+
+Já a Parcela de Valorização por Tempo de Antiguidade na Carreira (PVTAC), criada pela tese aprovada pelo Supremo em março e que garante 5% do subsídio a cada cinco anos de atividade na magistratura, somou R$ 189 milhões pagos de forma própria.
+
+Além disso, outros R$ 243 milhões foram pagos em lançamentos que juntam as duas verbas, e R$ 190 milhões em itens de pagamento que juntam a PVTAC ao adicional por tempo de serviço.
+
+O aumento foi identificado em todos os 17 tribunais regionais do trabalho analisados, em cinco cortes estaduais e em uma federal, enquanto outros 14 tribunais estaduais e três militares registraram média salarial menor.
+
+A diretora-executiva do Movimento Pessoas à Frente, Jessika Moreira, afirma que a "decisão do STF não acabou com os supersalários , apenas trocou os penduricalhos de lugar".
+
+"Os valores das verbas que foram proibidas reapareceram com outras rubricas, como o exercício cumulativo de jurisdição, que quase triplicou. Além disso, a queda que aparece agora se explica quase toda pela suspensão dos retroativos, que podem voltar a ser pagos a qualquer momento, já que estão apenas parados à espera de uma auditoria do CNJ e de um aval do STF, sem prazo definido", diz.
+
+Ela afirma que os números apontam que uma lei que realmente consiga acabar com os supersalários precisa ir além da tese fixada pelo STF. "O projeto deve trazer uma lista fechada de verbas indenizatórias, pagas só com comprovação do gasto, e submeter ao teto todo o resto", diz.
+
+A conclusão do estudo é similar à de levantamento da Folha que analisou os salários dos juízes federais e apontou que, somados salário e auxílios, 48,6% dos integrantes de cinco dos seis tribunais federais do país tiveram uma média salarial superior ao que recebiam antes das novas regras impostas pelo Supremo.
+
+O valor médio dos vencimentos nas cortes federais —excetuando o TRF-3 (Tribunal Regional Federal), que não disponibilizou os dados no portal do CNJ (Conselho Nacional de Justiça)— passou de R$ 60,9 mil para R$ 77,6 mil, um aumento de 27,4%.
+
+Em março, o STF estabeleceu um rol taxativo de verbas indenizatórias que podem ser pagas e, na prática, permitiu remunerações até 70% acima do teto, o equivalente a R$ 78,8 mil.
+
+O valor autorizado pela corte que extrapola o limite constitucional é dividido em duas regras. A primeira diz respeito a auxílios, como diárias, ajuda de custo de transferência de comarca, férias não gozadas e acúmulo de trabalho, que só podem ser pagos num valor máximo de 35% do salário.
+
+A segunda regra que valida pagamentos fora do teto é a que prevê um valor extra referente à "valorização por tempo de antiguidade na carreira". Para cada cinco anos que o juiz ou procurador tiver efetivamente exercido a função, será acrescido um valor de 5% do respectivo salário —respeitado o limite de 35% . Isso vale para ativos e aposentados.
+
+Como mostrou a Folha , porém, mesmo após a decisão do Supremo tribunais estaduais seguiram fazendo repasses acima do permitido —alguns superaram os R$ 495 mil. O STF mandou as cortes explicarem os pagamentos e ameaçou presidentes de tribunais de responderem na esfera penal caso houvesse, de fato, descumprimento das regras.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Mais de 180 reportagens e análises publicadas a cada dia. Um time com mais de 200 colunistas e blogueiros. Um jornalismo profissional que fiscaliza o poder público, veicula notícias proveitosas e inspiradoras, faz contraponto à intolerância das redes sociais e traça uma linha clara entre verdade e mentira. Quanto custa ajudar a produzir esse conteúdo?
+
+Os comentários não representam a opinião do jornal; a responsabilidade é do autor da mensagem.
+
+As principais notícias da semana sobre o cenário jurídico e conteúdos exclusivos
+
+=== NOTÍCIA 10 · editoria sugerida: Direito ===
+Título: Resposta da PGR para relatórios da PF sobre ministros do STF deve ficar para fevereiro, após o recesso
+Deram: G1, JOTA, Valor (3 veículos)
+Resumo: PF encaminha ao STF relatórios com citações a 4 ministros no Caso Master A análise da Procuradoria-Geral da República (PGR) sobre os quatro relatórios da Polícia Federal que apontaram relações dos ministros do Supremo Tribunal Federal com o ex-banqueiro Daniel Vorcaro só deve ser concluída depois de fevereiro de 2027, quando a Corte retorna do recesso. Os relatórios foram encaminhados à PGR pelo presidente do Supremo, ministro Edson Fachin, na última quinta-feira (10). O procurador-geral da República, Paulo Gonet, e a equipe que atua no caso Master já começaram a avaliar os elementos reunidos...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/14/resposta-da-pgr-sobre-relaorios-da-pf-sobre-ministros-do-stf-deve-ficar-para-fevereiro-apos-o-recesso.ghtml | JOTA: https://www.jota.info/justica/caso-master-parecer-da-pgr-sobre-ministros-deve-ficar-para-2027 | Valor: https://valor.globo.com/politica/noticia/2026/12/14/analise-da-pgr-sobre-relatorios-do-caso-master-com-citacoes-a-ministros-do-stf-deve-ficar-para-fevereiro.ghtml
+
+--- Texto da reportagem (G1) ---
+PF encaminha ao STF relatórios com citações a 4 ministros no Caso Master
+
+A análise da Procuradoria-Geral da República (PGR) sobre os quatro relatórios da Polícia Federal que apontaram relações dos ministros do Supremo Tribunal Federal com o ex-banqueiro Daniel Vorcaro só deve ser concluída depois de fevereiro de 2027, quando a Corte retorna do recesso.
+
+Os relatórios foram encaminhados à PGR pelo presidente do Supremo, ministro Edson Fachin, na última quinta-feira (10).
+
+O procurador-geral da República, Paulo Gonet, e a equipe que atua no caso Master já começaram a avaliar os elementos reunidos pela PF.
+
+Nos documentos, os delegados apontaram indícios sobre os ministros Alexandre de Moraes, Kassio Nunes Marques e Dias Toffoli. Em relação a Mendonça, a PF diz que não localizou elementos com relevância penal. Todos os ministros negam irregularidades.
+
+O Procurador-Geral da República Paulo Gonet — Foto: Victor Piemonte/STF
+
+se há necessidade de complementação dos dados; se existem elementos para a abertura de uma investigação formal dos ministros; ou se é o caso de arquivamento por falta de elementos que configurem crime.
+
+A equipe de Gonet defende que é preciso considerar os dados da PF em um contexto amplo e não apenas de recorte para tentar entender o que fica configurado. Segundo um interlocutor, nem sempre fatos reprováveis socialmente são possíveis de enquadramento penal.
+
+Após a posição da PGR, cabe ao plenário do STF a palavra final sobre a situação dos ministros, caso seja indicada a abertura de uma investigação formal.
+
+Os relatórios em questão foram entregues pessoalmente a Edson Fachin no último dia 18 de novembro pelo diretor-geral da PF, Andrei Rodrigues.
+
+Na ocasião, a PF também repassou ao tribunal um HD contendo a íntegra das mensagens que citavam integrantes da Corte.
+
+Naquele dia, a presidência do STF informou que encaminharia o material sob sigilo à Procuradoria-Geral da República com prazo de 15 dias para manifestação sobre as providências cabíveis.
+
+A entrega dos documentos ocorreu no momento em que a primeira fase da Operação Compliance Zero completou um ano e gerou forte clima de tensão nos bastidores do Supremo.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Antes de ser morta por irmão, jovem gravou áudios denunciando ameaças e tentativa de estupro; OUÇA
+
+Neymar passeia de moto aquática de R$ 230 mil com Bruna Biancardi: 'Ela me deu'
+
+Corpo de Raoni é velado em MT e será levado a aldeia kayapó para ritual
+
+Autoridades, artistas e lideranças de todo planeta prestam homenagens a Raoni
+
+Bolsa cai ao menor nível desde janeiro, puxada pela Vale e bancos; dólar fecha em alta
+
+São Paulo confirma primeira morte por Mpox em 2026; estado tem 897 casos
+
+Estado brasileiro reconhece responsabilidade pela Chacina da Candelária, no Rio
+
+--- Texto da reportagem (Valor) ---
+A Procuradoria-Geral da República (PGR) só deve concluir depois de fevereiro de 2027 a análise dos relatórios da Polícia Federal (PF) que tratam de supostas relações entre ministros do Supremo Tribunal Federal (STF) e o ex-banqueiro Daniel Vorcaro , dono do Master.
+
+Os documentos miram Alexandre de Moraes, André Mendonça, Kassio Nunes Marques e Dias Toffoli . A PF entregou a complementação dos relatórios na semana passada, a pedido da PGR e por determinação de Edson Fachin , presidente do Supremo.
+
+Fachin deve consultar ministros para decidir se retoma análise sobre diálogos entre Moraes e Vorcaro PF vê incoerência de Mendonça ao não pedir fim de sigilo de inquérito sobre instituto
+
+Segundo pessoas próximas ao procurador-geral da República, Paulo Gonet , a avaliação é que o caso é muito sensível para que a análise seja concluída nesta semana, a última de atividade regular do Judiciário antes do recesso. A Corte só retoma suas atividades normais em fevereiro.
+
+Nos relatórios enviados a Fachin na quarta-feira (9), os investigadores apontaram indícios de possíveis crimes cometidos por Moraes, Toffoli e Nunes Marques. Quanto a Mendonça , a PF afirmou não ter identificado elementos com relevância penal. Os ministros não quiseram comentar formalmente os relatórios. Em manifestações anteriores, no entanto, negaram irregularidades envolvendo o Master.
+
+A PGR pediu a complementação dos relatórios no começo do mês. O órgão argumentou que a metodologia utilizada anteriormente pela PF na elaboração dos documentos não foi exaustiva e se limitou a “exemplificar algumas das pesquisas” e “lançar os resultados obtidos”. Isso porque os investigadores, sob a condução do diretor-geral da PF, Andrei Rodrigues, produziram textos meramente descritivos, sem contextualizar as mensagens ou apontar se havia indícios de crimes por parte dos ministros.
+
+Ao concordar com o pedido, Fachin afirmou que, nos termos da Lei Orgânica da Magistratura (Loman), a autoridade policial tem a obrigação de comunicar “fato relevante com tipicidade aparente”. Ou seja, os relatórios podem contextualizar os fatos e apontar eventuais indícios de crimes, sem se limitar à descrição das mensagens.
+
+Dos quatro relatórios, apenas o de Mendonça foi tornado público, a pedido do próprio ministro. Quanto a Moraes, pesam supostas mensagens que teriam sido enviadas por Vorcaro a um número atribuído ao ministro. Nelas, o ex-banqueiro buscava interferir na investigação que levaria à sua primeira prisão, em novembro do ano passado, e obter detalhes sobre ela.
+
+Em uma das mensagens, ele teria perguntado a Moraes se deveria deixar o país. Também teria pedido proteção da PF e da PGR. Veio à tona ainda um contrato de R$ 131 milhões entre o Banco Master e o escritório da advogada Viviane Barci, esposa de Moraes.
+
+Sobre Nunes Marques, as mensagens fazem referência a supostos favores, entre eles a contratação de garotas de programa. Quanto a Toffoli, as principais suspeitas recaem sobre o resort Tayayá, localizado no interior do Paraná. Uma empresa da qual o ministro é sócio detinha participação no empreendimento e vendeu parte dessa participação a um fundo ligado a Vorcaro.
+
+Já Mendonça se reuniu com Vorcaro em março de 2025 na sede do Instituto Iter, instituição de ensino criada pelo ministro e da qual ele era sócio.
+
+Apesar de a PF ter concluído pela falta de indícios de crimes, em outra investigação a PGR se manifestou a favor de um pedido da PF para aprofundar as apurações envolvendo o deputado Cezinha de Madureira (PL-SP) e o Iter.
+
+A PF apura a suposta venda de influência do parlamentar junto a ministros de tribunais superiores em Brasília. Cezinha também é citado no relatório sobre Mendonça que será analisado pela PGR: diálogos indicam que Vorcaro contou com o apoio do deputado para se encontrar com o ministro na sede do instituto no ano passado.
+
+Nos bastidores da PF, chamou a atenção o fato de Mendonça não ter solicitado de imediato o levantamento do sigilo da investigação sobre Cezinha, como fez quando foi encaminhado ao Supremo o relatório da PF sobre diálogos que mencionam seu nome. Procurado por meio de sua assessoria, Mendonça não se manifestou sobre o assunto.
+
+Embora a conclusão da análise da PGR fique para 2027, uma discussão relacionada ao Master pode ser retomada em breve. Fachin avalia pautar nesta semana a análise de uma questão de ordem no julgamento que trata de supostas mensagens enviadas por Vorcaro a um número atribuído a Moraes.
+
+O julgamento presencial começou em 15 de setembro, foi marcado por embates entre ministros e acabou suspenso por um pedido de vista (mais tempo para estudar o caso) de Flávio Dino.
+
+A interlocutores, Fachin afirmou que pretende consultar colegas para saber se a retomada deve ocorrer mesmo este ano ou só a partir de fevereiro de 2027, após o fim do recesso do Judiciário e das férias dos ministros.
+
+A questão de ordem de Gilmar Mendes propõe, entre outros pontos, que as citações a Moraes sejam analisadas em conjunto com questionamentos sobre a atuação de André Mendonça nos casos Master e INSS.
+
+Pode ser discutido ainda se a relatoria do Master deve ou não seguir com Mendonça. Há pressão interna de integrantes do Supremo para que o caso seja retirado do ministro.
+
+O placar da questão de ordem era de quatro votos a três contra a análise conjunta dos casos.
+
+Em 4 de dezembro, Fachin disse ao Valor que havia tempo hábil para a retomada da análise ainda em 2026. Questionado sobre o prazo curto, afirmou que há sessões marcadas até sexta-feira (18), último dia de atividades regulares do STF antes do recesso. “Há sessões previstas para 17 e 18 também no calendário do tribunal”, pontuou o presidente da Corte.
+
+Ministros do Supremo consultados pelo Valor criticaram a possibilidade de o caso ser retomado antes do recesso. Um deles afirmou que a última sessão da Corte é tradicionalmente reservada para o balanço do ano. Também disse que a imagem final do Supremo em 2026 não deve ser a de desunião e acusações mútuas.
+
+=== NOTÍCIA 11 · editoria sugerida: Rio de Janeiro ===
+Título: Rio entra no nível 3 de calor, com previsão de temperaturas de até 40°C
+Deram: G1 Rio, CNN Brasil (2 veículos)
+Resumo: Rio entra no nível 3 de calor e pode ter temperaturas de até 40°C A cidade do Rio de Janeiro entrou no nível 3 do Protocolo de Calor (NC3) às 12h35 desta segunda-feira (14), segundo o Centro de Operações e Resiliência da Prefeitura do Rio (COR). O nível é caracterizado pelo registro de índices de calor entre 36°C e 40°C, com previsão de permanência ou aumento por pelo menos três dias consecutivos. O índice de calor leva em consideração a temperatura do ar e a umidade relativa, refletindo a sensação térmica. De acordo com o Sistema Alerta Rio, o tempo permanece instável e com temperaturas...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/14/rio-nivel-calor.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/nacional/sudeste/rj/rio-de-janeiro-atinge-nivel-3-de-alerta-por-calor-extremo-perto-de-40oc/
+
+--- Texto da reportagem (G1 Rio) ---
+A cidade do Rio de Janeiro entrou no nível 3 do Protocolo de Calor às 12h35 desta segunda-feira (14). A medida foi anunciada pelo Centro de Operações.
+
+Esse nível registra índices de calor entre 36°C e 40°C por pelo menos 3 dias consecutivos. O índice reflete a sensação térmica estimada.
+
+O tempo segue instável nesta segunda-feira (14) com máxima prevista de 35°C. O município permanece no Estágio 1 de sua escala operacional.
+
+O Protocolo de Calor possui 5 classificações no total. A Prefeitura orienta que a população procure unidades de saúde municipais em caso de mal-estar.
+
+A cidade do Rio de Janeiro entrou no nível 3 do Protocolo de Calor (NC3) às 12h35 desta segunda-feira (14), segundo o Centro de Operações e Resiliência da Prefeitura do Rio (COR).
+
+O nível é caracterizado pelo registro de índices de calor entre 36°C e 40°C, com previsão de permanência ou aumento por pelo menos três dias consecutivos.
+
+O índice de calor leva em consideração a temperatura do ar e a umidade relativa, refletindo a sensação térmica.
+
+De acordo com o Sistema Alerta Rio, o tempo permanece instável e com temperaturas elevadas em toda a cidade nesta segunda-feira. A máxima prevista é de 35°C.
+
+Rio tem semana de calor e temperatura pode chegar aos 40°C, diz Climatempo
+
+Rio tem previsão de semana com altas temperaturas, diz Climatempo — Foto: Reprodução/ TV Globo
+
+O Calor 3 antecede os dois níveis considerados mais críticos do protocolo municipal, que tem cinco classificações.
+
+Apesar da mudança no nível de calor, o Rio permanece no Estágio 1, o primeiro de uma escala de cinco estágios operacionais da cidade.
+
+A Prefeitura do Rio orienta que a população adote uma série de cuidados para minimizar os impactos das altas temperaturas:
+
+Aumentar a ingestão de água e sucos naturais sem adição de açúcar, mesmo sem sentir sede; Consumir alimentos leves, como frutas e saladas; Usar roupas leves e frescas; Evitar bebidas alcoólicas e com alto teor de açúcar; Evitar a exposição direta ao sol, principalmente entre 10h e 16h; Usar protetor solar; Proteger as crianças com chapéus de abas; Acompanhar as atualizações dos níveis de calor nos canais oficiais da prefeitura.
+
+Em caso de mal-estar, tontura ou outros sintomas provocados pelo calor excessivo, a orientação é procurar uma unidade municipal de saúde.
+
+A cidade do Rio de Janeiro atingiu o terceiro nível do Protocolo de Calor — Foto: Reprodução/TV Globo
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Antes de ser morta por irmão, jovem gravou áudios denunciando ameaças e tentativa de estupro; OUÇA
+
+Neymar passeia de moto aquática de R$ 230 mil com Bruna Biancardi: 'Ela me deu'
+
+Corpo de Raoni é velado em MT e será levado a aldeia kayapó para ritual
+
+Autoridades, artistas e lideranças de todo planeta prestam homenagens a Raoni
+
+Bolsa cai ao menor nível desde janeiro, puxada pela Vale e bancos; dólar fecha em alta
+
+São Paulo confirma primeira morte por Mpox em 2026; estado tem 897 casos
+
+Estado brasileiro reconhece responsabilidade pela Chacina da Candelária, no Rio
+
+--- Texto da reportagem (CNN Brasil) ---
+A Prefeitura do Rio de Janeiro informou que, nesta segunda-feira (14), a cidade atingiu o nível de calor 3 (NC3) , seguindo as definições do Protocolo de Enfrentamento ao Calor Extremo.
+
+Segundo a administração municipal, o estágio três indica a previsão de temperaturas entre 36°C e 40°C por pelo menos três dias consecutivos.
+
+Para lidar com a situação, a prefeitura destacou as principais recomendações às quais a população deve estar atenta, como reforçar a hidratação, evitar a exposição direta ao sol entre 10h e 16h, além de aplicar e reaplicar protetor solar e usar roupas leves e acessórios de proteção.
+
+Criado em 2024, o Protocolo de Enfrentamento ao Calor Extremo visa reunir medidas para reduzir os danos à saúde causados pelas altas temperaturas na cidade.
+
+O Instituto Nacional de Meteorologia (Inmet) emitiu, para esta terça-feira (15), um aviso amarelo de "perigo potencial" para tempestades, que abrange o estado do Rio de Janeiro.
+
+A previsão é de chuva entre 20 e 30 mm/h ou até 50 mm/dia, ventos intensos (entre 40 e 60 km/h) e queda de granizo. No entanto, há baixo risco de corte de energia elétrica, estragos em plantações, queda de galhos de árvores e alagamentos. O alerta é válido durante todo o dia.
+
+Os alertas emitidos para esta terça-feira (15) também incluem avisos de "perigo" para tempestades em parte das regiões Sul e Centro-Oeste do Brasil. Ao mesmo tempo, o estado da Bahia também está sob alerta. Na região, o aviso do Inmet é de "grande perigo" para onda de calor .
+
+A previsão do Inmet para toda a semana na região Sudeste é de que os maiores acumulados de chuva se concentrem em uma faixa que atravessa o centro-sul de Minas Gerais e grande parte dos estados do Rio de Janeiro e de São Paulo. A exceção é o trecho do litoral sul paulista, onde há previsão de acumulados menores.
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Mata Maravilha: entenda o projeto que prevê torres de 80 andares na Zona Portuária
+Deram: G1 Rio (1 veículo)
+Resumo: Projeto Mata Maravilha previsto para o terreno do Moinho Fluminense, na Gamboa Reprodução Um megacomplexo com hotéis, residências, lojas, espaços culturais, áreas de lazer e torres de 80 andares (até 259 metros de altura). Essa é a proposta do Mata Maravilha, projeto aprovado pelos vereadores do Rio e que pretende transformar o entorno do antigo Moinho Fluminense, na Gamboa, na Região Portuária do Rio. Com previsão de R$ 5 bilhões em investimentos privados, o empreendimento também prevê um parque de 80 mil metros quadrados e uma série de intervenções urbanísticas e contrapartidas sociais...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/15/mata-maravilha-entenda-o-projeto-que-preve-torres-de-80-andares-na-zona-portuaria.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+A Câmara Municipal aprovou o projeto Mata Maravilha, que prevê torres de até 259 metros no Rio. A proposta segue agora para a sanção do prefeito.
+
+Com investimento privado de R$ 5 bilhões, o complexo terá hotéis, residências e parque de 80 mil metros quadrados. Os investidores deverão pagar R$ 150 milhões de contrapartida.
+
+A proposta enfrentou resistência de urbanistas e manifestantes. A liberação do habite-se está condicionada à restauração certificada do antigo Moinho Fluminense.
+
+Projeto Mata Maravilha previsto para o terreno do Moinho Fluminense, na Gamboa — Foto: Reprodução
+
+Um megacomplexo com hotéis, residências, lojas, espaços culturais, áreas de lazer e torres de 80 andares (até 259 metros de altura) . Essa é a proposta do Mata Maravilha , projeto aprovado pelos vereadores do Rio e que pretende transformar o entorno do antigo Moinho Fluminense, na Gamboa, na Região Portuária do Rio.
+
+Com previsão de R$ 5 bilhões em investimentos privados, o empreendimento também prevê um parque de 80 mil metros quadrados e uma série de intervenções urbanísticas e contrapartidas sociais ( saiba mais detalhes na reportagem ).
+
+A proposta ocupa uma área de aproximadamente 223 mil metros quadrados e, segundo os autores do projeto, foi concebida para transformar o local em um novo polo de turismo, cultura, gastronomia e entretenimento. A estimativa apresentada pelos responsáveis é de que o complexo possa atrair até 10 milhões de visitantes por ano.
+
+Mas o projeto não se limita à construção de edifícios. O texto aprovado pela Câmara Municipal prevê obrigações para os investidores, como a restauração de imóveis históricos, a destinação de unidades para habitação de interesse social e a prioridade para moradores da região em cursos de qualificação profissional e oportunidades de trabalho .
+
+A proposta também provocou debates sobre a viabilidade econômica do empreendimento, os limites de altura das construções e as garantias de que as obras serão concluídas.
+
+Câmara do Rio aprova em primeira votação projeto que prevê torres de 80 andares na Zona Portuária
+
+O Mata Maravilha é um projeto de reurbanização da Região Portuária, com previsão de transformar o entorno do antigo Moinho Fluminense, na Gamboa, em um polo de turismo, cultura, gastronomia, comércio, lazer e entretenimento.
+
+Além das propostas citadas para revitalização de uma área de aproximadamente 223 mil metros quadrados, com hotéis, residências, estabelecimentos comerciais, espaços para convenções, equipamentos culturais e áreas de lazer, o projeto também prevê a implantação de um parque de 80 mil metros quadrados, praças, áreas verdes e espaços abertos ao público.
+
+Entre as intervenções previstas estão a requalificação de ruas e praças, a arborização de vias, a melhoria dos caminhos para pedestres e ciclistas e a criação de mirantes de acesso público. O texto aprovado determina ainda que os terraços das torres sejam acessíveis à população .
+
+Região do Moinho Fluminense, na Zona Portuária — Foto: Reprodução Google Maps
+
+O projeto recebeu mais de 30 emendas durante a tramitação na Câmara. As alterações ampliaram as obrigações dos investidores e incluíram medidas voltadas à habitação popular, à preservação do patrimônio histórico e à geração de oportunidades de trabalho para moradores da região.
+
+Uma das principais contrapartidas é o pagamento de R$ 150 milhões pelos investidores privados , entre 2027 e 2035, para ações de recuperação e valorização do patrimônio histórico e cultural da região central.
+
+O texto aprovado também estabelece uma cobrança adicional de R$ 1.250 por metro quadrado construído na faixa de altura entre 180 e 259 metros. A medida pode gerar cerca de R$ 50 milhões extras para o município.
+
+Os recursos das contrapartidas poderão ser destinados também a ações de Habitação de Interesse Social (HIS). A nova redação autoriza a prefeitura a conceder subsídios diretos para facilitar o acesso à moradia, como o pagamento da entrada de imóveis, para servidores e famílias em situação de extrema vulnerabilidade.
+
+Outra emenda determina que 5% das unidades residenciais de novos empreendimentos multifamiliares ou de uso misto sejam destinadas à habitação de interesse social. O texto também permite a criação de programas de incentivo à produção de moradias populares e a concessão de subsídios para aluguel.
+
+O presidente da Câmara, Carlo Caiado (PSD), defendeu a inclusão das medidas de habitação popular.
+
+"A previsão da oferta de moradias populares é essencial num projeto dessa dimensão. A proposta garante investimentos para desenvolver ainda mais a região central, e essa contrapartida social permite contemplar as pessoas de renda mais baixa, que terão acesso a unidades com preços menores", afirma Caiado.
+
+Região do Moinho Fluminense, na Zona Portuária. — Foto: Reprodução Google Maps
+
+O projeto prevê cursos profissionalizantes voltados à restauração de imóveis históricos e às atividades turísticas. A empresa responsável pelo empreendimento deverá priorizar candidatos que moram na própria região no processo seletivo para essas capacitações.
+
+A proposta estabelece que moradores do entorno, incluindo os do Morro da Providência, tenham prioridade na qualificação e na contratação para as obras e os empreendimentos .
+
+O texto também prevê a promoção de atividades culturais na Praça Coronel Assunção.
+
+Outra alteração incluída no projeto prevê a implantação do Parque Flutuante do Porto do Rio de Janeiro . O equipamento de turismo e lazer deverá ficar em frente à Orla Conde, entre o Museu do Amanhã e o início da Avenida Alfred Agache.
+
+O texto também determina que os terraços de edifícios com mais de 100 metros de altura, em determinados setores, sejam destinados a atividades comerciais e de serviços abertas ao público, como gastronomia, lazer e contemplação da paisagem.
+
+Além disso, está prevista a implantação de uma unidade da Casa do Cuidado 60+, voltada ao atendimento diurno de idosos.
+
+=== NOTÍCIA 13 · editoria sugerida: Mundo ===
+Título: Trump diz que “são precisos dois para dançar o tango” para acabar com a guerra na Ucrânia depois de Putin discursar no G20
+Deram: BBC, NYT, Al Jazeera (3 veículos)
+Resumo: Terça-feira é o último dia de negociações em Miami antes que a presidência do G20 seja entregue ao Reino Unido para o evento do próximo ano.
+Links: BBC: https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&at_campaign=rss | NYT: https://www.nytimes.com/live/2026/12/14/us/trump-g20-summit | Al Jazeera: https://www.aljazeera.com/news/2026/12/15/full-speech-putin-tells-g20-ukraine-war-was-not-an-invasion?traffic_source=rss
+
+--- Texto da reportagem (BBC) ---
+Watch: "A few of them I do not like", Trump says as he addresses G20 leaders in Miami
+
+US President Donald Trump has said "it takes two to tango" to end the Ukraine war, pushing back against criticism of Russian President Vladimir Putin at the G20 summit.
+
+Speaking to reporters in Miami, Trump said: "Well, it takes two to tango... you have to get President Zelensky also. He has to work on it also."
+
+European leaders aimed their criticism at Putin. UK Prime Minister Andy Burnham said he was the "one person who could end the killing now".
+
+The Russian president, who was appearing via video link, denied Russia had invaded Ukraine.
+
+Ukraine's Volodymyr Zelensky, who wasn't invited to attend, said only "pressure from the world, and first and foremost from America" can end the conflict.
+
+In an address posted on X, Zelensky thanked leaders who "pushed back on Putin, and supported Ukraine" at the summit.
+
+He added: "It is clear to everyone that Russia is the only cause of this war and that Putin is only looking for more excuses to drag the war into next year."
+
+The Ukrainian president had expressed his desire to travel to Miami, but was not invited to the summit.
+
+Ukraine is not a member of G20, however more than a dozen other non-member countries were represented at the event.
+
+World leaders and their spouses posed for a group photo at the dinner at Mar-a-Lago
+
+As the summit kicked off at Trump National Doral golf resort, the US president said the years-long war was "ridiculous", adding that "tremendous hatred" between Zelensky and Putin was making it difficult to strike a deal.
+
+Later at a dinner attended by leaders and their representatives, Trump said that there were people in the room "I do not like... there are a few that I don't even respect in the slightest".
+
+"So many different types of people. You have the killer openly, and you have the killer where you think he's such a nice person, but he's actually more of a killer than the open one," he said without stating who he was referring to.
+
+Trump added that the world is better off when "strong nations with strong leaders seek the best" for their citizens.
+
+The dinner was also attended by prominent business leaders including Elon Musk, OpenAI CEO Sam Altman and Palantir CEO Alex Karp.
+
+Putin's virtual remarks on Monday were the first time in years he had the chance to address the leaders of so many countries he now sees as hostile to Moscow.
+
+In his address, he questioned the legitimacy of Ukraine's government and institutions, while insisting Russia was "ready to work towards settling the Ukrainian conflict".
+
+Putin also argued that Russia's invasion of Ukraine was not an invasion.
+
+He said the conflict was "about the need to observe the legitimate rights of those countries that have recourse to the right to self-determination, which has been enshrined in international law".
+
+Putin has previously argued that Russia intervened to "liberate" parts of eastern Ukraine when Moscow launched its full-scale invasion of the country nearly five years ago.
+
+The opening of the G20 summit came as Russia agreed to observe a ceasefire in its war with Ukraine over Catholic Christmas, the New Year and Orthodox Christmas, according to Russia's defence ministry.
+
+Trump had earlier called on global leaders to be "respectful" towards Putin at the summit, after many expressed unease at Moscow's participation at the G20.
+
+But the leaders of the UK, Germany, Italy, France, Canada, Australia and the EU all had pointed criticism for the Russian leader at the summit.
+
+Andy Burnham, who spoke just before Putin's virtual remarks, said: "There was one person who could end the killing now and bring about a permanent ceasefire, and that is President Putin."
+
+He also said he "condemns the illegal invasion of Ukraine unreservedly, and we will stand by Ukraine for as long as it takes".
+
+European Commission President Ursula von der Leyen said: "You can end it [the war] any day," said von der Leyen. "Why not today?"
+
+Meanwhile, German Chancellor Friedrich Merz directly addressed Russian Foreign Minister Sergei Lavrov, who attended the meeting in person, asking him: "How many soldiers from Russia do you intend to sacrifice for this senseless war?"
+
+Chinese President Xi Jinping, Indian Prime Minister Narendra Modi and President Lula of Brazil are among other leaders at the two-day summit, which the US had said would be about returning the G20 to its "core mission" of economic growth.
+
+Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'
+
+Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20
+
+'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move
+
+A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter
+
+'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items
+
+Diplomacy and Trump branding collide at G20 summit. Video Diplomacy and Trump branding collide at G20 summit
+
+'I felt cursed': How vocal struggles shaped SOAK's most personal record
+
+A schoolboy killed a girl, then was declared insane. Her mum is suing for answers
+
+Town's entire police force resigns after 70-year-old woman tasered in traffic stop
+
+Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20
+
+'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move
+
+Some UK defence capabilities will soon be at lowest point, military chief warns
+
+Copyright © 2026 BBC. The BBC is not responsible for the content of external sites. Read about our approach to external linking.
+
+--- Texto da reportagem (Al Jazeera) ---
+The Russian president says sanctions on Moscow have brought ‘deindustrialisation to Europe’.
+
+In a defiant speech to the forum of world leaders, Russian President Vladimir Putin addressed the G20 on Monday about the ongoing war with Ukraine , sanctions and the global economy.
+
+Here is the full transcript of his address, according to a Kremlin readout that included a video of a translator whose words differ slightly:
+
+Global politics and the global economy now face a fundamental choice: we are heading either towards mounting economic chaos or orderly development built on cooperation.
+
+It is obvious that the global economic architecture is shifting, driven by several fundamental trends.
+
+The first is the robust growth of emerging economies, markets, technologies and knowledge, together with the expansion in international trade. Over the past 30 years, a number of nations across several continents achieved significant economic breakthroughs. This has made the global economy more resilient, diversified and multipolar.
+
+Attempts to contain this natural process through sanctions and barriers do not eliminate competitors; they merely raise costs for everyone. The relationship between Russia and the European Union is a striking example.
+
+Severing ties with Russia – and the endless sanctions imposed on our country, particularly in the energy sector – have brought deindustrialisation to Europe, along with rising debt and inflation, and a growing list of increasingly urgent social challenges. I wish to emphasise: we have never refused to supply anyone.
+
+The second fundamental trend is demographic. Global population ageing is accelerating, most notably in Europe and Asia, driven by a sharp decline in global birth rates, combined with rising life expectancy. At the same time, the global demographic landscape is shifting.
+
+Already today, more than a third of all births worldwide take place in Africa, and by the middle of the century that figure is projected to exceed 40 percent. Given its demographic potential, the continent is bound to play an increasingly significant role in both the global economy and global politics.
+
+Finally, the third fundamental trend concerns technology and is driven primarily by rapid advances in artificial intelligence. This technology could transform our entire civilisation. However, new opportunities also bring new challenges. Humankind must ensure that AI does not escape strict human control and oversight.
+
+Moreover, advanced technology is expected to drive a new investment cycle that we are all about to enter. This year, capital investment in artificial intelligence around the world is expected to reach about $2.75 trillion, and to exceed $4 trillion next year. In this situation, we must prevent any speculative financial bubbles from forming.
+
+Apart from that, we must ensure that data processing centres have the power supply they need, given that their capacity requirements exceed the energy consumption of entire countries.
+
+Finally, we must prevent the uncontrolled and chaotic applications of artificial intelligence in military affairs.
+
+Ensuring and reinforcing real sovereignty is of particular importance. Let me stress that it is thanks to its sovereign policy that Russia has joined the club of the world’s most stable economies.
+
+According to the IMF, our country has firmly established itself as the world’s fourth-largest economy in terms of GDP at purchasing power parity. Compared to 2022, the Russian economy has grown by 11.4 percent. Importantly, it is extremely resilient, which serves as a foundation for our national sovereignty.
+
+We are convinced that we must pursue the peaceful resolution of military and political crises and regional conflicts to ensure economic growth around the world. I agree with those who mentioned this in their remarks.
+
+In this context, I would like to note the major contribution by the president of the United States, Donald Trump, to bringing about peace as part of efforts to achieve a settlement in Ukraine. Thank you very much, Mr President.
+
+Also, we have often heard statements accusing Russian troops of what they call illegally invading Ukraine. I would like to note that this is not a matter of Russian troops invading Ukraine, but of the need to respect the legitimate rights of people who are entitled to self-determination under international law. Let me remind you that it is the right of nations to self-determination that is set forth in Article 1 of the UN Charter. That was my first point.
+
+Second, we have also been hearing calls to sign a peace treaty and reports that Ukraine is ready to do it. This is all very well, and we welcome it. However, Ukraine’s current leadership would have to start by confirming its legitimacy. It would also need to confirm that Ukraine’s constitutional court is legitimate. It would be impossible to sign a peace treaty or hold a referendum without it.
+
+Meanwhile, the Constitutional Court has been de facto disbanded, while its security staff simply denies its chair access to his office. Fearing for his safety, he had no choice other than to leave the country. The Constitutional Court must be able to recover its constitutional authority. It would be impossible to do anything – to achieve any progress without it.
+
+It goes without saying that Russia is ready to work on this agenda with Ukraine, the United States, as well as Europe, which is worth emphasising.
+
+In terms of economic cooperation, the United States has succeeded as the G20 chair through a massive, effective and productive effort, taking into consideration that the G20 is the world’s leading economic forum. Many important decisions were adopted over the course of this year.
+
+=== NOTÍCIA 14 · editoria sugerida: Mundo ===
+Título: Xi e Trump se dividem sobre tarifas antes das negociações comerciais na cúpula do G20
+Deram: Reuters, BBC, Al Jazeera (3 veículos)
+Resumo: Xi e Trump se dividiram sobre tarifas antes das negociações comerciais na cúpula do G20    Reuters
+Links: Reuters: https://news.google.com/rss/articles/CBMimAFBVV95cUxNd3RibGlMTGc1UEpsbVJobDRrcWFjRWF5ZlBZdlV0aGdLcW5qc3RQUFJSMnVlWmdEaTZKelN6YUpqbFVDWmQ1VlY0ajNGbXpnbDF1TV85M0E1OVFGODRzc1dRS2c5YzI4VHI1a1NSVTJYeTlxVnJ1X1VqNThYdldKc0lGaURlUWFCV0xBT0k0V1ZfMXdvZFpFSw?oc=5 | BBC: https://www.bbc.co.uk/news/videos/c9143dddyrlno?at_medium=RSS&at_campaign=rss | Al Jazeera: https://www.aljazeera.com/news/2026/12/15/g20-summit-opens-with-leaders-divided-on-ukraine-war-international-trade?traffic_source=rss
+
+--- Texto da reportagem (BBC) ---
+The annual G20 Summit is taking place at President Donald Trump's South Florida golf resort, Trump National Doral Miami. Throughout the golf resort, Trump's name and image are on full display, such as the grand ballroom and the gold statue that welcomes world leaders.
+
+The White House has maintained that the event is being hosted "at cost" with no profit to Trump, or the Trump Organization.
+
+The BBC's Tom Bateman breaks down how this annual meeting mixes international diplomacy with the promotion of the Trump brand.
+
+Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40 Diplomacy and Trump branding collide at G20 summit
+
+Up Next. Trade wars, real wars and the economics of the G20. Video, 00:03:33 Trade wars, real wars and the economics of the G20
+
+Why even AI's creators don't fully understand it. Video, 00:01:27 Why even AI's creators don't fully understand it
+
+What does Israel's new leader mean for the US and Trump? Video, 00:01:09 What does Israel's new leader mean for the US and Trump?
+
+Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12 Watch Joanne Young in BBC interview: 'I could have died'
+
+Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39 Scores killed as earthquake strikes mountainous Chinese region
+
+Volunteers give mattresses and food to those displaced by Serbian blast. Video, 00:00:59 Volunteers give mattresses and food to those displaced by Serbian blast
+
+'It's a catastrophe': Moment blast rips through Serbia explosives factory. Video, 00:01:06 'It's a catastrophe': Moment blast rips through Serbia explosives factory
+
+At scene of Kyiv car bomb attack that killed Ukrainian military chiefs. Video, 00:00:50 At scene of Kyiv car bomb attack that killed Ukrainian military chiefs
+
+Researcher tells BBC why he wanted to expose security flaws in immigration systems. Video, 00:02:05 Researcher tells BBC why he wanted to expose security flaws in immigration systems
+
+Watch: Eisenkot is Israel's new PM, so what now for Netanyahu? Video, 00:01:03 Watch: Eisenkot is Israel's new PM, so what now for Netanyahu?
+
+The woman erasing tattoos of her ex's name after saying he coerced her into them. Video, 00:01:32 The woman erasing tattoos of her ex's name after saying he coerced her into them
+
+Looking back at the career of American Pie singer Don McLean. Video, 00:00:10 Looking back at the career of American Pie singer Don McLean
+
+Watch: BBC inside court as Thomas Markle pleads not guilty. Video, 00:01:34 Watch: BBC inside court as Thomas Markle pleads not guilty
+
+President Trump is now an FBI Special Agent. What does that mean? Video, 00:00:52 President Trump is now an FBI Special Agent. What does that mean?
+
+Copyright © 2026 BBC. The BBC is not responsible for the content of external sites. Read about our approach to external linking.
+
+--- Texto da reportagem (Al Jazeera) ---
+Trade disputes, Ukraine war, and AI regulations dominate discussions as G20 leaders gather for their annual summit.
+
+Sharp differences over trade, Russia’s war in Ukraine and the regulation of artificial intelligence marked the first day of the annual Group of 20 (G20) summit .
+
+The opening session on Monday, which lasted more than three hours, underscored the divergent interests of the world’s emerging and major economies as US President Donald Trump, this year’s host, seeks to leverage his ties with other leaders to reshape diplomatic relations and international trade.
+
+“This is a time of incredible opportunity and transformation for the entire world,” Trump said as he kicked off the opening session.
+
+“The nations in this room have it in their power to build a future of amazing prosperity and peace.”
+
+But leaders offered differing opinions on whether the antidote to their divisions – and the fuel to seed economic growth – comes from deregulation, trade protectionism, supply chain stability or ending global conflicts.
+
+Chinese President Xi Jinping decried protectionism, warning that it “cannot protect or nurture new industries or new jobs, nor can it make any of us more competitive.”
+
+Xi’s robust defence of “unfettered trade” comes as Washington moves to further restrict China’s access to advanced chips.
+
+“The right way to address trade imbalance is not to impose restrictions on trade flows, but to expand cooperation and promote the upward balance of trade,” he said.
+
+Other leaders expressed deep concern about a world economy shaken by wars in Ukraine and Iran and hinted at the shakiness of the global order even if the conflicts wrap up soon.
+
+Some suggested that the economies at the summit have lost the thread on building global economic cooperation.
+
+Meanwhile, Trump was set to hold his fourth ⁠meeting this year with Chinese President Xi Jinping on ⁠the sidelines of the summit on Tuesday.
+
+=== NOTÍCIA 15 · editoria sugerida: Mundo ===
+Título: Marrocos nomeia primeiro embaixador em Israel, Eisenkot elogia medida
+Deram: Reuters, BBC, Al Jazeera (3 veículos)
+Resumo: Marrocos nomeia primeiro embaixador em Israel, Eisenkot elogia medida    Reuters
+Links: Reuters: https://news.google.com/rss/articles/CBMikwFBVV95cUxNQ2p5UzQzQ21mdk8ydHNzc1VlLTd2eGdJS2JvdTM1dTVaWmNBOHNmaGctYld6eGNCWHQ4SDlSUkRyT0xqMWRhb284V05WakxEOGZsdWdKb3RJMjBvSWk2QTdqWUtnREtUbEZqR2RXQ1RyMXljaHllbm43Yk1zcEVIbi1CdF85bkRTLUdHVlRRV01XSUU?oc=5 | BBC: https://www.bbc.co.uk/news/articles/c820q7g14q55o?at_medium=RSS&at_campaign=rss | Al Jazeera: https://www.aljazeera.com/news/2026/12/15/israel-strikes-lebanon-in-first-attack-under-new-eisenkot-government?traffic_source=rss
+
+--- Texto da reportagem (BBC) ---
+Morocco's King Mohammed VI has appointed the country's first ever ambassador to Israel after welcoming Gadi Eisenkot becoming Israel's new prime minister.
+
+Zineb Bentahila was named by the royal court on Monday, raising Morocco's presence in Israel from a liason office to a full embassy.
+
+The monarch earlier expressed hope that Eisenkot, who has Moroccan Jewish roots, would break with his predecessor's hardline policies, which he said had "tarnished Israel's image".
+
+The reaction in Morocco to the 66-year-old former military chief becoming Israeli PM has been mixed, while the decision in 2020 to normalise ties remains domestically controversial.
+
+Eisenkot said the appointment of an ambassador was "an opportunity to write a new chapter in relations between the countries".
+
+He added: "This is an exciting event for all citizens of Israel, particularly for those with roots in Morocco."
+
+The move was also welcomed by US envoy Jared Kushner, who said it was "wonderful to see the relationship continue to deepen".
+
+Eisenkot, who secured parliamentary approval to form a minority government on Thursday, ending the most recent tenure of Benjamin Netanyahu, has pledged to restore Israel's international standing.
+
+He has also reaffirmed his commitment to a US-led peace plan for Gaza, although his coalition's manifesto makes no mention of a Palestinian state.
+
+"For the first time, a figure from a Moroccan Jewish family, heir to the Sephardic tradition, has assumed the leadership of the Israeli government," King Mohammed said.
+
+He added that "the Moroccan people, who remain deeply attached to the Hebrew component of their identity, are particularly sensitive to this [appointment]".
+
+The Moroccan king also said he hoped Eisenkot's government would halt "measures changing the demographic" of East Jerusalem and the occupied West Bank, referring to the building of Israeli settlements in the territories.
+
+He reiterated Morocco's support for a lasting peace, saying Israelis and Palestinians should be able to exercise their national rights and live side-by-side in security.
+
+King Mohammed is chairman of the Al-Quds Committee, a 16-member standing committee focused on protecting Jerusalem and supporting its residents.
+
+Eisenkot's parents were both born in Morocco before emigrating to Israel in the 1950s.
+
+He is the first Israeli prime minister who is not Ashkenazi, the Jewish community whose ancestors settled in central and eastern Europe, a demographic that has dominated the country's political establishment since its founding.
+
+Zineb Bentahila was named as Morocco's first ambassador to Israel on Monday
+
+While some in Morocco have welcomed his appointment, opposition parties and pro-Palestinian groups have called for ties with Israel to be cut altogether.
+
+Aziz Hanaoui, an MP of the Islamist Justice and Development Party (PJD), criticised celebration of Eisenkot's Moroccan heritage, questioning how it could be a source of pride given the war in Gaza and Israel's treatment of Palestinians.
+
+The PJD, which is in opposition, has not issued an official statement in response to the king's congratulatory letter.
+
+Eisenkot was the Israeli military's chief of staff between 2015 and 2019 and served in Netanyahu's war cabinet for the first eight months of the Gaza war before resigning over the latter's handling of the conflict.
+
+Some residents of the capital, Rabat, expressed optimism that the son of a Moroccan migrant could bring a change in Israeli policy, according to news agency AFP.
+
+Visual artist, Driss Bouaziz, said that, as a Moroccan, he thought it was a good thing that an Israeli head of government had roots in the country.
+
+"He's an Israeli general, but he has Moroccan roots. For us, I think whoever succeeds Netanyahu will be better."
+
+Morocco was among several Arab nations to normalised relations with Israel in 2020 under the US-brokered Abraham Accords - a move that remains domestically controversial, particularly since the start of the Gaza war.
+
+About 300,000 Jews lived in Morocco around the time Israel was established in 1948. Most later emigrated, many to Israel, partly due to anti-Jewish violence and discrimination.
+
+Today, an estimated almost one million Israelis have Moroccan roots - roughly 10% of the population. A small Jewish community also remains in Morocco.
+
+Go to BBCAfrica.com , external for more news from the African continent.
+
+Follow us on Twitter @BBCAfrica , external , on Facebook at BBC Africa , external or on Instagram at bbcafrica , external
+
+Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20
+
+'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move
+
+A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter
+
+'I got a £25 dessert for £2.87' - how to save on Christmas dinner with yellow sticker items
+
+Diplomacy and Trump branding collide at G20 summit. Video Diplomacy and Trump branding collide at G20 summit
+
+'I felt cursed': How vocal struggles shaped SOAK's most personal record
+
+A schoolboy killed a girl, then was declared insane. Her mum is suing for answers
+
+Town's entire police force resigns after 70-year-old woman tasered in traffic stop
+
+Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20
+
+'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move
+
+Some UK defence capabilities will soon be at lowest point, military chief warns
+
+Copyright © 2026 BBC. The BBC is not responsible for the content of external sites. Read about our approach to external linking.
+
+--- Texto da reportagem (Al Jazeera) ---
+The Israeli military claims the attacks aimed to halt weapons production in eastern Lebanon.
+
+The Israeli military says it has attacked underground infrastructure used by Hezbollah in eastern Lebanon’s Bekaa Valley.
+
+The military said on Monday it carried out the strikes after identifying Hezbollah activity at the sites, including a location previously used for missile production, adding in a statement on X that the strike “was intended to prevent the rehabilitation of the organization’s weapons production capabilities”.
+
+The Israeli daily Maariv reported that the strike was the first in Lebanon approved by Prime Minister Gadi Eisenkot and Defence Minister Avigdor Lieberman.
+
+The military did not issue evacuation warnings before the attacks, and there were no immediate reports of casualties.
+
+Lebanon’s official National News Agency said late on Monday there had been several strikes in the east of the country with no immediate reports of casualties.
+
+Israel carried out rare strikes on eastern Lebanon in November, saying it was targeting sites belonging to Hezbollah.
+
+There was no immediate statement from Hezbollah, which has publicly denied using civilian infrastructure to store weapons.
+
+Fighting in Lebanon eased after June following an understanding between the United States and Iran over the broader regional war, alongside a US-sponsored Israel-Lebanon framework agreement that included Hezbollah’s disarmament.
+
+However, the group has refused to surrender its weapons and rejected direct talks between Lebanon and Israel.
+
+Hezbollah has been weakened by two successive wars with Israel since 2023, most recently after it drew Lebanon into the Middle East conflict in March with rocket fire at Israel, which responded with air attacks and a ground invasion.
+
+On Friday, in a post on X, Eisenkot said Israel’s enemies should know there was no power vacuum in Israel and that they would not be given leeway during the transition of power, adding that Israel would stand firm in defending its national interests.
+
+Israel’s army still carries out attacks in southern Lebanon, where its troops occupy a self-declared security zone running about 10km (6 miles) deep along the border and have destroyed homes the military said were Hezbollah infrastructure.
+
+The strikes came as Hezbollah held rallies and supporters blocked roads in the capital, Beirut, over a weapons smuggling and explosives case against the group, sparking concerns of unrest and communal violence in the country.
+
+=== NOTÍCIA 16 · editoria sugerida: Religião ===
+Título: Morre Raoni, o cacique que viveu entre dois mundos
+Deram: Valor, JOTA (2 veículos)
+Resumo: Morreu nesta segunda-feira (14) o cacique Raoni Metyktire, no Mato Grosso. Ele lutava contra um câncer no aparelho digestivo. Ninguém sabe ao certo quantos anos viveu Raoni. Já era adolescente quando os mbêngôkre estabeleceram contato com os brancos. Não que isso realmente importe. Ropni Metykture, que os não indígenas conhecem como cacique Raoni, foi um homem como poucos. Chefe e pajé, imponente e carismático, alto e forte, sempre com seu disco de madeira no lábio inferior, a postura ereta até na velhice, o cocar amarelo e o olhar direto, Raoni tornou-se o líder indígena mais famoso do...
+Links: Valor: https://valor.globo.com/brasil/noticia/2026/12/14/morre-raoni-o-cacique-que-viveu-entre-dois-mundos.ghtml | JOTA: https://www.jota.info/justica/lider-mundial-na-luta-pelos-direitos-indigenas-cacique-raoni-morre-aos-94-anos
+
+--- Texto da reportagem (Valor) ---
+Morreu nesta segunda-feira (14) o cacique Raoni Metyktire, no Mato Grosso. Ele lutava contra um câncer no aparelho digestivo.
+
+Ninguém sabe ao certo quantos anos viveu Raoni. Já era adolescente quando os mbêngôkre estabeleceram contato com os brancos. Não que isso realmente importe. Ropni Metykture, que os não indígenas conhecem como cacique Raoni, foi um homem como poucos. Chefe e pajé, imponente e carismático, alto e forte, sempre com seu disco de madeira no lábio inferior, a postura ereta até na velhice, o cocar amarelo e o olhar direto, Raoni tornou-se o líder indígena mais famoso do Brasil, consagrado pelas mais de 300 etnias que existem no país e reconhecido no mundo todo.
+
+Ailton Krenak se confessou comovido ao pensar em Raoni. “Herói mítico do panteão dos guerreiros, líder da resistência nativa no continente americano”, escreveu, na contracapa de “Raoni, Memórias do Cacique”, o livro em que o líder Kayapó —outro nome para seu povo—, transmitiu as memórias aos netos, suas mensagens e lutas. Sempre oralmente, sempre na língua mbêngôkre, e que os jovens traduziram ao português. “Raoni é pajé. Ele vê coisas que a gente não vê. Para ele não há modernidade. O tempo cronológico, a história, nada disso é matéria de seu pensamento”, segue Ailton Krenak. “Se pessoas como Raoni ainda contaminam o pensamento humano, quer dizer que ainda há mundos para habitar”.
+
+Para os netos, o vovô Ropni foi único de outro modo. “Diferentemente de outros anciãos, nosso avô viveu em dois mundos”, escrevem no prefácio. “Cacique, pajé e cuidador do nosso povo, é uma pessoa que conheceu também o mundo dos brancos, fez alianças e construiu uma visão de como o mundo deveria ser”.
+
+Raoni nasceu, provavelmente, no início da década de 1930, na antiga aldeia Kraimopry-yaka, nordeste do Mato Grosso, lê-se na biografia do Instituto Raoni, criado em 2001 por comunidades mbêngôkre. Em seu livro de memórias, o antropólogo Fernando Niemeyer é mais específico. Diz que o cacique nasceu em 1937, na região do Kapôt —“uma bonita mancha de Cerrado em meio à floresta amazônica, na bacia do Xingu”. Teria 15 anos no primeiro contato com os brancos, elo que se fortaleceu anos depois ao trabalhar com os irmãos Villas-Bôas no Parque Indígena do Xingu —ou Território Indígena do Xingu, como preferem chamar os povos que vivem ali.
+
+Raoni não lia e não escrevia em português, língua que aprendeu parcialmente com Orlando, Claudio e Leonardo Villas-Bôas. Também não citava datas. Nada disso limitou sua luta pela demarcação de terras indígenas, as cobranças aos brancos de promessas não cumpridas ou suas reações incisivas em uma coerente estratégia de sobrevivência. Não se submeteu à falsa sedução de madeireiros e garimpeiros. Tinha, escreve Niemeyer, “o ponto de vista de quem vê a floresta abundante e densamente povoada por espíritos como a única possibilidade de vida, e a luta por ela, como a única perspectiva de um futuro possível”.
+
+Raoni era filho de Umoro, líder do ramo dos Kayapós conhecido como mêtyktire. Viveu uma infância nômade, como era costume do povo, e marcada por guerras tribais. Os Kayapó sempre foram guerreiros. Atacavam e matavam forasteiros no interior do Pará e do Mato Grosso no século XIX e começo do XX —um “flagelo para os não-indígenas”, definiu Darcy Ribeiro em 1970, lembra a antropóloga Vanessa Lea, estudiosa dos mbêngôkre.
+
+Era o caçula de seis irmãos. O mais velho morreu fulminado por um raio na aldeia, outro foi morto pelos brancos. Recebeu vários nomes, mas escolheu, quando adulto, Ropni, o apelido de uma prima. Os brancos, depois do contato, adaptaram Ropni para Raoni.
+
+Viveu a infância na floresta, preparando flechinhas de taboca, brincando com petecas feitas de palha de milho, jogando com bolas do caroço do coco do babaçu. Crescendo, aprendeu com o avô a derrubar árvores menores para fazer a roça. Caçava tatu, cutucava colmeias para comer o mel. Só jovem viu o primeiro boi, que confundiu com um enorme veado-campeiro e, assustado, subiu em uma árvore para se proteger.
+
+“Eu me dava bem com todo mundo. Esse comportamento, que carrego comigo, tinha desde menino”, contou aos netos que traduziram ao português as memórias do cacique. Mas viveu infância e juventude com um povo que guerreou entre si e com outros, e entre deslocamentos de seu grupo. Foi assim que um dia voltaram ao Kapôtnhinore, um pedaço de Cerrado preservado e com muita caça, e que depois foi destruído, tomado por fazendas e pelos brancos —terra que Raoni morreu lutando para demarcar.
+
+(Em 19 de novembro, o presidente Lula visitou o cacique em Peixoto de Azevedo, no Mato Grosso. Na ocasião, Lula autorizou a portaria declaratória da Terra Indígena Kapôt Nhĩnore, o território de Raoni. Localizada na divisa entre Mato Grosso e Pará, a Terra Indígena Kapôt Nhĩnore abrange áreas dos municípios de Vila Rica (MT), Santa Cruz do Xingu (MT) e São Félix do Xingu (PA) e tem 362.243 hectares, dos quais 83% preservam cobertura florestal. A área também abriga locais sagrados para o povo Mẽbêngôkre, como cemitérios antigos. Foi um importante passo para a demarcação reivindicada há décadas por Raoni)
+
+O pai o orientou para que se tornasse pajé e desde cedo o ensinou a ser uma liderança. “Quando você crescer, vai cuidar e defender as pessoas”, ouviu dele. No ritual de iniciação para se tornar um jovem adulto começou a instalar o labret, o botoque usado no lábio inferior pelos guerreiros Kayapó. Também passou a usar cocar com penas amarelas —sempre pequeno, como recomendou a mãe, porque o grande dava destaque a quem o portava, mas o sujeito também acabava morrendo cedo. Raoni viveu quase um século.
+
+Era um jovem quando soube que os brancos haviam chegado e feito contato. Os “kube” eram Claudio e Orlando Villas-Boas. O grupo que os viu ganhou miçangas, facas, panelas, machados e anzóis. “Depois do contato, o grupo começou a chamar Claudio e Orlando de pais”, contou aos netos.
+
+=== NOTÍCIA 17 · editoria sugerida: Religião ===
+Título: Estado pede desculpas pela chacina da Candelária e anuncia indenização
+Deram: Agência Brasil (1 veículo)
+Resumo: O Estado brasileiro pediu desculpas pela Chacina da Candelária, ocorrida em 1993, e por atentados contra sobreviventes. Em evento na sede do Ministério Público Federal (MPF), no Rio de Janeiro, nesta segunda-feira (14), autoridades de órgãos federais e estaduais pactuaram uma série de medidas de reparação, como o pagamento de indenizações em dinheiro aos sobreviventes e familiares de vítimas e a formalização de políticas públicas. Notícias relacionadas: Chacina em Natal pode estar ligada a guerra entre facções criminosas. Operações na Baixada Santista deixaram trauma duradouro, diz estudo. O...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-12/estado-pede-desculpas-pela-chacina-da-candelaria-e-anuncia-indenizacao
+
+--- Texto da reportagem (Agência Brasil) ---
+O Estado brasileiro pediu desculpas pela Chacina da Candelária, ocorrida em 1993, e por atentados contra sobreviventes.
+
+Em evento na sede do Ministério Público Federal (MPF), no Rio de Janeiro, nesta segunda-feira (14), autoridades de órgãos federais e estaduais pactuaram uma série de medidas de reparação, como o pagamento de indenizações em dinheiro aos sobreviventes e familiares de vítimas e a formalização de políticas públicas.
+
+O evento reuniu representantes do governo federal, estadual, órgãos do sistema de justiça, além de organizações da sociedade civil que, desde 1998, acompanham o desenrolar do processo na Comissão Interamericana de Direitos Humanos.
+
+Ao condenar o Brasil, a comissão determinou que o país adotasse medidas de reparação às vítimas e para impedir crimes semelhantes. Foram pactuadas ações de defesa de direitos de crianças e adolescentes e dos próprios defensores de direitos humanos.
+
+Em 23 de julho de 1993, oito crianças, adolescentes e jovens em situação de rua foram assassinados nas proximidades da Igreja da Candelária, no centro do Rio de Janeiro. Cerca de 40 pessoas dormiam no entorno da igreja no dia do atentado.
+
+Um dos sobreviventes da Candelária, Wagner dos Santos, alvo de quatro disparos , se tornou um marco na discussão sobre proteção a testemunhas no Brasil, após sofrer um novo atentado em 1994. Ele ainda vive no exterior.
+
+Como reconhecimento da responsabilidade do Estado Brasileiro, uma das sobreviventes, a cabeleireira Érica Nunes cobrou mais proteção às infâncias.
+
+"Pelos meus companheiros que partiram, por nós que sobrevivemos e pelas crianças que ainda precisam ser protegidas, do maior para o menor: 'Candelária nunca mais'", declarou Érica.
+
+Ela citou o lema do movimento social que condenou publicamente a chacina ocorrida de frente à Igreja da Candelária, no centro do Rio, e se tornou palavra de ordem contra a violência de Estado.
+
+A empresária tinha dez anos quando testemunhou o massacre de amigos entre 11 e 19 anos com os quais vivia na rua. Ela lembrou que saiu de casa para evitar apanhar. "Na rua, eu me sentia acolhida, a gente era irmão, estava ali um pelo outro, não tinha abuso, violência, eu não era maltratada".
+
+Pela primeira vez em um caso de condenação internacional, um governador participou do pedido de desculpas às vítimas. O governador interino do Rio de Janeiro, Ricardo Couto, disse que fez questão de participar do evento e afirmou que o ato desta segunda deve levar à reflexão.
+
+"Em nome do Rio de Janeiro, quero pedir desculpas a todas as vítimas presentes e aquelas que partiram, aos seus familiares", declarou Couto.
+
+"Aqui, eu gostaria de dizer que, em momentos como esses, queremos mostrar à sociedade que não podemos continuar com certas práticas, devemos refletir e adequar o Estado aos valores de uma sociedade justa, igualitária e fraterna".
+
+Além do pagamento de indenização aos sobreviventes e aos familiares de vítimas já reconhecidas, um dinheiro será reservado aos parentes de "Gambazinho".
+
+O menino de 17 anos, um dos oitos mortos, nunca teve o seu nome civil identificado, o que demonstra a negligência das instituições com o caso até hoje, refletiu a diretora-executiva da Anistia Internacional, Jurema Werneck.
+
+"Ele não teve direito ao reconhecimento, porque ele estava na rua. Ele não teve direito à proteção, porque ele tava na rua e foi assassinado e o seu nome não é conhecido, 33 anos depois, o Estado não sabe o nome dele", criticou a ativista.
+
+"Quem era a família de Gambazinho? Foram atrás?", questionou a defensora de direitos humanos.
+
+Para Jurema, o Estado, por meio de suas instituições, precisa ser mais ágil nesse tipo de reparação.
+
+"Estamos aqui em misto de tristeza e de celebração. A celebração é pelo fato de a sociedade não ter desistido, e termos tido aqui, ministros, governador, a AGU [Advocacia-geral da União], o Ministério Público Federal, todas instituições que devem olhar agora para a Operação Tolerância Zero da prefeitura do Rio, que, certamente, eleva o estigma contra meninos negros", criticou, citando a ação iniciada na orla carioca nesse domingo (14).
+
+Serão considerados sobreviventes ou familiares de vítimas elegíveis a receber indenização aqueles que conseguirem comprovar, por meio de provas como imagens, documentos de saúde e registros de jornais, explicou a codiretora do Centro pela Justiça e Direito Internacional (Cejil), Helena Rocha.
+
+Ela acompanha o caso desde os primeiros anos na corte internacional e disse que a medida é um avanço, diante de lacunas.
+
+"A gente tem uma dificuldade nesse caso, que é a identificação dessas pessoas porque elas estavam em situação de rua", explicou a advogada. "Então, temos uma cláusula que permite pessoas se habilitarem como vítimas com base em provas, assim, menos formais, de que foram impactadas".
+
+Entre outras ações de reparação firmadas com a CIDH estão a elaboração de um plano estadual de proteção aos defensores de direitos humanos, capacitação de promotores e juízes no início de carreira, para atenderem adequadamente familiares em casos semelhantes, além de atenção à saúde mental dos sobreviventes.
+
+Ainda está prevista a realização de um censo da população de rua, com registro do número de crianças e adolescentes, pelo Instituto Brasileiro de Geografia e Estatística (IBGE)
+
+De acordo com a ministra dos Direitos Humanos e da Cidadania, Janine Mello, reconhecer a participação do Estado significa que a memória deve estar presente nas políticas e que a proteção da infância e da adolescência deve ter prioridade, em especial negras, afirmou.
+
+Menores de idade nas ruas, na visão da ministra, são vítimas de uma "realidade de profunda violação de direitos que exige respostas e compromisso permanente".
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Agenda do Senado indisponível
+Câmara:
+- Agenda da Câmara indisponível
