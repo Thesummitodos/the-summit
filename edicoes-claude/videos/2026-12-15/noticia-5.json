@@ -1,0 +1,618 @@
+{
+ "formato": "lousa",
+ "noticia": 5,
+ "titulo": "Estado pede desculpas pela chacina da Candelária e promete indenizar sobreviventes",
+ "editoria": "Rio de Janeiro · Seus direitos",
+ "manchete": "Estado pede desculpas pela chacina da Candelária",
+ "youtube": {
+  "titulo": "Por que o Brasil levou 33 anos para pedir desculpas pela Candelária?",
+  "descricao": "Na segunda-feira, 14 de dezembro de 2026, o Estado brasileiro pediu desculpas oficialmente pela Chacina da Candelária, que matou oito crianças, adolescentes e jovens em situação de rua no centro do Rio, em 1993. O pedido veio com a assinatura de um acordo para cumprir recomendações da Comissão Interamericana de Direitos Humanos.\n\nO acordo prevê indenizações a sobreviventes e a familiares das vítimas, atendimento de saúde, formação no Ministério Público do Rio, um plano estadual de proteção a defensores de direitos humanos e o primeiro Censo Nacional da População em Situação de Rua, feito pelo IBGE. Os valores e os prazos das indenizações não foram divulgados.\n\nO que está em jogo: reparar quem sobreviveu e as famílias de quem morreu, aceitando provas menos formais, já que as vítimas viviam na rua, e evitar que a violência contra quem não tem casa se repita. Entidades pedem mais agilidade e cobram mudanças concretas.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\nFontes: Agência Brasil, MPF, Ministério dos Direitos Humanos e da Cidadania, Advocacia-Geral da União, Metrópoles, Correio Braziliense, Fundação Perseu Abramo.",
+  "tags": ["Chacina da Candelária", "Candelária", "pedido de desculpas", "indenização", "Comissão Interamericana de Direitos Humanos", "população em situação de rua", "censo IBGE", "direitos humanos", "Rio de Janeiro", "MPF"]
+ },
+ "miniatura": {
+  "texto": "33 anos depois, o Estado pede *desculpas*",
+  "apoio": "Chacina da Candelária: o que muda agora",
+  "pessoa": "Jorge Messias",
+  "foto": "Igreja da Candelária, centro do Rio de Janeiro"
+ },
+ "short": { "manchete": "Estado pede desculpas pela chacina da Candelária", "cenas": [3, 22, 31, 38] },
+ "fontes": [
+  { "veiculo": "Ministério Público Federal", "titulo": "14/12: Ato no MPF marca reparação pela Chacina da Candelária", "url": "https://www.mpf.mp.br/o-mpf/unidades/prr2/noticias/14-12-ato-no-mpf-marca-reparacao-pela-chacina-da-candelaria" },
+  { "veiculo": "Ministério Público Federal", "titulo": "Chacina da Candelária: ato no MPF sela pedido oficial de desculpas a familiares de vítimas e sobreviventes", "url": "https://www.mpf.mp.br/o-mpf/unidades/prr2/noticias/chacina-da-candelaria-ato-no-mpf-sela-pedido-oficial-de-desculpas-a-familiares-de-vitimas-e-sobreviventes" },
+  { "veiculo": "Ministério dos Direitos Humanos e da Cidadania", "titulo": "Estado brasileiro reconhece responsabilidade pela Chacina da Candelária, pede desculpas e firma acordo de reparação às vítimas", "url": "https://www.gov.br/mdh/pt-br/assuntos/noticias/2026/dezembro/estado-brasileiro-reconhece-responsabilidade-pela-chacina-da-candelaria-pede-desculpas-e-firma-acordo-de-reparacao-as-vitimas" },
+  { "veiculo": "Advocacia-Geral da União", "titulo": "AGU participa de acordo histórico de reparação às vítimas da Chacina da Candelária", "url": "https://www.gov.br/agu/pt-br/comunicacao/noticias/agu-participa-de-acordo-historico-de-reparacao-as-vitimas-da-chacina-da-candelaria" },
+  { "veiculo": "Metrópoles", "titulo": "Chacina da Candelária: Brasil vai pagar indenização às vítimas após 33 anos", "url": "https://metropoles.com/brasil/chacina-da-candelaria-brasil-vai-pagar-indenizacao-as-vitimas-apos-33-anos" },
+  { "veiculo": "Agência Brasil", "titulo": "Rio teve centenas de chacinas desde episódio da Candelária há 30 anos", "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2023-07/rio-teve-centenas-de-chacinas-desde-episodio-da-candelaria-ha-30-anos" },
+  { "veiculo": "Correio Braziliense", "titulo": "30 anos da Chacina da Candelária: relembre o massacre que matou oito jovens", "url": "https://www.correiobraziliense.com.br/brasil/2023/07/5110969-30-anos-da-chacina-da-candelaria-relembre-o-massacre-que-matou-oito-jovens.html" },
+  { "veiculo": "Fundação Perseu Abramo", "titulo": "Para não esquecer as crianças invisíveis da Candelária", "url": "https://fpabramo.org.br/para-nao-esquecer-as-criancas-invisiveis-da-candelaria/" },
+  { "veiculo": "Agência Brasil", "titulo": "IBGE anuncia primeiro censo da população em situação de rua para 2028", "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-04/ibge-anuncia-primeiro-censo-da-populacao-em-situacao-de-rua-para-2028" },
+  { "veiculo": "Agência Brasil", "titulo": "População em situação de rua passa de 388 mil em maio; SP lidera", "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-05/populacao-em-situacao-de-rua-passa-de-388-mil-em-maio-sp-lidera" }
+ ],
+ "cenas": [
+  {
+   "ato": "inicio", "capitulo": "Uma noite no *Centro*.", "quadro": "novo",
+   "fala": "Imagine dormir na calçada, na frente de uma igreja, no meio da cidade. Sem casa, sem cama, só com os amigos por perto. Foi assim que muita gente dormiu em 1993.",
+   "elementos": [
+    { "id": "igreja", "foto": "Igreja da Candelária Rio de Janeiro", "legenda": "Candelária", "onde": "esq", "tam": "g", "em": "igreja" },
+    { "id": "dorme", "boneco": "parado", "onde": "centro", "dy": 120, "tam": "m", "rotulo": "Dormindo", "em": "dormir" },
+    { "id": "ami1", "boneco": "parado", "onde": "dir_baixo", "tam": "p", "em": "amigos" },
+    { "id": "ami2", "boneco": "parado", "onde": "dir_alto", "tam": "p", "em": "amigos" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "Uma noite no *Centro*.", "quadro": "mesmo",
+   "fala": "Nesta segunda-feira, o Estado brasileiro olhou para essa noite e pediu desculpas. Trinta e três anos depois. Para entender por que demorou tanto, vamos voltar no tempo.",
+   "elementos": [
+    { "id": "f1214", "icone": "folhinha", "texto_icone": "DEZ|14", "onde": "alto", "tam": "p", "em": "segunda-feira" },
+    { "id": "n33", "numero": "33", "onde": "dir", "tam": "m", "rotulo": "*anos*", "em": "Trinta e três anos" },
+    { "id": "rel", "icone": "relogio", "onde": "baixo", "tam": "p", "em": "voltar no tempo" }
+   ],
+   "setas": [ { "de": "n33", "para": "rel", "cor": "vermelho", "em": "voltar no tempo" } ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "Em 1990, o Brasil aprovou o Estatuto da Criança e do Adolescente, que dá prioridade absoluta à proteção de crianças e adolescentes. Três anos depois, muitos meninos ainda viviam nas ruas.",
+   "elementos": [
+    { "id": "eca", "icone": "lei", "onde": "centro", "tam": "g", "rotulo": "Estatuto", "em": "Estatuto" },
+    { "id": "f1990", "icone": "folhinha", "texto_icone": "ANO|1990", "onde": "dir_alto", "tam": "p", "em": "Em 1990" },
+    { "id": "rua1", "boneco": "preocupado", "onde": "esq_baixo", "tam": "p", "em": "viviam nas ruas" },
+    { "id": "rua2", "boneco": "preocupado", "onde": "baixo", "tam": "p", "em": "viviam nas ruas" },
+    { "id": "rua3", "boneco": "preocupado", "onde": "dir_baixo", "tam": "p", "em": "viviam nas ruas" }
+   ],
+   "setas": [],
+   "marcas": [ { "alvo": "eca", "tipo": "circulo", "cor": "vermelho", "em": "prioridade absoluta" } ]
+  },
+  {
+   "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "O Rio de 1993 era um lugar duro para esses meninos. Segundo uma publicação da época, de janeiro a junho daquele ano, 320 menores foram mortos no estado.",
+   "elementos": [
+    { "id": "rio93", "foto": "Centro do Rio de Janeiro prédios", "legenda": "Centro do Rio", "onde": "esq", "tam": "m", "em": "Rio" },
+    { "id": "n320", "numero": "320", "onde": "dir", "tam": "g", "rotulo": "*mortos*", "em": "320" },
+    { "id": "janjun", "icone": "etiqueta", "texto_icone": "Jan a Jun", "onde": "dir_alto", "tam": "p", "em": "janeiro a junho" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "Na região da Candelária, perto da igreja, dormiam dezenas de crianças e adolescentes. Cerca de 40 deles estavam ali na noite do ataque, em 23 de julho.",
+   "elementos": [
+    { "id": "igreja2", "foto": "Candelária Church Rio de Janeiro", "legenda": "Candelária", "onde": "alto", "tam": "m", "em": "Candelária" },
+    { "id": "cx40", "icone": "caixa", "texto_icone": "40", "onde": "centro", "dy": 60, "tam": "p", "em": "40" },
+    { "id": "d1", "boneco": "parado", "onde": "esq_baixo", "tam": "p", "em": "dormiam" },
+    { "id": "d2", "boneco": "parado", "onde": "baixo", "dx": -100, "tam": "p", "em": "dormiam" },
+    { "id": "d3", "boneco": "parado", "onde": "baixo", "dx": 100, "tam": "p", "em": "dormiam" },
+    { "id": "d4", "boneco": "parado", "onde": "dir_baixo", "tam": "p", "em": "dormiam" },
+    { "id": "f2307", "icone": "folhinha", "texto_icone": "JUL|23", "onde": "dir_alto", "tam": "p", "em": "23 de julho" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "A noite de *23 de julho*.", "quadro": "novo",
+   "fala": "Segundo a Agência Brasil, no dia anterior alguns jovens tinham jogado pedra numa viatura da Polícia Militar. Foi o que se apontou como origem do ataque.",
+   "elementos": [
+    { "id": "via", "foto": "Viatura Polícia Militar Rio de Janeiro", "legenda": "Viatura", "onde": "esq", "tam": "m", "em": "viatura" },
+    { "id": "jovem", "boneco": "apontando", "onde": "dir", "tam": "m", "rotulo": "Jovens", "em": "alguns jovens" },
+    { "id": "cal", "icone": "calendario", "onde": "alto", "tam": "p", "em": "dia anterior" }
+   ],
+   "setas": [ { "de": "jovem", "para": "via", "rotulo": "pedra", "cor": "vermelho", "em": "jogado pedra" } ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "A noite de *23 de julho*.", "quadro": "mesmo",
+   "fala": "Na madrugada de 23 de julho de 1993, policiais militares chegaram atirando. Oito crianças, adolescentes e jovens morreram. O mais novo tinha 11 anos.",
+   "elementos": [
+    { "id": "vit", "icone": "grupo", "onde": "dir_baixo", "tam": "m", "rotulo": "Vítimas", "em": "atirando" },
+    { "id": "n8", "numero": "8", "onde": "baixo", "tam": "m", "rotulo": "*mortos*", "em": "Oito" },
+    { "id": "cx11", "icone": "caixa", "texto_icone": "11 anos", "onde": "esq_alto", "tam": "p", "em": "11 anos" }
+   ],
+   "setas": [ { "de": "via", "para": "vit", "rotulo": "tiros", "cor": "vermelho", "em": "atirando" } ],
+   "marcas": [ { "alvo": "cx11", "tipo": "circulo", "cor": "vermelho", "em": "11 anos" } ]
+  },
+  {
+   "ato": "inicio", "capitulo": "A noite de *23 de julho*.", "quadro": "novo",
+   "fala": "Um deles, conhecido só como Gambazinho, nunca teve o nome civil identificado. Morreu sem que o Estado soubesse quem ele era de verdade.",
+   "elementos": [
+    { "id": "gamba", "boneco": "parado", "cor": "cinza", "onde": "esq", "tam": "g", "rotulo": "Gambazinho", "em": "Gambazinho" },
+    { "id": "plgamba", "icone": "placa", "texto_icone": "Gambazinho, 17 anos", "onde": "esq_alto", "tam": "p", "em": "conhecido" },
+    { "id": "docciv", "icone": "documento", "onde": "dir", "tam": "m", "rotulo": "Nome civil", "em": "nome civil" }
+   ],
+   "setas": [],
+   "marcas": [ { "alvo": "docciv", "tipo": "x", "cor": "vermelho", "em": "nome civil" } ]
+  },
+  {
+   "ato": "inicio", "capitulo": "A noite de *23 de julho*.", "quadro": "mesmo",
+   "fala": "Um sobrevivente, Wagner dos Santos, levou quatro tiros e viveu. Ele virou a principal testemunha do caso.",
+   "elementos": [
+    { "id": "wag", "boneco": "parado", "onde": "dir_baixo", "tam": "m", "rotulo": "Wagner", "balao": { "texto": "testemunha", "em": "testemunha", "tipo": "pensa" }, "em": "Wagner" },
+    { "id": "n4", "numero": "4", "onde": "dir_alto", "tam": "m", "rotulo": "*tiros*", "em": "quatro tiros" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "O que veio *depois*.", "quadro": "novo",
+   "fala": "Em 1994, Wagner sofreu um novo atentado. Por segurança, ele saiu do país e, segundo o Metrópoles, ainda vive no exterior.",
+   "elementos": [
+    { "id": "wag2", "boneco": "andando", "onde": "esq", "tam": "m", "rotulo": "Wagner", "em": "Wagner", "vai_para": { "onde": "centro", "em": "saiu do país" } },
+    { "id": "exterior", "icone": "mundo", "onde": "dir", "tam": "g", "rotulo": "Exterior", "em": "exterior" },
+    { "id": "al94", "icone": "alerta", "onde": "alto", "tam": "p", "rotulo": "1994", "em": "1994" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "O que veio *depois*.", "quadro": "novo",
+   "fala": "Policiais foram condenados, com penas que somavam mais de 200 anos. Mas as penas foram diminuídas: um cumpriu até 2008, e outros dois receberam indulto em 2011 e 2012.",
+   "elementos": [
+    { "id": "mart", "icone": "martelo", "onde": "centro", "tam": "g", "rotulo": "Condenados", "em": "condenados" },
+    { "id": "n200", "numero": "200", "onde": "dir", "tam": "m", "rotulo": "*anos*", "em": "200 anos" },
+    { "id": "indulto", "icone": "carimbo", "texto_icone": "INDULTO", "onde": "esq", "tam": "m", "em": "indulto" },
+    { "id": "e2008", "icone": "etiqueta", "texto_icone": "2008", "onde": "baixo", "tam": "p", "em": "2008" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "O que veio *depois*.", "quadro": "mesmo",
+   "fala": "A pressão da imprensa e de organizações do Brasil e de fora ajudou a evitar que a investigação fosse engavetada. Mas as penas acabaram bem menores do que a sentença.",
+   "elementos": [
+    { "id": "mega", "icone": "megafone", "onde": "esq_alto", "tam": "m", "rotulo": "Pressão", "em": "pressão" },
+    { "id": "mundo12", "icone": "mundo", "onde": "dir_alto", "tam": "m", "rotulo": "De fora", "em": "de fora" }
+   ],
+   "setas": [ { "de": "mega", "para": "mart", "rotulo": "pressão", "cor": "vermelho", "em": "pressão" } ],
+   "marcas": [ { "alvo": "mart", "tipo": "circulo", "cor": "vermelho", "em": "menores" } ]
+  },
+  {
+   "ato": "inicio", "capitulo": "Quem *esperou*.", "quadro": "novo",
+   "fala": "Foram os parentes e sobreviventes que não deixaram o caso morrer. A irmã de Wagner, Patrícia Oliveira da Silva, fundou o Movimento Candelária Nunca Mais.",
+   "elementos": [
+    { "id": "patri", "personagem": { "oculos": false, "mulher": true }, "onde": "esq", "tam": "m", "rotulo": "Patrícia", "em": "Patrícia Oliveira da Silva" },
+    { "id": "plnm", "icone": "placa", "texto_icone": "Candelária Nunca Mais", "onde": "centro", "tam": "m", "em": "Candelária Nunca Mais" },
+    { "id": "wag3", "boneco": "parado", "onde": "dir", "tam": "p", "rotulo": "Wagner", "em": "irmã" }
+   ],
+   "setas": [ { "de": "patri", "para": "wag3", "rotulo": "irmã", "em": "irmã" } ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "Quem *esperou*.", "quadro": "novo",
+   "fala": "O caso foi parar na Comissão Interamericana de Direitos Humanos, órgão ligado à OEA, que cuida de denúncias de violações de direitos nas Américas.",
+   "elementos": [
+    { "id": "mundo14", "icone": "mundo", "onde": "alto", "tam": "m", "rotulo": "Américas", "em": "Interamericana" },
+    { "id": "cidh", "icone": "tribunal", "onde": "centro", "dy": 100, "tam": "g", "rotulo": "Comissão", "em": "Direitos Humanos" }
+   ],
+   "setas": [ { "de": "patri", "para": "cidh", "rotulo": "denúncia", "cor": "vermelho", "em": "Comissão" } ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "Quem *esperou*.", "quadro": "mesmo",
+   "fala": "Em 2023, a Comissão aprovou o Relatório de Mérito 152. Ele reconheceu que o Brasil violou direitos à vida, à integridade, à proteção judicial e os direitos da criança.",
+   "elementos": [
+    { "id": "doc15", "icone": "documento", "onde": "esq", "tam": "m", "rotulo": "Relatório", "em": "Relatório de Mérito" },
+    { "id": "f23", "icone": "etiqueta", "texto_icone": "2023", "onde": "esq_alto", "tam": "p", "em": "2023" },
+    { "id": "c152", "icone": "caixa", "texto_icone": "152/23", "onde": "esq_baixo", "tam": "p", "em": "152" },
+    { "id": "violou", "icone": "carimbo", "texto_icone": "VIOLOU", "onde": "dir_alto", "tam": "m", "em": "violou" },
+    { "id": "crianca", "boneco": "parado", "onde": "dir_baixo", "tam": "p", "rotulo": "Criança", "em": "direitos da criança" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "Quem *esperou*.", "quadro": "novo",
+   "fala": "Uma das sobreviventes é Érica Nunes. Ela tinha 10 anos naquela época. Hoje, ela é uma das vozes que cobram que o Estado faça mais do que pedir desculpas.",
+   "elementos": [
+    { "id": "menina", "boneco": "parado", "onde": "esq", "tam": "p", "rotulo": "Érica, 10 anos", "em": "10 anos" },
+    { "id": "cx10", "icone": "caixa", "texto_icone": "10 anos", "onde": "esq_alto", "tam": "p", "em": "10 anos" },
+    { "id": "erica", "boneco": "parado", "onde": "dir", "tam": "g", "rotulo": "Érica Nunes", "balao": { "texto": "Candelária nunca mais", "em": "cobram", "tipo": "fala" }, "em": "Hoje" }
+   ],
+   "setas": [ { "de": "menina", "para": "erica", "rotulo": "Hoje", "em": "Hoje" } ],
+   "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "Quem *esperou*.", "quadro": "novo",
+   "fala": "E foi o próprio Estado que topou resolver o caso por acordo. O advogado-geral da União, Jorge Messias, disse que a via do consenso permite que a resposta chegue agora, sem prolongar ainda mais a espera.",
+   "elementos": [
+    { "id": "messias", "rosto": "Jorge Messias", "onde": "esq_alto", "rotulo": "Jorge Messias", "em": "advogado-geral" },
+    { "id": "citmes", "citacao": { "texto": "A via do consenso permite que a resposta chegue agora", "autor": "Jorge Messias, advogado-geral da União" }, "onde": "dir_alto", "tam": "m", "em": "consenso" },
+    { "id": "bal17", "icone": "balanca", "onde": "alto", "tam": "p", "em": "acordo" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "inicio", "capitulo": "Quem *esperou*.", "quadro": "mesmo",
+   "fala": "Esse tipo de acordo não é novo. Segundo a AGU, entre 1992 e 2022 o Brasil assinou cinco acordos no sistema interamericano. Na gestão atual, foram 14, contando o da Candelária.",
+   "elementos": [
+    { "id": "graf", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "1992 a 2022", "valor": 5, "texto": "5" }, { "rotulo": "Gestão atual", "valor": 14, "texto": "14" } ], "destaque": 1 }, "onde": "baixo", "tam": "m", "em": "cinco acordos" }
+   ],
+   "setas": [],
+   "marcas": [ { "alvo": "graf", "tipo": "circulo", "cor": "vermelho", "em": "Candelária" } ]
+  },
+  {
+   "ato": "inicio", "capitulo": "*Visão geral* da origem.", "quadro": "geral",
+   "fala": "Resumindo o começo: meninos sem casa, uma noite de tiros, uma testemunha que escapou, condenações reduzidas e uma Comissão que deu razão às famílias.",
+   "elementos": [],
+   "setas": [
+    { "de": "igreja", "para": "via", "rotulo": "sem casa", "cor": "vermelho", "em": "meninos sem casa" },
+    { "de": "via", "para": "gamba", "rotulo": "tiros", "cor": "vermelho", "em": "noite de tiros" },
+    { "de": "gamba", "para": "wag", "rotulo": "escapou", "cor": "vermelho", "em": "testemunha" },
+    { "de": "wag", "para": "mart", "rotulo": "reduzidas", "cor": "vermelho", "em": "condenações reduzidas" },
+    { "de": "mart", "para": "doc15", "rotulo": "razão", "cor": "vermelho", "em": "razão às famílias" }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O *pedido* de desculpas.", "quadro": "novo",
+   "fala": "Até aqui, a história. Agora, o que aconteceu nesta segunda-feira, 14 de dezembro. O Estado brasileiro reconheceu a responsabilidade e pediu desculpas pela Chacina da Candelária.",
+   "elementos": [
+    { "id": "mpf", "foto": "Ministério Público Federal Rio de Janeiro Avenida Almirante Barroso", "legenda": "MPF no Rio", "onde": "centro", "tam": "m", "em": "segunda-feira" },
+    { "id": "f1214b", "icone": "folhinha", "texto_icone": "DEZ|14", "onde": "dir_alto", "tam": "p", "em": "14 de dezembro" },
+    { "id": "desc", "icone": "carimbo", "texto_icone": "DESCULPAS", "onde": "esq_alto", "tam": "m", "em": "desculpas" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O *pedido* de desculpas.", "quadro": "mesmo",
+   "fala": "Foi na sede do Ministério Público Federal, no centro do Rio. Estavam ali ministros, o advogado-geral da União, o governador em exercício, sobreviventes e familiares.",
+   "elementos": [
+    { "id": "mins", "personagem": { "oculos": true, "mulher": false }, "onde": "esq_baixo", "tam": "p", "rotulo": "Ministros", "em": "ministros" },
+    { "id": "sobs", "icone": "grupo", "onde": "baixo", "tam": "p", "rotulo": "Sobreviventes", "em": "sobreviventes" },
+    { "id": "fams", "icone": "grupo", "onde": "dir_baixo", "tam": "p", "rotulo": "Familiares", "em": "familiares" }
+   ],
+   "setas": [ { "de": "sobs", "para": "mpf", "rotulo": "reunidos", "em": "Estavam ali" } ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O *pedido* de desculpas.", "quadro": "novo",
+   "fala": "O governador em exercício do Rio, Ricardo Couto, também pediu desculpas. Pela primeira vez num caso de condenação internacional, um governador participou do pedido.",
+   "elementos": [
+    { "id": "couto", "personagem": { "oculos": false, "mulher": false }, "onde": "esq", "tam": "m", "rotulo": "Ricardo Couto", "em": "Ricardo Couto" },
+    { "id": "plcouto", "icone": "placa", "texto_icone": "Governador em exercício", "onde": "esq_alto", "tam": "p", "em": "governador em exercício" },
+    { "id": "et1", "icone": "etiqueta", "texto_icone": "1ª vez", "onde": "esq_baixo", "tam": "p", "em": "primeira vez" },
+    { "id": "tj", "foto": "Tribunal de Justiça do Estado do Rio de Janeiro", "legenda": "TJRJ", "onde": "alto", "tam": "m", "em": "condenação internacional" }
+   ],
+   "setas": [],
+   "marcas": [ { "alvo": "et1", "tipo": "circulo", "cor": "vermelho", "em": "primeira vez" } ]
+  },
+  {
+   "ato": "meio", "capitulo": "O *pedido* de desculpas.", "quadro": "mesmo",
+   "fala": "Couto disse: \"Em nome do Rio de Janeiro, quero pedir desculpas a todas as vítimas presentes e aquelas que partiram, aos seus familiares.\"",
+   "elementos": [
+    { "id": "citcouto", "citacao": { "texto": "Em nome do Rio de Janeiro, quero pedir desculpas a todas as vítimas presentes e aquelas que partiram, aos seus familiares.", "autor": "Ricardo Couto, governador em exercício" }, "onde": "dir_baixo", "tam": "m", "em": "Em nome do Rio de Janeiro" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O *pedido* de desculpas.", "quadro": "novo",
+   "fala": "O advogado-geral da União também falou à plateia: \"A todos, aqui, o nosso pedido de perdão e o reconhecimento do Estado brasileiro.\"",
+   "elementos": [
+    { "id": "messias2", "rosto": "Jorge Messias", "onde": "esq", "rotulo": "Jorge Messias", "em": "advogado-geral" },
+    { "id": "citmes2", "citacao": { "texto": "A todos, aqui, o nosso pedido de perdão e o reconhecimento do Estado brasileiro.", "autor": "Jorge Messias, advogado-geral da União" }, "onde": "dir", "tam": "m", "em": "perdão" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O que foi *pactuado*.", "quadro": "novo",
+   "fala": "O pedido veio junto com a assinatura de um acordo para cumprir as recomendações da Comissão Interamericana. É ele que diz o que será feito para reparar as vítimas.",
+   "elementos": [
+    { "id": "acordo", "icone": "documento", "onde": "centro", "tam": "g", "rotulo": "Acordo", "em": "acordo" },
+    { "id": "assinado", "icone": "carimbo", "texto_icone": "ASSINADO", "onde": "dir_alto", "tam": "m", "em": "assinatura" },
+    { "id": "mundo25", "icone": "mundo", "onde": "esq", "tam": "m", "rotulo": "Comissão", "em": "Comissão Interamericana" }
+   ],
+   "setas": [ { "de": "acordo", "para": "mundo25", "rotulo": "cumpre", "em": "cumprir" } ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O que foi *pactuado*.", "quadro": "novo",
+   "fala": "A primeira medida é dinheiro: indenizações para sobreviventes e para familiares das vítimas. Os valores e os prazos não foram divulgados.",
+   "elementos": [
+    { "id": "gov26", "icone": "governo", "onde": "esq", "tam": "m", "rotulo": "Estado", "em": "primeira medida" },
+    { "id": "din26", "icone": "dinheiro", "onde": "centro", "tam": "m", "rotulo": "Indenizações", "em": "indenizações" },
+    { "id": "sob26", "boneco": "parado", "onde": "dir_alto", "tam": "p", "rotulo": "Sobreviventes", "em": "sobreviventes" },
+    { "id": "fam26", "boneco": "parado", "onde": "dir_baixo", "tam": "p", "rotulo": "Familiares", "em": "familiares" },
+    { "id": "etrs", "icone": "etiqueta", "texto_icone": "R$ ?", "onde": "baixo", "tam": "p", "em": "não foram divulgados" },
+    { "id": "cad26", "icone": "cadeado", "onde": "esq_baixo", "tam": "p", "em": "prazos" }
+   ],
+   "setas": [
+    { "de": "gov26", "para": "sob26", "fluxo": "moeda", "cor": "vermelho", "em": "dinheiro" },
+    { "de": "gov26", "para": "fam26", "fluxo": "moeda", "cor": "vermelho", "curva": -1, "em": "dinheiro" }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O que foi *pactuado*.", "quadro": "mesmo",
+   "fala": "A segunda é cuidado: atendimento de saúde, inclusive saúde mental dos sobreviventes. Quem viveu aquela noite carrega isso até hoje.",
+   "elementos": [
+    { "id": "hosp", "icone": "hospital", "onde": "esq_alto", "tam": "m", "rotulo": "Saúde", "em": "saúde" },
+    { "id": "preo", "boneco": "mao_na_cabeca", "onde": "alto", "dx": 120, "tam": "m", "em": "carrega isso" }
+   ],
+   "setas": [ { "de": "hosp", "para": "preo", "rotulo": "atendimento", "em": "atendimento" } ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O que foi *pactuado*.", "quadro": "novo",
+   "fala": "A terceira é prevenção. Haverá um plano estadual de proteção a defensores de direitos humanos e o tema entrará na formação de novos promotores e juízes.",
+   "elementos": [
+    { "id": "guarda", "icone": "guarda_chuva", "onde": "centro", "tam": "g", "rotulo": "Proteção", "em": "proteção" },
+    { "id": "trib28", "icone": "tribunal", "onde": "esq", "tam": "m", "rotulo": "Juízes", "em": "juízes" },
+    { "id": "doc28", "icone": "documento", "onde": "dir", "tam": "m", "rotulo": "Formação", "em": "formação" }
+   ],
+   "setas": [
+    { "de": "trib28", "para": "guarda", "em": "juízes" },
+    { "de": "doc28", "para": "guarda", "em": "formação" }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O que foi *pactuado*.", "quadro": "novo",
+   "fala": "E a quarta: o primeiro Censo Nacional da População em Situação de Rua, feito pelo IBGE. A ideia é contar quem hoje não aparece direito nas estatísticas.",
+   "elementos": [
+    { "id": "ibge", "foto": "Sede do IBGE Rio de Janeiro", "legenda": "IBGE", "onde": "esq", "tam": "m", "em": "IBGE" },
+    { "id": "c1", "boneco": "parado", "onde": "centro", "dx": 60, "tam": "p", "em": "contar quem" },
+    { "id": "c2", "boneco": "parado", "onde": "dir", "tam": "p", "em": "contar quem" },
+    { "id": "c3", "boneco": "parado", "cor": "cinza", "onde": "dir_baixo", "tam": "p", "rotulo": "Fora da conta", "em": "não aparece" },
+    { "id": "lupa29", "icone": "lupa", "onde": "dir_alto", "tam": "m", "em": "não aparece" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O que foi *pactuado*.", "quadro": "novo",
+   "fala": "As Defensorias Públicas do Rio e da União vão atuar para ampliar o acesso à reparação, inclusive ajudando com documentos e laudos que identifiquem outras pessoas atingidas.",
+   "elementos": [
+    { "id": "bal30", "icone": "balanca", "onde": "centro", "tam": "g", "rotulo": "Defensorias", "em": "Defensorias" },
+    { "id": "doc30", "boneco": "segurando", "item": "documento", "onde": "dir", "tam": "m", "em": "documentos" },
+    { "id": "outras", "icone": "grupo", "onde": "esq", "tam": "m", "rotulo": "Outras pessoas", "em": "outras pessoas" }
+   ],
+   "setas": [ { "de": "bal30", "para": "doc30", "rotulo": "ajuda", "em": "ajudando" } ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "Quem *tem direito*.", "quadro": "novo",
+   "fala": "Como as vítimas viviam na rua, muitas nunca tiveram documentos. Por isso, o acordo aceita provas menos formais, explicou Helena Rocha, do Centro pela Justiça e Direito Internacional.",
+   "elementos": [
+    { "id": "semp", "boneco": "parado", "onde": "esq", "tam": "m", "balao": { "texto": "sem papel", "em": "nunca tiveram documentos", "tipo": "fala" }, "em": "nunca tiveram documentos" },
+    { "id": "docx", "icone": "documento", "onde": "centro", "tam": "m", "em": "documentos" },
+    { "id": "helena", "personagem": { "oculos": true, "mulher": true }, "onde": "dir", "tam": "m", "rotulo": "Helena Rocha", "em": "Helena Rocha" },
+    { "id": "plcejil", "icone": "placa", "texto_icone": "Cejil", "onde": "dir_alto", "tam": "p", "em": "Centro pela Justiça" }
+   ],
+   "setas": [],
+   "marcas": [ { "alvo": "docx", "tipo": "x", "cor": "vermelho", "em": "documentos" } ]
+  },
+  {
+   "ato": "meio", "capitulo": "Quem *tem direito*.", "quadro": "mesmo",
+   "fala": "Valem imagens, documentos de saúde e até recortes de jornal. Quem comprovar que foi atingido pode se habilitar à indenização.",
+   "elementos": [
+    { "id": "cel32", "icone": "celular", "onde": "esq_baixo", "tam": "p", "rotulo": "Imagens", "em": "imagens" },
+    { "id": "hosp32", "icone": "hospital", "onde": "baixo", "tam": "p", "rotulo": "Saúde", "em": "documentos de saúde" },
+    { "id": "doc32", "icone": "documento", "onde": "dir_baixo", "tam": "p", "rotulo": "Recortes", "em": "recortes de jornal" }
+   ],
+   "setas": [],
+   "marcas": [
+    { "alvo": "cel32", "tipo": "circulo", "cor": "vermelho", "em": "imagens" },
+    { "alvo": "hosp32", "tipo": "circulo", "cor": "vermelho", "em": "documentos de saúde" },
+    { "alvo": "doc32", "tipo": "circulo", "cor": "vermelho", "em": "recortes de jornal" }
+   ]
+  },
+  {
+   "ato": "meio", "capitulo": "Quem *tem direito*.", "quadro": "novo",
+   "fala": "Há ainda um valor reservado aos parentes de Gambazinho. Para a Anistia Internacional, ele não teve direito ao reconhecimento, porque estava na rua.",
+   "elementos": [
+    { "id": "gamba2", "boneco": "parado", "cor": "cinza", "onde": "esq", "tam": "m", "rotulo": "Gambazinho", "em": "Gambazinho" },
+    { "id": "din33", "icone": "dinheiro", "onde": "esq_alto", "tam": "p", "em": "valor reservado" },
+    { "id": "jurema", "rosto": "Jurema Werneck", "onde": "dir_alto", "rotulo": "Jurema Werneck", "em": "Anistia Internacional" },
+    { "id": "citjur", "citacao": { "texto": "Ele não teve direito ao reconhecimento, porque ele estava na rua.", "autor": "Jurema Werneck, Anistia Internacional" }, "onde": "dir_baixo", "tam": "m", "em": "na rua" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O que *disseram*.", "quadro": "novo",
+   "fala": "A ministra dos Direitos Humanos, Janine Mello, disse: \"Reconhecer significa assumir responsabilidades.\" E defendeu que a proteção da infância tenha prioridade.",
+   "elementos": [
+    { "id": "janine", "personagem": { "oculos": false, "mulher": true }, "onde": "esq", "tam": "m", "rotulo": "Janine Mello", "em": "Janine Mello" },
+    { "id": "citjan", "citacao": { "texto": "Reconhecer significa assumir responsabilidades.", "autor": "Janine Mello, ministra dos Direitos Humanos" }, "onde": "dir", "tam": "m", "em": "assumir" },
+    { "id": "esc34", "icone": "escola", "onde": "baixo", "tam": "p", "rotulo": "Infância", "em": "infância" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O que *disseram*.", "quadro": "novo",
+   "fala": "Érica Nunes foi direta: \"Um pedido de desculpas não devolve vidas, não recupera uma infância e não apaga meu passado.\"",
+   "elementos": [
+    { "id": "citerica", "citacao": { "texto": "Um pedido de desculpas não devolve vidas, não recupera uma infância e não apaga meu passado.", "autor": "Érica Nunes, sobrevivente" }, "onde": "centro", "tam": "g", "em": "não devolve vidas" },
+    { "id": "erica2", "boneco": "parado", "onde": "esq", "tam": "m", "rotulo": "Érica", "em": "Érica Nunes" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "O que *disseram*.", "quadro": "mesmo",
+   "fala": "Na despedida do discurso, ela deixou o recado que dá nome ao movimento: \"Candelária nunca mais\".",
+   "elementos": [
+    { "id": "plnm2", "icone": "placa", "texto_icone": "Candelária nunca mais", "onde": "dir_baixo", "tam": "m", "em": "Candelária nunca mais" },
+    { "id": "ace", "boneco": "acenando", "onde": "esq_baixo", "tam": "p", "em": "recado" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "Os *dois lados*.", "quadro": "novo",
+   "fala": "Há quem comemore o acordo como um divisor de águas. Mas há cobrança. Jurema Werneck, da Anistia Internacional, pediu mais agilidade do Estado.",
+   "elementos": [
+    { "id": "com37", "boneco": "comemorando", "onde": "esq", "tam": "m", "em": "comemore" },
+    { "id": "carac", "icone": "carimbo", "texto_icone": "ACORDO", "onde": "esq_alto", "tam": "p", "em": "acordo" },
+    { "id": "jurema2", "rosto": "Jurema Werneck", "onde": "dir_alto", "rotulo": "Jurema Werneck", "em": "Jurema Werneck" },
+    { "id": "gov37", "icone": "governo", "onde": "dir_baixo", "tam": "m", "rotulo": "Estado", "em": "do Estado" }
+   ],
+   "setas": [ { "de": "jurema2", "para": "gov37", "rotulo": "agilidade", "cor": "vermelho", "em": "agilidade" } ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "Os *dois lados*.", "quadro": "mesmo",
+   "fala": "Segundo a matéria, ela também criticou a Operação Tolerância Zero, da prefeitura do Rio. Para as organizações, o risco é a violência contra quem vive na rua continuar.",
+   "elementos": [
+    { "id": "pref", "icone": "predio", "onde": "baixo", "tam": "m", "rotulo": "Prefeitura", "em": "prefeitura do Rio" },
+    { "id": "pltz", "icone": "placa", "texto_icone": "Tolerância Zero", "onde": "centro", "tam": "p", "em": "Tolerância Zero" },
+    { "id": "rua38", "icone": "grupo", "onde": "esq_baixo", "tam": "p", "rotulo": "Quem vive na rua", "em": "quem vive na rua" },
+    { "id": "al38", "icone": "alerta", "cor": "vermelho", "onde": "alto", "tam": "p", "em": "violência" }
+   ],
+   "setas": [ { "de": "al38", "para": "rua38", "cor": "vermelho", "em": "violência" } ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "Os *dois lados*.", "quadro": "novo",
+   "fala": "Os números do próprio Rio mostram por quê. Entre 2007 e 2022, um estudo da UFF contou 629 chacinas causadas por ações policiais no estado, com mais de 2.500 mortes.",
+   "elementos": [
+    { "id": "mapa39", "icone": "mapa_brasil", "onde": "esq_alto", "tam": "m", "rotulo": "Rio", "em": "Rio" },
+    { "id": "n629", "numero": "629", "onde": "centro", "tam": "m", "rotulo": "*chacinas*", "em": "629 chacinas" },
+    { "id": "n2500", "numero": "2.500", "onde": "dir", "tam": "m", "rotulo": "*mortes*", "em": "2.500 mortes" },
+    { "id": "pol39", "icone": "policia", "onde": "baixo", "tam": "m", "rotulo": "Ações policiais", "em": "ações policiais" }
+   ],
+   "setas": [
+    { "de": "pol39", "para": "n629", "cor": "vermelho", "em": "causadas" },
+    { "de": "pol39", "para": "n2500", "cor": "vermelho", "curva": -1, "em": "causadas" }
+   ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "Os *dois lados*.", "quadro": "novo",
+   "fala": "A Polícia Civil discordou do conceito usado. Para Felipe Curi, da corporação, operações policiais são ação legítima do Estado. O debate segue aberto.",
+   "elementos": [
+    { "id": "plufF", "icone": "placa", "texto_icone": "Estudo da UFF", "onde": "esq_alto", "tam": "p", "em": "conceito usado" },
+    { "id": "graf40", "icone": "grafico", "onde": "esq", "tam": "m", "em": "conceito usado" },
+    { "id": "plpc", "icone": "placa", "texto_icone": "Polícia Civil", "onde": "dir_alto", "tam": "p", "em": "Polícia Civil" },
+    { "id": "pol40", "icone": "policia", "onde": "dir", "tam": "m", "em": "Felipe Curi" },
+    { "id": "bal40", "icone": "balanca", "onde": "centro", "tam": "p", "em": "debate" },
+    { "id": "pen40", "boneco": "pensando", "onde": "baixo", "tam": "m", "em": "aberto" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "Os *dois lados*.", "quadro": "novo",
+   "fala": "Uma educadora que trabalhava com essas crianças, Yvonne Bezerra de Mello, disse em 2023 que a chacina não serviu para mudar a política de segurança. O acordo de agora tenta responder a isso.",
+   "elementos": [
+    { "id": "yvonne", "personagem": { "oculos": false, "mulher": true }, "onde": "esq", "tam": "m", "rotulo": "Yvonne Bezerra", "balao": { "texto": "não serviu", "em": "não serviu", "tipo": "fala" }, "em": "Yvonne Bezerra de Mello" },
+    { "id": "acordo41", "icone": "documento", "onde": "dir", "tam": "m", "rotulo": "Acordo", "em": "acordo" }
+   ],
+   "setas": [ { "de": "acordo41", "para": "yvonne", "rotulo": "responde", "cor": "vermelho", "em": "responder" } ],
+   "marcas": []
+  },
+  {
+   "ato": "meio", "capitulo": "*Visão geral* do dia.", "quadro": "geral",
+   "fala": "Então, o dia foi assim: pedido de desculpas, acordo assinado, indenizações, saúde, prevenção e censo. E, ao lado de tudo isso, a cobrança de quem esperou 33 anos.",
+   "elementos": [],
+   "setas": [
+    { "de": "mpf", "para": "din26", "cor": "vermelho", "em": "indenizações" },
+    { "de": "mpf", "para": "hosp", "cor": "vermelho", "em": "saúde" },
+    { "de": "mpf", "para": "guarda", "cor": "vermelho", "em": "prevenção" },
+    { "de": "mpf", "para": "ibge", "cor": "vermelho", "em": "censo" }
+   ],
+   "marcas": [ { "alvo": "n33", "tipo": "circulo", "cor": "vermelho", "em": "33 anos" } ]
+  },
+  {
+   "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo",
+   "fala": "O que vem agora? O mais concreto é o censo. O IBGE marcou a coleta para 3 a 7 de julho de 2028, com os primeiros resultados em dezembro daquele ano.",
+   "elementos": [
+    { "id": "ibge43", "foto": "Instituto Brasileiro de Geografia e Estatística", "legenda": "IBGE", "onde": "esq", "tam": "m", "em": "IBGE" },
+    { "id": "fjul", "icone": "folhinha", "texto_icone": "JUL|3-7", "onde": "centro", "tam": "m", "em": "3 a 7 de julho de 2028" },
+    { "id": "fdez", "icone": "folhinha", "texto_icone": "DEZ|28", "onde": "dir", "tam": "m", "em": "dezembro" }
+   ],
+   "setas": [ { "de": "fjul", "para": "fdez", "rotulo": "resultados", "cor": "vermelho", "em": "resultados" } ],
+   "marcas": []
+  },
+  {
+   "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo",
+   "fala": "O presidente do IBGE, Márcio Pochmann, lembrou que o dinheiro depende do orçamento: ele precisa ser definido em Brasília e votado por parlamentares.",
+   "elementos": [
+    { "id": "pochmann", "rosto": "Márcio Pochmann", "onde": "esq", "rotulo": "Márcio Pochmann", "em": "Pochmann" },
+    { "id": "din44", "icone": "dinheiro", "onde": "centro", "tam": "m", "rotulo": "Orçamento", "em": "dinheiro" },
+    { "id": "congresso", "foto": "Congresso Nacional Brasília", "legenda": "Congresso", "onde": "dir", "tam": "m", "em": "parlamentares" }
+   ],
+   "setas": [ { "de": "din44", "para": "congresso", "rotulo": "vota", "em": "votado" } ],
+   "marcas": []
+  },
+  {
+   "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo",
+   "fala": "Hoje, o governo usa o Cadastro Único. Em maio de 2026, ele registrava 388.855 pessoas em situação de rua. No estado do Rio, eram 35.406.",
+   "elementos": [
+    { "id": "n388", "numero": "388.855", "onde": "centro", "dy": -40, "tam": "g", "rotulo": "em situação de rua", "em": "388.855" },
+    { "id": "mapa45", "icone": "mapa_brasil", "onde": "esq_baixo", "tam": "m", "rotulo": "Rio", "em": "No estado do Rio" },
+    { "id": "e354", "icone": "etiqueta", "texto_icone": "35.406", "onde": "dir_baixo", "tam": "m", "em": "35.406" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "fim", "capitulo": "O que *vem*.", "quadro": "mesmo",
+   "fala": "Sete em cada dez são pessoas negras, segundo o levantamento da UFMG. É o mesmo retrato das vítimas de 1993: em sua maioria, negras.",
+   "elementos": [
+    { "id": "n70", "numero": "70%", "onde": "alto", "tam": "m", "rotulo": "são negras", "em": "Sete em cada dez" }
+   ],
+   "setas": [ { "de": "n70", "para": "gamba", "rotulo": "mesmo retrato", "cor": "vermelho", "em": "mesmo retrato" } ],
+   "marcas": []
+  },
+  {
+   "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "E o bolso? Para quem sobreviveu e para as famílias, a indenização é o ponto central. Mas os valores ainda não foram divulgados, e o acordo não traz prazo.",
+   "elementos": [
+    { "id": "voce", "boneco": "segurando", "item": "moeda", "onde": "esq", "tam": "m", "rotulo": "Você", "em": "bolso" },
+    { "id": "cad47", "icone": "cadeado", "onde": "centro", "tam": "m", "rotulo": "Valores", "em": "valores" },
+    { "id": "ers47", "icone": "etiqueta", "texto_icone": "R$ ?", "onde": "alto", "tam": "p", "em": "valores" },
+    { "id": "amp", "icone": "ampulheta", "onde": "dir", "tam": "m", "rotulo": "Prazo", "em": "prazo" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "mesmo",
+   "fala": "Quem acha que pode ter direito não precisa ter papel formal. Procure a Defensoria Pública, que vai ajudar com documentos e laudos.",
+   "elementos": [
+    { "id": "voce2", "boneco": "andando", "item": "documento", "onde": "esq_baixo", "tam": "p", "em": "Procure", "vai_para": { "onde": "dir_baixo", "em": "documentos" } },
+    { "id": "trib48", "icone": "tribunal", "onde": "dir_alto", "tam": "m", "rotulo": "Defensoria", "em": "Defensoria Pública" }
+   ],
+   "setas": [ { "de": "voce2", "para": "trib48", "rotulo": "ajuda", "cor": "vermelho", "em": "ajudar" } ],
+   "marcas": []
+  },
+  {
+   "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "Para todos nós, o dinheiro do acordo e do censo sai do orçamento público. Ou seja, é gasto que existe porque o Estado falhou em proteger crianças que dormiam na rua.",
+   "elementos": [
+    { "id": "rec49", "icone": "receita", "onde": "esq", "tam": "m", "rotulo": "Orçamento público", "em": "orçamento público" },
+    { "id": "doc49", "icone": "documento", "onde": "dir", "tam": "m", "rotulo": "Acordo", "em": "acordo" },
+    { "id": "voce3", "boneco": "parado", "onde": "baixo", "tam": "m", "rotulo": "Você", "em": "falhou" }
+   ],
+   "setas": [ { "de": "rec49", "para": "doc49", "fluxo": "moeda", "cor": "vermelho", "em": "gasto" } ],
+   "marcas": []
+  },
+  {
+   "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "E existe um custo menos visível: quando o Estado não conta quem vive na rua, não sabe onde construir abrigo, posto de saúde, vaga. O censo serve para isso.",
+   "elementos": [
+    { "id": "mapa50", "icone": "mapa_brasil", "onde": "esq", "tam": "m", "rotulo": "Onde construir", "em": "onde construir" },
+    { "id": "casa50", "icone": "casa", "onde": "dir_alto", "tam": "p", "rotulo": "Abrigo", "em": "abrigo" },
+    { "id": "hosp50", "icone": "hospital", "onde": "dir", "tam": "p", "rotulo": "Posto", "em": "posto de saúde" },
+    { "id": "esc50", "icone": "escola", "onde": "dir_baixo", "tam": "p", "rotulo": "Vaga", "em": "vaga" },
+    { "id": "lupa50", "icone": "lupa", "onde": "esq_alto", "tam": "m", "em": "censo" }
+   ],
+   "setas": [ { "de": "lupa50", "para": "hosp50", "cor": "vermelho", "em": "serve para isso" } ],
+   "marcas": []
+  },
+  {
+   "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "geral",
+   "fala": "Em 1993, oito jovens que dormiam perto da Candelária foram mortos. Trinta e três anos depois, o Estado reconhece a culpa e pede desculpas.",
+   "elementos": [],
+   "setas": [ { "de": "doc15", "para": "mpf", "rotulo": "reconhece", "cor": "vermelho", "em": "reconhece a culpa" } ],
+   "marcas": [ { "alvo": "n33", "tipo": "circulo", "cor": "vermelho", "em": "Trinta e três anos" } ]
+  },
+  {
+   "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "novo",
+   "fala": "O acordo prevê indenização, atendimento de saúde, proteção a defensores, formação no Ministério Público e um censo da população de rua em 2028.",
+   "elementos": [
+    { "id": "r1", "icone": "dinheiro", "onde": "esq_alto", "tam": "m", "rotulo": "Indenização", "em": "indenização" },
+    { "id": "r2", "icone": "hospital", "onde": "alto", "tam": "m", "rotulo": "Saúde", "em": "saúde" },
+    { "id": "r3", "icone": "guarda_chuva", "onde": "dir_alto", "tam": "m", "rotulo": "Proteção", "em": "proteção" },
+    { "id": "r4", "icone": "documento", "onde": "baixo", "dx": -170, "tam": "m", "rotulo": "Formação", "em": "formação" },
+    { "id": "r5", "icone": "lupa", "onde": "baixo", "dx": 170, "tam": "m", "rotulo": "Censo", "em": "censo" }
+   ],
+   "setas": [], "marcas": []
+  },
+  {
+   "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "geral",
+   "fala": "Falta saber quanto, e quando. Mas a pergunta que ficou, dita por quem sobreviveu, é uma só: Candelária nunca mais.",
+   "elementos": [],
+   "setas": [],
+   "marcas": [ { "alvo": "igreja", "tipo": "circulo", "cor": "vermelho", "em": "Candelária nunca mais" } ]
+  }
+ ]
+}
