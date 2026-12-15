@@ -1,0 +1,49 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Mercados
+titulo: Bolsa fecha no menor nível desde janeiro, e o dólar sobe a R$ 5,77
+linha_fina: A queda da Vale puxou o Ibovespa, e a perspectiva de juros altos nos EUA pesou no câmbio
+autor: Redação The Summit
+foto: Painel de cotações da B3, em São Paulo | Imagem: a definir
+busca_foto: B3 São Paulo | Ibovespa
+numeros:
+- R$ 5,77 | Dólar, alta de 0,40%
+- 163,5 mil | Ibovespa, queda de 0,98%
+- 8,30% | Queda do Ibovespa em dezembro
+- 4,33% | Queda das ações da Vale
+citacao: Aceitar a "discriminação tarifária" entre países equivale a usar o "comércio como arma". | Lula, no G20, segundo o G1
+resumo: O dólar comercial fechou a segunda (14) em alta de 0,40%, a R$ 5,7733. O Ibovespa caiu 0,98%, para 163.550 pontos, o menor nível de fechamento desde 13 de janeiro, no terceiro pregão seguido de perdas. As ações da Vale recuaram 4,33%, com o minério de ferro em baixa na China. // Em dezembro, o dólar acumula alta de cerca de 3,7%, e o Ibovespa, queda de 8,30%. O Fed indicou possíveis novas altas de juros em 2027, o que costuma fortalecer o dólar. Para você, dólar mais caro pesa em importados e viagens. Quem investe em ações vê a carteira oscilar.
+em_uma_linha: Dólar mais caro pesa em importados e viagens; a queda da bolsa mexe com quem tem ações ou fundos.
+chamada_insta: A bolsa fecha no menor nível desde janeiro, e o dólar sobe a R$ 5,77.
+fontes:
+- Agência Brasil: fechamento do dólar e do Ibovespa (14/12/2026)
+- G1: Ibovespa, G20 e pacote fiscal (14/12/2026)
+- Money Times: queda da Vale e dos bancos (14/12/2026)
+---
+O dólar fechou em alta nesta segunda-feira (14), acompanhando a valorização da moeda americana no mercado internacional. O Ibovespa recuou quase 1% e renovou a mínima de fechamento desde janeiro.
+
+## O que aconteceu
+
+O dólar comercial subiu 0,40%, a R$ 5,7733. Durante o pregão, oscilou entre R$ 5,761 e R$ 5,79. Em dezembro, a moeda acumula valorização de cerca de 3,7%. O Ibovespa fechou em queda de 0,98%, aos 163.550 pontos, o menor nível desde 13 de janeiro, e perde 8,30% no mês. O ganho no ano caiu para 1,51%.
+
+## O que puxou a queda
+
+As ações da Vale caíram 4,33%, com a baixa do minério de ferro na China. Os papéis de bancos e da Petrobras também terminaram pressionados. No exterior, o Federal Reserve (Fed, banco central dos EUA) indicou a possibilidade de novos aumentos de juros em 2027. Juros altos nos EUA costumam fortalecer o dólar. O mercado também aguarda decisões de juros do Banco Central Europeu, do Banco do Japão e do Banco da Inglaterra.
+
+## O pano de fundo no Brasil
+
+O Congresso concluiu na semana passada a votação do pacote fiscal. O governo estimou inicialmente R$ 100,4 bilhões de impacto em 2027, mas o ministro do Planejamento, Bruno Moretti, calcula que as mudanças feitas pelos parlamentares reduzam o valor para R$ 92 bilhões.
+
+## O que isso muda pra você
+
+Dólar mais caro encarece produtos importados e passagens internacionais. Se você tem ações ou fundos de ações, a queda do mês aparece no saldo, mas oscilação não é perda definitiva. O vaivém de um dia não deve guiar decisões de longo prazo.
+
+:::quadro Números do dia
+- **Dólar:** R$ 5,7733, alta de 0,40%.
+- **Ibovespa:** 163.550 pontos, queda de 0,98%.
+- **Brent:** US$ 84,78 o barril, estável.
+:::
+
+## O que muda agora
+
+A cúpula do G20, em Miami, segue nesta terça (15), com debates sobre energia e tecnologia. O mercado olha as decisões de juros no exterior e os próximos passos do pacote fiscal.
