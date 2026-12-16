@@ -1,0 +1,448 @@
+{
+ "formato": "lousa",
+ "noticia": 2,
+ "titulo": "Desenrola 3.0 avança no Congresso e inclui MEIs na renegociação",
+ "editoria": "Economia e Mercados · Seu bolso · Dívidas",
+ "manchete": "Governo vai comprar dívidas antigas com 90% de desconto",
+ "youtube": {
+  "titulo": "Desenrola 3.0: o governo vai comprar a sua dívida com 90% de desconto?",
+  "descricao": "O Congresso avançou na terça-feira (15) com a Medida Provisória 1393/26, que cria o Desenrola Brasil 3.0. A ideia é a União comprar dívidas antigas de pessoas físicas dos bancos, por leilão, com desconto mínimo de 90%, e depois negociar com os devedores por meio de bancos federais.\n\nEntram dívidas de até R$ 10 mil, em atraso há mais de 720 e menos de 1.645 dias. O custo para a União fica limitado a R$ 15 bilhões. O relator, senador Cid Gomes, incluiu os microempreendedores individuais (MEIs). O leilão é esperado para janeiro de 2027.\n\nO vídeo volta a 2023, quando nasceu o Desenrola Brasil, passa pelo Desenrola 2.0 de 2026 e mostra o que ainda falta: o Senado e a sanção. Também explica o que muda no seu bolso, se o texto virar lei.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\nFontes: Agência Câmara, Valor, Senado Federal, Folha de Pernambuco (Agência Brasil), O Povo, Istoé, TNH1, Meu Tudo",
+  "tags": ["Desenrola 3.0", "Desenrola Brasil", "dívidas", "renegociação de dívidas", "MEI", "Cid Gomes", "CPF negativado", "medida provisória", "endividamento", "Congresso"]
+ },
+ "miniatura": { "texto": "O governo vai *comprar* sua dívida?", "apoio": "Desenrola 3.0 avança com desconto mínimo de 90%", "pessoa": "Cid Gomes", "foto": "Congresso Nacional em Brasília" },
+ "short": { "manchete": "Governo vai comprar dívidas antigas com 90% de desconto", "cenas": [18, 20, 33, 48] },
+ "fontes": [
+  { "veiculo": "Agência Câmara (via matéria da edição)", "titulo": "Aprovação da MP 1393/26 e falas dos deputados (15/12/2026)", "url": "https://www.camara.leg.br" },
+  { "veiculo": "Valor (via matéria da edição)", "titulo": "Regras do programa e relatório de Cid Gomes (15/12/2026)", "url": "https://valor.globo.com" },
+  { "veiculo": "Senado Federal", "titulo": "Medida Provisória nº 1.393, de 25 de setembro de 2026", "url": "https://legis.senado.leg.br/norma/44059093/publicacao/44059790" },
+  { "veiculo": "TNH1", "titulo": "Vem aí o Desenrola 3.0; entenda o programa e veja cronograma", "url": "https://www.tnh1.com.br/noticia/nid/vem-ai-o-desenrola-30-entenda-o-programa-e-veja-cronograma/" },
+  { "veiculo": "Istoé", "titulo": "Desenrola 3.0: impasse sobre multas adia votação de renegociação de dívidas", "url": "https://istoe.com.br/desenrola-3-votacao-adiada-renegociacao-dividas" },
+  { "veiculo": "Meu Tudo", "titulo": "MP do Desenrola 3.0 adiada: o que muda e próximos passos", "url": "https://meutudo.com.br/blog/noticias/2026/12/04/mp-do-desenrola-3-0-adiada-o-que-muda-e-proximos-passos/" },
+  { "veiculo": "Folha de Pernambuco (Agência Brasil)", "titulo": "Desenrola Brasil beneficiou 15 milhões de pessoas, informa Fazenda", "url": "https://www.folhape.com.br/economia/desenrola-brasil-beneficiou-15-milhoes-de-pessoas-informa-fazenda/337240/" },
+  { "veiculo": "Folha de Pernambuco", "titulo": "Desenrola 2.0 é lançado nesta segunda (4) para renegociar dívidas", "url": "https://www.folhape.com.br/economia/desenrola-20-e-lancado-nesta-segunda-4-para-renegociar-dividas-e/484811/" },
+  { "veiculo": "O Povo", "titulo": "Com R$ 22 bi renegociados, Desenrola 2.0 é prorrogado até agosto", "url": "https://www.opovo.com.br/noticias/economia/2026/07/28/amp/com-rs-22-bi-renegociados-desenrola-2-0-e-prorrogado-ate-agosto.html" },
+  { "veiculo": "O Povo", "titulo": "Endividamento sobe a recorde de 81,6% das famílias, diz CNC", "url": "https://www.opovo.com.br/noticias/economia/2026/06/10/endividamento-sobe-a-recorde-de-816-das-familias-diz-cnc-inadimplencia-avanca-a-299.html" }
+ ],
+ "cenas": [
+  { "ato": "inicio", "capitulo": "Seu *nome*.", "quadro": "novo", "fala": "Imagine o seguinte. Você parcelou uma compra no cartão, perdeu o emprego e a fatura virou uma bola de neve. Hoje, o seu nome está sujo.",
+    "elementos": [
+     { "id": "b1", "boneco": "mao_na_cabeca", "onde": "centro", "em": "Imagine o seguinte", "tam": "g" },
+     { "id": "cartao1", "icone": "cartao", "onde": "dir", "em": "parcelou", "tam": "p" },
+     { "id": "divida", "icone": "dinheiro", "onde": "dir_baixo", "em": "bola de neve", "tam": "m" },
+     { "id": "cpf1", "icone": "etiqueta", "texto_icone": "CPF NEGATIVADO", "onde": "alto", "em": "nome está sujo", "dy": -40 }
+    ],
+    "setas": [ { "de": "cartao1", "para": "divida", "em": "bola de neve", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Seu *nome*.", "quadro": "novo", "fala": "Você não está sozinho. Segundo a CNC, a Confederação Nacional do Comércio, 81,6% das famílias brasileiras tinham alguma dívida em maio de 2026. É recorde.",
+    "elementos": [
+     { "id": "cnc", "icone": "predio", "onde": "esq_alto", "em": "Confederação Nacional do Comércio", "tam": "p", "rotulo": "CNC" },
+     { "id": "n81", "numero": "81,6%", "onde": "centro", "em": "81,6%", "rotulo": "famílias endividadas" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "n81", "tipo": "circulo", "em": "recorde", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Seu *nome*.", "quadro": "mesmo", "fala": "E 29,9% estavam com contas atrasadas. Entre quem ganha até 3 salários mínimos, a inadimplência chegou a 38,6%.",
+    "elementos": [
+     { "id": "n29", "numero": "29,9%", "onde": "dir", "em": "29,9%", "tam": "p", "rotulo": "contas atrasadas" },
+     { "id": "n386", "numero": "38,6%", "onde": "baixo", "em": "38,6%", "tam": "p", "rotulo": "até 3 salários" },
+     { "id": "semgrana", "boneco": "parado", "onde": "esq_baixo", "em": "Entre quem ganha", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Seu *nome*.", "quadro": "novo", "fala": "Agora o governo e o Congresso discutem uma terceira rodada de um programa para limpar esse nome sujo. Para entender, vamos voltar no tempo.",
+    "elementos": [
+     { "id": "c30", "icone": "caixa", "texto_icone": "3.0", "onde": "centro", "em": "terceira rodada", "tam": "g" },
+     { "id": "congr1", "icone": "congresso", "onde": "alto", "em": "Congresso", "tam": "p" },
+     { "id": "rel1", "icone": "relogio", "onde": "esq", "em": "voltar no tempo" }
+    ],
+    "setas": [ { "de": "c30", "para": "rel1", "em": "voltar no tempo", "rotulo": "voltar", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "Em junho de 2023, o governo publicou a Medida Provisória 1.176, criando o Desenrola Brasil. Ela virou a Lei 14.690, de 3 de outubro de 2023.",
+    "elementos": [
+     { "id": "planalto", "foto": "Palácio do Planalto Brasília", "onde": "alto", "em": "Em junho de 2023", "tam": "m", "legenda": "Planalto" },
+     { "id": "mp1176", "icone": "documento", "onde": "esq_baixo", "em": "Medida Provisória", "rotulo": "MP 1.176" },
+     { "id": "lei14690", "icone": "lei", "onde": "dir_baixo", "em": "virou a Lei", "rotulo": "Lei 14.690" },
+     { "id": "out3", "icone": "folhinha", "texto_icone": "OUT|3", "onde": "dir_alto", "em": "3 de outubro", "tam": "p" }
+    ],
+    "setas": [ { "de": "mp1176", "para": "lei14690", "em": "virou a Lei", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "A primeira etapa foi simples: dívidas de até R$ 100 saíram sozinhas dos cadastros de inadimplentes. Foram cerca de 10 milhões de registros, somando R$ 1 bilhão.",
+    "elementos": [
+     { "id": "et100", "icone": "etiqueta", "texto_icone": "R$ 100", "onde": "esq_alto", "em": "R$ 100", "tam": "p" },
+     { "id": "n10mi", "numero": "10 milhões", "onde": "alto", "em": "10 milhões", "tam": "p", "rotulo": "registros apagados" },
+     { "id": "pilha1", "icone": "pilha_dinheiro", "onde": "dir_baixo", "em": "R$ 1 bilhão", "rotulo": "R$ 1 bi" },
+     { "id": "divid2", "icone": "documento", "onde": "esq_baixo", "em": "registros", "rotulo": "dívida" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "divid2", "tipo": "x", "em": "R$ 1 bilhão", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "mesmo", "fala": "A Faixa 2 começou em julho de 2023: quem ganhava até R$ 20 mil renegociava dívidas bancárias direto com os bancos, pelos aplicativos.",
+    "elementos": [
+     { "id": "jul23", "icone": "folhinha", "texto_icone": "JUL|23", "onde": "dir_alto", "em": "julho de 2023", "tam": "p" },
+     { "id": "banco1", "icone": "banco", "onde": "dir", "em": "bancos", "tam": "p" },
+     { "id": "pess1", "boneco": "segurando", "item": "celular", "onde": "centro", "em": "aplicativos", "tam": "p" }
+    ],
+    "setas": [ { "de": "pess1", "para": "banco1", "em": "aplicativos", "rotulo": "negocia", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "A Faixa 1 veio em outubro de 2023, para quem ganhava até dois salários mínimos ou estava no CadÚnico, com dívidas de até R$ 20 mil.",
+    "elementos": [
+     { "id": "out23", "icone": "folhinha", "texto_icone": "OUT|23", "onde": "alto", "em": "outubro de 2023", "tam": "p" },
+     { "id": "pess2", "boneco": "segurando", "item": "moeda", "onde": "esq", "em": "dois salários mínimos", "tam": "p" },
+     { "id": "cadun", "icone": "grupo", "onde": "centro", "em": "CadÚnico", "tam": "p", "rotulo": "CadÚnico" },
+     { "id": "r20mil", "icone": "caixa", "texto_icone": "R$ 20 MIL", "onde": "dir", "em": "R$ 20 mil", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "Nessa faixa, o desconto médio foi de cerca de 90% à vista e 85% parcelado. E 83,5% das negociações foram feitas pelo celular.",
+    "elementos": [
+     { "id": "d90", "icone": "etiqueta", "texto_icone": "-90%", "onde": "esq", "em": "90%", "rotulo": "à vista" },
+     { "id": "d85", "icone": "etiqueta", "texto_icone": "-85%", "onde": "centro", "em": "85%", "rotulo": "parcelado" },
+     { "id": "pess3", "boneco": "segurando", "item": "celular", "onde": "dir", "em": "celular", "tam": "m" },
+     { "id": "n835", "numero": "83,5%", "onde": "dir_alto", "em": "83,5%", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "Para dar segurança aos bancos, havia um fundo garantidor, o FGO. O governo gastou R$ 1,7 bilhão dos R$ 8 bilhões reservados.",
+    "elementos": [
+     { "id": "fgo", "icone": "caixa_forte", "onde": "alto", "em": "fundo garantidor", "rotulo": "FGO" },
+     { "id": "graf1", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Reservado", "valor": 8, "texto": "R$ 8 bi" }, { "rotulo": "Gasto", "valor": 1.7, "texto": "R$ 1,7 bi" } ], "destaque": 1 }, "onde": "baixo", "em": "R$ 1,7 bilhão", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "O resultado, divulgado pela Fazenda em maio de 2024: R$ 53 bilhões renegociados, para cerca de 15 milhões de pessoas.",
+    "elementos": [
+     { "id": "fazenda", "foto": "Ministério da Fazenda Brasília", "onde": "esq_alto", "em": "Fazenda", "tam": "p", "legenda": "Fazenda" },
+     { "id": "n53", "numero": "R$ 53 bi", "onde": "centro", "em": "R$ 53 bilhões", "dy": 40 },
+     { "id": "grupo2", "icone": "grupo", "onde": "dir", "em": "15 milhões de pessoas", "tam": "p" },
+     { "id": "n15m", "numero": "15 milhões", "onde": "dir_baixo", "em": "15 milhões de pessoas", "tam": "p", "dy": 40 }
+    ], "setas": [], "marcas": [ { "alvo": "n53", "tipo": "circulo", "em": "15 milhões de pessoas", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Segunda *rodada*.", "quadro": "novo", "fala": "Mas a bola de neve voltou. Em 4 de maio de 2026, o governo lançou o Desenrola 2.0.",
+    "elementos": [
+     { "id": "b2", "boneco": "preocupado", "onde": "baixo", "em": "bola de neve", "tam": "m" },
+     { "id": "alerta1", "icone": "alerta", "onde": "centro", "em": "bola de neve", "tam": "p" },
+     { "id": "mai4", "icone": "folhinha", "texto_icone": "MAI|4", "onde": "esq_alto", "em": "4 de maio de 2026", "tam": "p" },
+     { "id": "c20", "icone": "caixa", "texto_icone": "2.0", "onde": "dir_alto", "em": "Desenrola 2.0", "tam": "p" }
+    ],
+    "setas": [ { "de": "mai4", "para": "c20", "em": "Desenrola 2.0", "cor": "vermelho", "curva": 0 } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Segunda *rodada*.", "quadro": "novo", "fala": "Podiam entrar pessoas com renda de até cinco salários mínimos, R$ 8.105, com dívidas como cartão, cheque especial e Fies, o financiamento estudantil.",
+    "elementos": [
+     { "id": "r8105", "icone": "etiqueta", "texto_icone": "R$ 8.105", "onde": "alto", "em": "cinco salários mínimos" },
+     { "id": "cartao2", "icone": "cartao", "onde": "esq", "em": "cartão", "rotulo": "Cartão" },
+     { "id": "cheque", "icone": "nota", "onde": "centro", "em": "cheque especial", "rotulo": "Cheque especial" },
+     { "id": "fies", "icone": "escola", "onde": "dir", "em": "Fies", "rotulo": "Fies" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Segunda *rodada*.", "quadro": "novo", "fala": "Os juros eram de até 1,99% ao mês, e quem aderia ficava um ano sem poder apostar em bets. Também dava para usar até 20% do FGTS.",
+    "elementos": [
+     { "id": "juros199", "icone": "etiqueta", "texto_icone": "1,99% ao mês", "onde": "alto", "em": "1,99% ao mês" },
+     { "id": "cel2", "icone": "celular", "onde": "centro", "em": "bets", "tam": "p" },
+     { "id": "umano", "icone": "etiqueta", "texto_icone": "1 ANO", "onde": "baixo", "em": "um ano", "tam": "p" },
+     { "id": "pess4", "boneco": "segurando", "item": "moeda", "onde": "dir", "em": "FGTS", "tam": "p" },
+     { "id": "c20pct", "icone": "caixa", "texto_icone": "20%", "onde": "dir_alto", "em": "20%", "tam": "p" }
+    ], "setas": [], "marcas": [ { "alvo": "cel2", "tipo": "x", "em": "bets", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Segunda *rodada*.", "quadro": "novo", "fala": "Até 23 de julho, R$ 22 bilhões em dívidas foram renegociados e, com os descontos, esse valor caiu para cerca de R$ 4 bilhões.",
+    "elementos": [
+     { "id": "n22", "numero": "R$ 22 bi", "onde": "esq", "em": "R$ 22 bilhões", "tam": "p" },
+     { "id": "n4", "numero": "R$ 4 bi", "onde": "dir", "em": "R$ 4 bilhões", "tam": "p" },
+     { "id": "queda", "icone": "queda", "onde": "baixo", "em": "caiu", "tam": "p" }
+    ],
+    "setas": [ { "de": "n22", "para": "n4", "em": "caiu", "rotulo": "desconto", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O *problema*.", "quadro": "novo", "fala": "O nó é o cartão de crédito, a dívida mais citada: 84,6% das famílias endividadas. E o rotativo, quando você não paga a fatura inteira, cobra 428,3% ao ano.",
+    "elementos": [
+     { "id": "cartao3", "icone": "cartao", "onde": "centro", "em": "cartão de crédito", "tam": "g" },
+     { "id": "n846", "numero": "84,6%", "onde": "esq", "em": "84,6%" },
+     { "id": "rotativo", "icone": "etiqueta", "texto_icone": "428,3% ao ano", "onde": "dir", "em": "428,3% ao ano" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "rotativo", "tipo": "circulo", "em": "428,3% ao ano", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "O *problema*.", "quadro": "mesmo", "fala": "Com juros assim, uma dívida pequena cresce rápido. Por isso o governo quis atacar as dívidas antigas, de cerca de 2 a 4 anos e meio de atraso.",
+    "elementos": [
+     { "id": "graf2", "icone": "grafico", "onde": "baixo", "em": "cresce rápido", "tam": "p" },
+     { "id": "altaseta", "icone": "seta_alta", "onde": "dir_baixo", "em": "cresce rápido", "tam": "p" },
+     { "id": "cal1", "icone": "calendario", "onde": "esq_alto", "em": "dívidas antigas", "tam": "p" },
+     { "id": "anos", "icone": "caixa", "texto_icone": "2 a 4,5 anos", "onde": "alto", "em": "2 a 4 anos e meio", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Desenrola *3.0*.", "quadro": "novo", "fala": "Em 25 de setembro de 2026, o governo publicou a Medida Provisória 1.393, o Desenrola 3.0. Medida provisória vale desde o primeiro dia, mas o Congresso precisa aprovar.",
+    "elementos": [
+     { "id": "congresso", "foto": "Congresso Nacional Brasília", "onde": "alto", "em": "Congresso precisa aprovar", "tam": "m", "legenda": "Congresso", "dy": 20 },
+     { "id": "set25", "icone": "folhinha", "texto_icone": "SET|25", "onde": "esq", "em": "25 de setembro de 2026", "tam": "p" },
+     { "id": "mp1393", "icone": "documento", "onde": "dir", "em": "Medida Provisória", "rotulo": "MP 1.393" }
+    ],
+    "setas": [ { "de": "mp1393", "para": "congresso", "em": "Congresso precisa aprovar", "rotulo": "aprova?", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Desenrola *3.0*.", "quadro": "novo", "fala": "A ideia nova: em vez de o banco negociar com você, a União compra a dívida do banco, por leilão, e repassa o desconto.",
+    "elementos": [
+     { "id": "banco2", "icone": "banco", "onde": "esq", "em": "o banco negociar", "rotulo": "Banco" },
+     { "id": "gov1", "icone": "governo", "onde": "centro", "em": "a União compra", "rotulo": "União" },
+     { "id": "pess5", "boneco": "segurando", "item": "documento", "onde": "dir", "em": "negociar com você", "rotulo": "Você" },
+     { "id": "martelo1", "icone": "martelo", "onde": "alto", "em": "leilão", "tam": "p" }
+    ],
+    "setas": [ { "de": "gov1", "para": "banco2", "em": "compra a dívida", "rotulo": "compra", "fluxo": "documento", "cor": "vermelho" }, { "de": "gov1", "para": "pess5", "em": "repassa o desconto", "rotulo": "desconto", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Desenrola *3.0*.", "quadro": "novo", "fala": "No leilão, ganha o banco que oferece o maior desconto. O mínimo é 90% sobre o valor de face da carteira de dívidas.",
+    "elementos": [
+     { "id": "min90", "icone": "etiqueta", "texto_icone": "MÍNIMO -90%", "onde": "centro", "em": "90%", "tam": "g" },
+     { "id": "bancoa", "icone": "banco", "onde": "esq_baixo", "em": "maior desconto", "tam": "p" },
+     { "id": "bancob", "icone": "banco", "onde": "baixo", "em": "maior desconto", "tam": "p" },
+     { "id": "bancoc", "icone": "banco", "onde": "dir_baixo", "em": "maior desconto", "tam": "m" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "bancoc", "tipo": "circulo", "em": "maior desconto", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Desenrola *3.0*.", "quadro": "novo", "fala": "O governo estimava comprar R$ 150 bilhões em dívidas pagando cerca de R$ 15 bilhões. Esse é o teto de custo para a União.",
+    "elementos": [
+     { "id": "pilha2", "icone": "pilha_dinheiro", "onde": "esq_alto", "em": "R$ 150 bilhões", "tam": "p" },
+     { "id": "n150", "numero": "R$ 150 bi", "onde": "esq", "em": "R$ 150 bilhões", "tam": "p", "dx": 40, "dy": 80 },
+     { "id": "n15b", "numero": "R$ 15 bi", "onde": "dir", "em": "R$ 15 bilhões", "tam": "p", "dy": 80 },
+     { "id": "gov2", "icone": "governo", "onde": "dir_baixo", "em": "teto de custo", "tam": "p", "dy": 40 }
+    ],
+    "setas": [ { "de": "n150", "para": "n15b", "em": "pagando", "rotulo": "paga", "cor": "vermelho" } ], "marcas": [ { "alvo": "n15b", "tipo": "sublinha", "em": "teto de custo", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Desenrola *3.0*.", "quadro": "novo", "fala": "Entram dívidas de cartão parcelado e rotativo e empréstimo pessoal sem consignado, de pessoas físicas.",
+    "elementos": [
+     { "id": "cartao4", "icone": "cartao", "onde": "esq", "em": "cartão parcelado", "rotulo": "Parcelado" },
+     { "id": "cartao5", "icone": "cartao", "onde": "centro", "em": "rotativo", "rotulo": "Rotativo" },
+     { "id": "empr", "icone": "dinheiro", "onde": "dir", "em": "empréstimo pessoal", "rotulo": "Empréstimo" },
+     { "id": "consig", "icone": "cracha", "onde": "baixo", "em": "sem consignado", "tam": "p", "rotulo": "Consignado" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "consig", "tipo": "x", "em": "sem consignado", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Desenrola *3.0*.", "quadro": "novo", "fala": "Cada dívida pode ter no máximo R$ 10 mil de valor original e estar em atraso há mais de 720 e menos de 1.645 dias, contados de 25 de setembro de 2026.",
+    "elementos": [
+     { "id": "r10mil", "icone": "caixa", "texto_icone": "R$ 10 MIL", "onde": "esq_alto", "em": "R$ 10 mil", "tam": "p" },
+     { "id": "cal2", "icone": "calendario", "onde": "centro", "em": "em atraso", "tam": "p" },
+     { "id": "c720", "icone": "caixa", "texto_icone": "720", "onde": "esq_baixo", "em": "720", "tam": "p" },
+     { "id": "c1645", "icone": "caixa", "texto_icone": "1.645", "onde": "dir_baixo", "em": "1.645 dias", "tam": "p" },
+     { "id": "set25b", "icone": "folhinha", "texto_icone": "SET|25", "onde": "dir_alto", "em": "25 de setembro de 2026", "tam": "p" }
+    ],
+    "setas": [ { "de": "c720", "para": "c1645", "em": "1.645 dias", "cor": "vermelho", "curva": 0 } ], "marcas": [ { "alvo": "set25b", "tipo": "circulo", "em": "25 de setembro de 2026", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*.", "quadro": "novo", "fala": "Até aqui, a história. Agora, o que aconteceu nesta semana.",
+    "elementos": [
+     { "id": "c2023", "icone": "caixa", "texto_icone": "2023", "onde": "esq", "em": "Até aqui", "tam": "p" },
+     { "id": "c20b", "icone": "caixa", "texto_icone": "2.0", "onde": "centro", "em": "a história", "tam": "p" },
+     { "id": "c30b", "icone": "caixa", "texto_icone": "3.0", "onde": "dir", "em": "a história", "tam": "p" },
+     { "id": "dez15", "icone": "folhinha", "texto_icone": "DEZ|15", "onde": "dir_baixo", "em": "nesta semana", "tam": "p" },
+     { "id": "alerta2", "icone": "alerta", "onde": "dir_alto", "em": "nesta semana", "tam": "p" }
+    ],
+    "setas": [ { "de": "c2023", "para": "c20b", "em": "Até aqui", "cor": "vermelho", "curva": 0 }, { "de": "c20b", "para": "c30b", "em": "a história", "cor": "vermelho", "curva": 0 }, { "de": "c30b", "para": "dez15", "em": "nesta semana", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O *impasse*.", "quadro": "novo", "fala": "Antes, a MP travou. Em 2 de dezembro, a comissão mista suspendeu a votação por causa de itens que não tinham relação direta com dívidas.",
+    "elementos": [
+     { "id": "plen1", "foto": "Plenário Ulysses Guimarães Câmara dos Deputados", "onde": "alto", "em": "comissão mista", "tam": "m", "legenda": "Câmara" },
+     { "id": "dez2", "icone": "folhinha", "texto_icone": "DEZ|2", "onde": "esq", "em": "2 de dezembro", "tam": "p" },
+     { "id": "susp", "icone": "carimbo", "texto_icone": "SUSPENSO", "onde": "centro", "em": "suspendeu", "tam": "p", "dy": 90 },
+     { "id": "lupa1", "icone": "lupa", "onde": "dir", "em": "itens", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O *impasse*.", "quadro": "novo", "fala": "A deputada Bia Kicis, do PL, disse que o tema de combustíveis não tem relação com o objetivo da MP e pode gerar questionamentos sobre a constitucionalidade.",
+    "elementos": [
+     { "id": "kicis", "rosto": "Bia Kicis", "rotulo": "Bia Kicis", "onde": "dir", "em": "Bia Kicis" },
+     { "id": "barril1", "icone": "barril", "onde": "esq", "em": "combustíveis", "tam": "p" },
+     { "id": "trib1", "icone": "tribunal", "onde": "baixo", "em": "constitucionalidade", "tam": "p" }
+    ],
+    "setas": [ { "de": "kicis", "para": "trib1", "em": "questionamentos", "rotulo": "questiona", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O *impasse*.", "quadro": "novo", "fala": "O dispositivo prevê multas de R$ 20 mil a R$ 500 milhões por práticas abusivas no mercado de combustíveis.",
+    "elementos": [
+     { "id": "martelo2", "icone": "martelo", "onde": "alto", "em": "multas", "tam": "p" },
+     { "id": "m20", "icone": "etiqueta", "texto_icone": "R$ 20 mil", "onde": "esq", "em": "R$ 20 mil", "tam": "p" },
+     { "id": "m500", "icone": "etiqueta", "texto_icone": "R$ 500 mi", "onde": "dir", "em": "R$ 500 milhões", "tam": "m" },
+     { "id": "barril2", "icone": "barril", "onde": "baixo", "em": "combustíveis", "tam": "p" }
+    ],
+    "setas": [ { "de": "m20", "para": "m500", "em": "R$ 500 milhões", "rotulo": "multa", "cor": "vermelho", "curva": 0 } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O *impasse*.", "quadro": "novo", "fala": "O relator, senador Cid Gomes, do PSB do Ceará, disse que podia ajustar a redação, mas queria manter a previsão.",
+    "elementos": [
+     { "id": "cid", "rosto": "Cid Gomes", "rotulo": "Cid Gomes", "onde": "centro", "em": "Cid Gomes", "tam": "g" },
+     { "id": "doc3", "icone": "documento", "onde": "dir", "em": "ajustar a redação", "rotulo": "Redação" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "doc3", "tipo": "sublinha", "em": "ajustar a redação", "cor": "vermelho" }, { "alvo": "doc3", "tipo": "circulo", "em": "manter", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O *impasse*.", "quadro": "novo", "fala": "O texto dele também trouxe R$ 750 milhões para o Fundo Garantidor da Habitação Popular e a prorrogação do Auxílio Gás do Povo até 19 de novembro de 2031.",
+    "elementos": [
+     { "id": "c750", "icone": "caixa", "texto_icone": "R$ 750 MI", "onde": "esq_alto", "em": "R$ 750 milhões", "tam": "p" },
+     { "id": "casa1", "icone": "casa", "onde": "esq", "em": "Habitação Popular", "tam": "p" },
+     { "id": "fogo1", "icone": "fogo", "onde": "dir", "em": "Auxílio Gás", "tam": "p" },
+     { "id": "nov19", "icone": "folhinha", "texto_icone": "NOV|19", "onde": "dir_alto", "em": "19 de novembro", "tam": "p" },
+     { "id": "c2031", "icone": "caixa", "texto_icone": "2031", "onde": "dir_baixo", "em": "2031", "tam": "p" }
+    ],
+    "setas": [ { "de": "nov19", "para": "fogo1", "em": "19 de novembro", "cor": "vermelho", "curva": 0 }, { "de": "c2031", "para": "fogo1", "em": "2031", "cor": "vermelho", "curva": 0 } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O *impasse*.", "quadro": "novo", "fala": "E aposentados e pensionistas do INSS terão o direito de escolher o banco em que recebem, sem tarifa, nas instituições credenciadas pelo INSS.",
+    "elementos": [
+     { "id": "apos", "boneco": "parado", "onde": "esq", "em": "aposentados", "rotulo": "Aposentado", "tam": "p" },
+     { "id": "bancod", "icone": "banco", "onde": "dir_alto", "em": "escolher o banco", "tam": "p" },
+     { "id": "bancoe", "icone": "banco", "onde": "dir_baixo", "em": "escolher o banco", "tam": "p" },
+     { "id": "r0", "icone": "carimbo", "texto_icone": "R$ 0", "onde": "dir", "em": "sem tarifa", "tam": "p" },
+     { "id": "cracha1", "icone": "cracha", "onde": "centro", "em": "credenciadas", "tam": "p", "rotulo": "INSS" }
+    ],
+    "setas": [ { "de": "apos", "para": "bancod", "em": "escolher o banco", "cor": "vermelho" }, { "de": "apos", "para": "bancoe", "em": "escolher o banco", "cor": "vermelho", "curva": -1 } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *votação*.", "quadro": "novo", "fala": "Na terça, 15 de dezembro, a comissão mista aprovou o relatório de Cid Gomes, informou o Valor. E o plenário da Câmara aprovou o texto, segundo a Agência Câmara.",
+    "elementos": [
+     { "id": "dez15b", "icone": "folhinha", "texto_icone": "DEZ|15", "onde": "esq_alto", "em": "15 de dezembro", "tam": "p" },
+     { "id": "congr2", "icone": "congresso", "onde": "esq", "em": "comissão mista", "tam": "p" },
+     { "id": "aprov1", "icone": "carimbo", "texto_icone": "APROVADO", "onde": "esq_baixo", "em": "aprovou o relatório", "tam": "p" },
+     { "id": "plen2", "foto": "Chamber of Deputies Brazil plenary", "onde": "centro", "em": "plenário da Câmara", "tam": "m", "legenda": "Plenário" },
+     { "id": "aprov2", "icone": "carimbo", "texto_icone": "APROVADO", "onde": "baixo", "em": "aprovou o texto", "tam": "p", "dy": 90 }
+    ],
+    "setas": [ { "de": "congr2", "para": "plen2", "em": "relatório", "rotulo": "relatório", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *votação*.", "quadro": "mesmo", "fala": "O texto segue para o Senado, e o Congresso espera concluir a votação até sexta-feira, 18 de dezembro.",
+    "elementos": [
+     { "id": "senado1", "foto": "Cúpula do Senado Federal Brasília", "onde": "dir", "em": "Senado", "tam": "m", "legenda": "Senado" },
+     { "id": "dez18", "icone": "folhinha", "texto_icone": "DEZ|18", "onde": "dir_baixo", "em": "sexta-feira, 18 de dezembro", "tam": "p", "dy": 90 }
+    ],
+    "setas": [ { "de": "plen2", "para": "senado1", "em": "segue", "rotulo": "segue", "cor": "vermelho" } ], "marcas": [ { "alvo": "dez18", "tipo": "circulo", "em": "sexta-feira, 18 de dezembro", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *votação*.", "quadro": "novo", "fala": "A novidade que mais chama atenção: o relator incluiu os MEIs, os microempreendedores individuais, ao lado das pessoas físicas.",
+    "elementos": [
+     { "id": "pf", "boneco": "parado", "onde": "esq", "em": "pessoas físicas", "rotulo": "Pessoa física", "tam": "p" },
+     { "id": "mei", "boneco": "carregando", "item": "pacote", "onde": "dir", "em": "microempreendedores", "rotulo": "MEI", "tam": "p" },
+     { "id": "loja1", "icone": "loja", "onde": "dir_baixo", "em": "microempreendedores", "tam": "p", "dy": 30 },
+     { "id": "caixamei", "icone": "caixa", "texto_icone": "MEI", "onde": "centro", "em": "MEIs", "tam": "p" },
+     { "id": "cid2", "rosto": "Cid Gomes", "rotulo": "Cid Gomes", "onde": "alto", "em": "o relator", "tam": "p" }
+    ],
+    "setas": [ { "de": "cid2", "para": "caixamei", "em": "incluiu", "rotulo": "inclui", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *votação*.", "quadro": "novo", "fala": "Nas palavras dele: \"A inclusão dos microempreendedores individuais ao lado das pessoas físicas vai ampliar o alcance social e econômico do Desenrola Brasil 3.0.\"",
+    "elementos": [
+     { "id": "cit1", "citacao": { "texto": "A inclusão dos microempreendedores individuais ao lado das pessoas físicas vai ampliar o alcance social e econômico do Desenrola Brasil 3.0.", "autor": "Cid Gomes, relator" }, "onde": "centro", "em": "Nas palavras dele", "tam": "g" },
+     { "id": "micro1", "icone": "microfone", "onde": "esq_alto", "em": "Nas palavras dele", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "cit1", "tipo": "sublinha", "em": "alcance social e econômico", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *votação*.", "quadro": "novo", "fala": "Também podem entrar dívidas que não são de banco, como as com o comércio e com prestadores de serviços.",
+    "elementos": [
+     { "id": "loja2", "icone": "loja", "onde": "esq", "em": "comércio", "rotulo": "Comércio" },
+     { "id": "trab1", "icone": "trabalhador", "onde": "dir", "em": "prestadores de serviços", "rotulo": "Serviços" },
+     { "id": "pens1", "boneco": "pensando", "onde": "centro", "em": "dívidas", "tam": "m" }
+    ],
+    "setas": [ { "de": "pens1", "para": "loja2", "em": "comércio", "rotulo": "devo", "cor": "vermelho" }, { "de": "pens1", "para": "trab1", "em": "prestadores de serviços", "rotulo": "devo", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *votação*.", "quadro": "mesmo", "fala": "E a previsão mudou: com a portaria da Fazenda, as dívidas nominais recalculadas caíram de R$ 150 bilhões para R$ 90 bilhões.",
+    "elementos": [
+     { "id": "n150b", "numero": "R$ 150 bi", "onde": "esq_alto", "em": "R$ 150 bilhões", "tam": "p", "dx": 40 },
+     { "id": "n90", "numero": "R$ 90 bi", "onde": "dir_alto", "em": "R$ 90 bilhões", "tam": "p" },
+     { "id": "gov3", "icone": "governo", "onde": "baixo", "em": "Fazenda", "tam": "p" }
+    ],
+    "setas": [ { "de": "n150b", "para": "n90", "em": "portaria", "rotulo": "portaria", "cor": "vermelho", "curva": 0 } ], "marcas": [ { "alvo": "n150b", "tipo": "x", "em": "R$ 150 bilhões", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo", "fala": "Para a deputada Erika Kokay, do PT do Distrito Federal, a medida ajuda quem está inadimplente a voltar ao mercado de crédito.",
+    "elementos": [
+     { "id": "kokay", "rosto": "Erika Kokay", "rotulo": "Erika Kokay", "onde": "esq", "em": "Erika Kokay" },
+     { "id": "pess6", "boneco": "comemorando", "onde": "dir", "em": "inadimplente", "tam": "m" },
+     { "id": "banco3", "icone": "banco", "onde": "dir_alto", "em": "mercado de crédito", "tam": "p", "dy": -30 }
+    ],
+    "setas": [ { "de": "pess6", "para": "banco3", "em": "voltar", "rotulo": "volta", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo", "fala": "Já Kim Kataguiri, do Missão de São Paulo, chamou o programa de \"terceira edição do fracasso\" e disse que o problema está no juro.",
+    "elementos": [
+     { "id": "kim", "rosto": "Kim Kataguiri", "rotulo": "Kim Kataguiri", "onde": "dir", "em": "Kim Kataguiri" },
+     { "id": "c30c", "icone": "caixa", "texto_icone": "3.0", "onde": "centro", "em": "terceira edição", "tam": "p" },
+     { "id": "fracasso", "icone": "carimbo", "texto_icone": "FRACASSO?", "onde": "alto", "em": "fracasso", "tam": "p" },
+     { "id": "juro1", "icone": "grafico", "onde": "baixo", "em": "juro", "tam": "p", "rotulo": "JURO" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "juro1", "tipo": "circulo", "em": "juro", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo", "fala": "O 2.0 teve 3,6 milhões de operações até julho. Já o FGTS foi pouco usado: cerca de 110 mil operações, com R$ 62,2 milhões.",
+    "elementos": [
+     { "id": "n36", "numero": "3,6 mi", "onde": "esq", "em": "3,6 milhões", "rotulo": "operações", "dx": 40 },
+     { "id": "cofre", "icone": "cofrinho", "onde": "centro", "em": "FGTS", "tam": "p" },
+     { "id": "n110", "numero": "110 mil", "onde": "dir", "em": "110 mil", "rotulo": "operações FGTS", "dx": -40 }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Como *funciona*.", "quadro": "novo", "fala": "Atenção: o desconto de 90% é o que a União exige na compra da carteira. Isso não garante 90% de abatimento na dívida de cada pessoa.",
+    "elementos": [
+     { "id": "pilha3", "icone": "pilha_dinheiro", "onde": "esq", "em": "compra da carteira" },
+     { "id": "e90", "icone": "etiqueta", "texto_icone": "-90%", "onde": "esq_alto", "em": "desconto de 90%", "tam": "p" },
+     { "id": "pess7", "boneco": "segurando", "item": "documento", "onde": "dir", "em": "cada pessoa", "tam": "m", "balao": { "texto": "e o meu?", "em": "cada pessoa", "tipo": "pensa" } }
+    ],
+    "setas": [ { "de": "pilha3", "para": "pess7", "em": "não garante", "rotulo": "?", "cor": "vermelho" } ], "marcas": [ { "alvo": "e90", "tipo": "circulo", "em": "não garante", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Como *funciona*.", "quadro": "mesmo", "fala": "O devedor pode ter até o desconto que a União conseguiu. O saldo é pago à vista ou parcelado, com juros que o Conselho Monetário Nacional vai definir.",
+    "elementos": [
+     { "id": "moeda1", "icone": "moeda", "onde": "baixo", "em": "saldo", "tam": "p" },
+     { "id": "avista", "icone": "caixa", "texto_icone": "À VISTA", "onde": "esq_baixo", "em": "à vista", "tam": "p" },
+     { "id": "parc", "icone": "etiqueta", "texto_icone": "PARCELAS", "onde": "dir_baixo", "em": "parcelado", "tam": "p" },
+     { "id": "cmn", "icone": "banco", "onde": "alto", "em": "Conselho Monetário Nacional", "tam": "p", "rotulo": "CMN" }
+    ],
+    "setas": [ { "de": "moeda1", "para": "avista", "em": "à vista", "cor": "vermelho" }, { "de": "moeda1", "para": "parc", "em": "parcelado", "cor": "vermelho", "curva": -1 }, { "de": "cmn", "para": "parc", "em": "vai definir", "rotulo": "define", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Como *funciona*.", "quadro": "novo", "fala": "Quem negocia com você são bancos federais: o Banco do Brasil e a Caixa podem operar o processo e administrar as carteiras.",
+    "elementos": [
+     { "id": "fcx", "foto": "Agência Caixa Econômica Federal Brasil", "onde": "esq", "em": "a Caixa", "tam": "m", "legenda": "Caixa" },
+     { "id": "fbb", "foto": "Agência do Banco do Brasil", "onde": "dir", "em": "Banco do Brasil", "tam": "m", "legenda": "Banco do Brasil" },
+     { "id": "pess8", "boneco": "acenando", "onde": "baixo", "em": "negocia com você", "tam": "m" }
+    ],
+    "setas": [ { "de": "fcx", "para": "pess8", "em": "negocia", "rotulo": "negocia", "cor": "vermelho" }, { "de": "fbb", "para": "pess8", "em": "Banco do Brasil", "rotulo": "negocia", "cor": "vermelho", "curva": -1 } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Como *funciona*.", "quadro": "novo", "fala": "E o banco que vende precisa oferecer todas as dívidas elegíveis da mesma pessoa. Não pode escolher só as melhores.",
+    "elementos": [
+     { "id": "bancof", "icone": "banco", "onde": "alto", "em": "o banco que vende", "tam": "p" },
+     { "id": "dc1", "icone": "documento", "onde": "centro", "em": "todas as dívidas", "tam": "p", "dx": -150 },
+     { "id": "dc2", "icone": "documento", "onde": "centro", "em": "todas as dívidas", "tam": "p" },
+     { "id": "dc3", "icone": "documento", "onde": "centro", "em": "todas as dívidas", "tam": "p", "dx": 150 }
+    ],
+    "setas": [], "marcas": [ { "alvo": "dc2", "tipo": "circulo", "em": "todas as dívidas", "cor": "vermelho" }, { "alvo": "dc3", "tipo": "x", "em": "só as melhores", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Como *funciona*.", "quadro": "geral", "fala": "Resumindo o capítulo: o governo compra, os bancos federais negociam, o relator incluiu os MEIs e o Senado ainda decide.",
+    "elementos": [
+     { "id": "duvida", "texto": "*?*", "onde": "dir_alto", "em": "Senado ainda decide" }
+    ],
+    "setas": [ { "de": "pilha3", "para": "fcx", "em": "o governo compra", "rotulo": "compra", "cor": "vermelho" }, { "de": "fcx", "para": "pess7", "em": "negociam", "rotulo": "negociam", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo", "fala": "O que falta? O Senado votar e o presidente sancionar. A MP precisa ser votada até 4 de março de 2027 para não perder a validade.",
+    "elementos": [
+     { "id": "senado2", "foto": "Plenário do Senado Federal", "onde": "esq", "em": "Senado", "tam": "m", "legenda": "Senado" },
+     { "id": "gov4", "icone": "governo", "onde": "dir", "em": "sancionar", "rotulo": "Presidente" },
+     { "id": "sancao", "icone": "carimbo", "texto_icone": "SANÇÃO", "onde": "dir_alto", "em": "sancionar", "tam": "p" },
+     { "id": "mar4", "icone": "folhinha", "texto_icone": "MAR|4", "onde": "baixo", "em": "4 de março de 2027", "tam": "p" }
+    ],
+    "setas": [ { "de": "senado2", "para": "gov4", "em": "sancionar", "rotulo": "vota", "cor": "vermelho" }, { "de": "gov4", "para": "mar4", "em": "4 de março de 2027", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "mesmo", "fala": "Os parlamentares querem votar antes do recesso, previsto para 23 de dezembro.",
+    "elementos": [
+     { "id": "chuva", "icone": "guarda_chuva", "onde": "alto", "em": "recesso", "tam": "p" },
+     { "id": "dez23", "icone": "folhinha", "texto_icone": "DEZ|23", "onde": "centro", "em": "23 de dezembro", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "dez23", "tipo": "sublinha", "em": "23 de dezembro", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo", "fala": "Depois vem o leilão, esperado para janeiro de 2027. O cronograma divulgado antes previa contratos assinados em fevereiro, quando o desconto começa a chegar ao devedor.",
+    "elementos": [
+     { "id": "martelo3", "icone": "martelo", "onde": "esq", "em": "leilão", "tam": "p" },
+     { "id": "jan27", "icone": "folhinha", "texto_icone": "JAN|27", "onde": "esq_alto", "em": "janeiro de 2027", "tam": "p" },
+     { "id": "doc4", "icone": "documento", "onde": "centro", "em": "contratos assinados", "tam": "p" },
+     { "id": "fev27", "icone": "folhinha", "texto_icone": "FEV|27", "onde": "alto", "em": "fevereiro", "tam": "p" },
+     { "id": "pess9", "boneco": "comemorando", "onde": "dir", "em": "devedor", "tam": "m" }
+    ],
+    "setas": [ { "de": "doc4", "para": "pess9", "em": "desconto", "rotulo": "desconto", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo", "fala": "O programa vale até 30 de junho de 2028.",
+    "elementos": [
+     { "id": "jun30", "icone": "folhinha", "texto_icone": "JUN|30", "onde": "centro", "em": "30 de junho de 2028", "tam": "p" },
+     { "id": "c2028", "icone": "caixa", "texto_icone": "2028", "onde": "dir", "em": "30 de junho de 2028", "tam": "p" },
+     { "id": "ampul", "icone": "ampulheta", "onde": "esq", "em": "30 de junho de 2028", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "ampul", "tipo": "circulo", "em": "30 de junho de 2028", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo", "fala": "Na prática, se virar lei, quem tem dívida antiga e pequena poderá renegociar em bancos federais, com descontos maiores e a chance de sair do CPF negativado.",
+    "elementos": [
+     { "id": "b3", "boneco": "preocupado", "onde": "esq", "em": "quem tem dívida antiga", "tam": "m" },
+     { "id": "cpf2", "icone": "etiqueta", "texto_icone": "CPF NEGATIVADO", "onde": "esq_alto", "em": "CPF negativado", "tam": "p" },
+     { "id": "banco4", "icone": "banco", "onde": "dir", "em": "bancos federais", "rotulo": "Bancos federais" }
+    ],
+    "setas": [ { "de": "b3", "para": "banco4", "em": "renegociar", "rotulo": "renegocia", "cor": "vermelho" } ], "marcas": [ { "alvo": "cpf2", "tipo": "x", "em": "sair do CPF negativado", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "mesmo", "fala": "Veja se a sua dívida se encaixa: cartão ou empréstimo pessoal sem consignado, até R$ 10 mil, atrasada entre 2 e 4 anos e meio. Fora da regra, ela não ganha o desconto do leilão.",
+    "elementos": [
+     { "id": "cartao6", "icone": "cartao", "onde": "esq_baixo", "em": "cartão", "tam": "p" },
+     { "id": "r10b", "icone": "caixa", "texto_icone": "R$ 10 MIL", "onde": "baixo", "em": "até R$ 10 mil", "tam": "p" },
+     { "id": "anos2", "icone": "caixa", "texto_icone": "2 a 4,5 anos", "onde": "dir_baixo", "em": "entre 2 e 4 anos e meio", "tam": "p" },
+     { "id": "doc5", "icone": "documento", "onde": "dir_alto", "em": "Fora da regra", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "doc5", "tipo": "x", "em": "Fora da regra", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo", "fala": "Se você é MEI, o texto aprovado pode incluir o seu negócio, mas isso depende da lei e da regulamentação do programa.",
+    "elementos": [
+     { "id": "b4", "boneco": "carregando", "item": "pacote", "onde": "esq", "em": "MEI", "tam": "p" },
+     { "id": "loja3", "icone": "loja", "onde": "esq_alto", "em": "negócio", "tam": "p" },
+     { "id": "doc6", "icone": "documento", "onde": "dir", "em": "texto aprovado", "tam": "p" },
+     { "id": "votacao", "icone": "carimbo", "texto_icone": "EM VOTAÇÃO", "onde": "dir_alto", "em": "texto aprovado", "tam": "p" },
+     { "id": "lupa2", "icone": "lupa", "onde": "baixo", "em": "regulamentação", "tam": "p" }
+    ],
+    "setas": [ { "de": "b4", "para": "doc6", "em": "pode incluir", "rotulo": "inclui?", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo", "fala": "E o custo para a União é limitado a R$ 15 bilhões, dinheiro público. Por isso a regra é restrita: só entra quem cumpre todos os critérios.",
+    "elementos": [
+     { "id": "pilha4", "icone": "pilha_dinheiro", "onde": "centro", "em": "R$ 15 bilhões", "tam": "g" },
+     { "id": "n15c", "numero": "R$ 15 bi", "onde": "alto", "em": "R$ 15 bilhões", "tam": "p" },
+     { "id": "receita", "icone": "receita", "onde": "esq", "em": "dinheiro público", "tam": "p" },
+     { "id": "cadeado", "icone": "cadeado", "onde": "dir", "em": "restrita", "tam": "p" }
+    ],
+    "setas": [ { "de": "receita", "para": "pilha4", "em": "dinheiro público", "rotulo": "paga", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo", "fala": "Cuidado para não repetir a bola de neve: o rotativo do cartão cobra 428,3% ao ano. Pagar a fatura inteira ainda é o melhor desconto.",
+    "elementos": [
+     { "id": "bola", "icone": "dinheiro", "onde": "esq", "em": "bola de neve", "tam": "g", "vai_para": { "onde": "centro", "em": "bola de neve" } },
+     { "id": "corre", "boneco": "andando", "onde": "dir", "em": "bola de neve", "tam": "m" },
+     { "id": "r4283", "icone": "etiqueta", "texto_icone": "428,3%", "onde": "alto", "em": "428,3% ao ano", "tam": "p" },
+     { "id": "cartao7", "icone": "cartao", "onde": "baixo", "em": "fatura inteira", "tam": "p" },
+     { "id": "pago", "icone": "carimbo", "texto_icone": "PAGO", "onde": "dir_baixo", "em": "fatura inteira", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "novo", "fala": "Resumindo: em 2023 nasceu o Desenrola Brasil. Em 2026 veio o 2.0, com R$ 22 bilhões renegociados até julho. Agora o 3.0 muda o jeito: a União compra a dívida.",
+    "elementos": [
+     { "id": "t2023", "icone": "caixa", "texto_icone": "2023", "onde": "esq", "em": "em 2023", "tam": "p" },
+     { "id": "t20", "icone": "caixa", "texto_icone": "2.0", "onde": "centro", "em": "o 2.0", "tam": "p" },
+     { "id": "t30", "icone": "caixa", "texto_icone": "3.0", "onde": "dir", "em": "o 3.0", "tam": "p" },
+     { "id": "n22b", "numero": "R$ 22 bi", "onde": "baixo", "em": "R$ 22 bilhões", "tam": "p" },
+     { "id": "martelo4", "icone": "martelo", "onde": "dir_baixo", "em": "a União compra", "tam": "p" }
+    ],
+    "setas": [ { "de": "t2023", "para": "t20", "em": "Em 2026", "cor": "vermelho", "curva": 0 }, { "de": "t20", "para": "t30", "em": "Agora", "cor": "vermelho", "curva": 0 } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "novo", "fala": "O desconto mínimo é de 90%, o teto é de R$ 15 bilhões, entram dívidas de até R$ 10 mil e os MEIs foram incluídos. Falta o Senado e o leilão de janeiro.",
+    "elementos": [
+     { "id": "c30d", "icone": "caixa", "texto_icone": "3.0", "onde": "centro", "em": "O desconto mínimo", "tam": "p" },
+     { "id": "k90", "icone": "caixa", "texto_icone": "90%", "onde": "alto", "em": "90%", "tam": "p" },
+     { "id": "k15", "icone": "caixa", "texto_icone": "R$ 15 bi", "onde": "dir", "em": "R$ 15 bilhões", "tam": "p" },
+     { "id": "k10", "icone": "caixa", "texto_icone": "R$ 10 mil", "onde": "baixo", "em": "R$ 10 mil", "tam": "p" },
+     { "id": "kmei", "icone": "caixa", "texto_icone": "MEI", "onde": "esq", "em": "MEIs", "tam": "p" },
+     { "id": "congr3", "icone": "congresso", "onde": "dir_alto", "em": "Senado", "tam": "p" },
+     { "id": "jan27b", "icone": "folhinha", "texto_icone": "JAN|27", "onde": "dir_baixo", "em": "leilão de janeiro", "tam": "p" }
+    ],
+    "setas": [ { "de": "k90", "para": "c30d", "em": "90%", "cor": "vermelho", "curva": 0 }, { "de": "k15", "para": "c30d", "em": "R$ 15 bilhões", "cor": "vermelho", "curva": 0 }, { "de": "k10", "para": "c30d", "em": "R$ 10 mil", "cor": "vermelho", "curva": 0 }, { "de": "kmei", "para": "c30d", "em": "MEIs", "cor": "vermelho", "curva": 0 } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "novo", "fala": "E o seu nome sujo? Se a lei sair e a sua dívida se encaixar, o leilão de janeiro pode ser o começo da saída.",
+    "elementos": [
+     { "id": "b5", "boneco": "comemorando", "onde": "centro", "em": "nome sujo", "tam": "g" },
+     { "id": "jan27c", "icone": "folhinha", "texto_icone": "JAN|27", "onde": "esq", "em": "leilão de janeiro", "tam": "p" },
+     { "id": "congresso2", "foto": "Congresso Nacional do Brasil", "onde": "dir", "em": "saída", "tam": "m", "legenda": "Congresso" }
+    ],
+    "setas": [ { "de": "b5", "para": "congresso2", "em": "saída", "cor": "vermelho" } ], "marcas": [] }
+ ]
+}
