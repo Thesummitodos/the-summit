@@ -1,0 +1,256 @@
+=== EDIÇÃO ===
+numero: 24
+data: 16/12/2026
+dia_coberto: terça-feira, 15 de dezembro
+abertura_titulo: escala 5x2 começa hoje
+abertura: bom dia. a escala 5x2 começa a valer hoje com jornada de 42 horas, o desenrola 3.0 avança no congresso e o stf valida a lei da dosimetria.
+capa_destaque: 42 horas
+capa_manchete: Escala 5x2 começa hoje, e a jornada semanal cai para 42 horas
+capa_foto: Vendedora em loja | Imagem: a definir
+chamadas:
+- Seu bolso | A escala 5x2 começa hoje, e a jornada cai para 42 horas
+- Seu bolso | Desenrola 3.0 avança e inclui MEIs na renegociação de dívidas
+- Direitos | STF valida a Lei da Dosimetria, e as penas só mudam caso a caso
+- Direitos | Senado aprova alerta no celular para casos de desaparecidos
+---
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Trabalho
+titulo: Escala 5x2 começa hoje, e a jornada semanal cai para 42 horas
+linha_fina: O STF manteve o início nesta quarta (16). Fux e Mendonça defendiam adiar para 3 de fevereiro
+autor: Redação The Summit
+foto: Vendedora atendendo em loja | Imagem: a definir
+busca_foto: Vendedora em loja | Carteira de Trabalho | Supremo Tribunal Federal
+numeros:
+- 42 h | Jornada semanal a partir de hoje
+- 40 h | Meta da jornada em 2028
+- 3 fev | Início defendido por Fux
+- 8h24 | Expediente máx. proposto por Dino
+citacao: A redução da jornada de trabalho constitui expressão de progresso social e relevante marco civilizatório. | Flávio Dino, relator
+resumo: O STF concluiu na terça (15) o julgamento de quatro ações contra a regra de transição e manteve o início da escala 5x2 nesta quarta (16). A jornada semanal cai de 44 para 42 horas, com dois dias de descanso remunerado por semana. Fux e Mendonça defendiam adiar para 3 de fevereiro. // Pelo voto do relator, Flávio Dino, a redução não pode diminuir salários, inclusive pisos. Ele propôs expedientes de até 8h24 sem hora extra nos 24 minutos excedentes, ponto em que Fachin divergiu. A carga chega a 40 horas semanais em 2028. Para você, vale conferir se o holerite mantém o mesmo valor.
+em_uma_linha: A jornada cai para 42 horas hoje, e o relator diz que o seu salário não pode diminuir.
+chamada_insta: A escala 5x2 começa hoje, e a jornada semanal cai para 42 horas.
+fontes:
+- G1: placar do julgamento e votos de Dino, Fux e Fachin (15/12/2026)
+- Folha: relato de trabalhadores do comércio (15/12/2026)
+- Valor: início da nova jornada de trabalho (15/12/2026)
+---
+O Supremo Tribunal Federal (STF) concluiu nesta terça-feira (15) o julgamento de quatro ações contra a regra de transição da nova jornada de trabalho. O resultado mantém o início da escala 5x2 nesta quarta-feira (16). A jornada semanal passa de 44 para 42 horas, e o trabalhador tem direito a dois dias de descanso remunerado por semana.
+
+## Quem votou como
+
+O relator, Flávio Dino, foi seguido por Gilmar Mendes, Alexandre de Moraes, Cármen Lúcia, Cristiano Zanin, Dias Toffoli e Nunes Marques. Luiz Fux divergiu e defendeu adiar o início para 3 de fevereiro de 2027. André Mendonça acompanhou Fux, mas o voto dele não foi divulgado. Edson Fachin abriu outra divergência: para ele, não dá para distribuir as 42 horas em jornadas de até 8h24 sem pagar hora extra, mas manteve o início para quarta. As ações foram apresentadas por confederações do comércio, dos serviços, do turismo e da indústria.
+
+## O que o relator propôs
+
+Dino defendeu que o empregador possa distribuir as 42 horas em cinco dias, com expedientes de até 8 horas e 24 minutos, sem adicional de hora extra pelos 24 minutos acima das 8 horas. Se os dois dias de descanso não forem usufruídos na mesma semana, um acordo ou uma convenção coletiva pode prever oito descansos no mês, mas só como exceção.
+
+## O que isso muda pra você
+
+Pelo voto do relator, a redução da jornada não pode diminuir o seu salário, nem os pisos de cada categoria. Segundo a Folha, a vendedora Kaillany Moraes, de 22 anos, resumiu o clima: trabalhar mais por dia pode cansar, mas folgas seguidas melhoram a qualidade de vida.
+
+:::quadro Para ficar de olho
+- **Jornada diária:** o expediente de até 8h24 sem hora extra teve a divergência de Fachin.
+- **Folgas:** acordo coletivo pode concentrar descansos, só em caráter excepcional.
+- **Salário:** a redução da jornada não pode diminuir o pagamento.
+:::
+
+## O que muda agora
+
+A jornada de 42 horas vale a partir de hoje. O calendário em vigor leva a carga para 40 horas semanais em 2028.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Dívidas
+titulo: Desenrola 3.0 avança no Congresso e inclui MEIs na renegociação
+linha_fina: A União vai comprar dívidas antigas de bancos com desconto mínimo de 90%. O leilão é esperado para janeiro
+autor: Redação The Summit
+foto: Congresso Nacional, em Brasília | Imagem: a definir
+busca_foto: Desenrola Brasil | Câmara dos Deputados do Brasil | Cid Gomes
+numeros:
+- R$ 15 bi | Teto de custo para a União
+- 90% | Deságio mínimo no leilão
+- R$ 10 mil | Valor original máximo por dívida
+- jan/2027 | Leilão das dívidas esperado
+citacao: A inclusão dos microempreendedores individuais ao lado das pessoas físicas vai ampliar o alcance social e econômico do Desenrola Brasil 3.0. | Cid Gomes, relator
+resumo: A Medida Provisória do Desenrola 3.0 avançou na terça (15). Pelo programa, a União compra dívidas de pessoas físicas de bancos, com deságio mínimo de 90%, e depois negocia com os devedores por meio de bancos federais. O relator, Cid Gomes, incluiu os MEIs. // Entram dívidas de até R$ 10 mil, em atraso há mais de 720 e menos de 1.645 dias. O custo para a União fica limitado a R$ 15 bilhões, e o leilão é esperado para janeiro de 2027. Para você, a chance é renegociar com desconto e sair do CPF negativado, se o texto virar lei.
+em_uma_linha: Quem tem dívida antiga e pequena poderá renegociar em bancos federais, com descontos maiores, se a MP virar lei.
+chamada_insta: O Desenrola 3.0 avança e inclui MEIs na renegociação de dívidas.
+fontes:
+- Agência Câmara: aprovação da MP 1393/26 e falas dos deputados (15/12/2026)
+- Valor: regras do programa e relatório de Cid Gomes (15/12/2026)
+---
+A Medida Provisória 1393/26, que cria o Desenrola Brasil 3.0, avançou nesta terça-feira (15). Segundo a Agência Câmara, o plenário da Câmara aprovou o texto, que segue para o Senado. O Valor, que acompanhou a comissão mista, informa que o colegiado aprovou o relatório do senador Cid Gomes (PSB-CE) e que o Congresso espera concluir a votação até sexta-feira (18).
+
+## Como o programa funciona
+
+A União compra dívidas de pessoas físicas diretamente de bancos, com deságio, e depois negocia com os devedores por meio de bancos federais. A compra funciona como um leilão reverso: quem oferece o maior desconto sai na frente. O deságio mínimo é de 90%, e o leilão é esperado para janeiro de 2027. A MP limita em R$ 15 bilhões o custo para a União. Com a portaria da Fazenda, a previsão de dívidas nominais recalculadas caiu de R$ 150 bilhões para R$ 90 bilhões.
+
+## Quais dívidas entram
+
+Entram dívidas de pessoas físicas em atraso há mais de 720 e menos de 1.645 dias, contados a partir de 25 de setembro de 2026. Cada dívida pode ter, no máximo, R$ 10 mil de valor original. Cid Gomes estendeu a renegociação aos microempreendedores individuais (MEIs). Também podem entrar dívidas não bancárias, como as com o comércio e com prestadores de serviços.
+
+## O que dizem os deputados
+
+Para Erika Kokay (PT-DF), a medida ajuda quem está inadimplente a voltar ao mercado de crédito. Kim Kataguiri (Missão-SP) chamou o programa de "terceira edição do fracasso" e disse que o problema está no juro.
+
+## O que isso muda pra você
+
+Se a MP virar lei, o consumidor poderá renegociar com bancos federais, com descontos maiores e a chance de sair do CPF negativado, segundo a Agência Câmara. Os aposentados e pensionistas do INSS terão o direito de escolher o banco em que recebem, sem tarifa.
+
+:::quadro Quais dívidas entram
+- **Atraso:** de 720 a 1.645 dias.
+- **Valor original:** até R$ 10 mil por dívida.
+- **MEIs:** incluídos pelo relator.
+:::
+
+## O que muda agora
+
+O texto precisa passar pelo Senado e ir à sanção. A expectativa, segundo o Valor, é de votação final até sexta (18).
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Justiça
+titulo: STF valida a Lei da Dosimetria, e condenados podem pedir revisão das penas
+linha_fina: A decisão não reduz nenhuma pena sozinha: cada pedido será analisado individualmente pelo Supremo
+autor: Redação The Summit
+foto: Plenário do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Alexandre de Moraes | Jair Bolsonaro
+numeros:
+- 27a 3m | Pena atual de Bolsonaro
+- 549 | Réus que podem ser alcançados
+- 1/6 | Da pena para pedir progressão
+- 1/3 a 2/3 | Redução em crimes de multidão
+citacao: A progressão de regime permanece condicionada ao cumprimento do requisito objetivo, à avaliação do mérito do condenado e à decisão do juízo da execução. | Alexandre de Moraes, relator
+resumo: O STF validou na terça (15) a Lei da Dosimetria, que muda o cálculo e o cumprimento das penas dos condenados pelo 8 de janeiro e pela trama golpista. As defesas podem pedir revisão e antecipação de regime, mas a redução não é automática: cada caso será analisado individualmente. // Para réus primários, o tempo para pedir progressão cai de 25% para um sexto da pena. A pena de Bolsonaro, de 27 anos e 3 meses, pode cair para cerca de 22 anos, segundo a BBC Brasil, mas Moraes indicou critérios que podem limitar a redução. Até 549 réus podem ser alcançados.
+em_uma_linha: Nenhuma pena cai sozinha: as defesas precisam pedir, e o Supremo analisa cada caso.
+chamada_insta: O STF valida a Lei da Dosimetria, mas nenhuma pena cai de forma automática.
+fontes:
+- CNN Brasil: efeitos da lei e votos no julgamento (15/12/2026)
+- BBC Brasil: placar, cálculo para Bolsonaro e decisão de Moraes (15/12/2026)
+- G1: pedidos de redução de penas após o aval do STF (16/12/2026)
+---
+O STF validou nesta terça-feira (15) a Lei da Dosimetria, que muda o cálculo e o cumprimento das penas dos condenados pelos atos de 8 de janeiro de 2023 e pela trama golpista. O julgamento foi no plenário virtual, em que os ministros votam por escrito, e os votos iam até as 23h59 de terça. A decisão não reduz nenhuma pena sozinha: as defesas precisam pedir, e o Supremo analisa caso a caso.
+
+## O que a lei muda
+
+Segundo a CNN Brasil e a BBC Brasil, quando os crimes de golpe de Estado e de abolição violenta do Estado Democrático de Direito ocorrem no mesmo contexto, vale a pena do mais grave, aumentada de um sexto até a metade, em vez da soma. Para réus primários condenados por crimes contra o Estado Democrático de Direito, o tempo para pedir progressão cai de 25% para um sexto da pena. Quem agiu em "contexto de multidão" pode ter redução de um terço a dois terços, mas isso não vale para financiadores e líderes. A lei também permite reduzir a pena por trabalho ou estudo na prisão domiciliar.
+
+## O caso de Bolsonaro
+
+Jair Bolsonaro foi condenado a 27 anos e 3 meses. A BBC Brasil calcula que a pena possa cair para cerca de 22 anos. A CNN Brasil diz que as estimativas de advogados e parlamentares, anteriores ao voto de Moraes, falavam em cerca de 2 anos e 4 meses em regime fechado. O relator defendeu que as penas continuem somadas quando os crimes vêm de mais de uma ação ou omissão, o que pode limitar o efeito para ele.
+
+## O que isso muda pra você
+
+Moraes, relator, votou pela validade e escreveu que seriam inconstitucionais indultos ou anistias a esses crimes. Fachin e Fux divergiram. Ou seja, o Congresso pode reduzir penas por lei, mas o Supremo não aceita o perdão.
+
+:::quadro Quem pode ser alcançado
+- **Total:** até 549 réus, segundo a ASFAV, citada pela CNN Brasil.
+- **Condenados:** 453, mais 96 com processos em andamento.
+:::
+
+## O que muda agora
+
+Cabe a Moraes analisar os pedidos de recálculo nos processos sob a relatoria dele. Quando o novo cálculo mostrar que o condenado já cumpriu o tempo mínimo, pode haver autorização para um regime menos rigoroso.
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seus direitos · Segurança
+titulo: Senado aprova alerta no celular para casos de desaparecidos
+linha_fina: O aviso gratuito será enviado pelas operadoras a quem estiver na região. O projeto vai à sanção
+autor: Redação The Summit
+foto: Pessoa usando celular | Imagem: a definir
+busca_foto: Smartphone alerta | Senado Federal do Brasil | Celular
+numeros:
+- 3.543/25 | Número do projeto de lei
+- 4 | Grupos cobertos pelo alerta
+- 2004 | Ano em que Priscila desapareceu
+- 1996 | Ano de criação do Amber Alert
+resumo: O Senado aprovou na terça (15), em votação simbólica, o PL 3.543/2025, que obriga o alerta imediato em casos de desaparecimento de crianças, adolescentes, idosos e pessoas com deficiência. O aviso, chamado Alerta Pri, será gratuito e enviado pelas operadoras a quem estiver na região. O texto vai à sanção. // A investigação deve começar logo após a comunicação, e os órgãos avisam portos, aeroportos, polícias rodoviárias e empresas de transporte. Uma autoridade do Executivo vai validar os avisos, para evitar alertas falsos. O nome homenageia Priscila Belfort, desaparecida em 2004 no Rio.
+em_uma_linha: Se alguém desaparecer perto de você, o celular poderá avisar, de graça, quem estiver na região.
+chamada_insta: O Senado aprova alerta no celular para casos de desaparecidos.
+fontes:
+- Agência Senado: aprovação do PL 3.543/2025 e regras do alerta (15/12/2026)
+- CNN Brasil: pauta do Senado na terça (15/12/2026)
+---
+O Plenário do Senado aprovou nesta terça-feira (15), em votação simbólica, um projeto de lei que obriga o alerta imediato em casos de desaparecimento de crianças, adolescentes, idosos e pessoas com deficiência. O aviso, batizado de Alerta Pri, deverá ser enviado de graça pelas empresas de telefonia móvel aos usuários das regiões onde ocorrerem os desaparecimentos. O PL 3.543/2025 segue para sanção presidencial.
+
+## O que o projeto prevê
+
+A proposta, do deputado Delegado Francischini (Solidariedade-PR), teve parecer favorável do senador Eduardo Girão (Novo-CE). Ela muda o Estatuto da Criança e do Adolescente (ECA), o Estatuto da Pessoa Idosa e o Estatuto da Pessoa com Deficiência. A investigação deve começar logo depois que o desaparecimento for comunicado aos órgãos competentes, e eles precisam informar portos, aeroportos, polícias rodoviárias e empresas de transporte interestadual e internacional.
+
+## Quem emite os avisos
+
+O poder público poderá fechar convênios com operadoras e provedores de internet, em especial serviços de mensagens e redes sociais. Hoje a lei prevê isso só para rádio e televisão. Uma autoridade designada pelo Poder Executivo vai coordenar, validar e autorizar os avisos, para padronizar as informações, evitar comunicações falsas e impedir o uso indevido do sistema.
+
+## De onde vem o nome
+
+O nome homenageia Priscila Belfort, desaparecida em 2004, no centro do Rio de Janeiro, depois de sair do trabalho para almoçar. Ela nunca foi encontrada. O caso inspirou um sistema de alertas com o mesmo nome no estado do Rio, em 2022. O projeto também se inspira no Amber Alert dos Estados Unidos, criado em 1996.
+
+## O que isso muda pra você
+
+Quando a lei valer, o alerta chegará ao celular de quem estiver na região do desaparecimento, sem cobrança. No Brasil, uma iniciativa parecida já existe desde 2023, por meio de acordo entre o Ministério da Justiça e Segurança Pública e a Meta.
+
+:::quadro Quem está coberto
+- **Crianças e adolescentes:** alerta imediato.
+- **Idosos:** alerta imediato.
+- **Pessoas com deficiência:** alerta imediato.
+:::
+
+## O que muda agora
+
+O texto vai à sanção do presidente da República. Os detalhes de como o aviso chegará aos celulares dependem da regulamentação.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: A ata do Copom avisa: o juro alto fica por mais tempo
+linha_fina: O Banco Central vê a inflação acelerar e as expectativas acima da meta. Para o seu crédito, o recado é de paciência.
+chamada_insta: A ata do Copom avisa: o juro alto fica por mais tempo
+numeros:
+- 13,75% | Selic, ao ano
+- 8,5% | Juro real, já tirada a inflação
+- 5,20% | IPCA 2026 no Focus
+- 13,00% | Selic de 2027 no Focus
+em_uma_linha: A ata trouxe recado de juro alto por mais tempo, e o seu orçamento deve se preparar. Antes de parcelar, faça a conta.
+resumo: A ata do Copom, divulgada na terça (15), diz que a inflação acelerou nos dados mais recentes e que as expectativas seguem acima da meta nos prazos mais longos. O Banco Central voltou a pregar perseverança, firmeza e serenidade na condução dos juros, segundo o G1 e a Folha. // Com a Selic em 13,75% e o IPCA em 4,82% em 12 meses, o juro real fica perto de 8,5%. Cartão, cheque especial e financiamento continuam caros. Se der para adiar compra parcelada com juro, adie, e compare o custo efetivo total antes de fechar crédito.
+fontes:
+- G1: ata do Copom e expectativas de inflação (15/12/2026)
+- Folha: inflação em aceleração e visão do mercado sobre a atividade (15/12/2026)
+- Poder360: inflação acima da meta (15/12/2026)
+- Banco Central: Selic e Boletim Focus
+- IBGE: IPCA em 12 meses
+---
+Vamos direto ao ponto. A ata do Copom, divulgada ontem (15), diz em linguagem de banco central o que o seu cartão já sabe: a inflação acelerou, e o juro não vai cair tão cedo. A ata é o relato da última reunião do comitê que decide a Selic, segundo a Folha, o G1 e o Poder360.
+
+## O que o Banco Central escreveu
+
+Segundo o G1, as expectativas de inflação subiram e seguem acima da meta nos prazos mais longos. O Banco Central voltou a pregar perseverança, firmeza e serenidade para trazer as projeções de volta ao alvo. A Folha destaca que o comitê viu a inflação acelerar nos dados recentes e notou uma percepção mais negativa do mercado sobre a atividade.
+
+## O juro real, em português simples
+
+Faça a conta: com a Selic em 13,75% ao ano e o IPCA de 4,82% em 12 meses, o juro real fica perto de 8,5%. Traduzindo: é o que sobra depois de descontar a inflação, e quem deve paga essa diferença no cartão, no cheque especial e no financiamento.
+
+## O que o mercado espera
+
+No Boletim Focus de 11 de dezembro, a aposta é de IPCA de 5,20% em 2026 e de Selic de 13,00% para 2027. O PIB de 2027 aparece em 0,70%, com seta para baixo. Inflação alta e economia mais fraca é a combinação que segura o corte.
+
+## O que isso muda pra você
+
+Se der para adiar compra parcelada com juro, adie. Antes de fechar crédito, compare o custo efetivo total, que soma juros e taxas. Dívida de cartão e de cheque especial vem primeiro na fila para pagar.
+
+:::quadro Para acompanhar
+- **Segunda (21), 8h30:** o Banco Central divulga o Boletim Focus.
+- **Quarta (23):** o IBGE divulga o IPCA e o IPCA-15, a prévia da inflação.
+:::
+
+Minha leitura: a ata trouxe recado de juro alto por mais tempo, e o seu orçamento deve se preparar. Antes de parcelar, faça a conta.
+
+=== AGENDA ===
+---
+- **Hoje (16):** começa a valer a escala 5x2, com jornada de 42 horas semanais.
+- **Sexta (18):** o Congresso espera concluir a votação do Desenrola 3.0, segundo o Valor.
+- **Segunda (21), 8h30:** o Banco Central divulga o Boletim Focus.
