@@ -1,0 +1,1495 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 24
+data: 16/12/2026
+dia_coberto: terça-feira, 15 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,7868 | +0,32% sobre 14/12/2026 | Banco Central, 15/12/2026 |
+| Dólar comercial | R$ 5,7850 | +0,09% | Yahoo Finanças (teste), 00h36 |
+| Ibovespa | 162.466 pontos | -0,66% | Yahoo Finanças (teste), 18h17 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Brasil não assina documento final do G20 divulgado pela Casa Branca
+Deram: Valor, G1, Folha, InfoMoney, Agência Brasil (5 veículos)
+Resumo: O Brasil não aparece como um dos países que assinam o texto divulgado pela Casa Branca nesta terça-feira (15) após a Cúpula do G20 em Miami. Chamado de “Declaração de Doral”, o texto foi publicado no site oficial do governo dos Estados Unidos e assinado por todos os outros países que participaram do encontro, além da União Europeia e da União Africana. Após a publicação, o Itamaraty divulgou um comunicado afirmando que não reconhece o documento como a Declaração de Líderes do G20. Na nota, o ministério de Relações Exteriores do Brasil diz que a presidência do turno do G20, que no momento são...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/brasil-nao-assina-documento-final-do-g20-divulgado-pela-casa-branca | Valor: https://valor.globo.com/mundo/noticia/2026/12/15/rascunho-de-declarao-final-do-g20-tem-nota-de-rodap-do-brasil-sobre-energia-e-superinteligncia-em-vez-de-ia.ghtml | G1: https://g1.globo.com/mundo/noticia/2026/12/15/brasil-nao-aparece-em-declaracao-do-g20.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/sem-assinatura-do-brasil-casa-branca-divulga-texto-final-sobre-g20.shtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O Brasil não aparece como um dos países que assinam o texto divulgado pela Casa Branca nesta terça-feira (15) após a Cúpula do G20 em Miami. Chamado de “Declaração de Doral”, o texto foi publicado no site oficial do governo dos Estados Unidos e assinado por todos os outros países que participaram do encontro, além da União Europeia e da União Africana.
+
+Após a publicação, o Itamaraty divulgou um comunicado afirmando que não reconhece o documento como a Declaração de Líderes do G20. Na nota, o ministério de Relações Exteriores do Brasil diz que a presidência do turno do G20, que no momento são os Estados Unidos, optou por suprimir das deliberações diversos temas relevantes da agenda internacional como mudança do clima, transições energéticas, fontes renováveis e desenvolvimento sustentável.
+
+O Itamaraty criticou ainda o trecho da declaração que tenta legitimar as tarifas aplicadas pelos Estados Unidos contra diversos países, incluindo o Brasil. E a exclusão da África do Sul, citando que o país não foi convidado para participar dos trabalhos do G20 ao longo do ano de 2026.
+
+A declaração publicada pela Casa Branca afirma que os países do G20 consideram uma prioridade fundamental para as economias a promoção de um crescimento econômico forte e duradouro e reconhecem o papel do setor privado nesse desenvolvimento.
+
+Diz também que o grupo reconhece o papel essencial da energia na promoção do crescimento econômico e que “ações coercitivas, inclusive as disfarçadas de medidas regulatórias, podem interromper cadeias específicas de produtos agrícolas e alimentos, ameaçando a segurança alimentar”.
+
+--- Texto da reportagem (Valor) ---
+Um rascunho para uma declaração conjunta final dos líderes presentes na cúpula do G20, em Miami, endereça alguns pontos de resistência do Brasil. Não está claro, no entanto, se os esforços são suficientes para o Brasil assinar o documento.
+
+O rascunho, antecipado pela Bloomberg, contém uma nota de rodapé no tópico sobre abundância energética que diz que "o G20, sob a presidência do Brasil em 2024, alcançou um consenso sobre mudanças climáticas, fontes renováveis, segurança energética e transições energéticas que sejam limpas, sustentáveis, justas, acessíveis e inclusivas".
+
+"O Brasil mantém seu compromisso com essas prioridades em suas políticas energéticas e ambientais, bem como em seus compromissos multilaterais", continua a nota de rodapé.
+
+O Brasil era o único que resistia às propostas dos Estados Unidos para o tema, por achar que a visão proposta de segurança energética estava muito associada a combustíveis fósseis, e não às ideias de diversificação, energia limpa e transição.
+
+No rascunho, o texto principal diz reconhecer a importância de iniciativas oportunas para apoiar o fornecimento de energia — bem como tecnologias — que seja estável, diversificado, acessível e confiável. Também diz incentivar o "investimento contínuo em toda a cadeia de valor da energia — incluindo infraestrutura, bem como uma gama diversificada de fontes e tecnologias energéticas — para atender à demanda crescente".
+
+"Reconhecemos que os países estão adotando estratégias energéticas diversificadas. Isso abrange uma ampla gama de fontes e tecnologias de energia, incluindo, mas não se limitando a fontes convencionais e tecnologias de emissão zero ou de baixa emissão, bem como o avanço e a integração de tecnologias energéticas transformadoras", diz o rascunho.
+
+Mas o texto também contém uma ideia cara aos EUA de que "cada membro do G20 tem o direito soberano de escolher uma matriz energética que melhor atenda às necessidades de seus cidadãos". "Sistemas de reserva robustos para petróleo bruto e derivados permitem que os países resistam a interrupções inesperadas no suprimento e mantenham um fornecimento de energia estável", diz o rascunho.
+
+No tema do comércio, em que o Brasil não resistia sozinho, contando com o apoio de diversos países, sobretudo a China, o rascunho apresenta uma frase exatamente igual à da declaração final do encontro da Cooperação Econômica Ásia-Pacífico (APEC, na sigla em inglês), em novembro, no que diz respeito a "desequilíbrios globais", uma referência dos EUA sobretudo a o que vê como excesso de capacidade e superávits da China.
+
+Assinada por EUA e China, a declaração de novembro mencionava que, naquela ocasião, os líderes reconheciam que “desequilíbrios globais persistiram, criando riscos para o crescimento e a estabilidade”, exatamente como o rascunho do G20 agora.
+
+"Saudamos o trabalho do Grupo de Estudos do G20 sobre Desequilíbrios Globais e esperamos a continuidade da cooperação no âmbito do G20, uma vez que o enfrentamento desses desequilíbrios é importante tanto para países superavitários quanto para deficitários", diz o rascunho.
+
+Além da questão dos "desequilíbrios globais", que o Brasil via como tentativa dos EUA validar sua política tarifária, o país também se incomodou com a ideia americana de flexibilizar o princípio da Nação Mais Favorecida da Organização Mundial do Comércio (OMC), que estende imediatamente a todos os demais membros vantagens concedidas por um país a outro.
+
+O rascunho do G20 diz apenas que, ao longo do ano, o grupo manteve "discussões construtivas sobre outras questões relevantes que afetam o comércio internacional, conforme apontado pela presidência dos EUA: o excesso estrutural de capacidade e de produção, bem como o papel do princípio da 'nação mais favorecida' no atual cenário do comércio global". O texto continua afirmando que os líderes reconhecem "a importância de dar continuidade ao diálogo sobre esses temas, assim como sobre outras questões que impactam o sistema comercial global".
+
+Ainda no comércio, o Brasil era crítico do que via como uma intenção dos EUA de usar conceitos como o de trabalho escravo desvinculado dos padrões da OMC e da Organização Internacional do Trabalho (OIT) para justificar barreiras comerciais. O Brasil, assim como outros países, são alvos de tarifas dos EUA sob a justificativa, sem evidências, de que eles falhariam no combate ao trabalho escravo.
+
+Sobre o tema, o rascunho diz que os países reconhecem "os esforços para erradicar o trabalho forçado das cadeias globais de suprimentos por meio de medidas nacionais adequadas e cooperação internacional, orientadas por normas internacionais do trabalho", sem citar organizações específicas.
+
+O último ponto de discordância do Brasil era no tema da inovação, que, na avaliação da delegação, estava equilibrado, exceto pelo uso do termo Superinteligência (SI), defendido por Trump, em vez de Inteligência Artificial (IA).
+
+No rascunho, há uma nota de rodapé afirmando que "por respeito à Presidência [dos EUA do G20], esta declaração refere-se à Superinteligência (SI), que alguns países denominam Inteligência Artificial (IA)".
+
+Transição gradual da nova modalidade entra em vigor nesta quarta-feira (16)
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Câmara aprova MP do Desenrola Brasil 3.0 com inclusão de MEIs em renegociação de dívidas
+Deram: Valor, Folha, G1, CNN Brasil, Agência Câmara (5 veículos)
+Resumo: A MP seguirá para análise no Senado
+Links: Agência Câmara: https://www.camara.leg.br/noticias/1330061-camara-aprova-mp-do-desenrola-brasil-3-0-com-inclusao-de-meis-em-renegociacao-de-dividas | Valor: https://valor.globo.com/financas/noticia/2026/12/15/comissao-mista-do-congresso-aprova-mp-do-desenrola-30.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/comissao-aprova-relatorio-do-desenrola-30-com-jabuti-para-prorrogar-gas-do-povo-ate-2031.shtml | G1: https://g1.globo.com/politica/noticia/2026/12/15/comissao-do-congresso-aprova-medida-provisoria-que-cria-o-desenrola-brasil-30.ghtml
+
+--- Texto da reportagem (Agência Câmara) ---
+Você está usando um navegador defasado . Por favor, atualize seu navegador para melhorar sua experiência e sua segurança.
+
+A Câmara dos Deputados aprovou a Medida Provisória 1393/26, que cria o programa Desenrola 3.0 para permitir à União comprar diretamente de bancos as dívidas de pessoas físicas e de microempreendedores individuais (MEIs) com deságio e depois negociar diretamente com os clientes por meio de bancos federais. A MP será enviada ao Senado.
+
+O texto aprovado em Plenário é o elaborado pelo senador Cid Gomes (PSB-CE), relator na comissão mista que analisou a medida. Ele estendeu a renegociação de dívidas aos MEIs, além das pessoas físicas já previstas na versão original enviada pelo governo federal.
+
+"A inclusão dos microempreendedores individuais ao lado das pessoas físicas vai ampliar o alcance social e econômico do Desenrola Brasil 3.0", destacou Cid Gomes. Ele também incorporou outros temas, como regras para o Minha Casa, Minha Vida.
+
+Do ponto de vista do sistema financeiro, o programa Desenrola 3.0 permite à instituição “limpar carteiras antigas” e liberar capital regulatório por meio da redução de provisões para dívidas de difícil recuperação.
+
+Para o consumidor, que terá a oportunidade de renegociar suas dívidas junto a bancos federais, a vantagem será obter descontos maiores, sair do CPF negativado, voltar a ter acesso a crédito e recompor o orçamento sem carregar para sempre uma parcela impagável.
+
+A estimativa inicial do governo era utilizar até R$ 15 bilhões para comprar dívidas nominais recalculadas no valor global de até R$ 150 bilhões, mas, com o lançamento das regras por uma portaria do Ministério da Fazenda, a previsão baixou para R$ 90 bilhões. O deságio mínimo no leilão será de 90%.
+
+A compra de dívidas funcionará, portanto, nos moldes de um leilão reverso, em que os credores dessas dívidas competirão com deságios maiores para se posicionarem entre os primeiros a receber o pagamento pela venda da dívida. O leilão é esperado para janeiro de 2027.
+
+A deputada Erika Kokay (PT-DF), vice-líder da Maioria , disse que a medida é fundamental para vencer o endividamento. "Para que eles possam se libertar da condição de inadimplência e, a partir daí, possam operar no mercado, adquirindo crédito, fazendo movimentar a economia", afirmou.
+
+Para a deputada Adriana Ventura (Novo-SP), o texto socializa com o conjunto da sociedade perdas privadas dos microempreendedores individuais.
+
+O deputado Duarte Jr. (Avante-MA) afirmou que qualquer projeto para garantir renegociação de dívidas é bom para o consumidor e para o empresário. "É bom para o consumidor porque ele consegue resolver seu problema, tirar juros e multa. E é bom para o empresário porque ele recebe um crédito que não teria perspectivas de receber."
+
+Já o deputado Kim Kataguiri (Missão-SP) questionou a eficácia dos programas governamentais de renegociação de dívidas. "Que programa é esse? A gente está querendo fazer a terceira edição do fracasso. É a trilogia do endividamento. O problema está no juro, em quanto o brasileiro é obrigado a pagar no juro, e o juro só é alto porque o governo gasta muito e se endivida", disse.
+
+Use esse formulário para comunicar erros ou fazer sugestões sobre o novo portal da Câmara dos Deputados. Para qualquer outro assunto, utilize o Fale Conosco .
+
+--- Texto da reportagem (Valor) ---
+A comissão mista que analisa a medida provisória (MP) do Desenrola 3.0 aprovou a proposta nesta terça-feira (15). Com a aprovação, a matéria poderá ser apreciada pelos plenários da Câmara dos Deputados e do Senado. A expectativa é que o Congresso aprove o texto até sexta-feira (18).
+
+Em seu relatório, o senador Cid Gomes (PSB-CE) excluiu os benefícios previdenciários e assistenciais pagos pelo Instituto Nacional do Seguro Social (INSS) do regime de portabilidade automática de salários.
+
+Leia mais: Bancos e fintechs divergem sobre portabilidade de beneficiário do INSS
+
+Pelo texto aprovado, os beneficiários do INSS terão assegurado o direito de escolher a instituição financeira em que desejam receber aposentadorias, pensões e demais benefícios, entre os bancos contratados pelo instituto. As instituições financeiras ficam proibidas de cobrar tarifas, taxas ou quaisquer outros valores pelo exercício desse direito.
+
+A mudança foi incorporada ao projeto de lei de conversão (PLV) apresentado pelo relator. Na versão anterior do parecer, Cid Gomes havia proposto estender a exclusão da portabilidade automática também à remuneração de servidores públicos de entes federativos que licitarem a gestão de suas folhas de pagamento. Na complementação de voto, porém, retirou esse dispositivo.
+
+Segundo o relator, a alteração foi feita para restringir a exceção aos benefícios pagos pelo INSS, evitando ampliar a medida para servidores públicos ativos e aposentados dos Estados e municípios.
+
+O Desenrola é um programa do governo federal voltado à renegociação de dívidas e à redução do comprometimento da renda das famílias. A iniciativa, denominada Desenrola Brasil 3.0, prevê a aquisição e a reestruturação de carteiras de crédito com atrasos superiores a dois anos e inferiores a quatro anos e meio.
+
+A MP estabelece um limite de R$ 15 bilhões para o custo de aquisição das carteiras de dívidas pela União, considerando um deságio mínimo de 90%. Os recursos deverão ser previstos nos Projetos de Lei Orçamentária Anual (PLOAs) de 2027 e 2028.
+
+Poderão ser adquiridas carteiras de crédito referentes a dívidas de pessoas físicas inadimplentes há mais de 720 dias e menos de 1.645 dias, período equivalente a dois anos e quatro anos e meio. A contagem será feita a partir de 25 de setembro de 2026. O valor original de cada dívida não poderá ultrapassar R$ 10 mil.
+
+O programa abrange operações de crédito contratadas com instituições financeiras autorizadas pelo Banco Central (BC), além de débitos não bancários. Nesse último grupo, estão incluídas dívidas com prestadores de serviços públicos e de utilidade pública, estabelecimentos do comércio varejista e prestadores de serviços em geral.
+
+Transição gradual da nova modalidade entra em vigor nesta quarta-feira (16)
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Senado aprova projeto que permite que lojas divulguem vídeos de furtos
+Deram: G1, Folha, Estadão, CNN Brasil (4 veículos)
+Resumo: O Senado Federal aprovou nesta terça-feira (15) um projeto que autoriza a divulgação, por lojas ou qualquer comércio, de vídeos de um flagrante de um crime, como furto ou assalto, por exemplo. 🔎Como os senadores mudaram o conteúdo da proposta, o texto precisa passar por uma nova rodada de votação na Câmara dos Deputados. Após esta etapa, vai para sanção do presidente da República e pode, finalmente, virar uma lei. O Senado incluiu que nenhum vídeo ou áudio deve expor "em nenhuma hipótese" crianças e adolescentes. Agora no g1 LGPD Na prática, a proposta evita que comerciantes sejam enquadrados...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/15/senado-aprova-projeto-que-permite-que-lojas-divulguem-videos-de-furtos.ghtml | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/senado-aprova-projeto-para-punir-discriminacao-de-bancos-contra-politicos-e-parentes.shtml | Estadão: https://www.estadao.com.br/politica/senado-aprova-punicao-a-bancos-por-discriminacao-de-politicos-mas-exclui-investigados-e-reus/ | CNN Brasil: https://www.cnnbrasil.com.br/politica/senado-aprova-projeto-que-prioriza-produtos-nacionais-em-compras-publicas/
+
+--- Texto da reportagem (G1) ---
+O Senado Federal aprovou nesta terça-feira (15) um projeto que autoriza a divulgação, por lojas ou qualquer comércio, de vídeos de um flagrante de um crime, como furto ou assalto, por exemplo.
+
+🔎 Como os senadores mudaram o conteúdo da proposta, o texto precisa passar por uma nova rodada de votação na Câmara dos Deputados. Após esta etapa, vai para sanção do presidente da República e pode, finalmente, virar uma lei.
+
+O Senado incluiu que nenhum vídeo ou áudio deve expor "em nenhuma hipótese" crianças e adolescentes.
+
+Na prática, a proposta evita que comerciantes sejam enquadrados nas punições previstas pela Lei Geral de Proteção de Dados (LGPD).
+
+O texto obriga o dono da loja a registrar o boletim de ocorrência se optar pela divulgação da imagem ou áudio. O comerciante pode ser responsabilizado por fraude se tornar público "imagens sabidamente falsas ou inverídicas".
+
+De acordo com o projeto, a divulgação do vídeo deve se dar com objetivo de identificar quem cometeu o crime e, desta forma, alertar a população e auxiliar a polícia.
+
+O material não pode expor pessoas que nada tenham a ver com o crime – como outros clientes e funcionários da loja. As imagens precisam ser tratadas para que esses não sejam identificados.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Brasil não assina declaração do G20 e diz que governo Trump omitiu 'temas relevantes'
+
+Corinthians consegue liminar na Justiça e derruba rescisão do contrato de Yuri Alberto
+
+Giovana Cordeiro e Bianca Andrade posam de mãos dadas e trocam declarações nas redes sociais
+
+'Por que não fiz isso antes?': o que dizem empresas que já adotaram a 5x2
+
+Trump ignora Brasil ao responder sobre parceria brasileira com México e Canadá
+
+Carros elétricos viram alvo do tráfico no Rio de Janeiro; entenda motivos
+
+Posse de Lula terá festival de música na Esplanada; veja detalhes da programação
+
+--- Texto da reportagem (Folha) ---
+Repórter de Política , cobre o Senado Federal, eleições e partidos. Antes, cobriu a Câmara dos Deputados e o governo paulista . Na Folha desde 2013, foi correspondente em Belo Horizonte e redatora de Mundo . é formada em jornalismo pela USP. \r\n", "image": "https://f.i.uol.com.br/fotografia/2022/03/23/1648052050623b4752e5a88_1648052050_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/carolina-linhares.shtml","https://twitter.com/carolclinhares"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/11/03/17937429326aea5854f3136_1793742932_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Pedro Ladeira - 3.nov.26" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884108695931293", "articlePublishTime": "2026-12-15T21:16:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-15T21:38:00Z", "author": "Carolina Linhares", "categories": "Poder", "hierarchy": "/poder/", "section": "Poder", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Depois de esbarrar em falta de acordo no plenário e ser adiado , o projeto que pune discriminação de bancos contra políticos foi aprovado pelo Senado nesta terça-feira (15) e segue para nova votação na Câmara dos Deputados após ter sido modificado pelos senadores. Houve 42 votos a favor e 30 contrários.
+
+As principais mudanças feitas pelo Senado foram retirar a punição de prisão de dois a quatro anos, mantendo apenas multa às instituições bancárias que descumprirem as regras, e limitar o escopo a políticos e não a pessoas investigadas ou denunciadas.
+
+Os senadores, portanto, enxugaram o texto que havia sido aprovado na Câmara em 2023 . Há um receio, porém, de que os deputados voltem a adotar a versão mais ampla. O projeto é de autoria da deputada Dani Cunha ( PL -RJ), filha do ex-presidente da Câmara Eduardo Cunha (Republicanos).
+
+O projeto proíbe que bancos restrinjam serviços, como concessão de crédito ou abertura de conta, a pessoas consideradas politicamente expostas sem outra justificativa —o grupo inclui quem ocupa ou ocupou um cargo público nos últimos seis meses. As regras se estendem para seus familiares, colaboradores estreitos e empresas, segundo a versão aprovada.
+
+O gabinete do relator da medida, senador Cid Gomes ( PSB -CE), elaborou uma estimativa de que o projeto atingiria cerca de 1,34 milhão de pessoas no Brasil. Na última hora, porém, o Senado alterou a redação para determinar que os ex-mandatários são pessoas politicamente expostas apenas por 180 dias após perderem o cargo —o texto inicial falava em cinco anos.
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Lula ignora chegada de Trump no G20 e não levanta para cumprimentá-lo; VÍDEO
+Deram: G1, Folha, Valor, CNN Brasil (4 veículos)
+Resumo: Lula ignora chegada de Trump no G20 e não levanta para cumprimentá-lo s O presidente Luiz Inácio Lula da Silva (PT) não se levantou para cumprimentar o seu par americano Donald Trump na retomada da reunião do G20 nesta terça-feira (15). O petista permaneceu escrevendo quando o republicano voltou ao salão onde o evento acontecia. ✅ Siga o canal de notícias internacionais do g1 no WhatsApp ACOMPANHE o segundo dia da cúpula do G20 AO VIVO Os presidentes To Lam, do Vietnã, Lee Jae-myung, da Coreia do Sul e Claudia Sheinbaum, do México, além dos premiês do Japão e do Reino Unido, Sanae Takaichi e...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/15/lula-nao-se-levanta-para-cumprimentar-trump-durante-reuniao-do-g20.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/lula-foi-o-unico-lider-de-pais-do-g20-a-nao-comparecer-ao-jantar-de-trump-em-mar-a-lago.shtml | Valor: https://valor.globo.com/brasil/noticia/2026/12/15/lula-no-cumprimenta-trump-em-sesso-e-nico-lder-ausente-de-jantar-em-mar-a-lago.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/internacional/lula-diz-que-nao-viu-trump-chegar-e-explica-ausencia-em-jantar-entenda/
+
+--- Texto da reportagem (G1) ---
+O presidente Lula não se levantou para cumprimentar Donald Trump na retomada do G20 nesta terça-feira (15). O petista continuou fazendo anotações enquanto outros líderes saudaram o americano.
+
+O episódio ocorre em um momento de tensão entre os dois mandatários. Eles têm divergências sobre as tarifas impostas pelos Estados Unidos a produtos brasileiros.
+
+Horas antes, Lula se reuniu com líderes do México e do Canadá para fortalecer a cooperação. O encontro também buscou contrapor a influência de Trump nas Américas.
+
+Esta não foi a primeira vez que ambos deixaram de se cumprimentar. Em junho, Lula e Trump também não trocaram saudações na cúpula do G7.
+
+O presidente Luiz Inácio Lula da Silva (PT) não se levantou para cumprimentar o seu par americano Donald Trump na retomada da reunião do G20 nesta terça-feira (15). O petista permaneceu escrevendo quando o republicano voltou ao salão onde o evento acontecia.
+
+✅ Siga o canal de notícias internacionais do g1 no WhatsApp ACOMPANHE o segundo dia da cúpula do G20 AO VIVO
+
+Os presidentes To Lam , do Vietnã, Lee Jae-myung , da Coreia do Sul e Claudia Sheinbaum , do México, além dos premiês do Japão e do Reino Unido, Sanae Takaichi e Andy Burnham, saíram de seus lugares para apertar a mão do americano.
+
+Já Lula, que usa um par de óculos escuros após fazer uma cirurgia nas pálpebras , manteve-se voltado para os papéis em que escrevia antes da chegada do presidente dos EUA.
+
+A entrada de Trump no salão foi anunciada pelo cerimonialista do evento, acompanhada por sons de cornetas e uma campainha.
+
+Lula ignora chegada de Trump no G20 e não levanta para cumprimentá-lo antes de sessão do G20 em 15 de dezembro de 2026. — Foto: Reuters
+
+O episódio ocorre em meio a um clima de tensão entre Lula e Trump. Os dois presidentes têm divergências sobre a política comercial dos Estados Unidos, especialmente após a imposição de tarifas sobre produtos brasileiros.
+
+Horas antes, Lula se reuniu com a presidente mexicana, Claudia Sheinbaum, e o primeiro-ministro canadense, Mark Carney. O encontro ocorreu à margem da cúpula do G20, em Miami, e teve como objetivo fortalecer a cooperação entre os três países .
+
+A reunião também foi uma forma de fazer um contraponto à influência de Trump nas Américas. Os três líderes têm criticado as políticas do republicano e buscam alternativas para reduzir a dependência econômica dos Estados Unidos.
+
+Durante o encontro, Lula voltou a criticar o tarifaço americano. Sem mencionar Trump diretamente, o brasileiro afirmou que as medidas impostas pelos Estados Unidos mudaram de forma "muito violenta" o comércio mundial.
+
+O petista também defendeu que Brasil, México e Canadá busquem novos parceiros comerciais e ampliem as oportunidades de negócios .
+
+"Vamos transmitir a mensagem de que não estamos apenas chorando pelo que perdemos. Não, estamos buscando novas oportunidades", afirmou Lula.
+
+Ao fim da reunião, os três países anunciaram uma nova estrutura de cooperação. O acordo prevê o fortalecimento das relações em áreas como comércio, minerais críticos, segurança alimentar, meio ambiente e combate ao crime organizado.
+
+Os líderes também concordaram em realizar uma nova cúpula trilateral em 2027.
+
+As críticas de Lula ao republicano também apareceram durante a própria cúpula do G20. Na última segunda-feira (14), o brasileiro condenou o uso de tarifas como instrumento de pressão econômica.
+
+Sem citar Trump, Lula afirmou que aceitar a "discriminação tarifária" entre países equivale a "usar o comércio como arma".
+
+Esta não é a primeira vez que Lula e Trump deixam de se cumprimentar durante um encontro internacional.
+
+Em junho, os dois presidentes também não trocaram cumprimentos após a foto oficial da cúpula do G7, realizada no Canadá.
+
+Na ocasião, Lula conversava com a presidente da Comissão Europeia, Ursula von der Leyen, quando Trump passou pelos dois. O americano seguiu caminhando, sem cumprimentar o brasileiro.
+
+Presidente dos Estados Unidos, Donald Trump, passa reto pelo presidente Lula, que não se levantou para o cumprimentar antes de sessão no G20 em 15 de dezembro de 2026. — Foto: Reuters
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Brasil não assina declaração do G20 e diz que governo Trump omitiu 'temas relevantes'
+
+Corinthians consegue liminar na Justiça e derruba rescisão do contrato de Yuri Alberto
+
+Giovana Cordeiro e Bianca Andrade posam de mãos dadas e trocam declarações nas redes sociais
+
+'Por que não fiz isso antes?': o que dizem empresas que já adotaram a 5x2
+
+Trump ignora Brasil ao responder sobre parceria brasileira com México e Canadá
+
+Carros elétricos viram alvo do tráfico no Rio de Janeiro; entenda motivos
+
+Posse de Lula terá festival de música na Esplanada; veja detalhes da programação
+
+--- Texto da reportagem (Folha) ---
+é correspondente nos Estados Unidos. Na Folha desde 2017, trabalhou na Ilustrada, Guia Folha e Cotidiano. Participou da cobertura das eleições municipais em 2024. Em 2025, contribuiu para a Folha a partir de Berlim, Alemanha. \r\n\r\n \r\n", "image": "https://f.i.uol.com.br/fotografia/2022/04/19/1650389346625ef1623d0fe_1650389346_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/isabella-menon.shtml"], "workLocation": { "@type": "Place", "name": "Washington" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884664800276059", "articlePublishTime": "2026-12-15T14:54:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-15T15:48:00Z", "author": "Isabella Menon", "categories": "Mundo", "hierarchy": "/mundo/", "section": "Mundo", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O presidente Lula (PT) foi o único líder de um país-membro do G20 , presente nos Estados Unidos para o evento, que não compareceu ao jantar oferecido por Donald Trump na noite desta segunda-feira (14), em Mar-a-Lago.
+
+O presidente da Rússia , Vladimir Putin , também não estava no jantar porque participou da cúpula por videoconferência, mas foi representado pelo chanceler Serguei Lavrov. Já a África do Sul foi desconvidada pelos EUA para a cúpula do G20.
+
+De acordo com aliados de Lula, sua ausência no jantar não teve significado político. Eles afirmam que o presidente já deixou de comparecer a jantares em outras cúpulas internacionais, como as do G20. Também atribuem a ausência ao fato de que o jantar foi realizado em Mar-a-Lago, que fica a mais de 115 quilômetros do empreendimento em Doral, onde aconteceram as discussões do G20.
+
+A previsão era de que, caso comparecesse ao evento, Lula retornasse ao hotel entre 0h e 1h. Havia ainda uma preocupação em poupar a voz do presidente devido à série de compromissos na manhã desta terça-feira (15) entre eles a reunião trilateral com os líderes de Canadá e México .
+
+Lula deixou de ir ao evento e também não compareceu ao almoço que aconteceu em Doral na segunda-feira. Outro almoço de trabalho estava previsto para esta terça-feira, mas ainda não havia confirmação da presença do presidente brasileiro.
+
+O petista está hospedado com sua comitiva no hotel Ritz-Carlton, no bairro de Coconut Grove, em Miami. A delegação brasileira optou por não ficar no resort de Trump em que a cúpula do G20 é sediada. Após a agenda do primeiro dia do G20, Lula não teve outras agendas e retornou para o hotel.
+
+No jantar, em Mar-a-Lago, foi servido coquetel de caranguejo gigante de entrada, seguido de filé bovino e robalo acompanhados de purê de batatas, cogumelos e molho bordalês, à base de vinho tinto. A sobremesa, batizada de American Royal Apple, combinava mousse de maçã, crocante de aveia e sorvete de baunilha.
+
+No evento, além dos líderes, estiveram presentes CEOs e aliados do Trump, como Sam Altman ( OpenAI ), Elon Musk ( Tesla ), Sundar Pichai ( Google ), Lisa Su (AMD), Alex Karp (Palantir) e Dario Amodei ( Anthropic ).
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: Senado aprova PL que define papel de BC, CVM e CMN na fiscalização do mercado de capitais
+Deram: Valor, Folha, CNN Brasil (3 veículos)
+Resumo: O plenário do Senado aprovou nesta terça-feira (15) um projeto de lei que estabelece o novo marco legal para as infraestruturas do mercado financeiro no âmbito do Sistema de Pagamentos Brasileiro (SPB). O texto, que volta à análise dos deputados federais, delimita as fronteiras de atuação entre o Banco Central, a Comissão de Valores Mobiliários (CVM) e o Conselho Monetário Nacional (CMN) na fiscalização do mercado de capitais. Originário do Executivo federal, o projeto tem o objetivo de alinhar o Brasil aos padrões internacionais recomendados pelo Banco de Compensações Internacionais (BIS)....
+Links: Valor: https://valor.globo.com/financas/noticia/2026/12/15/senado-aprova-pl-que-define-papel-de-bc-cvm-e-cmn-na-fiscalizao-do-mercado-de-capitais.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/senado-aprova-marco-legal-das-infraestruturas-do-mercado-financeiro.shtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/senado-aprova-novo-marco-legal-de-infraestruturas-do-mercado-financeiro/
+
+--- Texto da reportagem (Valor) ---
+O plenário do Senado aprovou nesta terça-feira (15) um projeto de lei que estabelece o novo marco legal para as infraestruturas do mercado financeiro no âmbito do Sistema de Pagamentos Brasileiro (SPB). O texto, que volta à análise dos deputados federais, delimita as fronteiras de atuação entre o Banco Central, a Comissão de Valores Mobiliários (CVM) e o Conselho Monetário Nacional (CMN) na fiscalização do mercado de capitais.
+
+Originário do Executivo federal, o projeto tem o objetivo de alinhar o Brasil aos padrões internacionais recomendados pelo Banco de Compensações Internacionais (BIS). Hoje, boa parte da regulação das câmaras de compensação, dos depositários centrais e das registradoras está dispersa em atos infralegais. Para o relator da matéria, senador Rogério Carvalho (PT-SE), elevar essas regras ao status de lei ordinária garante maior segurança jurídica aos participantes e solidez à fiscalização.
+
+O texto delimita formalmente as fronteiras de atuação entre o Banco Central, a Comissão de Valores Mobiliários (CVM) e o Conselho Monetário Nacional (CMN) na regulação e na supervisão das câmaras de compensação, depositários centrais e das registradoras, as infraestruturas do mercado financeiro.
+
+A proposta também cria base legal para exigir a interconexão e a interoperabilidade entre diferentes plataformas, permitindo transferências diretas entre distintos depositários centrais.
+
+Aprovado na Comissão de Constituição e Justiça (CCJ) do Senado na semana passada, tramitação do texto avançou depois que o relator ajustou o parecer para retirar um trecho que abria brecha para cartórios atuarem no registro e no depósito centralizado de ativos financeiros sem cumprir os mesmos requisitos prudenciais exigidos das demais instituições do setor.
+
+Carvalho deixou explícito que o registro previsto na lei se refere exclusivamente a ativos financeiros e valores mobiliários, sem se confundir com atos notariais e de registro público.
+
+Para mitigar o risco sistêmico em caso de calote de algum participante, o projeto reforça as blindagens patrimoniais. Os recursos separados pela operadora sob o regime de patrimônio de afetação, assim como os bens dados em garantia, ficam isolados e não podem ser bloqueados pela Justiça nem entram em processos de falência ou recuperação judicial.
+
+Caberá ao Banco Central (BC) definir quais infraestruturas são sistemicamente importantes. Nesses ambientes, contrapartes centrais ou garantidores asseguram a conclusão dos negócios se uma das partes falhar, função vedada ao BC e aos bancos públicos, salvo exceções legais.
+
+No parecer, o senador destaca a "responsabilidade jurídica e o papel econômico de mitigação do risco de contraparte" dessas operadoras. Caso as garantias não cubram eventuais perdas, o texto prevê o rateio dos prejuízos entre os participantes.
+
+As operadoras também terão de manter atualizado um plano de recuperação financeira aprovado pelo BC, que poderá determinar sua execução preventiva diante de sinais de deterioração. Segundo o relator, quanto mais antecipada for essa ação, "maiores são as chances de se restaurar sua solidez e viabilidade operacional".
+
+As instituições já em atividade terão prazo para se adaptar às novas exigências, entre elas a constituição obrigatória como sociedade anônima (S.A.). Grupos estrangeiros poderão atuar no país por meio de controladas locais, mediante autorização do BC, reciprocidade regulatória e cumprimento das regras de prevenção à lavagem de dinheiro.
+
+Transição gradual da nova modalidade entra em vigor nesta quarta-feira (16)
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Brasília O Senado aprovou na noite desta terça-feira (15) um projeto de lei que estabelece o novo marco legal para instituições que operam infraestruturas do mercado financeiro (IMF) , reunindo em uma única legislação normas e decretos sobre o tema.
+
+As IMF são sistemas, instituições e regras que viabilizam a negociação, a compensação, a liquidação, o registro e a custódia de ativos e recursos financeiros. A proposta é parte de um pacote voltado ao mercado de crédito apresentado pelo então ministro da Fazenda, Fernando Haddad, em abril de 2023.
+
+A premissa central do projeto é a convergência com os padrões estabelecidos internacionalmente e a ampliação da disponibilização de informações sobre os ativos e a segurança de que não estão sendo negociados com mais de um comprador.
+
+O texto aprovado no plenário trouxe um recuo em relação a uma versão anterior discutida na Comissão de Constituição e Justiça quanto ao papel exercido pelos cartórios nesse novo marco legal.
+
+A partir de uma pressão do setor, o texto previa que eles poderiam passar a ser registradores de garantias de ativos sem que precisassem cumprir as obrigações exigidas das empresas que atuam no setor, como ter capital social mínimo de R$ 30 milhões e manter dinheiro suficiente para suportar perdas decorrentes do risco geral dos negócios.
+
+Entre integrantes do setor financeiro, havia uma preocupação de que sem a integração dos sistemas, uma mesma garantia poderia ser registrada ligada a ativos diferentes.
+
+Por fim, essa previsão foi omitida do texto final por uma emenda de redação. Com a aprovação no Senado nesta noite, o projeto de lei segue para sanção presidencial.
+
+Segundo o texto, o Banco Central e a CVM (Comissão de Valores Mobiliários) serão responsáveis pela regulamentação da organização e governança das IMF, bem como do gerenciamento de riscos gerais do negócio e processamento de operações para liquidação. Além disso, prevê que as IMF deverão ser constituídas sob a forma de sociedade anônima.
+
+Na justificativa do projeto, assinada pelo ex-presidente do BC, Roberto Campos Neto , e pelo então secretário do Tesouro (hoje na secretaria-executiva da Fazenda), Rogério Ceron , é dito que há uma tendência global de digitalização de vários setores da economia, com reflexos nas atividades financeiras de pagamentos, o que tende a incrementar "ainda mais" a demanda pelos serviços prestados pelas IMFs.
+
+"Se, de um lado, a crescente entrada de novos agentes nesse segmento é auspiciosa sob a ótica concorrencial, é preciso garantir que a entrada e permanência desses agentes ocorra de forma eficiente e segura para a sociedade brasileira", diz a justificativa.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Vendas milionárias deste ano incluem jaqueta do Michael Jackson e camisa do Michael Jordan
+
+Corredor ferroviário Minas-Rio atraiu apenas um grupo empresarial, apesar de o Executivo ter anunciado interesse de pelo menos 11 investidores
+
+OUTRO LADO: Inepar promete buscar reparação judicial após acusações de credor
+
+Redução da jornada pode elevar custos do setor em até R$ 6,8 bilhões ao ano
+
+Empresas especializadas usam IA para prever movimento e ajustar equipes
+
+O C-Level é o canal de notícias de negócios, finanças, infraestrutura, agronegócios, inteligência artificial e economia sustentável da Folha de S.Paulo .
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: STF conclui julgamento sobre a implementação da escala 5x2; transição para a nova jornada de trabalho começa nesta quarta
+Deram: G1, Folha, Valor (3 veículos)
+Resumo: STF forma maioria para manter início da escala 5x2 nesta quarta-feira (16) O Supremo Tribunal Federal (STF) concluiu o julgamento de quatro ações que questionavam a regra de transição para o início da nova jornada de trabalho na escala 5x2. O relator Flávio Dino e os ministros Gilmar Mendes, Alexandre de Moraes, Cármen Lúcia, Cristiano Zanin, Dias Toffoli e Nunes Marques também votaram a favor da manutenção das novas normas. O ministro Luiz Fux divergiu e defendeu que o início da nova escala seja adiado para 3 de fevereiro (veja detalhes). O ministro Andre Mendonça acompanhou a divergência de...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/15/julgamento-no-stf-sobre-prazo-para-implementacao-da-escala-5x2-termina-nesta-terca-feira-placar-e-de-3x0-por-inicio-na-quarta.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trabalhadores-do-comercio-mudam-rotina-para-se-ajustar-a-nova-jornada-na-escala-5x2.shtml | Valor: https://valor.globo.com/legislacao/noticia/2026/12/15/escala-5x2-veja-quando-comeca-a-nova-jornada-de-trabalho.ghtml
+
+--- Texto da reportagem (G1) ---
+STF forma maioria para manter início da escala 5x2 nesta quarta-feira (16)
+
+O Supremo Tribunal Federal (STF) concluiu o julgamento de quatro ações que questionavam a regra de transição para o início da nova jornada de trabalho na escala 5x2 .
+
+O relator Flávio Dino e os ministros Gilmar Mendes, Alexandre de Moraes, Cármen Lúcia, Cristiano Zanin, Dias Toffoli e Nunes Marques também votaram a favor da manutenção das novas normas.
+
+O ministro Luiz Fux divergiu e defendeu que o início da nova escala seja adiado para 3 de fevereiro (veja detalhes) .
+
+O ministro Andre Mendonça acompanhou a divergência de Fux, mas o seu voto não foi divulgado.
+
+Fachin abriu uma nova divergência para além de Fux. O ministro entendeu não ser possível distribuir as 42 horas em jornadas diárias de até 8h24min sem adicional de horas extraordinárias, mas manteve o início da transição para quarta-feira (16).
+
+Com o resultado, ficam mantidas as regras definidas pelo Congresso Nacional, segundo as quais a jornada semanal passará de 44 horas para 42 horas e os trabalhadores terão direito a dois dias de descanso remunerado.
+
+Os ministros julgam quatro ações apresentadas por confederações que representam os setores do comércio, serviços, turismo e indústria.
+
+Elas pedem mais tempo para o início da primeira etapa da redução da jornada, de 44 para 42 horas semanais, e também questionam a distribuição das horas de trabalho, a compensação das folgas e os acordos coletivos.
+
+Dino, como relator, propôs manter a autorização para que empregadores distribuam a jornada intermediária de 42 horas semanais pelos 5 dias de trabalho, com expedientes diários de até 8 horas e 24 minutos, sem a incidência de adicional de hora extra pelos 24 minutos que ultrapassam as 8 horas habituais.
+
+O voto também fixa que a redução da jornada e a ampliação do repouso não podem reduzir salários, inclusive pisos.
+
+"A redução da jornada de trabalho constitui expressão de progresso social e relevante marco civilizatório, contribuindo para limitar a sujeição da vida humana às exigências da atividade produtiva e ampliar o tempo disponível para o descanso, a convivência familiar, o estudo, a participação na vida religiosa, cultural e comunitária e o desenvolvimento pessoal", afirmou o relator.
+
+Há ainda a possibilidade de que, caso os dois dias de repouso não sejam usufruídos na mesma semana, possam ser acordados, por meio de acordo ou convenção coletiva, para serem concedidos oito descansos no mês. A medida, no entanto, é considerada excepcional.
+
+Fux considera insuficiente o período de dois meses previsto para a primeira etapa da reforma e propõe ampliá-lo para 120 dias, com início em 3 de fevereiro de 2027. O ministro mantém, porém, o calendário de redução definitiva da jornada para 40 horas semanais em 2028.
+
+Fux também diverge quanto à validade dos acordos e convenções coletivas. Ele defende que as cláusulas sobre jornada e descanso negociadas antes da reforma sejam preservadas até o fim de sua vigência, em vez de perderem eficácia com a entrada em vigor das novas regras.
+
+Outra diferença envolve as pequenas empresas. Fux propõe dispensar microempreendedores individuais, microempresas e empresas de pequeno porte da etapa intermediária de redução para 42 horas semanais. Nesse caso, os estabelecimentos passariam diretamente ao regime de 40 horas semanais e dois dias de descanso em 2028.
+
+O ministro ainda defende que regimes especiais de trabalho já previstos em lei ou regulamento continuem integralmente válidos até a aprovação de uma nova legislação, evitando que as regras gerais da reforma sejam aplicadas imediatamente a essas categorias.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Brasil não assina declaração do G20 e diz que governo Trump omitiu 'temas relevantes'
+
+Corinthians consegue liminar na Justiça e derruba rescisão do contrato de Yuri Alberto
+
+Giovana Cordeiro e Bianca Andrade posam de mãos dadas e trocam declarações nas redes sociais
+
+'Por que não fiz isso antes?': o que dizem empresas que já adotaram a 5x2
+
+Trump ignora Brasil ao responder sobre parceria brasileira com México e Canadá
+
+Carros elétricos viram alvo do tráfico no Rio de Janeiro; entenda motivos
+
+Posse de Lula terá festival de música na Esplanada; veja detalhes da programação
+
+--- Texto da reportagem (Folha) ---
+Participante da 70ª turma do Programa de Treinamento em Jornalismo Diário. Natural de Porto Velho (RO), formado em Jornalismo pela Unesp (Universidade Estadual de São Paulo) \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/03/27/177464004569c6dbadb9749_1774640045_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/guilherme-matos.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/14/17972954356b208d4b690b2_1797295435_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Guilherme Matos" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/14/17972952566b208c98e8dff_1797295256_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Guilherme Matos" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/14/17972955516b208dbf3ecc9_1797295551_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Guilherme Matos" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/15/17973494376b21603d64263_1797349437_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Danilo Verpa" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884582188965228", "articlePublishTime": "2026-12-15T08:22:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-15T19:47:00Z", "author": "Marcela Marcos,Guilherme Matos", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+"Confesso que não era o que eu gostaria: ter de trabalhar mais diariamente por uma folga que deveria ser direito de todos. Deve ficar mais cansativo. Por outro lado, se conseguirmos folgas 'casadas' [consecutivas], terei mais qualidade de vida", afirma Kaillany Moraes, 22, vendedora da loja Shoulder do shopping Cidade São Paulo, na região central da capital paulista.
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: Brasil terá alerta por celular para casos de desaparecidos, aprova Senado
+Deram: CNN Brasil, Agência Senado (2 veículos)
+Resumo: O Plenário aprovou nesta terça-feira (15) um projeto de lei que estabelece a obrigatoriedade de alerta imediato em casos de desaparecimento de crianças, adolescentes, idosos e pessoas com deficiência. Chamado Alerta Pri, o aviso deverá ser enviado de forma gratuita pelas empresas de telefonia móvel aos usuários que estiverem nas regiões onde ocorrerem os desaparecimentos. Aprovado em votação simbólica, o PL 3.543/2025 será encaminhado à sanção presidencial. A proposta, apresentada pelo deputado Delegado Francischini (Solidariedade-PR), recebeu parecer favorável do senador Eduardo Girão...
+Links: Agência Senado: https://www12.senado.leg.br/noticias/materias/2026/12/15/brasil-tera-alerta-por-celular-para-casos-de-desaparecidos-aprova-senado | CNN Brasil: https://www.cnnbrasil.com.br/politica/senado-aprova-isencao-tributaria-para-fifa-realizar-copa-feminina-no-brasil/
+
+--- Texto da reportagem (Agência Senado) ---
+Compartilhe este conteúdo no Whatsapp Compartilhe este conteúdo no Facebook Compartilhe este conteúdo no X Compartilhe este conteúdo no Telegram Compartilhe este conteúdo no Linkedin
+
+O Plenário aprovou nesta terça-feira (15) um projeto de lei que estabelece a obrigatoriedade de alerta imediato em casos de desaparecimento de crianças, adolescentes, idosos e pessoas com deficiência. Chamado Alerta Pri, o aviso deverá ser enviado de forma gratuita pelas empresas de telefonia móvel aos usuários que estiverem nas regiões onde ocorrerem os desaparecimentos.
+
+Aprovado em votação simbólica, o PL 3.543/2025 será encaminhado à sanção presidencial. A proposta, apresentada pelo deputado Delegado Francischini (Solidariedade-PR), recebeu parecer favorável do senador Eduardo Girão (Novo-CE).
+
+A proposta altera o Estatuto da Criança e do Adolescente (ECA), o Estatuto da Pessoa Idosa e o Estatuto da Pessoa com Deficiência para incluir a obrigatoriedade da emissão de alertas sobre desaparecimentos.
+
+O texto também determina que a investigação comece imediatamente após a comunicação do desaparecimento aos órgãos competentes. Esses órgãos deverão informar o caso a portos, aeroportos, polícias rodoviárias e empresas de transporte interestadual e internacional.
+
+A proposta ainda altera a lei que instituiu a Política Nacional de Busca de Pessoas Desaparecidas. A divulgação dos casos por empresas de telefonia móvel passa a integrar as diretrizes da política.
+
+O poder público também poderá firmar convênios com operadoras de telefonia e provedores de aplicações de internet, especialmente serviços de mensagens e redes sociais, para a emissão dos alertas. Atualmente a legislação prevê essa possibilidade apenas para emissoras de rádio e televisão.
+
+A coordenação, a validação e a autorização dos avisos ficarão a cargo de autoridade designada pelo Poder Executivo. O objetivo é padronizar as informações, evitar falsas comunicações e impedir o uso indevido do sistema.
+
+O nome Alerta Pri homenageia Priscila Belfort, desaparecida em 2004, no centro do Rio de Janeiro, depois de sair do trabalho para almoçar. Ela nunca foi encontrada. O caso mobilizou familiares, ativistas e autoridades e inspirou a criação de um sistema de alertas com o mesmo nome no estado do Rio de Janeiro, em 2022.
+
+O projeto se inspira no modelo norte-americano Amber Alert (America's Missing: Broadcast Emergency Response), criado em 1996. No Brasil, uma iniciativa semelhante foi implantada em 2023, por meio de acordo de cooperação técnica entre o Ministério da Justiça e Segurança Pública e a empresa Meta.
+
+A aprovação do PL 3.543/2025 foi saudada por Eduardo Girão e pelo senador Jorge Seif (PL-SC).
+
+Agência Senado (Reprodução autorizada mediante citação da Agência Senado)
+
+MAIS NOTÍCIAS SOBRE: Plenário do Senado Senador Eduardo Girão Senador Jorge Seif Adolescentes Crianças Idosos Pessoa com deficiência Segurança Pública
+
+--- Texto da reportagem (CNN Brasil) ---
+O Senado aprovou, nesta terça-feira (15), em votação simbólica, o projeto que concede benefícios tributários e aduaneiros para a realização da Copa do Mundo Feminina de 2027 no Brasil .
+
+A competição será disputada de 24 de junho a 25 de julho de 2027, com 32 seleções e 64 partidas em oito cidades. Será a primeira realizada na América do Sul .
+
+De autoria do Executivo, o projeto já passou pela Câmara dos Deputados na semana passada. No Senado, a relatora, Leany Lemos (PSB-DF), não fez alterações no texto , que agora segue para sanção presidencial.
+
+O texto isenta de tributos federais a importação de itens usados na organização e na realização do evento , como alimentos, suprimentos médicos, combustíveis e materiais promocionais. A medida também alcança bens duráveis de até US$ 2.200 por unidade .
+
+Equipamentos duráveis poderão entrar no país com a cobrança suspensa. A suspensão vira isenção se eles forem reexportados ou doados.
+
+Entre os beneficiados estão a Fifa (Federação Internacional de Futebol) e suas subsidiárias, a emissora responsável pela transmissão oficial, confederações, associações e prestadores de serviços.
+
+Conforme o caso, há isenção de tributos como IR (Imposto sobre a Renda), IOF (Imposto sobre Operações Financeiras), CSLL (Contribuição Social sobre o Lucro Líquido), PIS (Programa de Integração Social)/Pasep (Programa de Formação do Patrimônio do Servidor Público) e Cofins (Contribuição para o Financiamento da Seguridade Social).
+
+Jogadoras, árbitros, voluntários e integrantes de delegações que não moram no Brasil ficarão isentos do Imposto de Renda sobre rendimentos ligados ao evento, incluindo salários e premiações. Para ter acesso aos benefícios, pessoas e empresas precisarão se habilitar previamente na Receita Federal.
+
+O governo estima que deixará de arrecadar R$ 46,76 milhões em 2026 , R$ 72,45 milhões em 2027 e R$ 4,76 milhões em 2028.
+
+Para compensar a perda deste ano, o Executivo aponta o aumento da arrecadação com a elevação do IPI (Imposto sobre Produtos Industrializados) e do preço mínimo dos cigarros. Segundo a relatora, disse que a proposta de Orçamento de 2027 já prevê renúncia de R$ 263 milhões relativa à Copa, acima da estimativa de R$ 72,45 milhões para o ano.
+
+Parte dos incentivos terá duração de até cinco anos após o torneio. É o caso dos voltados ao fundo de legado e a doações para projetos de sustentabilidade. Segundo o parecer, o fundo tem entre suas finalidades o desenvolvimento do futebol feminino e juvenil, a melhoria da infraestrutura esportiva, a proteção infantil e a promoção da saúde pública.
+
+=== NOTÍCIA 8 · editoria sugerida: Direito ===
+Título: Dosimetria: o que pode mudar nas penas de Bolsonaro e outros condenados
+Deram: CNN Brasil, BBC Brasil, G1 (3 veículos)
+Resumo: STF validou legislação aprovada pelo Congresso ao concluir julgamento nesta terça-feira (15) e abriu caminho para que defesas de condenados pela trama golpista peçam revisão das penas; cada caso ainda será analisado individualmente pelo Supremo
+Links: CNN Brasil: https://www.cnnbrasil.com.br/politica/dosimetria-o-que-pode-mudar-nas-penas-de-bolsonaro-e-outros-condenados/ | BBC Brasil: https://www.bbc.com/portuguese/articles/c9kgmj5473dxo?at_medium=RSS&at_campaign=rss | G1: https://g1.globo.com/politica/noticia/2026/12/16/bolsonaro-generais-e-outros-condenados-por-atos-golpistas-podem-pedir-reducao-de-penas-apos-aval-do-stf-a-lei-da-dosimetria.ghtml
+
+--- Texto da reportagem (CNN Brasil) ---
+O STF (Supremo Tribunal Federal) validou nesta terça-feira (15) a Lei da Dosimetria , que altera as regras de cálculo e de cumprimento das penas e pode beneficiar o ex-presidente Jair Bolsonaro (PL) e centenas de condenados pelos atos de 8 de janeiro de 2023 e pela trama golpista.
+
+Com o fim do julgamento, as defesas podem pedir a revisão das penas e a antecipação da progressão de regime. Em alguns casos, a aplicação das novas regras poderá levar à saída do regime fechado.
+
+A decisão, no entanto, não reduz as penas automaticamente . O Supremo deverá analisar cada situação individualmente, considerando a participação do condenado nos crimes e o tempo de prisão já cumprido.
+
+A lei foi promulgada em maio, depois de o Congresso derrubar o veto integral do presidente Luiz Inácio Lula da Silva (PT). Seus efeitos estavam suspensos por decisão do ministro Alexandre de Moraes até que o plenário analisasse a constitucionalidade da norma.
+
+Condenado a 27 anos e três meses de prisão em setembro de 2025 por liderar a trama golpista, Bolsonaro cumpre prisão domiciliar humanitária por determinação do Supremo.
+
+Advogados, especialistas e parlamentares que acompanham o caso estimam que o tempo de cumprimento da pena em regime fechado poderia cair para cerca de 2 anos e 4 meses . Nesse cenário, o ex-presidente poderia reunir condições para progredir a um regime menos rigoroso entre o fim de 2027 e o início de 2028.
+
+A estimativa, porém, é anterior ao voto de Moraes no julgamento. Embora tenha defendido a validade integral da lei, o ministro indicou critérios que podem limitar a redução da pena de Bolsonaro .
+
+O principal ponto em debate é a possibilidade de deixar de somar as penas por golpe de Estado e abolição violenta do Estado Democrático de Direito. Pela nova lei, quando os dois crimes forem cometidos no mesmo contexto, deve ser aplicada a pena do mais grave, aumentada de um sexto até a metade, em vez da soma das duas punições.
+
+Moraes defendeu que as penas continuem sendo somadas quando os crimes decorrerem de mais de uma ação ou omissão.
+
+Como mostrou a CNN , interlocutores do Supremo avaliam que esse entendimento abre margem para a manutenção das penas de Bolsonaro , já que sua condenação considerou uma série de iniciativas golpistas em diferentes momentos do mandato .
+
+A mudança com potencial de produzir efeitos mais imediatos é a redução do tempo mínimo de pena a cumprir para a transferência a um regime menos rigoroso.
+
+Para réus primários condenados por crimes contra o Estado Democrático de Direito, o percentual exigido cai de 25% para um sexto da pena, o equivalente a cerca de 16,7%. Na prática, os condenados poderão pedir mais cedo a passagem do regime fechado para o semiaberto, por exemplo.
+
+O benefício, no entanto, continuará condicionado ao cumprimento dos demais requisitos legais e à autorização judicial.
+
+“A progressão de regime permanece condicionada ao cumprimento do requisito objetivo, à avaliação do mérito do condenado e à decisão do juízo da execução” , afirmou Moraes em seu voto.
+
+A lei tende a ter efeitos mais amplos sobre os condenados cuja atuação se concentrou nos ataques às sedes dos Três Poderes, em 8 de janeiro de 2023.
+
+Além da possibilidade de substituir a soma das penas por golpe de Estado e abolição violenta do Estado Democrático de Direito, a norma prevê redução de um terço a dois terços das penas por crimes contra as instituições democráticas cometidos em “contexto de multidão” .
+
+O benefício não vale para financiadores e líderes, o que tende a excluir Bolsonaro e outros integrantes dos principais núcleos da trama golpista.
+
+Em seu voto, o ministro Flávio Dino defendeu que o benefício não decorra apenas da presença do condenado em meio à multidão . Segundo ele, será preciso verificar se o réu agiu efetivamente sob a influência do tumulto. O percentual de redução deverá levar em conta a intensidade dessa influência e a conduta de cada condenado.
+
+A lei também permite a remição de pena (abatimento de dias da condenação) por trabalho ou estudo durante a prisão domiciliar . A regra geral prevê a redução de um dia de pena a cada três dias de trabalho ou 12 horas de frequência escolar.
+
+A concessão dependerá da comprovação das atividades e da fiscalização judicial. A medida também poderá alcançar Bolsonaro, que cumpre pena em casa.
+
+Levantamento da ASFAV (Associação dos Familiares e Vítimas do 8 de Janeiro) aponta que até 549 réus dos processos ligados aos atos golpistas poderão ser alcançados pela lei . Desse total, 453 já foram condenados e 96 respondem a processos em andamento.
+
+Os grupos se sobrepõem, já que um mesmo condenado pode ter direito a mais de um benefício. Os números representam o universo máximo de potenciais beneficiados e dependerão da interpretação da lei pelo Supremo e da análise de cada processo.
+
+Com a validação da lei, os condenados poderão pedir a aplicação das novas regras, inclusive nos casos em que já não cabe recurso contra a condenação. A Constituição determina que mudanças na lei penal retroajam quando forem mais favoráveis ao réu .
+
+Caberá a Moraes, relator dos processos sobre a trama golpista e os atos de 8 de janeiro, analisar os pedidos de recálculo das penas e de revisão das condições de cumprimento sob sua relatoria. Nos casos em que o novo cálculo mostrar que o condenado já cumpriu o tempo mínimo para a progressão, poderá haver autorização judicial para a transferência a um regime menos rigoroso.
+
+--- Texto da reportagem (BBC Brasil) ---
+O Supremo Tribunal Federal (STF) concluiu nesta terça-feira (15/12) o julgamento da Lei da Dosimetria, concordando com a validade da legislação aprovada pelo Congresso. Com isso, a pena do ex-presidente Jair Bolsonaro (PL) pode ser reduzida.
+
+Também podem ser beneficiados outros 454 condenados pelos atos de 8 de janeiro de 2023 , em que as sedes dos Três Poderes foram invadidas e depredadas.
+
+O relator, Alexandre de Moraes, votou pela validade da lei e foi acompanhado por cinco ministros (Dias Toffoli, Gilmar Mendes, Cristiano Zanin, Nunes Marques e Cármen Lúcia). Dois ministros acompanharam o relator com ressalvas (Flávio Dino e André Mendonça). Outros dois ministros divergiram do relator (Edson Fachin e Luiz Fux).
+
+O julgamento começou em 4 de dezembro no plenário virtual, modalidade em que os ministros apenas depositam seus votos por escrito. Os ministros tinham até as 23h59 desta terça para votar.
+
+As quatro ações que questionaram a lei foram apresentadas pela Associação Brasileira de Imprensa (ABI), pela federação PSOL-Rede, pelo PDT e pela federação formada por PT, PCdoB e PV. Os autores argumentaram que a norma viola o princípio da proporcionalidade, compromete a proteção constitucional da democracia e teve irregularidades na tramitação no Congresso.
+
+Com a lei considerada constitucional pelo STF, a pena de Bolsonaro — atualmente em prisão domiciliar — pode cair de 27 anos e 3 meses de prisão para cerca de 22 anos. Além disso, ele poderá progredir do regime fechado em menos de 4 anos. Sem a lei, ele só mudaria de regime após 7 anos de cumprimento de pena.
+
+A redução, porém, não é automática. As defesas dos condenados terão que solicitar à Justiça a revisão das penas. Nos casos do 8 de Janeiro, quem fará essa análise será Moraes, relator dos processos.
+
+O ministro, alvo do bolsonarismo por ter sido o relator do julgamento que condenou o ex-presidente por tentativa de golpe, votou pela constitucionalidade de toda a Lei da Dosimetria, aprovada em dezembro de 2025 pelo Congresso. Em janeiro deste ano, o presidente Luiz Inácio Lula da Silva (PT) rejeitou integralmente a lei , mas seu veto foi derrubado pelos parlamentares.
+
+O julgamento no STF ocorreu em um momento em que Moraes está pressionado por ameaças de impeachment no Senado, após surgirem suspeitas de envolvimento ilegal com o ex-banqueiro Daniel Vorcaro, do Banco Master.
+
+Ao votar pela constitucionalidade da lei, Moraes considerou legítima a escolha do Congresso por reduzir penas. Por outro lado, o ministro reforçou que seria inconstitucional conceder anistia aos condenados, com perdão dos crimes.
+
+"A Constituição não autoriza que instrumentos destinados à preservação da ordem constitucional sejam convertidos em fatores de seu enfraquecimento", escreveu na decisão.
+
+"Não há, portanto, dúvidas sobre a inconstitucionalidade de eventuais indultos ou anistias que pretendam conceder perdão – total ou parcial – a condenados pelos gravíssimos crimes contra o Estado Democrático de Direito e tentativa de golpe de Estado."
+
+A Lei da Dosimetria alterou o Código Penal e a Lei de Execução Penal para diminuir as penas dos condenados pelos atos do 8 de Janeiro e permitir uma progressão mais rápida de regime — ou seja, para evoluir do regime de prisão fechado para um regime semiaberto ou aberto.
+
+Uma das mudanças estabelece que uma pessoa não pode sofrer uma condenação simultânea dos crimes de abolição violenta do Estado Democrático de Direito e de tentativa de golpe de Estado.
+
+Dessa forma, quando houver essa dupla condenação, a pena menor deverá ser desconsiderada. Em compensação, a pena mais alta será ampliada de um sexto até metade, conforme previsto no artigo 70 do Código Penal.
+
+Segundo o defensor público Felipe Lima de Almeida, professor convidado de direito penal na Fundação Getúlio Vargas, no caso de Bolsonaro seria desconsiderada a pena recebida pelo crime de abolição violenta do Estado Democrático de Direito, fixada em seis anos e seis meses de reclusão.
+
+Por outro lado, a pena de oito anos e dois meses de reclusão recebida pelo crime de tentativa de golpe de Estado seria ampliada em um sexto para 9 anos, 6 meses e 10 dias.
+
+Ele explica que aumentos maiores que um sexto só costumam ocorrer quando há mais de dois crimes cujas penas são descartadas — diferente da situação do ex-presidente, em que apenas a condenação por abolição violenta do Estado Democrático de Direito seria desconsiderada.
+
+Com isso, sua condenação total, de 27 anos e 3 meses, cairia para 22 anos, 1 mês e 10 dias.
+
+Outra mudança que o beneficia é a progressão mais rápida. O tempo mínimo exigido para evolução de regime, no caso de Bolsonaro, cairia de 25% para cerca de 16%, com a lei da dosimetria.
+
+Ou seja, em vez de ter que cumprir ao menos um quarto da sua pena em regime fechado, ele seria obrigado a cumprir apenas um sexto.
+
+Considerando essas duas mudanças, a redução de pena e a exigência de apenas um sexto de cumprimento dessa pena, a Lei da Dosimetria permitiria a Bolsonaro progredir de regime com cerca de 3 anos e 8 meses. Sem essas mudanças, a progressão ocorreria com cerca de 7 anos.
+
+A lei prevê ainda que o condenado pode reduzir sua pena ao comprovar trabalho, estudo ou leitura na prisão domiciliar — antes da lei, essa redução só poderia ser pleiteada por quem cumpre a pena na prisão. Bolsonaro, porém, teria que comprovar que está trabalhando, estudando ou lendo livros para ter esse benefício.
+
+Uma quarta mudança prevista não beneficia o ex-presidente. Segundo as novas regras, haverá redução entre 1/3 e 2/3 das penas se os crimes forem praticados em contexto de "multidão". Esse benefício, no entanto, não alcança quem foi considerado pela Justiça como organizador, financiador ou líder dos atos, caso de Bolsonaro.
+
+Ao votar pela constitucionalidade da norma, Moraes destacou que a Lei da Dosimetria não aboliu nenhum tipo penal, mas apenas estabeleceu nova regra de "concurso de crimes" (forma de calcular as penas quando há dois ou mais crimes praticados).
+
+=== NOTÍCIA 9 · editoria sugerida: Direito ===
+Título: Fux adia análise de afastamento de Andrei, critica ausência de Gilmar e cita deferência a Fachin
+Deram: Folha, JOTA, G1 (3 veículos)
+Resumo: O presidente da Segunda Turma do STF (Supremo Tribunal Federal), Luiz Fux , anunciou nesta terça-feira (15) o adiamento da análise da ação sobre o afastamento do diretor-geral da Polícia Federal , Andrei Rodrigues .
+Links: Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/fux-adia-analise-de-afastamento-de-andrei-critica-ausencia-de-gilmar-e-cita-deferencia-a-fachin.shtml | JOTA: https://www.jota.info/stf/do-supremo/fux-reclama-de-ausencia-de-gilmar-adia-julgamento-sobre-andrei-e-diz-que-fachin-interveio | G1: https://g1.globo.com/politica/noticia/2026/12/15/apos-pedido-de-fachin-e-sem-gilmar-mendes-segunda-turma-do-stf-adia-analise-de-afastamento-de-diretor-geral-da-pf.ghtml
+
+--- Texto da reportagem (Folha) ---
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O presidente da Segunda Turma do STF (Supremo Tribunal Federal), Luiz Fux , anunciou nesta terça-feira (15) o adiamento da análise da ação sobre o afastamento do diretor-geral da Polícia Federal , Andrei Rodrigues .
+
+O magistrado fez críticas à ausência do ministro Gilmar Mendes e citou a necessidade de ter "deferência" a um pedido do presidente da corte, Edson Fachin , para que o caso não fosse julgado nesta semana.
+
+Andrei e o diretor de Inteligência da corporação, Leandro Almada, foram afastados do cargo pelo ministro André Mendonça em 8 de setembro. No dia seguinte, porém, o ministro Flávio Dino determinou a reintegração de ambos nos cargos . Depois, Fachin anulou as duas decisões, o que, na prática, manteve os dois à frente da corporação.
+
+Fux disse nesta terça que, após Fachin ter devolvido a relatoria sobre o Banco Master ao ministro André Mendonça, havia entendido que "tudo que é pertinente" ao caso também estava liberado para ser pautado na Segunda Turma da corte.
+
+No entanto, o magistrado disse que foi informado por Fachin de que ainda há um pedido de suspensão de liminar da AGU (Advocacia-Geral da União) sobre o tema sob relatoria da presidência.
+
+Segundo Fux, o chefe do tribunal enviou "uma mensagem extremamente harmoniosa e urbana" com "uma dúvida e uma ponderação" sobre o julgamento do caso pela turma e que ele entendeu adequado "haver deferência ao presidente".
+
+O magistrado também aproveitou para fazer críticas à ausência de Gilmar Mendes, com quem tem vivido duros embates em meio à crise desencadeada pelo caso Master.
+
+Fux afirmou que o colega "liberou o voto, mas não compareceu" ao colegiado e que tem sentido falta de Gilmar na Segunda Turma.
+
+"Queria destacar, em nome da nossa turma, que nós temos sentido a falta de sua excelência o ministro Gilmar, a falta institucional para podermos julgar mais processos e também a falta daquele debate republicano democrático que nós sempre temos", disse.
+
+Fux afirmou que sua "filosofia sempre foi a de que o dissenso é saudável em corte constitucional e não tem ligação com ideia de discórdia".
+
+E concluiu: "Mas infelizmente nós temos sentido essa falta desse debate com as ausências do ministro Gilmar".
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Mais de 180 reportagens e análises publicadas a cada dia. Um time com mais de 200 colunistas e blogueiros. Um jornalismo profissional que fiscaliza o poder público, veicula notícias proveitosas e inspiradoras, faz contraponto à intolerância das redes sociais e traça uma linha clara entre verdade e mentira. Quanto custa ajudar a produzir esse conteúdo?
+
+Os comentários não representam a opinião do jornal; a responsabilidade é do autor da mensagem.
+
+As principais notícias da semana sobre o cenário jurídico e conteúdos exclusivos
+
+As principais notícias da semana sobre o cenário jurídico e conteúdos exclusivos
+
+Ministros analisam quatro ações contra prazo para redução da jornada, que cai para 42 horas neste ano
+
+Ministro do Planejamento afirma à Folha que é 'obsessão' do governo dar um sinal fiscal forte, que ajude o Banco Central a reduzir os juros
+
+Por tradição, declaração final precisa de consenso entre países-membros; documento divulgado isola Brasil
+
+O jornal Folha de S.Paulo (1921 - 2026) é publicado pela Empresa Folha da Manhã S.A. CNPJ: 60.579.703/0001-48
+
+--- Texto da reportagem (G1) ---
+Sessão da Segunda Turma do STF desta terça-feira (15) — Foto: Antonio Augusto/STF
+
+O ministro Luiz Fux retirou da pauta de julgamentos desta terça-feira (15) da Segunda Turma do Supremo Tribunal Federal ( STF ) a análise do afastamento do diretor-geral da Polícia Federal, Andrei Passos Rodrigues.
+
+Foi a última sessão da turma antes do recesso do Judiciário. Com isso, o colegiado só volta a se reunir em fevereiro.
+
+O adiamento ocorreu após Fux, presidente do colegiado, receber uma mensagem do presidente do STF, Edson Fachin.
+
+Segundo Fux, Fachin lembrou que o processo que trata do afastamento de Andrei ainda está sob relatoria da Presidência mesmo após a devolução do caso Master para a condução pelo ministro André Mendonça.
+
+O afastamento de Andrei da chefia da PF foi mais um desdobramento da disputa entre as alas do STF. Primeiro, no começo de setembro, Mendonça determinou o afastamento preventivo do diretor-geral da Polícia Federal e do diretor de Inteligência Policial da corporação, Leandro Almada da Costa.
+
+O ministro alegou desvio de finalidade com produção de relatórios de inteligência e monitoramente indevido de autoridades . Essa decisão chegou a ter maioria formada na Segunda Turma, no mesmo dia , no plenário virtual para ser confirmada, mas o minstro Gilmar Mendes pediu vista, ou seja, mais tempo para analisar o caso.
+
+Pedido de vista do ministro Gilmar Mendes suspendeu o julgamento sobre o afastamento de Andrei Rodrigues da direção da PF — Foto: Gustavo Moreno/STF
+
+No dia seguinte, o ministro Flávio Dino atendeu um pedido do próprio Andrei e o devolveu para o cargo. A disputa de liminares levou Fachin a atender um pedido da Advocacia-Geral da União (AGU) e suspender as decisões individuais dos colegas.
+
+Fachin determinou que o tema ficaria com a Presidência e pediu ainda manifestação da Procuradoria-Geral da República, que deu parecer contra a saída de Andrei.
+
+Sem decisão de Fachin e com o fim do prazo de 90 dias da vista de Gilmar, Fux decidiu retomar a discussão na Segunda Turma.
+
+Segunda Turma julgaria decisão de afastamento de Andrei Rodrigues do cargo de diretor-geral da Polícia Federal — Foto: Ton Molina/Agência Senado
+
+Gilmar chegou a mandar um ofício questionando a inclusão em pauta e ressaltando que o tema era de competência da Presidência.
+
+No começo da sessão desta terça (15) , o ministro, no entanto, informou que recebeu uma mensagem mensagem harmoniosa e urbana de Fachin de que o processo continuava na Presidência e citou que não poderia analisar a questão também pela ausência de Gilmar, que já tinha comunicado que não poderia comparecer antes da inclusão do caso na pauta.
+
+Fux citou "deferência à autoridade" de Fachin que deve ser respeitada por todos os ministros. E criticou Gilmar.
+
+"Há falta institucional, para podermos julgar mais processos, e há falta do debate republicano e democrático que sempre temos. Nossa filosofia sempre foi a de que o dissenso é saudável e não tem ligação com a ideia de discórdia. Mas temos sentido falta desse debate com a ausência do ministro", disse.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Brasil não assina declaração do G20 e diz que governo Trump omitiu 'temas relevantes'
+
+Corinthians consegue liminar na Justiça e derruba rescisão do contrato de Yuri Alberto
+
+Giovana Cordeiro e Bianca Andrade posam de mãos dadas e trocam declarações nas redes sociais
+
+'Por que não fiz isso antes?': o que dizem empresas que já adotaram a 5x2
+
+Trump ignora Brasil ao responder sobre parceria brasileira com México e Canadá
+
+Carros elétricos viram alvo do tráfico no Rio de Janeiro; entenda motivos
+
+Posse de Lula terá festival de música na Esplanada; veja detalhes da programação
+
+=== NOTÍCIA 10 · editoria sugerida: Direito ===
+Título: STF rejeita ação que pede 2º turno na eleição para governador do RJ
+Deram: Folha, G1 Rio, Valor (3 veículos)
+Resumo: Por maioria, o STF (Supremo Tribunal Federal) decidiu, em julgamento concluído nesta terça-feira (15), encerrar uma ação do PSD que pedia a realização de um segundo turno na eleição para governador do Rio de Janeiro .
+Links: Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/toffoli-acompanha-zanin-e-stf-tem-3-votos-a-1-contra-acao-por-2o-turno-no-rj.shtml | G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/eleicoes/2026/noticia/2026/12/15/votacao-stf-acao-2o-turno-no-rj.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/15/stf-forma-maioria-para-extinguir-ao-do-psd-que-pede-segundo-turno-no-rio.ghtml
+
+--- Texto da reportagem (Folha) ---
+Editor-assistente de Política , antes editor-assistente de Economia , redator da edição impressa e repórter de Política. Paulistano e formado em relações internacionais pela USP , está na Folha desde 2022, quando participou do 66º Programa de Treinamento em Jornalismo Diário . \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/06/02/17804361656a1f4cc598f45_1780436165_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/matheus-tupina.shtml","https://www.linkedin.com/in/matheus-gregorio-tupina-silva-12750016a/","https://www.facebook.com/matheusgregorts","https://twitter.com/matheusgregorts","https://www.instagram.com/matheusgregorts/"], "workLocation": { "@type": "Place", "name": "São Paulo" } },{ "@type": "Person", "name": "Italo Nogueira", "description": " Formado em Jornalismo pela ECO\/UFRJ em 2007, recebeu a Medalha Chico Mendes de Resistência (2009) e obteve por duas vezes menção honrosa no Prêmio Direitos Humanos de Jornalismo ( 2009 e 2014 ). \r\n", "image": "https://f.i.uol.com.br/fotografia/2022/03/29/16486049026243b6e684d2d_1648604902_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/italo-nogueira.shtml","https://twitter.com/italonogueira_","https://www.instagram.com/italo.jornalista"], "workLocation": { "@type": "Place", "name": "Rio de Janeiro" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/11/12/17945186106af62e52b621e_1794518610_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Pedro Ladeira - 12.nov.26" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884642425500441", "articlePublishTime": "2026-12-15T08:47:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-16T00:02:00Z", "author": "Matheus Tupina,Italo Nogueira", "categories": "Poder", "hierarchy": "/poder/", "section": "Poder", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Por maioria, o STF (Supremo Tribunal Federal) decidiu, em julgamento concluído nesta terça-feira (15), encerrar uma ação do PSD que pedia a realização de um segundo turno na eleição para governador do Rio de Janeiro .
+
+Prevaleceu o entendimento do relator, Cristiano Zanin , de que a coligação de Eduardo Paes (PSD), derrotado por Douglas Ruas ( PL ) após retotalização dos votos sem a candidatura de Anthony Garotinho ( Republicanos ), deveria primeiro esgotar todos os recursos no TSE (Tribunal Superior Eleitoral) antes de levar o caso ao Supremo.
+
+Acompanharam o relator os ministros Alexandre de Moraes , Dias Toffoli , Cármen Lúcia , Kassio Nunes Marques , André Mendonça e Luiz Fux .
+
+Gilmar Mendes abriu a divergência, no que foi seguido pelos ministros Flávio Dino e Edson Fachin . O decano do tribunal apenas defendeu a continuidade da ação, sem se manifestar sobre a realização de um segundo turno no Rio de Janeiro.
+
+--- Texto da reportagem (G1 Rio) ---
+O STF formou maioria nesta terça-feira (15) para rejeitar a ação do PSD que pedia segundo turno no Rio de Janeiro. O placar está em 6 a 3.
+
+6 ministros acompanharam o relator, Cristiano Zanin, para encerrar o processo sem avaliar o mérito. Outros 3 divergem, defendendo a análise da ação.
+
+A disputa envolve decisão do TSE que retirou 274.411 votos de Anthony Garotinho do cálculo. Isso elevou Douglas Ruas de 49,27% para 50,88% dos votos válidos.
+
+O PSD contesta a exclusão e quer o segundo turno. Gilmar Mendes defendeu que o Supremo julgue o caso por envolver normas constitucionais.
+
+Cristiano Zanin considerou a via judicial inadequada para contestar o resultado. Para o relator, a ADPF não pode substituir recursos eleitorais.
+
+Prazo para STF decidir de vai analisar recurso para segundo turno se encerra nesta terça-feira (15)
+
+O Supremo Tribunal Federal ( STF ) formou maioria nesta terça-feira (15) para extinguir a ação apresentada pelo PSD que pede a realização de um segundo turno na eleição para governador do Rio de Janeiro . Com o voto do ministro André Mendonça , o placar chegou a 6 a 3 pela rejeição da ação, que questiona a decisão da Justiça Eleitoral que garantiu a vitória de Douglas Ruas ( PL ) no primeiro turno.
+
+Mendonça acompanhou o entendimento do relator, Cristiano Zanin , assim como Alexandre de Moraes , Dias Toffoli , Cármen Lúcia e Nunes Marques . Os seis ministros consideraram que o processo deve ser encerrado sem análise do mérito.
+
+Em sentido contrário, Gilmar Mendes , Flávio Dino e Edson Fachin votaram para que o Supremo examine o questionamento apresentado pelo PSD. Os três ministros, porém, não decidiram, nesta etapa, se a eleição deveria ter um segundo turno.
+
+Com a formação da maioria, o STF rejeita a possibilidade de analisar o pedido do PSD por meio dessa ação. O julgamento ocorre no plenário virtual e está previsto para terminar nesta terça-feira (15).
+
+Ainda resta o voto de um ministro, mas o resultado já não pode ser revertido. Eram necessários seis votos para formar maioria . Luiz Fux é o último a votar.
+
+Nunes Marques acompanhou o entendimento do relator, Cristiano Zanin, assim como Alexandre de Moraes, Dias Toffoli e Cármen Lúcia. Os cinco ministros defendem que o processo seja encerrado sem análise do mérito.
+
+Em sentido contrário, Gilmar Mendes, Flávio Dino e Edson Fachin votaram para que o Supremo examine o questionamento apresentado pelo PSD. Os três ministros, porém, não decidiram, nesta etapa, se a eleição deve ter um segundo turno.
+
+A discussão envolve a decisão do Tribunal Superior Eleitoral (TSE) que retirou do cálculo dos votos válidos os 274.411 votos recebidos por Anthony Garotinho (Republicanos), cuja candidatura foi indeferida.
+
+Com a exclusão desses votos, o percentual de Douglas Ruas passou de 49,27% para 50,88%, permitindo que ele fosse proclamado eleito governador do Rio de Janeiro ainda no primeiro turno.
+
+O PSD, partido de Eduardo Paes , contesta essa mudança e argumenta que os votos recebidos por Garotinho deveriam continuar integrando a base de cálculo da maioria absoluta necessária para definir a eleição.
+
+Na última segunda-feira (7), Gilmar Mendes abriu divergência em relação ao entendimento de Cristiano Zanin e Alexandre de Moraes.
+
+O ministro defendeu que o Supremo deve analisar a ação apresentada pelo PSD, por entender que a discussão ultrapassa o resultado específico da eleição para governador do Rio de Janeiro e envolve a interpretação de normas constitucionais que podem ser aplicadas em eleições futuras.
+
+Em seu voto, Gilmar afirmou que o partido apresentou uma tese "ampla e geral, aplicável aos casos futuros e a própria higidez constitucional do dispositivo legal que ampara a conclusão alcançada pelo TSE".
+
+O ministro também considerou que não existem outros meios processuais rápidos e eficientes para resolver a controvérsia de forma abrangente.
+
+"Na linha de tais considerações, entendo estar demonstrado que inexistem outros meios processuais ágeis e eficientes aptos a solucionar, de forma homogênea, a alegada ofensa aos preceitos fundamentais, estando plenamente atendido o requisito da subsidiariedade", afirmou.
+
+Com esse entendimento, Gilmar defendeu que a ação seja admitida pelo Supremo para que o questionamento apresentado pelo PSD possa ser examinado.
+
+O voto de Gilmar – e agora de Dino –, porém, não representa uma decisão favorável à realização do segundo turno. O ministro se manifestou pela possibilidade de o STF analisar a ação, sem decidir, nessa etapa, se a eleição deveria ter uma nova votação.
+
+Relator do processo, Cristiano Zanin votou no dia 4 de dezembro pela extinção da ação. Para o ministro, o PSD utilizou um instrumento jurídico inadequado para tentar reverter a decisão da Justiça Eleitoral.
+
+Zanin argumentou que a Arguição de Descumprimento de Preceito Fundamental (ADPF) não pode ser utilizada como substituta dos recursos previstos no próprio processo eleitoral.
+
+“Nesse contexto, na minha compreensão, há inadequação da via eleita, pois houve a utilização indevida da ADPF como sucedâneo recursal”, afirmou o ministro.
+
+O relator destacou que a discussão ainda não foi encerrada no Tribunal Superior Eleitoral, onde existem embargos de declaração pendentes de análise.
+
+Segundo Zanin, o partido tenta obter diretamente no Supremo um resultado que ainda pode ser buscado por meio dos recursos disponíveis na Justiça Eleitoral.
+
+“Esta arguição é manejada como instrumento de impugnação paralela ao sistema recursal, com o propósito de obter do Supremo Tribunal Federal, pela via concentrada e mediante provimento dotado de eficácia geral, resultado que pode ser perseguido no processo eleitoral originário”, escreveu.
+
+Alexandre de Moraes acompanhou o entendimento do relator e também votou pela extinção do processo.
+
+Dias Toffoli seguiu a mesma posição nesta segunda-feira (14). Com o voto de Cármen Lúcia, quatro ministros passaram a defender o encerramento da ação sem análise do mérito.
+
+=== NOTÍCIA 11 · editoria sugerida: Rio de Janeiro ===
+Título: Com temperatura de 39ºC, Rio entra em protocolo de calor nível 3
+Deram: G1 Rio, Agência Brasil (2 veículos)
+Resumo: A cidade do Rio de Janeiro registrou nesta terça-feira (15) a temperatura máxima de 39 graus Celsius (ºC) às 14h, no Aeroporto de Jacarepaguá, de acordo com a Rede de Meteorologia do Comando da Aeronáutica (Redemet). Já a temperatura mínima de 22,6ºC, foi registrada à 1h35m na estação Alto da Boa Vista, de acordo com o Sistema Alerta Rio. Para este fim de noite, áreas de instabilidade seguirão influenciando o tempo na cidade com previsão de pancadas isoladas de chuva moderada, podendo ser pontualmente forte em curto período e vir acompanhadas de raios e rajadas de vento moderadas a...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/com-temperatura-de-39oc-rio-entra-em-protocolo-de-calor-nivel-3 | G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/15/rio-nivel-calor.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+A cidade do Rio de Janeiro registrou nesta terça-feira (15) a temperatura máxima de 39 graus Celsius (ºC) às 14h, no Aeroporto de Jacarepaguá, de acordo com a Rede de Meteorologia do Comando da Aeronáutica (Redemet). Já a temperatura mínima de 22,6ºC, foi registrada à 1h35m na estação Alto da Boa Vista, de acordo com o Sistema Alerta Rio.
+
+Para este fim de noite, áreas de instabilidade seguirão influenciando o tempo na cidade com previsão de pancadas isoladas de chuva moderada, podendo ser pontualmente forte em curto período e vir acompanhadas de raios e rajadas de vento moderadas a ocasionalmente fortes.
+
+Choveu forte no final da tarde nas cidades de Nova Iguaçu, Duque de Caxias e São João de Meriti, na Baixada Fluminense, com ventos e trovoadas. Agora à noite, a chuva perdeu intensidade nessas regiões.
+
+O Alerta de Cheias do Instituto Estadual do Ambiente (Inea) informou que “há previsão de pancadas isoladas de chuva, com raios, em todo estado do Rio de Janeiro". Além disso, são esperadas elevações pontuais nos níveis dos rios monitorados.
+
+Com a temperatura máxima a 39ºC, a capital atingiu o terceiro nível do Protocolo de Calor (Calor 3) às 12h35 desta segunda-feira, (14) e permanece neste nível nesta terça-feira.
+
+O nível é alcançado quando há registro de índices de calor (IC) de 36ºC a 40ºC - com previsão de permanência ou aumento por, ao menos, três dias consecutivos.
+
+--- Texto da reportagem (G1 Rio) ---
+O Rio de Janeiro pode registrar temperatura de até 40°C nesta terça-feira (15) durante a onda de calor. A sensação térmica pode atingir os 45°C.
+
+O município entrou no nível 3 do Protocolo de Calor nesta segunda-feira (14). Esse nível indica índices entre 36°C e 40°C por pelo menos 3 dias.
+
+A prefeitura orienta a população a reforçar os cuidados com a saúde. Em caso de mal-estar provocado pelo calor, deve-se procurar uma unidade municipal de saúde.
+
+Rio pode chegar a 40°C nesta terça-feira após entrar no nível 3 de calor
+
+O Rio de Janeiro pode registrar temperaturas de até 40°C nesta terça-feira (15), em meio à onda de calor que atinge a cidade, segundo o Climatempo. Pouco depois das 12h, as praiais do Arpoador e Ipanema estavam cheias.
+
+Nesta segunda-feira (14), o município entrou no nível 3 do Protocolo de Calor , após registrar índices entre 36°C e 40°C.
+
+O nível 3 é caracterizado pela ocorrência de índices de calor nessa faixa, com previsão de permanência ou aumento por pelo menos três dias consecutivos.
+
+A previsão é de que o calor intenso continue nos próximos dias. O índice de calor desta terça pode chegar a 45ºC. Ele considera a temperatura do ar e a umidade relativa, indicando a sensação térmica.
+
+Rio de Janeiro pode registrar temperaturas de até 40°C nesta terça-feira (15) — Foto: Reprodução / TV Globo
+
+A Prefeitura do Rio orienta a população a reforçar os cuidados durante os dias de calor intenso:
+
+Aumentar a ingestão de água e sucos naturais sem açúcar, mesmo sem sentir sede; Consumir alimentos leves, como frutas e saladas; Usar roupas leves e frescas; Evitar bebidas alcoólicas e com alto teor de açúcar; Evitar exposição direta ao sol, principalmente entre 10h e 16h; Usar protetor solar; Proteger as crianças com chapéus de abas; Acompanhar as atualizações dos níveis de calor nos canais oficiais da prefeitura.
+
+Em caso de mal-estar, tontura ou outros sintomas provocados pelo calor excessivo, a orientação é procurar uma unidade municipal de saúde.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Brasil não assina declaração do G20 e diz que governo Trump omitiu 'temas relevantes'
+
+Corinthians consegue liminar na Justiça e derruba rescisão do contrato de Yuri Alberto
+
+Giovana Cordeiro e Bianca Andrade posam de mãos dadas e trocam declarações nas redes sociais
+
+'Por que não fiz isso antes?': o que dizem empresas que já adotaram a 5x2
+
+Trump ignora Brasil ao responder sobre parceria brasileira com México e Canadá
+
+Carros elétricos viram alvo do tráfico no Rio de Janeiro; entenda motivos
+
+Posse de Lula terá festival de música na Esplanada; veja detalhes da programação
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Governo do RJ divulga calendário de pagamento do IPVA 2027
+Deram: G1 Rio, Folha (2 veículos)
+Resumo: Governo do RJ divulga calendário do IPVA O Governo do Estado do Rio de Janeiro divulgou, na última segunda-feira (14), o calendário de pagamento do Imposto sobre a Propriedade de Veículos Automotores (IPVA) de 2027. Os contribuintes poderão quitar o tributo em cota única, com desconto de 3%, ou parcelar o valor em três vezes iguais, sem abatimento. As regras foram estabelecidas por decreto do governador em exercício, desembargador Ricardo Couto, publicado no Diário Oficial nesta terça-feira (15). O calendário foi divulgado por meio de uma resolução da Secretaria de Estado de Fazenda...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/15/governo-do-rj-divulga-calendario-de-pagamento-do-ipva-2027.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/governo-do-rio-divulga-calendario-de-desconto-e-parcelamento-do-ipva-2027-veja-por-placa.shtml
+
+--- Texto da reportagem (G1 Rio) ---
+O Governo do Rio de Janeiro divulgou nesta segunda-feira (14) o calendário do IPVA 2027. O imposto terá desconto de 3% em cota única ou parcelamento em 3 vezes.
+
+As regras foram publicadas no Diário Oficial nesta terça-feira (15) por decreto estadual. Os pagamentos começam em 19 de janeiro para veículos com final de placa 0.
+
+A emissão da guia deve ser feita exclusivamente no site da Sefaz-RJ a partir de janeiro. O pagamento pode ser realizado por Pix ou código de barras.
+
+O Governo do Estado do Rio de Janeiro divulgou, na última segunda-feira (14), o calendário de pagamento do Imposto sobre a Propriedade de Veículos Automotores ( IPVA ) de 2027. Os contribuintes poderão quitar o tributo em cota única, com desconto de 3%, ou parcelar o valor em três vezes iguais, sem abatimento.
+
+As regras foram estabelecidas por decreto do governador em exercício, desembargador Ricardo Couto, publicado no Diário Oficial nesta terça-feira (15). O calendário foi divulgado por meio de uma resolução da Secretaria de Estado de Fazenda (Sefaz-RJ).
+
+Os vencimentos começam em 19 de janeiro, quando os proprietários de veículos com placas de final 0 deverão pagar a cota única ou a primeira parcela do imposto.
+
+IPVA 2027: Governo do RJ divulga calendário de pagamento — Foto: Reprodução/ TV Globo
+
+Para realizar o pagamento, o contribuinte deverá emitir o Documento de Arrecadação do Estado do Rio de Janeiro (DARJ) exclusivamente pelo site oficial da Sefaz-RJ.A orientação da secretaria é digitar o endereço diretamente no navegador, evitando mecanismos de busca que possam direcionar os usuários a páginas falsas criadas por golpistas, no endereço https://ipva2027.fazenda.rj.gov.br .
+
+No portal, será necessário clicar na opção "Emissão DARJ IPVA" e informar o número do Registro Nacional de Veículos Automotores (Renavam).
+
+O documento estará disponível para emissão nos primeiros dias de janeiro e poderá ser pago por Pix, em qualquer instituição financeira, ou por código de barras, nos bancos parceiros da Fazenda estadual: Bradesco, Itaú, Santander e Sicoob.
+
+A Sefaz-RJ orienta os contribuintes que optarem pelo Pix a conferir os dados do destinatário no aplicativo do banco antes de confirmar a transação.
+
+Favorecido: SEFAZ RJ – Secretaria de Estado de Fazenda do RJO valor do imposto é definido a partir da aplicação de alíquotas sobre o valor venal dos veículos, calculado pela Fundação Instituto de Pesquisas Econômicas (Fipe), com base nos preços de mercado.
+
+4% para carros flex; 2% para motocicletas; 1,5% para veículos movidos a gás natural veicular (GNV); 0,5% para veículos movidos exclusivamente a energia elétrica.
+
+Além da emissão do DARJ, o portal do IPVA 2027 permitirá consultar débitos, acessar informações sobre o imposto e encontrar os canais de atendimento da equipe especializada da Sefaz-RJ.
+
+Placas com final 0: a cota única ou a primeira parcela vence em 19 de janeiro; a segunda parcela, em 18 de fevereiro; e a terceira, em 22 de março.
+
+Placas com final 1: a cota única ou a primeira parcela vence em 21 de janeiro; a segunda parcela, em 22 de fevereiro; e a terceira, em 24 de março.
+
+Placas com final 2: a cota única ou a primeira parcela vence em 22 de janeiro; a segunda parcela, em 23 de fevereiro; e a terceira, em 29 de março.
+
+Placas com final 3: a cota única ou a primeira parcela vence em 26 de janeiro; a segunda parcela, em 25 de fevereiro; e a terceira, em 30 de março.
+
+Placas com final 4: a cota única ou a primeira parcela vence em 27 de janeiro; a segunda parcela, em 26 de fevereiro; e a terceira, em 31 de março.
+
+Placas com final 5: a cota única ou a primeira parcela vence em 28 de janeiro; a segunda parcela, em 1º de março; e a terceira, em 1º de abril.
+
+Placas com final 6: a cota única ou a primeira parcela vence em 29 de janeiro; a segunda parcela, em 2 de março; e a terceira, em 2 de abril.
+
+Placas com final 7: a cota única ou a primeira parcela vence em 1º de fevereiro; a segunda parcela, em 3 de março; e a terceira, em 5 de abril.
+
+Placas com final 8: a cota única ou a primeira parcela vence em 2 de fevereiro; a segunda parcela, em 4 de março; e a terceira, em 6 de abril.
+
+Placas com final 9: a cota única ou a primeira parcela vence em 3 de fevereiro; a segunda parcela, em 8 de março; e a terceira, em 7 de abril.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Brasil não assina declaração do G20 e diz que governo Trump omitiu 'temas relevantes'
+
+Corinthians consegue liminar na Justiça e derruba rescisão do contrato de Yuri Alberto
+
+Giovana Cordeiro e Bianca Andrade posam de mãos dadas e trocam declarações nas redes sociais
+
+'Por que não fiz isso antes?': o que dizem empresas que já adotaram a 5x2
+
+Trump ignora Brasil ao responder sobre parceria brasileira com México e Canadá
+
+Carros elétricos viram alvo do tráfico no Rio de Janeiro; entenda motivos
+
+Posse de Lula terá festival de música na Esplanada; veja detalhes da programação
+
+--- Texto da reportagem (Folha) ---
+Participante da 70ª turma do Programa de Treinamento em Jornalismo Diário. Natural de Porto Velho (RO), formado em Jornalismo pela Unesp (Universidade Estadual de São Paulo) \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/03/27/177464004569c6dbadb9749_1774640045_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/guilherme-matos.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } },{ "@type": "Person", "name": "Gabriela Cecchin", "description": " Estuda jornalismo na Escola de Comunicações e Artes da USP. \r\n", "image": "https://f.i.uol.com.br/fotografia/2025/09/08/175738430468bf8e7053e0e_1757384304_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/gabriela-cecchin.shtml"], "workLocation": { "@type": "Place", "name": "" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2024/07/11/172072304466902664debc4_1720723044_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Eduardo Anizelli - 11.jul.24" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884647234613698", "articlePublishTime": "2026-12-15T10:35:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Guilherme Matos,Gabriela Cecchin", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O governo do Rio de Janeiro publicou, no Diário Oficial desta terça-feira (15), o calendário do IPVA (Imposto sobre a Propriedade de Veículos Automotores) de 2027. Na cota única, os vencimentos começam no dia 19 de janeiro e vão até o dia 3 de fevereiro. Já para quem vai parcelar, os pagamentos seguem até 7 de abril.
+
+O calendário prevê desconto de 3% para quem pagar à vista, desde que o pagamento integral seja feito até a data de vencimento da cota única. Quem preferir dividir o tributo poderá parcelar o valor em três cotas mensais, iguais e sucessivas, sem desconto.
+
+Segundo a resolução da Secretaria de Estado de Fazenda, a tabela com os valores da base de cálculo do imposto ainda será publicada em uma resolução específica, assim como os procedimentos detalhados para o recolhimento.
+
+O Darj (Documento de Arrecadação do Estado do Rio de Janeiro, necessário para o pagamento) só poderá ser emitido pelo endereço oficial https://ipva2026.fazenda.rj.gov.br/ . Para gerar o documento, é preciso informar o Renavam (Registro Nacional de Veículos Automotores) na opção "Emissão DARJ IPVA".
+
+A guia pode ser quitada via Pix, em qualquer banco, ou por código de barras nas instituições financeiras credenciadas.
+
+O cálculo do imposto segue as alíquotas previstas em lei, sendo 4% para carros flex, 2% para motos, 1,5% para veículos a GNV e 0,5% para elétricos, aplicadas sobre os valores de mercado definidos pela Fundação Fipe. Além da emissão do documento, o site disponibiliza consulta de débitos e informações sobre o tributo.
+
+=== NOTÍCIA 13 · editoria sugerida: Mundo ===
+Título: 'Você começou a guerra', 'não estão combatendo nazistas': a reação dos líderes europeus a Putin no G20
+Deram: G1, BBC Brasil, CNN Brasil, Folha, BBC, NYT (6 veículos)
+Resumo: G20: Daniel Sousa diz que Trump tenta 'pressionar' presidente ucraniano Líderes europeus confrontaram o presidente da Rússia, Vladimir Putin, e cobraram o fim da guerra na Ucrânia durante a reunião do G20 nos Estados Unidos. Os discursos ocorreram diante do presidente americano, Donald Trump, e de representantes do governo russo. O encontro de dois dias, que reuniu as principais economias do mundo, começou na segunda-feira (14), no Trump National Doral, um resort de golfe de propriedade do presidente americano na Flórida. Putin participou por videoconferência, enquanto o ministro das Relações...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/15/voce-comecou-a-guerra-nao-estao-combatendo-nazistas-a-reacao-dos-lideres-europeus-a-putin-no-g20.ghtml | BBC Brasil: https://www.bbc.com/portuguese/articles/crgj392y16zpo?at_medium=RSS&at_campaign=rss | CNN Brasil: https://www.cnnbrasil.com.br/internacional/trump-diz-a-lideres-no-g20-que-esta-orgulhoso-da-guerra-contra-o-ira/ | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/trump-rejeitam-regras-globais-para-ia-no-g20-enquanto-xi-e-europeus-pedem-cooperacao.shtml
+
+--- Texto da reportagem (G1) ---
+Líderes europeus confrontaram o presidente russo, Vladimir Putin, e exigiram o fim da guerra na Ucrânia na cúpula do G20, iniciada na segunda-feira (14) nos Estados Unidos.
+
+O presidente americano, Donald Trump, convidou Putin para participar, mas barrou o líder ucraniano, Volodymyr Zelensky, gerando desconforto entre os países europeus.
+
+O primeiro-ministro britânico, Andy Burnham, responsabilizou diretamente Putin pelo conflito. Outros governantes europeus, como Emmanuel Macron, também cobraram respeito à soberania da Ucrânia.
+
+O chanceler alemão, Friedrich Merz, contestou o argumento russo de combate ao nazismo. Ele afirmou que a Rússia já perdeu 700 mil militares desde o início do conflito.
+
+Em contrapartida, Trump evitou culpar exclusivamente o presidente russo pela continuidade da guerra. Ele afirmou que ambas as nações precisam agir juntas para alcançar a paz.
+
+G20: Daniel Sousa diz que Trump tenta 'pressionar' presidente ucraniano
+
+Líderes europeus confrontaram o presidente da Rússia , Vladimir Putin , e cobraram o fim da guerra na Ucrânia durante a reunião do G20 nos Estados Unidos. Os discursos ocorreram diante do presidente americano, Donald Trump, e de representantes do governo russo.
+
+O encontro de dois dias, que reuniu as principais economias do mundo, começou na segunda-feira (14), no Trump National Doral, um resort de golfe de propriedade do presidente americano na Flórida. Putin participou por videoconferência, enquanto o ministro das Relações Exteriores da Rússia, Sergei Lavrov, representou o governo russo presencialmente.
+
+Trump convidou Putin para a cúpula, mas deixou de fora o presidente ucraniano, Volodymyr Zelensky. A decisão provocou desconforto entre líderes europeus, que defendem uma participação maior da Ucrânia nas negociações para encerrar a guerra.
+
+As declarações dos europeus são uma resposta ao tom desafiador adotado por Putin em seu discurso. O presidente russo negou que a Rússia tenha invadido a Ucrânia.
+
+"Muitas vezes ouvimos condenações à suposta invasão ilegal de tropas russas na Ucrânia. Gostaria de ressaltar que não se trata de uma invasão de tropas russas. Trata-se da necessidade de respeitar os direitos legítimos dos países que recorrem ao direito à autodeterminação, consagrado no direito internacional", afirmou.
+
+Durante o pronunciamento, Putin também questionou a legitimidade do governo e das instituições ucranianas. Ao mesmo tempo, afirmou que Moscou está disposta a trabalhar por uma solução para o conflito. O presidente russo ainda criticou as sanções ocidentais e destacou o que considera conquistas da economia de seu país, apesar dos impactos da guerra.
+
+Foi a primeira vez em anos que Putin teve a oportunidade de discursar diretamente para tantos líderes de países que mantêm relações hostis com Moscou. Antes da reunião, o Kremlin havia informado que o pronunciamento seria dedicado principalmente a questões econômicas, mas a guerra na Ucrânia ocupou parte significativa da fala.
+
+O primeiro-ministro britânico, Andy Burnham, liderou as críticas, atribuindo a responsabilidade pelo fim da guerra diretamente a Putin, em contraste com as frequentes sugestões de Trump de que o presidente ucraniano, Volodymyr Zelensky, deve fazer mais para garantir a paz.
+
+O presidente da França, Emmanuel Macron, e o chanceler da Alemanha, Friedrich Merz, participam de uma sessão plenária da Cúpula de Líderes do G20, no clube de golfe Trump National Doral Miami, em Doral, na Flórida, Estados Unidos. — Foto: Jonathan Ernst / Reuters
+
+“Há uma pessoa que poderia pôr fim à matança agora e promover um cessar-fogo permanente, e essa pessoa é o presidente Putin”, disse Burnham.
+
+Burnham também condenou a invasão russa da Ucrânia e afirmou que o Reino Unido continuará apoiando Kiev pelo tempo que for necessário. O país assumirá a presidência rotativa do G20 em 2027.
+
+Outros líderes, como o primeiro-ministro canadense, Mark Carney, a primeira-ministra italiana, Giorgia Meloni, e o primeiro-ministro australiano, Anthony Albanese, também cobraram que Putin encerre a guerra.
+
+A presidente da Comissão Europeia, Ursula von der Leyen, foi na mesma linha e disse que apenas um dos integrantes do G20 impede o fim do conflito. Em seguida, dirigiu-se diretamente ao presidente russo.
+
+"Presidente Putin, você escolheu começar esta guerra. Nós ouvimos suas explicações sobre por que começou esta guerra. Portanto, você pode encerrá-la a qualquer momento. Por que não hoje?", questionou.
+
+O presidente da França, Emmanuel Macron , também responsabilizou a Rússia pelo conflito. Ele lembrou que a guerra começou em 2014, quando Moscou anexou a Crimeia , e afirmou que o respeito à soberania ucraniana é essencial para a estabilidade europeia.
+
+Macron respondeu ainda às críticas de Putin às sanções econômicas impostas contra a Rússia.
+
+"É muito simples acabar com essas sanções. Basta encerrar a guerra que você começou", declarou.
+
+O francês elogiou os esforços de Trump para conseguir uma trégua durante o período de festas, mas afirmou que a suspensão temporária dos combates precisa ser transformada em um acordo mais duradouro.
+
+Segundo Macron, é necessário apresentar uma proposta concreta para que o cessar-fogo leve a um armistício. Ele defendeu que os combates não sejam retomados após o Natal ortodoxo, celebrado em janeiro.
+
+Ainda na segunda-feira, em seu pronunciamento noturno, Zelensky agradeceu aos líderes que confrontaram Putin durante a reunião e apoiaram a Ucrânia.
+
+O chanceler da Alemanha, Friedrich Merz , fez um dos discursos mais duros contra Moscou. Ele se dirigiu diretamente ao chanceler russo, Sergei Lavrov:
+
+"Quantos soldados russos vocês pretendem sacrificar por esta guerra sem sentido?", questionou Merz.
+
+O alemão afirmou que a Rússia perdeu 700 mil militares desde o início do conflito. Ele também disse que um soldado russo enviado à linha de frente vive, em média, menos de meia hora antes de ser morto.
+
+--- Texto da reportagem (BBC Brasil) ---
+O presidente dos EUA, Donald Trump , afirmou na segunda-feira (14/12) que "é preciso duas pessoas para dançar tango" para pôr fim à guerra na Ucrânia, rebatendo críticas feitas por líderes europeus ao presidente russo, Vladimir Putin, no primeiro dia da cúpula do G20 .
+
+Em declarações à imprensa em Miami, Trump disse: "É preciso envolver também o presidente [ucraniano Volodymyr] Zelensky . Ele também precisa trabalhar nisso".
+
+Putin vem sendo alvo de críticas de líderes europeus pelo conflito. O primeiro-ministro britânico , Andy Burnham, disse que Putin é "a única pessoa que poderia acabar com as mortes agora".
+
+A reunião do G20 que deveria ter como objetivo impulsionar o crescimento econômico global foi dominada por discussões sobre a Ucrânia — algo que Trump certamente previu ao convidar Putin para falar por videoconferência. Zelensky não foi convidado para a cúpula.
+
+Haverá novas reuniões nesta terça-feira, antes de Trump entregar formalmente a presidência do G20 a Burnham.
+
+Durante seus comentários ao grupo, Putin afirmou que sua guerra na Ucrânia não é, na verdade, uma invasão. Segundo ele, é uma operação para proteger o direito à autodeterminação das pessoas na região.
+
+Putin já argumentou que a Rússia interveio para "libertar" partes do leste da Ucrânia quando Moscou desencadeou sua guerra contra o país vizinho há quase cinco anos.
+
+Por sua vez, Zelensky afirmou que somente "a pressão do mundo, e principalmente dos EUA" poderia pôr fim ao conflito.
+
+Em um discurso publicado no X, Zelensky agradeceu aos líderes que "se opuseram a Putin e apoiaram a Ucrânia" na cúpula.
+
+Ele acrescentou: "Está claro para todos que a Rússia é a única causa desta guerra e que Putin está apenas procurando mais desculpas para prolongar a guerra até o ano que vem."
+
+O presidente ucraniano havia manifestado o desejo de viajar a Miami, embora não tenha sido convidado. A Ucrânia não é membro do G20. No entanto, diversos países não membros estiveram representados no evento.
+
+Em sua primeira grande cúpula internacional, o premiê britânico afirmou que a guerra de Trump no Irã aumentou o custo de vida em todo o mundo e foi o primeiro a criticar Putin e sua invasão da Ucrânia.
+
+Mas Burnham não esteve sozinho. Líderes da Alemanha, Itália, França, Canadá, Austrália e da União Europeia também criticaram o líder russo na cúpula.
+
+A presidente da Comissão Europeia, Ursula von der Leyen, disse: "Podemos acabar com isso [a guerra] a qualquer momento. Por que não hoje?"
+
+O chanceler da Alemanha, Friedrich Merz, dirigiu-se diretamente ao ministro das Relações Exteriores russo, Sergei Lavrov, que compareceu pessoalmente à reunião, perguntando-lhe: "Quantos soldados da Rússia o senhor pretende sacrificar nesta guerra sem sentido?"
+
+Trump, que vem demonstrando mais simpatia pela Rússia nas últimas semanas, foi posteriormente questionado sobre o assunto. Ele disse: "Bem, é preciso dois para dançar tango. Sabe, você também precisa do apoio do presidente Zelensky."
+
+O presidente dos EUA voltou a falar sobre a possibilidade de um acordo entre as duas nações, dizendo: "Acho que eles estão chegando muito perto, na verdade. Mas é preciso duas pessoas para acabar com essa guerra, não apenas uma."
+
+Trump disse que havia opiniões divergentes sobre Putin à mesa de negociações, afirmando que alguns líderes obviamente não são fãs do russo, mas que outras pessoas gostavam dele. Ele não disse quem gosta de Putin nem se ele estaria entre essas pessoas.
+
+Anteriormente, Trump havia pedido aos líderes mundiais que fossem "respeitosos" com o presidente russo na cúpula, depois que muitos expressaram desconforto com a participação de Moscou no G20.
+
+A cúpula deste ano está sendo realizada no resort de golfe National Doral, em Miami .
+
+Na manhã de segunda-feira, aviões de guerra sobrevoaram o local enquanto Trump posava para a tradicional foto de família sob o calor ameno da Flórida.
+
+Houve uma reunião plenária com todos os líderes convidados, na qual o presidente dos EUA descreveu a guerra de anos entre a Rússia e a Ucrânia como "ridícula".
+
+Mais tarde, os participantes foram levados de carro por uma hora até o litoral para um jantar na residência de Trump em Mar-a-Lago, em Palm Beach.
+
+Ao discursar para os líderes reunidos no jantar, Trump disse que havia pessoas na sala "de quem eu não gosto... há algumas que eu não respeito nem um pouco".
+
+"Existem tantos tipos diferentes de pessoas", continuou ele. "Há o assassino assumido e há o assassino que você pensa ser uma pessoa tão boa, mas que na verdade é muito mais assassino do que o assumido." Ele não especificou a quem se referia.
+
+Trump acrescentou que o mundo fica melhor quando "nações fortes com líderes fortes buscam o melhor" para seus cidadãos.
+
+Também estiveram presentes no jantar importantes executivos do setor de tecnologia, incluindo Elon Musk , Sam Altman , Dario Amodei e Alex Karp .
+
+Uma ausência notável no grupo foi a de Jensen Huang, da Nvidia, que foi reintegrado ao cargo de CEO da fabricante de chips de IA após pressão de Trump.
+
+A abertura da cúpula do G20 ocorreu no mesmo dia em que a Rússia concordou em observar um cessar-fogo durante o Natal católico, o Ano Novo e o Natal ortodoxo, de acordo com o Ministério da Defesa russo.
+
+O pronunciamento virtual de Putin na segunda-feira foi a primeira vez em anos que ele teve a oportunidade de se dirigir aos líderes de tantos países que agora considera hostis a Moscou.
+
+Foi uma mensagem tipicamente exuberante do líder russo, alardeando o que apresentou como conquistas da economia russa, apesar das enormes pressões da guerra na Ucrânia, dos gastos militares maciços, da alta inflação e do crescimento limitado.
+
+O presidente brasileiro Luiz Inácio Lula da Silva está entre os líderes presentes na cúpula de dois dias, que, segundo os EUA, teria como objetivo fazer com que o G20 retomasse sua "missão central" de crescimento econômico.
+
+=== NOTÍCIA 14 · editoria sugerida: Mundo ===
+Título: Fotos de Elon Musk, Marco Rubio e vice de Trump em conversa descontraída com ministro de Putin durante G20 viralizam
+Deram: NYT, BBC, Reuters, G1 (4 veículos)
+Resumo: Ministro das Relações Exteriores da Rússia, Serguei Lavrov (à esquerda) em conversa informal com o secretário de Estado dos EUA, Marco Rubio (centro) e o vice-presidente dos EUA, JD Vance (à direita) Maria Zakharova/Ministério das Relações Exteriores da Rússia/Telegram A reunião de cúpula do G20 que terminou nesta terça-feira (15) na Flórida foi marcada pela tensão causada pela presença da comitiva da Rússia ao lado de representantes das potências europeias. ✅ Siga o canal de notícias internacionais do g1 no WhatsApp Nos bastidores, porém, o clima parecia mais descontraído. Imagens da recepção...
+Links: NYT: https://www.nytimes.com/2026/12/15/us/politics/trump-rubio-vance-russia-g20-summit.html | BBC: https://www.bbc.co.uk/news/videos/c6pv9gd1gg8ko?at_medium=RSS&at_campaign=rss | Reuters: https://news.google.com/rss/articles/CBMirAFBVV95cUxQRVhMeGpsWXdCdkNUSFdzZnBITkRfeVFUbWpUeF9lb0tLQ2huMmVGOUZtQ2xGRWRiZ2FleUNhTTNpNVBIWlJsdTFkV3BqeEY0TlVJZmltOEhrZHV0Qld4d3NXSmlMaUMwaV9FcTN1UzZwN1FHelFfb3VvdWR3bG5UR3lfNjlDd0JRck1lQ05vUkVqZjdwMURXcVIyNHBDWTlhOXljNkw3eTVZNlVu?oc=5 | G1: https://g1.globo.com/mundo/noticia/2026/12/16/fotos-de-elon-musk-marco-rubio-e-vice-de-trump-em-conversa-descontraida-com-ministro-de-putin-durante-g20-viralizam.ghtml
+
+--- Texto da reportagem (BBC) ---
+The Russia-Ukraine war dominated G20 talks as President Donald Trump invited Vladimir Putin to participate in the summit.
+
+Trump later said "it takes two to tango" to end the conflict, while the UK Prime Minister Andy Burnham said it's "very clear that there is only one aggressor" in the war.
+
+The BBC's North America editor Sarah Smith highlights key moments from the summit - and the disagreements that surfaced between the US and its closest partners.
+
+G20 exposes rifts between Trump and allies on Russia. Video, 00:01:23 G20 exposes rifts between Trump and allies on Russia
+
+Up Next. Trump defends 'positive' relationship with Putin. Video, 00:00:42 Trump defends 'positive' relationship with Putin
+
+Diplomacy and Trump branding collide at G20 summit. Video, 00:01:40 Diplomacy and Trump branding collide at G20 summit
+
+'Some of them I do not like': Trump on G20 leaders Video, 00:00:39 'Some of them I do not like': Trump on G20 leaders
+
+Watch: Trying out South Korea's free official AI chatbot. Video, 00:01:06 Watch: Trying out South Korea's free official AI chatbot
+
+Watch: Crowds cross border in major Ukraine-Russia prisoner swap. Video, 00:00:59 Watch: Crowds cross border in major Ukraine-Russia prisoner swap
+
+Watch: Massive search operation after mine explosion in West Bengal. Video, 00:01:15 Watch: Massive search operation after mine explosion in West Bengal
+
+A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter. Video, 00:02:27 A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter
+
+Watch Joanne Young in BBC interview: 'I could have died' Video, 00:04:12 Watch Joanne Young in BBC interview: 'I could have died'
+
+Scores killed as earthquake strikes mountainous Chinese region. Video, 00:00:39 Scores killed as earthquake strikes mountainous Chinese region
+
+Volunteers give mattresses and food to those displaced by Serbian blast. Video, 00:00:59 Volunteers give mattresses and food to those displaced by Serbian blast
+
+'It's a catastrophe': Moment blast rips through Serbia explosives factory. Video, 00:01:06 'It's a catastrophe': Moment blast rips through Serbia explosives factory
+
+At scene of Kyiv car bomb attack that killed Ukrainian military chiefs. Video, 00:00:50 At scene of Kyiv car bomb attack that killed Ukrainian military chiefs
+
+Researcher tells BBC why he wanted to expose security flaws in immigration systems. Video, 00:02:05 Researcher tells BBC why he wanted to expose security flaws in immigration systems
+
+Copyright © 2026 BBC. The BBC is not responsible for the content of external sites. Read about our approach to external linking.
+
+=== NOTÍCIA 15 · editoria sugerida: Mundo ===
+Título: Bolsa volta a cair e fecha no menor nível desde janeiro
+Deram: Folha, Valor, Agência Brasil (3 veículos)
+Resumo: A bolsa de valores fechou esta terça-feira (15) em queda, abaixo dos 163 mil pontos, e renovou a menor cotação de encerramento desde janeiro. O índice foi pressionado principalmente pelas ações de petroleiras e de bancos e pelo mercado externo. No câmbio, o dólar chegou a superar R$ 5,80, mas perdeu força e terminou praticamente estável, perto de R$ 5,77. O petróleo caiu diante das perspectivas de excesso de oferta global em 2027. Notícias relacionadas: Dólar sobe 0,40% e fecha a R$ 5,77 com pressão externa. Dólar cai para R$ 5,75 nesta sexta-feira, mas sobe 0,74% na semana. Dólar sobe 1,71% e...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bolsa-volta-cair-e-fecha-no-menor-nivel-desde-janeiro | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/acompanhe-a-cotacao-do-dolar-nesta-terca-feira-15.shtml | Valor: https://valor.globo.com/mundo/noticia/2026/12/15/inflao-na-argentina-desacelera-para-15-pontos-percentuais-e-iguala-menor-nvel-do-governo-milei.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+A bolsa de valores fechou esta terça-feira (15) em queda, abaixo dos 163 mil pontos, e renovou a menor cotação de encerramento desde janeiro. O índice foi pressionado principalmente pelas ações de petroleiras e de bancos e pelo mercado externo.
+
+No câmbio, o dólar chegou a superar R$ 5,80, mas perdeu força e terminou praticamente estável, perto de R$ 5,77. O petróleo caiu diante das perspectivas de excesso de oferta global em 2027.
+
+Principal índice da B3, o Ibovespa recuou 0,66%, aos 162.465,66 pontos. Com o resultado, renovou a mínima de fechamento desde meados de janeiro.
+
+Durante o pregão, o indicador chegou a 164.703,35 pontos na máxima. O volume financeiro somava R$ 24,6 bilhões antes dos ajustes finais.
+
+As ações de maior peso, especialmente de petroleiras e de bancos, pressionaram o índice. O mercado brasileiro também permaneceu cauteloso, com menor disposição dos investidores para assumir riscos.
+
+No cenário doméstico, a ata da última reunião do Comitê de Política Monetária (Copom) destacou o enfraquecimento da atividade econômica, mas voltou a apontar a desancoragem das expectativas de inflação como motivo para manter uma postura cautelosa.
+
+Os principais índices de Wall Street fecharam em baixa, próximos das mínimas da sessão. O Dow Jones (das empresas industriais) perdeu quase 800 pontos e recuou 1,62%. O S&P 500 (das 500 maiores empresas) caiu 1,3%. O Nasdaq (das empresas de tecnologia) teve baixa de 0,87%.
+
+No Dow Jones, 28 das 30 ações encerraram o pregão em queda. O índice também apagou os ganhos acumulados no ano, em meio às preocupações com a atividade econômica dos Estados Unidos.
+
+O dólar à vista encerrou o dia praticamente estável, com leve queda de 0,01%, cotado a R$ 5,773. No início da sessão, porém, a moeda norte-americana superou R$ 5,80 e atingiu a máxima de R$ 5,811, com alta de 0,65%, por volta das 11h10.
+
+A divisa perdeu força ao longo do pregão e zerou os ganhos. No acumulado do ano, registra valorização de 5,17%.
+
+No exterior, o índice do dólar, que mede o desempenho da moeda diante de uma cesta de seis divisas, caía 0,17%, aos 105,730 pontos, às 17h06.
+
+A ata do Copom destacou que o ambiente de expectativas de inflação desancoradas exige uma política monetária restritiva por mais tempo. Na semana anterior, o Banco Central havia mantido a Selic em 13,75% ao ano, sem indicar os próximos passos.
+
+Os contratos futuros do petróleo fecharam em queda, pressionados pelas expectativas de que a oferta global supere a demanda em 2027.
+
+Referência para as negociações internacionais, o barril do tipo Brent para fevereiro recuou 1,9%, para US$ 83,17.
+
+O petróleo do tipo WTI para janeiro, referência nos Estados Unidos, caiu 1,86%, a 76,08 o barril.
+
+A Agência Internacional de Energia (AIE) projeta excedente de oferta no próximo ano. A possibilidade de recomposição dos estoques comerciais e estratégicos, porém, pode absorver parte desse volume adicional.
+
+O mercado também acompanhou os riscos geopolíticos no Oriente Médio, incluindo ataques a embarcações no entorno do Estreito de Ormuz e novas ameaças à Arábia Saudita.
+
+--- Texto da reportagem (Folha) ---
+Integrou o 68º Programa de Treinamento em Jornalismo Diário da Folha. Formado em Jornalismo pela Unesp (Universidade Estadual Paulista) \r\n", "image": "https://f.i.uol.com.br/fotografia/2025/03/10/174165252167cf82292fa39_1741652521_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/matheus-dos-santos.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/10/26/17930417496adfa555b3795_1793041749_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Rafaela Araújo -26.out.2026" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884588459969826", "articlePublishTime": "2026-12-15T09:32:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-15T20:09:00Z", "author": "Matheus dos Santos", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A Bolsa fechou a terça-feira (15) no menor patamar desde 13 de janeiro, com queda de 0,66%, a 162.465 pontos, praticamente apagando os ganhos atingidos ao longo de um ano marcado pelo recorde do Ibovespa.
+
+Em pregão volátil, os investidores repercutiram a ata da última reunião do Copom (Comitê de Política Monetária) do BC (Banco Central) e dados de inflação dos Estados Unidos.
+
+O documento do BC reforçou o cenário de inflação persistente no Brasil, o que fortalece a expectativa de uma taxa Selic elevada por mais tempo. Nos EUA, os preços ao produtor recuaram menos do que o esperado, o que alimentou as expectativas de novas altas de juros pelo Fed (Federal Reserve, banco central americano).
+
+A combinação desses fatores ampliou a cautela dos investidores, que se refletiu na Bolsa. No câmbio , o dólar encerrou estável, sem variação de valor em relação ao pregão anterior (14) , a R$ 5,772.
+
+No início deste ano, a Bolsa abriu o primeiro pregão, em 2 de janeiro, aos 160.538 pontos. Em 13 de janeiro, última vez em que havia atingido um patamar inferior ao desta terça, o Ibovespa marcou 161.973 pontos.
+
+Este foi um ano de volatilidade para o índice. Em 9 de outubro, a Bolsa brasileira chegou aos 209.066 pontos, sua máxima histórica até então, em meio à expectativa dos investidores com a possível vitória de Flávio Bolsonaro na eleição presidencial. Após o primeiro turno (5 de outubro), que deixou o senador na frente da disputa, o Ibovespa subiu 7,70%, aos 206.911 pontos , renovando o recorde histórico.
+
+A euforia dos investidores com a possível eleição de Flávio estava associada à expectativa de cortes mais intensos de juros e de um ajuste fiscal mais amplo, que não se concretizaram. Com a vitória de Lula, a Bolsa chegou a acionar o mecanismo de circuit breaker e encerrou o pregão em forte queda, depois de recuar de 205.082 para 176.608 pontos.
+
+=== NOTÍCIA 16 · editoria sugerida: Religião ===
+Título: Cuba anuncia perdão a mais de 700 presos após conversas com o papa Leão XIV
+Deram: G1, Folha (2 veículos)
+Resumo: Jornal revela que EUA ofereceram exílio na Turquia para os líderes de Cuba Cuba anunciou nesta terça-feira (15) que vai conceder perdão presidencial a 709 presos. A decisão foi tomada após conversas entre o governo cubano e o papa Leão XIV. A libertação faz parte de uma medida anunciada pelo governo para o período de Natal. As autoridades, porém, não informaram quem será beneficiado nem se há presos políticos entre os contemplados. Segundo o governo, a seleção levou em conta o tipo de crime, o comportamento dos detentos na prisão, o tempo de pena cumprido e as condições de saúde. Esta será a...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/15/cuba-anuncia-perdao-a-mais-de-700-presos-apos-conversas-com-o-papa-leao-xiv.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/cuba-anuncia-indulto-de-natal-a-709-presos-presos-em-acordo-com-vaticano.shtml
+
+--- Texto da reportagem (G1) ---
+Jornal revela que EUA ofereceram exílio na Turquia para os líderes de Cuba
+
+Cuba anunciou nesta terça-feira (15) que vai conceder perdão presidencial a 709 presos. A decisão foi tomada após conversas entre o governo cubano e o papa Leão XIV .
+
+A libertação faz parte de uma medida anunciada pelo governo para o período de Natal. As autoridades, porém, não informaram quem será beneficiado nem se há presos políticos entre os contemplados.
+
+Segundo o governo, a seleção levou em conta o tipo de crime, o comportamento dos detentos na prisão, o tempo de pena cumprido e as condições de saúde.
+
+Esta será a terceira libertação antecipada de presos em Cuba neste ano. Desde 2011, mais de 11 mil detentos foram beneficiados por medidas semelhantes, segundo as autoridades.
+
+Bandeira de Cuba é vista em estrada onde pessoas aguardam a passagem da procissão do funeral de Fidel Castro, perto de Las Tunas, em 2 de dezembro de 2016 — Foto: AP Photo/Desmond Boylan, File
+
+O anúncio da libertação ocorre num momento de escalada das tensões entre Havana e Washington. Nos últimos dias, a imprensa americana tem reportado que o presidente dos EUA, Donald Trump, voltou a discutir a possibilidade de uma incursão militar na ilha com a intenção de derrubar o regime castrista.
+
+No sábado (12), Trump disse que não planeja, por enquanto, uma ação militar contra Cuba . Apesar de descartar uma decisão imediata, ele disse que a situação na ilha é "muito grave" e sugeriu que algo poderá acontecer no país em um futuro próximo.
+
+"Bem, ainda não estamos pensando nisso, mas Cuba está em uma situação muito grave", declarou Trump ao ser questionado sobre o quão perto estaria de tomar uma decisão sobre uma possível operação militar na ilha.
+
+O presidente também mencionou a crise energética enfrentada por Cuba, em meio ao embargo de fato dos Estados Unidos ao fornecimento de combustíveis ao país.
+
+"Algo acontecerá provavelmente com Cuba em um futuro não muito distante", afirmou, sem dar detalhes sobre o que poderia ocorrer.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Brasil não assina declaração do G20 e diz que governo Trump omitiu 'temas relevantes'
+
+Corinthians consegue liminar na Justiça e derruba rescisão do contrato de Yuri Alberto
+
+Giovana Cordeiro e Bianca Andrade posam de mãos dadas e trocam declarações nas redes sociais
+
+'Por que não fiz isso antes?': o que dizem empresas que já adotaram a 5x2
+
+Trump ignora Brasil ao responder sobre parceria brasileira com México e Canadá
+
+Carros elétricos viram alvo do tráfico no Rio de Janeiro; entenda motivos
+
+Posse de Lula terá festival de música na Esplanada; veja detalhes da programação
+
+--- Texto da reportagem (Folha) ---
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Cuba anunciou nesta terça-feira (15) um indulto para mais de 700 presos, como parte de um acordo com o Vaticano , mediador histórico entre a ilha e os Estados Unidos , e em um contexto de forte tensão com o governo americano.
+
+Esta é a terceira rodada de libertações ordenada por Havana neste ano, em meio à pressão crescente de Washington, que não esconde seu desejo de ver uma mudança de governo na ilha.
+
+O governo cubano informou ao Vaticano sobre "a decisão de conceder, por ocasião das festas de Natal, um indulto a 709 pessoas condenadas em processos regulares, antes do cumprimento integral de suas penas", segundo um comunicado divulgado pela imprensa estatal.
+
+Autoridades não mencionaram uma data nem informaram se entre os beneficiados estão presos de consciência. O comunicado cita para a concessão do indulto, em particular, "a boa conduta na prisão, o cumprimento de uma parte importante da pena" ou "o estado de saúde".
+
+A ONG Observatório Cubano de Direitos Humanos (OCDH), sediada na Espanha, reportou na noite desta terça, no X, as primeiras libertações de "presos políticos" como parte do indulto: "Estamos recebendo informações sobre a libertação de presos políticos e prisioneiros de consciência em Cuba. Por enquanto, elas se referem a pessoas que estavam submetidas a um regime de detenção menos severo."
+
+Consultada pela AFP, Salomé García, integrante da ONG Cubalex, sediada em Miami, disse ter recebido "notícias de alguns presos políticos" libertados. "Ainda não conseguimos confirmar mais do que dois ou três nomes."
+
+As ONGs de defesa dos direitos humanos estimam que haja em Cuba entre 700 e mil prisioneiros de consciência . Alguns deles foram condenados a até 25 anos de prisão por participação nas manifestações de 11 de julho de 2021 contra o governo.
+
+Em março, o governo cubano havia anunciado a libertação de cerca de 50 prisioneiros como "gesto de boa vontade" em relação ao Vaticano, e, em abril, de mais de dois mil como "gesto humanitário" por ocasião da Semana Santa. A grande maioria deles eram presos comuns.
+
+Cuba e Estados Unidos enfrentam sua crise diplomática mais grave das últimas décadas.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Mais de 180 reportagens e análises publicadas a cada dia. Um time com mais de 200 colunistas e blogueiros. Um jornalismo profissional que fiscaliza o poder público, veicula notícias proveitosas e inspiradoras, faz contraponto à intolerância das redes sociais e traça uma linha clara entre verdade e mentira. Quanto custa ajudar a produzir esse conteúdo?
+
+Os comentários não representam a opinião do jornal; a responsabilidade é do autor da mensagem.
+
+Semanalmente, os principais fatos do globo, explicados de forma leve e interessante
+
+Semanalmente, os principais fatos do globo, explicados de forma leve e interessante
+
+Ministros analisam quatro ações contra prazo para redução da jornada, que cai para 42 horas neste ano
+
+Ministro do Planejamento afirma à Folha que é 'obsessão' do governo dar um sinal fiscal forte, que ajude o Banco Central a reduzir os juros
+
+Por tradição, declaração final precisa de consenso entre países-membros; documento divulgado isola Brasil
+
+O jornal Folha de S.Paulo (1921 - 2026) é publicado pela Empresa Folha da Manhã S.A. CNPJ: 60.579.703/0001-48
+
+=== NOTÍCIA 17 · editoria sugerida: Religião ===
+Título: Angola aprova OGE 2027, Bispos apelam à oração por um processo eleitoral pacífico
+Deram: Vatican News (1 veículo)
+Resumo: Angola já dispõe do Orçamento-Geral do Estado (OGE) para o Exercício Económico de 2027. O documento, aprovado pela Assembleia Nacional nesta terça-feira 15, contempla recursos financeiros para a realização das eleições gerais do próximo ano, num momento em que o país se prepara para o sexto escrutínio desde a introdução do multipartidarismo, em 1992. Entretanto, o bispo de Menongue exorta os cristãos a rezarem para que o processo eleitoral decorra num clima de paz, justiça e tranquilidade. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/africa/news/2026-12/oge-bispos-oracao-eleicoes-pacificas-paz-justica-saude-educacao.html
+
+--- Texto da reportagem (Vatican News) ---
+O documento foi aprovado com 117 votos a favor, 76 votos contra e nenhuma abstenção, estabelecendo as prioridades de despesas e investimentos do Executivo para o próximo ano.
+
+O OGE para 2027 prevê uma forte aposta no setor social, com destaque para a saúde, a educação e a proteção social, sem deixar de contemplar o crescimento económico e a diversificação da economia nacional.
+
+O principal instrumento da política económica e financeira do Estado angolano passou pelo crivo dos deputados na Assembleia Nacional, com votos favoráveis do MPLA, da FNLA, do PRS e do PHA. A UNITA foi a única formação política a votar contra o documento.
+
+O deputado Olivio Kilumbo, quarto vice-presidente do Grupo Parlamentar da UNITA, apresenta os argumentos que sustentam a posição do maior partido na oposição angolana.
+
+Por sua vez, o MPLA, partido que governa Angola desde a independência, em 1975, justifica o voto favorável ao OGE 2027 com a aposta na educação, na alimentação escolar e no apoio à agricultura familiar, segundo o deputado Jorge Levo.
+
+Entretanto, após a votação, o Governo reafirmou que o OGE 2027 terá impacto na vida das famílias, no funcionamento das empresas e na preparação das eleições gerais de 2027. A ministra das Finanças, Vera Daves de Sousa, assegurou que o documento contempla recursos financeiros para a realização do próximo pleito eleitoral.
+
+As eleições de 2027 serão as sextas da história política multipartidária de Angola. Desde a realização das primeiras eleições, em 1992, o país voltou às urnas em 2008, 2012, 2017 e 2022, num percurso marcado por diferentes desafios políticos, económicos e sociais.
+
+Neste contexto, o bispo da diocese de Menongue, Dom Leopoldo Ndakalako, exorta os cristãos a rezarem pelo êxito das próximas eleições gerais, apelando para que o processo decorra num ambiente de paz, justiça e tranquilidade.
+
+Durante a exortação apostólica, o prelado instou os fiéis a rezarem para que a próxima festa da democracia seja marcada pelo respeito, pela harmonia e pela convivência pacífica entre os angolanos.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- **12:00, Congresso:** sessão conjunta, Destinada à deliberação dos Vetos nºs 14 de 2023 (dispositivos 1 a 3, 5 a 53, 61 a 64, 66, 67, 109 a 114, 116, 119 a 315, 317, 319 a 390 e 393 a 397), 46 de 2023 (dispositivos 1 a 3 e 6); 18, 24, 26 (dispositivos 1 a 7), 27, 29 e 39 de 2024; 13, 16, 21, 24, 26, 30, 32, 33, 38, 40, 43, 44, 45, 47 e 48 de 2025; e 1, 4, 7, 10, 12 (dispositivos 1 a 4 e 28 a 35), 13 (dispositivos 1 a 8 e 20 a 27), 17, 24, 27, 29, 30, 49 e 50 de 2026; dos PLNs nºs 2 (PLDO 2027), 5, 9, 21, 24 (PLOA 2027), 31, 32 e 34 de 2026; e dos PRNs nºs 1 de 2024 e 1 de 2026.
+  - VET 14/2023: Veto Parcial aposto ao Projeto de Lei do Senado nº 68, de 2017 (nº 1.825/2022, na Câmara dos Deputados), que "Institui a Lei Geral do Esporte".
+  - VET 46/2023: Veto Parcial aposto ao Projeto de Lei nº 3.954, de 2023, que "Altera a Lei nº 14.133, de 1º de abril de 2021 (Lei de Licitações e Contratos Administrativos), para determinar o modo...
+  - VET 18/2024: Veto parcial aposto ao Projeto de Lei nº 5.230, de 2023, que "Altera a Lei nº 9.394, de 20 de dezembro de 1996 (Lei de Diretrizes e Bases da Educação Nacional), a fim de definir...
+  - VET 24/2024: Veto total aposto ao Projeto de Lei nº 5.979 de 2019 (nº 6.974/2013, na Câmara dos Deputados) que "Altera a Lei nº 12.761, de 27 de dezembro de 2012, para incluir os eventos...
+  - VET 26/2024: Veto parcial aposto ao Substitutivo da Câmara dos Deputados nº 6, de 2016, ao Projeto de Lei do Senado nº 135, de 2010 (PL nº 4.238/2012, na Câmara dos Deputados), que "Institui o...
+  - VET 27/2024: Veto parcial aposto ao Projeto de Lei nº 13 de 2020, que "Aperfeiçoa a política industrial para o setor de tecnologias da informação e comunicação e para o setor de semicondutores;...
+  - VET 29/2024: Veto parcial aposto ao Projeto de Lei nº 1.829 de 2019 (nº 2.724/2015, na Câmara dos Deputados), que "Altera as Leis nºs 7.064, de 6 de dezembro de 1982, 7.565, de 19 de dezembro...
+  - VET 39/2024: Veto parcial aposto ao Projeto de Lei nº 1.205, de 2024, que "Altera a Lei nº 14.597, de 14 de junho de 2023 (Lei Geral do Esporte), para dispor sobre os subsistemas esportivos...
+- **14:00, Senado:** sessão especial, Destinada à cerimônia de premiação da Oficina Legislativa 2026, iniciativa promovida pelo Senado Federal, por meio do Programa e-Cidadania.
+- **16:00, Senado:** sessão deliberativa extraordinária
+Câmara:
+- **10:00, CMO:** Reunião Deliberativa. Discussão e votação de propostas legislativas
+- **12:00, CMO:** Reunião Deliberativa. Discussão e votação de propostas legislativas

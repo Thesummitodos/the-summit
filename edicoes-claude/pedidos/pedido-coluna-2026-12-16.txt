@@ -1,0 +1,112 @@
+PEDIDO DA COLUNA DE ECONOMIA · quarta-feira, 16/12/2026
+Dados para a coluna de economia de Henrique Neves na edição do dia. Siga coluna/INSTRUCOES-EDITAL.md.
+
+=== MERCADO (por volta das 04h06) ===
+Dólar: R$ 5,785 ▲ +0,27%
+Euro: R$ 6,214 ▲ +0,35%
+Ibovespa: 162.466 pts ▼ -1,64%
+S&P 500: 6.893 pts ▼ -2,44%
+Petróleo Brent: US$ 82,31 ▼ -1,03%
+Selic: 13,75% ao ano
+IPCA 12 meses: 4,82% (até 11/2026)
+Juro real (Selic descontada a inflação de 12 meses): 8,5%
+
+=== BOLETIM FOCUS (11/12/2026; seta = mudança em 1 semana) ===
+IPCA 2026: 5,20% ↑ · 2027: 5,32%
+Selic 2027: 13,00%
+PIB 2026: 1,70% · 2027: 0,70% ↓
+Dólar 2026: R$ 5,60 · 2027: R$ 5,50
+
+=== MOVIMENTOS FORTES HOJE ===
+- Ibovespa caiu 1,64% hoje
+- S&P 500 caiu 2,44% hoje
+
+=== NOTÍCIAS MAIS REPERCUTIDAS (da mais para a menos repercutida) ===
+
+1. Mendonça vota por adiamento, mas maioria no STF decide que fim da escala 6x1 começa a valer nesta quarta-feira  [5 veículos: Valor, G1, Folha, Agência Brasil, Estadão]
+   - Valor: "Na escala 5x2, que começa a valer nesta quarta, feriado conta como folga?" — A nova escala 5x2 começa a ser implementada nesta quarta-feira (16). A jornada substitui a escala 6x1 e garante a diminuição de 44 para 42 horas semanais e dois dias de descanso remunerado na semana, conforme prevê a Emenda Constitucional nº 141/2026. Essas mudanças que entram em vigor nesta quarta são temporárias. Isso porque a nova escala está sendo implementada de forma gradual. A partir do dia
+     https://valor.globo.com/legislacao/noticia/2026/12/16/na-escala-5x2-que-comeca-a-valer-nesta-quarta-feriado-conta-como-folga.ghtml
+   - G1: "Escala 5x2 começa a valer nesta quarta; veja 12 perguntas e respostas sobre as novas regras" — STF forma maioria para manter início da escala 5x2 nesta quarta-feira (16) A partir desta quarta-feira (16), quase 15 milhões de trabalhadores brasileiros terão uma nova rotina com a proibição da escala 6x1. Outros 21 milhões que já trabalham cinco dias por semana terão redução da carga horária. Apesar da expectativa pela mudança, ainda há dúvidas nas redes sociais sobre uma possível redução de sa
+     https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/16/escala-5x2-duvidas.ghtml
+   - Folha: "Escala 5x2 começa a valer nesta quarta-feira (16); veja o que muda para trabalhadores e empregadores" — A jornada de trabalho passa a ser de 42 horas semanais nesta quarta-feira (16) em todo o país, com adoção da escala 5x2 , conforme prevê a emenda constitucional 141 , aprovada pelo Congresso Nacional e confirmada pelo STF (Supremo Tribunal Federal). Leia mais (12/15/2026 - 23h11)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/veja-o-que-muda-para-trabalhadores-e-empregadores-com-o-fim-da-escala-6x1.shtml
+   - Agência Brasil: "EBC adota medidas para implantar escala 5x2 para todos os empregados" — A Diretoria Executiva da Empresa Brasil de Comunicação (EBC) publicou portaria, nesta terça-feira (15), estabelecendo os procedimentos internos para garantir o fim da escala 6x1 desde o primeiro dia de validade da Emenda Constitucional nº 141. Promulgada pelo Congresso Nacional em 16 de outubro deste ano, a Emenda determina que todas as categorias passem a ter 2 dias de descanso semanal dentro do
+     https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/ebc-adota-medidas-para-implantar-escala-5x2-para-todos-os-empregados
+   - Estadão: "Escala 5x2 começa no Brasil com desafios jurídicos, falta de mão de obra e aumento de custos"
+     https://www.estadao.com.br/economia/escala-5x2-comeca-no-brasil-com-desafios-juridicos-falta-de-mao-de-obra-e-aumento-de-custos/
+
+2. Senado aprova PL que define papel de BC, CVM e CMN na fiscalização do mercado de capitais | Finanças  [5 veículos: G1, Valor, CNN Brasil, Folha, Exame]
+   - G1: "Senado aprova projeto que endurece regras para empresas de criptomoedas no Brasil" — Fachada do Congresso Nacional Saulo Cruz/Agência Senado O Senado aprovou nesta terça-feira (15) um projeto com regras mais rígidas para corretoras e plataformas que negociam criptomoedas, como o bitcoin, no Brasil. O texto seguirá para sanção do presidente Luiz Inácio Lula da Silva (PT) antes de virar lei. A proposta inclui novas regras na lei que regulamenta a atividade das empresas de criptomoed
+     https://g1.globo.com/politica/noticia/2026/12/16/senado-aprova-projeto-que-endurece-regras-para-empresas-de-criptomoedas-no-brasil.ghtml
+   - Valor: "Após CPI, Senado aprova regulamentação do mercado de criptoativos e combate à lavagem" — O plenário do Senado aprovou nesta terça-feira (15) um projeto de lei decorrente da Comissão Parlamentar de Inquérito (CPI) das Pirâmides Financeiras, realizada em 2023 pela Câmara dos Deputados. A matéria trata da regulamentação do mercado de criptoativos e do combate à lavagem de dinheiro. O texto agora vai à sanção presidencial. A matéria determina a separação entre o patrimônio das prestadoras
+     https://valor.globo.com/financas/noticia/2026/12/15/aps-cpi-senado-aprova-regulamentao-do-mercado-de-criptoativos-e-combate-lavagem.ghtml
+   - CNN Brasil: "Senado aprova projeto que prioriza produtos nacionais em compras públicas" — Projeto que prevê fortalecimento e valorização da indústria nacional segue para sanção presidencial
+     https://www.cnnbrasil.com.br/politica/senado-aprova-projeto-que-prioriza-produtos-nacionais-em-compras-publicas/
+   - Folha: "Senado aprova marco legal das infraestruturas do mercado financeiro" — O Senado aprovou na noite desta terça-feira (15) um projeto de lei que estabelece o novo marco legal para instituições que operam infraestruturas do mercado financeiro (IMF) , reunindo em uma única legislação normas e decretos sobre o tema. Leia mais (12/15/2026 - 22h56)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/senado-aprova-marco-legal-das-infraestruturas-do-mercado-financeiro.shtml
+   - Exame: "Veja como votou cada senador em PL que pune bancos que recusarem serviços bancários a políticos" — Projeto, criticado por entidades da sociedade civil, voltará à Câmara
+     https://exame.com/brasil/veja-como-votou-cada-senador-em-pl-que-pune-bancos-que-recusarem-servicos-bancarios-a-politicos/
+
+3. Como Lula negocia acordos no G20 com México e Canadá para 'driblar' tarifaço de Trump: 'Não estamos apenas chorando'  [4 veículos: CNN Brasil, BBC Brasil, Folha, G1]
+   - CNN Brasil: "Pacto entre Brasil, Canadá e México não afetará os EUA, diz negociador" — Jamieson Greer afirma que não vê acordo comercial e de minerais críticos como ameaça e diz que Washington manterá sua estratégia de defesa dos interesses econômicos
+     https://www.cnnbrasil.com.br/internacional/pacto-entre-brasil-canada-e-mexico-nao-afetara-os-eua-diz-negociador/
+   - BBC Brasil: "Como Lula negocia acordos no G20 com México e Canadá para 'driblar' tarifaço de Trump: 'Não estamos apenas chorando'" — Nesta terça-feira (15/12), líderes do Brasil, Canadá e México terão encontro em meio ao G20. Entenda o que isso pode mudar na relação desses países com os EUA de Donald Trump.
+     https://www.bbc.com/portuguese/articles/c38x0kxl87lro?at_medium=RSS&at_campaign=rss
+   - Folha: "Brasil anuncia abertura de negociações com Canadá após críticas a parceiros do Mercosul" — O Brasil e o Canadá anunciaram nesta terça-feira (15), durante a cúpula do G20 , em Miami, o início das negociações para um acordo comercial bilateral que poderá ser estendido aos demais países do Mercosul . A declaração acontece pouco após Lula ter se irritado durante cúpula do Mercosul, criticado os colegas e dito que também faria negociações por fora do bloco, assim como outros membros do grupo
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/brasil-e-canada-anunciam-abertura-de-negociacoes-para-acordo-comercial.shtml
+   - G1: "Encontro entre Lula e líderes do México e do Canadá tem críticas à política de Trump: 'Não estamos apenas chorando'" — Lula em reunião trilateral no G20. Ricardo Stuckert O presidente Lula se reuniu nesta terça-feira (15) com a presidente do México, Claudia Sheinbaum, e o primeiro-ministro do Canadá, Mark Carney, em um encontro trilateral que visa fazer um contraponto a Donald Trump. ✅ Siga o canal de notícias internacionais do g1 no WhatsApp Lula defende que países reduzam dependência de parceiros comerciais Embo
+     https://g1.globo.com/mundo/noticia/2026/12/15/encontro-trilateral-lula-sheinbaum-carney-g20-contraponto-trump.ghtml
+
+4. Quem é Wesley Batista Filho, sobrinho de Joesley, escolhido da JBS para ser o novo CEO global em 2027  [4 veículos: Folha, G1, Estadão, Money Times]
+   - Folha: "Acionistas da JBS aprovam Wesley Batista Filho como novo CEO global; veja quem ele é" — Acionistas da JBS aprovaram, em assembleia extraordinária nesta terça-feira (15), Wesley Batista Filho como o novo CEO global da companhia, com 99,83% dos votos. Ele assumirá o cargo em janeiro de 2027. Leia mais (12/15/2026 - 23h09)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/acionistas-da-jbs-aprovam-wesley-batista-filho-como-novo-ceo-global-veja-quem-ele-e.shtml
+   - G1: "Quem é Wesley Batista Filho, sobrinho de Joesley, escolhido da JBS para ser o novo CEO global em 2027" — Wesley Batista Filho, futuro CEO da JBS. Divulgação/JBS Wesley Batista Filho será o novo CEO global da JBS a partir de janeiro de 2027. A aprovação foi votada nesta terça-feira (15) e empresário para assumir o cargo de administrador executivo da companhia. A mudança faz parte de uma sucessão planejada pela JBS. Gilberto Tomazoni, atual CEO global, deixará o cargo após oito anos e permanecerá na co
+     https://g1.globo.com/economia/agronegocios/noticia/2026/12/15/quem-e-wesley-batista-filho-sobrinho-de-joesley-escolhido-da-jbs-para-ser-o-novo-ceo-global-em-2027.ghtml
+   - Estadão: "Acionistas aprovam Wesley Filho como novo CEO Global da JBS a partir de janeiro"
+     https://www.estadao.com.br/economia/negocios/acionistas-aprovam-wesley-filho-como-novo-ceo-global-da-jbs-a-partir-de-janeiro/
+   - Money Times: "JBS (JBSS32): Wesley Batista assume presidência do conselho e filho será CEO global" — Os acionistas da JBS (JBSS32) aprovaram, nesta terça-feira (15), a eleição de Wesley Batista para a presidência do conselho de administração e confirmaram Wesley Batista Filho como próximo CEO global da companhia. As mudanças entram em vigor em 1º de janeiro de 2027. As decisões foram tomadas durante Assembleia Geral Extraordinária (AGE), realizada em Amsterdã, […]
+     https://www.moneytimes.com.br/jbs-jbss32-wesley-batista-assume-presidencia-do-conselho-e-filho-sera-ceo-global/
+
+5. Rascunho de declaração final do G20 tem nota de rodapé do Brasil sobre energia e ‘superinteligência’ em vez de IA  [4 veículos: Folha, Money Times, Valor, G1]
+   - Folha: "Trump rejeita regras globais para IA no G20, enquanto Xi e europeus pedem cooperação" — O presidente dos Estados Unidos , Donald Trump , rejeitou nesta terça-feira (15), durante a cúpula do G20 , uma regulamentação global da inteligência artificial . A postura expõe divergências com a China e líderes europeus, que pediram salvaguardas internacionais contra o rápido avanço da tecnologia e suas consequências potencialmente perigosas. Leia mais (12/15/2026 - 20h00)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/trump-rejeitam-regras-globais-para-ia-no-g20-enquanto-xi-e-europeus-pedem-cooperacao.shtml
+   - Money Times: "Trump rejeita regras globais para IA, e G20 termina com declaração sem apoio do Brasil" — O presidente dos Estados Unidos, Donald Trump, rejeitou nesta terça-feira (15) a criação de regras globais para a inteligência artificial (IA) e disse que discutirá possíveis salvaguardas com o presidente da China, Xi Jinping. A declaração foi feita no último dia da cúpula do G20, em Miami, encerrada com um documento final sem o apoio […]
+     https://www.moneytimes.com.br/trump-rejeita-regras-globais-para-ia-e-g20-termina-com-declaracao-sem-apoio-do-brasil-mazv/
+   - Valor: "Membros e convidados do G20 divulgam declaração; Brasil não assina" — O Brasil não assinou uma declaração conjunta divulgada, nesta terça-feira (15), por países integrantes do G20 e convidados, que participam da cúpula de líderes do grupo realizada na Flórida, nos Estados Unidos, após ter expressado ressalvas sobre questões ambientais e energéticas no texto do documento. Na "Declaração de Doral", publicada no site da Casa Branca, os países do G20 e convidados, com e
+     https://valor.globo.com/mundo/noticia/2026/12/15/membros-e-convidados-do-g20-divulgam-declarao-brasil-no-assina.ghtml
+   - G1: "Brasil não assina declaração do G20 e diz que governo Trump omitiu 'temas relevantes'" — Brasil não assina declaração final do G20 O Brasil não assinou a declaração do G20 divulgada nesta terça-feira (15) pela Casa Branca. O documento foi chamado de "Declaração de Doral" e publicado no site do governo dos Estados Unidos. ✅ Siga o canal de notícias internacionais do g1 no WhatsApp Em nota, o Itamaraty afirmou que o Brasil não reconhece o documento divulgado pelos EUA como a declaração
+     https://g1.globo.com/mundo/noticia/2026/12/15/brasil-nao-aparece-em-declaracao-do-g20.ghtml
+
+6. Inflação na Argentina desacelera para 1,5% e iguala menor nível do governo Milei  [4 veículos: InfoMoney, Valor, CNN Brasil, Poder360]
+   - InfoMoney: "Inflação de 1,5% na Argentina em novembro é mais baixa desde maio de 2025"
+     https://news.google.com/rss/articles/CBMirwFBVV95cUxORGxmRFVPUHNOZjBQYjNWZ1pVZFdoeVhqUXU4R2pvaUFPWEtDZDllQ09ST3RpSjU0Tkg2VWpjdER3SG8wakVVSkxnN2pwNnlXUGc5eGFNc2t5bkNGZDlXcDJmc1A4VXJKLVRpUnVZSHZBMUVtTko3NUtEdzl2cjhFQ0pVQW5rakZ5bFJ4MFAyNll6aE9wMXdCaldrUUhmLWU4SFFFXzIzTmdBRXZKUlFj0gG0AUFVX3lxTE51OERxMy1WZjRXazZ6SnNZeXQtN2RQd0piU1M1cnFEcjVweXBNb1dnQjhIQU91Wnh1aTVJd3NLRUQ5eC1OOEw5ZHhOS3VmLTQweE84Rks5Z0U5aUw1VDlnSWxCaWdCZmhYLWJVNHoxMTE1VTE0S1F0WXJxbldsT1VBQ1daMnhaUG9Jek1nTDFwN2swOFFodnotMEtqOUZ0VTVuZlNrcXJIVW9TWDlIVFZ1bThhag?oc=5
+   - Valor: "Inflação na Argentina desacelera para 1,5% e iguala menor nível do governo Milei" — A inflação mensal na Argentina foi de 1,5% em novembro, menor nível registrado durante o governo de Javier Milei desde maio de 2025, segundo divulgou ontem a agência oficial de estatística, o Indec. O resultado do Índice de Preços ao Consumidor (IPC) representou desaceleração de 0,7 ponto percentual em relação a outubro, quando o indicador havia alcançado 2,2%. Em 12 meses, os preços aumentaram 31
+     https://valor.globo.com/mundo/noticia/2026/12/15/inflao-na-argentina-desacelera-para-15-pontos-percentuais-e-iguala-menor-nvel-do-governo-milei.ghtml
+   - CNN Brasil: "Inflação argentina cai para 1,5% e volta ao menor índice do governo Milei"
+     https://news.google.com/rss/articles/CBMi5gFBVV95cUxPSkJsM2J4ajdwaHl2Tkx5YjJZUkhNRHlWYTRqTlRGa2hBYVBBTTViOW4yNDdJcy1MSXI3QVY0eHRTR2gwZGk5d3kxMnB0aG1BZ0lkVjZhenA2bFhyenA1OHB3Y2l4MFFGeWZrWm80dHczUGFmbWpWREpsZ3pUSE9MX3FvczBUUHlCMGJqWENIbGZTNVpQTXZvczNSdExpSVN1a0ZjTkhXWmJHYUtpLTNBQzlXN0JYN0dkaEtzUnlBbF8xYmhUQjVIN2tNamxFVGFHbDBXeXQ3Mk9yd1VKWU1WOW4xTkc3QQ?oc=5
+   - Poder360: "Inflação da Argentina desacelera a 31,9% em 12 meses"
+     https://news.google.com/rss/articles/CBMimgFBVV95cUxPeEgyS1ZXczZCeDhPSVc5dksydEREQ2J4LTU2eGxKTXEyVF90QkF6YVc2eWFQdmFyUk5CVzJnM0xXUHJnOHV1dzZOTE96Ni10UFRmSmU0SzhYSDZqTmdCN3JiLXBLWG9VaTRJd0UzMHBlYl9JUmIwaURVQU9zd0RhY0ZYNjVIeWxuc0JyaFpRZGtBd0F6Wm5lTGtR?oc=5
+
+7. BC aponta crescimento nas estimativas de inflação e percepção de desaceleração mais rápida da atividade  [4 veículos: Agência Brasil, Poder360, Folha, G1]
+   - Agência Brasil: "Ata do Copom diz que inflação está acelerando e cita cautela com juros | Radioagência Nacional"
+     https://news.google.com/rss/articles/CBMi4gFBVV95cUxPWG5CcUVwQmpUbU5SZVpoVG5TMmNiU05RalJCNFdVNGRQNTNqUVROVVEwVi04OW1jT20tN2hKYUxsWDV3Q2F1RUJpWkM4bUF2ODRoVDJxVXpyVV9GUlpkM2wtU2Y5cnFDVUUyajdLYVowZjFnTHg4YU5iR2RFSVdSTmJILWtSWi0tcXBvOVp5ODFxX2lmZkpaWlBzMmNtbUl0ZW9DS2t0bW5Na2ZRQnk0WXRmX0NlVjk2T3NjLTZnY2xyYUZBZkROSVFORlowY1ZwMmNjblVwM3d6allXcVotTHlR?oc=5
+   - Poder360: "Ata do Copom diz que inflação acelerou e segue acima do teto da meta"
+     https://news.google.com/rss/articles/CBMisgFBVV95cUxOWEFIVEVUNURZVkR2bmVPMjlvdURRdk81YXlfRGJ6bERQR1l0QlZhTl9DZFd4YWd1dHhJbFZzVWVzVEk5V2hSb3VMR21YV0lpNXExcWkzdzNsbzJzVF84VFdGa1dWTVo5WktaRExSVlJPeHkxbmlyRnJiV3h6ZGV6TUJfYzdQUzRna19TZ0NEY2tGT3F6cWVJa0lESzNHYWVpVzN1SzdaaUZ4SXdqOWhNb3Z3?oc=5
+   - Folha: "Copom vê inflação acelerar e aponta percepção mais negativa do mercado sobre atividade, mostra ata" — O Copom (Comitê de Política Monetária) avaliou que houve aceleração da inflação ao consumidor nos dados mais recentes e ressaltou a percepção mais negativa do mercado financeiro sobre o desempenho da atividade econômica, mostra ata divulgada pelo Banco Central nesta terça-feira (15). Leia mais (12/15/2026 - 08h26)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/copom-ve-inflacao-acelerar-e-aponta-percepcao-mais-negativa-do-mercado-sobre-atividade-mostra-ata.shtml
+   - G1: "BC aponta crescimento nas estimativas de inflação e percepção de desaceleração mais rápida da atividade" — O Banco Central informou nesta terça-feira (15) que as expectativas de inflação elevaram-se e permaneceram acima da meta de inflação nos horizontes mais longos (próximos anos) e voltou a pregar perseverança, firmeza e serenidade na condução da política de juros para trazer as projeções de volta à meta fixada. A informação consta na ata da última reunião do Comitê de Política Monetária (Copom), rea
+     https://g1.globo.com/economia/noticia/2026/12/15/banco-central-aponta-crescimento-nas-estimativas-de-inflacao-e-volta-a-pregar-firmeza-para-conter-as-pressoes.ghtml
+
+8. Sem acordo sobre fim da escala 6x1, aeronautas e aéreas devem fazer na 5ª nova sessão de mediação no TST  [3 veículos: G1, Valor, Folha]
+   - G1: "Fim da escala 6x1: veja como denunciar empresas que descumprem a nova jornada" — STF forma maioria para manter início da escala 5x2 nesta quarta-feira (16) A partir desta quarta-feira (16), quase 15 milhões de trabalhadores brasileiros terão uma nova rotina com o fim da escala 6x1, que dará lugar ao modelo 5x2, com cinco dias de trabalho e dois de descanso remunerado por semana. Outros 21 milhões de profissionais que já trabalham cinco dias por semana também terão a jornada se
+     https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/16/fim-da-escala-6x1-veja-como-denunciar.ghtml
+   - Valor: "Sem acordo sobre fim da escala 6x1, aeronautas e aéreas devem fazer na 5ª nova sessão de mediação no TST" — O Sindicato Nacional dos Aeronautas (SNA) deve ter uma nova rodada de negociação, na quinta-feira, com o Sindicato Nacional das Empresas Aeroviárias (SNEA) para tratar das novas regras de trabalho com o fim da escala 6x1. A negociação será novamente mediada pelo Tribunal Superior do Trabalho (TST) após uma tentativa de acordo sem sucesso na reunião da segunda-feira (14). Matéria exclusiva para ass
+     https://valor.globo.com/empresas/noticia/2026/12/15/sem-acordo-sobre-fim-da-escala-6x1-aeronautas-e-aereas-devem-fazer-na-5a-nova-sessao-de-mediacao-no-tst.ghtml
+   - Folha: "Mais da metade dos acordos coletivos já estão adaptados ao fim da escala 6x1, diz MTE" — Mais da metade das convenções e acordos coletivos de trabalho já estão adapados para o fim da jornada 6x1 , segundo dados do MTE ( Ministério do Trabalho e Emprego). A partir desta quarta-feira (16), passa a valer a emenda constitucional 141, que reduz a carga horária semanal de 44 horas para 42 horas, com escala 5x2. Leia mais (12/15/2026 - 12h08)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/mais-da-metade-dos-acordos-coletivos-ja-se-adapta-ao-fim-da-escala-6x1-diz-mte.shtml
+
+=== AGENDA (próximos 7 dias) ===
+- quinta-feira 17/12/2026 10h00: Câmara (CMO): Discussão e votação de propostas legislativas
+- segunda-feira 21/12/2026 8h30: Banco Central divulga o Boletim Focus
+- quarta-feira 23/12/2026: IBGE divulga IPCA (inflação oficial)
+- quarta-feira 23/12/2026: IBGE divulga IPCA-15 (prévia da inflação)
