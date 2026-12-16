@@ -1,0 +1,437 @@
+{
+ "formato": "lousa",
+ "noticia": 3,
+ "titulo": "STF valida a Lei da Dosimetria, e condenados podem pedir revisão das penas",
+ "editoria": "Direito · Justiça",
+ "manchete": "STF valida a Lei da Dosimetria: a pena já caiu?",
+ "youtube": {
+  "titulo": "STF validou a Lei da Dosimetria: a pena de Bolsonaro já caiu?",
+  "descricao": "O Supremo Tribunal Federal validou na terça (15) a Lei da Dosimetria, que muda o cálculo e o cumprimento das penas dos condenados pelo 8 de janeiro e pela trama golpista. Mas a decisão não reduz nenhuma pena sozinha.\n\nNeste vídeo você volta no tempo: o ataque de 8 de janeiro de 2023, a condenação de Jair Bolsonaro, o projeto do Congresso, o veto de Lula derrubado e a suspensão feita por Alexandre de Moraes.\n\nDepois, a notícia da semana: o placar no plenário virtual, quem divergiu (Edson Fachin e Luiz Fux), o que a lei muda e por que cada pedido de revisão será analisado individualmente.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\nFontes: CNN Brasil, BBC Brasil, G1, Agência Câmara, Gazeta do Povo, Migalhas, InfoMoney, Congresso em Foco",
+  "tags": ["Lei da Dosimetria", "STF", "Alexandre de Moraes", "Bolsonaro", "8 de janeiro", "trama golpista", "progressão de regime", "Supremo Tribunal Federal", "redução de pena", "Fachin"]
+ },
+ "miniatura": { "texto": "A pena *caiu*?", "apoio": "STF valida a Lei da Dosimetria", "pessoa": "Jair Bolsonaro", "foto": "plenário do Supremo Tribunal Federal" },
+ "short": { "manchete": "STF valida a Lei da Dosimetria: a pena já caiu?", "cenas": [0, 7, 50] },
+ "fontes": [
+  { "veiculo": "CNN Brasil", "titulo": "Relembre imagens que marcaram o 8 de janeiro de 2023", "url": "https://www.cnnbrasil.com.br/politica/relembre-imagens-que-marcaram-o-8-de-janeiro-de-2023/" },
+  { "veiculo": "CNN Brasil", "titulo": "Bolsonaro é condenado a 27 anos e 3 meses de prisão por plano de golpe", "url": "https://www.cnnbrasil.com.br/politica/stf-pena-jair-bolsonaro/" },
+  { "veiculo": "CNN Brasil", "titulo": "STF tem dois votos para declarar Lei da Dosimetria constitucional", "url": "https://www.cnnbrasil.com.br/politica/stf-julga-constitucionalidade-lei-da-dosimetria/" },
+  { "veiculo": "Agência Câmara", "titulo": "Congresso derruba veto e reduz penas de condenados por tentativa de golpe", "url": "https://www.camara.leg.br/noticias/1267930-congresso-derruba-veto-ao-projeto-da-dosimetria" },
+  { "veiculo": "Migalhas", "titulo": "STF forma maioria para validar Lei da Dosimetria", "url": "https://www.migalhas.com.br/quentes/469937/stf-forma-maioria-para-validar-lei-da-dosimetria" },
+  { "veiculo": "Gazeta do Povo", "titulo": "STF valida Lei da Dosimetria e abre caminho para reduzir pena de Bolsonaro", "url": "https://www.gazetadopovo.com.br/republica/stf-valida-lei-da-dosimetria-e-abre-caminho-para-reduzir-pena-de-bolsonaro/" },
+  { "veiculo": "InfoMoney", "titulo": "Por que Moraes suspendeu a nova Lei da Dosimetria do 8 de janeiro", "url": "https://www.infomoney.com.br/politica/por-que-moraes-suspendeu-a-nova-lei-da-dosimetria-do-8-de-janeiro/" },
+  { "veiculo": "Congresso em Foco", "titulo": "Lei da Dosimetria: o que muda para Bolsonaro e os demais condenados", "url": "https://www.congressoemfoco.com.br/noticia/132213/lei-da-dosimetria-o-que-muda-para-bolsonaro-e-os-demais-condenados" }
+ ],
+ "cenas": [
+  { "ato": "inicio", "capitulo": "Será que a pena *cai*?", "quadro": "novo", "fala": "Você abre o celular e lê que o Supremo validou uma lei que pode reduzir penas de condenados pelo 8 de janeiro. Mas, afinal, a pena de alguém já caiu?",
+    "elementos": [
+     { "id": "voce", "boneco": "segurando", "item": "celular", "onde": "centro", "em": "Você abre o celular", "tam": "m", "rotulo": "Você", "balao": { "texto": "A pena caiu?", "em": "caiu", "tipo": "pensa" } },
+     { "id": "plen", "foto": "Plenário do Supremo Tribunal Federal", "legenda": "Supremo", "onde": "dir", "em": "Supremo", "tam": "m", "reserva": "tribunal" }
+    ],
+    "setas": [ { "de": "voce", "para": "plen", "em": "validou", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Será que a pena *cai*?", "quadro": "mesmo", "fala": "Calma: não caiu. A decisão de terça não reduz pena nenhuma sozinha. Para entender o porquê, vamos voltar no tempo, até um domingo de janeiro de 2023.",
+    "elementos": [
+     { "id": "auto", "icone": "carimbo", "texto_icone": "AUTOMÁTICO", "onde": "dir_baixo", "em": "reduz pena", "tam": "p", "dy": 90, "dx": 40 },
+     { "id": "jan8", "icone": "folhinha", "texto_icone": "JAN|8", "onde": "esq", "em": "voltar no tempo", "tam": "p" }
+    ],
+    "setas": [ { "de": "voce", "para": "jan8", "em": "voltar no tempo" } ],
+    "marcas": [ { "alvo": "auto", "tipo": "x", "em": "não caiu", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Um domingo em *Brasília*.", "quadro": "novo", "fala": "Domingo, 8 de janeiro de 2023. Manifestantes insatisfeitos com o resultado da eleição de 2022 avançaram sobre as sedes dos Três Poderes, em Brasília.",
+    "elementos": [
+     { "id": "planalto", "foto": "Palácio do Planalto Brasília", "legenda": "Planalto", "onde": "esq", "em": "sedes", "tam": "m", "reserva": "governo" },
+     { "id": "congresso", "foto": "Congresso Nacional Brasília cúpulas", "legenda": "Congresso", "onde": "centro", "em": "Três Poderes", "tam": "m", "reserva": "congresso" },
+     { "id": "stf1", "foto": "Supremo Tribunal Federal Brasília fachada", "legenda": "STF", "onde": "dir", "em": "Brasília", "tam": "m", "reserva": "tribunal" },
+     { "id": "manif", "boneco": "andando", "onde": "baixo", "em": "avançaram", "tam": "p", "dy": 70, "rotulo": "Manifestantes" }
+    ],
+    "setas": [ { "de": "manif", "para": "congresso", "em": "avançaram", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Um domingo em *Brasília*.", "quadro": "novo", "fala": "Para a Procuradoria-Geral da República, os atos foram a \"última esperança\" de um grupo que articulou um golpe de Estado para manter Jair Bolsonaro no poder.",
+    "elementos": [
+     { "id": "pgr", "citacao": { "texto": "última esperança", "autor": "Procuradoria-Geral da República" }, "onde": "centro", "em": "última esperança" },
+     { "id": "bolso4", "rosto": "Jair Bolsonaro", "onde": "esq", "em": "Jair Bolsonaro", "tam": "p", "rotulo": "Jair Bolsonaro" },
+     { "id": "gov4", "icone": "governo", "onde": "dir", "em": "golpe de Estado", "tam": "p" },
+     { "id": "alerta4", "icone": "alerta", "onde": "dir_alto", "em": "golpe de Estado", "tam": "p" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Um domingo em *Brasília*.", "quadro": "mesmo", "fala": "Segundo a CNN Brasil, a Primeira Turma do Supremo condenou 810 pessoas e absolveu 14. Os números mudam conforme a data e a fonte.",
+    "elementos": [
+     { "id": "n810", "numero": "810", "onde": "esq_baixo", "em": "810", "tam": "p", "rotulo": "condenados" },
+     { "id": "n14", "numero": "14", "onde": "dir_baixo", "em": "14", "tam": "p", "rotulo": "absolvidos" },
+     { "id": "trib5", "icone": "tribunal", "onde": "baixo", "em": "Primeira Turma", "tam": "p" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Um domingo em *Brasília*.", "quadro": "novo", "fala": "Mais de 560 pessoas fecharam acordos para não serem processadas, e o dinheiro devolvido aos cofres públicos passou de R$ 3 milhões.",
+    "elementos": [
+     { "id": "acordo", "boneco": "segurando", "item": "documento", "onde": "esq", "em": "acordos", "tam": "m", "rotulo": "Acordos" },
+     { "id": "cofre6", "icone": "cofrinho", "onde": "dir", "em": "cofres públicos", "tam": "m", "dy": 40 },
+     { "id": "et3mi", "icone": "etiqueta", "texto_icone": "R$ 3 milhões", "onde": "dir_alto", "em": "R$ 3 milhões", "tam": "p" }
+    ],
+    "setas": [ { "de": "acordo", "para": "cofre6", "em": "devolvido", "fluxo": "moeda", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "A *condenação* de Bolsonaro.", "quadro": "novo", "fala": "Veio então o julgamento da trama golpista. Em 11 de setembro de 2025, a Primeira Turma do STF julgou Jair Bolsonaro, com Alexandre de Moraes como relator.",
+    "elementos": [
+     { "id": "bolso7", "rosto": "Jair Bolsonaro", "onde": "esq", "em": "Jair Bolsonaro", "rotulo": "Bolsonaro" },
+     { "id": "moraes7", "rosto": "Alexandre de Moraes", "onde": "dir", "em": "Alexandre de Moraes", "rotulo": "Moraes" },
+     { "id": "set11", "icone": "folhinha", "texto_icone": "SET|11", "onde": "centro", "em": "11 de setembro", "tam": "p" },
+     { "id": "stf7", "foto": "Palácio do Supremo Tribunal Federal", "legenda": "STF", "onde": "baixo", "em": "Primeira Turma", "tam": "p", "reserva": "tribunal" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "A *condenação* de Bolsonaro.", "quadro": "mesmo", "fala": "Por 4 votos a 1, Bolsonaro foi condenado a 27 anos e 3 meses de prisão, em regime inicial fechado. Só Luiz Fux votou pela absolvição.",
+    "elementos": [
+     { "id": "n27", "numero": "27", "onde": "alto", "em": "27 anos", "tam": "p", "rotulo": "anos e 3 meses" },
+     { "id": "fux8", "rosto": "Luiz Fux", "onde": "dir_alto", "em": "Luiz Fux", "tam": "p", "dy": -100, "rotulo": "Luiz Fux" },
+     { "id": "cad8", "icone": "cadeado", "onde": "esq_alto", "em": "fechado", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "fux8", "tipo": "circulo", "em": "absolvição", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "A *condenação* de Bolsonaro.", "quadro": "novo", "fala": "Os crimes: organização criminosa armada, tentativa de abolição violenta do Estado Democrático de Direito, golpe de Estado, dano qualificado e deterioração de patrimônio tombado.",
+    "elementos": [
+     { "id": "carim9", "icone": "carimbo", "texto_icone": "CONDENADO", "onde": "alto", "em": "Os crimes", "tam": "m" },
+     { "id": "c9a", "icone": "grupo", "onde": "esq", "em": "organização criminosa", "tam": "p", "rotulo": "Organização criminosa" },
+     { "id": "c9b", "icone": "lei", "onde": "centro", "em": "abolição violenta", "tam": "p", "rotulo": "Abolição violenta" },
+     { "id": "c9c", "icone": "governo", "onde": "dir", "em": "golpe de Estado", "tam": "p", "rotulo": "Golpe de Estado" },
+     { "id": "c9d", "icone": "fogo", "onde": "esq_baixo", "em": "dano qualificado", "tam": "p", "rotulo": "Dano qualificado" },
+     { "id": "c9e", "icone": "predio", "onde": "dir_baixo", "em": "patrimônio tombado", "tam": "p", "rotulo": "Patrimônio tombado" }
+    ],
+    "setas": [
+     { "de": "c9a", "para": "carim9", "em": "organização criminosa", "cor": "vermelho" },
+     { "de": "c9b", "para": "carim9", "em": "abolição violenta", "cor": "vermelho" },
+     { "de": "c9c", "para": "carim9", "em": "golpe de Estado", "cor": "vermelho" },
+     { "de": "c9d", "para": "carim9", "em": "dano qualificado", "cor": "vermelho", "curva": -1 },
+     { "de": "c9e", "para": "carim9", "em": "patrimônio tombado", "cor": "vermelho" }
+    ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "A *condenação* de Bolsonaro.", "quadro": "novo", "fala": "Dois detalhes importam. As penas desses crimes eram somadas. E, para pedir um regime mais leve, o condenado precisava cumprir 25% da pena.",
+    "elementos": [
+     { "id": "pena10a", "icone": "caixa", "texto_icone": "pena", "onde": "esq_alto", "em": "penas desses crimes", "tam": "p" },
+     { "id": "mais10", "icone": "caixa", "texto_icone": "+", "onde": "esq", "em": "somadas", "tam": "p" },
+     { "id": "pena10b", "icone": "caixa", "texto_icone": "pena", "onde": "esq_baixo", "em": "somadas", "tam": "p" },
+     { "id": "c25", "icone": "caixa", "texto_icone": "25%", "onde": "dir", "em": "25%", "tam": "m" },
+     { "id": "porta10", "icone": "porta", "onde": "dir_baixo", "em": "regime mais leve", "tam": "p", "dy": 40 }
+    ],
+    "setas": [ { "de": "c25", "para": "porta10", "em": "regime mais leve", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como a lei *nasceu*.", "quadro": "novo", "fala": "Aí entra o Congresso. O projeto de lei 2162 de 2023 tem como autor o deputado Marcelo Crivella.",
+    "elementos": [
+     { "id": "criv", "rosto": "Marcelo Crivella", "onde": "esq_alto", "em": "Marcelo Crivella", "rotulo": "Marcelo Crivella" },
+     { "id": "cong11", "foto": "National Congress of Brazil", "legenda": "Congresso", "onde": "dir_alto", "em": "Congresso", "tam": "m", "reserva": "congresso" },
+     { "id": "pl2162", "icone": "caixa", "texto_icone": "PL 2162/23", "onde": "centro", "em": "2162", "tam": "m" }
+    ],
+    "setas": [ { "de": "criv", "para": "pl2162", "em": "autor", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como a lei *nasceu*.", "quadro": "mesmo", "fala": "A Câmara aprovou o texto em dezembro de 2025. O Senado mandou o projeto direto para a sanção do presidente da República.",
+    "elementos": [
+     { "id": "cam12", "icone": "congresso", "onde": "esq_baixo", "em": "Câmara", "tam": "p", "rotulo": "Câmara" },
+     { "id": "sen12", "icone": "congresso", "onde": "baixo", "em": "Senado", "tam": "p", "rotulo": "Senado" },
+     { "id": "san12", "icone": "governo", "onde": "dir_baixo", "em": "sanção", "tam": "p", "rotulo": "Sanção" },
+     { "id": "dez25", "icone": "folhinha", "texto_icone": "DEZ|25", "onde": "esq", "em": "dezembro de 2025", "tam": "p" }
+    ],
+    "setas": [ { "de": "cam12", "para": "sen12", "em": "Senado", "cor": "vermelho" }, { "de": "sen12", "para": "san12", "em": "sanção", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como a lei *nasceu*.", "quadro": "novo", "fala": "O presidente Lula vetou o projeto. Mas o Congresso derrubou o veto numa sessão conjunta em 30 de abril de 2026.",
+    "elementos": [
+     { "id": "lula13", "rosto": "Luiz Inácio Lula da Silva", "onde": "esq", "em": "Lula", "rotulo": "Lula" },
+     { "id": "vet13", "icone": "carimbo", "texto_icone": "VETADO", "onde": "centro", "em": "vetou", "tam": "m" },
+     { "id": "abr30", "icone": "folhinha", "texto_icone": "ABR|30", "onde": "dir", "em": "30 de abril", "tam": "p" }
+    ],
+    "setas": [ { "de": "lula13", "para": "vet13", "em": "vetou", "cor": "vermelho" } ],
+    "marcas": [ { "alvo": "vet13", "tipo": "x", "em": "derrubou", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como a lei *nasceu*.", "quadro": "novo", "fala": "Na Câmara, 318 votos derrubaram o veto, contra 144. No Senado, foram 49 a 24. A lei foi promulgada em 8 de maio por Davi Alcolumbre.",
+    "elementos": [
+     { "id": "graf14", "grafico": { "tipo": "barras", "pontos": [
+       { "rotulo": "Câmara sim", "valor": 318, "texto": "318" }, { "rotulo": "Câmara não", "valor": 144, "texto": "144" },
+       { "rotulo": "Senado sim", "valor": 49, "texto": "49" }, { "rotulo": "Senado não", "valor": 24, "texto": "24" } ], "destaque": 0 }, "onde": "esq", "em": "318", "tam": "m" },
+     { "id": "davi", "rosto": "Davi Alcolumbre", "onde": "dir_alto", "em": "Davi Alcolumbre", "tam": "p", "rotulo": "Davi Alcolumbre" },
+     { "id": "mai8", "icone": "folhinha", "texto_icone": "MAI|8", "onde": "dir_baixo", "em": "8 de maio", "tam": "p" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como a lei *nasceu*.", "quadro": "novo", "fala": "Nasceu a Lei 15.402 de 2026, a Lei da Dosimetria. Dosimetria é o nome do cálculo da pena: quanto se soma, se aumenta ou se reduz.",
+    "elementos": [
+     { "id": "lei15", "icone": "placa", "texto_icone": "LEI 15.402/26", "onde": "centro", "em": "Lei 15.402", "tam": "m" },
+     { "id": "bal15", "icone": "balanca", "onde": "esq", "em": "cálculo da pena", "tam": "m" },
+     { "id": "doc15", "icone": "documento", "onde": "dir", "em": "cálculo da pena", "tam": "m" },
+     { "id": "dosi", "texto": "Dosimetria: o *cálculo* da pena", "onde": "baixo", "em": "Dosimetria" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como a lei *nasceu*.", "quadro": "novo", "fala": "No mesmo dia, a lei virou alvo no Supremo. Partidos e a Associação Brasileira de Imprensa disseram que houve irregularidade no fatiamento do veto.",
+    "elementos": [
+     { "id": "abi16", "icone": "caixa", "texto_icone": "ABI", "onde": "esq_alto", "em": "Imprensa", "tam": "p" },
+     { "id": "psol16", "icone": "caixa", "texto_icone": "PSOL-Rede", "onde": "esq", "em": "Partidos", "tam": "p" },
+     { "id": "pt16", "icone": "caixa", "texto_icone": "PT PCdoB PV", "onde": "esq_baixo", "em": "Partidos", "tam": "p" },
+     { "id": "stf16", "foto": "Edifício Sede do Supremo Tribunal Federal", "legenda": "STF", "onde": "dir", "em": "Supremo", "tam": "m", "reserva": "tribunal" },
+     { "id": "docfat", "icone": "documento", "onde": "alto", "em": "fatiamento", "tam": "p" }
+    ],
+    "setas": [
+     { "de": "abi16", "para": "stf16", "em": "alvo", "cor": "vermelho" },
+     { "de": "psol16", "para": "stf16", "em": "alvo", "cor": "vermelho", "rotulo": "denuncia" },
+     { "de": "pt16", "para": "stf16", "em": "alvo", "cor": "vermelho" }
+    ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como a lei *nasceu*.", "quadro": "novo", "fala": "Em 9 de maio, Moraes, relator das ações, suspendeu a aplicação da lei nas execuções penais do Supremo. Disse que aplicá-la antes poderia gerar insegurança jurídica.",
+    "elementos": [
+     { "id": "moraes17", "rosto": "Alexandre de Moraes", "onde": "esq", "em": "Moraes", "rotulo": "Moraes" },
+     { "id": "lei17", "icone": "lei", "onde": "centro", "em": "aplicação da lei", "tam": "m" },
+     { "id": "cad17", "icone": "cadeado", "onde": "alto", "em": "suspendeu", "tam": "p" },
+     { "id": "mai9", "icone": "folhinha", "texto_icone": "MAI|9", "onde": "dir", "em": "9 de maio", "tam": "p" }
+    ],
+    "setas": [ { "de": "moraes17", "para": "cad17", "em": "suspendeu", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como a lei *nasceu*.", "quadro": "novo", "fala": "Pelo menos 24 pedidos de revisão ficaram parados, segundo informações do STF. Era a espera pelo julgamento do plenário.",
+    "elementos": [
+     { "id": "n24", "numero": "24", "onde": "baixo", "em": "24", "tam": "p", "rotulo": "pedidos parados" },
+     { "id": "prec18", "boneco": "preocupado", "onde": "esq_baixo", "em": "espera", "tam": "p" },
+     { "id": "amp18", "icone": "ampulheta", "onde": "dir_baixo", "em": "espera", "tam": "p" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Resumindo o *começo*.", "quadro": "geral", "fala": "O caminho até aqui: o ataque de 2023, a condenação de 2025, a lei do Congresso, o veto derrubado e a suspensão. Faltava o Supremo dizer se a lei vale.",
+    "elementos": [
+     { "id": "int19", "icone": "caixa", "texto_icone": "?", "onde": "dir_alto", "em": "se a lei vale", "tam": "m" }
+    ],
+    "setas": [
+     { "de": "planalto", "para": "bolso7", "em": "condenação de 2025", "cor": "vermelho" },
+     { "de": "bolso7", "para": "pl2162", "em": "lei do Congresso", "cor": "vermelho" },
+     { "de": "pl2162", "para": "vet13", "em": "veto derrubado", "cor": "vermelho" },
+     { "de": "vet13", "para": "cad17", "em": "suspensão", "cor": "vermelho" }
+    ],
+    "marcas": [ { "alvo": "planalto", "tipo": "circulo", "em": "ataque de 2023", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Até aqui, a *história*.", "quadro": "novo", "fala": "Até aqui, a história. Agora, o que aconteceu nesta semana: o Supremo decidiu que a lei vale.",
+    "elementos": [
+     { "id": "plen20", "foto": "Plenário do STF", "legenda": "Plenário", "onde": "centro", "em": "Supremo", "tam": "g", "reserva": "tribunal" },
+     { "id": "valida", "icone": "carimbo", "texto_icone": "VÁLIDA", "onde": "dir_baixo", "em": "vale", "tam": "m" },
+     { "id": "dez15", "icone": "folhinha", "texto_icone": "DEZ|15", "onde": "dir_alto", "em": "nesta semana", "tam": "p" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O julgamento *virtual*.", "quadro": "novo", "fala": "O julgamento foi no plenário virtual, em que os ministros votam por escrito. Começou em 4 de dezembro, e os votos iam até as 23h59 de terça.",
+    "elementos": [
+     { "id": "pers21", "personagem": { "oculos": false, "mulher": false }, "onde": "esq", "em": "ministros", "rotulo": "Ministros" },
+     { "id": "note21", "icone": "notebook", "onde": "centro", "em": "virtual", "tam": "m" },
+     { "id": "doc21", "icone": "documento", "onde": "alto", "em": "por escrito", "tam": "p" },
+     { "id": "rel21", "icone": "relogio", "onde": "dir", "em": "23h59", "tam": "m", "rotulo": "23h59" }
+    ],
+    "setas": [ { "de": "note21", "para": "doc21", "em": "por escrito", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O julgamento *virtual*.", "quadro": "mesmo", "fala": "A federação PSOL-Rede pediu que o caso fosse ao plenário presencial. Moraes negou o pedido e manteve o julgamento no ambiente virtual.",
+    "elementos": [
+     { "id": "stf22", "foto": "Supremo Tribunal Federal sede Brasília", "legenda": "Presencial", "onde": "baixo", "em": "presencial", "tam": "p", "reserva": "tribunal" }
+    ],
+    "setas": [],
+    "marcas": [ { "alvo": "stf22", "tipo": "x", "em": "negou", "cor": "vermelho" }, { "alvo": "note21", "tipo": "circulo", "em": "manteve", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O julgamento *virtual*.", "quadro": "novo", "fala": "Quatro ações pediam para derrubar a lei: da ABI, da federação PSOL-Rede, do PDT e da federação formada por PT, PCdoB e PV.",
+    "elementos": [
+     { "id": "abi23", "icone": "caixa", "texto_icone": "ABI", "onde": "esq_alto", "em": "ABI", "tam": "p" },
+     { "id": "psol23", "icone": "caixa", "texto_icone": "PSOL-Rede", "onde": "esq", "em": "PSOL-Rede", "tam": "p" },
+     { "id": "pdt23", "icone": "caixa", "texto_icone": "PDT", "onde": "dir_alto", "em": "PDT", "tam": "p" },
+     { "id": "pt23", "icone": "caixa", "texto_icone": "PT PCdoB PV", "onde": "dir", "em": "PV", "tam": "p" },
+     { "id": "trib23", "icone": "tribunal", "onde": "baixo", "em": "Quatro ações", "tam": "m" }
+    ],
+    "setas": [
+     { "de": "abi23", "para": "trib23", "em": "ABI", "cor": "vermelho", "rotulo": "ação" },
+     { "de": "psol23", "para": "trib23", "em": "PSOL-Rede", "cor": "vermelho" },
+     { "de": "pdt23", "para": "trib23", "em": "PDT", "cor": "vermelho", "curva": -1 },
+     { "de": "pt23", "para": "trib23", "em": "PV", "cor": "vermelho", "curva": -1 }
+    ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O julgamento *virtual*.", "quadro": "novo", "fala": "Moraes, relator, votou pela validade da lei. Foi seguido por Toffoli, Zanin, Gilmar Mendes, Nunes Marques e Flávio Dino, que fez ressalvas.",
+    "elementos": [
+     { "id": "moraes24", "rosto": "Alexandre de Moraes", "onde": "esq", "em": "Moraes", "tam": "p", "dy": -60, "rotulo": "Moraes" },
+     { "id": "gilmar", "rosto": "Gilmar Mendes", "onde": "centro", "em": "Gilmar Mendes", "tam": "p", "dy": -60, "rotulo": "Gilmar Mendes" },
+     { "id": "dino24", "rosto": "Flávio Dino", "onde": "dir", "em": "Flávio Dino", "tam": "p", "dy": -60, "rotulo": "Flávio Dino" },
+     { "id": "toffoli", "rosto": "Dias Toffoli", "onde": "esq_baixo", "em": "Toffoli", "tam": "p", "dy": 60, "rotulo": "Toffoli" },
+     { "id": "zanin", "rosto": "Cristiano Zanin", "onde": "baixo", "em": "Zanin", "tam": "p", "dy": 60, "rotulo": "Zanin" },
+     { "id": "nunes", "rosto": "Nunes Marques", "onde": "dir_baixo", "em": "Nunes Marques", "tam": "p", "dy": 60, "rotulo": "Nunes Marques" }
+    ],
+    "setas": [ { "de": "gilmar", "para": "moraes24", "em": "Gilmar Mendes" }, { "de": "dino24", "para": "gilmar", "em": "Flávio Dino" } ],
+    "marcas": [ { "alvo": "dino24", "tipo": "sublinha", "em": "ressalvas", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O julgamento *virtual*.", "quadro": "novo", "fala": "No fim, segundo a Gazeta do Povo, o placar foi de 8 a 2 pela constitucionalidade. Cármen Lúcia e André Mendonça também votaram a favor.",
+    "elementos": [
+     { "id": "graf25", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "A favor", "valor": 8, "texto": "8" }, { "rotulo": "Contra", "valor": 2, "texto": "2" } ], "destaque": 0 }, "onde": "alto", "em": "8 a 2", "tam": "m" },
+     { "id": "carmen", "rosto": "Cármen Lúcia", "onde": "esq_baixo", "em": "Cármen Lúcia", "tam": "p", "rotulo": "Cármen Lúcia" },
+     { "id": "mendonca25", "rosto": "André Mendonça", "onde": "dir_baixo", "em": "André Mendonça", "tam": "p", "rotulo": "André Mendonça" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem *divergiu*.", "quadro": "novo", "fala": "Edson Fachin, presidente do Supremo, divergiu em parte. Defendeu derrubar o trecho que facilita a progressão de regime nesses crimes.",
+    "elementos": [
+     { "id": "fachin", "rosto": "Edson Fachin", "onde": "esq", "em": "Edson Fachin", "rotulo": "Edson Fachin" },
+     { "id": "et16", "icone": "etiqueta", "texto_icone": "1/6 da pena", "onde": "dir", "em": "progressão", "tam": "m" }
+    ],
+    "setas": [ { "de": "fachin", "para": "et16", "em": "derrubar", "cor": "vermelho" } ],
+    "marcas": [ { "alvo": "et16", "tipo": "x", "em": "derrubar", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Quem *divergiu*.", "quadro": "novo", "fala": "Luiz Fux também divergiu em parte. Para ele, a lei não impede que o poder competente conceda anistia, graça ou indulto.",
+    "elementos": [
+     { "id": "fux27", "rosto": "Luiz Fux", "onde": "esq", "em": "Luiz Fux", "rotulo": "Luiz Fux" },
+     { "id": "cong27", "icone": "congresso", "onde": "dir", "em": "poder competente", "tam": "m" }
+    ],
+    "setas": [ { "de": "fux27", "para": "cong27", "em": "anistia", "cor": "vermelho", "rotulo": "perdão", "fluxo": "documento" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem *divergiu*.", "quadro": "novo", "fala": "Moraes pensa diferente. Segundo a CNN Brasil, ele escreveu que seriam inconstitucionais indultos ou anistias a esses crimes. O Congresso pode reduzir penas, mas perdoar, não.",
+    "elementos": [
+     { "id": "moraes28", "rosto": "Alexandre de Moraes", "onde": "esq_alto", "em": "Moraes", "tam": "p", "rotulo": "Moraes" },
+     { "id": "txt28", "texto": "Reduzir *sim*. Perdoar *não*.", "onde": "centro", "em": "reduzir penas" },
+     { "id": "cong28", "icone": "congresso", "onde": "baixo", "em": "Congresso", "tam": "m" }
+    ],
+    "setas": [],
+    "marcas": [ { "alvo": "cong28", "tipo": "circulo", "em": "reduzir penas", "cor": "verde" }, { "alvo": "cong28", "tipo": "x", "em": "perdoar", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Quem *divergiu*.", "quadro": "mesmo", "fala": "André Mendonça validou a lei, mas rejeitou esse argumento. Para ele, regras mais brandas não podem ser proibidas sob o pretexto de \"anistia camuflada\".",
+    "elementos": [
+     { "id": "mendonca29", "rosto": "André Mendonça", "onde": "dir_alto", "em": "André Mendonça", "tam": "p", "rotulo": "André Mendonça" },
+     { "id": "anist29", "icone": "etiqueta", "texto_icone": "anistia camuflada", "onde": "dir_baixo", "em": "anistia camuflada", "tam": "p" }
+    ],
+    "setas": [ { "de": "mendonca29", "para": "moraes28", "em": "rejeitou", "cor": "vermelho", "rotulo": "discorda" } ],
+    "marcas": [ { "alvo": "anist29", "tipo": "x", "em": "anistia camuflada", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Quem *divergiu*.", "quadro": "novo", "fala": "Flávio Dino votou pela validade, mas pediu que o Congresso reexamine a norma. Alertou que o STF pode rever a lei se ela proteger pouco a democracia.",
+    "elementos": [
+     { "id": "dino30", "rosto": "Flávio Dino", "onde": "esq", "em": "Flávio Dino", "rotulo": "Flávio Dino" },
+     { "id": "cong30", "icone": "congresso", "onde": "dir", "em": "Congresso", "tam": "m" },
+     { "id": "alerta30", "icone": "alerta", "onde": "baixo", "em": "proteger pouco", "tam": "p", "dx": -80 },
+     { "id": "cad30", "icone": "cadeado", "onde": "baixo", "em": "proteger pouco", "tam": "p", "dx": 80 }
+    ],
+    "setas": [ { "de": "dino30", "para": "cong30", "em": "reexamine", "cor": "vermelho", "rotulo": "reexamine" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que a lei *muda*.", "quadro": "novo", "fala": "Primeira mudança: quando golpe de Estado e abolição violenta ocorrem no mesmo contexto, vale só a pena do crime mais grave, aumentada de um sexto até a metade.",
+    "elementos": [
+     { "id": "p31a", "icone": "caixa", "texto_icone": "pena", "onde": "esq_alto", "em": "mesmo contexto", "tam": "p" },
+     { "id": "mais31", "icone": "caixa", "texto_icone": "+", "onde": "esq", "em": "mesmo contexto", "tam": "p" },
+     { "id": "p31b", "icone": "caixa", "texto_icone": "pena", "onde": "esq_baixo", "em": "mesmo contexto", "tam": "p" },
+     { "id": "res31", "icone": "caixa", "texto_icone": "pena + 1/6 a 1/2", "onde": "dir", "em": "crime mais grave", "tam": "g" }
+    ],
+    "setas": [ { "de": "mais31", "para": "res31", "em": "só a pena", "cor": "vermelho" } ],
+    "marcas": [ { "alvo": "mais31", "tipo": "x", "em": "mesmo contexto", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que a lei *muda*.", "quadro": "novo", "fala": "Segunda: para réus primários, o tempo para pedir progressão de regime cai de 25% para um sexto da pena. Numa pena de 12 anos, o prazo cairia de 3 para 2 anos.",
+    "elementos": [
+     { "id": "graf32", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Hoje", "valor": 3, "texto": "3 anos" }, { "rotulo": "Pela lei", "valor": 2, "texto": "2 anos" } ], "destaque": 1 }, "onde": "alto", "em": "3 para 2", "tam": "m", "rotulo": "anos até pedir" },
+     { "id": "et25", "icone": "etiqueta", "texto_icone": "25%", "onde": "esq_baixo", "em": "25%", "tam": "p" },
+     { "id": "et16b", "icone": "etiqueta", "texto_icone": "1/6", "onde": "dir_baixo", "em": "um sexto", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "et25", "tipo": "x", "em": "25%", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que a lei *muda*.", "quadro": "novo", "fala": "Terceira: quem agiu em contexto de multidão pode ter a pena reduzida de um terço a dois terços. Isso não vale para quem financiou ou liderou.",
+    "elementos": [
+     { "id": "et13", "icone": "etiqueta", "texto_icone": "1/3 a 2/3", "onde": "alto", "em": "um terço a dois terços", "tam": "m" },
+     { "id": "mult", "icone": "grupo", "onde": "centro", "em": "multidão", "tam": "m" },
+     { "id": "din33", "icone": "dinheiro", "onde": "dir", "em": "financiou", "tam": "p" },
+     { "id": "pers33", "personagem": { "oculos": true, "mulher": false }, "onde": "dir_baixo", "em": "liderou", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "din33", "tipo": "x", "em": "financiou", "cor": "vermelho" }, { "alvo": "pers33", "tipo": "x", "em": "liderou", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que a lei *muda*.", "quadro": "novo", "fala": "Quarta: trabalho ou estudo na prisão domiciliar também podem reduzir a pena. A Agência Câmara diz que depende de meios de fiscalização.",
+    "elementos": [
+     { "id": "casa34", "icone": "casa", "onde": "centro", "em": "domiciliar", "tam": "g" },
+     { "id": "est34", "boneco": "pensando", "onde": "esq", "em": "estudo", "tam": "m" },
+     { "id": "esc34", "icone": "escola", "onde": "esq_alto", "em": "estudo", "tam": "p" },
+     { "id": "trab34", "boneco": "carregando", "item": "pacote", "onde": "dir", "em": "trabalho", "tam": "m" },
+     { "id": "tr34", "icone": "trabalhador", "onde": "dir_alto", "em": "trabalho", "tam": "p" }
+    ],
+    "setas": [ { "de": "est34", "para": "casa34", "em": "reduzir", "cor": "vermelho", "rotulo": "menos pena" }, { "de": "trab34", "para": "casa34", "em": "reduzir", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que a lei *muda*.", "quadro": "novo", "fala": "Mas atenção: a lei muda critérios de punição. Não apaga crimes, não anula condenações e, segundo o Congresso em Foco, não devolve direitos políticos.",
+    "elementos": [
+     { "id": "nao35", "icone": "carimbo", "texto_icone": "NÃO É ANISTIA", "onde": "centro", "em": "atenção", "tam": "m" },
+     { "id": "urna35", "icone": "urna", "onde": "esq_baixo", "em": "direitos políticos", "tam": "p" },
+     { "id": "doc35", "icone": "documento", "onde": "dir_baixo", "em": "condenações", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "urna35", "tipo": "x", "em": "direitos políticos", "cor": "vermelho" }, { "alvo": "doc35", "tipo": "circulo", "em": "condenações", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O caso de *Bolsonaro*.", "quadro": "novo", "fala": "E a pena de Bolsonaro, de 27 anos e 3 meses? A BBC Brasil calcula que possa cair para cerca de 22 anos.",
+    "elementos": [
+     { "id": "bolso36", "rosto": "Jair Bolsonaro", "onde": "esq", "em": "Bolsonaro", "rotulo": "Bolsonaro" },
+     { "id": "n27b", "numero": "27", "onde": "centro", "em": "27 anos", "tam": "m", "rotulo": "anos" },
+     { "id": "n22", "numero": "22", "onde": "dir", "em": "22 anos", "tam": "m", "rotulo": "BBC Brasil" }
+    ],
+    "setas": [ { "de": "n27b", "para": "n22", "em": "cair", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O caso de *Bolsonaro*.", "quadro": "novo", "fala": "Antes do voto de Moraes, a CNN Brasil lembra que estimativas de advogados e parlamentares falavam em cerca de 2 anos e 4 meses em regime fechado.",
+    "elementos": [
+     { "id": "adv37", "boneco": "apontando", "onde": "esq_alto", "em": "advogados e parlamentares", "tam": "p" },
+     { "id": "pers37", "personagem": { "oculos": false, "mulher": true }, "onde": "esq_baixo", "em": "advogados e parlamentares", "tam": "p" },
+     { "id": "n24m", "numero": "2 anos", "onde": "dir", "em": "2 anos", "tam": "m", "rotulo": "e 4 meses" },
+     { "id": "cad37", "icone": "cadeado", "onde": "dir_baixo", "em": "fechado", "tam": "p" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O caso de *Bolsonaro*.", "quadro": "novo", "fala": "Só que Moraes defendeu que as penas continuem somadas quando os crimes vêm de mais de uma ação ou omissão. Isso pode limitar o efeito para ele.",
+    "elementos": [
+     { "id": "moraes38", "rosto": "Alexandre de Moraes", "onde": "esq_alto", "em": "Moraes", "tam": "p", "rotulo": "Moraes" },
+     { "id": "soma38", "icone": "caixa", "texto_icone": "pena + pena", "onde": "centro", "em": "somadas", "tam": "m" },
+     { "id": "mola38", "icone": "mola", "onde": "baixo", "em": "limitar", "tam": "p" },
+     { "id": "bolso38", "rosto": "Jair Bolsonaro", "onde": "dir", "em": "ele", "rotulo": "Bolsonaro" }
+    ],
+    "setas": [ { "de": "mola38", "para": "bolso38", "em": "limitar", "cor": "vermelho" } ],
+    "marcas": [ { "alvo": "soma38", "tipo": "circulo", "em": "somadas", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O caso de *Bolsonaro*.", "quadro": "mesmo", "fala": "Há outro obstáculo: a redução para multidão não vale para líderes, e Bolsonaro foi condenado como líder. Mesmo assim, a regra de progressão pode ajudá-lo.",
+    "elementos": [
+     { "id": "pers39", "personagem": { "oculos": true, "mulher": false }, "onde": "esq_baixo", "em": "líderes", "tam": "p" },
+     { "id": "et39", "icone": "etiqueta", "texto_icone": "1/3 a 2/3", "onde": "esq", "em": "multidão", "tam": "p" },
+     { "id": "porta39", "icone": "porta", "onde": "dir_baixo", "em": "progressão", "tam": "p" }
+    ],
+    "setas": [ { "de": "porta39", "para": "bolso38", "em": "ajudá-lo", "cor": "verde" } ],
+    "marcas": [ { "alvo": "et39", "tipo": "x", "em": "líderes", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O caso de *Bolsonaro*.", "quadro": "novo", "fala": "Quantas pessoas podem ser alcançadas? Até 549 réus, segundo a Asfav, citada pela CNN Brasil. Não há número oficial de quem terá a pena realmente reduzida.",
+    "elementos": [
+     { "id": "n549", "numero": "549", "onde": "centro", "em": "549", "tam": "m", "rotulo": "réus" },
+     { "id": "asfav", "icone": "caixa", "texto_icone": "ASFAV", "onde": "esq_baixo", "em": "Asfav", "tam": "p" },
+     { "id": "lupa40", "icone": "lupa", "onde": "dir_baixo", "em": "número oficial", "tam": "p", "rotulo": "?" }
+    ],
+    "setas": [ { "de": "asfav", "para": "n549", "em": "Asfav", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O caso de *Bolsonaro*.", "quadro": "novo", "fala": "Moraes escreveu: \"A progressão de regime permanece condicionada ao cumprimento do requisito objetivo, à avaliação do mérito do condenado e à decisão do juízo da execução.\"",
+    "elementos": [
+     { "id": "cit41", "citacao": { "texto": "A progressão de regime permanece condicionada ao cumprimento do requisito objetivo, à avaliação do mérito do condenado e à decisão do juízo da execução.", "autor": "Alexandre de Moraes, relator" }, "onde": "centro", "em": "progressão de regime", "tam": "g" },
+     { "id": "moraes41", "rosto": "Alexandre de Moraes", "onde": "dir_baixo", "em": "Moraes escreveu", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "cit41", "tipo": "sublinha", "em": "mérito do condenado", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "E agora, o que *vem*?", "quadro": "novo", "fala": "Os próximos passos: as defesas precisam pedir o recálculo. Cabe a Moraes analisar os pedidos nos processos sob a relatoria dele.",
+    "elementos": [
+     { "id": "def42", "boneco": "segurando", "item": "documento", "onde": "esq", "em": "defesas", "tam": "m", "rotulo": "Defesas" },
+     { "id": "moraes42", "rosto": "Alexandre de Moraes", "onde": "dir", "em": "Moraes", "rotulo": "Moraes" }
+    ],
+    "setas": [ { "de": "def42", "para": "moraes42", "em": "recálculo", "cor": "vermelho", "rotulo": "pedido", "fluxo": "documento" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "E agora, o que *vem*?", "quadro": "mesmo", "fala": "Juízes de execução também podem aplicar as regras sem pedido, segundo o Congresso em Foco. E, se o condenado já tiver cumprido o tempo mínimo, pode haver regime menos rigoroso.",
+    "elementos": [
+     { "id": "mart43", "icone": "martelo", "onde": "esq_baixo", "em": "Juízes", "tam": "p", "rotulo": "Juízes" },
+     { "id": "bal43", "icone": "balanca", "onde": "baixo", "em": "aplicar", "tam": "p" },
+     { "id": "porta43", "icone": "porta", "onde": "dir_baixo", "em": "menos rigoroso", "tam": "p" },
+     { "id": "and43", "boneco": "andando", "onde": "centro", "em": "pode haver", "tam": "p" }
+    ],
+    "setas": [ { "de": "mart43", "para": "bal43", "em": "aplicar", "cor": "vermelho" }, { "de": "and43", "para": "porta43", "em": "menos rigoroso", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "E agora, o que *vem*?", "quadro": "novo", "fala": "Não existe prazo único para revisar todas as condenações. Cada pedido segue o seu ritmo, e os pedidos que estavam parados podem agora ser analisados.",
+    "elementos": [
+     { "id": "docs44", "icone": "documento", "onde": "esq", "em": "pedidos que", "tam": "m", "rotulo": "Pedidos" },
+     { "id": "cal44", "icone": "calendario", "onde": "centro", "em": "prazo único", "tam": "m" },
+     { "id": "amp44", "icone": "ampulheta", "onde": "dir_alto", "em": "ritmo", "tam": "m" },
+     { "id": "esp44", "boneco": "parado", "onde": "dir_baixo", "em": "parados", "tam": "p" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "cal44", "tipo": "x", "em": "prazo único", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "E agora, o que *vem*?", "quadro": "novo", "fala": "Ficam duas discussões abertas: a da progressão, levantada por Fachin, e a da anistia, que Fux e Mendonça tratam de forma diferente de Moraes.",
+    "elementos": [
+     { "id": "fachin45", "rosto": "Edson Fachin", "onde": "esq_alto", "em": "Fachin", "tam": "p", "rotulo": "Fachin" },
+     { "id": "fux45", "rosto": "Luiz Fux", "onde": "dir_alto", "em": "Fux", "tam": "p", "rotulo": "Fux" },
+     { "id": "q1", "icone": "caixa", "texto_icone": "progressão?", "onde": "esq_baixo", "em": "progressão", "tam": "m" },
+     { "id": "q2", "icone": "caixa", "texto_icone": "anistia?", "onde": "dir_baixo", "em": "anistia", "tam": "m" }
+    ],
+    "setas": [ { "de": "fachin45", "para": "q1", "em": "progressão", "cor": "vermelho" }, { "de": "fux45", "para": "q2", "em": "anistia", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "Na vida de *todo mundo*.", "quadro": "novo", "fala": "E o bolso? Nenhuma das fontes que li calcula o custo da lei. Mas dinheiro aparece nessa história: os acordos do 8 de janeiro devolveram mais de R$ 3 milhões aos cofres públicos.",
+    "elementos": [
+     { "id": "voce46", "boneco": "segurando", "item": "moeda", "onde": "esq", "em": "bolso", "tam": "m", "rotulo": "Você", "balao": { "texto": "E o bolso?", "em": "bolso", "tipo": "pensa" } },
+     { "id": "pilha46", "icone": "pilha_dinheiro", "onde": "centro", "em": "dinheiro", "tam": "m" },
+     { "id": "cofre46", "icone": "cofrinho", "onde": "dir", "em": "cofres públicos", "tam": "m", "dy": 40 },
+     { "id": "et46", "icone": "etiqueta", "texto_icone": "R$ 3 milhões", "onde": "dir_alto", "em": "R$ 3 milhões", "tam": "p" }
+    ],
+    "setas": [ { "de": "pilha46", "para": "cofre46", "em": "devolveram", "cor": "vermelho", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "Na vida de *todo mundo*.", "quadro": "novo", "fala": "O que pesa para todo cidadão é a regra do jogo: quem faz a lei, quem a julga e até onde vai o perdão. O relator traçou uma linha, mas nem todos concordaram.",
+    "elementos": [
+     { "id": "cong47", "icone": "congresso", "onde": "esq", "em": "faz a lei", "tam": "m", "rotulo": "Faz a lei" },
+     { "id": "trib47", "icone": "tribunal", "onde": "centro", "em": "julga", "tam": "m", "rotulo": "Julga" },
+     { "id": "mart47", "icone": "martelo", "onde": "dir", "em": "perdão", "tam": "m", "rotulo": "Perdão" },
+     { "id": "voce47", "boneco": "pensando", "onde": "dir_baixo", "em": "cidadão", "tam": "p", "rotulo": "Você" }
+    ],
+    "setas": [ { "de": "cong47", "para": "trib47", "em": "faz a lei" }, { "de": "trib47", "para": "mart47", "em": "perdão" } ],
+    "marcas": [ { "alvo": "mart47", "tipo": "sublinha", "em": "linha", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "Na vida de *todo mundo*.", "quadro": "novo", "fala": "Na prática: manchete de \"pena reduzida\" quase sempre é só o começo. Antes de acreditar, procure saber se o juiz já decidiu aquele caso. Aqui, ainda não.",
+    "elementos": [
+     { "id": "voce48", "boneco": "segurando", "item": "celular", "onde": "esq", "em": "procure saber", "tam": "p", "rotulo": "Você", "balao": { "texto": "Já decidiram?", "em": "procure saber", "tipo": "pensa" } },
+     { "id": "lupa48", "icone": "lupa", "onde": "centro", "em": "juiz", "tam": "m", "dy": -120 },
+     { "id": "doc48", "icone": "documento", "onde": "centro", "em": "juiz", "tam": "p", "dy": 60 },
+     { "id": "ainda48", "icone": "carimbo", "texto_icone": "AINDA NÃO", "onde": "dir", "em": "ainda não", "tam": "p" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "geral", "fala": "Resumindo: o Supremo validou a Lei da Dosimetria, por 8 votos a 2, segundo a Gazeta do Povo. Fachin e Fux divergiram em partes.",
+    "elementos": [],
+    "setas": [], "marcas": [ { "alvo": "fachin", "tipo": "circulo", "em": "Fachin", "cor": "vermelho" }, { "alvo": "fux27", "tipo": "circulo", "em": "Fux", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "novo", "fala": "A lei muda como se somam as penas e quando se pode pedir um regime mais leve. Para réus primários, o prazo cai de 25% para um sexto da pena.",
+    "elementos": [
+     { "id": "p50", "icone": "caixa", "texto_icone": "pena", "onde": "esq", "em": "somam", "tam": "m" },
+     { "id": "mg50", "icone": "caixa", "texto_icone": "a mais grave", "onde": "dir", "em": "penas", "tam": "m" },
+     { "id": "e25b", "icone": "etiqueta", "texto_icone": "25%", "onde": "esq_baixo", "em": "25%", "tam": "p" },
+     { "id": "e16c", "icone": "etiqueta", "texto_icone": "1/6", "onde": "dir_baixo", "em": "um sexto", "tam": "p" }
+    ],
+    "setas": [ { "de": "p50", "para": "mg50", "em": "penas", "cor": "vermelho" } ],
+    "marcas": [ { "alvo": "e25b", "tipo": "x", "em": "25%", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "geral", "fala": "Nenhuma pena cai sozinha: as defesas precisam pedir, e o Supremo analisa cada caso. A conta de Bolsonaro pode chegar perto de 22 anos, mas Moraes indicou critérios que podem limitar a redução.",
+    "elementos": [
+     { "id": "bolso51", "rosto": "Jair Bolsonaro", "onde": "alto", "em": "Bolsonaro", "tam": "p", "rotulo": "Bolsonaro" },
+     { "id": "cx5122", "icone": "caixa", "texto_icone": "27 → 22", "onde": "dir_alto", "em": "Bolsonaro", "tam": "p" },
+     { "id": "voce51", "boneco": "acenando", "onde": "baixo", "em": "cada caso", "tam": "p", "balao": { "texto": "Cada caso conta", "em": "cada caso", "tipo": "fala" } }
+    ],
+    "setas": [ { "de": "bolso51", "para": "cx5122", "em": "Bolsonaro", "cor": "vermelho" } ],
+    "marcas": [ { "alvo": "auto", "tipo": "circulo", "em": "Nenhuma pena", "cor": "vermelho" } ] }
+ ]
+}

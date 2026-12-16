@@ -1,0 +1,44 @@
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Justiça
+titulo: STF valida a Lei da Dosimetria, e condenados podem pedir revisão das penas
+linha_fina: A decisão não reduz nenhuma pena sozinha: cada pedido será analisado individualmente pelo Supremo
+autor: Redação The Summit
+foto: Plenário do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Alexandre de Moraes | Jair Bolsonaro
+numeros:
+- 27a 3m | Pena atual de Bolsonaro
+- 549 | Réus que podem ser alcançados
+- 1/6 | Da pena para pedir progressão
+- 1/3 a 2/3 | Redução em crimes de multidão
+citacao: A progressão de regime permanece condicionada ao cumprimento do requisito objetivo, à avaliação do mérito do condenado e à decisão do juízo da execução. | Alexandre de Moraes, relator
+resumo: O STF validou na terça (15) a Lei da Dosimetria, que muda o cálculo e o cumprimento das penas dos condenados pelo 8 de janeiro e pela trama golpista. As defesas podem pedir revisão e antecipação de regime, mas a redução não é automática: cada caso será analisado individualmente. // Para réus primários, o tempo para pedir progressão cai de 25% para um sexto da pena. A pena de Bolsonaro, de 27 anos e 3 meses, pode cair para cerca de 22 anos, segundo a BBC Brasil, mas Moraes indicou critérios que podem limitar a redução. Até 549 réus podem ser alcançados.
+em_uma_linha: Nenhuma pena cai sozinha: as defesas precisam pedir, e o Supremo analisa cada caso.
+chamada_insta: O STF valida a Lei da Dosimetria, mas nenhuma pena cai de forma automática.
+fontes:
+- CNN Brasil: efeitos da lei e votos no julgamento (15/12/2026)
+- BBC Brasil: placar, cálculo para Bolsonaro e decisão de Moraes (15/12/2026)
+- G1: pedidos de redução de penas após o aval do STF (16/12/2026)
+---
+O STF validou nesta terça-feira (15) a Lei da Dosimetria, que muda o cálculo e o cumprimento das penas dos condenados pelos atos de 8 de janeiro de 2023 e pela trama golpista. O julgamento foi no plenário virtual, em que os ministros votam por escrito, e os votos iam até as 23h59 de terça. A decisão não reduz nenhuma pena sozinha: as defesas precisam pedir, e o Supremo analisa caso a caso.
+
+## O que a lei muda
+
+Segundo a CNN Brasil e a BBC Brasil, quando os crimes de golpe de Estado e de abolição violenta do Estado Democrático de Direito ocorrem no mesmo contexto, vale a pena do mais grave, aumentada de um sexto até a metade, em vez da soma. Para réus primários condenados por crimes contra o Estado Democrático de Direito, o tempo para pedir progressão cai de 25% para um sexto da pena. Quem agiu em "contexto de multidão" pode ter redução de um terço a dois terços, mas isso não vale para financiadores e líderes. A lei também permite reduzir a pena por trabalho ou estudo na prisão domiciliar.
+
+## O caso de Bolsonaro
+
+Jair Bolsonaro foi condenado a 27 anos e 3 meses. A BBC Brasil calcula que a pena possa cair para cerca de 22 anos. A CNN Brasil diz que as estimativas de advogados e parlamentares, anteriores ao voto de Moraes, falavam em cerca de 2 anos e 4 meses em regime fechado. O relator defendeu que as penas continuem somadas quando os crimes vêm de mais de uma ação ou omissão, o que pode limitar o efeito para ele.
+
+## O que isso muda pra você
+
+Moraes, relator, votou pela validade e escreveu que seriam inconstitucionais indultos ou anistias a esses crimes. Fachin e Fux divergiram. Ou seja, o Congresso pode reduzir penas por lei, mas o Supremo não aceita o perdão.
+
+:::quadro Quem pode ser alcançado
+- **Total:** até 549 réus, segundo a ASFAV, citada pela CNN Brasil.
+- **Condenados:** 453, mais 96 com processos em andamento.
+:::
+
+## O que muda agora
+
+Cabe a Moraes analisar os pedidos de recálculo nos processos sob a relatoria dele. Quando o novo cálculo mostrar que o condenado já cumpriu o tempo mínimo, pode haver autorização para um regime menos rigoroso.
