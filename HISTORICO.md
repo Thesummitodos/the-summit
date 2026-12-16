@@ -24,6 +24,8 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 
 ### Vídeos: mudanças de 16/12
+- **PARADO EM 16/12 (tarde):** prévia dos vídeos de 16/12 nºs 1 (escala 5x2), 3 (Dosimetria) e 9 (especial ministra negra no STF) na rodada 49869842107 (modo=previa, NADA postado). Próximo passo: baixar os artifacts (`gh run download 49869842107 -D ~/Vídeos/previa-2026-12-16`), mostrar miniaturas e quadros ao Henrique e, só com o ok dele, rodar "Vídeos das notícias" com data=2026-12-16, modo=tudo, so=1,3,9. O 9 usa 157 mil assinaturas (fonte: Agência Pública); o post dizia 167 mil.
+
 - O YouTube liberou os recursos avançados do canal: `youtube: true` de novo.
 - **2 vídeos por dia**, as notícias **mais hypadas** da edição (pedido do Henrique). `bot/video/hype.mjs` mede sem IA: veículos no Google Notícias (último dia) + 2 × veículos nos feeds do radar + 1 se for "Seu bolso" + um pouco pela ordem da edição. A nota fica em `lista.json` (campo `hype`), e o `preparar` do GitHub grava a lista.
 - **Vídeo especial** fora da edição: matéria em `edicoes-claude/videos/DIA/materia-9.txt` + item `{n:9, especial:true}` na `lista.json`. Depois é só rodar "Vídeos das notícias" com `data` e `so=9`. O 1º foi a ministra negra no STF (post do Instagram de 16/12).
