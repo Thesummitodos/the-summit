@@ -23,6 +23,12 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 - Skill /edicao, FORMATO e receita pedem `resumo:` (90 a 110 palavras, ` // ` separa 2 parágrafos), `em_uma_linha:`, `chamada_insta:` e `numeros:` em cada matéria.
 
 
+### Vídeos: mudanças de 16/12
+- O YouTube liberou os recursos avançados do canal: `youtube: true` de novo.
+- **2 vídeos por dia**, as notícias **mais hypadas** da edição (pedido do Henrique). `bot/video/hype.mjs` mede sem IA: veículos no Google Notícias (último dia) + 2 × veículos nos feeds do radar + 1 se for "Seu bolso" + um pouco pela ordem da edição. A nota fica em `lista.json` (campo `hype`), e o `preparar` do GitHub grava a lista.
+- **Vídeo especial** fora da edição: matéria em `edicoes-claude/videos/DIA/materia-9.txt` + item `{n:9, especial:true}` na `lista.json`. Depois é só rodar "Vídeos das notícias" com `data` e `so=9`. O 1º foi a ministra negra no STF (post do Instagram de 16/12).
+- **Cota da API do YouTube:** 10.000 unidades por dia, e cada envio gasta 1.600, ou seja, uns 6 envios por dia (vídeo + Short contam como 2). Os atrasados (15/12 nºs 4 e 5, 16/12 nº 2 e nº 4) sobem aos poucos, ou quando o Google aprovar a auditoria (que também tira a trava de "privado").
+
 ### Vídeos: mudanças de 15/12
 - **3 vídeos por dia** (as 3 notícias principais; `videosPorDia` no config), 2 máquinas de cada vez: em 15/12, 5 notícias de uma vez estouraram o limite de 5 h da assinatura do Claude (a mesma do Henrique). 2ª tentativa automática às 8h34 (despertador, `faltam=sim`) e 8h40 (GitHub): só os que faltaram.
 - **YouTube em PAUSA** (`"youtube": false`): o canal bateu no limite diário de envios ("exceeded the number of videos they may upload") e está em análise da verificação por vídeo selfie (recursos avançados). Até liberar, os vídeos são feitos, os roteiros ficam no GitHub e só o **Reel** vai ao ar (terminando com "Siga o The Summit"). Para voltar: `youtube: true` e rodar "Vídeos das notícias" com a data e `so=` dos dias que faltaram (os vídeos são montados de novo a partir do `noticia-N.json`). Os de 15/12 (Bolsa e Candelária) também estão em `~/Vídeos/the-summit-pendentes/2026-12-15/`.

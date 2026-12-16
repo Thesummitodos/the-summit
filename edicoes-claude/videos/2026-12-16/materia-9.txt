@@ -1,0 +1,43 @@
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STF
+titulo: 135 anos de STF, 3 mulheres e nenhuma ministra negra
+linha_fina: Uma campanha com mais de 167 mil assinaturas pede uma ministra negra para a vaga aberta no Supremo, e Lula deixou a escolha para 2027
+autor: Redação The Summit
+foto: Plenário do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Edson Fachin | Luiz Inácio Lula da Silva
+numeros:
+- 135 | Anos de STF
+- 3 | Mulheres ministras na história
+- 0 | Ministras negras
+- 167 mil | Assinaturas na campanha
+- 41 | Votos no Senado para aprovar
+resumo: Em 135 anos de Supremo Tribunal Federal, só 3 mulheres foram ministras, e nenhuma negra. Uma campanha com mais de 167 mil assinaturas pede mulheres nas próximas quatro vagas, a começar por uma ministra negra, e o presidente do STF, Edson Fachin, já defendeu a ideia. // Há uma cadeira vazia desde a aposentadoria de Luís Roberto Barroso. Lula pediu calma e deixou a escolha para 2027; o nome ainda precisa de pelo menos 41 votos no Senado. Quem discorda lembra que a Constituição não cita raça nem gênero entre os critérios.
+em_uma_linha: O Supremo nunca teve uma ministra negra, e a próxima vaga virou o centro dessa discussão.
+chamada_insta: 135 anos de STF. 3 mulheres. Nenhuma ministra negra.
+fontes:
+- Post do The Summit no Instagram (16/12/2026): texto-base deste vídeo
+- Folha e G1: plateia pede "ministra negra no STF" a Lula em evento no Planalto (01/12/2026)
+- G1 (Andréia Sadi): pressão por mulher no STF pesou para Lula deixar a indicação para o ano que vem (10/12/2026)
+---
+VÍDEO ESPECIAL (pedido do Henrique, 16/12/2026), fora da edição do dia, sobre o post do The Summit no Instagram. ROTEIRISTA: confira na internet cada número abaixo (135 anos, 3 mulheres, 167 mil assinaturas, 41 votos, a posição de Fachin, a fala de Lula) antes de usar; o que não achar em fonte, não use.
+
+Texto do post:
+
+135 anos de STF. 3 mulheres. Nenhuma ministra negra.
+
+Mais de 167 mil pessoas já assinaram para mudar essa história. E há uma cadeira vazia no Supremo.
+
+A campanha pede mulheres nas próximas quatro vagas, a começar por uma ministra negra. O presidente do STF, Edson Fachin, já defendeu a ideia.
+
+Lula pediu calma. A escolha ficou para 2027 e ainda precisa de pelo menos 41 votos no Senado. Quem discorda lembra que a Constituição não cita raça nem gênero entre os critérios.
+
+Agora é com você: raça e gênero devem pesar nessa escolha? Se a sua resposta é sim, qual jurista negra você indicaria para o STF?
+
+## O que já saiu no The Summit
+
+Em 01/12/2026, numa cerimônia sobre igualdade racial no Palácio do Planalto, a plateia gritou por uma "ministra negra no STF" depois do discurso da vice-presidente do Conselho Nacional de Promoção da Igualdade Racial, Marina Duarte; Lula não tocou no assunto (Folha e G1). Em 10/12/2026, o G1 relatou que a pressão por uma mulher no STF pesou para Lula deixar a indicação para o ano que vem; a vaga é a de Luís Roberto Barroso, que se aposentou em outubro de 2025.
+
+## Como fechar o vídeo
+
+Sem tomar partido: mostre os argumentos dos dois lados e termine com a pergunta do post (raça e gênero devem pesar nessa escolha? qual jurista negra você indicaria?), chamando para comentar.

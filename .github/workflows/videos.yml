@@ -94,11 +94,23 @@ jobs:
           SO: ${{ inputs.so }}
         run: |
           node bot/video/videos.mjs preparar "$D"
-          # rodada automática repetida (a edição roda 2 vezes): vídeos do dia já postados = nada a fazer
-          # 3 vídeos por dia, as notícias principais (pedido do Henrique, 15/12: 5 de uma vez estouraram a cota do Claude).
-          # Rodada automática (madrugada ou a 2ª tentativa das 8h40): só os que ainda não foram para o YouTube
-          if [ -n "$SO" ] || { [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.faltam }}" != sim ]; }; then FALTAM=todas; else FALTAM=$(node bot/video/videos.mjs faltam "$D"); fi
-          L=$(node -e "const so=(process.env.SO||'').split(',').filter(Boolean).map(Number);const max=require('./bot/video/config.json').videosPorDia||3;const ns=require('./edicoes-claude/videos/$D/lista.json').map(x=>x.n);const f='$FALTAM'==='todas'?null:JSON.parse('$FALTAM');console.log(JSON.stringify(so.length?ns.filter(n=>so.includes(n)):ns.slice(0,max).filter(n=>!f||f.includes(n))))")
+          # grava a lista com a nota de "hype" (as outras máquinas usam a mesma, sem medir de novo)
+          git config user.name "the-summit-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "edicoes-claude/videos/$D/lista.json" "edicoes-claude/videos/$D"/materia-*.txt 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Vídeos de $D: notícias da vez (as mais hypadas)"
+            for t in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep $((t*5)); done
+          fi
+          # 2 vídeos por dia, as notícias MAIS HYPADAS da edição (pedido do Henrique, 16/12; hype.mjs conta quantos
+          # veículos estão dando cada uma, sem IA). Rodada automática (madrugada ou a 2ª tentativa das 8h40): só as
+          # que ainda não foram ao ar. so=9 serve também para um vídeo especial (fora da edição) gravado na lista.
+          if [ -n "$SO" ]; then
+            L=$(node -e "const so=process.env.SO.split(',').filter(Boolean).map(Number);console.log(JSON.stringify(require('./edicoes-claude/videos/$D/lista.json').map(x=>x.n).filter(n=>so.includes(n))))")
+          elif [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.faltam }}" != sim ]; then
+            L=$(node bot/video/videos.mjs davez "$D")
+          else
+            L=$(node bot/video/videos.mjs faltam "$D")
+          fi
           echo "noticias=$L" >> "$GITHUB_OUTPUT"
           echo "Notícias: $L"
 

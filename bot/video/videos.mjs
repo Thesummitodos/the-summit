@@ -17,6 +17,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { medirHype, daVez } from './hype.mjs';
+
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..', '..');
 const CFG = JSON.parse(readFileSync(join(AQUI, 'config.json'), 'utf8'));
@@ -40,8 +42,18 @@ async function preparar(dia) {
   if (!ms.length) throw new Error(`a edição ${dia} não tem notícias`);
   mkdirSync(pastaDia(dia), { recursive: true });
   ms.forEach((m, i) => writeFileSync(join(pastaDia(dia), `materia-${i + 1}.txt`), m.bloco + '\n'));
-  writeFileSync(join(pastaDia(dia), 'lista.json'), JSON.stringify(ms.map((m, i) => ({ n: i + 1, titulo: m.titulo, secao: m.secao, etiqueta: m.etiqueta })), null, 1));
-  console.log(`${ms.length} notícias: ${ms.map((m, i) => `${i + 1}. ${m.titulo}`).join(' | ')}`);
+  const arqLista = join(pastaDia(dia), 'lista.json');
+  const antes = existsSync(arqLista) ? JSON.parse(readFileSync(arqLista, 'utf8')) : [];
+  let lista = ms.map((m, i) => ({ n: i + 1, titulo: m.titulo, secao: m.secao, etiqueta: m.etiqueta }));
+  // as mais "hypadas" viram vídeo (hype.mjs). Mede uma vez por dia: as outras máquinas reaproveitam a nota gravada
+  const velha = lista.every((x) => antes.some((a) => a.n === x.n && a.titulo === x.titulo && a.hype !== undefined));
+  if (velha) lista = lista.map((x) => ({ ...x, ...antes.find((a) => a.n === x.n) }));
+  else lista = await medirHype(lista);
+  // vídeos especiais (fora da edição, ex.: a ministra negra no STF, 16/12) continuam na lista
+  lista.push(...antes.filter((a) => a.especial && !lista.some((x) => x.n === a.n)));
+  writeFileSync(arqLista, JSON.stringify(lista, null, 1));
+  console.log(`${ms.length} notícias: ${lista.map((m) => `${m.n}. ${m.titulo} [hype ${m.hype}${m.hypeInfo ? `: ${m.hypeInfo}` : ''}]`).join(' | ')}`);
+  console.log(`Da vez: ${daVez(lista, CFG.videosPorDia || 2).map((x) => x.n).join(', ')}`);
 }
 
 // ------------------------------------------------------------ conferir (o agente corrige o que aparecer aqui)
@@ -328,17 +340,20 @@ else if (passo === 'publicar') {
 } else if (passo === 'fila') await fila(dia, saida);
 else if (passo === 'automatico') console.log(CFG.automatico ? 'sim' : 'nao');
 else if (passo === 'faltam') {
-  // números das notícias do dia (as videosPorDia primeiras) que ainda não foram para o YouTube, em JSON
+  // números das notícias do dia (as videosPorDia mais hypadas) que ainda não foram para o YouTube, em JSON
   const lista = existsSync(join(pastaDia(dia), 'lista.json')) ? JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')) : [];
   const env = await lerEnviados().catch(() => null);
-  const daVez = lista.slice(0, CFG.videosPorDia || 3).map((x) => x.n);
+  const vez = daVez(lista, CFG.videosPorDia || 2).map((x) => x.n);
   const chave = CFG.youtube === false ? 'reel' : 'youtube';
-  console.log(JSON.stringify(env ? daVez.filter((n) => env[`${dia}/${n}/${chave}`]?.status !== 'ok') : daVez));
+  console.log(JSON.stringify(env ? vez.filter((n) => env[`${dia}/${n}/${chave}`]?.status !== 'ok') : vez));
+} else if (passo === 'davez') {
+  // números das notícias que viram vídeo hoje (as videosPorDia mais hypadas), em JSON
+  console.log(JSON.stringify(daVez(JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')), CFG.videosPorDia || 2).map((x) => x.n)));
 } else if (passo === 'feito') {
   // todos os vídeos do dia já foram para o YouTube? (a edição roda 2 vezes de madrugada: a 2ª não refaz os vídeos)
   const lista = existsSync(join(pastaDia(dia), 'lista.json')) ? JSON.parse(readFileSync(join(pastaDia(dia), 'lista.json'), 'utf8')) : [];
   const env = await lerEnviados().catch(() => ({}));
-  const daVez = lista.slice(0, CFG.videosPorDia || 3);
-  console.log(daVez.length && daVez.every((x) => env[`${dia}/${x.n}/youtube`]?.status === 'ok') ? 'sim' : 'nao');
+  const vez = daVez(lista, CFG.videosPorDia || 2);
+  console.log(vez.length && vez.every((x) => env[`${dia}/${x.n}/youtube`]?.status === 'ok') ? 'sim' : 'nao');
 }
 else throw new Error(`passo desconhecido: ${passo}`);

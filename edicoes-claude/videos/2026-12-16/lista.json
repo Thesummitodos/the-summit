@@ -3,24 +3,39 @@
   "n": 1,
   "titulo": "Escala 5x2 começa hoje, e a jornada semanal cai para 42 horas",
   "secao": "Brasil",
-  "etiqueta": "Seu bolso · Trabalho"
+  "etiqueta": "Seu bolso · Trabalho",
+  "hype": 83.5,
+  "hypeInfo": "google 77 (Escala 5x2 jornada semanal), radar 2, bolso 1, ordem 1.5"
  },
  {
   "n": 2,
   "titulo": "Desenrola 3.0 avança no Congresso e inclui MEIs na renegociação",
   "secao": "Economia e Mercados",
-  "etiqueta": "Seu bolso · Dívidas"
+  "etiqueta": "Seu bolso · Dívidas",
+  "hype": 30,
+  "hypeInfo": "google 24 (Desenrola 3.0 avança Congresso), radar 2, bolso 1, ordem 1"
  },
  {
   "n": 3,
   "titulo": "STF valida a Lei da Dosimetria, e condenados podem pedir revisão das penas",
   "secao": "Direito",
-  "etiqueta": "Seus direitos · Justiça"
+  "etiqueta": "Seus direitos · Justiça",
+  "hype": 60.5,
+  "hypeInfo": "google 54 (STF valida Dosimetria condenados), radar 3, bolso 0, ordem 0.5"
  },
  {
   "n": 4,
   "titulo": "Senado aprova alerta no celular para casos de desaparecidos",
   "secao": "Brasil",
-  "etiqueta": "Seus direitos · Segurança"
+  "etiqueta": "Seus direitos · Segurança",
+  "hype": 16,
+  "hypeInfo": "google 16 (Senado aprova alerta celular), radar 0, bolso 0, ordem 0"
+ },
+ {
+  "n": 9,
+  "titulo": "135 anos de STF, 3 mulheres e nenhuma ministra negra",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · STF",
+  "especial": true
  }
 ]
