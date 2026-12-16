@@ -9,7 +9,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
-const FONTES = JSON.parse(readFileSync(join(AQUI, '..', '..', 'radar', 'fontes.json'), 'utf8')).fontes;
+// lido só na hora de medir: a máquina que posta (job publicar) não baixa a pasta radar/
+const fontes = () => JSON.parse(readFileSync(join(AQUI, '..', '..', 'radar', 'fontes.json'), 'utf8')).fontes;
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; RadarTheSummit/1.0; +https://thesummitbrasil.com.br)' };
 
 const VAZIAS = new Set(
@@ -67,7 +68,7 @@ export async function medirHype(lista) {
   const corte = Date.now() - 36 * 3600e3;
   const feeds = (
     await Promise.all(
-      FONTES.map((f) =>
+      fontes().map((f) =>
         baixar(f.url)
           .then((x) => itens(x).map((i) => ({ ...i, fonte: f.nome })))
           .catch(() => []),
