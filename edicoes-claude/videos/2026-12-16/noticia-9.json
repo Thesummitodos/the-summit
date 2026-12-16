@@ -1,0 +1,613 @@
+{
+  "formato": "lousa",
+  "noticia": 9,
+  "titulo": "135 anos de STF, 3 mulheres e nenhuma ministra negra",
+  "editoria": "Direito · STF",
+  "manchete": "STF: 135 anos, 3 mulheres e nenhuma ministra negra",
+  "youtube": {
+    "titulo": "Por que o STF nunca teve uma ministra negra? A cadeira vazia que divide Brasília",
+    "descricao": "O Supremo Tribunal Federal existe desde 1891 e só teve 3 mulheres como ministras. Nenhuma delas foi negra. Agora há uma cadeira vazia, aberta com a aposentadoria de Luís Roberto Barroso em outubro de 2025, e uma campanha pede que ela seja ocupada por uma ministra negra.\n\nO presidente do STF, Edson Fachin, defendeu a ideia. Lula deixou a escolha para 2027, depois que o Senado rejeitou Jorge Messias, e o novo nome precisa de pelo menos 41 votos no Senado.\n\nQuem discorda lembra que a Constituição não cita raça nem gênero entre os critérios, só notável saber jurídico e reputação ilibada. O vídeo conta a origem da história, mostra o que aconteceu nas últimas semanas e os argumentos dos dois lados, sem tomar partido.\n\nRaça e gênero devem pesar nessa escolha? Conta nos comentários.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\n\nFontes: Folha de Pernambuco (Estadão Conteúdo), Agência Pública, ICL Notícias, Agência Senado, O Povo, Band, site do STF, Folha e G1.",
+    "tags": ["STF", "Supremo Tribunal Federal", "ministra negra", "mulheres no STF", "Edson Fachin", "Lula", "vaga de Barroso", "Senado", "sabatina", "indicação ao STF"]
+  },
+  "miniatura": {
+    "texto": "Nenhuma *ministra negra* em 135 anos",
+    "apoio": "3 mulheres, uma cadeira vazia e a escolha de Lula só em 2027",
+    "pessoa": "Edson Fachin",
+    "foto": "Plenário do Supremo Tribunal Federal Brasília"
+  },
+  "short": { "manchete": "135 anos de STF, 3 mulheres, nenhuma negra", "cenas": [12, 24, 30, 41] },
+  "fontes": [
+    { "veiculo": "Folha de Pernambuco (Estadão Conteúdo)", "titulo": "Lula decide deixar indicação ao STF para próximo ano (02/12/2026)", "url": "https://www.folhape.com.br/politica/lula-decide-deixar-indicacao-ao-stf-para-proximo-ano/527475/" },
+    { "veiculo": "Folha de Pernambuco", "titulo": "Fachin defende indicação de ministra negra para o STF", "url": "https://www.folhape.com.br/politica/fachin-defende-indicacao-de-ministra-negra-para-o-stf/524221/" },
+    { "veiculo": "Folha de Pernambuco", "titulo": "Lula diz que vai indicar \"muitas mulheres\" ao STF (03/12/2026)", "url": "https://www.folhape.com.br/politica/lula-diz-que-vai-indicar-muitas-mulheres-ao-stf/527663/" },
+    { "veiculo": "ICL Notícias", "titulo": "Entidades lançam campanha para que Lula indique primeira mulher negra ao STF", "url": "https://iclnoticias.com.br/?p=135758" },
+    { "veiculo": "Agência Pública", "titulo": "Mobilização por jurista negra no STF se intensifica e visa 2027 (dezembro de 2026)", "url": "https://apublica.org/2026/12/mobilizacao-por-jurista-negra-no-stf-se-intensifica-e-visa-2027/" },
+    { "veiculo": "Agência Senado", "titulo": "Indicação de ministro do STF: como é feita a análise no Senado", "url": "https://www12.senado.leg.br/assessoria-de-imprensa/releases/indicacao-de-ministro-do-stf-como-e-feita-a-analise-no-senado" },
+    { "veiculo": "O Povo", "titulo": "Cotado para o STF, Dino diz que há critérios além de raça e gênero para indicação (27/09/2023)", "url": "https://www.opovo.com.br/noticias/politica/2023/09/27/cotado-para-o-stf-dino-diz-que-ha-criterios-alem-de-raca-e-genero-para-indicacao.html" },
+    { "veiculo": "Site do STF", "titulo": "135 anos de STF: uma viagem pela história da Justiça constitucional", "url": "https://noticias.stf.jus.br/postsnoticias/135-anos-de-stf-uma-viagem-pela-historia-da-justica-constitucional/" },
+    { "veiculo": "Band", "titulo": "Quem são as 3 únicas ministras nomeadas em 134 anos de história no STF", "url": "https://www.band.com.br/noticias/quem-sao-as-3-unicas-ministras-nomeadas-em-134-anos-de-historia-no-stf-202510151330" }
+  ],
+  "cenas": [
+    {
+      "ato": "inicio", "capitulo": "Uma foto de *família*.", "quadro": "novo",
+      "fala": "Imagine a foto oficial do Supremo Tribunal Federal, o tribunal mais alto do país. Onze pessoas de toga. E uma pergunta: quem está faltando ali?",
+      "elementos": [
+        { "id": "voce", "boneco": "pensando", "onde": "esq_baixo", "rotulo": "Você", "em": "Imagine", "balao": { "texto": "Quem falta?", "em": "faltando", "tipo": "pensa" } },
+        { "id": "plen", "foto": "Plenário do Supremo Tribunal Federal Brasília", "legenda": "STF", "onde": "centro", "tam": "g", "em": "Supremo Tribunal Federal" }
+      ],
+      "setas": [ { "de": "voce", "para": "plen", "em": "uma pergunta", "cor": "vermelho" } ],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "Uma foto de *família*.", "quadro": "mesmo",
+      "fala": "Para responder, vamos voltar no tempo. Essa história começa em 1891 e só chega até a cadeira vazia de hoje passando por três mulheres.",
+      "elementos": [
+        { "id": "f1891", "icone": "folhinha", "texto_icone": "ANO|1891", "onde": "dir_alto", "em": "1891" },
+        { "id": "ampu", "icone": "ampulheta", "tam": "p", "onde": "dir_baixo", "em": "voltar no tempo" }
+      ],
+      "setas": [],
+      "marcas": [ { "alvo": "plen", "tipo": "circulo", "em": "cadeira vazia", "cor": "vermelho" } ]
+    },
+    {
+      "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+      "fala": "O Supremo foi instalado em 28 de fevereiro de 1891, no Rio de Janeiro, que era a capital do país. A República tinha acabado de nascer.",
+      "elementos": [
+        { "id": "rio", "foto": "Centro do Rio de Janeiro", "legenda": "Rio de Janeiro", "onde": "esq_alto", "em": "Rio de Janeiro" },
+        { "id": "fev", "icone": "folhinha", "texto_icone": "FEV|28", "onde": "dir_alto", "em": "28 de fevereiro" },
+        { "id": "gov", "icone": "governo", "rotulo": "República", "onde": "baixo", "em": "República" }
+      ],
+      "setas": [ { "de": "rio", "para": "gov", "em": "capital" } ],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "mesmo",
+      "fala": "Antes dele existia o Supremo Tribunal de Justiça do Império, e vários ministros dessa corte antiga ficaram na nova. A Constituição de 1891 previa 15 ministros.",
+      "elementos": [
+        { "id": "imp", "icone": "tribunal", "tam": "p", "rotulo": "Império", "onde": "esq_baixo", "em": "Império" },
+        { "id": "n15", "numero": "15", "rotulo": "ministros", "onde": "dir", "em": "15 ministros" }
+      ],
+      "setas": [ { "de": "imp", "para": "gov", "rotulo": "herdou", "em": "ficaram na nova", "cor": "vermelho" } ],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+      "fala": "Desde o começo, quem escolhe é o presidente da República, e o Senado precisa aprovar. É a regra de hoje, só que com 11 ministros.",
+      "elementos": [
+        { "id": "lula1", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Presidente", "onde": "esq", "em": "presidente da República" },
+        { "id": "sen1", "foto": "Congresso Nacional do Brasil", "legenda": "Senado", "onde": "dir", "em": "Senado" },
+        { "id": "aprova", "icone": "carimbo", "texto_icone": "APROVA", "onde": "centro", "em": "aprovar" },
+        { "id": "c11", "icone": "caixa", "texto_icone": "11", "rotulo": "ministros", "onde": "baixo", "em": "11 ministros" }
+      ],
+      "setas": [ { "de": "lula1", "para": "sen1", "rotulo": "indica", "em": "escolhe" } ],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+      "fala": "O que a Constituição pede? Mais de 35 e menos de 70 anos, notável saber jurídico e reputação ilibada. Raça e gênero não aparecem no texto.",
+      "elementos": [
+        { "id": "art101", "citacao": { "texto": "notável saber jurídico e reputação ilibada", "autor": "Constituição, art. 101" }, "onde": "alto", "em": "notável saber jurídico" },
+        { "id": "rc", "icone": "pessoa", "tam": "p", "rotulo": "Raça", "onde": "dir_baixo", "dx": -90, "em": "Raça e gênero" },
+        { "id": "gn", "icone": "pessoa", "tam": "p", "rotulo": "Gênero", "onde": "dir_baixo", "dx": 90, "em": "Raça e gênero" }
+      ],
+      "setas": [],
+      "marcas": [
+        { "alvo": "rc", "tipo": "x", "em": "não aparecem", "cor": "vermelho" },
+        { "alvo": "gn", "tipo": "x", "em": "não aparecem", "cor": "vermelho" }
+      ]
+    },
+    {
+      "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+      "fala": "Na prática, o nome passa por uma sabatina e precisa da maioria absoluta dos 81 senadores: 41 votos.",
+      "elementos": [
+        { "id": "sab", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Sabatina", "onde": "esq", "em": "sabatina" },
+        { "id": "mic", "icone": "microfone", "tam": "p", "onde": "esq_baixo", "em": "sabatina" },
+        { "id": "n41", "numero": "41", "rotulo": "votos", "onde": "dir", "em": "41 votos" },
+        { "id": "urna7", "icone": "urna_voto", "rotulo": "81 senadores", "onde": "baixo", "em": "81 senadores" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "As três *pioneiras*.", "quadro": "novo",
+      "fala": "Por mais de cem anos, só homens. A primeira mulher chegou no ano 2000: Ellen Gracie, nomeada pelo presidente Fernando Henrique Cardoso.",
+      "elementos": [
+        { "id": "ellen", "rosto": "Ellen Gracie", "rotulo": "Ellen Gracie", "onde": "centro", "em": "Ellen Gracie" },
+        { "id": "fhc", "rosto": "Fernando Henrique Cardoso", "rotulo": "FHC", "onde": "esq", "tam": "p", "em": "Fernando Henrique Cardoso" },
+        { "id": "f2000", "icone": "folhinha", "texto_icone": "ANO|2000", "onde": "dir", "em": "2000" }
+      ],
+      "setas": [ { "de": "fhc", "para": "ellen", "rotulo": "nomeou", "em": "nomeada" } ],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "As três *pioneiras*.", "quadro": "mesmo",
+      "fala": "Ellen Gracie também foi a primeira mulher a presidir o Supremo, de 2006 a 2008.",
+      "elementos": [
+        { "id": "mart", "icone": "martelo", "tam": "p", "onde": "esq_alto", "em": "presidir" },
+        { "id": "e0608", "icone": "etiqueta", "texto_icone": "2006 a 2008", "onde": "dir_baixo", "em": "2006 a 2008" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "As três *pioneiras*.", "quadro": "novo",
+      "fala": "A segunda foi Cármen Lúcia, que tomou posse em 2006, indicada por Lula. Ela presidiu o tribunal de 2016 a 2018.",
+      "elementos": [
+        { "id": "carm", "rosto": "Cármen Lúcia", "rotulo": "Cármen Lúcia", "onde": "esq", "em": "Cármen Lúcia" },
+        { "id": "lula2", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Lula", "tam": "p", "onde": "dir_alto", "em": "Lula" },
+        { "id": "e1618", "icone": "etiqueta", "texto_icone": "presidiu 2016 a 2018", "onde": "baixo", "em": "2016 a 2018" }
+      ],
+      "setas": [ { "de": "lula2", "para": "carm", "rotulo": "indicou", "em": "indicada" } ],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "As três *pioneiras*.", "quadro": "mesmo",
+      "fala": "A terceira foi Rosa Weber, que assumiu em dezembro de 2011, indicada por Dilma Rousseff, na vaga de Ellen Gracie. Ela presidiu a Corte em 2022 e 2023.",
+      "elementos": [
+        { "id": "rosa", "rosto": "Rosa Weber", "rotulo": "Rosa Weber", "onde": "centro", "em": "Rosa Weber" },
+        { "id": "dilma", "rosto": "Dilma Rousseff", "rotulo": "Dilma Rousseff", "tam": "p", "onde": "dir_baixo", "em": "Dilma Rousseff" }
+      ],
+      "setas": [
+        { "de": "dilma", "para": "rosa", "rotulo": "indicou", "em": "indicada" },
+        { "de": "ellen", "para": "rosa", "em": "vaga de Ellen Gracie", "curva": -1 }
+      ],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "As três *pioneiras*.", "quadro": "novo",
+      "fala": "Rosa Weber se aposentou em setembro de 2023, e Cármen Lúcia voltou a ser a única mulher entre os 11. Desde 2011, nenhuma outra foi nomeada.",
+      "elementos": [
+        { "id": "onze", "icone": "grupo", "rotulo": "Os 11 ministros", "onde": "centro", "em": "os 11" },
+        { "id": "carm2", "rosto": "Cármen Lúcia", "rotulo": "Cármen Lúcia", "tam": "p", "onde": "dir", "em": "única mulher" },
+        { "id": "rosa2", "rosto": "Rosa Weber", "tam": "p", "onde": "esq", "em": "Rosa Weber" },
+        { "id": "aposent", "icone": "carimbo", "texto_icone": "APOSENTADA", "onde": "esq_baixo", "em": "se aposentou" }
+      ],
+      "setas": [],
+      "marcas": [ { "alvo": "carm2", "tipo": "circulo", "em": "Cármen Lúcia", "cor": "vermelho" } ]
+    },
+    {
+      "ato": "inicio", "capitulo": "As três *pioneiras*.", "quadro": "mesmo",
+      "fala": "Somando tudo: mais de 170 ministros em mais de 130 anos. Só 3 mulheres. E nenhuma delas negra.",
+      "elementos": [
+        { "id": "n170", "numero": "170", "rotulo": "ministros", "onde": "esq_alto", "em": "170 ministros" },
+        { "id": "n3", "numero": "3", "rotulo": "mulheres", "onde": "alto", "em": "3 mulheres" },
+        { "id": "n0", "numero": "0", "rotulo": "negras", "onde": "dir_alto", "em": "nenhuma delas" }
+      ],
+      "setas": [],
+      "marcas": [ { "alvo": "n0", "tipo": "circulo", "em": "nenhuma delas negra", "cor": "vermelho" } ]
+    },
+    {
+      "ato": "inicio", "capitulo": "Quem *começou* a cobrar.", "quadro": "novo",
+      "fala": "Essa cobrança não é de agora. Em 2023, quando Rosa Weber saiu, entidades pediram uma ministra negra para a vaga, e um abaixo-assinado juntou dezenas de milhares de assinaturas.",
+      "elementos": [
+        { "id": "ent", "icone": "grupo", "rotulo": "Entidades", "onde": "esq", "em": "entidades" },
+        { "id": "f2023", "icone": "folhinha", "texto_icone": "ANO|2023", "onde": "alto", "em": "2023" },
+        { "id": "abaixo", "icone": "documento", "rotulo": "Abaixo-assinado", "onde": "dir", "em": "abaixo-assinado" }
+      ],
+      "setas": [ { "de": "ent", "para": "abaixo", "em": "pediram" } ],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "Quem *começou* a cobrar.", "quadro": "mesmo",
+      "fala": "Na época, Lula respondeu: \"Não precisa perguntar essa questão de gênero ou de cor. Eu já passei por tudo isso.\"",
+      "elementos": [
+        { "id": "cit15", "citacao": { "texto": "Não precisa perguntar essa questão de gênero ou de cor. Eu já passei por tudo isso.", "autor": "Lula, setembro de 2023" }, "onde": "baixo", "em": "Não precisa perguntar" },
+        { "id": "lula3", "rosto": "Luiz Inácio Lula da Silva", "tam": "p", "onde": "dir_baixo", "em": "Lula" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "Quem *começou* a cobrar.", "quadro": "novo",
+      "fala": "O então ministro da Justiça, Flávio Dino, completou que existem vários critérios, e que a escolha é um arbitramento que cabe ao presidente.",
+      "elementos": [
+        { "id": "dino", "rosto": "Flávio Dino", "rotulo": "Flávio Dino", "onde": "esq", "em": "Flávio Dino" },
+        { "id": "bal16", "icone": "balanca", "rotulo": "Vários critérios", "onde": "centro", "em": "vários critérios" },
+        { "id": "lula4", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Presidente", "onde": "dir", "em": "presidente" }
+      ],
+      "setas": [ { "de": "bal16", "para": "lula4", "rotulo": "decide", "em": "cabe" } ],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "Uma cadeira *vaga*.", "quadro": "novo",
+      "fala": "O assunto voltou em outubro de 2025, quando Luís Roberto Barroso anunciou a aposentadoria antecipada, aos 67 anos, e deixou uma vaga.",
+      "elementos": [
+        { "id": "predio", "foto": "Supremo Tribunal Federal fachada Brasília", "legenda": "STF", "onde": "centro", "em": "aposentadoria" },
+        { "id": "barr", "rosto": "Luís Roberto Barroso", "rotulo": "Barroso", "onde": "esq", "em": "Luís Roberto Barroso" },
+        { "id": "out25", "icone": "folhinha", "texto_icone": "OUT|2025", "onde": "dir_alto", "em": "outubro de 2025" },
+        { "id": "porta17", "icone": "porta", "rotulo": "Vaga", "onde": "dir", "em": "deixou uma vaga" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "Uma cadeira *vaga*.", "quadro": "novo",
+      "fala": "Lula indicou o chefe da Advocacia-Geral da União, Jorge Messias. O Senado votou em 29 de abril de 2026 e rejeitou: 42 votos contra e 34 a favor.",
+      "elementos": [
+        { "id": "mess1", "rosto": "Jorge Messias", "rotulo": "Jorge Messias", "onde": "esq", "em": "Jorge Messias" },
+        { "id": "graf18", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Contra", "valor": 42, "texto": "42 contra" }, { "rotulo": "A favor", "valor": 34, "texto": "34 a favor" } ], "destaque": 0 }, "onde": "dir", "em": "42 votos contra" },
+        { "id": "rej18", "icone": "carimbo", "texto_icone": "REJEITADO", "onde": "esq_baixo", "em": "rejeitou" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "inicio", "capitulo": "Uma cadeira *vaga*.", "quadro": "geral",
+      "fala": "Resumindo o começo: três mulheres em mais de 130 anos, nenhuma negra, e uma vaga aberta que ainda não foi preenchida.",
+      "elementos": [],
+      "setas": [
+        { "de": "rio", "para": "ellen", "em": "Resumindo" },
+        { "de": "ellen", "para": "carm", "em": "três mulheres" },
+        { "de": "carm", "para": "rosa", "em": "três mulheres" },
+        { "de": "rosa", "para": "cit15", "em": "nenhuma negra" },
+        { "de": "cit15", "para": "predio", "em": "vaga aberta" },
+        { "de": "predio", "para": "mess1", "em": "preenchida" }
+      ],
+      "marcas": [ { "alvo": "porta17", "tipo": "circulo", "em": "vaga aberta", "cor": "vermelho" } ]
+    },
+    {
+      "ato": "meio", "capitulo": "Agora, o que *aconteceu*.", "quadro": "novo",
+      "fala": "Até aqui, a história. Agora, o que aconteceu nas últimas semanas, quando essa cadeira vazia virou o assunto de Brasília.",
+      "elementos": [
+        { "id": "praca", "foto": "Praça dos Três Poderes Brasília", "legenda": "Brasília", "onde": "centro", "tam": "g", "em": "Brasília" },
+        { "id": "porta20", "icone": "porta", "rotulo": "Cadeira vazia", "onde": "esq_baixo", "em": "cadeira vazia" },
+        { "id": "alerta20", "icone": "alerta", "onde": "dir_baixo", "em": "assunto" }
+      ],
+      "setas": [],
+      "marcas": [ { "alvo": "porta20", "tipo": "circulo", "em": "cadeira vazia", "cor": "vermelho" } ]
+    },
+    {
+      "ato": "meio", "capitulo": "A campanha *nasce*.", "quadro": "novo",
+      "fala": "Em 13 de novembro, o presidente do Supremo, Edson Fachin, falou num encontro de juízas e juízes negros, no Rio de Janeiro.",
+      "elementos": [
+        { "id": "fach1", "rosto": "Edson Fachin", "rotulo": "Edson Fachin", "onde": "esq", "em": "Edson Fachin" },
+        { "id": "nov13", "icone": "folhinha", "texto_icone": "NOV|13", "onde": "alto", "em": "13 de novembro" },
+        { "id": "juizes", "icone": "grupo", "rotulo": "Juízes negros", "onde": "dir", "em": "juízes negros" },
+        { "id": "baia", "foto": "Pão de Açúcar Baía de Guanabara Rio de Janeiro skyline", "tam": "p", "onde": "baixo", "em": "Rio de Janeiro" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "A campanha *nasce*.", "quadro": "novo",
+      "fala": "Ele disse que quem escolher o próximo ministro \"saberia que há magistradas negras à altura deste lugar para honrar o Brasil e o povo brasileiro\".",
+      "elementos": [
+        { "id": "cit22", "citacao": { "texto": "saberia que há magistradas negras à altura deste lugar para honrar o Brasil e o povo brasileiro", "autor": "Edson Fachin" }, "onde": "centro", "tam": "g", "em": "saberia que há" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "A campanha *nasce*.", "quadro": "novo",
+      "fala": "Fachin citou dados do CNJ: pessoas negras são 15% dos magistrados do país. E afirmou que essa assimetria não é acaso nem falta de mérito, é herança.",
+      "elementos": [
+        { "id": "n15p", "numero": "15%", "rotulo": "magistrados negros", "onde": "esq", "em": "15%" },
+        { "id": "gr23", "icone": "grupo", "onde": "dir", "em": "magistrados" },
+        { "id": "her", "texto": "Não é acaso, é *herança*", "onde": "baixo", "em": "herança" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "A campanha *nasce*.", "quadro": "novo",
+      "fala": "Seis dias depois, em 19 de novembro, véspera do Dia da Consciência Negra, mais de 45 organizações lançaram a campanha Mulheres no STF.",
+      "elementos": [
+        { "id": "nov19", "icone": "folhinha", "texto_icone": "NOV|19", "onde": "esq", "em": "19 de novembro" },
+        { "id": "mulstf", "icone": "placa", "texto_icone": "Mulheres no STF", "onde": "alto", "em": "Mulheres no STF" },
+        { "id": "orgs", "icone": "empresa", "rotulo": "45 organizações", "onde": "centro", "dy": 60, "em": "45 organizações" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "A campanha *nasce*.", "quadro": "novo",
+      "fala": "O pedido: que Lula indique a primeira mulher negra ao Supremo, e que as próximas quatro vagas sejam de mulheres, pelo menos duas negras.",
+      "elementos": [
+        { "id": "lula5", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Lula", "tam": "p", "onde": "dir", "em": "Lula" },
+        { "id": "v1", "icone": "porta", "tam": "p", "onde": "esq_baixo", "dx": -100, "em": "quatro vagas" },
+        { "id": "v2", "icone": "porta", "tam": "p", "onde": "esq_baixo", "dx": 100, "em": "quatro vagas" },
+        { "id": "v3", "icone": "porta", "tam": "p", "onde": "baixo", "dx": -100, "em": "quatro vagas" },
+        { "id": "v4", "icone": "porta", "tam": "p", "onde": "baixo", "dx": 100, "em": "quatro vagas" }
+      ],
+      "setas": [ { "de": "mulstf", "para": "lula5", "rotulo": "pede", "em": "O pedido", "cor": "vermelho" } ],
+      "marcas": [
+        { "alvo": "v3", "tipo": "circulo", "em": "duas negras", "cor": "vermelho" },
+        { "alvo": "v4", "tipo": "circulo", "em": "duas negras", "cor": "vermelho" }
+      ]
+    },
+    {
+      "ato": "meio", "capitulo": "A campanha *nasce*.", "quadro": "novo",
+      "fala": "A meta é 1 milhão de assinaturas. No lançamento eram pouco mais de 95 mil, e a Agência Pública contou depois mais de 157 mil.",
+      "elementos": [
+        { "id": "graf26", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Lançamento", "valor": 95000, "texto": "95 mil" }, { "rotulo": "Agência Pública", "valor": 157000, "texto": "157 mil" }, { "rotulo": "Meta", "valor": 1000000, "texto": "1 milhão" } ], "destaque": 2 }, "onde": "esq", "em": "1 milhão" },
+        { "id": "cel26", "icone": "celular", "rotulo": "Assinaturas", "onde": "dir", "em": "assinaturas" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "A campanha *nasce*.", "quadro": "novo",
+      "fala": "Segundo as organizadoras, uma lista com 15 juristas negras já foi entregue ao presidente. Fachin disse que há vários nomes para considerar.",
+      "elementos": [
+        { "id": "lista", "icone": "documento", "rotulo": "Lista", "onde": "centro", "em": "lista" },
+        { "id": "jur15", "icone": "grupo", "rotulo": "15 juristas", "tam": "p", "onde": "alto", "em": "15 juristas" },
+        { "id": "lula6", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Presidente", "onde": "dir", "em": "presidente" },
+        { "id": "fach2", "rosto": "Edson Fachin", "tam": "p", "onde": "esq", "em": "Fachin" }
+      ],
+      "setas": [ { "de": "lista", "para": "lula6", "em": "entregue" } ],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "O *Planalto*.", "quadro": "novo",
+      "fala": "No dia 1º de dezembro, numa cerimônia sobre igualdade racial no Palácio do Planalto, a plateia gritou por uma \"ministra negra no STF\". Lula não tocou no assunto.",
+      "elementos": [
+        { "id": "planalto", "foto": "Palácio do Planalto Brasília", "legenda": "Planalto", "onde": "alto", "em": "Palácio do Planalto" },
+        { "id": "plateia", "icone": "grupo", "rotulo": "Plateia", "onde": "esq_baixo", "em": "plateia", "balao": { "texto": "Ministra negra!", "em": "gritou", "tipo": "fala" } },
+        { "id": "calado", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Lula", "onde": "dir_baixo", "em": "não tocou" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "O *Planalto*.", "quadro": "novo",
+      "fala": "Antes dos gritos, a vice-presidente do Conselho Nacional de Promoção da Igualdade Racial, Marina Duarte, tinha dito: \"Precisamos avançar na pauta de uma ministra negra no STF\".",
+      "elementos": [
+        { "id": "cit29", "citacao": { "texto": "Precisamos avançar na pauta de uma ministra negra no STF", "autor": "Marina Duarte" }, "onde": "centro", "em": "Precisamos avançar" },
+        { "id": "mic29", "icone": "microfone", "tam": "p", "onde": "dir", "em": "Marina Duarte" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "Lula *adia*.", "quadro": "novo",
+      "fala": "No dia seguinte, 2 de dezembro, o Estadão Conteúdo contou que Lula decidiu deixar a escolha para o próximo ano.",
+      "elementos": [
+        { "id": "lula7", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Lula", "onde": "esq", "em": "Lula" },
+        { "id": "dez2", "icone": "folhinha", "texto_icone": "DEZ|2", "onde": "alto", "em": "2 de dezembro" },
+        { "id": "f2027", "icone": "folhinha", "texto_icone": "ANO|2027", "onde": "dir", "em": "próximo ano" }
+      ],
+      "setas": [ { "de": "lula7", "para": "f2027", "rotulo": "adiou", "em": "decidiu" } ],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "Lula *adia*.", "quadro": "novo",
+      "fala": "O motivo: ele estava entre dois fogos. De um lado, o presidente do Senado, Davi Alcolumbre, que queria outro nome. Do outro, setores da esquerda cobrando uma mulher.",
+      "elementos": [
+        { "id": "lula11", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Lula", "onde": "centro", "em": "dois fogos" },
+        { "id": "alc1", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Davi Alcolumbre", "onde": "esq", "em": "Davi Alcolumbre" },
+        { "id": "esq31", "icone": "grupo", "rotulo": "Esquerda", "onde": "dir", "em": "esquerda", "balao": { "texto": "Uma mulher!", "em": "cobrando", "tipo": "fala" } }
+      ],
+      "setas": [
+        { "de": "alc1", "para": "lula11", "em": "outro nome" },
+        { "de": "esq31", "para": "lula11", "em": "cobrando" }
+      ],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "Lula *adia*.", "quadro": "novo",
+      "fala": "Lula queria reenviar Messias, mas Alcolumbre avisou que ele não teria apoio. Por isso, o governo teme uma nova derrota no Senado.",
+      "elementos": [
+        { "id": "mess2", "rosto": "Jorge Messias", "rotulo": "Messias", "onde": "esq", "em": "Messias" },
+        { "id": "sen2", "foto": "Plenário do Senado Federal", "legenda": "Senado", "onde": "dir", "em": "Senado" },
+        { "id": "alerta32", "icone": "alerta", "onde": "baixo", "em": "derrota" }
+      ],
+      "setas": [ { "de": "mess2", "para": "sen2", "em": "reenviar" } ],
+      "marcas": [ { "alvo": "sen2", "tipo": "x", "em": "não teria apoio", "cor": "vermelho" } ]
+    },
+    {
+      "ato": "meio", "capitulo": "Lula *adia*.", "quadro": "novo",
+      "fala": "No dia 3, Lula disse que vai indicar \"muitas mulheres\" ao Supremo. Mas não disse se a próxima indicação será de uma mulher.",
+      "elementos": [
+        { "id": "lula8", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Lula", "onde": "esq", "em": "Lula", "balao": { "texto": "Muitas mulheres", "em": "muitas mulheres", "tipo": "fala" } },
+        { "id": "porta33", "icone": "porta", "rotulo": "Próxima vaga", "onde": "dir", "em": "próxima indicação" },
+        { "id": "lupa33", "icone": "lupa", "tam": "p", "onde": "dir_alto", "em": "próxima indicação" },
+        { "id": "duvida", "icone": "etiqueta", "texto_icone": "?", "onde": "dir_baixo", "em": "não disse" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "Lula *adia*.", "quadro": "novo",
+      "fala": "Aliados de Alcolumbre dizem que uma mulher enfrentaria mais resistência no Senado. O senador Alessandro Vieira rebate: aprovar seria \"uma certeza absoluta\".",
+      "elementos": [
+        { "id": "alc2", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Alcolumbre", "tam": "p", "onde": "esq", "em": "Aliados de Alcolumbre", "balao": { "texto": "Mais resistência", "em": "mais resistência", "tipo": "fala" } },
+        { "id": "vieira", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Alessandro Vieira", "onde": "dir", "em": "Alessandro Vieira" },
+        { "id": "cit34", "citacao": { "texto": "uma certeza absoluta", "autor": "Alessandro Vieira, senador" }, "onde": "baixo", "em": "uma certeza absoluta" }
+      ],
+      "setas": [ { "de": "vieira", "para": "alc2", "rotulo": "rebate", "em": "rebate", "cor": "vermelho" } ],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo",
+      "fala": "Quem defende a campanha diz que a escolha deve considerar a representação da diversidade e que há juristas negras à altura. Fachin concorda com a segunda parte.",
+      "elementos": [
+        { "id": "afavor", "icone": "etiqueta", "texto_icone": "A FAVOR", "onde": "alto", "em": "Quem defende" },
+        { "id": "div", "icone": "grupo", "rotulo": "Diversidade", "onde": "esq", "em": "diversidade" },
+        { "id": "fach3", "rosto": "Edson Fachin", "rotulo": "Fachin", "onde": "dir", "em": "Fachin" }
+      ],
+      "setas": [],
+      "marcas": [ { "alvo": "fach3", "tipo": "circulo", "em": "à altura", "cor": "verde" } ]
+    },
+    {
+      "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "mesmo",
+      "fala": "Entidades que apoiam a ideia afirmam que a indicação deve também observar critérios de excelência técnica, como lembra o Conselho Nacional dos Direitos da Mulher.",
+      "elementos": [
+        { "id": "bal36", "icone": "balanca", "rotulo": "Excelência técnica", "onde": "centro", "em": "excelência técnica" },
+        { "id": "dipl", "icone": "documento", "tam": "p", "rotulo": "Diploma", "onde": "esq_baixo", "em": "critérios" },
+        { "id": "esc", "icone": "escola", "tam": "p", "onde": "dir_baixo", "em": "técnica" }
+      ],
+      "setas": [ { "de": "div", "para": "bal36", "em": "Entidades" } ],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo",
+      "fala": "Quem discorda lembra que a Constituição não cita raça nem gênero entre os critérios. Só pede notável saber jurídico e reputação ilibada.",
+      "elementos": [
+        { "id": "contra", "icone": "etiqueta", "texto_icone": "CONTRA", "onde": "esq_alto", "em": "Quem discorda" },
+        { "id": "cit37", "citacao": { "texto": "notável saber jurídico e reputação ilibada", "autor": "Constituição" }, "onde": "centro", "em": "notável saber jurídico" },
+        { "id": "lei", "icone": "lei", "tam": "p", "rotulo": "Constituição", "onde": "dir_alto", "em": "Constituição" },
+        { "id": "pr", "icone": "pessoa", "tam": "p", "rotulo": "Raça", "onde": "dir_baixo", "dx": -90, "em": "raça" },
+        { "id": "pg", "icone": "pessoa", "tam": "p", "rotulo": "Gênero", "onde": "dir_baixo", "dx": 90, "em": "nem gênero" }
+      ],
+      "setas": [],
+      "marcas": [
+        { "alvo": "pr", "tipo": "x", "em": "nem gênero", "cor": "vermelho" },
+        { "alvo": "pg", "tipo": "x", "em": "nem gênero", "cor": "vermelho" }
+      ]
+    },
+    {
+      "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo",
+      "fala": "Em 2023, o próprio Lula disse que queria indicar \"a pessoa mais correta que eu conhecer\".",
+      "elementos": [
+        { "id": "lula9", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Lula", "onde": "dir", "em": "Lula" },
+        { "id": "cit38", "citacao": { "texto": "a pessoa mais correta que eu conhecer", "autor": "Lula, 2023" }, "onde": "esq", "em": "a pessoa mais correta" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo",
+      "fala": "Juristas lembram ainda que o \"notável saber jurídico\" traz uma certa margem de subjetividade, e que a Constituição dá ao presidente a escolha.",
+      "elementos": [
+        { "id": "jur", "boneco": "pensando", "onde": "esq", "em": "Juristas", "balao": { "texto": "Quem mede?", "em": "subjetividade", "tipo": "pensa" } },
+        { "id": "termo", "icone": "termometro", "rotulo": "Margem", "onde": "centro", "em": "margem" },
+        { "id": "lula10", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Presidente", "onde": "dir", "em": "presidente" }
+      ],
+      "setas": [ { "de": "termo", "para": "lula10", "rotulo": "escolhe", "em": "escolha" } ],
+      "marcas": []
+    },
+    {
+      "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "geral",
+      "fala": "Juntando as peças: Fachin e as entidades de um lado, Alcolumbre e o Senado do outro, e Lula no meio, com a escolha adiada.",
+      "elementos": [],
+      "setas": [
+        { "de": "fach1", "para": "lula7", "em": "Fachin" },
+        { "de": "div", "para": "lula7", "em": "entidades" },
+        { "de": "alc1", "para": "lula7", "em": "Alcolumbre" },
+        { "de": "sen2", "para": "lula7", "em": "Senado" }
+      ],
+      "marcas": [ { "alvo": "f2027", "tipo": "circulo", "em": "adiada", "cor": "vermelho" } ]
+    },
+    {
+      "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo",
+      "fala": "Em resumo, ninguém discute que a vaga existe. A discussão é sobre o que deve pesar na hora de preenchê-la.",
+      "elementos": [
+        { "id": "porta41", "icone": "porta", "rotulo": "A vaga", "onde": "centro", "tam": "g", "em": "a vaga existe" },
+        { "id": "b1", "boneco": "apontando", "onde": "esq", "em": "discussão", "balao": { "texto": "Gênero e raça", "em": "pesar", "tipo": "fala" } },
+        { "id": "b2", "boneco": "apontando", "espelhar": true, "onde": "dir", "em": "preenchê-la", "balao": { "texto": "Só mérito", "em": "preenchê-la", "tipo": "fala" } }
+      ],
+      "setas": [ { "de": "b1", "para": "b2", "rotulo": "?", "em": "discussão", "cor": "vermelho" } ],
+      "marcas": []
+    },
+    {
+      "ato": "fim", "capitulo": "E *agora*?", "quadro": "novo",
+      "fala": "E agora? A escolha ficou para 2027. Para qualquer nome, o Senado precisa de pelo menos 41 votos, e a rejeição de Messias mostrou que isso não é formalidade.",
+      "elementos": [
+        { "id": "f27b", "icone": "folhinha", "texto_icone": "ANO|2027", "onde": "alto", "em": "2027" },
+        { "id": "n41b", "numero": "41", "rotulo": "votos", "onde": "esq", "em": "41 votos" },
+        { "id": "sen3", "foto": "Palácio do Congresso Nacional Brasília", "legenda": "Senado", "onde": "dir", "em": "Senado" },
+        { "id": "mess3", "rosto": "Jorge Messias", "tam": "p", "onde": "baixo", "dx": -120, "em": "rejeição de Messias" },
+        { "id": "rej42", "icone": "carimbo", "texto_icone": "REJEITADO", "tam": "p", "onde": "baixo", "dx": 120, "em": "rejeição" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "fim", "capitulo": "E *agora*?", "quadro": "novo",
+      "fala": "As organizadoras dizem que a pressão funcionou. Maria Clara Delmonte, da Bonde, diz que a campanha está \"estremecendo o núcleo de poder\".",
+      "elementos": [
+        { "id": "cit43", "citacao": { "texto": "estremecendo o núcleo de poder", "autor": "Maria Clara Delmonte, Bonde" }, "onde": "centro", "em": "estremecendo" },
+        { "id": "mega", "icone": "megafone", "onde": "esq", "em": "pressão" },
+        { "id": "mola", "icone": "mola", "onde": "dir", "em": "funcionou" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "fim", "capitulo": "E *agora*?", "quadro": "novo",
+      "fala": "E não é só esta vaga. A campanha mira outras três que devem abrir até 2030, e Cármen Lúcia, a única mulher hoje, deve se aposentar em 2029.",
+      "elementos": [
+        { "id": "carm3", "rosto": "Cármen Lúcia", "rotulo": "Cármen Lúcia", "onde": "esq", "em": "Cármen Lúcia" },
+        { "id": "f29", "icone": "folhinha", "texto_icone": "ANO|2029", "onde": "esq_alto", "em": "2029" },
+        { "id": "p44a", "icone": "porta", "tam": "p", "onde": "esq_baixo", "em": "outras três" },
+        { "id": "p44b", "icone": "porta", "tam": "p", "onde": "baixo", "em": "outras três" },
+        { "id": "p44c", "icone": "porta", "tam": "p", "onde": "dir_baixo", "em": "outras três" },
+        { "id": "f30", "icone": "folhinha", "texto_icone": "ANO|2030", "onde": "dir", "em": "2030" }
+      ],
+      "setas": [
+        { "de": "p44a", "para": "p44b", "em": "mira" },
+        { "de": "p44b", "para": "p44c", "em": "mira" },
+        { "de": "p44c", "para": "f30", "em": "até 2030" },
+        { "de": "f29", "para": "carm3", "em": "deve se aposentar" }
+      ],
+      "marcas": []
+    },
+    {
+      "ato": "fim", "capitulo": "No seu *dia a dia*.", "quadro": "novo",
+      "fala": "Entidades feministas alertam: sem uma nova indicação antes disso, o tribunal pode ficar sem nenhuma mulher.",
+      "elementos": [
+        { "id": "onze2", "icone": "grupo", "rotulo": "Sem nenhuma mulher", "onde": "centro", "em": "nenhuma mulher" },
+        { "id": "alerta45", "icone": "alerta", "onde": "dir_alto", "em": "alertam" }
+      ],
+      "setas": [],
+      "marcas": [ { "alvo": "onze2", "tipo": "circulo", "em": "pode ficar", "cor": "vermelho" } ]
+    },
+    {
+      "ato": "fim", "capitulo": "No seu *dia a dia*.", "quadro": "novo",
+      "fala": "E o que isso tem a ver com você? O Supremo decide questões da Constituição, e essas decisões valem para todo mundo. Quem está sentado ali pesa na vida de qualquer pessoa.",
+      "elementos": [
+        { "id": "voce2", "boneco": "preocupado", "rotulo": "Você", "onde": "centro", "dy": 80, "em": "você" },
+        { "id": "plen2", "foto": "Supreme Federal Court building Brasília", "tam": "p", "onde": "alto", "dy": -60, "em": "O Supremo" },
+        { "id": "casa", "icone": "casa", "onde": "esq", "em": "todo mundo" },
+        { "id": "escola", "icone": "escola", "onde": "dir", "em": "todo mundo" },
+        { "id": "hosp", "icone": "hospital", "tam": "p", "onde": "dir_baixo", "em": "todo mundo" }
+      ],
+      "setas": [ { "de": "plen2", "para": "voce2", "rotulo": "decide", "em": "decisões", "cor": "vermelho" } ],
+      "marcas": []
+    },
+    {
+      "ato": "fim", "capitulo": "No seu *dia a dia*.", "quadro": "novo",
+      "fala": "Você não vota nessa escolha, mas pode acompanhar, assinar a petição se quiser e cobrar os senadores. O Senado é feito de representantes que você elegeu.",
+      "elementos": [
+        { "id": "voce4", "boneco": "segurando", "item": "celular", "rotulo": "Você", "onde": "esq", "em": "assinar a petição" },
+        { "id": "urna47", "icone": "urna", "tam": "p", "onde": "baixo", "em": "elegeu" },
+        { "id": "sen4", "foto": "Brazilian National Congress building", "legenda": "Senado", "onde": "dir", "em": "senadores" }
+      ],
+      "setas": [ { "de": "voce4", "para": "sen4", "rotulo": "cobra", "em": "cobrar" } ],
+      "marcas": []
+    },
+    {
+      "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "geral",
+      "fala": "Resumindo: em mais de 130 anos, 3 mulheres e nenhuma negra. Uma cadeira vazia desde 2025, uma campanha com mais de 157 mil assinaturas e uma decisão que ficou para 2027.",
+      "elementos": [],
+      "setas": [
+        { "de": "ellen", "para": "carm", "em": "3 mulheres" },
+        { "de": "carm", "para": "rosa", "em": "3 mulheres" },
+        { "de": "rosa", "para": "porta17", "em": "cadeira vazia" },
+        { "de": "porta17", "para": "graf26", "em": "campanha" },
+        { "de": "graf26", "para": "f2027", "em": "2027" }
+      ],
+      "marcas": [ { "alvo": "graf26", "tipo": "circulo", "em": "157 mil", "cor": "vermelho" } ]
+    },
+    {
+      "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "novo",
+      "fala": "De um lado, quem quer que raça e gênero pesem. Do outro, quem lembra que a Constituição pede notável saber jurídico e reputação ilibada. Os dois lados têm argumentos.",
+      "elementos": [
+        { "id": "bal49", "icone": "balanca", "tam": "g", "rotulo": "Os dois lados", "onde": "centro", "em": "Os dois lados" },
+        { "id": "rg49", "icone": "grupo", "rotulo": "Raça e gênero", "onde": "esq", "em": "raça e gênero" },
+        { "id": "lei49", "icone": "lei", "rotulo": "Notável saber jurídico", "onde": "dir", "em": "notável saber jurídico" }
+      ],
+      "setas": [],
+      "marcas": []
+    },
+    {
+      "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "novo",
+      "fala": "Agora é com você: raça e gênero devem pesar nessa escolha? Se a sua resposta é sim, qual jurista negra você indicaria para o STF? Conta nos comentários.",
+      "elementos": [
+        { "id": "voce3", "boneco": "apontando", "tam": "g", "rotulo": "Você", "onde": "centro", "em": "com você", "balao": { "texto": "Deve pesar?", "em": "devem pesar", "tipo": "fala" } },
+        { "id": "cel50", "icone": "celular", "rotulo": "Comentários", "onde": "dir", "em": "comentários", "balao": { "texto": "Quem indicar?", "em": "qual jurista", "tipo": "fala" } }
+      ],
+      "setas": [],
+      "marcas": []
+    }
+  ]
+}
