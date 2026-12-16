@@ -1,0 +1,429 @@
+{
+ "formato": "lousa",
+ "noticia": 1,
+ "titulo": "Escala 5x2 começa hoje, e a jornada semanal cai para 42 horas",
+ "editoria": "Brasil · Seu bolso · Trabalho",
+ "manchete": "Escala 5x2 começa hoje: e o seu salário?",
+ "youtube": {
+  "titulo": "Escala 5x2 começa hoje: o que o STF decidiu sobre o seu salário?",
+  "descricao": "O Supremo Tribunal Federal (STF) concluiu na terça (15) o julgamento de quatro ações contra a regra de transição do fim da escala 6x1 e manteve o início da escala 5x2 nesta quarta (16). A jornada semanal cai de 44 para 42 horas, com dois dias de descanso remunerado por semana.\n\nO vídeo volta no tempo: as 48 horas semanais herdadas dos anos 1930, a batalha da Constituinte de 1988 que fixou as 44 horas, o vídeo do balconista Rick Azevedo que virou movimento, a PEC de Erika Hilton e a emenda promulgada em outubro de 2026.\n\nNa decisão, o relator Flávio Dino foi seguido por sete colegas. Luiz Fux defendeu adiar o início para 3 de fevereiro de 2027, e Edson Fachin abriu outra divergência sobre os expedientes de até 8h24 sem hora extra.\n\nO que muda para você: o salário não pode cair, nem os pisos, mas vale conferir o holerite, porque o valor da hora de trabalho muda. A carga chega a 40 horas semanais em dezembro de 2027, segundo o calendário da emenda.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\nFontes: G1, Folha, Valor, Congresso em Foco, Agência Câmara, Agência Brasil, Migalhas, Correio da Manhã, InfoMoney, Brasil de Fato, Istoé, Folha de Pernambuco, A Tarde",
+  "tags": ["escala 5x2", "fim da escala 6x1", "jornada 42 horas", "STF", "Flávio Dino", "Emenda Constitucional 141", "direitos trabalhistas", "hora extra", "Rick Azevedo", "Erika Hilton"]
+ },
+ "miniatura": { "texto": "5x2 começa *HOJE*", "apoio": "STF mantém jornada de 42 horas", "pessoa": "Flávio Dino", "foto": "Supremo Tribunal Federal Brasília" },
+ "short": { "manchete": "Escala 5x2 começa hoje: e o seu salário?", "cenas": [0, 22, 39, 49] },
+ "fontes": [
+  { "veiculo": "Congresso em Foco", "titulo": "Como o Congresso reduziu a jornada de trabalho pela última vez", "url": "https://www.congressoemfoco.com.br/noticia/123204/como-o-congresso-reduziu-a-jornada-de-trabalho-pela-ultima-vez" },
+  { "veiculo": "Agência Câmara", "titulo": "PEC prevê carga de trabalho semanal de 36 horas, com três dias de descanso", "url": "https://www.camara.leg.br/noticias/1136412-PEC-PREVE-CARGA-DE-TRABALHO-SEMANAL-DE-36-HORAS,-COM-TRES-DIAS-DE-DESCANSO" },
+  { "veiculo": "InfoMoney", "titulo": "Quem é Rick Azevedo, vereador eleito que fundou movimento contra escala 6x1", "url": "https://www.infomoney.com.br/?p=2667919" },
+  { "veiculo": "Agência Brasil", "titulo": "Câmara aprova em dois turnos PEC pelo fim da escala 6x1", "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-05/camara-aprova-em-dois-turnos-pec-pelo-fim-da-escala-6x1" },
+  { "veiculo": "Correio da Manhã", "titulo": "Congresso promulga fim da escala 6x1 com presença de Lula e nova jornada começa em dezembro", "url": "https://www.correiodamanha.com.br/politica/2026/10/327556-congresso-promulga-fim-da-escala-6x1-com-presenca-de-lula-e-nova-jornada-comeca-em-dezembro.html" },
+  { "veiculo": "Correio da Manhã", "titulo": "Dino autoriza jornada de 42 horas em escala 5x2 durante transição", "url": "https://www.correiodamanha.com.br/politica/2026/11/334681-dino-autoriza-jornada-de-42-horas-em-escala-5x2-durante-transicao.html" },
+  { "veiculo": "Migalhas", "titulo": "Escala 5x2: STF analisa ajustes de Dino à transição da jornada", "url": "https://www.migalhas.com.br/quentes/468563/escala-5x2-stf-analisa-ajustes-de-dino-a-transicao-da-jornada" },
+  { "veiculo": "Brasil de Fato", "titulo": "Fux zera julgamento sobre fim da 6x1 e adia definição sobre flexibilização das folgas", "url": "https://www.brasildefato.com.br/2026/11/15/fux-zera-julgamento-sobre-fim-da-6x1-e-adia-definicao-sobre-flexibilizacao-das-folgas/" },
+  { "veiculo": "Istoé", "titulo": "STF tem placar de 2 a 0 para manter fim da escala 6x1 a partir de quarta", "url": "https://istoe.com.br/stf-placar-2-a-0-escala-6x1-5x2-14-dezembro-2026-2" },
+  { "veiculo": "Folha de Pernambuco", "titulo": "Veja como será o cálculo da hora extra com a escala de trabalho 5x2", "url": "https://www.folhape.com.br/economia/veja-como-sera-o-calculo-da-hora-extra-com-a-escala-de-trabalho-5x2/525230/" },
+  { "veiculo": "A Tarde", "titulo": "Natal será o primeiro teste da nova escala 5x2 no comércio", "url": "https://atarde.com.br/economia/natal-sera-o-primeiro-teste-da-nova-escala-5x2-no-comercio-entenda-1412532" },
+  { "veiculo": "The Summit", "titulo": "matéria da edição de 16/12/2026 (G1, Folha e Valor, de 15/12/2026)", "url": "https://thesummitbrasil.com.br" }
+ ],
+ "cenas": [
+  { "ato": "inicio", "capitulo": "Um dia *comum*", "quadro": "novo",
+    "fala": "Imagine a sua semana. Segunda, terça, quarta, quinta, sexta, sábado. E o único descanso é o domingo. Para muita gente, isso nunca foi imaginação.",
+    "elementos": [
+      { "id": "voce", "boneco": "mao_na_cabeca", "onde": "centro", "em": "sua semana", "rotulo": "Você" },
+      { "id": "cal1", "icone": "calendario", "onde": "esq", "em": "Segunda" },
+      { "id": "cal2", "icone": "calendario", "onde": "dir", "em": "sábado" },
+      { "id": "casa", "icone": "casa", "onde": "baixo", "em": "domingo" }
+    ], "setas": [], "marcas": [ { "alvo": "casa", "tipo": "circulo", "em": "domingo", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Um dia *comum*", "quadro": "mesmo",
+    "fala": "Hoje, essa conversa mudou de lugar. Saiu da mesa do bar e chegou ao Supremo. Para entender o que aconteceu nesta semana, vamos voltar no tempo.",
+    "elementos": [
+      { "id": "stf", "foto": "Supremo Tribunal Federal", "legenda": "STF", "tam": "p", "onde": "alto", "dy": -40, "em": "Supremo" },
+      { "id": "rel", "icone": "relogio", "onde": "esq_baixo", "em": "voltar no tempo" }
+    ], "setas": [ { "de": "rel", "para": "cal1", "em": "voltar no tempo", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Quarenta e oito *horas*", "quadro": "novo",
+    "fala": "Durante décadas, a regra geral no Brasil era de 8 horas por dia e 48 por semana. Ela veio da legislação dos anos 1930 e entrou na CLT, em 1943.",
+    "elementos": [
+      { "id": "n48", "numero": "48", "rotulo": "horas por semana", "onde": "centro", "em": "48 por semana" },
+      { "id": "lei30", "icone": "lei", "onde": "esq", "em": "anos 1930" },
+      { "id": "clt", "foto": "Carteira de Trabalho", "legenda": "CLT", "reserva": "documento", "onde": "dir", "em": "CLT" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Quarenta e oito *horas*", "quadro": "novo",
+    "fala": "Na Constituinte, que escrevia a nova Constituição, a história esquentou. Em junho de 1987, uma comissão aprovou um texto com 40 horas semanais.",
+    "elementos": [
+      { "id": "plen", "foto": "Congresso Nacional do Brasil", "legenda": "Constituinte", "onde": "baixo", "em": "Constituinte" },
+      { "id": "f87", "icone": "folhinha", "texto_icone": "JUN|1987", "onde": "dir_baixo", "em": "junho de 1987" },
+      { "id": "e40", "icone": "etiqueta", "texto_icone": "40 h", "onde": "esq_baixo", "em": "40 horas" }
+    ], "setas": [], "marcas": [ { "alvo": "e40", "tipo": "circulo", "em": "40 horas", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "A batalha de *1988*", "quadro": "novo",
+    "fala": "Só que o deputado Gastone Righi, do PTB de São Paulo, apresentou uma emenda com 44 horas. Em 9 de outubro de 1987, ela passou na Comissão de Sistematização.",
+    "elementos": [
+      { "id": "righi", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Gastone Righi", "onde": "centro", "em": "Gastone Righi" },
+      { "id": "c44", "icone": "caixa", "texto_icone": "44 h", "onde": "dir", "em": "44 horas" },
+      { "id": "f9", "icone": "folhinha", "texto_icone": "OUT|9", "onde": "baixo", "em": "9 de outubro" }
+    ], "setas": [ { "de": "righi", "para": "c44", "em": "emenda", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "A batalha de *1988*", "quadro": "novo",
+    "fala": "Em 24 de fevereiro de 1988, o plenário rejeitou as 40 horas por 308 votos a 193. Era a vitória das 44 horas.",
+    "elementos": [
+      { "id": "e40b", "icone": "etiqueta", "texto_icone": "40 h", "onde": "esq", "em": "40 horas" },
+      { "id": "g308", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Contra", "valor": 308, "texto": "308" }, { "rotulo": "A favor", "valor": 193, "texto": "193" } ], "destaque": 0 }, "onde": "dir", "em": "308 votos" }
+    ], "setas": [], "marcas": [ { "alvo": "e40b", "tipo": "x", "em": "rejeitou", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "A batalha de *1988*", "quadro": "novo",
+    "fala": "Em outubro de 1988, a Constituição foi promulgada com 8 horas por dia e 44 por semana. Compensação de horários e redução por acordo coletivo ficaram permitidas.",
+    "elementos": [
+      { "id": "cong88", "foto": "Palácio do Congresso Nacional", "legenda": "Constituição de 1988", "tam": "g", "onde": "dir", "em": "Constituição" },
+      { "id": "c44b", "icone": "carimbo", "texto_icone": "44 h", "onde": "centro", "dx": -60, "em": "44 por semana" },
+      { "id": "acordo", "icone": "documento", "onde": "esq_baixo", "em": "acordo coletivo" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O vídeo que *viralizou*", "quadro": "novo",
+    "fala": "De lá para cá, as 44 horas ficaram. Em 2023, um balconista de farmácia, cansado da rotina, gravou um vídeo no TikTok. Esse vídeo viralizou.",
+    "elementos": [
+      { "id": "balc", "boneco": "mao_na_cabeca", "onde": "esq", "em": "balconista de farmácia", "rotulo": "Balconista" },
+      { "id": "cel", "icone": "celular", "tam": "g", "onde": "centro", "em": "TikTok" },
+      { "id": "mundo", "icone": "mundo", "onde": "dir", "em": "viralizou" }
+    ], "setas": [ { "de": "balc", "para": "cel", "em": "um vídeo", "cor": "vermelho" }, { "de": "cel", "para": "mundo", "em": "viralizou", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O vídeo que *viralizou*", "quadro": "novo",
+    "fala": "O nome dele é Rick Azevedo. Ele criou o movimento Vida Além do Trabalho, o VAT, e um abaixo-assinado que passou de 2 milhões de apoiadores, segundo o InfoMoney.",
+    "elementos": [
+      { "id": "rick", "rosto": "Rick Azevedo", "rotulo": "Rick Azevedo", "onde": "esq_alto", "em": "Rick Azevedo" },
+      { "id": "vat", "icone": "placa", "texto_icone": "VAT", "onde": "dir_alto", "em": "Vida Além do" },
+      { "id": "n2m", "numero": "2 milhões", "rotulo": "apoiadores", "onde": "baixo", "em": "2 milhões" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O vídeo que *viralizou*", "quadro": "novo",
+    "fala": "Na eleição de 2024, Rick foi eleito vereador no Rio de Janeiro, pelo PSOL, com 29.364 votos. A causa saía da internet e entrava na política.",
+    "elementos": [
+      { "id": "rick2", "rosto": "Rick Azevedo", "rotulo": "Rick Azevedo", "onde": "esq", "em": "vereador" },
+      { "id": "cristo", "foto": "Cristo Redentor Corcovado", "legenda": "Rio de Janeiro", "onde": "alto", "em": "Rio de Janeiro" },
+      { "id": "n29", "numero": "29.364", "rotulo": "votos", "onde": "dir", "em": "29.364 votos" },
+      { "id": "cong10", "icone": "congresso", "onde": "baixo", "em": "política" }
+    ], "setas": [ { "de": "rick2", "para": "cong10", "em": "política", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O vídeo que *viralizou*", "quadro": "novo",
+    "fala": "Quem levou a ideia ao Congresso foi a deputada Erika Hilton, também do PSOL. Em 25 de fevereiro de 2025, ela apresentou a PEC 8 de 2025.",
+    "elementos": [
+      { "id": "erika", "rosto": "Erika Hilton", "rotulo": "Erika Hilton", "onde": "esq", "em": "Erika Hilton" },
+      { "id": "f25", "icone": "folhinha", "texto_icone": "FEV|25", "onde": "baixo", "em": "25 de fevereiro" },
+      { "id": "pec8", "icone": "documento", "rotulo": "PEC 8/25", "onde": "dir", "em": "PEC 8" }
+    ], "setas": [ { "de": "erika", "para": "pec8", "em": "apresentou", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O vídeo que *viralizou*", "quadro": "novo",
+    "fala": "A proposta de Erika era bem mais ousada: 36 horas por semana, quatro dias de trabalho e três de descanso. A escala chamada 4x3.",
+    "elementos": [
+      { "id": "n36", "numero": "36", "rotulo": "horas por semana", "onde": "centro", "em": "36 horas" },
+      { "id": "q4", "icone": "caixa", "texto_icone": "4 dias", "onde": "esq", "em": "quatro dias" },
+      { "id": "q3", "icone": "caixa", "texto_icone": "3 dias", "onde": "dir", "em": "três de descanso" },
+      { "id": "c43", "icone": "caixa", "texto_icone": "4x3", "onde": "baixo", "em": "4x3" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O caminho no *Congresso*", "quadro": "novo",
+    "fala": "Havia outra proposta parada na fila, a PEC 221 de 2019, do deputado Reginaldo Lopes, do PT de Minas Gerais. O relator Leo Prates juntou as duas.",
+    "elementos": [
+      { "id": "pec221", "icone": "documento", "rotulo": "PEC 221/19", "onde": "esq_baixo", "em": "PEC 221" },
+      { "id": "reg", "rosto": "Reginaldo Lopes", "rotulo": "Reginaldo Lopes", "onde": "esq_alto", "dx": -60, "dy": -40, "tam": "p", "em": "Reginaldo Lopes" },
+      { "id": "uniao", "icone": "documento", "rotulo": "Leo Prates", "onde": "centro", "em": "Leo Prates" },
+      { "id": "pec8b", "icone": "documento", "rotulo": "PEC 8/25", "onde": "dir", "em": "as duas" }
+    ], "setas": [ { "de": "pec221", "para": "uniao", "em": "juntou", "cor": "vermelho" }, { "de": "pec8b", "para": "uniao", "em": "as duas", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O caminho no *Congresso*", "quadro": "novo",
+    "fala": "Em 27 de maio de 2026, a Câmara dos Deputados aprovou a proposta em dois turnos. No segundo, foram 461 votos a favor e 19 contra.",
+    "elementos": [
+      { "id": "f27", "icone": "folhinha", "texto_icone": "MAI|27", "onde": "esq", "em": "27 de maio" },
+      { "id": "camara", "foto": "Plenário da Câmara dos Deputados", "legenda": "Câmara", "onde": "alto", "em": "Câmara dos Deputados" },
+      { "id": "n461", "numero": "461", "rotulo": "a favor", "onde": "baixo", "em": "461 votos" },
+      { "id": "n19", "numero": "19", "rotulo": "contra", "tam": "p", "onde": "dir", "em": "19 contra" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O caminho no *Congresso*", "quadro": "novo",
+    "fala": "Em 14 de outubro, foi a vez do Senado. A votação foi de 75 a 1, em cada um dos dois turnos. Tinha apoio até da oposição.",
+    "elementos": [
+      { "id": "f14", "icone": "folhinha", "texto_icone": "OUT|14", "onde": "baixo", "em": "14 de outubro" },
+      { "id": "sen", "foto": "Plenário do Senado Federal", "legenda": "Senado", "onde": "esq", "em": "Senado" },
+      { "id": "n75", "numero": "75", "rotulo": "a favor", "onde": "centro", "em": "75 a 1" },
+      { "id": "n1", "numero": "1", "rotulo": "contra", "tam": "p", "onde": "dir", "em": "a 1" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O caminho no *Congresso*", "quadro": "novo",
+    "fala": "Dois dias depois, em 16 de outubro de 2026, o Congresso promulgou a Emenda Constitucional 141, com a presença do presidente Lula. Não precisou de sanção presidencial.",
+    "elementos": [
+      { "id": "cong16", "icone": "congresso", "onde": "esq", "em": "Congresso" },
+      { "id": "lei16", "icone": "lei", "onde": "alto", "em": "promulgou" },
+      { "id": "e141", "icone": "carimbo", "texto_icone": "EC 141", "onde": "centro", "em": "Emenda Constitucional" },
+      { "id": "lula", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Lula", "onde": "dir", "em": "presidente Lula" }
+    ], "setas": [ { "de": "cong16", "para": "e141", "rotulo": "promulga", "em": "promulgou", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O caminho no *Congresso*", "quadro": "novo",
+    "fala": "A regra nova diz: escala 5x2, com dois dias de descanso remunerado por semana e sem redução de salário. A jornada cai em etapas.",
+    "elementos": [
+      { "id": "q52", "icone": "etiqueta", "texto_icone": "5x2", "onde": "centro", "em": "5x2" },
+      { "id": "din17", "icone": "dinheiro", "onde": "dir", "em": "descanso remunerado" },
+      { "id": "queda", "icone": "queda", "onde": "esq", "em": "redução de salário" }
+    ], "setas": [], "marcas": [ { "alvo": "queda", "tipo": "x", "em": "redução de salário", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "O caminho no *Congresso*", "quadro": "novo",
+    "fala": "A primeira etapa é de 42 horas, a partir de 16 de dezembro de 2026, e a segunda leva a 40 horas, em 16 de dezembro de 2027.",
+    "elementos": [
+      { "id": "g18", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Antes", "valor": 44, "texto": "44 h" }, { "rotulo": "2026", "valor": 42, "texto": "42 h" }, { "rotulo": "2027", "valor": 40, "texto": "40 h" } ], "destaque": 1 }, "onde": "centro", "em": "42 horas" },
+      { "id": "d26", "icone": "folhinha", "texto_icone": "DEZ|16", "onde": "esq_baixo", "em": "2026" },
+      { "id": "d27", "icone": "folhinha", "texto_icone": "DEZ|27", "onde": "dir_baixo", "em": "2027" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O caminho no *Congresso*", "quadro": "geral",
+    "fala": "Quem lutou por essa mudança viu a lei nascer de um vídeo de celular. Quem emprega, porém, começou a fazer as contas.",
+    "elementos": [
+      { "id": "pens", "boneco": "pensando", "onde": "dir_alto", "em": "fazer as contas", "rotulo": "Quem emprega", "balao": { "texto": "E agora?", "em": "fazer as contas", "tipo": "pensa" } }
+    ], "setas": [ { "de": "erika", "para": "uniao", "em": "mudança", "cor": "vermelho" }, { "de": "uniao", "para": "sen", "em": "lei", "cor": "vermelho" }, { "de": "sen", "para": "e141", "em": "nascer", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Quem *pagou* a conta", "quadro": "novo",
+    "fala": "Um detalhe importante: a emenda mexe com quem tem contrato com o governo. Prestadoras de serviços terceirizados à administração pública têm 12 meses para encerrar a escala 6x1.",
+    "elementos": [
+      { "id": "gov", "icone": "governo", "tam": "g", "onde": "esq", "em": "com o governo" },
+      { "id": "terc", "icone": "grupo", "rotulo": "Terceirizados", "onde": "centro", "em": "terceirizados" },
+      { "id": "amp", "icone": "ampulheta", "rotulo": "12 meses", "onde": "dir", "em": "12 meses" }
+    ], "setas": [ { "de": "terc", "para": "gov", "em": "terceirizados", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Quem *pagou* a conta", "quadro": "novo",
+    "fala": "Quem trabalha no comércio, que tem lojas abertas nos fins de semana, é quem sente primeiro. E o Natal chegou junto com o prazo.",
+    "elementos": [
+      { "id": "rua", "foto": "Rua 25 de Março São Paulo", "legenda": "Comércio", "onde": "esq", "em": "comércio" },
+      { "id": "sac", "icone": "sacola", "rotulo": "Natal", "onde": "centro", "em": "Natal" },
+      { "id": "f16", "icone": "folhinha", "texto_icone": "DEZ|16", "onde": "dir", "em": "prazo" }
+    ], "setas": [ { "de": "sac", "para": "f16", "em": "prazo", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Quem *pagou* a conta", "quadro": "novo",
+    "fala": "Foi aí que entidades do comércio e da indústria bateram na porta do Supremo, com uma pergunta simples: dá para começar já em dezembro?",
+    "elementos": [
+      { "id": "loja", "icone": "loja", "rotulo": "Comércio", "onde": "esq", "em": "comércio" },
+      { "id": "fab", "icone": "fabrica", "rotulo": "Indústria", "onde": "dir", "em": "indústria" },
+      { "id": "stf2", "foto": "Supremo Tribunal Federal fachada", "legenda": "STF", "onde": "centro", "em": "Supremo" }
+    ], "setas": [ { "de": "loja", "para": "stf2", "rotulo": "pede", "em": "bateram", "cor": "vermelho" }, { "de": "fab", "para": "stf2", "rotulo": "pede", "em": "porta", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *virada*", "quadro": "novo",
+    "fala": "Até aqui, a história. Agora, o que aconteceu nesta semana.",
+    "elementos": [
+      { "id": "voce2", "boneco": "parado", "onde": "esq", "em": "Até aqui", "rotulo": "Você", "balao": { "texto": "Hoje começa?", "em": "Agora", "tipo": "pensa" } },
+      { "id": "f16g", "icone": "folhinha", "texto_icone": "DEZ|16", "tam": "g", "onde": "centro", "em": "nesta semana" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem foi ao *STF*", "quadro": "novo",
+    "fala": "Quatro ações chegaram ao STF. Duas das principais foram da Confederação Nacional do Comércio, a CNC, e da Confederação Nacional da Indústria, a CNI.",
+    "elementos": [
+      { "id": "stfp", "foto": "Plenário do Supremo Tribunal Federal", "legenda": "STF", "onde": "alto", "em": "STF" },
+      { "id": "cnc", "icone": "loja", "rotulo": "CNC", "onde": "esq_baixo", "em": "CNC" },
+      { "id": "cni", "icone": "fabrica", "rotulo": "CNI", "onde": "dir_baixo", "em": "CNI" }
+    ], "setas": [ { "de": "cnc", "para": "stfp", "rotulo": "ações", "em": "CNC", "cor": "vermelho" }, { "de": "cni", "para": "stfp", "rotulo": "ações", "em": "CNI", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem foi ao *STF*", "quadro": "mesmo",
+    "fala": "O pedido era adiar. A CNC queria que a redução só começasse em outubro de 2027, e a CNI pedia um adiamento de um ano.",
+    "elementos": [
+      { "id": "amp2", "icone": "ampulheta", "onde": "baixo", "em": "adiar" },
+      { "id": "fo27", "icone": "folhinha", "texto_icone": "OUT|27", "onde": "esq", "em": "outubro de 2027" },
+      { "id": "e1", "icone": "etiqueta", "texto_icone": "+1 ano", "onde": "dir", "em": "um ano" }
+    ], "setas": [ { "de": "fo27", "para": "cnc", "em": "outubro de 2027", "cor": "vermelho" }, { "de": "e1", "para": "cni", "em": "um ano", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem foi ao *STF*", "quadro": "novo",
+    "fala": "O argumento das entidades era o tempo curto para adaptar contratos, escalas e contratações, ainda mais em plena temporada de vendas de fim de ano.",
+    "elementos": [
+      { "id": "doc26", "icone": "documento", "onde": "esq", "em": "contratos" },
+      { "id": "cal26", "icone": "calendario", "onde": "centro", "em": "escalas" },
+      { "id": "bon26", "boneco": "segurando", "item": "documento", "onde": "dir", "em": "contratações" },
+      { "id": "carr", "icone": "carrinho", "onde": "baixo", "em": "vendas" }
+    ], "setas": [], "marcas": [ { "alvo": "carr", "tipo": "circulo", "em": "fim de ano", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Quem foi ao *STF*", "quadro": "novo",
+    "fala": "O procurador-geral da República, Paulo Gonet, defendeu adiar a exigência das 42 horas. Mas ele não pediu para mudar o prazo de 2027, e a opinião dele não obriga o tribunal.",
+    "elementos": [
+      { "id": "gonet", "rosto": "Paulo Gonet", "rotulo": "Paulo Gonet", "onde": "esq", "em": "Paulo Gonet" },
+      { "id": "e42", "icone": "etiqueta", "texto_icone": "42 h", "onde": "centro", "em": "42 horas" },
+      { "id": "cal27", "icone": "calendario", "rotulo": "2027", "onde": "dir", "em": "2027" },
+      { "id": "mart", "icone": "martelo", "onde": "baixo", "em": "não obriga" }
+    ], "setas": [ { "de": "gonet", "para": "e42", "em": "adiar", "cor": "vermelho" } ], "marcas": [ { "alvo": "cal27", "tipo": "circulo", "em": "2027", "cor": "verde" }, { "alvo": "mart", "tipo": "x", "em": "não obriga", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *liminar* de Dino", "quadro": "novo",
+    "fala": "Em 12 de novembro, o relator, ministro Flávio Dino, decidiu antes do julgamento. Ele manteve o calendário e autorizou um ajuste para as empresas.",
+    "elementos": [
+      { "id": "f12", "icone": "folhinha", "texto_icone": "NOV|12", "onde": "esq", "em": "12 de novembro" },
+      { "id": "dino", "rosto": "Flávio Dino", "rotulo": "Flávio Dino", "onde": "centro", "em": "Flávio Dino" },
+      { "id": "lim", "icone": "documento", "rotulo": "Liminar", "onde": "dir", "em": "ajuste" }
+    ], "setas": [ { "de": "dino", "para": "lim", "em": "autorizou", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *liminar* de Dino", "quadro": "mesmo",
+    "fala": "Sem acordo coletivo, as 42 horas podem ser distribuídas em cinco dias, com expedientes de até 8 horas e 24 minutos.",
+    "elementos": [
+      { "id": "bon29", "boneco": "andando", "rotulo": "5 dias", "onde": "esq_baixo", "em": "cinco dias" },
+      { "id": "e824", "icone": "etiqueta", "texto_icone": "8h24", "onde": "dir_baixo", "em": "8 horas" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *liminar* de Dino", "quadro": "novo",
+    "fala": "Os 24 minutos acima das 8 horas não geram adicional de hora extra, mas só até 15 de dezembro de 2027.",
+    "elementos": [
+      { "id": "rel30", "icone": "relogio", "rotulo": "24 minutos", "onde": "esq", "em": "24 minutos" },
+      { "id": "moe", "icone": "moedas", "onde": "dir", "em": "hora extra" },
+      { "id": "f27c", "icone": "folhinha", "texto_icone": "DEZ|27", "onde": "baixo", "em": "2027" }
+    ], "setas": [ { "de": "f27c", "para": "rel30", "em": "2027", "cor": "vermelho" } ], "marcas": [ { "alvo": "moe", "tipo": "x", "em": "não geram", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *liminar* de Dino", "quadro": "novo",
+    "fala": "Também deu 90 dias, a partir de 16 de dezembro, para sindicatos e empregadores negociarem. Nesse prazo, ninguém pode mudar as contrapartidas dos acordos por conta própria.",
+    "elementos": [
+      { "id": "e90", "icone": "etiqueta", "texto_icone": "90 dias", "onde": "centro", "em": "90 dias" },
+      { "id": "sind", "icone": "grupo", "rotulo": "Sindicatos", "onde": "esq", "em": "sindicatos" },
+      { "id": "emp", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Empregadores", "onde": "dir", "em": "empregadores" }
+    ], "setas": [ { "de": "sind", "para": "emp", "rotulo": "negociar", "em": "negociarem", "cor": "vermelho", "curva": -1 } ], "marcas": [ { "alvo": "emp", "tipo": "x", "em": "por conta própria", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *liminar* de Dino", "quadro": "novo",
+    "fala": "Dino também escreveu uma frase que virou a síntese da decisão.",
+    "elementos": [
+      { "id": "dino32", "rosto": "Flávio Dino", "rotulo": "Flávio Dino", "onde": "esq", "em": "Dino" },
+      { "id": "cit", "citacao": { "texto": "Se o Congresso decidiu que a metodologia é 44h, 42h e 40h, assim será.", "autor": "Flávio Dino, ministro do STF" }, "onde": "centro", "em": "uma frase" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *liminar* de Dino", "quadro": "novo",
+    "fala": "Só que a liminar ainda dependia do plenário. A Advocacia-Geral da União pediu que ela fosse derrubada, alegando conflito com um decreto federal.",
+    "elementos": [
+      { "id": "doc33", "icone": "documento", "rotulo": "Liminar", "onde": "baixo", "em": "liminar" },
+      { "id": "stf33", "foto": "Palácio do Supremo Tribunal Federal", "legenda": "STF", "onde": "alto", "em": "plenário" },
+      { "id": "agu", "icone": "governo", "rotulo": "AGU", "onde": "esq", "em": "Advocacia-Geral da União" },
+      { "id": "dec", "icone": "etiqueta", "texto_icone": "Decreto 13.173", "onde": "dir", "em": "decreto federal" }
+    ], "setas": [ { "de": "agu", "para": "doc33", "rotulo": "pede", "em": "pediu", "cor": "vermelho" } ], "marcas": [ { "alvo": "doc33", "tipo": "x", "em": "derrubada", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Quem *votou* como", "quadro": "novo",
+    "fala": "Em novembro, o ministro Luiz Fux pediu destaque e levou o caso ao plenário físico. Depois, retirou o pedido, e o julgamento voltou ao plenário virtual.",
+    "elementos": [
+      { "id": "fux", "rosto": "Luiz Fux", "rotulo": "Luiz Fux", "onde": "centro", "em": "Luiz Fux" },
+      { "id": "fis", "icone": "tribunal", "rotulo": "Plenário físico", "onde": "esq", "em": "plenário físico" },
+      { "id": "nb", "icone": "notebook", "rotulo": "Virtual", "onde": "dir", "em": "plenário virtual" }
+    ], "setas": [ { "de": "fis", "para": "nb", "rotulo": "volta", "em": "voltou", "cor": "vermelho", "curva": -1 } ], "marcas": [ { "alvo": "fis", "tipo": "x", "em": "retirou", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Quem *votou* como", "quadro": "novo",
+    "fala": "O relator, Flávio Dino, votou cedo para manter o início em 16 de dezembro. Ele disse que não há base constitucional para um adiamento geral.",
+    "elementos": [
+      { "id": "dino35", "rosto": "Flávio Dino", "rotulo": "Flávio Dino", "onde": "centro", "em": "Flávio Dino" },
+      { "id": "f16v", "icone": "folhinha", "texto_icone": "DEZ|16", "onde": "dir", "em": "16 de dezembro" },
+      { "id": "adi", "icone": "etiqueta", "texto_icone": "ADIAR", "onde": "esq", "em": "adiamento geral" }
+    ], "setas": [], "marcas": [ { "alvo": "f16v", "tipo": "circulo", "em": "manter o início", "cor": "verde" }, { "alvo": "adi", "tipo": "x", "em": "não há base", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Quem *votou* como", "quadro": "novo",
+    "fala": "O ministro Alexandre de Moraes acompanhou o relator logo em seguida. Era o 2 a 0, com a votação aberta até as 23h59 de terça.",
+    "elementos": [
+      { "id": "mor", "rosto": "Alexandre de Moraes", "rotulo": "Alexandre de Moraes", "onde": "esq", "em": "Alexandre de Moraes" },
+      { "id": "d36", "rosto": "Flávio Dino", "rotulo": "Flávio Dino", "onde": "dir", "em": "relator" },
+      { "id": "e20", "icone": "etiqueta", "texto_icone": "2 a 0", "onde": "alto", "em": "2 a 0" },
+      { "id": "rel36", "icone": "relogio", "rotulo": "23h59", "onde": "baixo", "em": "23h59" }
+    ], "setas": [ { "de": "mor", "para": "d36", "rotulo": "acompanha", "em": "acompanhou", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem *votou* como", "quadro": "novo",
+    "fala": "No fim, Dino foi seguido por Gilmar Mendes, Moraes, Cármen Lúcia, Cristiano Zanin, Dias Toffoli e Nunes Marques. Foi a maioria.",
+    "elementos": [
+      { "id": "d37", "rosto": "Flávio Dino", "rotulo": "*MAIORIA*", "tam": "g", "onde": "esq", "em": "Dino" },
+      { "id": "r1", "rosto": "Gilmar Mendes", "rotulo": "Gilmar Mendes", "tam": "p", "onde": "alto", "em": "Gilmar Mendes" },
+      { "id": "r2", "rosto": "Alexandre de Moraes", "rotulo": "Moraes", "tam": "p", "onde": "dir_alto", "em": "Moraes" },
+      { "id": "r3", "rosto": "Cármen Lúcia", "rotulo": "Cármen Lúcia", "tam": "p", "onde": "centro", "em": "Cármen Lúcia" },
+      { "id": "r4", "rosto": "Cristiano Zanin", "rotulo": "Cristiano Zanin", "tam": "p", "onde": "dir", "em": "Cristiano Zanin" },
+      { "id": "r5", "rosto": "Dias Toffoli", "rotulo": "Dias Toffoli", "tam": "p", "onde": "baixo", "em": "Dias Toffoli" },
+      { "id": "r6", "rosto": "Nunes Marques", "rotulo": "Nunes Marques", "tam": "p", "onde": "dir_baixo", "em": "Nunes Marques" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem *votou* como", "quadro": "novo",
+    "fala": "Luiz Fux divergiu e defendeu adiar o início para 3 de fevereiro de 2027. André Mendonça o acompanhou, mas o voto dele não foi divulgado.",
+    "elementos": [
+      { "id": "fux38", "rosto": "Luiz Fux", "rotulo": "Luiz Fux", "onde": "esq", "em": "Luiz Fux" },
+      { "id": "f3", "icone": "folhinha", "texto_icone": "FEV|3", "onde": "alto", "em": "3 de fevereiro" },
+      { "id": "men", "rosto": "André Mendonça", "rotulo": "André Mendonça", "onde": "dir", "em": "André Mendonça" },
+      { "id": "cad", "icone": "cadeado", "rotulo": "Voto não divulgado", "onde": "baixo", "em": "divulgado" }
+    ], "setas": [ { "de": "men", "para": "fux38", "rotulo": "acompanha", "em": "acompanhou", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem *votou* como", "quadro": "novo",
+    "fala": "Edson Fachin abriu uma segunda divergência. Para ele, não dá para distribuir as 42 horas em jornadas de até 8h24 sem pagar hora extra, mas ele manteve o início para quarta.",
+    "elementos": [
+      { "id": "fach", "rosto": "Edson Fachin", "rotulo": "Edson Fachin", "onde": "centro", "em": "Edson Fachin" },
+      { "id": "e824b", "icone": "etiqueta", "texto_icone": "8h24", "onde": "esq", "em": "8h24" },
+      { "id": "moe39", "icone": "moedas", "onde": "dir", "em": "hora extra" },
+      { "id": "f16f", "icone": "folhinha", "texto_icone": "DEZ|16", "onde": "baixo", "em": "início" }
+    ], "setas": [ { "de": "fach", "para": "e824b", "em": "sem pagar", "cor": "vermelho" } ], "marcas": [ { "alvo": "e824b", "tipo": "x", "em": "8h24", "cor": "vermelho" }, { "alvo": "f16f", "tipo": "circulo", "em": "manteve o início", "cor": "verde" } ] },
+  { "ato": "meio", "capitulo": "Quem *votou* como", "quadro": "geral",
+    "fala": "Em outras palavras, ninguém derrubou o 5x2. O que ficou em disputa foi o dia a dia: quando começar e como contar o tempo extra.",
+    "elementos": [
+      { "id": "mant", "icone": "carimbo", "texto_icone": "5x2 MANTIDO", "tam": "m", "onde": "alto", "em": "5x2" }
+    ], "setas": [ { "de": "d37", "para": "mant", "em": "ninguém", "cor": "verde" }, { "de": "fux38", "para": "mant", "em": "derrubou", "cor": "vermelho" }, { "de": "fach", "para": "mant", "em": "disputa", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os *números* do dia", "quadro": "novo",
+    "fala": "O resultado em números: a jornada semanal cai de 44 para 42 horas a partir de hoje, e o trabalhador tem dois dias de descanso remunerado.",
+    "elementos": [
+      { "id": "b44", "icone": "etiqueta", "texto_icone": "44 h", "onde": "esq", "em": "44" },
+      { "id": "n42", "numero": "42", "rotulo": "horas por semana", "onde": "centro", "em": "42 horas" },
+      { "id": "din41", "icone": "dinheiro", "rotulo": "2 dias de folga", "onde": "dir", "em": "dois dias" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os *números* do dia", "quadro": "novo",
+    "fala": "O relator também defendeu que a redução não pode diminuir o salário. Isso vale até para os pisos de cada categoria.",
+    "elementos": [
+      { "id": "sb", "icone": "seta_baixa", "onde": "esq", "em": "diminuir" },
+      { "id": "sal", "icone": "nota", "rotulo": "Salário", "onde": "centro", "em": "salário" },
+      { "id": "piso", "icone": "placa", "texto_icone": "piso", "onde": "dir", "em": "pisos" }
+    ], "setas": [], "marcas": [ { "alvo": "sb", "tipo": "x", "em": "não pode", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Os *números* do dia", "quadro": "novo",
+    "fala": "E o que dizem os trabalhadores? Segundo a Folha, a vendedora Kaillany Moraes, de 22 anos, disse que trabalhar mais por dia pode cansar, mas folgas seguidas melhoram a qualidade de vida.",
+    "elementos": [
+      { "id": "jor", "icone": "documento", "rotulo": "Folha", "onde": "esq", "em": "Folha" },
+      { "id": "vend", "boneco": "pensando", "rotulo": "Kaillany Moraes", "onde": "centro", "em": "vendedora", "balao": { "texto": "Folga seguida", "em": "folgas seguidas", "tipo": "fala" } },
+      { "id": "e22", "icone": "etiqueta", "texto_icone": "22 anos", "onde": "dir", "em": "22 anos" }
+    ], "setas": [ { "de": "jor", "para": "vend", "em": "Segundo", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os *números* do dia", "quadro": "novo",
+    "fala": "Nem todo mundo comemorou. Erika Hilton e Rick Azevedo criticaram a flexibilização das folgas, porque ela pode tirar a previsibilidade do descanso.",
+    "elementos": [
+      { "id": "er44", "rosto": "Erika Hilton", "rotulo": "Erika Hilton", "onde": "esq_alto", "em": "Erika Hilton" },
+      { "id": "rk44", "rosto": "Rick Azevedo", "rotulo": "Rick Azevedo", "onde": "dir_alto", "em": "Rick Azevedo" },
+      { "id": "mola", "icone": "mola", "onde": "centro", "em": "flexibilização" },
+      { "id": "cal44", "icone": "calendario", "rotulo": "Folgas *?*", "onde": "baixo", "em": "previsibilidade" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*", "quadro": "novo",
+    "fala": "E agora? O primeiro passo são os 90 dias para negociar. Nesse prazo, sindicatos e empresas podem revisar o que estava combinado em acordos e convenções.",
+    "elementos": [
+      { "id": "f45", "icone": "folhinha", "texto_icone": "DEZ|16", "onde": "esq", "em": "primeiro passo" },
+      { "id": "rel45", "icone": "relogio", "rotulo": "90 dias", "onde": "dir", "em": "90 dias" },
+      { "id": "ac", "icone": "documento", "rotulo": "Acordos", "onde": "alto", "em": "acordos e convenções" }
+    ], "setas": [ { "de": "f45", "para": "rel45", "rotulo": "prazo", "em": "negociar", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*", "quadro": "novo",
+    "fala": "Dino também pediu que o Congresso regulamente, em 180 dias, regras diferentes para microempresas e empresas de pequeno porte, sem acabar com a jornada semanal nem com os dois descansos.",
+    "elementos": [
+      { "id": "cg46", "icone": "congresso", "onde": "dir", "em": "Congresso" },
+      { "id": "n180", "numero": "180", "rotulo": "dias", "onde": "alto", "em": "180 dias" },
+      { "id": "mic", "icone": "loja", "rotulo": "Pequena empresa", "onde": "esq", "em": "microempresas" }
+    ], "setas": [ { "de": "cg46", "para": "mic", "rotulo": "regras", "em": "regras", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*", "quadro": "novo",
+    "fala": "O Ministério do Trabalho deve publicar uma portaria complementar e um guia de perguntas e respostas. Transporte, aviação e petróleo terão regulamentação própria.",
+    "elementos": [
+      { "id": "gov47", "icone": "governo", "rotulo": "Ministério", "onde": "esq_alto", "em": "Ministério do Trabalho" },
+      { "id": "port", "icone": "documento", "rotulo": "Portaria", "onde": "alto", "em": "portaria" },
+      { "id": "perg", "icone": "etiqueta", "texto_icone": "Perguntas?", "onde": "dir_alto", "em": "perguntas e respostas" },
+      { "id": "bus", "icone": "onibus", "onde": "esq_baixo", "em": "Transporte" },
+      { "id": "av", "icone": "aviao", "onde": "baixo", "em": "aviação" },
+      { "id": "bar", "icone": "barril", "onde": "dir_baixo", "em": "petróleo" }
+    ], "setas": [ { "de": "gov47", "para": "port", "em": "publicar", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*", "quadro": "novo",
+    "fala": "Em 16 de dezembro de 2027, o calendário prevê a segunda etapa: a jornada vai a 40 horas semanais. Segundo a Istoé, essa data não está sendo contestada.",
+    "elementos": [
+      { "id": "f48", "icone": "folhinha", "texto_icone": "DEZ|27", "onde": "esq", "em": "2027" },
+      { "id": "c40", "icone": "caixa", "texto_icone": "40 h", "onde": "centro", "em": "40 horas" }
+    ], "setas": [ { "de": "f48", "para": "c40", "em": "segunda etapa", "cor": "vermelho" } ], "marcas": [ { "alvo": "c40", "tipo": "circulo", "em": "contestada", "cor": "verde" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "Vamos ao que importa. Primeiro, o salário não pode cair. A emenda proíbe cortar o pagamento por causa da jornada menor.",
+    "elementos": [
+      { "id": "voce3", "boneco": "segurando", "item": "nota", "rotulo": "Você", "onde": "centro", "em": "importa" },
+      { "id": "cof", "icone": "cofrinho", "rotulo": "Igual", "onde": "dir", "em": "salário" },
+      { "id": "car", "icone": "carimbo", "texto_icone": "PROIBIDO CORTAR", "onde": "alto", "em": "proíbe" }
+    ], "setas": [ { "de": "voce3", "para": "cof", "em": "pagamento", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "Segundo, muda o valor da hora. O divisor usado para calcular o seu pagamento cai de 220 para 210, e depois para 200.",
+    "elementos": [
+      { "id": "bal", "icone": "balanca", "onde": "alto", "em": "divisor" },
+      { "id": "c220", "icone": "caixa", "texto_icone": "220", "onde": "esq", "em": "220" },
+      { "id": "c210", "icone": "caixa", "texto_icone": "210", "onde": "centro", "em": "210" },
+      { "id": "c200", "icone": "caixa", "texto_icone": "200", "onde": "dir", "em": "200" }
+    ], "setas": [ { "de": "c220", "para": "c210", "em": "210", "cor": "vermelho" }, { "de": "c210", "para": "c200", "em": "200", "cor": "vermelho" } ], "marcas": [ { "alvo": "c220", "tipo": "x", "em": "cai", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "Quem ganha R$ 3 mil, por exemplo, tinha uma hora valendo R$ 13,64. Com 210, ela passa a valer R$ 14,29, e chega a R$ 15,00 em 2027.",
+    "elementos": [
+      { "id": "sal3", "icone": "etiqueta", "texto_icone": "R$ 3.000", "onde": "alto", "em": "R$ 3 mil" },
+      { "id": "g51", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Hoje", "valor": 13.64, "texto": "R$ 13,64" }, { "rotulo": "210 h", "valor": 14.29, "texto": "R$ 14,29" }, { "rotulo": "200 h", "valor": 15, "texto": "R$ 15,00" } ], "destaque": 2 }, "onde": "baixo", "em": "R$ 13,64" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "Terceiro, a hora extra. Pelo voto do relator, se a sua empresa usar o expediente de 8h24, os 24 minutos extras não contam como hora extra. Fachin divergiu.",
+    "elementos": [
+      { "id": "moe52", "icone": "moedas", "onde": "dir", "em": "hora extra" },
+      { "id": "rel52", "icone": "relogio", "tam": "g", "rotulo": "8h24", "onde": "centro", "em": "8h24" },
+      { "id": "fa52", "boneco": "preocupado", "rotulo": "Fachin", "onde": "esq", "em": "Fachin" }
+    ], "setas": [ { "de": "rel52", "para": "moe52", "rotulo": "24 minutos", "em": "24 minutos", "cor": "vermelho" } ], "marcas": [ { "alvo": "moe52", "tipo": "x", "em": "não contam", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "Por isso, olhe o holerite e o cartão de ponto de dezembro. Dezembro é um mês dividido: até o dia 15 vale a conta antiga, do dia 16 em diante, a nova.",
+    "elementos": [
+      { "id": "lup", "icone": "lupa", "onde": "alto", "em": "olhe" },
+      { "id": "hol", "icone": "documento", "rotulo": "Holerite", "onde": "esq", "em": "holerite" },
+      { "id": "pont", "icone": "cartao", "rotulo": "Ponto", "onde": "dir", "em": "cartão de ponto" },
+      { "id": "d15", "icone": "folhinha", "texto_icone": "DEZ|15", "onde": "esq_baixo", "em": "dia 15" },
+      { "id": "d16", "icone": "folhinha", "texto_icone": "DEZ|16", "onde": "dir_baixo", "em": "dia 16" }
+    ], "setas": [ { "de": "d15", "para": "d16", "rotulo": "muda", "em": "em diante", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "geral",
+    "fala": "Resumindo: a ideia nasceu de uma jornada que vinha de 48 horas, virou 44 em 1988, e ganhou força com um vídeo e um abaixo-assinado.",
+    "elementos": [],
+    "setas": [ { "de": "n48", "para": "c44", "em": "48 horas", "cor": "vermelho" }, { "de": "c44", "para": "cel", "em": "1988", "cor": "vermelho" }, { "de": "cel", "para": "rick", "em": "abaixo-assinado", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "novo",
+    "fala": "Virou emenda constitucional em outubro, passou por quatro ações no Supremo, e o STF manteve o início da escala 5x2 para hoje.",
+    "elementos": [
+      { "id": "mant2", "icone": "carimbo", "texto_icone": "5x2 MANTIDO", "tam": "m", "onde": "alto", "em": "5x2" }
+    ], "setas": [ { "de": "e141", "para": "stfp", "em": "quatro ações", "cor": "vermelho" }, { "de": "stfp", "para": "mant2", "em": "manteve", "cor": "vermelho" } ], "marcas": [ { "alvo": "f16g", "tipo": "circulo", "em": "hoje", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "geral",
+    "fala": "Para você, vale conferir se o holerite mantém o mesmo valor. A jornada cai para 42 horas hoje, e o relator disse que o seu salário não pode diminuir.",
+    "elementos": [
+      { "id": "voce4", "boneco": "segurando", "item": "documento", "rotulo": "Você", "onde": "esq_baixo", "em": "holerite" },
+      { "id": "n42b", "numero": "42", "rotulo": "horas por semana", "tam": "g", "onde": "centro", "em": "42 horas" }
+    ], "setas": [], "marcas": [ { "alvo": "sal", "tipo": "circulo", "em": "salário", "cor": "vermelho" } ] }
+ ]
+}
