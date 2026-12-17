@@ -1,0 +1,44 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Combustíveis
+titulo: Governo mantém imposto de 12% sobre exportação de petróleo por mais 60 dias
+linha_fina: A Camex decidiu manter a alíquota por causa das tensões no Oriente Médio. Sem a decisão, a cobrança acabaria em 31 de dezembro
+autor: Redação The Summit
+foto: Plataforma de petróleo no mar | Imagem: a definir
+busca_foto: Plataforma de petróleo | Estreito de Ormuz | Petrobras
+numeros:
+- 12% | Alíquota mantida
+- 60 dias | Prazo máximo da prorrogação
+- US$ 86,18 | Brent na quarta (16)
+- R$ 7,9 bi | Arrecadado até setembro
+resumo: O Gecex-Camex manteve na quarta (16) o Imposto de Exportação de 12% sobre petróleo bruto, por até 60 dias. Sem a decisão, ele acabaria em 31 de dezembro. O governo citou as tensões entre Estados Unidos e Irã e a instabilidade no Estreito de Ormuz. O Brent fechou a US$ 86,18, em alta de 3,62%. // O imposto foi criado em março para compensar a redução de tributos federais sobre o diesel, e já rendeu R$ 7,9 bilhões até setembro, segundo o G1. Ele incide sobre a exportação, não sobre o combustível do posto. Mesmo assim, faz parte do pacote para conter o efeito do petróleo caro sobre o consumidor.
+em_uma_linha: O imposto incide sobre a exportação, não sobre o posto, mas faz parte do pacote que tenta segurar o diesel.
+chamada_insta: O governo mantém por 60 dias o imposto de 12% sobre a exportação de petróleo.
+fontes:
+- Agência Brasil: decisão do Gecex-Camex, motivos e cotação do Brent (16/12/2026)
+- G1: histórico do imposto, arrecadação e disputa na Justiça (16/12/2026)
+- CNN Brasil: prorrogação por dois meses (16/12/2026)
+---
+O Comitê-Executivo de Gestão da Câmara de Comércio Exterior (Gecex-Camex) decidiu na quarta-feira (16) manter em 12% o Imposto de Exportação sobre petróleo bruto e minerais betuminosos. A medida vale por até 60 dias. Sem a decisão, a cobrança acabaria em 31 de dezembro.
+
+## Por que o governo manteve
+
+A decisão foi motivada pela piora do cenário no Oriente Médio, em especial a retomada das tensões entre Estados Unidos e Irã e os novos episódios de instabilidade no Estreito de Ormuz, segundo a Agência Brasil. O petróleo Brent fechou a US$ 86,18 na quarta, em alta de 3,62%. Ormuz é a rota de cerca de 20% do petróleo comercializado no mundo.
+
+## Como o imposto nasceu
+
+O governo criou a cobrança em março, por medida provisória, para compensar a redução de tributos federais sobre o diesel. A MP perdeu a validade em julho, mas, por ser um tributo regulatório, o Gecex pôde manter a alíquota sem passar pelo Congresso. O imposto também já foi parar na Justiça: em agosto, a Justiça Federal do Distrito Federal suspendeu a cobrança para empresas ligadas à ABEP, e o TRF-1 derrubou a liminar dias depois.
+
+## O que isso muda pra você
+
+Esta decisão não mexe diretamente no preço do combustível: o imposto incide sobre a exportação do petróleo, não sobre o que você compra no posto. Ele faz parte de um pacote, segundo o G1, para conter os efeitos da alta do petróleo sobre os consumidores. A Agência Brasil informa que o governo também prorrogou por mais 30 dias o subsídio de R$ 2,12 ao diesel.
+
+:::quadro Os números do mercado
+- **Ibovespa:** 163.610 pontos, alta de 0,70%.
+- **Selic:** 13,75% ao ano.
+- **IPCA em 12 meses:** 4,82%, até novembro.
+:::
+
+## O que muda agora
+
+A nova alíquota vale por até 60 dias. Segundo a Agência Brasil, o governo adotou uma postura mais cautelosa em relação às medidas de intervenção no mercado de combustíveis.

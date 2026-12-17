@@ -1,0 +1,37 @@
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Pequenas empresas
+titulo: Teto do Simples pode ir a R$ 7 milhões, mas o governo ameaça vetar
+linha_fina: A Câmara quer votar até sexta (18) o projeto que amplia o limite de faturamento. O governo apoia a ideia, mas cobra compensação para um impacto de R$ 50 bilhões
+autor: Redação The Summit
+foto: Dona de pequeno comércio atendendo cliente | Imagem: a definir
+busca_foto: Simples Nacional | Pequeno comércio | Câmara dos Deputados do Brasil
+numeros:
+- R$ 4,8 mi | Teto de faturamento hoje
+- R$ 7 mi | Teto previsto, em três anos
+- R$ 50 bi | Impacto fiscal, pelo governo
+- 18 dez | Prazo da Câmara para votar
+resumo: A Câmara quer votar até sexta (18) o projeto que aumenta o limite de faturamento do Simples Nacional. O relator deve propor subir o teto de R$ 4,8 milhões para R$ 7 milhões, com transição de três anos, segundo o InfoMoney. O governo apoia a ideia, mas calcula impacto de R$ 50 bilhões e cobra compensação. // Sem compensação, o governo diz que terá de vetar, com base na emenda do ajuste fiscal. Hoje, nada muda: o texto ainda não tem parecer do relator. Se a sua empresa fatura perto de R$ 4,8 milhões, acompanhe a votação. Regra nova só vale depois de sancionada.
+em_uma_linha: Hoje nada muda: o teto de R$ 4,8 milhões só sobe se a Câmara votar e o governo não vetar.
+chamada_insta: O teto do Simples pode ir a R$ 7 milhões, mas o governo ameaça vetar.
+fontes:
+- InfoMoney: relator, teto de R$ 7 milhões, impacto de R$ 50 bilhões e ameaça de veto (16/12/2026)
+- Folha: impasse entre governo e Câmara sobre a compensação (16/12/2026)
+---
+A Câmara dos Deputados quer votar até sexta-feira (18) o projeto que aumenta os limites de faturamento para uma empresa entrar no Simples Nacional, o regime de tributação das pequenas empresas. O governo do presidente Luiz Inácio Lula da Silva (PT) é favorável à proposta, mas cobra uma compensação financeira. Sem ela, diz que terá de vetar o texto.
+
+## O que está na mesa
+
+O relator, deputado Jorge Goetten (Republicanos-SC), ainda não apresentou parecer. A tendência, segundo o InfoMoney, é elevar o limite de R$ 4,8 milhões para R$ 7 milhões, com uma transição de três anos. Nas contas do governo, o impacto fiscal seria de R$ 50 bilhões, e o projeto não traz medidas de compensação. Em reunião de líderes na quarta (16), a Câmara decidiu votar o texto ainda nesta semana.
+
+## Por que o governo fala em veto
+
+Integrantes do governo disseram ao presidente da Câmara, Hugo Motta (Republicanos-PB), que um projeto sem compensação terá de ser vetado. O argumento vem da Emenda Constitucional 143, do pacote de ajuste fiscal, promulgada na semana passada. Ela exige estimativa de impacto e medidas de compensação para propostas que reduzam a arrecadação, no ano em que valem e nos dois seguintes. A emenda prevê exceções, mas o governo entende que elas não se aplicam ao Simples.
+
+## O que isso muda pra você
+
+Hoje, nada. O texto ainda não tem parecer e pode mudar. Se a sua empresa fatura acima de R$ 4,8 milhões, a proposta pode abrir espaço para ela entrar no Simples, depois da transição. Regra nova só vale depois de sancionada, e o governo avisa que pode vetar.
+
+## O que muda agora
+
+A Câmara tenta votar até sexta. O próximo sinal é o parecer de Goetten, que ainda não saiu. Ele diz que já mudou o texto a pedido da equipe econômica, entre outros pontos reduzindo o teto proposto.
