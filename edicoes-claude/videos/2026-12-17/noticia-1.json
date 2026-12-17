@@ -1,0 +1,321 @@
+{
+ "formato": "lousa",
+ "noticia": 1,
+ "titulo": "Teto do Simples pode ir a R$ 7 milhões, mas o governo ameaça vetar",
+ "editoria": "Brasil · Seu bolso",
+ "manchete": "O teto do Simples pode subir, mas o governo ameaça vetar",
+ "youtube": {
+  "titulo": "Sua empresa pode caber no Simples? A Câmara vota e o governo ameaça vetar",
+  "descricao": "A Câmara dos Deputados quer votar até sexta-feira (18) o projeto que amplia os limites de faturamento do Simples Nacional, o regime de impostos das pequenas empresas. O teto atual é de R$ 4,8 milhões por ano, e a tendência é subir para R$ 7 milhões, com transição de três anos.\n\nO governo é favorável à ideia, mas calcula um impacto de R$ 50 bilhões e cobra compensação. Sem ela, diz que terá de vetar, com base na Emenda Constitucional 143, promulgada em 11 de dezembro.\n\nHoje, nada muda para ninguém: o relator ainda não apresentou o parecer, e regra nova só vale depois de sancionada. Mas, se a sua empresa fatura perto de R$ 4,8 milhões, vale acompanhar.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\n\nFontes: Agência Câmara, Agência Gov, Fenacon, Congresso em Foco, Contabilizei, Reforma Tributária.",
+  "tags": ["Simples Nacional", "teto do Simples", "pequenas empresas", "Câmara dos Deputados", "veto", "ajuste fiscal", "MEI", "Jorge Goetten", "Hugo Motta", "impostos"]
+ },
+ "miniatura": { "texto": "Teto do Simples vai a *R$ 7 milhões*?", "apoio": "Câmara quer votar até sexta, governo ameaça vetar", "pessoa": "Hugo Motta", "foto": "Câmara dos Deputados Brasília" },
+ "short": { "manchete": "O teto do Simples pode subir, mas o governo ameaça vetar", "cenas": [2, 21, 29, 39] },
+ "fontes": [
+  { "veiculo": "Agência Câmara", "titulo": "Relator defende aumento do teto do Simples Nacional para R$ 8 milhões (23/06/2026)", "url": "https://www.camara.leg.br/noticias/1284875-relator-defende-aumento-do-teto-do-simples-nacional-para-r$-8-milhoes" },
+  { "veiculo": "Agência Câmara", "titulo": "Relator de proposta que atualiza o Simples Nacional defende medidas compensatórias pelo fim da escala 6x1 (12/06/2026)", "url": "https://www.camara.leg.br/noticias/1281742-relator-de-proposta-que-atualiza-o-simples-nacional-defende-medidas-compensatorias-pelo-fim-da-escala-6x1/" },
+  { "veiculo": "Reforma Tributária", "titulo": "Câmara estuda atualizar limite do Simples Nacional para R$ 7 milhões a partir de 2027 (11/05/2026)", "url": "https://www.reformatributaria.com/reforma-tributaria-congresso-nacional/camara-estuda-atualizar-limite-do-simples-nacional-para-r-7-milhoes-a-partir-de-2027-mei-para-r-160-mil/" },
+  { "veiculo": "Agência Gov", "titulo": "Congresso Nacional promulga Emenda Constitucional 143 (dezembro de 2026)", "url": "https://agenciagov.ebc.com.br/noticias/202612/congresso-nacional-promulga-emenda-constitucional-143-e-fortalece-a-governanca-fiscal-e-o-equilibrio-das-contas-publicas" },
+  { "veiculo": "Fenacon", "titulo": "Presidente da Câmara promete votação do reajuste do Simples Nacional até o fim do ano (15/10/2026)", "url": "https://fenacon.org.br/noticias/presidente-da-camara-promete-votacao-do-reajuste-do-simples-nacional-ate-o-fim-do-ano/" },
+  { "veiculo": "Congresso em Foco", "titulo": "Lula sanciona Supersimples (dezembro de 2006)", "url": "https://www.congressoemfoco.com.br/noticia/87450/lula-sanciona-supersimples" },
+  { "veiculo": "Contabilizei", "titulo": "Limite do Simples Nacional 2026", "url": "https://www.contabilizei.com.br/contabilidade-online/limite-simples-nacional/" }
+ ],
+ "cenas": [
+  { "ato": "inicio", "capitulo": "Uma pergunta de *dono*.", "quadro": "novo", "fala": "Imagine que você tem uma lojinha de bairro. O ano foi bom e as vendas cresceram. Mas uma pergunta não sai da sua cabeça: até onde dá para crescer pagando pouco imposto?",
+    "elementos": [
+     { "id": "dono", "boneco": "pensando", "onde": "centro", "em": "lojinha", "rotulo": "Você", "balao": { "texto": "Posso crescer?", "em": "pergunta", "tipo": "pensa" } },
+     { "id": "loja", "icone": "loja", "onde": "esq", "em": "lojinha", "rotulo": "Sua loja", "tam": "m" },
+     { "id": "imp", "icone": "imposto", "onde": "dir", "em": "pouco imposto", "tam": "m" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Uma pergunta de *dono*.", "quadro": "mesmo", "fala": "Essa dúvida é a de milhões de pequenos empresários. E a resposta depende de um número: o teto de faturamento do Simples Nacional.",
+    "elementos": [
+     { "id": "em1", "boneco": "segurando", "item": "nota", "onde": "esq_baixo", "em": "milhões", "tam": "p" },
+     { "id": "em2", "boneco": "segurando", "item": "nota", "onde": "baixo", "em": "milhões", "tam": "p" },
+     { "id": "em3", "boneco": "segurando", "item": "nota", "onde": "dir_baixo", "em": "milhões", "tam": "p" },
+     { "id": "c48", "icone": "caixa", "texto_icone": "R$ 4,8 mi", "onde": "dir_alto", "em": "teto", "tam": "p" }
+    ], "setas": [ { "de": "dono", "para": "c48", "em": "teto", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Uma pergunta de *dono*.", "quadro": "novo", "fala": "Hoje, a Câmara dos Deputados quer mexer nesse teto, e o governo ameaça vetar. Para entender essa briga, vamos voltar no tempo.",
+    "elementos": [
+     { "id": "cam1", "foto": "Câmara dos Deputados Brasília fachada", "legenda": "Câmara", "reserva": "congresso", "onde": "esq", "em": "Câmara" },
+     { "id": "plan1", "foto": "Palácio do Planalto Brasília", "legenda": "Planalto", "reserva": "governo", "onde": "dir", "em": "governo" },
+     { "id": "relo", "icone": "relogio", "onde": "baixo", "em": "tempo", "tam": "p" }
+    ], "setas": [ { "de": "cam1", "para": "plan1", "em": "ameaça", "rotulo": "veto", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "Até 2006, pequenas empresas se perdiam num labirinto de impostos federais, estaduais e municipais. Cada um tinha regra, guia e prazo próprios.",
+    "elementos": [
+     { "id": "f2006", "icone": "folhinha", "texto_icone": "ANO|2006", "onde": "alto", "em": "2006", "tam": "p" },
+     { "id": "lab", "boneco": "mao_na_cabeca", "onde": "centro", "em": "labirinto" },
+     { "id": "gov1", "icone": "governo", "onde": "esq_alto", "em": "federais", "rotulo": "Federal", "tam": "p" },
+     { "id": "trib1", "icone": "tribunal", "onde": "baixo", "em": "estaduais", "rotulo": "Estadual", "tam": "p" },
+     { "id": "pred1", "icone": "predio", "onde": "dir_alto", "em": "municipais", "rotulo": "Municipal", "tam": "p" },
+     { "id": "docA", "icone": "documento", "onde": "esq", "em": "labirinto", "tam": "p" }
+    ], "setas": [ { "de": "gov1", "para": "lab", "em": "federais" }, { "de": "trib1", "para": "lab", "em": "estaduais" }, { "de": "pred1", "para": "lab", "em": "municipais" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "Em 14 de dezembro de 2006, o presidente Lula sancionou a Lei Geral das Micro e Pequenas Empresas, que ficou conhecida como Supersimples.",
+    "elementos": [
+     { "id": "fdez14", "icone": "folhinha", "texto_icone": "DEZ|14", "onde": "alto", "em": "14 de dezembro de 2006", "tam": "p" },
+     { "id": "lula", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Lula", "onde": "esq", "em": "Lula", "tam": "m" },
+     { "id": "carsup", "icone": "carimbo", "texto_icone": "SUPERSIMPLES", "onde": "centro", "em": "Supersimples", "tam": "p" },
+     { "id": "plan2", "foto": "Palácio do Planalto fachada Brasília", "legenda": "Planalto", "reserva": "governo", "onde": "dir", "em": "presidente" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "A ideia era juntar vários impostos, como IRPJ, PIS, Cofins e INSS, mais o ICMS e o ISS, numa guia só, com alíquota menor.",
+    "elementos": [
+     { "id": "dA", "icone": "documento", "onde": "esq_baixo", "em": "juntar", "tam": "p" },
+     { "id": "dB", "icone": "documento", "onde": "dir_baixo", "em": "juntar", "tam": "p" },
+     { "id": "guia", "icone": "documento", "onde": "baixo", "em": "guia só", "rotulo": "1 guia", "tam": "m" },
+     { "id": "menor", "icone": "seta_baixa", "onde": "esq_alto", "em": "menor", "rotulo": "Alíquota menor", "tam": "p" }
+    ], "setas": [ { "de": "dA", "para": "guia", "em": "juntar", "cor": "vermelho" }, { "de": "dB", "para": "guia", "em": "juntar", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo", "fala": "O governo esperava formalizar cerca de 1 milhão de empresas. O regime começou a valer em julho de 2007.",
+    "elementos": [
+     { "id": "n1mi", "numero": "1 milhão", "onde": "esq", "em": "1 milhão", "rotulo": "Empresas previstas" },
+     { "id": "fjul", "icone": "folhinha", "texto_icone": "JUL|2007", "onde": "dir", "em": "julho de 2007", "tam": "p" },
+     { "id": "com1", "boneco": "comemorando", "onde": "baixo", "em": "formalizar" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Quem *entra*.", "quadro": "novo", "fala": "Mas o Simples tem uma porta de entrada. Só entra quem fatura até um limite por ano. Na origem, empresas de pequeno porte podiam faturar até R$ 2,4 milhões.",
+    "elementos": [
+     { "id": "porta", "icone": "porta", "onde": "centro", "em": "porta", "tam": "m" },
+     { "id": "c24", "icone": "caixa", "texto_icone": "R$ 2,4 mi", "onde": "alto", "em": "limite", "tam": "m" },
+     { "id": "ent", "boneco": "andando", "onde": "esq", "em": "entra", "rotulo": "2006" }
+    ], "setas": [ { "de": "ent", "para": "porta", "em": "entra" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Quem *entra*.", "quadro": "mesmo", "fala": "Com o tempo, o teto foi subindo. Em 2018, passou de R$ 3,6 milhões para os R$ 4,8 milhões que valem até hoje.",
+    "elementos": [
+     { "id": "gr", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Origem", "valor": 2.4, "texto": "R$ 2,4 mi" }, { "rotulo": "Depois", "valor": 3.6, "texto": "R$ 3,6 mi" }, { "rotulo": "2018", "valor": 4.8, "texto": "R$ 4,8 mi" } ], "destaque": 2 }, "onde": "dir", "em": "subindo" },
+     { "id": "f2018", "icone": "folhinha", "texto_icone": "ANO|2018", "onde": "esq_baixo", "em": "2018", "tam": "p" }
+    ], "setas": [], "marcas": [ { "alvo": "gr", "tipo": "circulo", "em": "2018", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Quem *entra*.", "quadro": "novo", "fala": "O limite de R$ 4,8 milhões vale para o Simples como um todo. Para ICMS e ISS, o sublimite é de R$ 3,6 milhões. Passou disso, esses dois impostos saem da guia única.",
+    "elementos": [
+     { "id": "c48b", "icone": "caixa", "texto_icone": "R$ 4,8 mi", "onde": "alto", "em": "R$ 4,8 milhões", "tam": "m" },
+     { "id": "c36", "icone": "caixa", "texto_icone": "R$ 3,6 mi", "onde": "centro", "em": "sublimite", "tam": "p" },
+     { "id": "guia2", "icone": "documento", "onde": "esq_baixo", "em": "guia única", "rotulo": "Guia única", "tam": "p" },
+     { "id": "icms", "icone": "imposto", "onde": "dir", "em": "ICMS", "rotulo": "ICMS", "tam": "p" },
+     { "id": "iss", "icone": "imposto", "onde": "dir_baixo", "em": "ISS", "rotulo": "ISS", "tam": "p" }
+    ], "setas": [ { "de": "c48b", "para": "c36", "em": "sublimite", "rotulo": "sublimite" }, { "de": "guia2", "para": "icms", "em": "saem", "cor": "vermelho" }, { "de": "guia2", "para": "iss", "em": "saem", "cor": "vermelho" } ],
+    "marcas": [ { "alvo": "guia2", "tipo": "x", "em": "saem", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Quem *entra*.", "quadro": "mesmo", "fala": "Quem passa do teto deixa de ser enquadrado no Simples. E a empresa precisa migrar para outro regime de impostos, como o Lucro Presumido.",
+    "elementos": [
+     { "id": "pas", "boneco": "mao_na_cabeca", "onde": "esq", "em": "passa do teto" },
+     { "id": "plac", "icone": "placa", "texto_icone": "Lucro Presumido", "onde": "esq_alto", "em": "Lucro Presumido", "tam": "p" }
+    ], "setas": [ { "de": "pas", "para": "plac", "em": "Lucro Presumido" } ], "marcas": [ { "alvo": "c48b", "tipo": "x", "em": "passa do teto", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "O teto *envelheceu*.", "quadro": "novo", "fala": "O problema, dizem os empresários, é que o teto parou no tempo. A Câmara afirma que os limites estão sem ajuste há cerca de dez anos.",
+    "elementos": [
+     { "id": "amp", "icone": "ampulheta", "onde": "centro", "em": "parou", "tam": "m" },
+     { "id": "n10", "numero": "10 anos", "onde": "esq", "em": "dez anos", "rotulo": "Sem ajuste" },
+     { "id": "pr1", "boneco": "preocupado", "onde": "esq_baixo", "em": "empresários", "tam": "p" },
+     { "id": "pr2", "boneco": "preocupado", "onde": "baixo", "em": "empresários", "tam": "p" },
+     { "id": "pr3", "boneco": "preocupado", "onde": "dir_baixo", "em": "empresários", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O teto *envelheceu*.", "quadro": "novo", "fala": "Com a inflação, uma empresa pode crescer só no preço e chegar perto do teto sem ter crescido de verdade. E aí o imposto sobe.",
+    "elementos": [
+     { "id": "infl", "icone": "grafico", "onde": "dir_alto", "em": "inflação", "rotulo": "+ preços", "tam": "p" },
+     { "id": "pr4", "boneco": "preocupado", "onde": "dir", "em": "perto do teto", "tam": "p" },
+     { "id": "imp2", "icone": "imposto", "onde": "esq_alto", "em": "imposto sobe", "tam": "p" }
+    ], "setas": [ { "de": "infl", "para": "imp2", "em": "imposto sobe", "rotulo": "sobe", "cor": "vermelho" } ], "marcas": [ { "alvo": "pr4", "tipo": "sublinha", "em": "perto do teto", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "O teto *envelheceu*.", "quadro": "novo", "fala": "Em maio de 2026, o relator do projeto, o deputado Jorge Goetten, disse que, corrigido pela inflação, o teto poderia passar de R$ 7 milhões.",
+    "elementos": [
+     { "id": "goet", "rosto": "Jorge Goetten", "rotulo": "Goetten", "onde": "esq", "em": "Goetten", "tam": "m" },
+     { "id": "fmai", "icone": "folhinha", "texto_icone": "MAI|2026", "onde": "alto", "em": "maio de 2026", "tam": "p" },
+     { "id": "c7", "icone": "caixa", "texto_icone": "R$ 7 mi", "onde": "dir", "em": "R$ 7 milhões", "tam": "m" }
+    ], "setas": [ { "de": "goet", "para": "c7", "em": "R$ 7 milhões" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O teto *envelheceu*.", "quadro": "mesmo", "fala": "Em junho, ele foi além e defendeu R$ 8 milhões, argumentando que os limites ficaram para trás por anos. O projeto se chama PLP 108 de 2021.",
+    "elementos": [
+     { "id": "c8", "icone": "caixa", "texto_icone": "R$ 8 mi", "onde": "dir_baixo", "em": "R$ 8 milhões", "tam": "m" },
+     { "id": "plp", "icone": "documento", "onde": "esq_baixo", "em": "PLP 108", "rotulo": "PLP 108/2021", "tam": "p" }
+    ], "setas": [ { "de": "plp", "para": "goet", "em": "PLP 108" } ], "marcas": [ { "alvo": "c7", "tipo": "x", "em": "R$ 8 milhões", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "O teto *envelheceu*.", "quadro": "novo", "fala": "Quem pediu? Entidades de comércio e serviços apoiaram a mudança. Um dirigente da Fecomércio de Minas disse que aceitaria um teto de R$ 6 milhões se isso ajudasse a negociar.",
+    "elementos": [
+     { "id": "rua1", "foto": "Rua 25 de Março São Paulo", "legenda": "Comércio", "reserva": "loja", "onde": "esq", "em": "comércio" },
+     { "id": "fec", "boneco": "acenando", "onde": "centro", "em": "Fecomércio", "rotulo": "Fecomércio MG" },
+     { "id": "c6", "icone": "caixa", "texto_icone": "R$ 6 mi", "onde": "dir", "em": "R$ 6 milhões", "tam": "m" }
+    ], "setas": [ { "de": "fec", "para": "c6", "em": "R$ 6 milhões" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O que o governo *pensava*.", "quadro": "novo", "fala": "Já o governo, no começo, só sinalizava aumentar o limite do MEI, o microempreendedor individual, que hoje fatura até R$ 81 mil por ano.",
+    "elementos": [
+     { "id": "terno1", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Governo", "onde": "esq", "em": "governo", "tam": "m" },
+     { "id": "mei", "boneco": "segurando", "item": "nota", "onde": "dir", "em": "MEI", "rotulo": "MEI", "tam": "m" },
+     { "id": "c81", "icone": "caixa", "texto_icone": "R$ 81 mil", "onde": "dir_alto", "em": "R$ 81 mil", "tam": "m" },
+     { "id": "rest", "icone": "empresa", "onde": "centro", "em": "só", "rotulo": "Simples", "tam": "p" }
+    ], "setas": [ { "de": "terno1", "para": "mei", "em": "só" }, { "de": "terno1", "para": "rest", "em": "só", "cor": "vermelho", "curva": -1 } ], "marcas": [ { "alvo": "rest", "tipo": "x", "em": "só", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "O que o governo *pensava*.", "quadro": "mesmo", "fala": "A conta é a questão. A Fazenda estimou que corrigir os limites do Simples custaria R$ 50 bilhões por ano em arrecadação perdida. O relator discordou.",
+    "elementos": [
+     { "id": "n50", "numero": "R$ 50 bi", "onde": "alto", "em": "R$ 50 bilhões", "rotulo": "Perda por ano" },
+     { "id": "goet2", "rosto": "Jorge Goetten", "rotulo": "Goetten", "onde": "baixo", "em": "relator", "tam": "m" }
+    ], "setas": [ { "de": "goet2", "para": "n50", "em": "discordou", "rotulo": "discorda", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O que o governo *pensava*.", "quadro": "novo", "fala": "Em outubro, o presidente da Câmara, Hugo Motta, prometeu levar o reajuste do Simples a votação até o fim do ano. O MEI foi votado antes, porque já havia acordo com o governo.",
+    "elementos": [
+     { "id": "motta", "rosto": "Hugo Motta", "rotulo": "Motta", "onde": "esq", "em": "Hugo Motta", "tam": "m" },
+     { "id": "fout", "icone": "folhinha", "texto_icone": "OUT|2026", "onde": "alto", "em": "outubro", "tam": "p" },
+     { "id": "cal1", "icone": "calendario", "onde": "dir", "em": "fim do ano", "tam": "m" },
+     { "id": "meiet", "icone": "etiqueta", "texto_icone": "MEI: já votado", "onde": "baixo", "em": "MEI", "tam": "m" },
+     { "id": "aprov", "icone": "carimbo", "texto_icone": "APROVADO", "onde": "dir_baixo", "em": "votado", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O que o governo *pensava*.", "quadro": "geral", "fala": "Resumindo o começo: o Simples nasceu em 2006, o teto subiu até R$ 4,8 milhões, parou, e o governo teme a conta de mudar.",
+    "elementos": [],
+    "setas": [ { "de": "f2006", "para": "c48b", "em": "2006", "cor": "vermelho" }, { "de": "c48b", "para": "n50", "em": "R$ 4,8 milhões", "cor": "vermelho" } ], "marcas": [ { "alvo": "n50", "tipo": "circulo", "em": "teme", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*.", "quadro": "novo", "fala": "Até aqui, a história. Agora, o que aconteceu nesta semana.",
+    "elementos": [
+     { "id": "fdez17", "icone": "folhinha", "texto_icone": "DEZ|17", "onde": "centro", "em": "Agora", "tam": "m" },
+     { "id": "plen", "foto": "Plenário da Câmara dos Deputados", "legenda": "Plenário", "reserva": "congresso", "onde": "dir", "em": "semana", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*.", "quadro": "mesmo", "fala": "Em reunião de líderes na quarta-feira, 16 de dezembro, a Câmara decidiu votar o projeto ainda nesta semana, até sexta, dia 18.",
+    "elementos": [
+     { "id": "lid", "icone": "grupo", "onde": "esq", "em": "reunião de líderes", "rotulo": "Líderes", "tam": "m" },
+     { "id": "fdez16", "icone": "folhinha", "texto_icone": "DEZ|16", "onde": "esq_baixo", "em": "quarta-feira", "tam": "p" },
+     { "id": "fdez18", "icone": "folhinha", "texto_icone": "DEZ|18", "onde": "dir_baixo", "em": "sexta", "tam": "p" }
+    ], "setas": [ { "de": "fdez16", "para": "fdez18", "em": "sexta", "cor": "vermelho" } ], "marcas": [ { "alvo": "fdez18", "tipo": "circulo", "em": "sexta", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*.", "quadro": "novo", "fala": "O relator ainda não apresentou o parecer, que é o texto final com as mudanças. Mas a tendência é elevar o teto de R$ 4,8 milhões para R$ 7 milhões.",
+    "elementos": [
+     { "id": "goet3", "rosto": "Jorge Goetten", "rotulo": "Goetten", "onde": "esq", "em": "relator", "tam": "p" },
+     { "id": "par", "icone": "documento", "onde": "centro", "em": "parecer", "rotulo": "*?* Parecer", "tam": "m" },
+     { "id": "c48c", "icone": "caixa", "texto_icone": "R$ 4,8 mi", "onde": "dir_alto", "em": "R$ 4,8 milhões", "tam": "p" },
+     { "id": "c7c", "icone": "caixa", "texto_icone": "R$ 7 mi", "onde": "dir_baixo", "em": "R$ 7 milhões", "tam": "p" }
+    ], "setas": [ { "de": "c48c", "para": "c7c", "em": "R$ 7 milhões" } ], "marcas": [ { "alvo": "c48c", "tipo": "x", "em": "R$ 4,8 milhões", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*.", "quadro": "mesmo", "fala": "E sem salto de uma vez: seria uma transição de três anos. O relator diz que já reduziu o teto proposto a pedido da equipe econômica.",
+    "elementos": [
+     { "id": "esc", "icone": "seta_alta", "onde": "baixo", "em": "transição", "rotulo": "3 anos", "tam": "m" },
+     { "id": "c8b", "icone": "caixa", "texto_icone": "R$ 8 mi", "onde": "alto", "em": "reduziu", "tam": "p" },
+     { "id": "terno2", "personagem": { "oculos": true, "mulher": false }, "rotulo": "Equipe econômica", "onde": "esq_baixo", "em": "equipe econômica", "tam": "p" }
+    ], "setas": [ { "de": "c8b", "para": "c7c", "em": "reduziu", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*.", "quadro": "novo", "fala": "O governo apoia a ideia de atualizar o teto. O presidente Lula é favorável à proposta, mas faz uma exigência.",
+    "elementos": [
+     { "id": "lula2", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Lula", "onde": "centro", "em": "Lula", "tam": "m" },
+     { "id": "c7d0", "icone": "caixa", "texto_icone": "R$ 7 mi", "onde": "esq", "em": "apoia", "tam": "m" },
+     { "id": "alerta", "icone": "alerta", "onde": "dir", "em": "exigência", "tam": "m" }
+    ], "setas": [ { "de": "lula2", "para": "c7d0", "em": "apoia", "cor": "verde" } ], "marcas": [ { "alvo": "alerta", "tipo": "circulo", "em": "exigência", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que o governo *cobra*.", "quadro": "novo", "fala": "O governo calcula um impacto de R$ 50 bilhões e quer compensação, ou seja, uma forma de repor o dinheiro que deixaria de entrar nos cofres.",
+    "elementos": [
+     { "id": "n50b", "numero": "R$ 50 bi", "onde": "esq", "em": "R$ 50 bilhões" },
+     { "id": "bal", "icone": "balanca", "onde": "centro", "em": "compensação", "tam": "m" },
+     { "id": "cofre", "icone": "caixa_forte", "onde": "dir", "em": "cofres", "tam": "m" }
+    ], "setas": [ { "de": "cofre", "para": "n50b", "em": "cofres", "rotulo": "sai", "fluxo": "moeda", "cor": "vermelho", "curva": -1 }, { "de": "bal", "para": "cofre", "em": "repor", "rotulo": "repor" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que o governo *cobra*.", "quadro": "mesmo", "fala": "Integrantes do governo avisaram o presidente da Câmara, Hugo Motta, que um projeto sem compensação terá de ser vetado.",
+    "elementos": [
+     { "id": "terno3", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Governo", "onde": "esq_baixo", "em": "Integrantes do governo", "tam": "p" },
+     { "id": "motta2", "rosto": "Hugo Motta", "rotulo": "Motta", "onde": "dir_baixo", "em": "Hugo Motta", "tam": "p" },
+     { "id": "vet1", "icone": "carimbo", "texto_icone": "VETADO", "onde": "baixo", "em": "vetado", "tam": "p" }
+    ], "setas": [ { "de": "terno3", "para": "motta2", "em": "avisaram", "rotulo": "aviso", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que o governo *cobra*.", "quadro": "novo", "fala": "O argumento vem da Emenda Constitucional 143, do pacote de ajuste fiscal, promulgada na semana passada, em 11 de dezembro.",
+    "elementos": [
+     { "id": "lei", "icone": "lei", "onde": "centro", "em": "Emenda Constitucional 143", "rotulo": "EC 143", "tam": "m" },
+     { "id": "fdez11", "icone": "folhinha", "texto_icone": "DEZ|11", "onde": "esq", "em": "11 de dezembro", "tam": "p" },
+     { "id": "cofr", "icone": "cofrinho", "onde": "dir", "em": "ajuste fiscal", "rotulo": "Ajuste fiscal", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que o governo *cobra*.", "quadro": "mesmo", "fala": "Essa emenda diz que normas que reduzem a arrecadação precisam de estimativa de impacto e medidas de compensação. Sem isso, ficam nulas.",
+    "elementos": [
+     { "id": "lupa", "icone": "lupa", "onde": "esq_baixo", "em": "estimativa de impacto", "rotulo": "Estimativa", "tam": "p" },
+     { "id": "bal2", "icone": "balanca", "onde": "dir_baixo", "em": "compensação", "rotulo": "Compensação", "tam": "p" },
+     { "id": "nula", "icone": "carimbo", "texto_icone": "NULA", "onde": "baixo", "em": "nulas", "tam": "p" }
+    ], "setas": [], "marcas": [ { "alvo": "nula", "tipo": "x", "em": "nulas", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que o governo *cobra*.", "quadro": "novo", "fala": "A exigência vale para o ano em que a regra começa e para os dois seguintes. A emenda prevê exceções, mas o governo entende que elas não se aplicam ao Simples.",
+    "elementos": [
+     { "id": "a1", "icone": "folhinha", "texto_icone": "ANO|1", "onde": "esq", "em": "dois seguintes", "tam": "m" },
+     { "id": "a2", "icone": "folhinha", "texto_icone": "ANO|2", "onde": "centro", "em": "dois seguintes", "tam": "m" },
+     { "id": "a3", "icone": "folhinha", "texto_icone": "ANO|3", "onde": "dir", "em": "dois seguintes", "tam": "m" },
+     { "id": "porta2", "icone": "porta", "onde": "baixo", "em": "exceções", "rotulo": "Simples", "tam": "p" }
+    ], "setas": [ { "de": "a1", "para": "a2", "em": "dois seguintes" }, { "de": "a2", "para": "a3", "em": "dois seguintes" } ], "marcas": [ { "alvo": "porta2", "tipo": "x", "em": "exceções", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo", "fala": "De um lado, empresários e deputados dizem que atualizar o teto é justiça, porque o valor ficou congelado enquanto os preços subiram. O relator chama de atualização, não de correção.",
+    "elementos": [
+     { "id": "emp", "boneco": "comemorando", "onde": "esq", "em": "empresários", "balao": { "texto": "É justiça", "em": "justiça", "tipo": "fala" } },
+     { "id": "goet4", "rosto": "Jorge Goetten", "rotulo": "Goetten", "onde": "centro", "em": "relator", "tam": "m" },
+     { "id": "atu", "texto": "*atualização*", "onde": "dir", "em": "atualização" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "mesmo", "fala": "Do outro lado, a equipe econômica diz que a regra fiscal nova não permite criar perda de receita sem dizer de onde vem o dinheiro.",
+    "elementos": [
+     { "id": "terno4", "personagem": { "oculos": true, "mulher": true }, "rotulo": "Equipe econômica", "onde": "dir_baixo", "em": "equipe econômica", "tam": "p" },
+     { "id": "perda", "icone": "queda", "onde": "dir_alto", "em": "perda de receita", "rotulo": "Perda de receita", "tam": "p" },
+     { "id": "cofr2", "icone": "cofrinho", "onde": "baixo", "em": "de onde vem", "rotulo": "*?* De onde", "tam": "p" }
+    ], "setas": [ { "de": "terno4", "para": "perda", "em": "perda de receita", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo", "fala": "O relator já tentou uma compensação. Em junho, propôs isenção da contribuição previdenciária patronal por dois anos para quem contratar mais por causa do fim da escala 6x1.",
+    "elementos": [
+     { "id": "isen", "icone": "imposto", "onde": "centro", "em": "isenção", "tam": "m" },
+     { "id": "loja2", "icone": "loja", "onde": "esq", "em": "contratar", "rotulo": "Loja", "tam": "p" },
+     { "id": "nov", "boneco": "comemorando", "onde": "esq_baixo", "em": "contratar", "rotulo": "Novos", "tam": "p" },
+     { "id": "et61", "icone": "etiqueta", "texto_icone": "6x1", "onde": "dir", "em": "6x1", "tam": "p" }
+    ], "setas": [ { "de": "et61", "para": "loja2", "em": "6x1" } ], "marcas": [ { "alvo": "isen", "tipo": "x", "em": "isenção", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo", "fala": "O governo e a Câmara ainda não fecharam como repor esse dinheiro. É esse nó que a Câmara quer desatar até sexta.",
+    "elementos": [
+     { "id": "no", "icone": "cadeado", "onde": "centro", "em": "nó", "rotulo": "O nó", "tam": "m" },
+     { "id": "cam3", "foto": "Câmara dos Deputados Brasília cúpula", "legenda": "Câmara", "reserva": "congresso", "onde": "esq", "em": "Câmara" },
+     { "id": "fdez18b", "icone": "folhinha", "texto_icone": "DEZ|18", "onde": "dir", "em": "sexta", "tam": "p" }
+    ], "setas": [ { "de": "cam3", "para": "fdez18b", "em": "sexta", "rotulo": "prazo", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "E se não *passar*?", "quadro": "novo", "fala": "Vale lembrar o caminho de uma lei. A Câmara vota, o Senado também precisa votar, e só depois o presidente sanciona ou veta.",
+    "elementos": [
+     { "id": "cam4", "icone": "congresso", "onde": "esq_alto", "em": "Câmara", "rotulo": "Câmara", "tam": "m" },
+     { "id": "sen", "icone": "congresso", "onde": "alto", "em": "Senado", "rotulo": "Senado", "tam": "m" },
+     { "id": "gov2", "icone": "governo", "onde": "dir_alto", "em": "sanciona", "rotulo": "Sanciona", "tam": "m" },
+     { "id": "vet2", "icone": "carimbo", "texto_icone": "VETADO", "onde": "dir", "em": "veta", "tam": "p" },
+     { "id": "cong", "foto": "Congresso Nacional Brasília", "legenda": "Congresso", "reserva": "congresso", "onde": "baixo", "em": "caminho" }
+    ], "setas": [ { "de": "cam4", "para": "sen", "em": "Senado" }, { "de": "sen", "para": "gov2", "em": "sanciona" }, { "de": "gov2", "para": "vet2", "em": "veta" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "E se não *passar*?", "quadro": "mesmo", "fala": "Então votar na Câmara não muda a vida de ninguém. Hoje, nada muda: o texto ainda nem tem parecer e pode mudar até lá.",
+    "elementos": [
+     { "id": "aind", "icone": "etiqueta", "texto_icone": "AINDA NÃO", "onde": "esq", "em": "nada muda", "tam": "m" },
+     { "id": "par2", "boneco": "parado", "onde": "dir_baixo", "em": "ninguém" }
+    ], "setas": [], "marcas": [ { "alvo": "cam4", "tipo": "circulo", "em": "nada muda", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "E se não *passar*?", "quadro": "novo", "fala": "Em outubro, Motta prometeu votar o reajuste e disse: Não haverá prejuízo algum. O desafio é provar isso com números que o governo aceite.",
+    "elementos": [
+     { "id": "motta3", "rosto": "Hugo Motta", "rotulo": "Motta", "onde": "esq", "em": "Motta", "tam": "m" },
+     { "id": "cit", "citacao": { "texto": "Não haverá prejuízo algum", "autor": "Hugo Motta, presidente da Câmara" }, "onde": "centro", "em": "prejuízo" },
+     { "id": "grv", "icone": "grafico", "onde": "dir_alto", "em": "números", "rotulo": "Números", "tam": "p" },
+     { "id": "terno5", "personagem": { "oculos": false, "mulher": false }, "rotulo": "Governo", "onde": "dir_baixo", "em": "governo aceite", "tam": "p" }
+    ], "setas": [ { "de": "grv", "para": "terno5", "em": "governo aceite" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "E se não *passar*?", "quadro": "geral", "fala": "Resumindo o meio: a Câmara quer votar, o governo quer atualizar, mas exige compensação. E sem ela, promete o veto.",
+    "elementos": [],
+    "setas": [ { "de": "cam3", "para": "bal", "em": "exige" }, { "de": "bal", "para": "vet2", "em": "veto", "cor": "vermelho" } ], "marcas": [ { "alvo": "vet2", "tipo": "circulo", "em": "veto", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo", "fala": "E o que isso significa para você? Primeiro: hoje, nada muda. Nem o seu imposto nem o seu teto mudam por causa de uma votação.",
+    "elementos": [
+     { "id": "voce", "boneco": "segurando", "item": "sacola", "onde": "centro", "em": "você", "rotulo": "Você", "tam": "m" },
+     { "id": "fdez17b", "icone": "folhinha", "texto_icone": "DEZ|17", "onde": "alto", "em": "hoje", "tam": "p" },
+     { "id": "nada1", "icone": "carimbo", "texto_icone": "NADA MUDA", "onde": "dir", "em": "nada muda", "tam": "p" },
+     { "id": "loja3", "icone": "loja", "onde": "esq", "em": "seu teto", "rotulo": "Sua loja", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "mesmo", "fala": "Segundo: se a sua empresa fatura acima de R$ 4,8 milhões, a proposta pode abrir espaço para ela entrar no Simples, depois da transição.",
+    "elementos": [
+     { "id": "maior", "boneco": "parado", "onde": "esq_baixo", "em": "acima", "rotulo": "+ R$ 4,8 mi" },
+     { "id": "porta3", "icone": "porta", "onde": "dir_baixo", "em": "entrar", "rotulo": "Simples", "tam": "p" }
+    ], "setas": [ { "de": "maior", "para": "porta3", "em": "entrar", "rotulo": "3 anos", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo", "fala": "Terceiro: se você fatura perto do teto, não é preciso decidir nada hoje. Mas acompanhar a votação ajuda a planejar o próximo ano.",
+    "elementos": [
+     { "id": "pen", "boneco": "pensando", "item": "celular", "onde": "centro", "em": "perto do teto", "balao": { "texto": "Acompanhar", "em": "acompanhar", "tipo": "pensa" } },
+     { "id": "cal2", "icone": "calendario", "onde": "dir", "em": "planejar", "tam": "m" },
+     { "id": "f2027", "icone": "folhinha", "texto_icone": "ANO|2027", "onde": "dir_baixo", "em": "próximo ano", "tam": "p" }
+    ], "setas": [ { "de": "pen", "para": "cal2", "em": "planejar" }, { "de": "cal2", "para": "f2027", "em": "próximo ano" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "mesmo", "fala": "E se você só consome no comércio do bairro? Também não muda nada agora. Regra nova só vale depois de sancionada, e o governo avisa que pode vetar.",
+    "elementos": [
+     { "id": "cons", "boneco": "andando", "item": "sacola", "onde": "esq", "em": "comércio do bairro" },
+     { "id": "rua2", "foto": "Rua Uruguaiana Rio de Janeiro", "legenda": "Comércio", "reserva": "loja", "onde": "baixo", "em": "comércio do bairro", "tam": "p" },
+     { "id": "nada2", "icone": "carimbo", "texto_icone": "NADA MUDA", "onde": "esq_alto", "em": "nada", "tam": "p" },
+     { "id": "veto2", "icone": "carimbo", "texto_icone": "VETO", "onde": "dir_alto", "em": "vetar", "tam": "p" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo", "fala": "O que pode acontecer? Cenário um: a Câmara vota um texto com compensação, e o governo sanciona. A regra nova valeria depois de sancionada.",
+    "elementos": [
+     { "id": "e1", "icone": "etiqueta", "texto_icone": "1", "onde": "esq_alto", "em": "Cenário um", "tam": "p" },
+     { "id": "bal3", "icone": "balanca", "onde": "centro", "em": "compensação", "tam": "m" },
+     { "id": "sanc", "icone": "carimbo", "texto_icone": "SANCIONADO", "onde": "dir", "em": "sanciona", "tam": "p" },
+     { "id": "cofr3", "icone": "cofrinho", "onde": "dir_baixo", "em": "regra nova", "tam": "p" }
+    ], "setas": [ { "de": "bal3", "para": "cofr3", "em": "regra nova", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "mesmo", "fala": "Cenário dois: a Câmara vota sem compensação, e o governo veta, como avisou. O projeto volta ao Congresso, que pode derrubar o veto.",
+    "elementos": [
+     { "id": "e2", "icone": "etiqueta", "texto_icone": "2", "onde": "esq_baixo", "em": "Cenário dois", "tam": "p" },
+     { "id": "vet3", "icone": "carimbo", "texto_icone": "VETADO", "onde": "baixo", "em": "veta", "tam": "p" },
+     { "id": "cong2", "icone": "congresso", "onde": "esq", "em": "Congresso", "rotulo": "Congresso", "tam": "p" }
+    ], "setas": [ { "de": "vet3", "para": "cong2", "em": "volta", "rotulo": "derrubar", "curva": -1 } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo", "fala": "Cenário três: o parecer atrasa e a votação fica para depois de sexta. O relator ainda não apresentou o texto, então nada está fechado.",
+    "elementos": [
+     { "id": "e3", "icone": "etiqueta", "texto_icone": "3", "onde": "esq_alto", "em": "Cenário três", "tam": "p" },
+     { "id": "amp2", "icone": "ampulheta", "onde": "centro", "em": "atrasa", "tam": "m" },
+     { "id": "goet5", "rosto": "Jorge Goetten", "rotulo": "Goetten *?*", "onde": "dir", "em": "relator", "tam": "m" },
+     { "id": "fdez18c", "icone": "folhinha", "texto_icone": "DEZ|18", "onde": "esq_baixo", "em": "sexta", "tam": "p" }
+    ], "setas": [], "marcas": [ { "alvo": "fdez18c", "tipo": "x", "em": "sexta", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "novo", "fala": "O Simples nasceu em 2006 para simplificar a vida das pequenas empresas. O teto está em R$ 4,8 milhões desde 2018.",
+    "elementos": [
+     { "id": "f2006b", "icone": "folhinha", "texto_icone": "ANO|2006", "onde": "esq", "em": "2006", "tam": "m" },
+     { "id": "c48d", "icone": "caixa", "texto_icone": "R$ 4,8 mi", "onde": "centro", "em": "R$ 4,8 milhões", "tam": "m" },
+     { "id": "carsup2", "icone": "carimbo", "texto_icone": "SUPERSIMPLES", "onde": "esq_baixo", "em": "simplificar", "tam": "p" }
+    ], "setas": [ { "de": "f2006b", "para": "c48d", "em": "2018", "rotulo": "2018" } ], "marcas": [ { "alvo": "c48d", "tipo": "circulo", "em": "R$ 4,8 milhões", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "mesmo", "fala": "Agora a Câmara quer subir o teto para R$ 7 milhões, em três anos. O governo apoia, mas o impacto de R$ 50 bilhões exige compensação.",
+    "elementos": [
+     { "id": "c7e", "icone": "caixa", "texto_icone": "R$ 7 mi", "onde": "dir", "em": "R$ 7 milhões", "tam": "m" },
+     { "id": "n50c", "numero": "R$ 50 bi", "onde": "alto", "em": "R$ 50 bilhões" },
+     { "id": "bal4", "icone": "balanca", "onde": "dir_alto", "em": "compensação", "tam": "p" }
+    ], "setas": [ { "de": "c48d", "para": "c7e", "em": "três anos", "rotulo": "3 anos" }, { "de": "n50c", "para": "bal4", "em": "R$ 50 bilhões", "cor": "vermelho" }, { "de": "bal4", "para": "c7e", "em": "compensação" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "geral", "fala": "Sem compensação, o governo diz que vai vetar. Hoje, nada muda para você. O teto de R$ 4,8 milhões só sobe se a Câmara votar e o governo não vetar.",
+    "elementos": [],
+    "setas": [ { "de": "voce", "para": "vet3", "em": "vetar", "cor": "vermelho" } ], "marcas": [ { "alvo": "c7e", "tipo": "circulo", "em": "só sobe", "cor": "vermelho" } ] }
+ ]
+}
