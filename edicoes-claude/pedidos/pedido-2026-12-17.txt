@@ -1,0 +1,1283 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 25
+data: 17/12/2026
+dia_coberto: quarta-feira, 16 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX | indisponível | | HTTP 304 |
+| Dólar comercial | R$ 5,7613 | +0,00% | Yahoo Finanças (teste), 00h57 |
+| Ibovespa | 163.610 pontos | +0,70% | Yahoo Finanças (teste), 18h18 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Senado aprova reajuste para servidores da Câmara; texto vai à sanção
+Deram: JOTA, G1, CNN Brasil, Folha, Valor, InfoMoney, Agência Senado, Agência Câmara (8 veículos)
+Resumo: Os servidores da Câmara dos Deputados poderão ter reajuste nas tabelas de remuneração, dividido em quatro parcelas de 5%. O Senado aprovou projeto de que atualiza a estrutura salarial dos funcionários da Casa e cria nova tabela de remuneração para os ocupantes de cargos de natureza especial. O PL 6.339/2026 altera a Lei 15.349, de 2026, que trata da modernização da Carreira Legislativa da Câmara dos Deputados. O reajuste será aplicado de forma escalonada, em quatro parcelas de 5%, conforme o cronograma previsto no texto aprovado. O projeto também reorganiza a remuneração dos cargos de natureza...
+Links: Agência Senado: https://www12.senado.leg.br/noticias/materias/2026/12/17/senado-aprova-reajuste-para-servidores-da-camara-texto-vai-a-sancao | Agência Câmara: https://www.camara.leg.br/noticias/1330842-camara-aprova-mp-do-desenrola-brasil-3-0-texto-segue-para-sancao-presidencial | JOTA: https://www.jota.info/legislativo/camara-aprova-mp-do-desenrola-3-0-texto-segue-ao-senado | G1: https://g1.globo.com/politica/noticia/2026/12/16/senado-aprova-mp-do-desenrola-30-medida-tambem-prorroga-gas-do-povo-por-cinco-anos.ghtml
+
+--- Texto da reportagem (Agência Senado) ---
+Compartilhe este conteúdo no Whatsapp Compartilhe este conteúdo no Facebook Compartilhe este conteúdo no X Compartilhe este conteúdo no Telegram Compartilhe este conteúdo no Linkedin
+
+Os servidores da Câmara dos Deputados poderão ter reajuste nas tabelas de remuneração, dividido em quatro parcelas de 5%. O Senado aprovou projeto de que atualiza a estrutura salarial dos funcionários da Casa e cria nova tabela de remuneração para os ocupantes de cargos de natureza especial.
+
+O PL 6.339/2026 altera a Lei 15.349, de 2026 , que trata da modernização da Carreira Legislativa da Câmara dos Deputados. O reajuste será aplicado de forma escalonada, em quatro parcelas de 5%, conforme o cronograma previsto no texto aprovado.
+
+O projeto também reorganiza a remuneração dos cargos de natureza especial (CNE), ocupados por profissionais que exercem atividades de assessoramento e apoio à Câmara. A nova estrutura estabelece tabelas específicas para esses cargos e modifica a organização remuneratória da Casa.
+
+A proposta foi aprovada pela Câmara dos Deputados em turno único e encaminhada ao Senado. Com a aprovação dos senadores, o texto segue para sanção presidencial.
+
+O senador Izalci Lucas (PL-DF) foi o relator de Plenário. Em seu parecer, ele destacou que o projeto "contribui para a recuperação das perdas inflacionárias, a valorização e a retenção dos profissionais qualificados".
+
+Agência Senado (Reprodução autorizada mediante citação da Agência Senado)
+
+--- Texto da reportagem (Agência Câmara) ---
+Você está usando um navegador defasado . Por favor, atualize seu navegador para melhorar sua experiência e sua segurança.
+
+A Câmara dos Deputados rejeitou emendas do Senado e enviará à sanção a Medida Provisória 1393/26, que cria o programa Desenrola 3.0 para permitir à União comprar diretamente de bancos as dívidas de pessoas físicas e de microempreendedores individuais (MEIs) com deságio e depois negociar diretamente com os clientes por meio de bancos federais.
+
+O texto aprovado é o elaborado pelo senador Cid Gomes (PSB-CE), relator na comissão mista que analisou a medida. Ele estendeu a renegociação de dívidas aos MEIs, além das pessoas físicas já previstas na versão original enviada pelo governo federal.
+
+Câmara aprova MP do Desenrola Brasil 3.0 com inclusão de MEIs em renegociação de dívidas
+
+Use esse formulário para comunicar erros ou fazer sugestões sobre o novo portal da Câmara dos Deputados. Para qualquer outro assunto, utilize o Fale Conosco .
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Câmara aprova PL que proíbe recusa de abertura de conta a políticos
+Deram: JOTA, Valor, Folha, CNN Brasil, Agência Brasil (5 veículos)
+Resumo: A Câmara dos Deputados aprovou nesta quarta-feira (16) o Projeto de Lei (PL) 2730/2023 que estabelece punição a bancos e instituições financeiras que discriminem pessoas politicamente expostas. Na prática, a medida proíbe que essas instituições recusem a abertura de contas e liberação de crédito a políticos e integrantes do Judiciário, Ministério Público, dirigentes políticos, entre outros. O projeto prevê multa para quem negar a abertura de conta ou sua manutenção, ou mesmo a concessão de crédito ou outro serviço. A matéria segue agora para sanção presidencial. Os deputados rejeitaram as...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/camara-aprova-pl-que-proibe-recusa-de-abertura-de-conta-politicos | JOTA: https://www.jota.info/legislativo/camara-aprova-projeto-que-regulamenta-negociacao-coletiva-no-servico-publico | Valor: https://valor.globo.com/politica/noticia/2026/12/16/camara-aprova-projeto-que-regulamenta-negociacao-coletiva-no-servico-publico.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camara-aprova-projeto-que-garante-negociacao-coletiva-a-servidores-publicos.shtml
+
+--- Texto da reportagem (Agência Brasil) ---
+A Câmara dos Deputados aprovou nesta quarta-feira (16) o Projeto de Lei (PL) 2730/2023 que estabelece punição a bancos e instituições financeiras que discriminem pessoas politicamente expostas. Na prática, a medida proíbe que essas instituições recusem a abertura de contas e liberação de crédito a políticos e integrantes do Judiciário, Ministério Público, dirigentes políticos, entre outros. O projeto prevê multa para quem negar a abertura de conta ou sua manutenção, ou mesmo a concessão de crédito ou outro serviço. A matéria segue agora para sanção presidencial.
+
+Os deputados rejeitaram as mudanças feitas pelos senadores no texto. A proposta, que chegou ao Senado em junho de 2023, foi aprovada pela Casa nesta terça-feira (15). O relator do projeto na Câmara, deputado Elmar Nascimento (União-BA), apresentou um parecer retomando o trecho que inclui na lei a proibição de sanções por parte dos bancos contra investigados e réus.
+
+O texto retomado prevê que a discriminação contra pessoas politicamente expostas não será aplicada contra aquelas que estejam respondendo a investigação preliminar, a termo circunstanciado, a inquérito ou a qualquer outro procedimento investigatório de infração penal, civil ou administrativa ou contra réus de processo judicial em curso (sem trânsito em julgado).
+
+Pela proposta, são consideradas pessoas politicamente expostas políticos eleitos e detentores de altos cargos nos Três Poderes (Executivo, Legislativo e Judiciário) e nas três esferas de governo (federal, estadual e municipal).
+
+As normas do projeto alcançam ainda as pessoas jurídicas das quais elas participam, os parentes e os estreitos colaboradores. São considerados familiares os parentes, na linha direta, até o segundo grau, o cônjuge, o companheiro, a companheira e enteados.
+
+Também serão consideradas politicamente expostas e abrangidas aquelas pessoas que sejam, no exterior: chefes de Estado ou de governo; políticos de escalões superiores; ocupantes de cargos governamentais de níveis superiores; oficiais generais; membros de escalões superiores do Poder Judiciário; executivos de níveis superiores de empresas públicas e dirigentes de partidos políticos.
+
+De igual forma, o texto considera pessoas expostas politicamente os dirigentes de escalões superiores de entidades de direito internacional público ou privado, como órgãos das Nações Unidas.
+
+Para a identificação das pessoas expostas politicamente, deverá ser consultado o Cadastro Nacional de Pessoas Expostas Politicamente (CNPEP), disponível no Portal da Transparência, ou em outras bases de dados oficiais do Poder Público. No caso de pessoas do exterior ou estrangeiros, devem ser consultadas fontes abertas e bases de dados públicas e privadas.
+
+A proposta altera a lei sobre o processo administrativo sancionador das instituições financeiras (Lei 13.506/17) para exigir um documento com a motivação para casos de negativa, mediante fundamento técnico e objetivo, no prazo de cinco dias úteis.
+
+Se o representante legal da instituição financeira negar-se a apresentar ao solicitante esses documentos, responderá por eventuais danos morais e patrimoniais causados, sem prejuízo de responsabilização penal, sob pena de multa diária de R$ 10 mil.
+
+Também fica expressamente vedada a utilização exclusiva da condição de pessoa exposta politicamente como justificativa para a negativa.
+
+Além disso, a pessoa que tiver recebido negativa poderá recorrer da decisão no prazo de 30 dias úteis, contado da ciência da negativa. O recurso deverá ser apreciado por instância diversa daquela que proferiu a decisão, no âmbito da própria instituição financeira, em até 15 dias úteis.
+
+Não serão consideradas discriminatórias as medidas de avaliação de risco, diligência reforçada, monitoramento e comunicação ao Conselho de Controle de Atividades Financeiras (Coaf) adotadas em cumprimento à legislação de prevenção à lavagem de dinheiro, ao financiamento do terrorismo e à proliferação de armas de destruição em massa.
+
+Quanto ao crédito, o documento deve conter motivação técnica e objetiva para a recusa, não podendo alegar a medida somente pela condição de pessoa politicamente exposta do pleiteante ou ainda pelo fato de a pessoa figurar como ré em processo judicial em curso ou ter decisão de condenação sem trânsito em julgado. As mesmas regras valem para administradoras de cartão de crédito e de outros meios de pagamento. A norma entrará em vigor após 180 dias de sua publicação oficial.
+
+--- Texto da reportagem (Valor) ---
+A Câmara dos Deputados aprovou nesta quarta-feira (16) o projeto de lei do Executivo que regulamenta a negociação coletiva no serviço público e torna obrigatória a realização de pelo menos uma rodada anual de negociação entre governos e representantes dos servidores. A matéria segue para análise do Senado Federal.
+
+O texto cria um marco nacional para as negociações trabalhistas no setor público e estabelece, pela primeira vez, a obrigação de que a gestão federal, Estados e municípios mantenham canais formais de diálogo com as categorias do funcionalismo.
+
+A proposta atende a uma reivindicação histórica dos servidores e integra os compromissos assumidos pelo presidente Luiz Inácio Lula da Silva com o funcionalismo público em seu terceiro mandato.
+
+O projeto regulamenta a Convenção nº 151 da Organização Internacional do Trabalho (OIT), ratificada pelo Brasil em 2010, mas até hoje sem implementação efetiva. Atualmente, apesar da existência de mesas de negociação em diferentes esferas da administração pública, não há uma legislação que estabeleça regras gerais para essas relações.
+
+O texto prevê negociações permanentes entre governo e servidores, com pelo menos uma rodada anual, além de etapas mínimas para o processo, como apresentação de pautas, definição de calendário, realização de reuniões e formalização dos acordos.
+
+A votação da matéria estava prevista para ocorrer antes das eleições, mas foi adiada após divergências sobre a participação das associações de servidores nas mesas de negociação. O principal ponto de discordância envolvia o espaço dessas entidades na representação do funcionalismo. A versão original enviada pelo Executivo restringia a atuação das associações aos casos em que não houvesse sindicatos legalmente constituídos.
+
+O impasse foi contornado com uma mudança no parecer do relator, deputado André Figueiredo (PDT-CE) , que passou a permitir a participação de associações classistas nas negociações ao lado dos sindicatos. Para isso, essas entidades deverão comprovar que foram constituídas há pelo menos dez anos e que possuem associados correspondentes a, no mínimo, 25% dos integrantes da carreira, cargo ou órgão que pretendem representar.
+
+A proposta também prevê que, na ausência de sindicatos legalmente constituídos, as associações poderão representar os servidores nas negociações, mesmo sem cumprir os requisitos de antiguidade e representatividade.
+
+O projeto estabelece ainda que as negociações deverão ocorrer de forma permanente e estruturada. Enquanto não houver regulamentação do calendário, a primeira rodada anual deverá começar entre janeiro e março. Os acordos poderão tratar de política remuneratória, progressões funcionais, gratificações, saúde e segurança no trabalho, entre outros temas. O projeto não contemplou, no entanto, outra demanda histórica dos servidores: a regulamentação do direito de greve no serviço público.
+
+Novo valor depende da aprovação de lei orçamentária e assinatura presidencial
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Comissão aprova projeto que cria regras para patrocínio de eventos com recursos públicos
+Deram: G1, Folha, Agência Câmara, CNN Brasil, Poder360 (5 veículos)
+Resumo: Projeto ainda será analisado pelo Plenário
+Links: Agência Câmara: https://www.camara.leg.br/noticias/1330390-comissao-aprova-projeto-que-cria-regras-para-patrocinio-de-eventos-com-recursos-publicos | G1: https://g1.globo.com/politica/noticia/2026/12/16/senado-aprova-projeto-que-endurece-regras-para-empresas-de-criptomoedas-no-brasil.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/anp-aprova-regras-para-certificacao-de-saf-no-brasil.shtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/senado-aprova-projeto-sobre-catadores-com-r-154-bi-em-jabutis-fiscais/
+
+--- Texto da reportagem (Agência Câmara) ---
+Você está usando um navegador defasado . Por favor, atualize seu navegador para melhorar sua experiência e sua segurança.
+
+A Comissão de Constituição e Justiça e de Cidadania (CCJ) da Câmara dos Deputados aprovou projeto de lei que estabelece regras para o patrocínio de exposições, shows, filmes e eventos semelhantes com recursos públicos. O texto inclui as exigências na Lei de Responsabilidade Fiscal .
+
+Por recomendação do relator na CCJ, deputado José Medeiros (PL-MT), foi aprovada a versão da Comissão de Finanças e Tributação para o Projeto de Lei Complementar (PLP) 280/13 , do deputado Aureo Ribeiro (Solidariedade-RJ).
+
+No parecer, José Medeiros recomendou a retirada de um dispositivo que obrigava futura regulamentação nos diferentes entes federativos por meio de legislação ordinária. Para ele, havia “clara ofensa ao princípio da separação dos Poderes”.
+
+A CCJ também analisou quatro iniciativas apensadas. Para Aureo Ribeiro, autor da proposta, “é da maior relevância para a população assegurar transparência e impessoalidade nos contratos de patrocínio de eventos com recursos públicos”.
+
+Pelo substitutivo aprovado, a celebração dos contratos de patrocínio deverá ser acompanhada de justificativa que leve em conta a impessoalidade, o montante dos recursos aplicados e a importância econômica e sociocultural do evento.
+
+Os eventos patrocinados com recursos públicos deverão estar preferencialmente associados às atividades dos órgãos ou entidades contratantes. A exigência vale para União, estados, Distrito Federal e municípios, inclusive suas empresas.
+
+Os patrocinadores também deverão divulgar os detalhes da contratação em locais de fácil acesso ao público, como jornais de ampla circulação e placas alusivas à realização dos eventos, quando for o caso.
+
+O texto aprovado determina ainda que despesas ou obrigações assumidas com o patrocínio de eventos que não observem as novas regras serão consideradas irregulares e lesivas aos cofres públicos.
+
+O projeto ainda será analisado pelo Plenário. Para virar lei, terá de ser aprovado pela Câmara e pelo Senado.
+
+Use esse formulário para comunicar erros ou fazer sugestões sobre o novo portal da Câmara dos Deputados. Para qualquer outro assunto, utilize o Fale Conosco .
+
+--- Texto da reportagem (G1) ---
+O Senado aprovou nesta terça-feira (15) um projeto com regras mais rígidas para corretoras e plataformas que negociam criptomoedas, como o bitcoin, no Brasil. O texto seguirá para sanção do presidente Luiz Inácio Lula da Silva (PT) antes de virar lei.
+
+A proposta inclui novas regras na lei que regulamenta a atividade das empresas de criptomoedas com o objetivo de combater a lavagem de dinheiro.
+
+🔎 Criptomoedas são ativos digitais, e não moedas oficiais como o real ou o dólar. Elas não são emitidas por governos e utilizam tecnologias como o blockchain para registrar e validar transações.
+
+O projeto estabelece a separação do patrimônio dos clientes e do das empresas, para protegê-los, por exemplo, de bloqueios judiciais e de casos de falência.
+
+"Uma das principais inovações trazidas pelo projeto é a determinação de regras que garantem a segregação entre o patrimônio das prestadoras de serviços de ativos virtuais e o patrimônio de seus clientes. Dessa forma, protege-se o investidor de perdas patrimoniais resultantes da cobertura de prejuízos e débitos de responsabilidade das chamadas exchanges [corretoras]", explicou o relator, senador Irajá (PSD-TO).
+
+Segundo a Associação Brasileira de Criptoeconomia (ABcripto), a aprovação do projeto representa um avanço porque estabelece em lei uma proteção que já estava prevista em normas do Banco Central.
+
+Pelo texto aprovado, os recursos e as criptomoedas dos clientes não poderão ser usados para pagar dívidas das corretoras, oferecidos como garantia nem incluídos entre os bens utilizados para quitar dívidas em caso de falência. Os ativos deverão ser devolvidos aos clientes se a empresa quebrar.
+
+A proposta também determina que as movimentações em reais ou moedas estrangeiras sejam feitas por meio de contas individualizadas em instituições autorizadas pelo Banco Central.
+
+A diretora-presidente da ABcripto, Julia Rosin, afirmou que a aprovação é resultado de uma articulação entre representantes do setor e parlamentares.
+
+"O PL é um dos principais pleitos do mercado nos últimos anos, e a aprovação é resultado de um trabalho árduo realizado em conjunto com as entidades representativas do setor e as lideranças de diversos partidos. Isso mostra que mercado e Congresso avançam juntos quando o objetivo é dar mais segurança a quem investe em ativos virtuais", afirmou.
+
+De acordo com o texto, as empresas que descumprirem a lei estarão sujeitas às punições administrativas aplicadas pelo Banco Central (BC) e pela Comissão de Valores Mobiliários (CVM).
+
+A proposta foi apresentada em 2023, na esteira da Comissão Parlamentar de Inquérito (CPI) das Pirâmides Financeiras, da Câmara dos Deputados.
+
+Parte das medidas previstas no projeto já havia sido estabelecida pelo Banco Central em 2025, incluindo a separação entre o patrimônio dos clientes e o das empresas.
+
+As normas entraram em vigor em 2 de fevereiro deste ano. As empresas tiveram um prazo de nove meses, a partir dessa data, para se adequar às novas exigências ( veja aqui ) .
+
+qualquer empresa que, em nome de terceiros, faça compra, venda, troca ou transferência de ativos virtuais terá de manter cadastro no Conselho de Controle de Atividades Financeiras (Coaf). Essas prestadoras de serviço precisarão comunicar transações, em moeda nacional ou estrangeira, acima de R$ 10 mil em até 24 horas e também operações suspeitas; as empresas precisam ser constituídas no Brasil e manter atualizado o cadastro de clientes.
+
+Em 2023, a CPI das Pirâmides Financeiras aprovou o parecer do deputado Ricardo Silva (PSD-SP), com mais de 500 páginas, que sugeriu o indiciamento de 45 pessoas .
+
+A CPI também sugeriu o indiciamento de Glaidson Acácio dos Santos, conhecido como o "Faraó dos Bitcoins", por crimes como estelionato, lavagem de bens e capitais, gestão fraudulenta, operação de instituição financeira sem autorização e crime de pertinência à organização criminosa.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+SP acumula em 72 horas chuva prevista para 20 dias e tem 3 alertas da Defesa Civil no mesmo dia; rio Tietê transbordou
+
+Técnico do Mamelodi explica diferença entre PSG e Palmeiras após vice-campeonato; veja vídeo
+
+Tabata cede à bancada religiosa para tentar avançar com PL da Misoginia; governo rejeita
+
+Câmara aprova novas regras para venda e fabricação de suplementos; saiba quais
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Bancadas do MDB e PT oficializam apoio à reeleição de Alcolumbre para presidência do Senado
+Deram: Valor, CNN Brasil, Estadão, Poder360 (4 veículos)
+Resumo: As bancadas do MDB e do PT no Senado Federal oficializaram, nesta quarta-feira (16), o apoio à reeleição do senador Davi Alcolumbre (União-AP) à presidência da Casa para o biênio 2027-2028. Em nota, a bancada petista afirma reconhecer a capacidade de diálogo de Alcolumbre com "as diferentes forças políticas" da Casa. "A bancada do Partido dos Trabalhadores na próxima legislatura declara apoio à reeleição do senador Davi Alcolumbre à Presidência do Senado Federal para o biênio 2027–2028. A bancada reconhece a capacidade de diálogo de Davi Alcolumbre com as diferentes forças políticas da Casa",...
+Links: Valor: https://valor.globo.com/politica/noticia/2026/12/16/bancada-do-mdb-no-senado-oficializa-apoio-a-reeleicao-de-alcolumbre-para-presidencia-da-casa.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/pt-declara-apoio-a-reeleicao-de-alcolumbre-na-presidencia-do-senado/ | Estadão: https://www.estadao.com.br/politica/pt-mdb-declaram-apoio-reeleicao-davi-alcolumbre-presidencia-senado-nprp/ | Poder360: https://www.poder360.com.br/poder-congresso/mdb-declara-apoio-a-reeleicao-de-alcolumbre/
+
+--- Texto da reportagem (Valor) ---
+As bancadas do MDB e do PT no Senado Federal oficializaram, nesta quarta-feira (16), o apoio à reeleição do senador Davi Alcolumbre (União-AP) à presidência da Casa para o biênio 2027-2028.
+
+Em nota, a bancada petista afirma reconhecer a capacidade de diálogo de Alcolumbre com "as diferentes forças políticas" da Casa. "A bancada do Partido dos Trabalhadores na próxima legislatura declara apoio à reeleição do senador Davi Alcolumbre à Presidência do Senado Federal para o biênio 2027–2028. A bancada reconhece a capacidade de diálogo de Davi Alcolumbre com as diferentes forças políticas da Casa", diz o comunicado.
+
+A recondução Alcolumbre à presidência do Senado é vista como uma prioridade pelo presidente Luiz Inácio Lula da Silva. Depois de conquistar sua própria reeleição, manter o aliado mais dois anos no comando do Congresso será fundamental para enfrentar o bolsonarismo, que saiu fortalecido das urnas, e garantir a governabilidade.
+
+A bancada do PT afirmou também que seguirá, na próxima legislatura, trabalhando por um Senado comprometido com a defesa da democracia, a ampliação dos direitos de quem trabalha e a redução das desigualdades no Brasil.
+
+O líder do MDB no Senado, Eduardo Braga (AM) , disse que a decisão leva em conta a experiência de Alcolumbre na condução dos trabalhos legislativos, a capacidade dele de articulação entre as diferentes forças políticas e o respeito que Alcolumbre construiu junto ao conjunto dos senadores ao longo do mandato.
+
+"Em uma Casa de composição tão plural como o Senado, a Presidência exige, acima de tudo, previsibilidade, cumprimento do Regimento e disposição permanente para o diálogo", afirma a nota, informando também que a bancada entende que o próximo biênio impõe ao Senado uma agenda de responsabilidade.
+
+"Cabe a nós contribuir com equilíbrio para a estabilidade institucional, o ajuste das contas públicas, a segurança jurídica e a retomada do crescimento com geração de emprego e redução das desigualdades regionais. Para isso, é indispensável que a Presidência assegure a todas as bancadas — de situação e de oposição — igualdade de condições na tramitação das matérias e transparência na definição das pautas", diz a nota.
+
+No fim de outubro, a federação União Brasil-PP também declarou apoio à reeleição do senador do União Brasil na eleição marcada para 1º de fevereiro de 2027. Após o fim dos trabalhos do Legislativo nesta semana, Alcolumbre deve acelerar as conversas por apoios ao pleito. Devem disputar o cargo também o senador Rogério Marinho (PL-RN) e a senadora Tereza Cristina (PP-MS) .
+
+Novo valor depende da aprovação de lei orçamentária e assinatura presidencial
+
+--- Texto da reportagem (CNN Brasil) ---
+O PT manifestou, na terça-feira (15), apoio à reeleição de Davi Alcolumbre (União-AP) à presidência do Senado Federal para o biênio 2027-2028.
+
+A sigla reconhece a “capacidade de diálogo” de Alcolumbre com as “diferentes forças políticas da Casa”.
+
+A decisão do partido tem como objetivo garantir um Senado “comprometido com a defesa da democracia, a ampliação dos direitos de quem trabalha, a redução das desigualdades no Brasil”.
+
+O MDB também se manifestou, nesta quarta-feira (16), favoravelmente à reeleição do senador .
+
+A eleição para a presidência do Senado no biênio 2027-2028 está marcada para 1º de fevereiro, na abertura da nova legislatura. Para ser eleito, um candidato precisa receber pelo menos 41 dos 81 votos do plenário.
+
+O núcleo duro da base de Alcolumbre é formado por senadores de esquerda e do Centrão que apoiaram Lula na eleição presidencial deste ano. Esse bloco terá 26 parlamentares no ano que vem, segundo levantamento da CNN .
+
+Os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS) são possíveis nomes para disputar os votos da oposição, mas devem apresentar uma candidatura única contra Alcolumbre.
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: Imposto de 12% sobre exportação de petróleo é estendido por 60 dias
+Deram: G1, Agência Brasil, CNN Brasil (3 veículos)
+Resumo: O Comitê-Executivo de Gestão da Câmara de Comércio Exterior (Gecex-Camex) decidiu nesta quarta-feira (16) manter em 12% a alíquota do Imposto de Exportação sobre petróleo bruto e minerais betuminosos (rochas e substâncias ricas em hidrocarbonetos). Anunciada pelo Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC), a medida terá validade de até 60 dias. Originalmente, o Imposto de Exportação sobre o petróleo acabaria em 31 de dezembro. Notícias relacionadas: Governo prorroga subsídio de R$ 2,12 ao diesel por mais 30 dias. Governo conclui Portal Único para simplificar comércio...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/imposto-de-12-sobre-exportacao-de-petroleo-e-estendido-por-60-dias | G1: https://g1.globo.com/economia/noticia/2026/12/16/camex-prorroga-por-mais-dois-meses-imposto-de-12percent-de-exportacao-para-petroleo.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/infra/governo-prorroga-por-dois-meses-imposto-sobre-exportacao-de-petroleo/
+
+--- Texto da reportagem (Agência Brasil) ---
+O Comitê-Executivo de Gestão da Câmara de Comércio Exterior (Gecex-Camex) decidiu nesta quarta-feira (16) manter em 12% a alíquota do Imposto de Exportação sobre petróleo bruto e minerais betuminosos (rochas e substâncias ricas em hidrocarbonetos).
+
+Anunciada pelo Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC), a medida terá validade de até 60 dias. Originalmente, o Imposto de Exportação sobre o petróleo acabaria em 31 de dezembro.
+
+A decisão foi motivada pela deterioração da situação geopolítica no Oriente Médio , especialmente após a retomada das tensões entre Estados Unidos e Irã e os novos episódios de instabilidade no Estreito de Ormuz. Nesta quarta, o barril do petróleo do tipo Brent fechou a US$ 86,18, com alta de 3,62%.
+
+O imposto sobre a exportação de petróleo foi criado por meio de uma medida provisória editada em março para compensar a redução de tributos federais sobre o diesel, adotada pelo governo para amenizar os impactos da alta internacional dos combustíveis provocada pelo conflito no Oriente Médio.
+
+A medida provisória perdeu a validade no início de julho. Como se trata de um tributo regulatório, o Gecex pôde manter a alíquota por decisão administrativa, sem necessidade de aprovação do Congresso Nacional.
+
+Ao longo do ano, a equipe econômica cogitou reduzir gradualmente a cobrança até zerar o imposto, caso o preço internacional do petróleo permanecesse em patamar mais baixo, mas o prolongamento do conflito fez o tributo ser prorrogado sucessivas vezes no segundo semestre.
+
+A estratégia foi revista após a retomada dos confrontos entre Estados Unidos e Irã, que voltou a pressionar as cotações internacionais da commodity.
+
+Nas últimas semanas, o barril do petróleo Brent voltou a se aproximar da marca de US$ 100, caindo para abaixo de US$ 90 nos últimos dias. A volatilidade reflete as preocupações do mercado com possíveis interrupções no fornecimento global, diante das tensões no Estreito de Ormuz, rota por onde passa cerca de 20% do petróleo comercializado no mundo.
+
+A nova conjuntura levou o governo a adotar uma postura mais cautelosa em relação às medidas de intervenção no mercado de combustíveis.
+
+--- Texto da reportagem (G1) ---
+A Câmara de Comércio Exterior ( Camex ) prorrogou, por mais dois meses, a cobrança do imposto de 12% sobre a exportação de óleos brutos de petróleo ou de minerais betuminosos.
+
+🔎 O Comitê-Executivo de Gestão (Gecex) é o órgão da Câmara de Comércio Exterior (Camex) responsável por decisões sobre medidas de comércio exterior, incluindo alterações tarifárias. A Camex é vinculada ao Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC).
+
+A cobrança foi criada neste ano como parte de um pacote de medidas do governo federal para conter os efeitos da alta do petróleo sobre os consumidores.
+
+Em março, o governo elevou de zero para 12% o imposto sobre as exportações de petróleo.
+
+A medida integrou um conjunto de ações adotadas diante da alta do preço internacional do petróleo e dos combustíveis, em meio ao conflito no Oriente Médio.
+
+Estreito de Ormuz é centro da disputa política e econômica na guerra dos EUA contra o Irã. — Foto: Asghar Besharati/AP
+
+O pacote também incluiu redução de tributos e subsídios para tentar conter o preço do diesel.
+
+Em julho, ao manter a alíquota de 12%, a Camex afirmou que a cobrança buscava preservar o abastecimento do mercado interno e garantir matéria-prima para as refinarias brasileiras.
+
+A cobrança já havia sido prorrogada por mais 60 dias em setembro. Na ocasião, o imposto já havia arrecadado R$ 7,9 bilhões, segundo dados da Receita Federal.
+
+O imposto também foi alvo de uma disputa judicial. Em agosto, a Justiça Federal do Distrito Federal suspendeu provisoriamente a cobrança para empresas representadas pela Associação Brasileira de Empresas de Exploração e de Produção de Petróleo e Gás (ABEP).
+
+Dias depois, o Tribunal Regional Federal da 1ª Região (TRF-1) derrubou a liminar após recurso do governo , permitindo a retomada da cobrança.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+SP acumula em 72 horas chuva prevista para 20 dias e tem 3 alertas da Defesa Civil no mesmo dia; rio Tietê transbordou
+
+Técnico do Mamelodi explica diferença entre PSG e Palmeiras após vice-campeonato; veja vídeo
+
+Tabata cede à bancada religiosa para tentar avançar com PL da Misoginia; governo rejeita
+
+Câmara aprova novas regras para venda e fabricação de suplementos; saiba quais
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: EUA não veem acordo entre Brasil, Canadá e México como ameaça comercial, diz negociador de Trump
+Deram: G1, Folha, JOTA (3 veículos)
+Resumo: Brasil negocia com México e Canadá um novo acordo comercial nas Américas O principal negociador comercial dos Estados Unidos, Jamieson Greer, afirmou nesta terça-feira que não está preocupado com o novo acordo de cooperação entre Brasil, Canadá e México nas áreas de comércio e minerais críticos. Segundo ele, a iniciativa não deve alterar a política comercial de Washington, que prioriza os interesses americanos. 🗒️Tem alguma sugestão de reportagem? Mande para o g1 Em entrevista à Reuters, durante a cúpula de líderes do G20, realizada em Doral, na Flórida, Greer destacou que empresas americanas...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/16/eua-nao-veem-acordo-entre-brasil-canada-e-mexico-como-ameaca-comercial-diz-negociador-de-trump.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/acordo-entre-brasil-canada-e-mexico-nao-influenciara-eua-diz-representante-norte-americano-de-comercio.shtml | JOTA: https://www.jota.info/newsletters/jota-principal/brasil-canada-mexico-g20-trump
+
+--- Texto da reportagem (G1) ---
+Brasil negocia com México e Canadá um novo acordo comercial nas Américas
+
+O principal negociador comercial dos Estados Unidos, Jamieson Greer, afirmou nesta terça-feira que não está preocupado com o novo acordo de cooperação entre Brasil, Canadá e México nas áreas de comércio e minerais críticos.
+
+Segundo ele, a iniciativa não deve alterar a política comercial de Washington, que prioriza os interesses americanos.
+
+Em entrevista à Reuters, durante a cúpula de líderes do G20, realizada em Doral, na Flórida, Greer destacou que empresas americanas têm investimentos expressivos no setor de minerais críticos do Brasil e que essas atividades não sofreram interrupções.
+
+O representante comercial afirmou que os EUA continuarão negociando com Canadá e México, mas que não há previsão de anúncios de novos acordos no último dia da cúpula.
+
+Já um entendimento comercial com a Colômbia deve ser anunciado ainda nesta semana, segundo ele.
+
+"Quando vemos outros países fechando acordos entre si para vender produtos uns aos outros, tudo bem. É assim que o comércio internacional funciona", disse Greer. "Não vejo isso como uma ameaça para nós de forma alguma, e isso não nos impede de cooperar com cada um desses países individualmente."
+
+Greer afirmou que os EUA mantêm boas relações com México e Canadá e voltou a destacar os investimentos americanos no Brasil.
+
+Segundo ele, os três países enfrentam déficits comerciais estruturais, e Washington não se preocupa com a possibilidade de ampliarem as trocas comerciais entre si.
+
+Os líderes de Brasil, Canadá e México divulgaram uma declaração conjunta sobre o novo acordo de cooperação após uma reunião no resort de golfe onde o presidente dos Estados Unidos, Donald Trump, organizou a cúpula do G20 nesta semana.
+
+O presidente Luiz Inácio Lula da Silva (PT) afirmou que os três países, cujas exportações foram afetadas pelas tarifas elevadas impostas pelos EUA, também pretendem atuar em conjunto em áreas como minerais críticos, segurança alimentar, mudanças climáticas e combate ao crime organizado.
+
+A presidente do México, Claudia Sheinbaum, afirmou nesta terça-feira que o acordo entre os três países não tem como objetivo se opor aos EUA, com os quais as negociações comerciais continuam. Lula, por sua vez, disse que a iniciativa surgiu como resposta à política tarifária de Trump.
+
+O presidente brasileiro classificou o acordo como "um evento significativo" e afirmou que outras iniciativas semelhantes podem surgir à medida que os países diversificam suas relações comerciais para se proteger das tarifas elevadas impostas por Trump.
+
+Greer também afirmou que as exportações americanas estão crescendo e que parte da produção industrial está retornando aos EUA.
+
+Segundo ele, o governo Trump já assinou acordos comerciais com 20 países, incluindo os entendimentos anunciados na segunda-feira com Índia e Vietnã.
+
+"Nossa política comercial não é contra nenhum país. É a favor dos EUA. Queremos proteger os trabalhadores daqui e as cadeias de abastecimento de recursos", afirmou Greer. "Se outros países quiserem encontrar maneiras de substituir seu comércio com os EUA, entendo por que estão fazendo isso, mas isso não vai mudar nossa abordagem."
+
+15.12.2026 - Presidente da República, Luiz Inácio Lula da Silva, durante a Reunião trilateral com a Presidenta dos Estados Unidos Mexicanos, Claudia Sheinbaum, e o Primeiro-Ministro do Canadá, Mark Carney. — Foto: Ricardo Stuckert/Presidência da República
+
+Os EUA negociam separadamente acordos comerciais específicos com Canadá e México para reduzir as tarifas americanas sobre automóveis e metais.
+
+No entanto, autoridades já sinalizaram que não esperam anúncios durante a cúpula do G20.
+
+O primeiro-ministro canadense, Mark Carney, afirmou a jornalistas, pouco antes de se reunir com Lula e Sheinbaum, que o Canadá não aceitará um acordo comercial desfavorável com os EUA apenas para beneficiar as montadoras americanas.
+
+As empresas estão preocupadas com a ameaça de Trump de dobrar, de 25% para 50%, as tarifas sobre veículos e peças canadenses a partir de 1º de janeiro.
+
+Greer confirmou que não há anúncios previstos para os próximos dias, mas afirmou que se reuniu com representantes comerciais do Canadá e do México recentemente, na Flórida.
+
+"Vamos continuar trabalhando com eles. Os mexicanos, creio eu, têm sido muito pragmáticos. Acho que, nas últimas semanas, os canadenses também passaram a tratar do assunto com seriedade conosco", disse Greer.
+
+"Há muita coisa acontecendo nos bastidores e seria ótimo anunciar algo em algum momento. Não vai acontecer hoje, mas continuaremos trabalhando juntos", acrescentou.
+
+O Representante Comercial dos EUA, Jamieson Greer — Foto: REUTERS/Maxim Shemetov
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+SP acumula em 72 horas chuva prevista para 20 dias e tem 3 alertas da Defesa Civil no mesmo dia; rio Tietê transbordou
+
+Técnico do Mamelodi explica diferença entre PSG e Palmeiras após vice-campeonato; veja vídeo
+
+Tabata cede à bancada religiosa para tentar avançar com PL da Misoginia; governo rejeita
+
+Câmara aprova novas regras para venda e fabricação de suplementos; saiba quais
+
+--- Texto da reportagem (Folha) ---
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O representante de comércio dos EUA, Jamieson Greer, afirmou nesta terça-feira (15) que não estava preocupado com um novo marco de cooperação entre Brasil, Canadá e México sobre comércio e minerais críticos, afirmando que tais acordos não alterariam a abordagem "pró-EUA" de Washington em relação ao comércio.
+
+Greer declarou que as empresas norte-americanas têm grandes investimentos no setor de minerais críticos do Brasil e que não foram observadas interrupções nessas atividades.
+
+Ele disse que os negociadores continuariam as conversas com o Canadá e o México , mas não se esperavam anúncios comerciais no último dia da cúpula dos líderes do G20. Um acordo dos EUA com a Colômbia seria anunciado ainda nesta semana, afirmou o representante de Comércio.
+
+"Quando vemos outros países fechando acordos entre si para vender produtos uns aos outros, tudo bem. É assim que o comércio internacional funciona", afirmou Greer. "Não vejo isso como uma ameaça para nós de forma alguma, e isso não nos impede de cooperar com cada um desses países individualmente".
+
+Greer disse que os EUA mantêm boas relações com o México e o Canadá e mencionou os investimentos norte-americanos no Brasil , acrescentando que os três países apresentam déficits comerciais estruturais e que Washington não se preocupa se eles acreditam que podem "absorver os produtos uns dos outros".
+
+Os líderes do Brasil, Canadá e México divulgaram uma declaração conjunta sobre seu "novo marco de cooperação" após uma reunião realizada no resort de golfe onde o presidente dos EUA, Donald Trump , organizou a cúpula dos líderes do G20 nesta semana.
+
+O presidente do Brasil, Luiz Inácio Lula da Silva, disse que as três nações, cujas exportações foram todas afetadas por altas tarifas dos EUA , também trabalhariam juntas em questões relacionadas a minerais críticos, segurança alimentar, combate às mudanças climáticas e combate ao crime organizado.
+
+A presidente mexicana Claudia Sheinbaum afirmou na terça-feira que o pacto trilateral não tinha como objetivo se opor aos EUA, com os quais, segundo ela, as negociações comerciais continuam, enquanto Lula disse que o acordo surgiu devido à política tarifária de Trump.
+
+Ele declarou que o acordo trilateral foi "um evento significativo" e que outros pactos semelhantes poderiam surgir à medida que os países diversificam suas carteiras comerciais para se protegerem contra as "tarifas massivas" de Trump.
+
+Greer destacou que as exportações dos EUA estavam aumentando e que mais produção estava voltando para os Estados Unidos . O governo Trump havia assinado acordos comerciais com 20 países, incluindo pactos firmados nesta segunda-feira (14) com a Índia e o Vietnã, segundo Greer.
+
+"Nossa política comercial não é contra nenhum país. É a favor dos Estados Unidos. Queremos proteger os trabalhadores daqui e as cadeias de abastecimento de recursos", apontou o representante comercial. "Se outros países quiserem encontrar maneiras de substituir seu comércio com os EUA, eu entendo por que estão fazendo isso, mas nós não. Isso não vai mudar nossa abordagem."
+
+Os EUA vêm negociando separadamente acordos comerciais com foco restrito com o Canadá e o México, com o objetivo de reduzir as tarifas norte-americanas sobre automóveis e metais, mas autoridades sinalizaram que não esperam anúncios durante a cúpula do G20.
+
+O primeiro-ministro canadense, Mark Carney, disse a repórteres pouco antes da reunião com Lula e Sheinbaum que o Canadá não assinaria um acordo comercial desfavorável com os EUA para ajudar as montadoras norte-americanas, que estão alarmadas com a ameaça de Trump de dobrar as tarifas sobre veículos e peças canadenses para 50% a partir de 1º de janeiro.
+
+Greer confirmou que não havia anúncios iminentes, mas se reuniu com seus homólogos do Canadá e do México nos últimos dias na Flórida.
+
+"Vamos continuar trabalhando com eles. Os mexicanos, creio eu, têm sido muito pragmáticos. Acho que, nas últimas semanas, os canadenses também passaram a tratar do assunto com seriedade conosco", disse Greer.
+
+"Há muita coisa acontecendo nos bastidores e seria ótimo anunciar algo em algum momento. Não vai acontecer hoje, mas continuaremos trabalhando juntos", acrescentou Greer.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Mais de 180 reportagens e análises publicadas a cada dia. Um time com mais de 200 colunistas e blogueiros. Um jornalismo profissional que fiscaliza o poder público, veicula notícias proveitosas e inspiradoras, faz contraponto à intolerância das redes sociais e traça uma linha clara entre verdade e mentira. Quanto custa ajudar a produzir esse conteúdo?
+
+Os comentários não representam a opinião do jornal; a responsabilidade é do autor da mensagem.
+
+De 2ª a 6ª pela manhã, receba o boletim gratuito com notícias e análises de economia
+
+De 2ª a 6ª pela manhã, receba o boletim gratuito com notícias e análises de economia
+
+Pancadas de chuva causaram transtornos, e congestionamento chegou a 1.217 km às 18h30
+
+Dos 11.112 acordos vigentes na área, 4.950 precisam prever os novos limites
+
+Base governista tenta travar votação sem garantia de medidas para cobrir despesa de R$ 50 bilhões com a proposta
+
+O jornal Folha de S.Paulo (1921 - 2026) é publicado pela Empresa Folha da Manhã S.A. CNPJ: 60.579.703/0001-48
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: Governo Lula e Câmara têm impasse com votação do Simples sem compensação financeira
+Deram: Folha, InfoMoney (2 veículos)
+Resumo: A Câmara dos Deputados tenta votar até sexta-feira (18) o projeto de lei que aumenta os limites de faturamento para que empresas se enquadrem no Simples Nacional. O governo do presidente Luiz Inácio Lula da Silva ( PT ) é favorável à proposta, mas cobra uma compensação financeira para a medida.
+Links: Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/camara-decide-votar-mudanca-no-simples-e-governo-lula-cobra-compensacao-por-perda-de-receita.shtml | InfoMoney: https://www.infomoney.com.br/politica/simples-governo-ameaca-vetar-aumento-do-teto-para-r-7-mi-sem-compensacao-fiscal/
+
+--- Texto da reportagem (Folha) ---
+Pernambucano e repórter de política na sucursal da Folha em Brasília. Antes, trabalhou no Jornal do Commercio, no Portal Metrópoles e no Estadão. Foi residente no projeto Comprova e participou do projeto Publique-se, da Associação Brasileira de Jornalismo Investigativo. \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/05/20/17792909406a0dd33c1f268_1779290940_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/augusto-tenorio.shtml"], "workLocation": { "@type": "Place", "name": "Brasília" } },{ "@type": "Person", "name": "Isadora Albernaz", "description": " Foi editora-assistente do Poder360. Antes, passou pelo Correio Braziliense. é formada em jornalismo pela UnB (Universidade de Brasília) \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/04/16/177636304069e126205b945_1776363040_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/isadora-albernaz.shtml"], "workLocation": { "@type": "Place", "name": "Brasília" } },{ "@type": "Person", "name": "Eduardo Cucolo", "description": " Jornalista com MBA em finanças. Começou a trabalhar na Folha em 1999. Foi repórter de economia e secretário de Redação na Sucursal de Brasília, onde se dedicou à cobertura de Ministério da Fazenda e Banco Central. Especializou-se em macroeconomia e tributação, com destaque para assuntos relacionados a contas públicas, política monetária, sistema financeiro e reforma tributária. Também é responsável pelo blog Que imposto é Esse. \r\n", "image": "https://f.i.uol.com.br/fotografia/2024/10/14/1728923837670d48bd343ac_1728923837_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/eduardo-cucolo.shtml","https://twitter.com/ecucolo"], "workLocation": { "@type": "Place", "name": "São Paulo" } },{ "@type": "Person", "name": "M\u00e1rcia Magalh\u00e3es", "description": " Baiana, é jornalista formada pela ESPM-SP. Também é advogada especializada em direito público pela Faculdade Baiana de Direito. Foi trainee do 69º Programa de Treinamento em Jornalismo Diário. \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/09/04/17885532586a9b282a0b1d0_1788553258_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/marcia-magalhaes.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884753666622516", "articlePublishTime": "2026-12-16T14:43:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-16T21:00:00Z", "author": "Augusto Tenório,Isadora Albernaz,Eduardo Cucolo,Márcia Magalhães", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A Câmara dos Deputados tenta votar até sexta-feira (18) o projeto de lei que aumenta os limites de faturamento para que empresas se enquadrem no Simples Nacional. O governo do presidente Luiz Inácio Lula da Silva ( PT ) é favorável à proposta, mas cobra uma compensação financeira para a medida.
+
+--- Texto da reportagem (InfoMoney) ---
+O governo de Luiz Inácio Lula da Silva está tentando um acordo com a Câmara dos Deputados para adiar a deliberação do projeto que trata do aumento do teto de faturamento do Simples. Em reunião de líderes nesta quarta-feira, a decisão foi pela votação do texto ainda nesta semana.
+
+O relator da proposta, deputado Jorge Goetten (Republicanos-SC), ainda não apresentou um parecer, mas a tendência é elevar o limite de R$ 4,8 milhões para R$ 7 milhões com uma transição de três anos. Nas contas do governo, o impacto fiscal seria de R$ 50 bilhões e o projeto não traz medidas de compensação.
+
+Integrantes do governo levaram ao presidente da Câmara, Hugo Motta (Republicanos-PB), que, se aprovado sem compensação fiscal, o projeto terá que ser vetado, inclusive com base na emenda constitucional referente ao pacote fiscal, promulgada na semana passada. Como a renúncia de receita é relevante, o entendimento é de que não é simples encontrar uma medida para compensar a perda.
+
+Inscreva-se gratuitamente e receba em primeira mão a manchete de amanhã do InfoMoney
+
+A Emenda Constitucional 143, oriunda da PEC do ajuste fiscal, estabelece a obrigação de apresentar estimativas de impacto e medidas de compensação para propostas que impliquem renúncia de receita. A exigência abrange o ano em que a medida entrar em vigor e os dois seguintes. A emenda prevê exceções, mas a avaliação do governo é que elas não se aplicam ao projeto do Simples.
+
+Goetten afirmou que já fez alterações no texto a pedido da equipe econômica, entre elas a redução do teto de faturamento proposto para as empresas de pequeno porte.
+
+=== NOTÍCIA 8 · editoria sugerida: Direito ===
+Título: Dino devolve vista sobre caso Master e processo pode avançar no STF
+Deram: Estadão, CNN Brasil, Folha, Valor (4 veículos)
+Resumo: Data da volta do julgamento cabe ao presidente do STF, ministro Edson Fachin
+Links: Estadão: https://www.estadao.com.br/politica/blog-do-fausto-macedo/dino-devolve-para-julgamento-processo-sobre-abertura-de-investigacao-contra-moraes/ | CNN Brasil: https://www.cnnbrasil.com.br/politica/dino-devolve-vista-sobre-caso-master-e-processo-pode-avancar-no-stf/ | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/dino-devolve-para-julgamento-processo-sobre-moraes-no-master.shtml | Valor: https://valor.globo.com/politica/noticia/2026/12/16/dino-devolve-para-a-pauta-processo-sobre-mensagens-entre-moraes-e-vorcaro.ghtml
+
+--- Texto da reportagem (Estadão) ---
+Notícias e artigos do mundo do Direito: a rotina da Polícia, Ministério Público e Tribunais
+
+Notícias e artigos do mundo do Direito: a rotina da Polícia, Ministério Público e Tribunais
+
+BRASÍLIA - O ministro Flávio Dino , do Supremo Tribunal Federal (STF), devolveu para julgamento processo em que será decidida a abertura de investigações contra Alexandre de Moraes no caso do Banco Master. No dia 15 de setembro, durante sessão plenária com trocas de ofensas e acusações, ele havia pedido vista.
+
+Naquela reunião, os magistrados deveriam decidir se, àquela altura, autorizariam a instauração de procedimento para apurar fatos sobre Alexandre de Moraes. Em vez disso, ativeram-se a questão procedimental proposta pelo decano, Gilmar Mendes, que defendeu julgamento conjunto sobre a abertura de investigação sobre todos os ministros envolvidos, não apenas contra Moraes.
+
+Relatório tornado público por André Mendonça, relator da Operação Compliance Zero, jogou luz sobre a relação do ministro com Daniel Vorcaro. O documento, cujo teor foi revelado pelo Estadão , continha conversas de Moraes com o banqueiro , que lhe pediu ajuda na estruturação de sua defesa e intervenção do ministro junto a autoridades. Vorcaro também perguntou, na antevéspera de sua prisão, se deveria deixar o País.
+
+No relatório, foram anexados ainda metadados de acordo com os quais o ministro editou a minuta do contrato de R$ 131 milhões firmado pelo escritório de sua mulher, a advogada Viviane Barci de Moraes, com o Master.
+
+A divulgação dos fatos desencadeou crise interna no Supremo, sucedida por guerra de liminares entre ministros. Moraes pediu a i nclusão de |Mendonça no agora extinto inquérito das fake news . Amparado em relatório apócrifo da Polícia Federal , ele acusou o colega de direcionar as investigações contra ele com o objetivo de beneficiar o grupo político de Jair Bolsonaro.
+
+Desde então, outros fatos agravaram o quadro. Em dezembro, a Polícia Federal apresentou à Presidência do STF relatórios em que aponta indícios de crimes de Moraes, Dias Toffoli e Kassio Nunes Marques no âmbito do caso Master.
+
+Contra Toffoli, pesam os aportes de R$ 35 milhões do Master no resort Tayaya, cuja titularidade era de familiares do ministro quando os investimentos foram efetuados.
+
+Nunes Marques participou de festas e eventos patrocinados pelo banco de Daniel Vorcaro e o escritório de seu filho, Kevin Maques, recebeu valores de empresa que mantém vínculo financeiro com a instituição financeira.
+
+Fux acusa Dino de desrespeitar decisão do STF e libera diplomação de Dallagnol ao Senado
+
+PT e MDB declaram apoio à reeleição de Alcolumbre para a Presidência do Senado
+
+Para tentar barrar Deltan, Dino usou atalho em ação que serviu para liberar post sobre Nossa Senhora
+
+PT aprova abertura de processo em Comissão de Ética que pode levar à expulsão de Quaquá
+
+Defesa do pai de Vorcaro diz a Mendonça que ele sofre mesma doença que Fachin e pede soltura
+
+--- Texto da reportagem (CNN Brasil) ---
+O ministro Flávio Dino, do STF (Supremo Tribunal Federal), devolveu, na noite desta quarta-feira (16), no limite do prazo, o pedido de vista em um dos desdobramentos do caso Banco Master. Agora, cabe ao presidente da Corte, Edson Fachin, pautar o julgamento.
+
+Dino pediu vista em 15 de setembro, durante uma sessão extraordinária marcada por troca de acusações entre ministros .
+
+O plenário discutia se deveria reunir dois processos: um sobre relatório da Polícia Federal a respeito da relação entre o ministro Alexandre de Moraes e Daniel Vorcaro , fundador do Master, e outro sobre a atuação do ministro André Mendonça na condução do caso.
+
+A proposta de Gilmar Mendes previa reunir os processos, redistribuí-los por sorteio e abrir prazo para manifestação da PGR (Procuradoria-Geral da República) e dos magistrados mencionados. No momento da vista, o placar estava em 4 a 3 contra a proposta. Votaram contra Edson Fachin, André Mendonça, Luiz Fux e Cármen Lúcia. Gilmar, Cristiano Zanin e Moraes votaram a favor.
+
+A vista interrompeu a votação sobre a forma de tramitação dos processos , e o plenário não chegou a analisar o conteúdo do relatório. Na semana passada, Fachin devolveu a Mendonça, relator original, a investigação principal da Operação Compliance Zero . A decisão não encerrou a discussão suspensa em setembro.
+
+=== NOTÍCIA 9 · editoria sugerida: Direito ===
+Título: Defesa de Anderson Torres pede redução de pena de 24 para 13 anos após decisão do STF sobre Lei da Dosimetria
+Deram: G1, Estadão, CNN Brasil, Valor (4 veículos)
+Resumo: A defesa do ex-ministro da Justiça Anderson Torres pediu nesta quarta-feira (16) ao Supremo Tribunal Federal (STF) o recálculo da pena de 24 anos de prisão imposta pela participação na trama golpista. Os advogados querem que a condenação seja reduzida para 13 anos, 1 mês e 10 dias. O pedido foi apresentado após o STF concluir, nesta terça (15), o julgamento que validou a Lei da Dosimetria e abriu caminho para a revisão das penas dos condenados pelos atos golpistas. Com a decisão, começaram a chegar ao Supremo os pedidos das defesas para a aplicação das novas regras. A solicitação de Torres foi...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/16/defesa-de-anderson-torres-pede-reducao-de-pena-de-24-para-13-anos-apos-decisao-do-stf-sobre-lei-da-dosimetria.ghtml | Estadão: https://www.estadao.com.br/politica/defesa-de-anderson-torres-pede-recalculo-de-pena-apos-validacao-da-lei-da-dosimetria-nprp/ | CNN Brasil: https://www.cnnbrasil.com.br/politica/bolsonaro-pede-reducao-da-pena-para-22-anos-apos-stf-confirmar-dosimetria/ | Valor: https://valor.globo.com/politica/noticia/2026/12/17/aps-validao-da-dosimetria-pelo-stf-defesa-pede-reduo-de-pena-de-jair-bolsonaro.ghtml
+
+--- Texto da reportagem (G1) ---
+A defesa do ex-ministro da Justiça Anderson Torres pediu nesta quarta-feira (16) ao Supremo Tribunal Federal ( STF ) o recálculo da pena de 24 anos de prisão imposta pela participação na trama golpista. Os advogados querem que a condenação seja reduzida para 13 anos, 1 mês e 10 dias.
+
+O pedido foi apresentado após o STF concluir, nesta terça (15), o julgamento que validou a Lei da Dosimetria e abriu caminho para a revisão das penas dos condenados pelos atos golpistas.
+
+Com a decisão, começaram a chegar ao Supremo os pedidos das defesas para a aplicação das novas regras. A solicitação de Torres foi encaminhada ao ministro Alexandre de Moraes , relator das ações relacionadas à trama golpista.
+
+Além da redução da pena, os advogados pedem a progressão imediata para o regime semiaberto, com autorização para que Torres cumpra a pena em prisão domiciliar, sob monitoramento eletrônico.
+
+Na petição, os advogados argumentam que Torres tem direito à aplicação retroativa da Lei da Dosimetria, que estabelece regras mais favoráveis para o cálculo das penas por crimes contra o Estado Democrático de Direito.
+
+A defesa sustenta que as condenações pelos crimes de golpe de Estado e tentativa de abolição violenta do Estado Democrático de Direito devem ser recalculadas porque foram praticados no mesmo contexto.
+
+Pelas novas regras, as penas desses dois crimes não precisam ser somadas integralmente. A punição pode ser calculada a partir do crime mais grave, com um acréscimo previsto em lei.
+
+A defesa pede ainda que seja aplicada a regra que prevê a prevalência da pena do crime mais grave e a redução de dois terços da punição , diante do contexto de multidão e da ausência de reconhecimento de que Torres tenha exercido papel de liderança ou financiado os atos golpistas.
+
+Com a aplicação das duas regras, os advogados calculam que a pena total do ex-ministro cairia de 24 anos para 13 anos, 1 mês e 10 dias.
+
+Anderson Torres durante segundo dia de interrogatórios no núcleo crucial da trama golpista na Primeira Turma do STF — Foto: Evaristo Sá/AFP
+
+A defesa também argumenta que Torres já cumpriu o tempo necessário para passar ao regime semiaberto.
+
+Para isso, pede que sejam considerados os períodos em que ele esteve preso preventivamente e submetido a recolhimento domiciliar noturno e nos fins de semana.
+
+Os advogados solicitam ainda o reconhecimento de 222 dias de redução da pena por atividades de trabalho, leitura e participação em cursos durante o cumprimento da condenação. Esse benefício é conhecido como remição de pena.
+
+"A conjugação desses fatores conduz ao reconhecimento de que o requisito objetivo e subjetivo para a progressão ao regime semiaberto já foi integralmente preenchido", alega a defesa.
+
+Os advogados também querem que o semiaberto seja cumprido em prisão domiciliar, com tornozeleira eletrônica.
+
+O argumento é que a trajetória de Torres como delegado da Polícia Federal, secretário de Segurança Pública do Distrito Federal e ministro da Justiça poderia expô-lo a riscos em unidades prisionais de convivência coletiva.
+
+A defesa também cita a necessidade de preservar a convivência familiar com as três filhas menores de idade do ex-ministro.
+
+O Supremo concluiu nesta terça (15) o julgamento que reconheceu a constitucionalidade da Lei da Dosimetria, aprovada para alterar as regras de cálculo das penas por crimes contra o Estado Democrático de Direito.
+
+Nove ministros votaram pela constitucionalidade da lei, embora alguns tenham apresentado ressalvas. O ministro Edson Fachin foi o único a defender a derrubada de parte da legislação.
+
+A decisão abre caminho para que condenados pela trama golpista e pelos ataques de 8 de janeiro de 2023 solicitem a revisão de suas penas.
+
+A aplicação dos benefícios, no entanto, não é automática. Cada situação deverá ser analisada individualmente, com novos cálculos das penas e dos prazos necessários para a progressão de regime.
+
+Cabe ao ministro Alexandre de Moraes verificar quais benefícios poderão ser concedidos aos condenados, conforme os critérios definidos pelo Supremo.
+
+A Procuradoria-Geral da República (PGR) deve aguardar os pedidos das defesas antes de se manifestar sobre as revisões.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+SP acumula em 72 horas chuva prevista para 20 dias e tem 3 alertas da Defesa Civil no mesmo dia; rio Tietê transbordou
+
+Técnico do Mamelodi explica diferença entre PSG e Palmeiras após vice-campeonato; veja vídeo
+
+Tabata cede à bancada religiosa para tentar avançar com PL da Misoginia; governo rejeita
+
+Câmara aprova novas regras para venda e fabricação de suplementos; saiba quais
+
+--- Texto da reportagem (Estadão) ---
+A defesa de Anderson Torres , ex-ministro do governo de Jair Bolsonaro (PL) condenado pela trama golpista, apresentou uma petição ao Supremo Tribunal Federal (STF) para recálculo da pena a partir da aprovação da Lei da Dosimetria . O pedido foi protocolado na manhã desta quarta-feira, 16.
+
+O ministro Alexandre de Moraes é o relator do caso. Os advogados pedem a redução da pena de 24 anos para 13 anos, um mês e 10 dias, com a aplicação retroativa da lei validada pelo Supremo.
+
+Eles também pedem a progressão imediata e urgente para o regime semiaberto, com uso de tornozeleira eletrônica “em razão dos riscos individualizados à integridade física do sentenciado e da necessidade de manutenção da higidez do vínculo familiar”.
+
+Anderson Torres foi condenado por organização criminosa armada, abolição violenta do Estado Democrático de Direito, golpe de Estado, dano qualificado, e deterioração de patrimônio especialmente protegido. A execução definitiva da pena foi iniciada em novembro do ano passado, quando a primeira turma terminou o julgamento do chamado ‘núcleo crucial’ da trama golpista.
+
+A defesa argumenta que Torres praticou os crimes de abolição violenta do Estado Democrático de Direito e golpe de Estado no mesmo contexto fático. A Lei da Dosimetria prevê que, nestes casos, a pena do crime mais grave corresponde a oito anos de prisão e deve ter a ela acrescida a fração mínima de um sexto. Os advogados afirmam que o caso de Torres se aplica.
+
+Outro ponto da defesa é a redução do tempo de pena prevista na nova lei para casos de crimes praticados em multidão. “Os delitos foram praticados no contexto dos acontecimentos de 8 de janeiro de 2023, caracterizados pela atuação de uma multidão que invadiu e depredou as sedes dos Poderes da República”, afirma.
+
+A defesa também anexou um documento do 19º Batalhão de Polícia Militar sobre dias passíveis de remição de pena por atividades laborais, leitura e cursos.
+
+A lei prevê que o agente não pode ter financiado o grupo ou praticado um papel de liderança, para ser beneficiado. A defesa alega que Torres não exerceu essas funções: “não lhe foi atribuída a condição de dirigente ou comandante da organização”.
+
+Os advogados também pedem o reconhecimento de detração de pena pelos 117 dias de prisão preventiva e outros 459 em recolhimento domiciliar noturno e nos finais de semana cumpridos entre maio de 2023 e novembro de 2025.
+
+A Lei da Dosimetria foi aprovada pelo Congresso em dezembro de 2025 e vetada pelo presidente Luiz Inácio Lula da Silva (PT) no início deste ano. Em abril, o Congresso derrubou os vetos de Lula.
+
+Em seguida, a lei foi questionada no Supremo por meio de quatro ações, movidas pela Associação Brasileira de Imprensa (ABI), pela Federação PSOL-Rede, pelo PDT e pela Federação Brasil da Esperança (PT, PCdoB e PV).
+
+Nesta semana, o STF terminou de julgar as ações e determinou, com a maioria dos votos dos 10 ministros, a validade da lei.
+
+A decisão não reduz automaticamente as penas de Bolsonaro e dos demais condenados. Caberá a Moraes, como relator das execuções penais, analisar cada caso e definir quais dispositivos da lei poderão ser aplicados.
+
+TRE-PR diz que cumprirá decisão de Fux e entregará diploma de senador a Dallagnol
+
+Fux acusa Dino de desrespeitar decisão do STF e libera diplomação de Dallagnol ao Senado
+
+Janones sugere processar jornalistas pelo País; prática é reconhecida no STF como assédio judicial
+
+PT e MDB declaram apoio à reeleição de Alcolumbre para a Presidência do Senado
+
+=== NOTÍCIA 10 · editoria sugerida: Direito ===
+Título: Dino suspende diplomação de Deltan Dallagnol como senador
+Deram: Folha, G1, JOTA (3 veículos)
+Resumo: O ministro Flávio Dino , do STF (Supremo Tribunal Federal), suspendeu a diplomação de Deltan Dallagnol (Novo-PR) como senador.
+Links: Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/dino-suspende-diplomacao-de-deltan-dallagnol-como-senador.shtml | G1: https://g1.globo.com/pr/parana/noticia/2026/12/16/flavio-dino-suspende-diplomacao-da-chapa-de-deltan-dallagnol-ate-que-tse-julgue-a-inelegibilidade-do-candidato.ghtml | JOTA: https://www.jota.info/stf/do-supremo/dino-suspende-diplomacao-de-dallagnol-a-um-dia-da-cerimonia-e-cobra-tse
+
+--- Texto da reportagem (Folha) ---
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O ministro Flávio Dino , do STF (Supremo Tribunal Federal), suspendeu a diplomação de Deltan Dallagnol (Novo-PR) como senador.
+
+O ex-chefe da força-tarefa da Lava Jato elegeu-se senador com 25,1% dos votos. Dino mandou o TRE-PR (Tribunal Regional Eleitoral do Paraná) suspender a diplomação até que o plenário do TSE (Tribunal Superior Eleitoral) tome uma decisão sobre o caso.
+
+"Enquanto não houver a decisão colegiada, permanece em aberto a questão prejudicial da qual dependem o julgamento do agravo regimental pendente nestes autos e a situação jurídica do reclamante. Ou seja, a jurisdição no âmbito deste STF está sendo obstaculizada pela ausência de deliberação do Plenário do TSE", diz.
+
+Em 8 de setembro último, o TRE-PR (Tribunal Regional Eleitoral do Paraná) aprovou a candidatura de Deltan por 4 votos a 3 . Mas os partidos recorreram ao TSE.
+
+Em 3 de outubro, no dia anterior ao pleito, o relator no TSE, ministro Floriano de Azevedo Marques, indeferiu a candidatura acolhendo recursos do PT e PDT e determinou a nulidade dos votos atribuídos à chapa do candidato.
+
+A corte regional se debruçou novamente sobre o episódio da exoneração de Deltan do Ministério Público Federal em 2021, o mesmo que fez o TSE considerá-lo inapto para as urnas, por oito anos, em um julgamento de 2023.
+
+Mas o presidente do TSE, Kassio Nunes Marques, suspendeu a decisão do relator na manhã do dia seguinte até o julgamento do caso em plenário. Kassio apontou falta de tempo para avisar o eleitor e também ponderou que a decisão deveria ser colegiada, e não monocrática.
+
+Anteriormente, a assessoria jurídica de Deltan disse em nota que a expectativa era que o TSE confirmasse a decisão do TRE-PR e preservasse "a vontade manifestada pelos paranaenses nas urnas".
+
+O governador eleito do Paraná, Sergio Moro ( PL ), diz esperar "que os votos dos quase três milhões de paranaenses que escolheram Dallagnol para o Senado sejam respeitados".
+
+"Todos sabem que não existe nenhum motivo legítimo que justifique a perseguição. Que a lei e a vontade popular sejam respeitadas", afirma.
+
+O líder da oposição no Senado, Rogério Marinho (PL-RN), também se manifestou, afirmando que Dino "desrespeita a soberania popular". O senador fala em "perseguição a adversários políticos e desvio de finalidade", acusando o ministro de usar os "métodos de Alexandre de Moraes ".
+
+Para Marinho, a decisão de Dino "afronta o princípio do juiz natural" e "usurpa a competência do Tribunal Superior Eleitoral". Candidato à pesidência do Senado em fevereiro, o senador diz que, se eleito, vai apurar eventuais crimes de responsabilidade de autoridades, em referência a Dino.
+
+"A interferência na composição do Senado, às vésperas da eleição de sua Mesa Diretora, coloca em questão o respeito à independência do Legislativo. Não cabe ao STF escolher, direta ou indiretamente, quem deve compor ou presidir o Senado", disse em nota.
+
+O presidente do partido Novo, Eduardo Ribeiro, afirma que a ordem judicial representa mais um capítulo de uma "perseguição política escancarada".
+
+Ele diz que a sigla apresentará um pedido de impeachment contra Dino devido à "gravidade da decisão".
+
+O presidente da sigla, Eduardo Ribeiro, diz que "estão tentando cassar, no tapetão judicial, a vontade" dos eleitores. "Não vamos nos curvar nem nos calar. Vamos lutar até o fim para defender Deltan, seus direitos e os milhões de paranaenses que confiaram nele nas urnas", concluiu Ribeiro.
+
+Em 10 de junho, antes das eleições , durante uma entrevista ao podcast "A Tia Pod", Deltan afirmou acreditar que sua candidatura seria deferida, mas que, se a Justiça Eleitoral o tirasse, ele poderia colocar dois nomes de confiança para concorrer em uma nova eleição.
+
+O primeiro nome seria o da própria esposa, Fernanda Dallagnol (Novo), e o segundo seria o de Paulo Martins (Novo), eleito deputado federal em 4 de outubro.
+
+A decisão foi tomada a pedido de Marlon Barbosa, que foi candidato a deputado estadual pelo PT paranaense.
+
+Dino tornou-se o relator após Barbosa acionar o Supremo sob alegação de que o TRE-PR (Tribunal Regional Eleitoral do Paraná) havia violado a jurisprudência do STF ao determinar a remoção de um vídeo nas redes sociais em que afirma que Dallagnol estava inelegível.
+
+O ministro diz que a cassação pela corte eleitoral do mandato de deputado de Dallagnol em 2023 reconheceu a inelegibilidade do ex-integrante do Ministério Público Federal. À época, o tribunal afirmou que ele deixou o cargo no MPF com representações internas sobre sua conduta ainda pendentes e que, na verdade, tentou escapar de punições internas que poderiam levar à declaração de inelegibilidade.
+
+"O TSE reconheceu, por unanimidade, que o pedido de exoneração do cargo de Procurador da República foi formulado em fraude à lei", afirma.
+
+Dallagnol, porém, afirma que teve o mandato cassado, mas que não foi declarada sua perda de direitos políticos e que, portanto, está apto a assumir um assento no Senado Federal.
+
+Na decisão, Dino diz que a "controvérsia se estende há meses e sem data prevista para análise" no TSE.
+
+"A decisão da Presidência fixou como termo final de sua eficácia o julgamento do recurso pelo Plenário. Esse julgamento, porém, ainda não ocorreu, porque a própria Presidência retirou o processo da pauta do colegiado", afirma.
+
+O magistrado diz que seria temerário o ato de diplomação "com base em ato individual e provisório, sem específica confirmação pelo colegiado, e em sentido contrário" à decisão do TSE que o cassou do mandato de deputado federal.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+--- Texto da reportagem (G1) ---
+O ministro Flávio Dino suspendeu nesta quarta-feira (16) a diplomação de Deltan Dallagnol (Novo-PR), prevista para esta quinta-feira (17). A decisão vale até julgamento do TSE.
+
+Eleito para o Senado com mais de 2,9 milhões de votos, Dallagnol teve sua candidatura indeferida e depois mantida por ministros do TSE.
+
+Se Dallagnol for declarado inelegível pelo plenário do TSE, a chapa será impedida de assumir. Nesse cenário, o Paraná poderá realizar novas eleições.
+
+O ministro Flávio Dino, do Supremo Tribunal Federal (STF), suspendeu nesta quarta-feira (16) a diplomação de Deltan Dallagnol ( Novo ), marcada para esta quinta-feira (17).
+
+Segundo a decisão, a medida vale até que o plenário do Tribunal Superior Eleitoral julgue os recursos que discutem a elegibilidade do ex-procurador da Lava Jato, que foi eleito a uma das vagas no Senado pelo Paraná.
+
+A decisão tem efeito imediato e não interfere na diplomação dos demais candidatos eleitos . Dino também solicitou a convocação de uma sessão virtual extraordinária da Primeira Turma do Supremo, antes do recesso do Judiciário, para analisar a medida.
+
+Atualização: Horas após a decisão de Flavio Dino, o ministro Luiz Fux suspendeu a liminar do colega de STF e determinou que a Justiça Eleitoral assegure a diplomação do senador eleito Deltan Dallagnol (Novo-PR). Na decisão, Fux determinou que Deltan e seus suplentes sejam diplomados nas mesmas condições dos demais eleitos, enquanto o registro de candidatura permanecer autorizado pela Justiça Eleitoral.
+
+Dino também suspendeu a diplomação dos suplentes de Dallagnol, Wilson Picler (PL) e Markenson Marques dos Santos (Novo).
+
+A discussão sobre a inelegibilidade do senador eleito se refere a uma decisão do TSE, de 2023, que cassou o registro de candidatura de Dallagnol, na época no Podemos . A condenação resultou na perda do mandato dele como deputado federal. Entenda abaixo.
+
+Nas redes sociais, Dallagnol classificou a decisão como uma “fraude eleitoral” e uma “afronta à democracia”. Ele acusou Flávio Dino de desrespeitar a vontade dos eleitores paranaenses e afirmou que a suspensão da diplomação é uma tentativa de reverter, na Justiça, o resultado das urnas.
+
+“Estão tentando produzir no tapetão o resultado que não conseguiram produzir nas urnas”, escreveu.
+
+O ex-deputado também disse que vai recorrer da decisão e que pretende defender os 2.904.594 votos recebidos.
+
+O candidato Deltan Dallagnol foi o segundo mais votado na eleição para o Senado no Paraná, com mais de 2,9 milhões de votos (25,1% dos votos válidos). Com isso, ele foi eleito para assumir a segunda vaga do estado no Senado Federal.
+
+A campanha do ex-procurador da Operação Lava Jato foi marcada por disputas na Justiça Eleitoral. Desde o dia 19 de setembro, uma liminar do Tribunal o proibia de realizar atos públicos de campanha , veicular propaganda no rádio e na TV e de usar recursos públicos do Fundo Partidário ou do Fundo Eleitoral.
+
+Às vésperas da eleição, duas decisões individuais de ministros do TSE em menos de 24 horas alteraram a situação da candidatura.
+
+Deltan Dallagnol, candidato ao Senado pelo Paraná — Foto: Vitória Smarci/RPC
+
+O ministro Floriano de Azevedo Marques, do Tribunal Superior Eleitoral (TSE), indeferiu a candidatura de Deltan Dallagnol ao Senado pelo Paraná; em seguida, o presidente do Tribunal Superior Eleitoral (TSE), ministro Kassio Nunes Marques, suspendeu a decisão e manteve a candidatura.
+
+Com isso, a situação de Dallagnol no dia da votação era de “registro deferido com recurso” pela Justiça Eleitoral. Os votos dados à chapa foram processados e aguardam a decisão definitiva, que será tomada pelo plenário do TSE .
+
+Se a decisão for pela inelegibilidade de Dallagnol, o Paraná pode ter que realizar novas eleições para o Senado . Entenda abaixo.
+
+A discussão atual do caso gira em torno da decisão do TSE, de 2023, que cassou o registro de candidatura de Dallagnol , na época no Podemos. A condenação resultou na perda do mandato dele como deputado federal. Leia mais sobre a condenação abaixo.
+
+Agora, nas eleições de 2026, Dallagnol pediu um novo registro de candidatura para concorrer ao Senado pelo Paraná. Em 8 de setembro, o Tribunal Regional Eleitoral do Paraná (TRE-PR) autorizou a candidatura por 4 votos a 3. A decisão, porém, foi questionada no TSE.
+
+Enquanto esse recurso não é julgado, o plenário do TSE decidiu, em 21 de setembro, suspender os atos de campanha de Dallagnol . O resultado do julgamento foi 5 a 2.
+
+Deltan Dallagno em entrevista coletiva à imprensa, na Câmara dos Deputados, em Brasília, nesta quarta-feira (17). — Foto: Reprodução
+
+A Procuradoria-Geral Eleitoral se manifestou a favor da manutenção da candidatura. No entanto, o ministro Floriano de Azevedo Marques, do TSE, publicou nova decisão individual indeferindo o registro de Dallagnol. A decisão determinou que os votos dados à chapa fossem considerados nulos . Horas depois, a decisão foi suspensa pelo presidente do TSE, Nunes Marques, já no dia da votação .
+
+Isso não significa que o TSE decidiu definitivamente que Dallagnol está elegível , já que o plenário do tribunal ainda deve julgar o caso.
+
+Caso Dallagnol seja declarado inelegível, toda a chapa é impedida de assumir o cargo , ou seja, os suplentes dele não assumem a vaga . Neste cenário, o estado pode ter que realizar novas eleições para o Senado . Entenda essa possibilidade no tópico "O que acontece agora?", abaixo.
+
+Dallagnol se candidatou a deputado federal nas eleições de 2022. Na época, o TRE do Paraná aprovou o registro de candidatura. Houve recurso ao TSE. Por não ter uma decisão definitiva, ele participou da eleição e assumiu o cargo. Quando o caso foi julgado pelo Tribunal Superior, o registro de candidatura foi cassado. Consequentemente, Dallagnol perdeu o cargo.
+
+=== NOTÍCIA 11 · editoria sugerida: Rio de Janeiro ===
+Título: Alerj vota nesta quarta aumento de 64,6% no salário do governador do RJ
+Deram: G1 Rio, Estadão, Folha (3 veículos)
+Resumo: Projeto que aumenta salário de governador recebe 17 emendas na Alerj A Assembleia Legislativa do Rio de Janeiro (Alerj) vota nesta quarta-feira (16), em caráter definitivo, o projeto de lei que prevê reajustes de até 84,5% nos salários do governador, vice-governador, secretários e subsecretários estaduais. A proposta pode elevar a remuneração do chefe do Executivo fluminense dos atuais R$ 21.868,14 para R$ 36 mil, um aumento de 64,6%. O maior reajuste previsto é para o vice-governador, que poderá passar a receber R$ 34 mil, contra os atuais R$ 18.421,99. O aumento seria de 84,5%. 📱Baixe o app...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/16/alerj-vota-nesta-quarta-aumento-no-salario-do-governador-do-rj.ghtml | Estadão: https://www.estadao.com.br/politica/alerj-vota-nesta-quarta-aumento-de-64-do-salario-do-governador-em-meio-a-deficit-bilionario-npr/ | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/alerj-aprova-aumento-de-salario-de-governador-do-rj-e-secretarios.shtml
+
+--- Texto da reportagem (G1 Rio) ---
+A Alerj vota nesta quarta-feira (16) o projeto que aumenta em até 84,5% os salários de governador, vice, secretários e subsecretários do Rio de Janeiro.
+
+A medida estima impacto anual de R$ 14,5 milhões em meio ao déficit previsto de R$ 14 bilhões. O governador eleito Douglas Ruas propôs abrir mão do salário.
+
+Opositores criticam a prioridade da proposta. Além disso, o deputado Vitor Junior acionou a Justiça para tentar impedir a votação por falta de estudos detalhados.
+
+A Assembleia Legislativa do Rio de Janeiro (Alerj) vota nesta quarta-feira (16), em caráter definitivo, o projeto de lei que prevê reajustes de até 84,5% nos salários do governador, vice-governador, secretários e subsecretários estaduais . A proposta pode elevar a remuneração do chefe do Executivo fluminense dos atuais R$ 21.868,14 para R$ 36 mil, um aumento de 64,6%.
+
+O maior reajuste previsto é para o vice-governador, que poderá passar a receber R$ 34 mil, contra os atuais R$ 18.421,99. O aumento seria de 84,5%.
+
+Elaborado pela Comissão de Orçamento da Alerj, o projeto também prevê aumentos de 62,8% para os secretários estaduais e de 56,8% para os subsecretários.
+
+A proposta pode gerar um impacto superior a R$ 14,5 milhões por ano aos cofres públicos , segundo estimativa da Comissão de Orçamento. A votação ocorre em meio à previsão de déficit de quase R$ 14 bilhões no orçamento estadual de 2027.
+
+O texto chegou a entrar na pauta de votações na última quinta-feira (10), mas recebeu 17 emendas dos parlamentares, o que provocou o adiamento da análise.
+
+Entre as propostas de alteração está uma emenda apresentada pelo presidente da Alerj e governador eleito, Douglas Ruas (PL), que pretende abrir mão do salário de governador e continuar recebendo como inspetor de polícia.
+
+O projeto estabelece novos valores para os quatro principais níveis de remuneração do primeiro escalão do Executivo estadual.
+
+Na justificativa, a Comissão de Orçamento argumenta que os salários do primeiro escalão do governo estadual não são reajustados desde 2015 .
+
+Segundo o relatório apresentado pelos deputados, a inflação acumulada no período, medida pelo Índice Nacional de Preços ao Consumidor Amplo (IPCA), chegou a 89,56% .
+
+Os reajustes propostos, portanto, representariam uma recomposição parcial das perdas inflacionárias acumuladas nos últimos 11 anos.
+
+A comissão também argumenta que os novos salários aproximariam a remuneração das autoridades fluminenses dos valores pagos em outros estados do Sudeste.
+
+Atualmente, o governador de São Paulo recebe R$ 36.301,53 . No Espírito Santo, a remuneração é de R$ 36.165,63 . Em Minas Gerais, o salário chega a R$ 41.845,49 .
+
+Os valores também ficariam próximos aos pagos a prefeitos de grandes municípios fluminenses. Na capital, o prefeito recebe R$ 37.285,41 , enquanto o salário do prefeito de Niterói é de R$ 39.138,15 .
+
+Uma das 17 emendas apresentadas ao projeto é de autoria do presidente da Alerj e governador eleito, Douglas Ruas (PL). A proposta permite que um governador que também seja servidor público efetivo opte por continuar recebendo a remuneração do cargo de origem, em vez do salário previsto para o chefe do Executivo.
+
+Ruas é inspetor de polícia e afirmou que pretende manter a remuneração da carreira policial, atualmente em torno de R$ 14 mil .
+
+Com isso, caso o projeto seja aprovado com a emenda, ele poderá optar por não receber os R$ 36 mil previstos para o cargo de governador.
+
+"A minha vida já está devidamente organizada com a remuneração de policial. E é isso que eu vou receber", declarou Ruas.
+
+Presidente da Alerj e governador eleito, Douglas Ruas (PL). — Foto: Reprodução TV Globo
+
+O presidente da Assembleia afirmou que sua decisão de manter o salário de policial já estava tomada antes mesmo da discussão sobre o reajuste.
+
+A emenda, no entanto, não altera os valores propostos para os demais integrantes do primeiro escalão.
+
+A proposta enfrenta críticas de parlamentares da oposição, que questionam a prioridade dada ao reajuste das autoridades diante da situação salarial dos demais servidores estaduais.
+
+O deputado Flávio Serafini (PSOL) apresentou uma emenda para limitar o reajuste do primeiro escalão ao mesmo percentual autorizado para os servidores públicos estaduais em 2021 .
+
+Na ocasião, foi aprovada uma reposição de 24% , correspondente à inflação acumulada entre 2017 e 2021. O reajuste foi dividido em três parcelas, sendo que a última só foi implementada em novembro de 2026.
+
+Serafini criticou a diferença de tratamento entre as autoridades e os trabalhadores do estado, especialmente os profissionais da educação.
+
+"Hoje nós temos mais de 2 mil funcionários só na educação que recebem abaixo do salário mínimo e não dá para resolver o problema do primeiro escalão e deixar o professor e deixar quem recebe abaixo de um salário mínimo ainda sofrendo com os salários que recebem", afirmou.
+
+A remuneração média dos servidores estaduais está próxima de R$ 10 mil, valor inferior aos salários previstos para o primeiro escalão.
+
+Na rede estadual de ensino, o teto salarial da carreira de professor é de aproximadamente R$ 7,3 mil. Na Polícia Militar, a remuneração média é de R$ 13 mil. Na área da Saúde, o valor médio é de R$ 7,7 mil.
+
+Durante o início da gestão do governador em exercício, Ricardo Couto, o Palácio Guanabara admitia, nos bastidores, que os salários considerados baixos eram um obstáculo para o preenchimento de cargos do primeiro escalão.
+
+Além das críticas dentro da Assembleia, o projeto enfrenta uma tentativa de suspensão no Tribunal de Justiça do Rio de Janeiro (TJRJ). O deputado estadual Vitor Junior (PDT) ingressou com uma ação para impedir a votação do Projeto de Lei nº 8.552/2026.
+
+O parlamentar argumenta que a proposta não apresenta estudos detalhados sobre o impacto orçamentário do reajuste.
+
+Na ação, Vitor Junior pede, em caráter de urgência, que o projeto seja retirado da pauta até que a Justiça analise o caso.
+
+--- Texto da reportagem (Estadão) ---
+RIO – A Assembleia Legislativa do Rio de Janeiro (Alerj) aprovou nesta quarta-feira, 16, em caráter definitivo, o projeto que reajusta os salários do governador, do vice-governador, dos secretários e dos subsecretários estaduais. A proposta eleva a remuneração do chefe do Executivo de R$ 21.868,14 para R$ 36 mil, um aumento de 64,6%.
+
+O maior índice é o do vice-governador, cujo salário passa de R$ 18.421,99 para R$ 34 mil (84,6%). Os secretários passam a receber R$ 30 mil (62,8%). Para os subsecretários, o texto original prevê alta de R$ 16.579,79 para R$ 26 mil (56,8%). O projeto segue para sanção ou veto do governador em exercício, Ricardo Couto.
+
+A votação ocorreu por aclamação. As bancadas do PSOL, do PDT, do PT, PCdoB e os deputados Luiz Paulo (PSD), Carlos Minc (PSB) e Jari Oliveira (PSB) votaram contra a proposta.
+
+De autoria da Comissão de Orçamento da Alerj, o Projeto de Lei 8.552/2026 argumenta que os valores estão sem reajuste desde janeiro de 2015. Segundo a justificativa, a inflação medida pelo IPCA até setembro deste ano chegou a 89,56%.
+
+O impacto bruto anual é estimado entre R$ 14,68 milhões e R$ 16,36 milhões. A ementa do projero fala em reajuste “sem aumento de despesa”, e o texto condiciona os novos valores à ausência de aumento líquido dos gastos. A justificativa cita a economia de R$ 221 milhões projetada pelo governo com exonerações.
+
+Governador eleito e presidente da Alerj, Douglas Ruas (PL) afirma que não ficará com o salário de governador após tomar posse.
+
+“Eu não vou receber o subsídio de governador do estado do Rio de Janeiro”, declarou no dia 10.
+
+Inspetor da Polícia Civil, Ruas diz que pretende continuar com a remuneração da carreira, de cerca de R$ 14 mil. Para isso, apresentou uma emenda que permite ao governador que seja servidor efetivo optar pelo salário do cargo de origem.
+
+O governador, porém, defendeu a atualização para o restante do primeiro escalão. Ele sustenta que se trata de recomposição abaixo da inflação e que um secretário estadual recebe cerca de metade do que ganha um secretário da capital.
+
+O deputado Vitor Junior (PDT) recorreu ao Tribunal de Justiça para suspender a tramitação. Ele questiona o estudo de impacto, o cumprimento da Lei de Responsabilidade Fiscal e um suposto conflito de interesses de Ruas, que preside a Casa e assumirá o governo.
+
+No dia 10, o desembargador Ricardo Rodrigues Cardozo negou a liminar e deu dez dias para a Alerj prestar informações. A ação não teve o mérito julgado nessa decisão.
+
+TRE-PR diz que cumprirá decisão de Fux e entregará diploma de senador a Dallagnol
+
+Fux acusa Dino de desrespeitar decisão do STF e libera diplomação de Dallagnol ao Senado
+
+Janones sugere processar jornalistas pelo País; prática é reconhecida no STF como assédio judicial
+
+PT e MDB declaram apoio à reeleição de Alcolumbre para a Presidência do Senado
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Alerj aprova isenção de IPVA para motos de até 180 cilindradas no RJ
+Deram: G1 Rio, CNN Brasil (2 veículos)
+Resumo: Rio viu a frota de motos aumentar muito além dos carros Reprodução/TV Globo A Assembleia Legislativa do Rio de Janeiro (Alerj) aprovou, nesta quarta-feira (16), um projeto de lei que prevê isenção do Imposto sobre a Propriedade de Veículos Automotores (IPVA) para motocicletas, motonetas e ciclomotores de até 180 cilindradas no estado. A proposta é de autoria do deputado estadual Douglas Ruas (PL), governador eleito do Rio, e ainda depende de sanção do Governo do Estado para entrar em vigor. 📱Baixe o app do g1 para ver notícias do RJ em tempo real e de graça A medida busca reduzir os custos de...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/16/alerj-aprova-isencao-de-ipva-para-motos-de-ate-180-cilindradas-no-rj.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/nacional/sudeste/rj/deputados-aprovam-lei-e-zeram-ipva-de-motos-com-ate-180-cilindradas-no-rj/
+
+--- Texto da reportagem (G1 Rio) ---
+A Alerj aprovou nesta quarta-feira (16) projeto de lei que prevê a isenção de IPVA para motos de até 180 cilindradas no Rio de Janeiro.
+
+O benefício será limitado a 1 veículo por proprietário, de pessoas físicas ou empresas. As motocicletas novas e usadas devem estar regulares no Detran-RJ.
+
+O texto segue para análise do Governo do Estado, que terá 15 dias úteis para sancionar ou vetar. A proposta foi de autoria de Douglas Ruas.
+
+Rio viu a frota de motos aumentar muito além dos carros — Foto: Reprodução/TV Globo
+
+A Assembleia Legislativa do Rio de Janeiro (Alerj) aprovou, nesta quarta-feira (16), um projeto de lei que prevê isenção do Imposto sobre a Propriedade de Veículos Automotores (IPVA) para motocicletas, motonetas e ciclomotores de até 180 cilindradas no estado. A proposta é de autoria do deputado estadual Douglas Ruas (PL), governador eleito do Rio, e ainda depende de sanção do Governo do Estado para entrar em vigor.
+
+A medida busca reduzir os custos de trabalhadores e famílias que utilizam motocicletas como meio de transporte ou instrumento de trabalho , especialmente profissionais que atuam com entregas e transporte de passageiros.
+
+O benefício será limitado a um veículo por proprietário , tanto para pessoas físicas quanto para empresas enquadradas nas categorias previstas no projeto.
+
+A proposta contempla motocicletas novas e usadas, desde que estejam em situação regular no Departamento de Trânsito do Estado do Rio de Janeiro (Detran-RJ).
+
+O texto aprovado segue agora para análise do Governo do Estado, que terá prazo de até 15 dias úteis para sancionar ou vetar a proposta.
+
+Frota de motos cresce 65% no Rio em 10 anos e muda a mobilidade da cidade; veja por quê
+
+De acordo com o texto aprovado pela Alerj, a isenção será concedida a motocicletas, motonetas e ciclomotores com cilindrada de até 180 cm³.
+
+Pessoas físicas : isenção para uma única motocicleta por proprietário. Microempreendedores individuais (MEIs) : direito à isenção de um veículo, desde que atuem nas atividades previstas no projeto. Microempresas : benefício limitado a uma motocicleta para empresas que trabalham com motofrete, mototáxi ou entregas. Empresas de pequeno porte : isenção de um veículo para estabelecimentos que exercem essas mesmas atividades.
+
+A proposta também estabelece que os veículos deverão estar em situação regular no Detran-RJ para ter direito ao benefício.
+
+A isenção não será automática após a aprovação na Alerj. O projeto ainda precisa ser sancionado pelo Governo do Estado para se tornar lei.
+
+A proposta aprovada pela Alerj foi uma das medidas defendidas por Douglas Ruas durante a campanha eleitoral para o Governo do Rio de Janeiro.
+
+Ao comentar a aprovação, Ruas destacou o impacto da isenção no orçamento dos trabalhadores.
+
+“Sabemos que a motocicleta é essencial para muitos trabalhadores, que dependem dela para garantir o sustento de suas famílias. A medida vai aliviar o orçamento de quem trabalha duro e precisa do veículo para se deslocar ou exercer sua atividade profissional”, disse Ruas.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+SP acumula em 72 horas chuva prevista para 20 dias e tem 3 alertas da Defesa Civil no mesmo dia; rio Tietê transbordou
+
+Técnico do Mamelodi explica diferença entre PSG e Palmeiras após vice-campeonato; veja vídeo
+
+Tabata cede à bancada religiosa para tentar avançar com PL da Misoginia; governo rejeita
+
+Câmara aprova novas regras para venda e fabricação de suplementos; saiba quais
+
+--- Texto da reportagem (CNN Brasil) ---
+A Lei que zera o IPVA (Imposto sobre a Propriedade de Veículos Automotores) para motos com até 180 cilindradas foi aprovada nesta quarta-feira (16), na Assembleia Legislativa do Estado do Rio de Janeiro. Ela vale para motocicletas, motonetas e ciclomotores, tanto para Pessoas Físicas como para profissionais ou empresas que usam as motos como instrumento de trabalho.
+
+As Pessoas Jurídicas (PJ), terão que comprovar a utilização do veículo nas atividades de trabalho através de documentos competentes ou autorização dos órgãos responsáveis para conseguir a isenção do imposto. Já os cidadãos comuns, tem que manter o registro e o licenciamento do veículo regulares junto ao Detran-RJ.
+
+A isenção do IPVA vale somente para um veículo por CPF ou CNPJ, incluindo os MEIs, além daqueles que trabalham como motofrete, mototáxi e entregas.
+
+De acordo com a Lei que foi aprovada, cerca de 1,5 milhão de veículos devem ser beneficiados em todo o Estado do Rio de Janeiro. No entanto, o governo deixará de arrecadar aproximadamente R$ 144 milhões em impostos a partir do ano de 2027.
+
+A proposta da lei foi de autoria do então deputado Douglas Ruas (PL), mas também recebeu anexos do deputado estadual Luiz Paulo (PSD), que em 2023 também havia proposto medidas de isenção para as motos de baixa cilindrada. O texto segue para ser sancionado pelo governador em exercício, Ricardo Couto.
+
+=== NOTÍCIA 13 · editoria sugerida: Mundo ===
+Título: Ataque israelense mata pelo menos quatro soldados da paz nepaleses em instalações da ONU na Síria
+Deram: Reuters, NYT, Al Jazeera, BBC (4 veículos)
+Resumo: Ataque israelense mata pelo menos quatro soldados da paz nepaleses em instalações da ONU na Síria    Reuters
+Links: Reuters: https://news.google.com/rss/articles/CBMiyAFBVV95cUxQWTk3SGdvU2NzQjVCTXJzbkJoVTRGbWlQOFJKenV2NUpHWUpDeVNmRFU5Nkd5ZEJGTTlCUjJ2RlJwUlI3QTBvSWlsbDdwTEFfWmpfNWN5WU5RRm1PZVlEMlVDX3RIZnIwN1ZqTEYxUHNQUFV3d0E2emZ2cW1aV1lXN2F0OFEzaDlXMW5LWmJNLW9STHVsOS1ORGpEeHdfN095SWI0MWZOVjBzQVNzOEhSdEViOHR5VElLUng2RmwtRlFHUlFJanpuUw?oc=5 | NYT: https://www.nytimes.com/2026/12/16/world/middleeast/israel-un-peacekeepers-syria.html | Al Jazeera: https://www.aljazeera.com/video/newsfeed/2026/12/17/outrage-after-israeli-strike-on-un-facility-in-syria-kills-four?traffic_source=rss | BBC: https://www.bbc.co.uk/news/articles/c6j9mkke711no?at_medium=RSS&at_campaign=rss
+(Não consegui ler o texto completo; use o resumo e, se puder, abra os links.)
+
+=== NOTÍCIA 14 · editoria sugerida: Mundo ===
+Título: O primeiro-ministro israelense Eisenkot promete repressão enquanto protestos 'racistas' antigovernamentais se tornam violentos
+Deram: Reuters, BBC, NYT, Al Jazeera (4 veículos)
+Resumo: O primeiro-ministro israelense Eisenkot promete repressão enquanto protestos 'racistas' antigovernamentais se tornam violentos    Reuters
+Links: Reuters: https://news.google.com/rss/articles/CBMizgFBVV95cUxPMGJnVjY2LTlIX1pURmw4amhkNWh3cjRXVjEzNVNoSWUwdkNRWnltR1N6SzdUYUJ1SDhtTVVBb2h6MjEtbV9QaWlpT2FyZEl3d1FzWkVUckl4LV8zTDh1Vkx5QmVVZDVmdGJsbExJUDdKZjRsT2VySTZZdXpIVFhINVhlYnJkb2Y2RkJrTXJmMmtPMHlETVZRcmhfSUF1OThlVnpVNVgtXzhjajhGTG5qQkxZX3lYZGNEZExrNDNEdnpjYkxnVnZSSmxwTnZlZw?oc=5 | BBC: https://www.bbc.co.uk/news/articles/ckj05l606jggo?at_medium=RSS&at_campaign=rss | NYT: https://www.nytimes.com/2026/12/16/world/middleeast/eisenkot-israel-anti-arab-protests.html | Al Jazeera: https://www.aljazeera.com/video/newsfeed/2026/12/17/arabs-bear-the-brunt-of-anti-govt-protests-in-israel?traffic_source=rss
+
+--- Texto da reportagem (BBC) ---
+Thousands of people took part in an anti-government protest in Tel Aviv on Saturday night
+
+Israel's Prime Minister Gadi Eisenkot has pledged a crackdown on what he called "severe and racist incidents" by anti-government protesters, after police said people identified as Arabs were attacked during the latest demonstrations.
+
+Tuesday night's protest by right-wing activists in Jerusalem, which was smaller than one held in Tel Aviv on Saturday, saw racist chanting and attacks on passers-by and motorists.
+
+Local reports said a motorcyclist had suffered an accident as a result, a car with a woman inside had been smashed, while a bus driver had been assaulted and forced to abandon his vehicle.
+
+Eisenkot said such incidents had crossed a "red line" and had no place in Israeli society.
+
+"The government of Israel will not allow anarchy in the streets and will protect the personal security of all its citizens, Jews and Arabs alike, with full resolve," he warned on Wednesday.
+
+Police said four people had been arrested and that a special investigative team would be set up to identify more suspects.
+
+"If you are an Arab citizen of the state of Israel, I want to tell you this morning: I am ashamed," Foreign Minister Yair Lapid wrote on X.
+
+He accused former Prime Minister Benjamin Netanyahu and his allies of "openly trying to set the country on fire".
+
+Eisenkot's minority government of left-wing, centrist, right-wing and ultra-Orthodox Jewish parties took office last week, ousting Israel's longest-serving leader.
+
+The coalition won a confidence vote in parliament with the support of Arab-led parties, six weeks after an inconclusive election that saw neither Eisenkot's bloc nor Netanyahu's bloc of right-wing, far-right and ultra-Orthodox parties secure a majority.
+
+Netanyahu has condemned Eisenkot's reliance on the votes of Arab lawmakers, describing them as "supporters of terrorism" and calling for protests to bring the government down.
+
+On Saturday night, Netanyahu said he was "proud" of the thousands of people who took part in the anti-government protest in Tel Aviv, during which demonstrators chanted racist slogans, five police officers were injured, and more than 30 people were arrested.
+
+The following day, he said he would keep fighting the government "but without violence".
+
+Lyse Doucet: Ousted and in opposition, Netanyahu is already plotting his comeback
+
+Free bus travel for 16 and 17-year-olds in England and cheaper long-distance trains in PM's 10-year plan
+
+Britain's tap water is overwhelmingly safe. So why are some people worried?
+
+Blair was keen to build relationship with Putin, new files containing 1999 phone call reveal
+
+My £83 a year pension forecast was a shock - it's never too late to start saving
+
+When are roads busiest and have I missed the last post - your essential guide to Christmas
+
+Inside Cinema: How masculinity on the big screen reflects both pride and prejudice
+
+My £83 a year pension forecast was a shock - it's never too late to start saving
+
+Britain's tap water is overwhelmingly safe. So why are some people worried?
+
+Nvidia boss Huang admitted more sexual encounters with foreigners to members of US Congress
+
+Blair was keen to build relationship with Putin, new files containing 1999 phone call reveal
+
+New BBC £150 licence fee plan for every household set out by culture secretary
+
+Copyright © 2026 BBC. The BBC is not responsible for the content of external sites. Read about our approach to external linking.
+
+=== NOTÍCIA 15 · editoria sugerida: Mundo ===
+Título: Senado dos EUA aprova proibição de carros chineses no país até pelo menos 2042
+Deram: G1, Folha, CNN Brasil (3 veículos)
+Resumo: Toyota nacionaliza montagem de baterias de híbrido no Brasil com criação de centro técnico em Sorocaba (SP) Marcel Scinocca/g1 O Senado dos Estados Unidos aprovou por unanimidade, nesta quarta-feira (16), um projeto de lei que proíbe a presença de carros chineses no mercado americano até pelo menos 2042. A proposta é considerada a legislação mais importante para o setor automotivo do país em décadas. Segundo a agência de notícias Reuters, o texto ainda precisa passar pela Câmara dos Representantes, que pode votar a proposta ainda nesta quarta-feira. Se aprovada, a medida será enviada ao...
+Links: G1: https://g1.globo.com/carros/noticia/2026/12/16/senado-dos-eua-aprova-proibicao-de-carros-chineses-no-pais-ate-pelo-menos-2042.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/senado-aprova-politica-nacional-para-estimular-economia-circular-no-pais.shtml | CNN Brasil: https://www.cnnbrasil.com.br/internacional/senado-dos-eua-aprova-proibicao-de-carros-chineses-ate-2042/
+
+--- Texto da reportagem (G1) ---
+O Senado dos EUA aprovou por unanimidade, nesta quarta-feira (16), a proibição de carros chineses no país até pelo menos 2042. O projeto segue para a Câmara.
+
+A votação ocorre após pressão de montadoras como Toyota, GM e Volkswagen. A associação do setor argumenta que os veículos chineses representam riscos à segurança nacional.
+
+Durante a tramitação, senadores ajustaram as regras sobre a participação minoritária de investidores chineses. Os EUA já possuem tarifas superiores a 100% sobre esses veículos.
+
+Toyota nacionaliza montagem de baterias de híbrido no Brasil com criação de centro técnico em Sorocaba (SP) — Foto: Marcel Scinocca/g1
+
+O Senado dos Estados Unidos aprovou por unanimidade, nesta quarta-feira (16), um projeto de lei que proíbe a presença de carros chineses no mercado americano até pelo menos 2042 . A proposta é considerada a legislação mais importante para o setor automotivo do país em décadas.
+
+Segundo a agência de notícias Reuters, o texto ainda precisa passar pela Câmara dos Representantes , que pode votar a proposta ainda nesta quarta-feira. Se aprovada, a medida será enviada ao presidente Donald Trump , que poderá sancioná-la.
+
+A votação ocorre depois de uma pressão de grandes montadoras que atuam nos Estados Unidos, como Toyota , General Motors ( GM ) e Volkswagen . Em novembro, uma associação que representa as fabricantes pediu ao Congresso que aprovasse uma proibição permanente de veículos chineses no país.
+
+A Alliance for Automotive Innovation, entidade que reúne quase todas as principais montadoras do mercado americano, argumenta que a entrada desses veículos representa riscos à segurança nacional e ameaça os investimentos feitos pelas fabricantes no país.
+
+"Precisamos proteger o mercado dos Estados Unidos de uma enxurrada de importações chinesas que trazem risco de vigilância e colocam em desvantagem os fabricantes atuais que fizeram investimentos de longo alcance nas comunidades americanas", afirmou John Bozzella, presidente da associação, em declaração citada pela Reuters, em novembro.
+
+Durante a tramitação no Senado, os parlamentares fizeram uma alteração no limite de participação de investidores chineses em empresas do setor automotivo.
+
+A mudança trata das situações em que uma participação minoritária — quando investidores possuem uma parcela menor de uma empresa, sem necessariamente controlá-la — já seria suficiente para que as exigências da lei fossem aplicadas. O ajuste permitiu destravar a aprovação do projeto.
+
+"Se veículos chineses entrarem nos EUA artificialmente subsidiados, isso representará um evento de extinção para esta indústria", afirmou a senadora americana Elissa Slotkin, democrata pelo estado de Michigan.
+
+A legislação permite que o Departamento de Comércio prorrogue a proibição por tempo indeterminado, sob a justificativa de segurança nacional, o que poderia, na prática, manter os veículos chineses fora do mercado americano — o mais lucrativo do mundo para a venda de automóveis — por pelo menos uma geração.
+
+Os Estados Unidos já mantêm restrições que, na prática, impedem montadoras chinesas de vender ou fabricar carros de passeio no país.
+
+➡️ As regras foram adotadas no início de 2025, durante o governo de Joe Biden, diante do risco de que dados sensíveis dos motoristas fossem enviados à China.
+
+Além dessas barreiras, o país cobra tarifas superiores a 100% sobre veículos elétricos chineses. Agora, as montadoras defendem uma lei que estabeleça a proibição de forma permanente.
+
+A posição de Donald Trump, no entanto, gerou preocupação no setor. Em setembro, o presidente afirmou à "Fox News" que aceitaria que empresas chinesas produzissem carros em território americano.
+
+O governo chinês, por sua vez, já criticou propostas anteriores de restrição às empresas do país . O Ministério das Relações Exteriores da China pediu aos Estados Unidos que respeitassem "as leis da economia de mercado e os princípios da concorrência justa". O governo também classificou medidas contra empresas chinesas como " repressão injustificada ".
+
+Em novembro, a Alliance for Automotive Innovation pediu que o Congresso aproveitasse o curto período de votações após as eleições de meio de mandato para concluir a análise do projeto.
+
+A entidade reúne fabricantes como Toyota , GM , Volkswagen , Ford , Honda , Hyundai , BMW , Mercedes-Benz , Nissan e Stellantis , entre outras.
+
+Na ocasião, Bozzella também citou o avanço dos veículos produzidos na China no mercado europeu como argumento para a aprovação da medida. Segundo ele, a União Europeia importou mais de 1,1 milhão de veículos chineses nos oito primeiros meses de 2026, volume superior ao registrado durante todo o ano de 2025.
+
+O projeto já havia avançado em julho, quando foi aprovado por uma comissão do Senado. Na Câmara dos Representantes, a proposta também contava com mais de 100 parlamentares como coautores.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+SP acumula em 72 horas chuva prevista para 20 dias e tem 3 alertas da Defesa Civil no mesmo dia; rio Tietê transbordou
+
+Técnico do Mamelodi explica diferença entre PSG e Palmeiras após vice-campeonato; veja vídeo
+
+Tabata cede à bancada religiosa para tentar avançar com PL da Misoginia; governo rejeita
+
+Câmara aprova novas regras para venda e fabricação de suplementos; saiba quais
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+São Paulo O Senado aprovou nesta quarta-feira (16) o projeto de lei 1.847/2022, que institui a Política Nacional de Economia Circular , novo marco regulatório que pretende estimular a transformação do modelo de produção e consumo no Brasil.
+
+A proposta estabelece diretrizes para reduzir a geração de resíduos, prolongar a vida útil de produtos e materiais e diminuir a dependência da extração de novos recursos naturais. O texto segue agora para sanção do presidente Luiz Inácio Lula da Silva (PT).
+
+Aprovada após quatro anos de tramitação, a política procura estabelecer as bases para a transição de uma economia linear, baseada na lógica de extrair, produzir e descartar, para um sistema em que produtos e matérias-primas permaneçam em circulação pelo maior tempo possível , com recuperação de valor e regeneração dos ecossistemas.
+
+A mudança não se limita à ampliação da reciclagem . Um dos principais fundamentos da economia circular é alterar a maneira como produtos, serviços e processos são concebidos, de modo que o desperdício e a poluição sejam evitados desde o início do processo produtivo . Isso inclui desenvolver produtos mais duráveis, reparáveis, reutilizáveis e recicláveis, além de estimular modelos de negócio que privilegiem o uso compartilhado em vez da propriedade individual.
+
+"É motivo de celebração para o desenvolvimento do país. Este é um marco regulatório que pode colocar o Brasil na vanguarda da transição rumo à economia circular no mundo", afirma Luisa Santiago, diretora executiva para a América Latina da Fundação Ellen MacArthur, organização internacional que participou das discussões sobre o projeto junto a parlamentares brasileiros.
+
+"O texto aprovado acelera a transição por meio do redesenho dos produtos, processos e modelos de negócio, além de contemplar o princípio fundamental da regeneração da natureza e a transição justa", diz Santiago, para quem a política aprovada poderá levar o país a um desenvolvimento de "baixo carbono, justo, próspero e duradouro".
+
+Para Beatriz Luz, presidente do Instituto Brasileiro de Economia Circular (Ibec), a medida chega em um momento importante no cenário internacional. "Na última terça-feira [15], a União Europeia apresentou o texto do aguardado EU Circular Economy Act, que estabelece critérios rígidos de ecodesign, rastreabilidade, reparabilidade e reciclabilidade para os produtos que entram e que circulam nos países do bloco", explica.
+
+"A economia circular deixará de ser um plano voluntário para se tornar exigência regulatória, padronizando conceitos, diretrizes e objetivos entre todos os membros, com impactos que vão além da Europa. O Brasil, por exemplo, precisará se adaptar para fortalecer negócios diante de novos requisitos e parâmetros de circularidade, qualificando exportações e ampliando soluções de valor agregado", avalia Luz.
+
+A política aprovada agora no país se aplica a diferentes atividades econômicas, incluindo indústria, comércio, agropecuária e serviços. Entre seus instrumentos estão a criação do Fórum Nacional de Economia Circular, com participação paritária do poder público, do setor empresarial e da sociedade civil, e a elaboração de planos de ação nacionais e estaduais.
+
+A legislação também prevê o incentivo à pesquisa e à inovação, o financiamento de tecnologias e modelos de negócio circulares e a adoção de critérios de sustentabilidade nas compras públicas. Na prática, licitações deverão considerar, além do preço de aquisição, os custos operacionais e os de destinação final dos produtos. Bens recondicionados, remanufaturados, reciclados ou recicláveis poderão ser priorizados, conforme regulamentação.
+
+Outro ponto importante é o reconhecimento do direito do consumidor de reparar seus produtos, coisa que nem sempre acontece dentro da lógica de obsolescência programada de certos bens. A lei ainda prevê um Mecanismo de Transição Justa, destinado a apoiar regiões, setores econômicos e trabalhadores mais afetados pelas mudanças, com acesso a financiamento, assistência técnica, formação profissional e oportunidades de emprego em novas atividades.
+
+O texto reconhece, por exemplo, o conhecimento acumulado por catadores de materiais recicláveis sobre a reciclabilidade dos produtos e prevê a valorização de saberes de povos originários e pequenos agricultores na utilização regenerativa dos recursos naturais.
+
+A aprovação ocorre depois de o governo federal ter estruturado instrumentos para colocar a economia circular em prática. Em maio de 2025, o Fórum Nacional de Economia Circular aprovou um plano de ação com 18 objetivos e mais de 70 iniciativas para os dez anos seguintes. O documento, elaborado com participação de ministérios, empresas e organizações da sociedade civil, foi concebido para orientar medidas de redução de desperdícios, otimização de recursos e descarbonização da economia.
+
+Na ocasião, Luisa Santiago afirmou à Folha que o plano executivo já estaria pronto quando a política nacional fosse aprovada. A estratégia, segundo ela, é fazer com que o plano funcione como instrumento de execução da legislação, articulado a outras iniciativas do governo, como o Plano Clima e a Estratégia Nacional de Descarbonização da Indústria.
+
+A economia circular é apontada como uma das respostas aos desafios da poluição por plásticos, das mudanças climáticas e da perda de biodiversidade . Segundo estimativas citadas pela Fundação Ellen MacArthur, mudanças no modelo de produção e consumo poderiam reduzir em 80% o volume anual de plásticos que chega aos oceanos até 2040. A transformação também poderia contribuir para enfrentar as emissões associadas à produção de bens e alimentos, responsáveis por cerca de 45% das emissões globais de gases de efeito estufa.
+
+=== NOTÍCIA 16 · editoria sugerida: Religião ===
+Título: Leão XIV conversa por telefone com presidente de Israel sobre situação na Terra Santa
+Deram: Vatican News (1 veículo)
+Resumo: Em diálogo com Isaac Herzog, o Papa manifestou preocupação com a emergência humanitária na Faixa de Gaza e as repetidas violências contra a população civil na Cisjordânia. Pontífice também destacou a importância das comunidades cristãs na Terra Santa e defendeu a retomada do diálogo diplomático em favor da paz. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/papa/news/2026-12/papa-leao-xiv-telefonema-presidente-estado-israel-isaac-herzog.html
+
+--- Texto da reportagem (Vatican News) ---
+O Papa Leão XIV conversou por telefone, na tarde desta quarta-feira, 16 de dezembro, com o presidente do Estado de Israel, Isaac Herzog. Segundo comunicado da Sala de Imprensa da Santa Sé, o diálogo abordou a situação na Terra Santa, com particular atenção à emergência humanitária na Faixa de Gaza e à violência contra a população civil na Cisjordânia.
+
+A conversa, definida como cordial pelo Vaticano, ocorreu poucos dias depois da conclusão da festa judaica de Hanukkah e às vésperas das celebrações natalinas. Nesse contexto, foi ressaltada a importância das comunidades cristãs na Terra Santa, especialmente neste período marcado por celebrações religiosas para cristãos e judeus.
+
+Durante o telefonema, o Pontífice e o presidente israelense também manifestaram preocupação com a situação humanitária na Faixa de Gaza, onde a população civil continua enfrentando condições extremamente difíceis. A Santa Sé igualmente chamou a atenção para os repetidos episódios de violência contra civis na Cisjordânia.
+
+Ao final da conversa, foi expressado o desejo de que o diálogo diplomático possa ser retomado, favorecendo a construção de uma paz justa e duradoura na região.
+
+O contato telefônico dá continuidade aos esforços diplomáticos da Santa Sé em favor da paz no Oriente Médio, da proteção das populações civis e da preservação da presença das comunidades cristãs na terra onde nasceu o cristianismo.
+
+Em 3 de abril de 2026, os dois Chefes de Estado também falaram por telefone, oportunidade em que foi reiterada a necessidade de reabrir o diálogo diplomático “em vista de uma paz justa e duradoura em todo o Oriente Médio”. Também naquela ocasião foi destacada a importância de proteger os civis e promover o respeito ao direito internacional e humanitário.
+
+Antes ainda, em 4 de setembro de 2025, o Pontífice havia recebido em audiência o presidente israelense , ocasião em que foi analisada a situação no Oriente Médio e, em particular, a tragédia de Gaza. Foi expresso naquele encontro o desejo da libertação de todos os reféns e reiterado, por parte da Santa Sé, a “solução dos dois Estados como única saída para a guerra”. Também foi dada atenção para a importância das comunidades cristãs e seu empenho em todo o Oriente Médio em favor do desenvolvimento humano e social, especialmente nos setores da educação, da promoção da coesão social e da estabilidade da região.
+
+=== NOTÍCIA 17 · editoria sugerida: Religião ===
+Título: A proximidade do Papa com as populações afetadas pelo terremoto na China
+Deram: Vatican News (1 veículo)
+Resumo: Na audiência geral desta quarta-feira na Sala Paulo VI, Leão XIV dirigiu seu pensamento àqueles que perderam a vida no terremoto ocorrido no último dia 14 de dezembro nas províncias de Gansu e Ningxia, que causou mais de 60 vítimas Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/papa/news/2026-12/papa-leao-xiv-apelo-terremoto-china-proximidade-solidariedade.html
+
+--- Texto da reportagem (Vatican News) ---
+O terremoto de magnitude 5,8, ocorrido na madrugada de segunda-feira, 14 de dezembro, no noroeste da China, causou vítimas e danos. As imagens do desabamento de moradias precárias e do frio intenso que atingiu essa região do país comoveram muitas pessoas. Também o Papa Leão XIV, na audiência geral desta quarta-feira, 15 de dezembro, na Sala Paulo VI, expressou sua proximidade.
+
+Dirijo meu pensamento às populações atingidas pelo devastador terremoto ocorrido na última segunda-feira nas províncias chinesas de Gansu e Ningxia. Rezo pelas vítimas e pelos feridos. Expresso minha proximidade a todos aqueles que sofrem e meu incentivo àqueles que estão empenhados nas operações de socorro. Sobre todos, invoco a bênção do Todo-Poderoso para que traga conforto e alívio à dor.
+
+Sessenta e dois mortos e 147 feridos: esse é o balanço do terremoto que teve como epicentro a província de Gansu, onde, segundo informações da agência de notícias Xinhua, 7.525 pessoas foram evacuadas. Dois dias após o terremoto, com as operações de busca e resgate praticamente concluídas, a principal preocupação das autoridades locais é garantir abrigo aos desabrigados, que enfrentam fortes nevascas e temperaturas mínimas entre 7 e 15 graus abaixo de zero. Nas aldeias atingidas, foram montados acampamentos e distribuídos alojamentos pré-fabricados, fogões, cobertores e itens de primeira necessidade. De acordo com uma primeira avaliação, mais de 6.300 residências foram danificadas ou destruídas. Muitas das casas que desabaram foram construídas com barro e madeira, materiais ainda amplamente utilizados nas zonas rurais do noroeste do país.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- **10:00, Senado:** sessão não deliberativa
+- **14:00, Senado:** sessão especial, Celebrar os 40 anos do Sindicato das Indústrias da Informação do Distrito Federal (Sinfor-DF).
+Câmara:
+- Sem evento principal.
