@@ -1,0 +1,375 @@
+{
+ "formato": "lousa",
+ "noticia": 4,
+ "titulo": "Banco não poderá recusar conta só porque o cliente é político",
+ "editoria": "Brasil · Seus direitos · Bancos",
+ "manchete": "Banco terá de explicar por escrito se recusar político",
+ "youtube": {
+  "titulo": "Político pode ter conta recusada no banco? O Congresso acabou de decidir",
+  "descricao": "Na quarta-feira (16), a Câmara dos Deputados aprovou o projeto que proíbe bancos de recusar conta ou crédito a pessoas politicamente expostas só por essa condição. O texto vai à sanção presidencial.\n\nO projeto nasceu em 2023, com a deputada Dani Cunha, previa até quatro anos de prisão para quem recusasse e foi muito criticado. Em dezembro de 2026, o Senado tirou a prisão e deixou multas e regras de justificativa. A Câmara aceitou quase tudo, mas recolocou a proteção a investigados.\n\nO que está em jogo: de um lado, quem diz que parentes de políticos são barrados sem explicação. Do outro, bancos e entidades que alertam que o texto pode atrapalhar o combate à lavagem de dinheiro.\n\nO que muda: o banco que recusar terá de explicar por escrito em cinco dias úteis, o cliente poderá recorrer em 30 dias úteis, e atraso gera multa de R$ 10 mil por dia. Para a maioria dos clientes, nada muda no dia a dia.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\nFontes: Agência Câmara, Congresso em Foco, Correio da Manhã, Terra, Metrópoles, Times Brasil, Politize",
+  "tags": ["pessoa politicamente exposta", "PEP", "banco", "conta bancária", "PL 2720/2023", "Câmara dos Deputados", "Senado", "lavagem de dinheiro", "Dani Cunha", "Febraban"]
+ },
+ "miniatura": { "texto": "Banco não pode *recusar* político?", "apoio": "A Câmara aprovou. Falta a sanção.", "pessoa": "Elmar Nascimento", "foto": "plenário da Câmara dos Deputados" },
+ "short": { "manchete": "Banco terá de explicar por escrito se recusar político", "cenas": [3, 19, 32, 48] },
+ "fontes": [
+  { "veiculo": "Agência Câmara", "titulo": "Câmara aprova projeto que proíbe banco de negar abertura de conta a pessoa politicamente exposta (16/12/2026)", "url": "https://www.camara.leg.br/noticias/1330641-camara-aprova-projeto-que-proibe-banco-de-negar-abertura-de-conta-a-pessoa-politicamente-exposta" },
+  { "veiculo": "Agência Câmara", "titulo": "Câmara aprova punição a quem se recusar a abrir conta ou conceder crédito a pessoa politicamente exposta (2023)", "url": "https://www.camara.leg.br/noticias/971621-camara-aprova-punicao-a-quem-se-recusar-a-abrir-conta-ou-conceder-credito-a-pessoa-politicamente-exposta" },
+  { "veiculo": "Congresso em Foco", "titulo": "Câmara aprova punição a quem discriminar políticos, parentes ou réus (15/6/2023)", "url": "https://congressoemfoco.com.br/noticia/9722/camara-aprova-punicao-a-quem-discriminar-politicos-parentes-ou-reus" },
+  { "veiculo": "Congresso em Foco", "titulo": "Senado aprova urgência à pena para discriminação bancária a políticos (8/12/2026)", "url": "https://www.congressoemfoco.com.br/noticia/132297/senado-aprova-urgencia-a-pena-para-discriminacao-bancaria-a-politicos" },
+  { "veiculo": "Correio da Manhã", "titulo": "Alcolumbre pauta punição a bancos que discriminem políticos (8/12/2026)", "url": "https://www.correiodamanha.com.br/colunistas/tales-faria/2026/12/341659-alcolumbre-pauta-punicao-a-bancos-que-discriminem-politicos.html" },
+  { "veiculo": "Correio da Manhã", "titulo": "Cid Gomes retira pena de prisão para bancos em projeto sobre pessoas expostas politicamente (10/12/2026)", "url": "https://www.correiodamanha.com.br/politica/2026/12/342593-cid-gomes-retira-pena-de-prisao-para-bancos-em-projeto-sobre-pessoas-expostas-politicamente.html" },
+  { "veiculo": "Times Brasil", "titulo": "Febraban alerta para lavagem de dinheiro em projeto sobre discriminação bancária de políticos (dezembro de 2026)", "url": "https://timesbrasil.com.br/empresas-e-negocios/bancos-fintechs/febraban-alerta-lavagem-dinheiro-projeto-discriminacao-bancaria-politicos/" },
+  { "veiculo": "Terra", "titulo": "Senado aprova punição a bancos por discriminação de políticos, mas exclui investigados e réus (15/12/2026)", "url": "https://www.terra.com.br/noticias/brasil/politica/senado-aprova-punicao-a-bancos-por-discriminacao-de-politicos-mas-exclui-investigados-e-reus,77bed2791c80b4e7217f433ccbd520eapvvkemda.html" },
+  { "veiculo": "Metrópoles", "titulo": "Senado aprova punição a bancos que negarem conta ou crédito a políticos (15/12/2026)", "url": "https://www.metropoles.com/brasil/senado-aprova-punicao-a-bancos-que-negarem-conta-ou-credito-a-politicos" },
+  { "veiculo": "Politize", "titulo": "PL 2720/2023: pessoas politicamente expostas sofrem discriminação?", "url": "https://www.politize.com.br/pessoas-politicamente-expostas/" }
+ ],
+ "cenas": [
+  { "ato": "inicio", "capitulo": "Uma conta *negada*", "quadro": "novo", "fala": "Imagine chegar ao banco para abrir uma conta e ouvir: \"não vai dar\". Sem explicação, sem papel, sem nada. E você nem fez nada de errado.",
+    "elementos": [
+     { "id": "agencia", "foto": "Agência do Banco do Brasil fachada", "legenda": "Banco", "onde": "centro", "tam": "m", "em": "chegar", "reserva": "banco" },
+     { "id": "b1", "boneco": "mao_na_cabeca", "onde": "esq_baixo", "tam": "m", "em": "banco", "balao": { "texto": "NÃO", "em": "não vai dar", "tipo": "fala" } }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Uma conta *negada*", "quadro": "mesmo", "fala": "Agora imagine que o motivo seja só o seu sobrenome: você é filho, irmão ou mulher de um político. É isso que muita gente do meio político diz que acontece.",
+    "elementos": [
+     { "id": "fil1", "boneco": "parado", "onde": "baixo", "tam": "p", "dy": 60, "em": "filho" },
+     { "id": "fil2", "boneco": "parado", "onde": "dir_baixo", "tam": "p", "em": "irmão" },
+     { "id": "davi", "rosto": "Davi Alcolumbre", "onde": "esq_alto", "tam": "p", "rotulo": "Davi Alcolumbre", "em": "um político" }
+    ],
+    "setas": [ { "de": "fil1", "para": "b1", "em": "filho" }, { "de": "davi", "para": "b1", "em": "um político", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Uma conta *negada*", "quadro": "mesmo", "fala": "O Congresso acabou de responder. Mas para entender a resposta, precisamos voltar no tempo e descobrir por que o banco olha tanto para essas pessoas.",
+    "elementos": [
+     { "id": "relogio", "icone": "relogio", "onde": "dir", "tam": "p", "em": "voltar no tempo" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "agencia", "tipo": "circulo", "em": "o banco", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "O que é *PEP*", "quadro": "novo", "fala": "No jargão dos bancos, existe a PEP: a pessoa politicamente exposta. É quem ocupa, ou ocupou, cargo de poder, como deputado, ministro, governador, prefeito.",
+    "elementos": [
+     { "id": "pep", "icone": "caixa", "texto_icone": "PEP", "onde": "centro", "tam": "g", "em": "PEP" },
+     { "id": "cong", "foto": "Congresso Nacional Brasília", "legenda": "Congresso", "onde": "esq", "tam": "p", "em": "deputado", "reserva": "congresso" },
+     { "id": "gov", "icone": "governo", "onde": "alto", "tam": "p", "em": "governador" },
+     { "id": "pref", "foto": "Prefeitura Paço Municipal", "legenda": "Prefeitura", "onde": "dir", "tam": "p", "em": "prefeito", "reserva": "predio" }
+    ],
+    "setas": [ { "de": "cong", "para": "pep", "em": "deputado" }, { "de": "gov", "para": "pep", "em": "governador" }, { "de": "pref", "para": "pep", "em": "prefeito" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O que é *PEP*", "quadro": "mesmo", "fala": "A lista inclui também ministros do Supremo, dirigentes de partidos e vereadores. Mas não para por aí: vale para a família e para quem faz negócio com essas pessoas.",
+    "elementos": [
+     { "id": "stf", "foto": "Supremo Tribunal Federal Brasília", "legenda": "Supremo", "onde": "esq_baixo", "tam": "p", "dy": 55, "em": "Supremo", "reserva": "tribunal" },
+     { "id": "grupo", "icone": "grupo", "onde": "dir_baixo", "tam": "p", "em": "família" }
+    ],
+    "setas": [ { "de": "grupo", "para": "pep", "em": "família" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O que é *PEP*", "quadro": "mesmo", "fala": "Família, no caso, é parente em linha direta até o segundo grau: pais, filhos, avós, netos. Mais cônjuge, companheiro, enteados e os chamados estreitos colaboradores.",
+    "elementos": [
+     { "id": "colab", "boneco": "segurando", "item": "documento", "onde": "baixo", "tam": "p", "em": "estreitos colaboradores" }
+    ],
+    "setas": [ { "de": "colab", "para": "pep", "em": "estreitos colaboradores" } ], "marcas": [ { "alvo": "grupo", "tipo": "sublinha", "em": "segundo grau", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Por que *vigiar*", "quadro": "novo", "fala": "Por que o banco olha com lupa? Porque quem lida com dinheiro público, toma decisões grandes e tem informação privilegiada está mais exposto a riscos de corrupção e lavagem de dinheiro.",
+    "elementos": [
+     { "id": "banco2", "icone": "banco", "onde": "centro", "tam": "m", "em": "o banco" },
+     { "id": "lupa", "icone": "lupa", "onde": "alto", "tam": "m", "em": "lupa" },
+     { "id": "pilha", "icone": "pilha_dinheiro", "onde": "esq", "tam": "m", "em": "dinheiro público" },
+     { "id": "alerta", "icone": "alerta", "onde": "dir", "tam": "m", "em": "lavagem de dinheiro" }
+    ],
+    "setas": [ { "de": "pilha", "para": "banco2", "em": "dinheiro público" }, { "de": "banco2", "para": "alerta", "em": "corrupção", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Por que *vigiar*", "quadro": "mesmo", "fala": "Os especialistas ressaltam que isso é questão de exposição a risco, não de caráter. Ninguém está dizendo que todo político é culpado.",
+    "elementos": [
+     { "id": "bpen", "boneco": "pensando", "onde": "baixo", "tam": "p", "dy": 110, "em": "questão de exposição", "balao": { "texto": "risco, não culpa", "em": "não de caráter", "tipo": "pensa" } }
+    ],
+    "setas": [], "marcas": [ { "alvo": "alerta", "tipo": "x", "em": "culpado", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Por que *vigiar*", "quadro": "mesmo", "fala": "Por isso, os bancos têm de fazer uma diligência reforçada com essa turma: identificar, acompanhar as movimentações e avisar o Coaf, o órgão que recebe alertas de movimentação suspeita.",
+    "elementos": [
+     { "id": "lupa2", "icone": "lupa", "onde": "esq_alto", "tam": "p", "em": "acompanhar" },
+     { "id": "coaf", "icone": "caixa", "texto_icone": "COAF", "onde": "dir_alto", "tam": "p", "em": "Coaf" }
+    ],
+    "setas": [ { "de": "lupa2", "para": "banco2", "em": "acompanhar" }, { "de": "banco2", "para": "coaf", "em": "avisar", "fluxo": "documento" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Por que *vigiar*", "quadro": "novo", "fala": "Para achar essas pessoas, o banco consulta listas públicas, como a do Portal da Transparência. Mas elas não são completas, então o cliente também declara a condição ao abrir a conta.",
+    "elementos": [
+     { "id": "cnpep", "icone": "caixa", "texto_icone": "CNPEP", "onde": "alto", "tam": "m", "em": "listas públicas" },
+     { "id": "cli", "boneco": "segurando", "item": "documento", "onde": "esq", "tam": "m", "em": "o cliente", "vai_para": { "onde": "centro", "em": "declara" } },
+     { "id": "banco3", "icone": "banco", "onde": "dir", "tam": "m", "em": "abrir a conta" }
+    ],
+    "setas": [ { "de": "cli", "para": "banco3", "em": "abrir a conta" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Por que *vigiar*", "quadro": "mesmo", "fala": "Pelo Poder360, essas listas somam cerca de 112 mil nomes. É uma vigilância que existe há anos e, em si, nunca foi o centro da polêmica.",
+    "elementos": [
+     { "id": "n112", "numero": "112 mil", "onde": "baixo", "tam": "p", "rotulo": "nomes nas listas", "em": "112 mil" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "n112", "tipo": "circulo", "em": "112 mil", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*", "quadro": "novo", "fala": "A polêmica começa em junho de 2023. A deputada Dani Cunha, filha do ex-presidente da Câmara Eduardo Cunha, apresenta um projeto para punir quem discrimine essas pessoas.",
+    "elementos": [
+     { "id": "jun", "icone": "folhinha", "texto_icone": "JUN|2023", "onde": "esq_baixo", "tam": "p", "em": "junho de 2023" },
+     { "id": "dani", "rosto": "Dani Cunha", "onde": "esq", "tam": "m", "rotulo": "Dani Cunha", "em": "Dani Cunha" },
+     { "id": "edu", "rosto": "Eduardo Cunha", "onde": "dir", "tam": "m", "rotulo": "Eduardo Cunha", "em": "Eduardo Cunha" }
+    ],
+    "setas": [ { "de": "dani", "para": "edu", "rotulo": "filha", "em": "filha" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*", "quadro": "mesmo", "fala": "O texto é o Projeto de Lei 2720 de 2023. Ele diz que o banco não pode negar conta, crédito ou outro serviço a uma PEP só por ser uma PEP.",
+    "elementos": [
+     { "id": "pl", "icone": "caixa", "texto_icone": "PL 2720/2023", "onde": "alto", "tam": "m", "em": "2720" },
+     { "id": "banco4", "icone": "banco", "onde": "dir_baixo", "tam": "m", "dy": 20, "em": "o banco" },
+     { "id": "carim", "icone": "carimbo", "texto_icone": "NEGADO", "onde": "baixo", "tam": "p", "em": "negar" }
+    ],
+    "setas": [ { "de": "carim", "para": "banco4", "em": "negar", "cor": "vermelho" } ], "marcas": [ { "alvo": "carim", "tipo": "x", "em": "negar conta", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*", "quadro": "novo", "fala": "E a versão de 2023 ia longe: previa prisão de dois a quatro anos, mais multa, para quem recusasse. A proteção alcançava até réus em processo sem condenação definitiva.",
+    "elementos": [
+     { "id": "mart", "icone": "martelo", "onde": "esq", "tam": "m", "em": "prisão" },
+     { "id": "n24", "numero": "2 a 4", "onde": "alto", "tam": "m", "rotulo": "anos de prisão", "em": "dois a quatro anos" },
+     { "id": "trib", "icone": "tribunal", "onde": "dir", "tam": "m", "em": "réus" },
+     { "id": "etq", "icone": "etiqueta", "texto_icone": "sem condenação definitiva", "onde": "dir_baixo", "tam": "p", "em": "sem condenação definitiva" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*", "quadro": "mesmo", "fala": "Os deputados aprovaram em 14 de junho de 2023, por 252 votos a 163. E de lá, o texto seguiu para o Senado.",
+    "elementos": [
+     { "id": "graf", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "A favor", "valor": 252, "texto": "252" }, { "rotulo": "Contra", "valor": 163, "texto": "163" } ], "destaque": 0 }, "onde": "baixo", "tam": "m", "em": "252" },
+     { "id": "sen15", "foto": "Federal Senate of Brazil building", "legenda": "Senado", "onde": "esq_baixo", "tam": "p", "em": "o Senado", "reserva": "congresso" }
+    ],
+    "setas": [ { "de": "graf", "para": "sen15", "em": "o Senado", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*", "quadro": "novo", "fala": "Foi uma votação cheia de críticas, de esquerda e de direita. O argumento era que o projeto criaria um privilégio para quem já tem poder.",
+    "elementos": [
+     { "id": "fern", "rosto": "Fernanda Melchionna", "onde": "esq", "tam": "m", "rotulo": "Fernanda Melchionna", "em": "esquerda" },
+     { "id": "marcel", "rosto": "Marcel van Hattem", "onde": "dir", "tam": "m", "rotulo": "Marcel van Hattem", "em": "direita" },
+     { "id": "cit", "citacao": { "texto": "cria privilégios", "autor": "Fernanda Melchionna" }, "onde": "alto", "tam": "m", "em": "privilégio" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*", "quadro": "mesmo", "fala": "Do lado de quem defendia, a lógica era outra: um parente de político não pode ter a conta bloqueada só por causa do parentesco. Foi o que disse o líder do União Brasil, Elmar Nascimento.",
+    "elementos": [
+     { "id": "elmar", "rosto": "Elmar Nascimento", "onde": "baixo", "tam": "m", "rotulo": "Elmar Nascimento", "em": "Elmar Nascimento", "balao": { "texto": "só por ser parente?", "em": "parentesco", "tipo": "pensa" } }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*", "quadro": "mesmo", "fala": "O deputado Marcel van Hattem previu, naquele debate, aumento de juros. A tese era que o banco, sem poder recusar, repassaria o risco para todo mundo.",
+    "elementos": [
+     { "id": "etqj", "icone": "etiqueta", "texto_icone": "juros ↑", "onde": "dir_alto", "tam": "p", "dx": 120, "em": "juros" },
+     { "id": "b18", "boneco": "mao_na_cabeca", "onde": "dir_baixo", "tam": "p", "dx": 120, "em": "todo mundo" }
+    ],
+    "setas": [ { "de": "etqj", "para": "b18", "em": "repassaria", "cor": "vermelho", "curva": 0 } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*", "quadro": "geral", "fala": "Depois de aprovado na Câmara, o projeto foi para o Senado em junho de 2023. E ali ficou parado por mais de três anos.",
+    "elementos": [
+     { "id": "ampu", "icone": "ampulheta", "onde": "esq_baixo", "tam": "p", "em": "parado" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Dois *lados*", "quadro": "novo", "fala": "De um lado, quem acha que bancos barram políticos e parentes sem explicação. Do outro, quem diz que sem esse rigor, o dinheiro sujo passa.",
+    "elementos": [
+     { "id": "b20", "boneco": "pensando", "onde": "esq", "tam": "m", "em": "De um lado", "balao": { "texto": "por quê?", "em": "sem explicação", "tipo": "pensa" } },
+     { "id": "balanca", "icone": "balanca", "onde": "centro", "tam": "m", "em": "bancos barram" },
+     { "id": "banco5", "icone": "banco", "onde": "dir", "tam": "m", "em": "Do outro" },
+     { "id": "cad", "icone": "cadeado", "onde": "dir_baixo", "tam": "p", "em": "rigor" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Dois *lados*", "quadro": "mesmo", "fala": "Para o setor financeiro, o risco é real: nenhum banco quer ser multado por deixar passar dinheiro suspeito. Para o político, é o contrário: ninguém quer ser tratado como suspeito por antecipação.",
+    "elementos": [
+     { "id": "multa", "icone": "etiqueta", "texto_icone": "MULTA", "onde": "dir_alto", "tam": "p", "em": "multado" },
+     { "id": "b21", "boneco": "preocupado", "onde": "baixo", "tam": "p", "dy": 100, "em": "tratado como suspeito", "balao": { "texto": "?", "em": "suspeito por antecipação", "tipo": "pensa" } }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *virada*", "quadro": "novo", "fala": "Até aqui, a história. Agora, o que aconteceu nesta semana, quando esse projeto parado desde 2023 voltou de repente à pauta.",
+    "elementos": [
+     { "id": "cal", "icone": "folhinha", "texto_icone": "DEZ|2026", "onde": "centro", "tam": "m", "em": "nesta semana" },
+     { "id": "ampu2", "icone": "ampulheta", "onde": "dir", "tam": "m", "em": "parado" }
+    ],
+    "setas": [ { "de": "b20", "para": "cal", "em": "Agora", "cor": "vermelho" } ], "marcas": [ { "alvo": "ampu2", "tipo": "x", "em": "voltou", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *virada*", "quadro": "mesmo", "fala": "Na terça-feira, 8 de dezembro, o presidente do Senado, Davi Alcolumbre, colocou o projeto na pauta. Segundo o Correio da Manhã, em meio à disputa pela reeleição dele no comando da Casa.",
+    "elementos": [
+     { "id": "dez8", "icone": "folhinha", "texto_icone": "DEZ|8", "onde": "alto", "tam": "p", "em": "8 de dezembro" },
+     { "id": "davi2", "rosto": "Davi Alcolumbre", "onde": "esq", "tam": "g", "rotulo": "Davi Alcolumbre", "em": "Davi Alcolumbre" },
+     { "id": "urna", "icone": "urna", "onde": "baixo", "tam": "p", "em": "reeleição" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *virada*", "quadro": "novo", "fala": "A coluna conta que senadores da campanha dele diziam ter tido contas e empréstimos vetados por instituições financeiras sem explicação.",
+    "elementos": [
+     { "id": "grp", "icone": "grupo", "onde": "esq", "tam": "m", "rotulo": "Senadores", "em": "senadores" },
+     { "id": "cartao", "icone": "cartao", "onde": "centro", "tam": "m", "em": "contas" },
+     { "id": "din", "icone": "dinheiro", "onde": "dir", "tam": "m", "em": "empréstimos" },
+     { "id": "neg", "icone": "carimbo", "texto_icone": "NEGADO", "onde": "baixo", "tam": "m", "em": "vetados" }
+    ],
+    "setas": [ { "de": "grp", "para": "cartao", "em": "diziam" } ], "marcas": [ { "alvo": "neg", "tipo": "circulo", "em": "sem explicação", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *virada*", "quadro": "novo", "fala": "Um dia antes, na segunda, a Febraban, que reúne os bancos, e mais cinco entidades já tinham soltado uma nota contra o texto.",
+    "elementos": [
+     { "id": "feb", "icone": "caixa", "texto_icone": "FEBRABAN", "onde": "centro", "tam": "m", "em": "Febraban" },
+     { "id": "ent", "icone": "caixa", "texto_icone": "+5 entidades", "onde": "dir", "tam": "m", "em": "cinco entidades" },
+     { "id": "nota", "icone": "carimbo", "texto_icone": "CONTRA", "onde": "baixo", "tam": "p", "em": "uma nota" }
+    ],
+    "setas": [ { "de": "feb", "para": "ent", "em": "cinco entidades" }, { "de": "feb", "para": "nota", "em": "uma nota", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *virada*", "quadro": "mesmo", "fala": "A nota diz que o texto vai contra o combate a fraudes e à lavagem de dinheiro, e que contraria recomendações do Gafi, o órgão internacional que define esses padrões.",
+    "elementos": [
+     { "id": "alerta2", "icone": "alerta", "onde": "alto", "tam": "m", "em": "lavagem de dinheiro" },
+     { "id": "cad2", "icone": "cadeado", "onde": "dir_baixo", "tam": "p", "em": "fraudes" },
+     { "id": "mundo", "icone": "mundo", "onde": "esq", "tam": "m", "rotulo": "Gafi", "em": "Gafi" }
+    ],
+    "setas": [ { "de": "mundo", "para": "feb", "em": "Gafi" } ], "marcas": [ { "alvo": "cad2", "tipo": "x", "em": "fraudes", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *virada*", "quadro": "mesmo", "fala": "As entidades alertam ainda que isso poderia reduzir a entrada de capital estrangeiro e afetar câmbio e custo de vida. É o argumento delas, não um fato comprovado.",
+    "elementos": [
+     { "id": "mapa", "icone": "mapa_brasil", "onde": "esq_alto", "tam": "p", "em": "capital estrangeiro" }
+    ],
+    "setas": [ { "de": "mundo", "para": "mapa", "em": "entrada", "fluxo": "moeda", "cor": "vermelho" } ], "marcas": [ { "alvo": "feb", "tipo": "circulo", "em": "argumento delas", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *virada*", "quadro": "novo", "fala": "Também reclamaram a Transparência Internacional e a Transparência Brasil. O senador Alessandro Vieira disse que o texto cria privilégio para um grupo já privilegiado.",
+    "elementos": [
+     { "id": "mund2", "icone": "mundo", "onde": "dir", "tam": "p", "rotulo": "Transparência Internacional", "em": "Transparência Internacional" },
+     { "id": "ale", "personagem": { "oculos": true, "mulher": false }, "onde": "centro", "tam": "m", "rotulo": "Alessandro Vieira", "em": "Alessandro Vieira" },
+     { "id": "cit2", "citacao": { "texto": "privilégio para um grupo já privilegiado", "autor": "Alessandro Vieira, senador" }, "onde": "esq", "tam": "p", "em": "cria privilégio" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *virada*", "quadro": "mesmo", "fala": "Mesmo assim, no dia 8, o Senado aprovou a urgência. O relator, Cid Gomes, defendeu o texto com os argumentos da igualdade e da presunção de inocência.",
+    "elementos": [
+     { "id": "urg", "icone": "carimbo", "texto_icone": "URGENTE", "onde": "alto", "tam": "p", "em": "a urgência" },
+     { "id": "cid", "rosto": "Cid Gomes", "onde": "dir_baixo", "tam": "p", "dy": 100, "rotulo": "Cid Gomes", "em": "Cid Gomes" },
+     { "id": "bal2", "icone": "balanca", "onde": "esq_baixo", "tam": "p", "em": "presunção de inocência" }
+    ],
+    "setas": [ { "de": "cid", "para": "urg", "em": "a urgência", "cor": "verde" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O texto *muda*", "quadro": "novo", "fala": "Mas a pressão deu resultado. Cid Gomes refez o parecer: tirou a pena de prisão e deixou no lugar sanções administrativas contra o banco.",
+    "elementos": [
+     { "id": "et24", "icone": "etiqueta", "texto_icone": "2 a 4 anos", "onde": "esq_alto", "tam": "p", "em": "refez o parecer" },
+     { "id": "mart2", "icone": "martelo", "onde": "esq", "tam": "m", "em": "pena de prisão" },
+     { "id": "mul", "icone": "etiqueta", "texto_icone": "MULTA", "onde": "dir_alto", "tam": "p", "em": "sanções administrativas" },
+     { "id": "banco9", "icone": "banco", "onde": "dir", "tam": "m", "em": "contra o banco" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "mart2", "tipo": "x", "em": "tirou a pena", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O texto *muda*", "quadro": "mesmo", "fala": "Ele tirou também a proteção a investigados e réus. Para ele, uma investigação pode contar na análise de risco, principalmente em suspeita de lavagem.",
+    "elementos": [
+     { "id": "trib2", "icone": "tribunal", "onde": "esq_baixo", "tam": "p", "em": "investigados" },
+     { "id": "lup3", "icone": "lupa", "onde": "centro", "tam": "m", "em": "análise de risco" }
+    ],
+    "setas": [ { "de": "lup3", "para": "banco9", "em": "análise de risco" } ], "marcas": [ { "alvo": "trib2", "tipo": "x", "em": "investigados", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O texto *muda*", "quadro": "mesmo", "fala": "E tirou a responsabilização pessoal do representante do banco. Para ele, quem responde deve ser a instituição, não a pessoa.",
+    "elementos": [
+     { "id": "rep", "personagem": { "oculos": false, "mulher": false }, "onde": "dir_baixo", "tam": "p", "rotulo": "Representante", "em": "representante" }
+    ],
+    "setas": [ { "de": "banco9", "para": "mul", "em": "a instituição", "cor": "vermelho" } ], "marcas": [ { "alvo": "rep", "tipo": "x", "em": "responsabilização pessoal", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O texto *muda*", "quadro": "novo", "fala": "Na terça, 15 de dezembro, o Senado aprovou o texto por 42 votos a 30. PT e governo votaram a favor, e o Novo votou contra.",
+    "elementos": [
+     { "id": "dez15", "icone": "folhinha", "texto_icone": "DEZ|15", "onde": "esq_alto", "tam": "p", "em": "15 de dezembro" },
+     { "id": "sen2", "foto": "Plenário do Senado Federal", "legenda": "Senado", "onde": "esq", "tam": "p", "em": "o Senado", "reserva": "congresso" },
+     { "id": "gr2", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "A favor", "valor": 42, "texto": "42" }, { "rotulo": "Contra", "valor": 30, "texto": "30" } ], "destaque": 0 }, "onde": "baixo", "tam": "p", "em": "42 votos" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O texto *muda*", "quadro": "mesmo", "fala": "Como o Senado mexeu no texto, ele tinha de voltar à Câmara. E foi o que aconteceu na noite de quarta, 16 de dezembro.",
+    "elementos": [
+     { "id": "cam2", "foto": "Plenário Ulysses Guimarães Câmara dos Deputados", "legenda": "Câmara", "onde": "dir", "tam": "p", "em": "à Câmara", "reserva": "congresso" },
+     { "id": "dez16", "icone": "folhinha", "texto_icone": "DEZ|16", "onde": "dir_alto", "tam": "p", "em": "16 de dezembro" }
+    ],
+    "setas": [ { "de": "sen2", "para": "cam2", "em": "voltar", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A decisão da *Câmara*", "quadro": "novo", "fala": "O relator, Elmar Nascimento, aceitou quase tudo o que o Senado fez. Manteve a prisão fora, as multas, os prazos. Mas em um ponto, ele voltou atrás.",
+    "elementos": [
+     { "id": "elmar2", "rosto": "Elmar Nascimento", "onde": "centro", "tam": "m", "rotulo": "Elmar Nascimento", "em": "Elmar Nascimento" },
+     { "id": "aprov", "icone": "carimbo", "texto_icone": "APROVADO", "onde": "dir_alto", "tam": "p", "em": "quase tudo" }
+    ],
+    "setas": [ { "de": "aprov", "para": "elmar2", "em": "voltou atrás", "cor": "vermelho", "curva": -1 } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A decisão da *Câmara*", "quadro": "mesmo", "fala": "Ele restabeleceu a proteção a quem responde a investigação, a inquérito ou a qualquer procedimento investigatório. Ou seja: investigado também não pode ser recusado só por isso.",
+    "elementos": [
+     { "id": "trib3", "icone": "tribunal", "onde": "dir", "tam": "m", "em": "investigação" },
+     { "id": "inq", "icone": "etiqueta", "texto_icone": "inquérito", "onde": "dir_baixo", "tam": "p", "em": "inquérito" }
+    ],
+    "setas": [ { "de": "elmar2", "para": "trib3", "em": "restabeleceu", "cor": "verde" } ], "marcas": [ { "alvo": "trib3", "tipo": "circulo", "em": "investigação", "cor": "verde" } ] },
+  { "ato": "meio", "capitulo": "A decisão da *Câmara*", "quadro": "mesmo", "fala": "Foi aí que veio a crítica. O deputado Orlando Silva disse que aceitar a discriminação contra investigados seria admitir um pré-julgamento. Do lado oposto, a conversa era outra.",
+    "elementos": [
+     { "id": "ori", "rosto": "Orlando Silva de Jesus Júnior", "onde": "esq_baixo", "tam": "p", "rotulo": "Orlando Silva", "em": "Orlando Silva", "balao": { "texto": "pré-julgamento", "em": "pré-julgamento", "tipo": "fala" } }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A decisão da *Câmara*", "quadro": "novo", "fala": "Já o vice-líder do governo, Rogério Correia, criticou a vedação aos bancos de analisarem fichas criminais de PEPs. Disse que isso dá \"carta branca aos investigados\".",
+    "elementos": [
+     { "id": "rog", "rosto": "Rogério Correia", "onde": "esq", "tam": "m", "rotulo": "Rogério Correia", "em": "Rogério Correia" },
+     { "id": "cit3", "citacao": { "texto": "Dá-se carta branca aos investigados", "autor": "Rogério Correia, deputado" }, "onde": "dir", "tam": "m", "em": "carta branca" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A decisão da *Câmara*", "quadro": "mesmo", "fala": "O texto responde dizendo que o banco ainda pode avaliar risco, reforçar a diligência, monitorar e avisar o Coaf. Nada disso conta como discriminação.",
+    "elementos": [
+     { "id": "ban10", "icone": "banco", "onde": "baixo", "tam": "m", "em": "o banco" },
+     { "id": "lup4", "icone": "lupa", "onde": "esq_baixo", "tam": "p", "em": "avaliar risco" },
+     { "id": "coaf3", "icone": "caixa", "texto_icone": "COAF", "onde": "alto", "tam": "p", "em": "o Coaf" },
+     { "id": "pode", "icone": "carimbo", "texto_icone": "PODE", "onde": "dir_baixo", "tam": "p", "dy": 20, "em": "Nada disso" }
+    ],
+    "setas": [ { "de": "ban10", "para": "coaf3", "em": "avisar o Coaf", "fluxo": "documento" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *vale*", "quadro": "novo", "fala": "Então, na prática, o que o banco passa a ter de fazer? Se recusar conta ou crédito, terá de entregar a explicação por escrito, com fundamento técnico e objetivo, em até cinco dias úteis.",
+    "elementos": [
+     { "id": "ban11", "icone": "banco", "onde": "esq", "tam": "m", "em": "o banco" },
+     { "id": "cli2", "boneco": "parado", "onde": "dir", "tam": "m", "em": "a explicação" },
+     { "id": "n5", "numero": "5", "onde": "alto", "tam": "m", "rotulo": "dias úteis", "em": "cinco dias úteis" }
+    ],
+    "setas": [ { "de": "ban11", "para": "cli2", "em": "por escrito", "fluxo": "documento" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *vale*", "quadro": "mesmo", "fala": "Não vale dizer só que o cliente é político. Quem recebe o \"não\" pode recorrer em 30 dias úteis, e o recurso deve ser julgado por outra instância do banco, em até 15 dias úteis.",
+    "elementos": [
+     { "id": "pep2", "icone": "etiqueta", "texto_icone": "PEP", "onde": "baixo", "tam": "p", "em": "político" },
+     { "id": "n30", "numero": "30", "onde": "dir_alto", "tam": "p", "rotulo": "dias úteis", "em": "30 dias úteis" },
+     { "id": "n15", "numero": "15", "onde": "esq_alto", "tam": "p", "rotulo": "dias úteis", "em": "15 dias úteis" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "pep2", "tipo": "x", "em": "político", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que *vale*", "quadro": "novo", "fala": "Se o banco atrasar a resposta ou a análise do recurso, a multa é de R$ 10 mil por dia. O Banco Central vai definir limites e procedimentos.",
+    "elementos": [
+     { "id": "pil", "icone": "pilha_dinheiro", "onde": "centro", "tam": "m", "em": "a multa" },
+     { "id": "n10", "numero": "R$ 10 mil", "onde": "alto", "tam": "p", "rotulo": "por dia", "em": "R$ 10 mil" },
+     { "id": "bc", "icone": "banco", "onde": "dir", "tam": "m", "rotulo": "BC", "em": "Banco Central" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *vale*", "quadro": "mesmo", "fala": "O dinheiro das multas vai para um fundo, o Fundo para Supervisão do Sistema Financeiro Nacional, que ainda será criado no Banco Central.",
+    "elementos": [
+     { "id": "cof", "icone": "cofrinho", "onde": "baixo", "tam": "m", "rotulo": "Fundo", "em": "um fundo" }
+    ],
+    "setas": [ { "de": "pil", "para": "cof", "em": "um fundo", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *vale*", "quadro": "novo", "fala": "As regras valem também para administradoras de meios de pagamento, principalmente as de cartão de crédito. E o texto manda consultar o cadastro nacional de pessoas expostas.",
+    "elementos": [
+     { "id": "car", "icone": "cartao", "onde": "esq", "tam": "g", "em": "cartão de crédito" },
+     { "id": "cn", "icone": "caixa", "texto_icone": "CNPEP", "onde": "dir", "tam": "m", "em": "cadastro nacional" }
+    ],
+    "setas": [ { "de": "car", "para": "cn", "em": "consultar" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *vale*", "quadro": "geral", "fala": "A Câmara aprovou o projeto na versão do Senado, mais o ponto dos investigados. Agora só falta a sanção da Presidência da República.",
+    "elementos": [
+     { "id": "gov2", "icone": "governo", "onde": "baixo", "tam": "m", "rotulo": "Sanção", "em": "a sanção" }
+    ],
+    "setas": [ { "de": "cn", "para": "gov2", "em": "a sanção", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*", "quadro": "novo", "fala": "A partir da sanção, o presidente tem a decisão nas mãos. Ele pode sancionar o texto inteiro, vetar algum ponto ou vetar tudo.",
+    "elementos": [
+     { "id": "pres", "icone": "governo", "onde": "esq", "tam": "m", "rotulo": "Presidente", "em": "o presidente" },
+     { "id": "c1", "icone": "carimbo", "texto_icone": "SANCIONA", "onde": "dir_alto", "tam": "p", "em": "sancionar" },
+     { "id": "c2", "icone": "carimbo", "texto_icone": "VETA PARTE", "onde": "dir", "tam": "p", "em": "vetar algum ponto" },
+     { "id": "c3", "icone": "carimbo", "texto_icone": "VETA TUDO", "onde": "dir_baixo", "tam": "p", "em": "vetar tudo" }
+    ],
+    "setas": [ { "de": "pres", "para": "c1", "em": "sancionar", "cor": "verde" }, { "de": "pres", "para": "c2", "em": "vetar algum ponto" }, { "de": "pres", "para": "c3", "em": "vetar tudo", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*", "quadro": "novo", "fala": "Se virar lei, ela só entra em vigor 180 dias depois da publicação oficial. Ou seja, nada muda nos bancos de uma hora para outra.",
+    "elementos": [
+     { "id": "rel", "icone": "relogio", "onde": "esq", "tam": "m", "em": "entra em vigor" },
+     { "id": "n180", "numero": "180", "onde": "centro", "tam": "m", "rotulo": "dias", "em": "180 dias" },
+     { "id": "ban12", "icone": "banco", "onde": "dir", "tam": "m", "em": "nada muda" },
+     { "id": "cad3", "icone": "cadeado", "onde": "dir_alto", "tam": "p", "em": "nos bancos" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*", "quadro": "novo", "fala": "A grande disputa vai ser o ponto dos investigados. Os bancos dizem que investigação é sinal de alerta, e os defensores do texto, que investigado não é culpado.",
+    "elementos": [
+     { "id": "trib4", "icone": "tribunal", "onde": "centro", "tam": "m", "rotulo": "Investigados", "em": "dos investigados" },
+     { "id": "ban13", "icone": "banco", "onde": "esq", "tam": "m", "em": "Os bancos" },
+     { "id": "lup5", "icone": "lupa", "onde": "esq_alto", "tam": "p", "em": "investigação" },
+     { "id": "b48", "boneco": "parado", "onde": "dir", "tam": "m", "em": "defensores", "balao": { "texto": "presunção de inocência", "em": "não é culpado", "tipo": "fala" } }
+    ],
+    "setas": [ { "de": "ban13", "para": "trib4", "em": "sinal de alerta", "cor": "vermelho" }, { "de": "b48", "para": "trib4", "em": "não é culpado", "cor": "verde" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo", "fala": "E no seu bolso? Se você não é político nem parente de político, nada muda no dia a dia.",
+    "elementos": [
+     { "id": "voce2", "boneco": "parado", "onde": "esq", "tam": "m", "rotulo": "Você", "em": "você" },
+     { "id": "ban14", "icone": "banco", "onde": "dir", "tam": "m", "em": "nada muda" },
+     { "id": "ig", "icone": "carimbo", "texto_icone": "IGUAL", "onde": "dir_alto", "tam": "p", "em": "no dia a dia" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "mesmo", "fala": "Os bancos e os críticos, porém, falam em custo indireto: em 2023, um deputado previa juros mais altos, e a Febraban fala em câmbio e custo de vida.",
+    "elementos": [
+     { "id": "etq2", "icone": "etiqueta", "texto_icone": "juros ↑", "onde": "alto", "tam": "p", "em": "juros mais altos" },
+     { "id": "carr", "icone": "carrinho", "onde": "esq_baixo", "tam": "p", "em": "custo de vida" }
+    ],
+    "setas": [ { "de": "ban14", "para": "voce2", "em": "custo indireto", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "mesmo", "fala": "É uma previsão, não um fato. O texto aprovado diz que o banco ainda pode negar com base em risco, e que continua vigiando e avisando o Coaf.",
+    "elementos": [
+     { "id": "lup6", "icone": "lupa", "onde": "dir_baixo", "tam": "p", "em": "vigiando" },
+     { "id": "coaf4", "icone": "caixa", "texto_icone": "COAF", "onde": "baixo", "tam": "p", "em": "o Coaf" }
+    ],
+    "setas": [ { "de": "lup6", "para": "coaf4", "em": "avisando" } ], "marcas": [ { "alvo": "etq2", "tipo": "circulo", "em": "previsão", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo", "fala": "Agora, se você ou alguém da sua família até o segundo grau é pessoa politicamente exposta, tem um caminho formal: pedir a justificativa por escrito e recorrer.",
+    "elementos": [
+     { "id": "grp2", "icone": "grupo", "onde": "esq", "tam": "m", "rotulo": "Família", "em": "sua família" },
+     { "id": "voce3", "boneco": "segurando", "item": "documento", "onde": "centro", "tam": "m", "em": "politicamente exposta" },
+     { "id": "ban15", "icone": "banco", "onde": "dir", "tam": "m", "em": "a justificativa" }
+    ],
+    "setas": [ { "de": "ban15", "para": "voce3", "em": "a justificativa", "fluxo": "documento" }, { "de": "voce3", "para": "ban15", "em": "recorrer", "cor": "vermelho", "curva": -1 } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "geral", "fala": "Resumindo: bancos vigiam PEPs há anos por causa do risco de lavagem. Em 2023, um projeto quis proibir a discriminação, com prisão. Em 2026, o Senado tirou a prisão.",
+    "elementos": [],
+    "setas": [ { "de": "pep", "para": "mart", "em": "Em 2023", "cor": "vermelho" }, { "de": "mart", "para": "mart2", "em": "Em 2026", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "geral", "fala": "A Câmara aceitou quase tudo, recolocou os investigados e mandou à sanção. O banco terá de explicar por escrito, em cinco dias úteis, e o cliente poderá recorrer.",
+    "elementos": [],
+    "setas": [ { "de": "mart2", "para": "elmar2", "em": "A Câmara", "cor": "vermelho" }, { "de": "elmar2", "para": "gov2", "em": "sanção", "cor": "vermelho" }, { "de": "ban11", "para": "cli2", "em": "por escrito", "fluxo": "documento" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "geral", "fala": "A pergunta que fica é a mesma do começo: onde termina a proteção contra a discriminação e onde começa o risco de abrir a porta para o dinheiro sujo?",
+    "elementos": [
+     { "id": "porta", "icone": "porta", "onde": "alto", "tam": "p", "em": "a porta" }
+    ],
+    "setas": [ { "de": "voce3", "para": "porta", "em": "a porta", "cor": "vermelho" } ], "marcas": [ { "alvo": "porta", "tipo": "circulo", "em": "dinheiro sujo", "cor": "vermelho" } ] }
+ ]
+}
