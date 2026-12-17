@@ -1,0 +1,238 @@
+=== EDIÇÃO ===
+numero: 25
+data: 17/12/2026
+dia_coberto: quarta-feira, 16 de dezembro
+abertura_titulo: simples sob ameaça de veto
+abertura: bom dia. a câmara quer votar até sexta o novo teto do simples, e o governo ameaça vetar se não houver compensação. a alerj aprova isenção de ipva para motos de até 180 cilindradas, e o governo mantém por mais 60 dias o imposto de 12% sobre a exportação de petróleo.
+capa_destaque: R$ 7 mi
+capa_manchete: Teto do Simples pode ir a R$ 7 milhões, mas o governo ameaça vetar
+capa_foto: Pequeno comércio | Imagem: a definir
+chamadas:
+- Seu bolso | Teto do Simples pode ir a R$ 7 milhões, e o governo ameaça vetar
+- Seu bolso | Governo mantém por 60 dias o imposto de 12% sobre exportação de petróleo
+- Seu bolso | Alerj aprova isenção de IPVA para motos de até 180 cilindradas
+- Seus direitos | Banco não poderá recusar conta só porque o cliente é político
+---
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Pequenas empresas
+titulo: Teto do Simples pode ir a R$ 7 milhões, mas o governo ameaça vetar
+linha_fina: A Câmara quer votar até sexta (18) o projeto que amplia o limite de faturamento. O governo apoia a ideia, mas cobra compensação para um impacto de R$ 50 bilhões
+autor: Redação The Summit
+foto: Dona de pequeno comércio atendendo cliente | Imagem: a definir
+busca_foto: Simples Nacional | Pequeno comércio | Câmara dos Deputados do Brasil
+numeros:
+- R$ 4,8 mi | Teto de faturamento hoje
+- R$ 7 mi | Teto previsto, em três anos
+- R$ 50 bi | Impacto fiscal, pelo governo
+- 18 dez | Prazo da Câmara para votar
+resumo: A Câmara quer votar até sexta (18) o projeto que aumenta o limite de faturamento do Simples Nacional. O relator deve propor subir o teto de R$ 4,8 milhões para R$ 7 milhões, com transição de três anos, segundo o InfoMoney. O governo apoia a ideia, mas calcula impacto de R$ 50 bilhões e cobra compensação. // Sem compensação, o governo diz que terá de vetar, com base na emenda do ajuste fiscal. Hoje, nada muda: o texto ainda não tem parecer do relator. Se a sua empresa fatura perto de R$ 4,8 milhões, acompanhe a votação. Regra nova só vale depois de sancionada.
+em_uma_linha: Hoje nada muda: o teto de R$ 4,8 milhões só sobe se a Câmara votar e o governo não vetar.
+chamada_insta: O teto do Simples pode ir a R$ 7 milhões, mas o governo ameaça vetar.
+fontes:
+- InfoMoney: relator, teto de R$ 7 milhões, impacto de R$ 50 bilhões e ameaça de veto (16/12/2026)
+- Folha: impasse entre governo e Câmara sobre a compensação (16/12/2026)
+---
+A Câmara dos Deputados quer votar até sexta-feira (18) o projeto que aumenta os limites de faturamento para uma empresa entrar no Simples Nacional, o regime de tributação das pequenas empresas. O governo do presidente Luiz Inácio Lula da Silva (PT) é favorável à proposta, mas cobra uma compensação financeira. Sem ela, diz que terá de vetar o texto.
+
+## O que está na mesa
+
+O relator, deputado Jorge Goetten (Republicanos-SC), ainda não apresentou parecer. A tendência, segundo o InfoMoney, é elevar o limite de R$ 4,8 milhões para R$ 7 milhões, com uma transição de três anos. Nas contas do governo, o impacto fiscal seria de R$ 50 bilhões, e o projeto não traz medidas de compensação. Em reunião de líderes na quarta (16), a Câmara decidiu votar o texto ainda nesta semana.
+
+## Por que o governo fala em veto
+
+Integrantes do governo disseram ao presidente da Câmara, Hugo Motta (Republicanos-PB), que um projeto sem compensação terá de ser vetado. O argumento vem da Emenda Constitucional 143, do pacote de ajuste fiscal, promulgada na semana passada. Ela exige estimativa de impacto e medidas de compensação para propostas que reduzam a arrecadação, no ano em que valem e nos dois seguintes. A emenda prevê exceções, mas o governo entende que elas não se aplicam ao Simples.
+
+## O que isso muda pra você
+
+Hoje, nada. O texto ainda não tem parecer e pode mudar. Se a sua empresa fatura acima de R$ 4,8 milhões, a proposta pode abrir espaço para ela entrar no Simples, depois da transição. Regra nova só vale depois de sancionada, e o governo avisa que pode vetar.
+
+## O que muda agora
+
+A Câmara tenta votar até sexta. O próximo sinal é o parecer de Goetten, que ainda não saiu. Ele diz que já mudou o texto a pedido da equipe econômica, entre outros pontos reduzindo o teto proposto.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Combustíveis
+titulo: Governo mantém imposto de 12% sobre exportação de petróleo por mais 60 dias
+linha_fina: A Camex decidiu manter a alíquota por causa das tensões no Oriente Médio. Sem a decisão, a cobrança acabaria em 31 de dezembro
+autor: Redação The Summit
+foto: Plataforma de petróleo no mar | Imagem: a definir
+busca_foto: Plataforma de petróleo | Estreito de Ormuz | Petrobras
+numeros:
+- 12% | Alíquota mantida
+- 60 dias | Prazo máximo da prorrogação
+- US$ 86,18 | Brent na quarta (16)
+- R$ 7,9 bi | Arrecadado até setembro
+resumo: O Gecex-Camex manteve na quarta (16) o Imposto de Exportação de 12% sobre petróleo bruto, por até 60 dias. Sem a decisão, ele acabaria em 31 de dezembro. O governo citou as tensões entre Estados Unidos e Irã e a instabilidade no Estreito de Ormuz. O Brent fechou a US$ 86,18, em alta de 3,62%. // O imposto foi criado em março para compensar a redução de tributos federais sobre o diesel, e já rendeu R$ 7,9 bilhões até setembro, segundo o G1. Ele incide sobre a exportação, não sobre o combustível do posto. Mesmo assim, faz parte do pacote para conter o efeito do petróleo caro sobre o consumidor.
+em_uma_linha: O imposto incide sobre a exportação, não sobre o posto, mas faz parte do pacote que tenta segurar o diesel.
+chamada_insta: O governo mantém por 60 dias o imposto de 12% sobre a exportação de petróleo.
+fontes:
+- Agência Brasil: decisão do Gecex-Camex, motivos e cotação do Brent (16/12/2026)
+- G1: histórico do imposto, arrecadação e disputa na Justiça (16/12/2026)
+- CNN Brasil: prorrogação por dois meses (16/12/2026)
+---
+O Comitê-Executivo de Gestão da Câmara de Comércio Exterior (Gecex-Camex) decidiu na quarta-feira (16) manter em 12% o Imposto de Exportação sobre petróleo bruto e minerais betuminosos. A medida vale por até 60 dias. Sem a decisão, a cobrança acabaria em 31 de dezembro.
+
+## Por que o governo manteve
+
+A decisão foi motivada pela piora do cenário no Oriente Médio, em especial a retomada das tensões entre Estados Unidos e Irã e os novos episódios de instabilidade no Estreito de Ormuz, segundo a Agência Brasil. O petróleo Brent fechou a US$ 86,18 na quarta, em alta de 3,62%. Ormuz é a rota de cerca de 20% do petróleo comercializado no mundo.
+
+## Como o imposto nasceu
+
+O governo criou a cobrança em março, por medida provisória, para compensar a redução de tributos federais sobre o diesel. A MP perdeu a validade em julho, mas, por ser um tributo regulatório, o Gecex pôde manter a alíquota sem passar pelo Congresso. O imposto também já foi parar na Justiça: em agosto, a Justiça Federal do Distrito Federal suspendeu a cobrança para empresas ligadas à ABEP, e o TRF-1 derrubou a liminar dias depois.
+
+## O que isso muda pra você
+
+Esta decisão não mexe diretamente no preço do combustível: o imposto incide sobre a exportação do petróleo, não sobre o que você compra no posto. Ele faz parte de um pacote, segundo o G1, para conter os efeitos da alta do petróleo sobre os consumidores. A Agência Brasil informa que o governo também prorrogou por mais 30 dias o subsídio de R$ 2,12 ao diesel.
+
+:::quadro Os números do mercado
+- **Ibovespa:** 163.610 pontos, alta de 0,70%.
+- **Selic:** 13,75% ao ano.
+- **IPCA em 12 meses:** 4,82%, até novembro.
+:::
+
+## O que muda agora
+
+A nova alíquota vale por até 60 dias. Segundo a Agência Brasil, o governo adotou uma postura mais cautelosa em relação às medidas de intervenção no mercado de combustíveis.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seu bolso · Impostos
+titulo: Alerj aprova isenção de IPVA para motos de até 180 cilindradas
+linha_fina: A isenção vale para um veículo por proprietário e ainda depende de sanção do governo do estado. A CNN Brasil estima perda de R$ 144 milhões em arrecadação a partir de 2027
+autor: Redação The Summit
+foto: Motociclista em rua do Rio de Janeiro | Imagem: a definir
+busca_foto: Motocicleta no Rio de Janeiro | Entregador de moto | Assembleia Legislativa do Estado do Rio de Janeiro
+numeros:
+- 180 cc | Cilindrada máxima da isenção
+- 1,5 mi | Veículos beneficiados no estado
+- R$ 144 mi | Arrecadação a menos desde 2027
+- 15 dias | Prazo útil para sancionar ou vetar
+citacao: A medida vai aliviar o orçamento de quem trabalha duro e precisa do veículo para se deslocar ou exercer sua atividade profissional. | Douglas Ruas, governador eleito do Rio
+resumo: A Alerj aprovou na quarta (16) o projeto que zera o IPVA de motos, motonetas e ciclomotores de até 180 cilindradas. A isenção vale para um veículo por proprietário, pessoa física ou empresa, desde que a moto esteja regular no Detran-RJ. O texto segue para sanção do governo do estado, que tem 15 dias úteis. // Segundo a CNN Brasil, cerca de 1,5 milhão de veículos podem ser beneficiados, e o estado deixa de arrecadar aproximadamente R$ 144 milhões a partir de 2027. Se você tem moto no Rio, confira o registro e o licenciamento no Detran-RJ. A isenção não é automática: só vale depois da sanção.
+em_uma_linha: Se você tem moto de até 180 cilindradas no Rio, o IPVA pode zerar, mas só depois da sanção.
+chamada_insta: Rio: moto de até 180 cilindradas pode ficar sem IPVA, se o governo sancionar.
+fontes:
+- G1 Rio: regras da isenção, prazo de sanção e fala de Douglas Ruas (16/12/2026)
+- CNN Brasil: número de veículos beneficiados e perda de arrecadação (16/12/2026)
+---
+A Assembleia Legislativa do Rio de Janeiro (Alerj) aprovou na quarta-feira (16) o projeto que zera o Imposto sobre a Propriedade de Veículos Automotores (IPVA) de motocicletas, motonetas e ciclomotores de até 180 cilindradas. O texto é do deputado Douglas Ruas (PL), presidente da Alerj e governador eleito. A isenção ainda não vale: depende de sanção do governo do estado, que tem 15 dias úteis para sancionar ou vetar.
+
+## Quem tem direito
+
+A regra é de um veículo por proprietário, seja pessoa física ou empresa. A moto, nova ou usada, precisa estar regular no Detran-RJ. Para as empresas, segundo a CNN Brasil, é preciso comprovar o uso da moto no trabalho. MEIs, microempresas e empresas de pequeno porte ficam limitados a uma moto, para quem atua com motofrete, mototáxi ou entregas.
+
+## Quanto custa e quem ganha
+
+Segundo a CNN Brasil, cerca de 1,5 milhão de veículos devem ser beneficiados em todo o estado, e o governo deixará de arrecadar aproximadamente R$ 144 milhões a partir de 2027. O texto também recebeu contribuições do deputado Luiz Paulo (PSD), que já havia proposto, em 2023, isenções para motos de baixa cilindrada.
+
+## O que isso muda pra você
+
+Se você mora no Rio e tem uma moto de até 180 cilindradas, o IPVA pode zerar. Mas a isenção não é automática: só vale depois da sanção. Confira se a moto está com registro e licenciamento em dia no Detran-RJ, porque moto irregular fica de fora.
+
+:::quadro Quem recebe a isenção
+- **Pessoa física:** uma moto por proprietário.
+- **MEI e micro ou pequena empresa:** uma moto, nas atividades previstas.
+- **Todos:** moto regular no Detran-RJ.
+:::
+
+## O que muda agora
+
+O projeto segue para o governo do estado, que tem 15 dias úteis para sancionar ou vetar.
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seus direitos · Bancos
+titulo: Banco não poderá recusar conta só porque o cliente é político
+linha_fina: O texto aprovado pela Câmara exige que o banco explique a recusa por escrito, com fundamento técnico, em cinco dias úteis. Segue para sanção
+autor: Redação The Summit
+foto: Agência bancária | Imagem: a definir
+busca_foto: Agência bancária | Câmara dos Deputados do Brasil | Elmar Nascimento
+numeros:
+- 180 dias | Para a lei entrar em vigor
+- 5 dias | Prazo útil para justificar
+- 30 dias | Prazo útil para recorrer
+- R$ 10 mil | Multa diária por recusa
+resumo: A Câmara aprovou na quarta (16) o PL 2730/2023, que proíbe bancos de recusar conta ou crédito a pessoas politicamente expostas só por essa condição. O grupo inclui políticos e parentes até o segundo grau, e a proteção vale mesmo para quem responde a inquérito ou processo sem condenação definitiva. O texto segue para sanção. // Se o banco recusar, terá de explicar por escrito, com fundamento técnico, em cinco dias úteis, e o cliente poderá recorrer em 30 dias úteis. Há multa diária de R$ 10 mil se o representante legal do banco se negar a apresentar o documento. A lei vale 180 dias após a publicação.
+em_uma_linha: Se você é político ou parente até o segundo grau, o banco terá de explicar a recusa por escrito.
+chamada_insta: Banco não poderá recusar conta só porque o cliente é político, diz projeto aprovado.
+fontes:
+- Agência Brasil: regras do PL 2730/2023, prazos e multa (16/12/2026)
+- Valor: aprovação na Câmara e tramitação (16/12/2026)
+---
+A Câmara dos Deputados aprovou na quarta-feira (16) o Projeto de Lei 2730/2023, que pune bancos e instituições financeiras que discriminem pessoas politicamente expostas. Na prática, o banco não poderá recusar a abertura de conta, nem negar crédito ou outro serviço, só por causa dessa condição. Os deputados rejeitaram as mudanças feitas pelo Senado, que aprovou o texto na terça (15). Agora ele segue para sanção presidencial.
+
+## Quem é pessoa politicamente exposta
+
+São os políticos eleitos e os detentores de altos cargos nos Três Poderes e nas três esferas de governo. As regras alcançam também as empresas de que essas pessoas participam, os parentes em linha direta até o segundo grau, o cônjuge ou companheiro, os enteados e os estreitos colaboradores.
+
+## O que o banco terá de fazer
+
+Se recusar conta ou crédito, o banco terá de entregar um documento com a motivação, com fundamento técnico e objetivo, em cinco dias úteis. Usar só a condição de pessoa exposta politicamente como justificativa fica vedado. Quem receber a negativa pode recorrer em 30 dias úteis, e o recurso deve ser julgado por outra instância do banco em até 15 dias úteis. Se o representante legal se negar a apresentar o documento, responde por danos morais e patrimoniais, sob pena de multa diária de R$ 10 mil.
+
+## Investigados e réus
+
+O relator, deputado Elmar Nascimento (União-BA), retomou o trecho que proíbe sanções dos bancos contra quem responde a investigação ou inquérito e contra réus em processo sem trânsito em julgado. Seguem permitidas as medidas de avaliação de risco, monitoramento e comunicação ao Coaf para prevenir lavagem de dinheiro.
+
+## O que isso muda pra você
+
+Se você, ou alguém da sua família até o segundo grau, se enquadra como pessoa politicamente exposta, passa a ter um caminho formal contra a recusa do banco: pedir a justificativa por escrito e recorrer. Para os demais clientes, nada muda no dia a dia.
+
+## O que muda agora
+
+O texto vai à sanção presidencial. A norma entra em vigor 180 dias após a publicação oficial.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: Itaipu pode baratear a luz, mas o subsídio segue na conta
+linha_fina: A tarifa provisória cai 27,7%, e a conta pode recuar até 2,4% em parte do país. Mas os subsídios continuam pesando no que você paga.
+chamada_insta: Itaipu pode baratear a luz, mas o subsídio segue na conta
+numeros:
+- 27,7% | Queda na tarifa de Itaipu
+- US$ 12,76 | Itaipu, por kW ao mês, em 2027
+- 2,4% | Queda máxima estimada na conta
+- 7,2% | Alta do orçamento da CDE
+em_uma_linha: Itaipu abre folga na luz, mas o subsídio segue na fatura. Só comemore quando a queda aparecer.
+resumo: A Aneel aprovou ontem (16) uma queda de 27,7% na tarifa provisória de Itaipu para 2027, de US$ 17,66 para US$ 12,76 por quilowatt-mês, segundo o Valor e a Folha. O valor vale até Brasil e Paraguai fecharem acordo. Uma consultoria estima queda de até 2,4% na conta de luz no Sul, Sudeste e Centro-Oeste. // A queda não é garantida: a nova tarifa ainda fica acima dos US$ 9 defendidos por consumidores, e a CDE, o encargo dos subsídios, soma R$ 47,8 bilhões em 2027, segundo o G1. Olhe a fatura de janeiro com atenção e compare com a de dezembro antes de comemorar.
+fontes:
+- Valor: queda de 27,7% e tarifa de US$ 17,66 para US$ 12,76 (16/12/2026)
+- Folha: tarifa provisória até acordo com o Paraguai (16/12/2026)
+- InfoMoney: estimativa de queda de até 2,4% na conta de luz (16/12/2026)
+- CNN Brasil: tarifa acima do valor pedido por consumidores e orçamento da CDE (16/12/2026)
+- G1: R$ 47,8 bilhões em subsídios pagos pelos consumidores (17/12/2026)
+---
+Vamos direto ao ponto. Ontem (16), a Aneel aprovou uma queda de 27,7% na tarifa da energia de Itaipu para 2027, segundo o Valor, a Folha e o InfoMoney. É boa notícia para a conta de luz, mas com asterisco.
+
+## O que a Aneel decidiu
+
+Faça a conta: a tarifa passa de US$ 17,66 para US$ 12,76 por quilowatt-mês, segundo o Valor. Traduzindo: é o preço de repasse da energia da usina, e ele chega à sua conta de luz. O valor é provisório e vale até Brasil e Paraguai fecharem um acordo sobre a tarifa definitiva.
+
+## Quanto a sua conta pode cair
+
+Segundo uma consultoria citada pelo InfoMoney, a queda pode chegar a 2,4% nas contas do Sul, Sudeste e Centro-Oeste. Pode, não vai: é uma estimativa. A CNN Brasil lembra que a nova tarifa ainda fica acima dos US$ 9 por kW ao mês que a frente de consumidores defendia.
+
+## O que segura a queda
+
+A conta de luz também carrega subsídios. O G1 diz que os consumidores vão pagar R$ 47,8 bilhões na Conta de Desenvolvimento Energético (CDE) em 2027. A CNN Brasil informa que o orçamento da CDE cresce 7,2%, mas que o novo limite reduz benefícios e mantém quase estável a parcela cobrada do conjunto dos consumidores. O Estadão ainda noticia que a Câmara aprovou projeto que faz o consumidor pagar pela energia de baterias, o que pode encarecer a conta.
+
+## O que isso muda pra você
+
+Não conte com a economia ainda. Olhe a fatura de janeiro com atenção e compare com a de dezembro. Se a queda não aparecer, pergunte à sua distribuidora o motivo. Se der, aproveite para rever o consumo: o que você usa menos pesa menos, qualquer que seja a tarifa.
+
+:::quadro Para acompanhar
+- **Brasil e Paraguai:** a tarifa de Itaipu segue provisória até o acordo.
+- **Quarta (23):** o IBGE divulga o IPCA, a inflação oficial.
+:::
+
+Minha leitura: Itaipu abre folga na luz, mas o subsídio segue na fatura. Só comemore quando a queda aparecer.
+
+=== AGENDA ===
+---
+- **Sexta (18):** a Câmara tenta votar o projeto que aumenta o teto do Simples Nacional.
+- **Segunda (21), 8h30:** o Banco Central divulga o Boletim Focus.
+- **Quarta (23):** o IBGE divulga o IPCA, a inflação oficial, e o IPCA-15, a prévia da inflação.
