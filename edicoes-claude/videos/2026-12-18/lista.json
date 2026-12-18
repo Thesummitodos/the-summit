@@ -1,0 +1,42 @@
+[
+ {
+  "n": 1,
+  "titulo": "13º salário: hoje é o último dia para receber a 2ª parcela",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · 13º salário",
+  "hype": 65.5,
+  "hypeInfo": "google 57 (13º salário último receber), radar 3, bolso 1, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "Congresso derruba 18 vetos e recria o contrato de Primeiro Emprego",
+  "secao": "Brasil",
+  "etiqueta": "Seus direitos · Trabalho",
+  "hype": 61,
+  "hypeInfo": "google 40 (Congresso derruba 18 vetos), radar 10, bolso 0, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "FGTS baixa os juros do Minha Casa, Minha Vida para parte da classe média",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Casa própria",
+  "hype": 52.5,
+  "hypeInfo": "google 45 (FGTS baixa juros Minha), radar 3, bolso 1, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "Orçamento de 2027 passa no Congresso com salário mínimo de R$ 1.743",
+  "secao": "Brasil",
+  "etiqueta": "Seu bolso · Orçamento",
+  "hype": 31,
+  "hypeInfo": "google 20 (Orçamento 2027 passa Congresso), radar 5, bolso 1, ordem 0"
+ },
+ {
+  "n": 5,
+  "titulo": "Maioria do STF rejeita adiar a reforma tributária",
+  "secao": "Direito",
+  "etiqueta": "Seu bolso · Reforma tributária",
+  "hype": 20,
+  "hypeInfo": "google 11 (Maioria STF rejeita adiar), radar 4, bolso 1, ordem 0"
+ }
+]

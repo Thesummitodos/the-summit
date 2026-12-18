@@ -1,0 +1,45 @@
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seu bolso · Reforma tributária
+titulo: Maioria do STF rejeita adiar a reforma tributária
+linha_fina: Seis dos dez ministros votaram para manter o cronograma. A cobrança da CBS começa em 1º de janeiro de 2027
+autor: Redação The Summit
+foto: Fachada do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Dias Toffoli | Reforma tributária
+numeros:
+- 6 de 10 | Ministros por manter o prazo
+- 1º jan | Início da CBS, em 2027
+- 3 | Confederações que pediram adiamento
+- 2033 | Fim da transição gradual
+citacao: O novo sempre causa incertezas. | Dias Toffoli, relator
+resumo: A maioria dos ministros do STF votou por manter o cronograma e as regras da reforma tributária, negando o pedido de entidades empresariais para adiar a mudança. Seis dos dez ministros já votaram nesse sentido, entre eles o relator, Dias Toffoli. O julgamento, no plenário virtual, termina nesta sexta (18). // O próximo marco é o início da cobrança da CBS, a Contribuição sobre Bens e Serviços, em 1º de janeiro de 2027. A transição é gradual, até 2033, segundo o InfoMoney. Se você tem empresa, converse com o contador sobre a CBS. Para quem consome, a mudança é gradual.
+em_uma_linha: A CBS começa em 1º de janeiro de 2027, e o STF caminha para recusar o pedido de adiamento.
+chamada_insta: A maioria do STF recusou adiar a reforma tributária.
+fontes:
+- Folha: placar, ministros e voto de Toffoli (17/12/2026)
+- Valor: calendário da CBS e horário do fim do julgamento (17/12/2026)
+- InfoMoney: transição gradual até 2033 (17/12/2026)
+---
+A maioria dos ministros do Supremo Tribunal Federal (STF) votou por manter o cronograma e as regras de implementação da reforma tributária. O tribunal nega, assim, o pedido de entidades empresariais para adiar a mudança. Até a publicação da Folha, seis dos dez ministros tinham votado nesse sentido: Dias Toffoli (relator), Flávio Dino, Cristiano Zanin, Cármen Lúcia, Alexandre de Moraes e Edson Fachin.
+
+## Quem pediu o adiamento
+
+As ações foram apresentadas pela Confederação da Agricultura e Pecuária do Brasil, pela Confederação Nacional do Comércio de Bens, Serviços e Turismo e pela Confederação Nacional do Transporte. O caso é julgado no plenário virtual.
+
+## O voto do relator
+
+Toffoli afirmou que o "novo sempre causa incertezas" e que as preocupações com o aumento da carga tributária efetiva e com os impactos nos setores são legítimas. Mas disse que a maior parte das medidas necessárias já foi implementada ou está em fase de implementação, o que afasta, a princípio, o "perigo de dano irreparável ou de difícil reparação". Ele também citou a impossibilidade de o tribunal estender o período de testes.
+
+## Quando acaba
+
+O julgamento termina nesta sexta-feira (18): às 11h, segundo a Folha, e às 12h, segundo o Valor. O Valor lembra que ele poderá ser suspenso até lá.
+
+## O que muda agora
+
+O próximo marco é o início da cobrança da CBS (Contribuição sobre Bens e Serviços), em 1º de janeiro de 2027. Se o texto for mantido, a reforma terá transição gradual até 2033, segundo o InfoMoney.
+
+:::quadro Para quem tem empresa
+- **Conferir:** o calendário da CBS com o contador.
+- **Prazo do STF:** o julgamento termina hoje (18).
+- **Início da CBS:** 1º de janeiro de 2027.
+:::
