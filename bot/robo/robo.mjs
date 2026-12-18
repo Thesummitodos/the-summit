@@ -45,6 +45,7 @@ const FUSO = 'America/Sao_Paulo';
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const NOME_ED = { politica: 'Brasil', economia: 'Economia e Mercados', direito: 'Direito', rio: 'Rio de Janeiro', mundo: 'Mundo', religiao: 'Religião' };
 const QUANTAS = { politica: 4, economia: 3, direito: 3, rio: 2, mundo: 3, religiao: 2 };
+const EXTRAS_POLEMICA = 3; // vagas a mais na seleção para as notícias que mais indignam, de qualquer editoria
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // ------------------------------------------------------------ configuração e estado
@@ -309,6 +310,33 @@ async function selecao(chat) {
         resumo: g.principal.resumo,
         fontes: g.fontes,
         links: g.links.map((i) => ({ fonte: i.fonte, link: i.link })),
+        polemica: g.polemica || [],
+        entra: true,
+      });
+  }
+  // vagas extras de polêmica (pedido do Henrique, 18/12): a notícia que mais indigna não pode ficar de fora só porque
+  // a cota da editoria encheu (ex.: racismo na Uerj, 3ª do Rio). Até 3, com tema forte (nota 6 ou mais).
+  {
+    const { traduzirGrupos } = await import(pathToFileURL(join(INSTA, 'traduzir.mjs')).href);
+    const ja = new Set(estado.noticias.map((n) => n.titulo));
+    const extras = (
+      await traduzirGrupos(
+        grupos
+          .filter((g) => (g.notaPolemica || 0) >= 6 && !ja.has(g.principal.titulo))
+          .sort((a, b) => b.notaPolemica - a.notaPolemica || b.pontos - a.pontos)
+          .slice(0, 5),
+      )
+    ).filter((g) => !ja.has(g.principal.titulo)).slice(0, EXTRAS_POLEMICA);
+    for (const g of extras)
+      estado.noticias.push({
+        id: ++id,
+        editoria: g.editoria,
+        titulo: g.principal.titulo,
+        resumo: g.principal.resumo,
+        fontes: g.fontes,
+        links: g.links.map((i) => ({ fonte: i.fonte, link: i.link })),
+        polemica: g.polemica || [],
+        extra: true,
         entra: true,
       });
   }
@@ -333,7 +361,7 @@ function textoEditoria(e) {
   return (
     `<b>${NOME_ED[e].toUpperCase()}</b>\n\n` +
     lista
-      .map((n) => `${n.entra ? '✅' : '❌'} <b>${n.id}.</b> ${n.entra ? '' : '<s>'}${esc(n.titulo)}${n.entra ? '' : '</s>'}\n<i>${n.fontes.length} ${n.fontes.length === 1 ? 'veículo' : 'veículos'}: ${esc(n.fontes.slice(0, 4).join(', '))}</i>`)
+      .map((n) => `${n.entra ? '✅' : '❌'} <b>${n.id}.</b> ${n.entra ? '' : '<s>'}${esc(n.titulo)}${n.entra ? '' : '</s>'}\n<i>${n.fontes.length} ${n.fontes.length === 1 ? 'veículo' : 'veículos'}: ${esc(n.fontes.slice(0, 4).join(', '))}</i>${n.polemica?.length ? `\n🔥 <i>${esc(n.polemica.join(', '))}</i>` : ''}`)
       .join('\n\n')
   );
 }
@@ -491,6 +519,8 @@ async function gerarPedido(chat, { claude = false, local = null } = {}) {
     p += `=== NOTÍCIA ${k + 1} · editoria sugerida: ${NOME_ED[n.editoria]} ===\n`;
     p += `Título: ${n.titulo}\n`;
     p += `Deram: ${n.fontes.join(', ')} (${n.fontes.length} ${n.fontes.length === 1 ? 'veículo' : 'veículos'})\n`;
+    // termômetro de polêmica do radar (pedido do Henrique, 18/12): o Claude usa para escolher e ordenar as matérias
+    if (n.polemica?.length) p += `Polêmica: ${'🔥'.repeat(Math.min(3, Math.ceil(n.polemica.length / 1.5)))} (${n.polemica.join(', ')})\n`;
     if (n.resumo) p += `Resumo: ${n.resumo.length > 600 ? n.resumo.slice(0, n.resumo.lastIndexOf(' ', 600)) + '...' : n.resumo}\n`; // o texto completo vem abaixo
     p += `Links: ${n.links.map((l) => `${l.fonte}: ${l.link}`).join(' | ')}\n`;
     for (const t of textos[k]) p += `\n--- Texto da reportagem (${t.fonte}) ---\n${t.texto}\n`;
@@ -849,7 +879,16 @@ async function autoPublicar(u) {
     throw new Error(`os posts do Instagram saíram incompletos (carrossel ${posts.carrossel.length}, stories ${posts.stories.length}, notícias ${posts.noticias.length})`);
   const arqLeg = arqEd.replace(/\.txt$/, '-legenda.txt');
   const legClaude = existsSync(arqLeg) ? readFileSync(arqLeg, 'utf8').replace(/[—–]/g, ',').trim() : '';
-  if (legClaude.length > 40) posts.legendas.carrossel = legClaude;
+  if (legClaude.length > 40) {
+    // a legenda sempre termina com uma pergunta ao leitor (puxa comentário); se o Claude esqueceu, entra a padrão
+    const { PERGUNTA_CARROSSEL } = await import(pathToFileURL(join(RAIZ, 'bot', 'montador', 'posts.mjs')).href);
+    const partes = legClaude.split(/\n\s*\n/);
+    if (!partes.slice(1).some((p) => p.includes('?') && !/^#/.test(p.trim()))) {
+      const k = /^#/.test(partes.at(-1).trim()) ? partes.length - 1 : partes.length;
+      partes.splice(k, 0, PERGUNTA_CARROSSEL);
+    }
+    posts.legendas.carrossel = partes.join('\n\n');
+  }
   // ensaio: só a prévia (pasta PREVIA), nada vai para o site, o Instagram ou o Telegram
   if (u.ensaio) {
     const previa = process.env.PREVIA || join(SAIDA, 'previa');

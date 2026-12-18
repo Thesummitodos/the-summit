@@ -97,6 +97,13 @@ const RE_FORA = montarRegex([
   // serviço e conteúdo que não é notícia
   'previsão do tempo', 'evangelho', 'santo do dia', 'liturgia', 'aplicativo', 'bom dia rio', 'rj1', 'rj2', 'visite o congresso', 'visita ao congresso', 'concurso*', 'simulado',
 ]);
+// palavras de polêmica (fontes.json, pedido do Henrique em 18/12): notícia que indigna puxa comentário no Instagram
+const itensPolemica = (lista = [], peso) => lista.map((p) => ({ p: p.split('/')[0].replace(/\*$/, ''), re: montarRegex(p.split('/')), peso }));
+const POLEMICA = [...itensPolemica(CONFIG.polemica_forte, 4), ...itensPolemica(CONFIG.polemica, 3), ...itensPolemica(CONFIG.polemica_briga, 1)];
+// devolve os itens da lista que aparecem, os temas fortes primeiro (sinônimos e "critica"/"criticou" contam 1 vez)
+export function polemicaDe(texto) {
+  return POLEMICA.filter((x) => x.re.test(texto));
+}
 const RE_DIREITO = montarRegex(['stf', 'supremo', 'stj', 'tse', 'tst', 'pgr', 'moraes', 'zanin', 'dino', 'fachin', 'barroso', 'gilmar', 'mendonça', 'fux', 'cármen', 'liminar', 'julgament*', 'ministro relator', 'habeas', 'adi', 'adpf', 'inquérito', 'denúncia', 'condena*', 'absolv*']);
 const RE_RELIGIAO = montarRegex(['papa', 'leão xiv', 'vaticano', 'igreja', 'cnbb', 'bispo*', 'cardeal', 'pope', 'vatican']);
 const RE_RIO = montarRegex(['rio de janeiro', 'alerj', 'prefeitura do rio', 'governo do rio', 'baixada fluminense', 'niterói', 'maré', 'cavaliere', 'eduardo paes', 'douglas ruas', 'cláudio castro']);
@@ -202,6 +209,12 @@ export async function noticias(janela = { desde, ate: agora.getTime() }) {
       (g.itens.some((i) => i.tipo === 'primaria') ? 2 : 0) +
       (g.itens.some((i) => i.tipo === 'internacional') && g.itens.some((i) => i.tipo !== 'internacional') ? 2 : 0) +
       Math.min(3, (`${g.principal.titulo} ${g.principal.resumo}`.match(new RegExp(RE_PAUTA.source, 'giu')) || []).length);
+    // polêmica: preconceito/privilégio vale 4, outro tema que indigna 3, verbo de briga 1 (teto +10). Uma notícia média que indigna passa
+    // na frente de uma grande e morna (ata do Copom, boletim Focus...).
+    const pol = polemicaDe(`${g.itens.map((i) => i.titulo).join(' ')} ${g.principal.resumo}`);
+    g.polemica = pol.map((x) => x.p);
+    g.notaPolemica = Math.min(10, pol.reduce((soma, x) => soma + x.peso, 0));
+    g.pontos += g.notaPolemica;
     // links: um de cada veículo, priorizando fonte oficial
     const porFonte = new Map();
     for (const i of [...g.itens].sort((a, b) => (a.tipo === 'primaria' ? -1 : 0) - (b.tipo === 'primaria' ? -1 : 0)))

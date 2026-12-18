@@ -25,6 +25,7 @@ const CHROME = ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromiu
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
 const NOTICIAS_CARROSSEL = 4;
+export const PERGUNTA_CARROSSEL = 'Qual dessas mais te incomoda? Comenta o número.';
 
 // ------------------------------------------------------------ leitura da edição (mesmo formato do montador)
 export function lerEdicao(txt) {
@@ -153,6 +154,23 @@ h2{font:700 54px/1.14 "PT Serif",serif;text-align:center}
 .gancho .numl{font:400 30px "PT Sans Narrow",sans-serif;color:#5E574F;text-align:center;margin-top:6px}
 .gancho h1{font-size:62px}
 .gancho .pe{margin:20px 72px 0}
+/* capa do post da notícia (18/12, pedido do Henrique): fundo preto, THE SUMMIT no alto, a foto na faixa livre do
+   alto (sobe atrás da marca; o texto nunca fica em cima dela: só a borda de baixo some no preto) e, embaixo, a pergunta sublinhada, a
+   etiqueta e a manchete grande em branco. A foto ocupa o espaço que sobra depois do texto, então manchete longa =
+   faixa de foto menor, nunca texto sobre o rosto ou o prédio. */
+.capa-foto{padding:0;background:#0b0a09;color:#fff}
+.capa-foto .topo{position:absolute;z-index:2;left:0;right:0;top:0;text-align:center;padding-top:48px}
+.capa-foto .topo b{display:inline-block;font:700 54px/1 "PT Serif",serif;letter-spacing:4px;color:#fff;border-bottom:6px solid #B3321F;padding-bottom:10px}
+.capa-foto .quadro{position:relative;flex:1 1 auto;min-height:560px;overflow:hidden}
+.capa-foto .quadro img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.capa-foto .quadro::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:170px;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0))}
+.capa-foto .quadro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(rgba(11,10,9,0),#0b0a09)}
+.capa-foto .texto{flex:none;display:flex;flex-direction:column;align-items:center;padding:6px 64px 0;font-size:76px}
+.capa-foto .perg{font:700 .72em/1.1 "PT Serif",serif;text-align:center;border-bottom:3px solid #fff;padding-bottom:10px}
+.capa-foto .sub{font:italic 400 .36em "PT Serif",serif;color:#cfc6b6;margin:12px 0 26px}
+.capa-foto h1{font:700 1em/1.12 "PT Serif",serif;color:#fff;text-align:center}
+.capa-foto .arroba{flex:none;text-align:center;font:400 30px "PT Sans Narrow",sans-serif;color:#cfc6b6;padding:28px 0 40px}
+.salve .q{display:block;font:700 26px "PT Sans Narrow",sans-serif;color:#E2A23B;letter-spacing:2px;margin-bottom:10px}
 .muda h2{font-size:60px;color:#B3321F}
 .muda .card p{font:700 44px/1.35 "PT Serif",serif;text-align:center}
 .salve{background:#191612;color:#F2EEE7;text-align:center;padding:34px 40px;flex:none}
@@ -277,19 +295,33 @@ function resumoNoticia(e, m, n) {
 </section>`;
 }
 
-// post da notícia: 3 slides. Gancho: o 1º número da matéria em destaque (ou só a chamada, se não tiver número)
+// pergunta da tarja vermelha da capa do post e pergunta ao leitor (pedido do Henrique, 18/12: notícia que indigna
+// puxa comentário). Sem os campos, a tarja sai pela etiqueta e a pergunta ao leitor é a genérica.
+const PERGUNTAS = ['Isso vai pesar no seu bolso?', 'Isso mexe nos seus direitos?', 'Quem paga essa conta?', 'Isso é justo?'];
+export function perguntaInsta(m) {
+  const p = semMd(m.pergunta_insta || '').trim();
+  if (p && p.length <= 40 && p.endsWith('?')) return p;
+  return /^seu bolso/i.test(m.etiqueta || '') ? PERGUNTAS[0] : PERGUNTAS[1];
+}
+export const perguntaLeitor = (m) => {
+  const p = semMd(m.pergunta_leitor || '').trim();
+  return p && p.endsWith('?') && p.length <= 110 ? p : 'E você, o que acha disso?';
+};
+
+// post da notícia: 3 slides. Capa no estilo dos cards de portal: fundo preto, THE SUMMIT no alto, a foto na faixa
+// livre do meio e, embaixo, a pergunta ("Isso vai pesar no seu bolso?") sublinhada, a etiqueta e a chamada em branco
 function postNoticia(e, m, foto) {
-  const [valor, rot] = [par((m.numeros || [])[0], 0), par((m.numeros || [])[0], 1)];
   const frase = m.chamada_insta || m.titulo;
   const res = resumoDe(m);
-  const gancho = `<section class="gancho" style="--h:1350px"><div class="barra"></div>
-  ${foto?.arq ? `<div class="foto">${img(foto.arq)}</div>` : ''}
-  <div class="corpo"><div class="fit">
-    <div class="kick">${esc(m.etiqueta || m.secao || '')}</div>
-    ${valor ? `<div><div class="num">${esc(valor)}</div>${rot ? `<div class="numl">${esc(rot)}</div>` : ''}</div>` : ''}
+  const gancho = `<section class="capa-foto" style="--h:1350px">
+  <div class="topo"><b>THE SUMMIT</b></div>
+  ${foto?.arq ? `<div class="quadro">${img(foto.arq)}</div>` : '<div style="flex:1"></div>'}
+  <div class="texto">
+    <div class="perg">${esc(perguntaInsta(m))}</div>
+    <div class="sub">${esc(m.etiqueta || m.secao || '')}</div>
     <h1>${inline(frase)}</h1>
-  </div></div>
-  ${pe('<b>THE SUMMIT</b>', 'Arraste e entenda →')}
+  </div>
+  <div class="arroba">@thesummitodos · arraste e entenda →</div>
 </section>`;
   const aconteceu = `<section class="rs" style="--h:1350px">${cabec(e, 'O que aconteceu')}
   <div class="fit">
@@ -305,7 +337,7 @@ function postNoticia(e, m, foto) {
     ${m.em_uma_linha ? `<div class="card"><p>${inline(m.em_uma_linha)}</p></div>` : ''}
     ${nums(m)}
   </div>
-  <div class="salve"><b>Salve e mande para quem precisa saber</b><span>Todo dia, o que mexe no seu bolso e nos seus direitos · @thesummitodos</span></div>
+  <div class="salve"><span class="q">SUA OPINIÃO</span><b>${inline(perguntaLeitor(m))}</b><span>Responde nos comentários e mande para quem precisa saber · @thesummitodos</span></div>
   <div style="height:40px;flex:none"></div>
 </section>`;
   return [gancho, aconteceu, muda];
@@ -449,8 +481,8 @@ export function montarPosts({ txt, resumo, pasta }) {
   // legendas
   const tags = '#TheSummit #SeuBolso #SeusDireitos #Notícias #Brasil';
   const legendas = {
-    carrossel: `${e.capa_manchete || tituloCurto(doCarrossel[0]?.titulo || '')}\n\n${doCarrossel.map((m) => `• ${tituloCurto(m.titulo)}`).join('\n')}\n\nEdição Nº ${e.numero} completa no site, link na bio.\n\n${tags}`,
-    noticias: ms.map((m) => `${m.chamada_insta || m.titulo}\n\n${semMd(m.em_uma_linha || m.linha_fina || '')}\n\nSalve e mande para quem precisa saber. Texto completo no site, link na bio.\n\n${tags}`),
+    carrossel: `${e.capa_manchete || tituloCurto(doCarrossel[0]?.titulo || '')}\n\n${doCarrossel.map((m) => `• ${tituloCurto(m.titulo)}`).join('\n')}\n\nEdição Nº ${e.numero} completa no site, link na bio.\n\n${PERGUNTA_CARROSSEL}\n\n${tags}`,
+    noticias: ms.map((m) => `${perguntaInsta(m)} ${m.chamada_insta || m.titulo}\n\n${semMd(m.em_uma_linha || m.linha_fina || '')}\n\n${perguntaLeitor(m)} Comenta aqui embaixo.\n\nSalve e mande para quem precisa saber. Texto completo no site, link na bio.\n\n${tags}`),
     colunas: cols.map((m) => `${rotuloColuna(m)} | ${semMd(m.chamada_insta || m.titulo)}\n\n${semMd(m.linha_fina || '')}\n\n${semMd(m.em_uma_linha || '')}\n\nPor ${m.autor || 'Matheus Senra'}. Coluna completa no site, link na bio. Salve e mande para quem precisa saber.\n\n${ehEconomia(m) ? '#TheSummit #Economia #SeuBolso #Coluna' : `#TheSummit #Opinião${m.etiqueta ? ` #${m.etiqueta.split('·')[0].trim().replace(/\s+/g, '')}` : ''} #Coluna`}`),
   };
   writeFileSync(join(pasta, 'legendas.json'), JSON.stringify(legendas, null, 1));
