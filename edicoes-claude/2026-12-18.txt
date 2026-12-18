@@ -1,0 +1,318 @@
+=== EDIÇÃO ===
+numero: 26
+data: 18/12/2026
+dia_coberto: quinta-feira, 17 de dezembro
+abertura_titulo: último dia do 13º
+abertura: bom dia. hoje é o último dia para a empresa pagar a 2ª parcela do 13º, o congresso derrubou 18 vetos e aprovou o orçamento de 2027, e o fgts baixou os juros do minha casa, minha vida.
+capa_destaque: 18 dez
+capa_manchete: 13º salário: hoje é o último dia para receber a 2ª parcela
+capa_foto: Notas de real e carteira de trabalho | Imagem: a definir
+chamadas:
+- Seu bolso | 13º salário: hoje termina o prazo da 2ª parcela
+- Seus direitos | Congresso derruba 18 vetos e recria o Primeiro Emprego
+- Seu bolso | FGTS baixa os juros do Minha Casa, Minha Vida
+- Seu bolso | Orçamento de 2027 prevê salário mínimo de R$ 1.743
+---
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · 13º salário
+titulo: 13º salário: hoje é o último dia para receber a 2ª parcela
+linha_fina: O prazo vence nesta sexta (18). Com a isenção do IR até R$ 5 mil, muita gente deve receber mais do que em anos anteriores
+autor: Redação The Summit
+foto: Notas de real sobre carteira de trabalho | Imagem: a definir
+busca_foto: Carteira de Trabalho | Cédulas de real | Décimo terceiro salário
+numeros:
+- 18 dez | Último dia da 2ª parcela
+- R$ 5 mil | Renda mensal isenta de IR
+- R$ 3.862 | Valor médio, segundo a CNC
+- 101,6 mi | Beneficiados em 2026, pela CNC
+citacao: O pagamento é proporcional ao tempo trabalhado. | Luís Gustavo Nicoli, advogado trabalhista
+resumo: Termina nesta sexta (18) o prazo para as empresas pagarem a segunda parcela do 13º salário a quem tem carteira assinada. O dia 20 cai num domingo, e por isso o pagamento foi antecipado, segundo a Folha. Esta é a parcela dos descontos de INSS e Imposto de Renda. // Como a isenção do IR subiu para R$ 5 mil por mês, milhões de trabalhadores podem receber mais do que em anos anteriores, segundo o G1. Se o dinheiro não cair hoje, cobre a empresa por escrito. Confira o contracheque: quem ganha até R$ 5 mil não paga IR sobre o 13º.
+em_uma_linha: Hoje é o último dia da 2ª parcela do 13º, e quem ganha até R$ 5 mil não paga IR sobre ela.
+chamada_insta: Hoje é o último dia para a empresa pagar a 2ª parcela do 13º.
+fontes:
+- G1: prazo, descontos, cálculo e novas regras do IR (18/12/2026)
+- Folha: pagamento antecipado para sexta e estudo da CNC (18/12/2026)
+---
+Termina hoje, sexta-feira (18), o prazo para as empresas pagarem a segunda parcela do 13º salário a quem tem carteira assinada. O dia 20 cai num domingo, e por isso o pagamento foi antecipado, segundo a Folha. Se o dinheiro ainda não entrou, confira com o RH se o depósito sai até o fim do dia.
+
+## Onde ficam os descontos
+
+A primeira parcela, ou o valor integral para quem recebeu tudo de uma vez, tinha prazo até 30 de novembro. A segunda é a parcela final e concentra os descontos obrigatórios: a contribuição ao INSS e o Imposto de Renda, segundo o G1. Os tributos são calculados sobre o valor total do 13º.
+
+## O que mudou no imposto
+
+A isenção do IR subiu para R$ 5 mil por mês neste ano, e quem ganha até esse valor não paga imposto, segundo a Folha. O G1 diz que milhões de trabalhadores podem receber um valor maior do que antes, já descontados os impostos. Acima de R$ 5 mil o imposto continua, mas dependendo da faixa pode ser menor.
+
+## Como o valor é calculado
+
+O trabalhador tem direito a 1/12 do salário por mês trabalhado, e o mês só entra na conta com pelo menos 15 dias de trabalho. Entram na base o salário, adicionais como insalubridade e periculosidade e a média de horas extras e comissões. Vale-transporte, vale-alimentação e ajuda de custo ficam de fora.
+
+## O que isso muda pra você
+
+Se o depósito não cair hoje, cobre a empresa por escrito e guarde o contracheque. Compare o valor recebido com a conta do seu salário e com as regras acima. A calculadora do G1 estima o valor depois dos descontos.
+
+## O que muda agora
+
+A Confederação Nacional do Comércio (CNC) estima que a segunda parcela injete R$ 176,6 bilhões na economia, alta de 19,3% sobre o ano anterior, segundo a Folha. Desse total, R$ 98 bilhões devem ir para o consumo imediato. O 13º deve alcançar 101,58 milhões de brasileiros, com valor médio de R$ 3.862 por pessoa.
+
+:::quadro Quem tem direito ao 13º
+- **Têm direito:** empregados com carteira (CLT), trabalhadores rurais, domésticos e avulsos.
+- **Não têm:** estagiários, autônomos e profissionais contratados como PJ.
+- **Aposentados do INSS:** recebem, mas num calendário próprio.
+:::
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seus direitos · Trabalho
+titulo: Congresso derruba 18 vetos e recria o contrato de Primeiro Emprego
+linha_fina: Jovens de 18 a 29 anos sem carteira assinada poderão ser contratados com FGTS e encargos menores. Reajustes de servidores também voltam
+autor: Redação The Summit
+foto: Plenário do Congresso Nacional | Imagem: a definir
+busca_foto: Congresso Nacional do Brasil | Plenário da Câmara dos Deputados | Carteira de Trabalho
+numeros:
+- 18 | Vetos derrubados
+- 23 | Vetos mantidos
+- 24 meses | Duração máxima do contrato
+- 10 mi | Jovens beneficiados, segundo Irajá
+citacao: Estamos criando uma subcategoria que vai penalizar a própria juventude. | Erika Kokay, deputada (PT-DF)
+resumo: O Congresso manteve 23 e derrubou 18 vetos na quinta (17), seis deles integrais. Os textos seguem para promulgação. Um deles recria o Primeiro Emprego, para jovens de 18 a 29 anos que nunca tiveram carteira assinada, com FGTS menor e contribuição à Seguridade de 20% para 10%. // Os contratos duram de 6 a 24 meses. O autor, senador Irajá, fala em 10 milhões de beneficiados, e a deputada Erika Kokay vê precarização. Também voltam reajustes de servidores e a regra que tira a renda de safrista do cálculo do Bolsa Família. Nada vale até a promulgação.
+em_uma_linha: O Primeiro Emprego só vale depois de promulgado, e o jovem contratado terá FGTS e INSS menores.
+chamada_insta: O Congresso derrubou 18 vetos e recriou o contrato de Primeiro Emprego.
+fontes:
+- Agência Brasil: vetos mantidos e derrubados, servidores e municípios (17/12/2026)
+- Agência Câmara: regras do Primeiro Emprego e falas de Irajá e Erika Kokay (17/12/2026)
+- Valor: reajustes de servidores derrubados em acordo com o governo (17/12/2026)
+---
+O Congresso Nacional manteve 23 e derrubou 18 vetos presidenciais na sessão desta quinta-feira (17), dos quais seis eram integrais, segundo a Agência Brasil. Os textos restabelecidos seguem para promulgação. Para o Estadão, a derrubada acontece uma semana depois de o Congresso aprovar o ajuste fiscal.
+
+## O Primeiro Emprego
+
+Volta o contrato para jovens de 18 a 29 anos que nunca tiveram carteira assinada. Para estimular a contratação, a lei reduz o recolhimento do FGTS, e a contribuição à Seguridade Social passa de 20% para 10% do salário, segundo a Agência Câmara. Os contratos têm prazo mínimo de seis meses, até três prorrogações e limite de 24 meses. O jovem precisa ter concluído ou estar matriculado em curso superior, técnico ou educação de jovens e adultos.
+
+## Os dois lados
+
+O senador Irajá (PSD-TO), autor da proposta, diz que cerca de 10 milhões de jovens serão beneficiados. A deputada Erika Kokay (PT-DF) fala em "profunda precarização". A jornada prevista é de 44 horas, mas terá de se adaptar à PEC da escala 5x2, que prevê 40 horas semanais ao fim de um ano de transição.
+
+## Outros vetos que caíram
+
+Servidores do Judiciário e do Ministério Público da União voltam a ter reajustes de 8% em julho de 2027 e de mais 8% em julho de 2028. No Senado e no TCU, os reajustes escalonados de 2027 a 2029 valem, mas sem efeito retroativo. Também caiu o veto à renda de safrista fora do cálculo do Bolsa Família, e voltou a idade máxima de 35 anos em concursos da PM e dos bombeiros.
+
+## O que isso muda pra você
+
+Nada vale ainda: falta a promulgação. Se você tem entre 18 e 29 anos e nunca teve carteira assinada, fique atento ao texto final, porque a vaga virá com FGTS e INSS menores. Safristas contratados para a colheita passam a ter essa renda fora da conta do Bolsa Família.
+
+## O que muda agora
+
+Os 18 textos seguem para promulgação como lei. O Primeiro Emprego retoma as regras gerais da Carteira Verde e Amarela, que perdeu a vigência em 2019 sem ser votada.
+
+:::quadro O que volta a valer
+- **Primeiro Emprego:** jovens de 18 a 29 anos, contrato de 6 a 24 meses.
+- **Servidores:** reajustes de 8% em 2027 e 2028 no Judiciário e no MPU.
+- **Safristas:** renda da colheita fora do cálculo do Bolsa Família.
+- **PM e bombeiros:** idade máxima de 35 anos nos concursos.
+:::
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Casa própria
+titulo: FGTS baixa os juros do Minha Casa, Minha Vida para parte da classe média
+linha_fina: O Conselho Curador também subiu o teto dos imóveis das faixas 1 e 2. As novas condições ainda precisam ser regulamentadas
+autor: Redação The Summit
+foto: Conjunto habitacional do Minha Casa, Minha Vida | Imagem: a definir
+busca_foto: Minha Casa, Minha Vida | Conjunto habitacional | Fundo de Garantia do Tempo de Serviço
+numeros:
+- 9% | Juro novo, classe média (era 10%)
+- 7% | Faixa 3 até R$ 7,6 mil, pelo Valor
+- R$ 15 mil | Mais crédito, renda de R$ 5,5 mil
+- R$ 28 mil | Mais crédito, renda de R$ 10 mil
+citacao: Segundo o Ministério das Cidades, a divisão em subfaixas permite ampliar o acesso ao crédito habitacional. | Ministério das Cidades
+resumo: O Conselho Curador do FGTS aprovou na quinta (17) juros menores no Minha Casa, Minha Vida. Na classe média, a taxa cai de 10% para 9% ao ano para renda de R$ 9,6 mil a R$ 11,6 mil. Na faixa 3, a subfaixa de R$ 5 mil a R$ 7,6 mil passa a ter taxa menor, de 7% pelo Valor e 7,5% pela Folha. // Pela simulação do governo, quem ganha R$ 5,5 mil pode financiar R$ 15 mil a mais, e quem ganha R$ 10 mil, R$ 28 mil a mais. As regras ainda serão regulamentadas pelo Ministério das Cidades antes de chegar ao balcão.
+em_uma_linha: Os juros menores só valem depois da regulamentação: pergunte ao banco antes de fechar o financiamento.
+chamada_insta: FGTS reduz juros do Minha Casa, Minha Vida para parte da classe média.
+fontes:
+- Valor: faixas, juros e simulações do Ministério das Cidades (17/12/2026)
+- Folha: taxa de 10% para 9%, regulamentação e custo do crédito fora do programa (17/12/2026)
+- G1: reajuste médio de 7% nos limites das faixas 1 e 2 (17/12/2026)
+---
+O Conselho Curador do FGTS aprovou nesta quinta-feira (17), em reunião extraordinária, mudanças nas condições do Minha Casa, Minha Vida (MCMV). Os juros caem para parte da faixa 3 e da classe média, a chamada faixa 4, e sobem os limites de valor dos imóveis nas faixas 1 e 2.
+
+## O que muda nos juros
+
+Na classe média, a taxa cai de 10% para 9% ao ano para quem ganha de R$ 9,6 mil a R$ 11,6 mil. Para renda entre R$ 11,6 mil e R$ 13 mil, os juros ficam em 10%. A faixa permite financiar imóveis de até R$ 600 mil, e o ministério informa que há R$ 7 bilhões disponíveis para ela.
+
+Na faixa 3, que atende famílias com renda de R$ 5 mil a R$ 9,6 mil, nasceu uma subfaixa de R$ 5 mil a R$ 7,6 mil. Aqui as fontes divergem: o Valor informa juros de 7% ao ano, e a Folha diz que a taxa caiu de 8,16% para 7,5%. Para renda entre R$ 7,6 mil e R$ 9,6 mil, o Valor diz que a taxa segue em 7,66%.
+
+## Quanto isso rende
+
+Segundo simulação do Ministério das Cidades, uma família com renda de R$ 5,5 mil passa de R$ 217 mil para R$ 232 mil de capacidade de financiamento. Com renda de R$ 10 mil, o limite vai de R$ 291 mil para R$ 319 mil.
+
+## Os tetos das faixas 1 e 2
+
+Para famílias com renda de até R$ 5 mil, o Valor cita limites que passam de R$ 210 mil e R$ 225 mil para R$ 275 mil e R$ 290 mil, conforme a localidade. O G1 fala em reajuste médio de 7%. Os números ainda dependem da regulamentação.
+
+## O que isso muda pra você
+
+Fora do programa, os bancos cobram em torno de 13% ao ano mais a TR nas linhas da poupança, segundo a Folha. Se você está perto de financiar, compare o custo total com as novas taxas do MCMV. Como as regras ainda não chegaram ao balcão, não assine nada contando com juro menor sem confirmar por escrito.
+
+## O que muda agora
+
+O Ministério das Cidades precisa regulamentar as novas condições antes de elas serem oferecidas à população. Os limites de renda do programa não mudam.
+
+:::quadro Taxas citadas pelas fontes
+- **Classe média (R$ 9,6 mil a R$ 11,6 mil):** 9% ao ano, antes 10%.
+- **Classe média (R$ 11,6 mil a R$ 13 mil):** 10% ao ano.
+- **Faixa 3 (R$ 5 mil a R$ 7,6 mil):** 7% (Valor) ou 7,5% (Folha).
+:::
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Orçamento
+titulo: Orçamento de 2027 passa no Congresso com salário mínimo de R$ 1.743
+linha_fina: O texto prevê R$ 7,5 trilhões em despesas, recorde de emendas e dinheiro para o Desenrola 3.0. Agora vai à sanção
+autor: Redação The Summit
+foto: Plenário do Congresso Nacional durante a votação | Imagem: a definir
+busca_foto: Congresso Nacional do Brasil | Comissão Mista de Orçamento | Eduardo Braga
+numeros:
+- R$ 1.743 | Salário mínimo previsto
+- R$ 7,5 tri | Despesas previstas
+- R$ 5 bi | Para o Desenrola 3.0
+- R$ 68,7 bi | Emendas, um recorde
+citacao: Este orçamento alia responsabilidade fiscal com o cumprimento integral dos mínimos constitucionais e atenção às prioridades do país. | Eduardo Braga, relator
+resumo: O Congresso aprovou na noite de quinta (17) o Orçamento de 2027, que segue para sanção. O texto prevê despesas de R$ 7,5 trilhões e fixa o salário mínimo em R$ 1.743. A Comissão Mista usou R$ 1.741 nas contas, e o valor definitivo sai por decreto presidencial. // O relator incluiu R$ 5 bilhões para o Desenrola 3.0 e R$ 14,6 bilhões, condicionados, para o Bolsa Família. As emendas somam R$ 68,7 bilhões, recorde, segundo o Valor. Saúde fica com R$ 283 bilhões e educação com R$ 214 bilhões. Para o seu bolso, o número que importa é o do salário mínimo.
+em_uma_linha: O salário mínimo de 2027 será definido por decreto, e o texto aprovado indica R$ 1.743.
+chamada_insta: O Orçamento de 2027 passou no Congresso com salário mínimo de R$ 1.743.
+fontes:
+- Agência Brasil: aprovação, salário mínimo e programas incluídos (17/12/2026)
+- Agência Câmara: relatório da Comissão Mista de Orçamento e limite de despesas (17/12/2026)
+- Valor: recorde de emendas e superávit primário (18/12/2026)
+---
+O Congresso Nacional aprovou na noite desta quinta-feira (17), em sessão conjunta, o Projeto de Lei Orçamentária Anual (PLOA) de 2027. A proposta segue para sanção presidencial. O texto prevê despesas de R$ 7,5 trilhões e fixa o salário mínimo em R$ 1.743, segundo a Agência Brasil.
+
+## O salário mínimo
+
+A Comissão Mista de Orçamento (CMO) trabalhou com R$ 1.741, mas os cálculos atuais indicam R$ 1.743, segundo a Agência Câmara. O valor definitivo será fixado por decreto presidencial.
+
+## Para onde vai o dinheiro
+
+As contas fecham com receitas R$ 108,5 bilhões maiores que as despesas, resultado das medidas de ajuste fiscal aprovadas recentemente. A meta fiscal é de R$ 73,2 bilhões, o equivalente a 0,5% do PIB, com margem de R$ 36,61 bilhões para mais ou para menos. Saúde terá R$ 283 bilhões e educação, R$ 214 bilhões. O relator, senador Eduardo Braga (MDB-AM), incluiu R$ 5 bilhões para o Desenrola 3.0, R$ 1,75 bilhão para o Pé-de-Meia Universitário e R$ 1,25 bilhão para o PixMEI. Os dois últimos dependem de leis específicas.
+
+## Emendas e Bolsa Família
+
+As emendas parlamentares somam R$ 57,4 bilhões, e outros R$ 11,3 bilhões estão em ações controladas pelo Executivo, o que dá o recorde de R$ 68,7 bilhões citado pelo Valor. Há ainda R$ 14,6 bilhões para o Bolsa Família, condicionados a um crédito adicional que só abre se a inflação de 2026 superar a do período anterior.
+
+## O outro lado
+
+Parlamentares criticaram o peso do pagamento da dívida pública. A deputada Jandira Feghali (PCdoB-RJ) defendeu que o Conselho Monetário Nacional discuta a taxa de juros. O deputado Lindbergh Farias (PT-RJ) elogiou o esforço fiscal, mas alertou que ele pode "cair por terra" se a economia desacelerar.
+
+## O que muda agora
+
+O presidente Lula tem de sancionar o Orçamento. O limite de crescimento das despesas acima da inflação foi ajustado de 2,5% para 1,8% em 2027, e todos os órgãos terão de se adaptar a ele ao longo do ano.
+
+:::quadro O Orçamento de 2027 em números
+- **Despesas:** R$ 7,5 trilhões, dos quais R$ 2,2 trilhões são refinanciamento da dívida.
+- **Piso de investimentos:** R$ 88,7 bilhões, e o texto destina R$ 84,8 bilhões.
+- **Habitação:** R$ 51,2 bilhões para programas habitacionais.
+:::
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seu bolso · Reforma tributária
+titulo: Maioria do STF rejeita adiar a reforma tributária
+linha_fina: Seis dos dez ministros votaram para manter o cronograma. A cobrança da CBS começa em 1º de janeiro de 2027
+autor: Redação The Summit
+foto: Fachada do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Dias Toffoli | Reforma tributária
+numeros:
+- 6 de 10 | Ministros por manter o prazo
+- 1º jan | Início da CBS, em 2027
+- 3 | Confederações que pediram adiamento
+- 2033 | Fim da transição gradual
+citacao: O novo sempre causa incertezas. | Dias Toffoli, relator
+resumo: A maioria dos ministros do STF votou por manter o cronograma e as regras da reforma tributária, negando o pedido de entidades empresariais para adiar a mudança. Seis dos dez ministros já votaram nesse sentido, entre eles o relator, Dias Toffoli. O julgamento, no plenário virtual, termina nesta sexta (18). // O próximo marco é o início da cobrança da CBS, a Contribuição sobre Bens e Serviços, em 1º de janeiro de 2027. A transição é gradual, até 2033, segundo o InfoMoney. Se você tem empresa, converse com o contador sobre a CBS. Para quem consome, a mudança é gradual.
+em_uma_linha: A CBS começa em 1º de janeiro de 2027, e o STF caminha para recusar o pedido de adiamento.
+chamada_insta: A maioria do STF recusou adiar a reforma tributária.
+fontes:
+- Folha: placar, ministros e voto de Toffoli (17/12/2026)
+- Valor: calendário da CBS e horário do fim do julgamento (17/12/2026)
+- InfoMoney: transição gradual até 2033 (17/12/2026)
+---
+A maioria dos ministros do Supremo Tribunal Federal (STF) votou por manter o cronograma e as regras de implementação da reforma tributária. O tribunal nega, assim, o pedido de entidades empresariais para adiar a mudança. Até a publicação da Folha, seis dos dez ministros tinham votado nesse sentido: Dias Toffoli (relator), Flávio Dino, Cristiano Zanin, Cármen Lúcia, Alexandre de Moraes e Edson Fachin.
+
+## Quem pediu o adiamento
+
+As ações foram apresentadas pela Confederação da Agricultura e Pecuária do Brasil, pela Confederação Nacional do Comércio de Bens, Serviços e Turismo e pela Confederação Nacional do Transporte. O caso é julgado no plenário virtual.
+
+## O voto do relator
+
+Toffoli afirmou que o "novo sempre causa incertezas" e que as preocupações com o aumento da carga tributária efetiva e com os impactos nos setores são legítimas. Mas disse que a maior parte das medidas necessárias já foi implementada ou está em fase de implementação, o que afasta, a princípio, o "perigo de dano irreparável ou de difícil reparação". Ele também citou a impossibilidade de o tribunal estender o período de testes.
+
+## Quando acaba
+
+O julgamento termina nesta sexta-feira (18): às 11h, segundo a Folha, e às 12h, segundo o Valor. O Valor lembra que ele poderá ser suspenso até lá.
+
+## O que muda agora
+
+O próximo marco é o início da cobrança da CBS (Contribuição sobre Bens e Serviços), em 1º de janeiro de 2027. Se o texto for mantido, a reforma terá transição gradual até 2033, segundo o InfoMoney.
+
+:::quadro Para quem tem empresa
+- **Conferir:** o calendário da CBS com o contador.
+- **Prazo do STF:** o julgamento termina hoje (18).
+- **Início da CBS:** 1º de janeiro de 2027.
+:::
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: O juro fica alto e o PIB de 2027 perde fôlego
+linha_fina: O Banco Central cortou pela metade a previsão de crescimento, e o Japão subiu o juro. Para o seu crédito, a notícia é ruim.
+chamada_insta: O juro fica alto e o PIB de 2027 perde fôlego
+numeros:
+- 0,7% | PIB de 2027 pelo BC, ante 1,4%
+- 1,50% | Juro do Japão, o maior desde 1995
+- 13,75% | Selic, ao ano
+- 8,5% | Juro real, já tirada a inflação
+em_uma_linha: O juro alto veio para ficar em 2027, e o seu bolso sente isso antes de a economia respirar.
+resumo: Na quinta (17), o Banco Central reduziu pela metade a previsão de crescimento do PIB em 2027, de 1,4% para 0,7%, segundo a Folha. Hoje (18), o Banco do Japão subiu o juro de 1,25% para 1,50% ao ano, o maior nível desde 1995. // Com a Selic em 13,75% e a inflação em 4,82%, o juro real fica perto de 8,5%. Cartão, cheque especial e financiamento continuam caros. Se der para adiar uma compra grande parcelada, adie, e dê prioridade a quitar a dívida mais cara.
+fontes:
+- Folha: Banco Central corta a projeção do PIB de 2027 de 1,4% para 0,7% (17/12/2026)
+- InvestNews: inflação trava o corte de juros (17/12/2026)
+- Poder360: Banco do Japão eleva a taxa para 1,5% e o efeito sobre a Selic (18/12/2026)
+- Banco Central: Selic e Boletim Focus
+- IBGE: IPCA em 12 meses
+---
+Vamos direto ao ponto. Na quinta (17), o Banco Central cortou pela metade a previsão de crescimento do PIB de 2027, de 1,4% para 0,7%, segundo a Folha. Hoje (18), o Japão subiu o juro. As duas notícias apontam para o mesmo lado: juro alto por mais tempo.
+
+## O que o Banco Central avisou
+
+O G1 diz que o relatório também projeta mais inflação em 2027, e o InvestNews resume: a inflação trava o corte de juros. O Boletim Focus de 11/12 prevê Selic de 13,00% em 2027, contra 13,75% hoje. Traduzindo: um corte de 0,75 ponto em um ano inteiro, o que muda pouco o preço do crédito para quem toma empréstimo hoje.
+
+## O que o Japão tem a ver
+
+O Banco do Japão subiu a taxa de 1,25% para 1,50% ao ano, por 7 votos a 2, o maior nível desde 1995, segundo o Poder360. Juro maior nos países ricos atrai dinheiro para lá, pode pressionar o dólar e encarecer o que o Brasil importa.
+
+## O que pesa de verdade
+
+Faça a conta: com Selic em 13,75% e inflação de 4,82% em 12 meses, o juro real é de cerca de 8,5%. É o que sobra para quem empresta, depois da inflação. Para você, isso é cartão, cheque especial e financiamento caros.
+
+O Focus de 11/12 vê IPCA de 5,32% em 2027, acima dos 4,82% de hoje, e PIB de apenas 0,70%. Com crescimento fraco e preço ainda pressionado, o Banco Central tem pouca folga para cortar o juro.
+
+## O que isso muda pra você
+
+Não conte com juro menor tão cedo. Se der para adiar uma compra grande parcelada, adie. Se tiver dívida, comece pela mais cara: é ela que mais rouba do seu mês. Antes de parcelar no cartão, compare o custo total com o do pagamento à vista.
+
+:::quadro Para acompanhar
+- **Segunda (21), 8h30:** o Banco Central divulga o Boletim Focus.
+- **Quarta (23):** o IBGE divulga o IPCA, a inflação oficial.
+:::
+
+Minha leitura: o juro alto veio para ficar em 2027, e o seu bolso sente isso antes de a economia respirar.
+
+=== AGENDA ===
+---
+- **Hoje (18):** termina o prazo para pagar a 2ª parcela do 13º salário.
+- **Hoje (18):** termina o julgamento do STF sobre o cronograma da reforma tributária.
+- **Quarta (23):** o IBGE divulga o IPCA, a inflação oficial, e o IPCA-15, a prévia da inflação.
