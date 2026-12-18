@@ -77,6 +77,10 @@ const ICONES = {
   pin: f('M60 108 Q30 70 30 46 Q30 18 60 18 Q90 18 90 46 Q90 70 60 108 Z', V) + c(60, 46, 12, CR),
   pilha_dinheiro: [86, 74, 62, 50, 38].map((y) => f(`M16 ${y} L96 ${y} L104 ${y - 8} L24 ${y - 8} Z`, '#cfe0c3') + r(16, y, 80, 12, '#9cc58f')).join('') + r(48, 30, 14, 68, O),
   botao: r(36, 60, 48, 48, '#9aa3aa', 3) + f('M28 60 Q28 44 60 44 Q92 44 92 60 Z', V),
+  // ganchos do YouTube (18/12): inscrever, curtir e comentar
+  inscrever: r(2, 36, 116, 48, V, 12) + `<text x="60" y="66" font-family="PT Sans Narrow" font-weight="700" font-size="17" fill="${CR}" text-anchor="middle" letter-spacing="1">INSCREVER-SE</text>`,
+  joinha: r(14, 56, 22, 50, B, 3) + f('M40 58 L58 24 Q64 12 71 20 Q76 28 71 44 L98 44 Q110 46 105 60 L97 96 Q93 106 82 106 L40 106 Z', O),
+  comentario: f('M16 18 L104 18 Q112 18 112 26 L112 74 Q112 82 104 82 L54 82 L30 104 L34 82 L16 82 Q8 82 8 74 L8 26 Q8 18 16 18 Z', '#fff9f0') + t('M26 40 L94 40 M26 58 L78 58'),
   guarda_chuva: f('M8 60 Q8 14 60 14 Q112 14 112 60 Q98 50 86 60 Q74 50 60 60 Q46 50 34 60 Q22 50 8 60 Z', V) + t('M60 60 L60 100 Q60 110 50 108'),
   mola: t('M60 10 L60 22 L36 30 L84 42 L36 54 L84 66 L36 78 L84 90 L60 98 L60 110', 'stroke-width="6"'),
   chip: r(34, 34, 52, 52, P, 6) + `<text x="60" y="66" font-family="PT Sans Narrow" font-weight="700" font-size="16" fill="${O}" text-anchor="middle">CHIP</text>` + [44, 60, 76].flatMap((x) => [t(`M${x} 34 L${x} 16`, `stroke="${O}"`), t(`M${x} 86 L${x} 104`, `stroke="${O}"`), t(`M34 ${x} L16 ${x}`, `stroke="${O}"`), t(`M86 ${x} L104 ${x}`, `stroke="${O}"`)]).join(''),

@@ -29,11 +29,79 @@ const MIN_CENA = 2.6;
 const MAX_SHORT = 58;
 
 export const FECHO = {
-  deitado: { fala: 'Leia a matéria completa no site do The Summit. E se inscreva no canal para não perder a próxima.', texto: 'Leia a matéria *completa*', apoio: 'thesummitbrasil.com.br' },
+  deitado: { fala: 'Leia a matéria completa no site do The Summit. Até o próximo vídeo.', texto: 'Leia a matéria *completa*', apoio: 'thesummitbrasil.com.br' },
   // o corte em pé (Shorts e Reels) termina chamando para o vídeo completo (pedido do Henrique, 14/12)
   semYoutube: { fala: 'Siga o The Summit para entender as notícias que mexem com a sua vida. Tem notícia nova todo dia.', texto: 'Siga o *The Summit*', apoio: 'Notícia nova todo dia' },
   empe: { fala: 'Quer entender a história toda? O vídeo completo está no YouTube, no canal The Summit Brasil.', texto: 'Vídeo completo *no YouTube*', apoio: 'Canal The Summit Brasil' },
 };
+
+// GANCHOS DO YOUTUBE (pedido do Henrique, 18/12: "em todo vídeo, não se esqueça"): no vídeo longo, 3 cenas de
+// 10 s (início, meio e fim) pedindo inscrição, like e comentário, cada uma com palavras diferentes. Ficam fora do
+// Short/Reel. O programa põe sozinho, o roteirista não precisa escrever. Cada fala cabe em ~8,5 s de voz.
+export const GANCHOS = {
+  inicio: [
+    'Antes de começar: se inscreva no canal, deixe o seu like e comente o que você acha dessa notícia. Isso ajuda muito o nosso trabalho.',
+    'Rapidinho, antes de seguir: se inscreva no canal The Summit Brasil, curta este vídeo e conta aqui nos comentários a sua opinião sobre essa história.',
+    'Antes de tudo, um pedido rápido: toca em inscrever-se, deixa o seu like e escreve aqui nos comentários o que você pensa sobre essa notícia.',
+    'Já se inscreve no canal para não perder nenhuma notícia, deixa o seu like neste vídeo e comenta aqui embaixo o que você está achando do assunto de hoje.',
+  ],
+  meio: [
+    'Uma pausa rápida: se este vídeo está te ajudando a entender a notícia, deixa o seu like, se inscreve no canal e comenta o que está achando.',
+    'Está gostando até aqui? Então curte o vídeo, se inscreve no canal The Summit Brasil e me conta nos comentários se você concorda com isso.',
+    'Parada rápida: se você chegou até aqui, se inscreve no canal, dá o seu like neste vídeo e comenta aqui embaixo o que acha dessa história.',
+    'Antes de continuar: se inscreve no canal, deixa o seu like e comenta o que você está achando. Isso ajuda demais o vídeo a chegar em mais gente.',
+  ],
+  fim: [
+    'Se este vídeo te ajudou, se inscreva no canal, deixe o seu like e comente o que você achou. Tem notícia nova explicada aqui todo dia.',
+    'Gostou? Então curte o vídeo, se inscreve no canal The Summit Brasil e deixa a sua opinião aqui nos comentários. Amanhã tem mais.',
+    'Antes de ir embora: se inscreva no canal, deixe o seu like e conte aqui nos comentários o que você pensa sobre essa história. A gente lê todos.',
+    'Se você entendeu a notícia, deixa o seu like, comenta a sua opinião aqui embaixo e se inscreve no canal para não perder o próximo vídeo. Até amanhã.',
+  ],
+};
+export const GANCHO_SEG = 10;
+function cenaGancho(onde, semente) {
+  const lista = GANCHOS[onde];
+  const fala = lista[semente % lista.length];
+  const curtir = /\blike\b/i.test(fala) ? 'like' : 'curt';
+  const capitulo = { inicio: 'Antes de *começar*', meio: 'Uma *pausa* rápida', fim: 'Antes de *ir embora*' }[onde];
+  return {
+    gancho: onde, capitulo, quadro: 'novo', fala, durMin: GANCHO_SEG,
+    elementos: [
+      { id: `g_${onde}_b`, boneco: 'acenando', onde: 'esq', tam: 'g', rotulo: 'Você' },
+      { id: `g_${onde}_i`, icone: 'inscrever', onde: 'dir_alto', tam: 'g', em: 'inscrev' },
+      { id: `g_${onde}_l`, icone: 'joinha', onde: 'centro', tam: 'm', em: curtir, rotulo: 'Like' },
+      { id: `g_${onde}_c`, icone: 'comentario', onde: 'dir_baixo', tam: 'm', em: 'coment', rotulo: 'Sua opinião' },
+    ],
+    setas: [],
+    marcas: [],
+  };
+}
+// cenas do vídeo longo com os 3 ganchos. Só entram antes de um quadro novo (para não cortar um desenho no meio):
+// início = antes do 2º quadro; meio = 1º quadro novo depois da metade da fala; fim = depois da última cena.
+export function comGanchos(cenas, chave = '') {
+  let h = 0;
+  for (const ch of String(chave)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const novo = (i) => cenas[i] && (cenas[i].quadro === 'novo' || cenas[i].quadro === 'geral');
+  const pal = cenas.map((c) => String(c.fala).split(/\s+/).length);
+  const total = pal.reduce((a, b) => a + b, 0);
+  let ini = cenas.findIndex((c, i) => i >= 1 && novo(i));
+  if (ini < 0) ini = Math.min(1, cenas.length);
+  let soma = 0, meio = -1;
+  for (let i = 0; i < cenas.length; i++) {
+    if (i > ini + 1 && soma >= total / 2 && cenas[i].quadro === 'novo') { meio = i; break; }
+    soma += pal[i];
+  }
+  const out = [];
+  cenas.forEach((c, i) => {
+    if (i === ini) out.push(cenaGancho('inicio', h));
+    if (i === meio) out.push(cenaGancho('meio', h >>> 3));
+    out.push(c);
+  });
+  if (ini >= cenas.length) out.push(cenaGancho('inicio', h));
+  if (meio < 0) out.splice(Math.max(1, out.length - 1), 0, cenaGancho('meio', h >>> 3));
+  out.push(cenaGancho('fim', h >>> 6));
+  return out;
+}
 
 const norm = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\*/g, '');
 const palavras = (fala) => [...fala.matchAll(/\S+/g)].map((m) => ({ w: m[0], pos: m.index }));
@@ -108,7 +176,8 @@ export function linhaLousa(itens, { abertura = 0, fecho = null } = {}) {
     (doCapitulo[c.capitulo || ''] ||= new Set()).add(q);
     const entrada = tipo === 'novo' ? ENTRA_NOVO : tipo === 'geral' ? 0.8 : ENTRADA;
     const { audio, fala } = c;
-    const dur = Math.max(MIN_CENA, entrada + audio.dur + RESPIRO);
+    // gancho do YouTube: 10 s cravados (respiro curto no fim; a fala é escrita para caber)
+    const dur = c.durMin ? Math.max(c.durMin, entrada + audio.dur + 0.15) : Math.max(MIN_CENA, entrada + audio.dur + RESPIRO);
     const at = (x) => Math.max(0.05, entrada + x - ANTES);
     const lim = (x) => Math.min(x, dur - 0.9);
     // quando cada elemento entra: na palavra "em"; sem "em", espalhado entre os vizinhos
@@ -479,16 +548,21 @@ export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', ma
   if (falta.length) console.log(`  sem foto livre (vira desenho): ${falta.join(', ')}`);
   // sem YouTube (pausa): o corte em pé termina chamando para seguir o perfil, não para o canal
   const fEmpe = cfg.youtube === false ? FECHO.semYoutube : FECHO.empe;
-  const falas = [...cenas.map((c) => c.fala), FECHO.deitado.fala, fEmpe.fala];
+  // ganchos de inscrição/like/comentário só no vídeo longo do YouTube (o Short usa os índices de roteiro.short)
+  const ganchos = comGanchos(cenas, `${roteiro.noticia || ''}|${roteiro.titulo || manchete}`).filter((c) => c.gancho);
+  const falas = [...cenas.map((c) => c.fala), FECHO.deitado.fala, fEmpe.fala, ...ganchos.map((g) => g.fala)];
   const audios = narrar(falas, { fx, cfg, pasta });
   const itens = cenas.map((c, i) => ({ ...c, audio: audios[i] }));
   const fechoD = { ...FECHO.deitado, audio: audios[cenas.length] };
   const fechoE = { ...fEmpe, audio: audios[cenas.length + 1] };
+  ganchos.forEach((g, k) => (g.audio = audios[cenas.length + 2 + k]));
+  for (const g of ganchos) if (g.audio.dur > GANCHO_SEG - 1.05) console.log(`  aviso: gancho (${g.gancho}) com ${g.audio.dur.toFixed(1)} s de voz, passa de ${GANCHO_SEG} s`);
+  const itensLongo = comGanchos(itens, `${roteiro.noticia || ''}|${roteiro.titulo || manchete}`).map((c) => (c.gancho ? ganchos.find((g) => g.gancho === c.gancho) : c));
   const trilha = cfg.trilha || join(RAIZ, 'minuto', 'trilha-minuto.m4a');
   const res = {};
 
   if (!so || so === 'longo') {
-    const L = linhaLousa(itens, { abertura: 1.8, fecho: fechoD });
+    const L = linhaLousa(itensLongo, { abertura: 1.8, fecho: fechoD });
     const html = paginaLousa(L, { formato: 'deitado', editoria });
     const mp4 = join(pasta, 'longo.mp4');
     const g = await gravar(html, { W: 1920, H: 1080, total: L.total, wavVoz: mixarVoz(L), trilha, mp4, ...fx, pasta });
