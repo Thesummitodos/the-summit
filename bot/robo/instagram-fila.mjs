@@ -140,6 +140,14 @@ export async function postarFila({ agora = new Date(), so = null, antecipar = []
       // vídeo: já foi enviado à Meta (contêiner, vale 24 h). Imagem: a Meta baixa do site, então confere que está no ar
       if (video && Date.now() - Date.parse(item.criado || 0) > 23.5 * 3600e3) throw new Error('o vídeo enviado à Meta venceu (mais de 24 h)');
       if (!video) for (const u of [item.imagens[0], item.imagens.at(-1)]) if (!(await ig.aguardarNoAr(u, 6))) throw new Error(`a imagem ainda não está no site (${u})`);
+      // post da notícia sempre com pergunta ao leitor antes do "Salve e mande" (pedido do Henrique, 18/12: puxa
+      // comentário). As legendas novas já vêm com ela (posts.mjs); isto cobre as gravadas na fila antes da mudança.
+      if (item.tipo === 'noticia' && item.legenda && !/Comenta aqui/i.test(item.legenda)) {
+        const p = item.legenda.split('\n\n');
+        const k = p.findIndex((x) => /^Salve e mande/.test(x));
+        p.splice(k >= 0 ? k : p.length, 0, 'E você, o que acha disso? Comenta aqui embaixo.');
+        item.legenda = p.join('\n\n');
+      }
       // post da notícia com vídeo no YouTube: se o vídeo já está público, o link entra na legenda (pedido do Henrique, 14/12)
       if (item.tipo === 'noticia' && item.youtube && !(item.legenda || '').includes(item.youtube)) {
         try {
