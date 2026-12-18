@@ -314,24 +314,31 @@ function postNoticia(e, m, foto) {
 // post da coluna (5 slides). O retrato é o do site: public/uploads/autores/nome-do-autor.jpg
 const slugAutor = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const retratoDe = (autor) => ['jpg', 'jpeg', 'png'].map((x) => join(AQUI, '..', '..', 'public', 'uploads', 'autores', `${slugAutor(autor)}.${x}`)).find(existsSync);
+// rótulo: o campo "rotulo:" da coluna (ex.: "Coluna de opinião", coluna do Lennon em 18/12); sem ele, "Coluna de
+// economia" (a do Henrique). Fora de economia, o 3º slide vira "O argumento" em vez de "O que pesa no seu bolso".
+const rotuloColuna = (m) => m.rotulo || 'Coluna de economia';
+const ehEconomia = (m) => /economia/i.test(rotuloColuna(m));
 function postColuna(e, m) {
   const autor = m.autor || 'Matheus Senra';
+  const rotulo = rotuloColuna(m);
+  const eco = ehEconomia(m);
   const r = retratoDe(autor);
   const foto = r ? `<img src="${pathToFileURL(r).href}">` : '';
-  const quem = `<div class="quem">${foto}<div><b>${esc(autor)}</b><span>coluna de economia</span></div></div>`;
+  const quem = `<div class="quem">${foto}<div><b>${esc(autor)}</b><span>${esc(rotulo.toLowerCase())}</span></div></div>`;
+  const tema = m.etiqueta ? m.etiqueta.split('·')[0].trim() : '';
   const res = resumoDe(m);
   const topicos = (t) => frasesDe(t || '').map((f) => `<p>${inline(f)}</p>`).join('');
   const fontes = [...new Set((m.fontes || []).map((x) => x.split(':')[0].trim()).filter(Boolean))].join(', ');
   const leitura = semMd(m.em_uma_linha || '').replace(/^minha leitura:\s*/i, '').replace(/^./, (c) => c.toUpperCase());
   const acomp = ((m.corpo || '').match(/^:::quadro\s+Para acompanhar\s*\n([\s\S]*?)^:::\s*$/im)?.[1] || '')
     .split('\n').map((l) => l.replace(/^\s*(-|\d+\.)\s+/, '').trim()).filter(Boolean).slice(0, 3);
-  const capa = `<section class="colcapa" style="--h:1350px">${cabec(e, 'Coluna de economia')}
+  const capa = `<section class="colcapa" style="--h:1350px">${cabec(e, rotulo)}
   <div class="fit">
-    <div class="kick">Coluna de economia${m.etiqueta ? ` · ${esc(m.etiqueta.split('·')[0].trim())}` : ''}</div>
+    <div class="kick">${esc(rotulo)}${tema && !/^coluna$/i.test(tema) ? ` · ${esc(tema)}` : ''}</div>
     <h1>${inline(m.chamada_insta || m.titulo)}</h1>
     ${m.linha_fina ? `<p class="fina" data-opc="1">${inline(m.linha_fina)}</p>` : ''}
   </div>
-  <div class="assina">${foto}<div><b>${esc(autor)}</b><span>Coluna de economia · Imagem: reprodução</span><i>Edição Nº ${esc(e.numero)} · ${esc(dataLonga(e))}</i></div></div>
+  <div class="assina">${foto}<div><b>${esc(autor)}</b><span>${esc(rotulo)} · Imagem: reprodução</span><i>Edição Nº ${esc(e.numero)} · ${esc(dataLonga(e))}</i></div></div>
   ${pe('<b>THE SUMMIT</b>', 'Arraste e entenda →')}
 </section>`;
   const aconteceu = `<section class="rs colt" style="--h:1350px">${cabec(e, 'O que aconteceu')}
@@ -341,9 +348,9 @@ function postColuna(e, m) {
   </div>
   ${pe(fontes ? `Fontes: ${esc(fontes)}` : 'Fontes conferidas em 2 veículos ou mais', '<b>→</b>')}
 </section>`;
-  const bolso = `<section class="rs colt" style="--h:1350px">${cabec(e, 'No seu bolso')}
+  const bolso = `<section class="rs colt" style="--h:1350px">${cabec(e, eco ? 'No seu bolso' : 'O argumento')}
   <div class="fit">${quem}
-    <h2>O que pesa no seu bolso</h2>
+    <h2>${eco ? 'O que pesa no seu bolso' : 'O argumento'}</h2>
     <div class="txt cortavel">${topicos(res.slice(1).join(' '))}</div>
     ${nums(m)}
   </div>
@@ -444,7 +451,7 @@ export function montarPosts({ txt, resumo, pasta }) {
   const legendas = {
     carrossel: `${e.capa_manchete || tituloCurto(doCarrossel[0]?.titulo || '')}\n\n${doCarrossel.map((m) => `• ${tituloCurto(m.titulo)}`).join('\n')}\n\nEdição Nº ${e.numero} completa no site, link na bio.\n\n${tags}`,
     noticias: ms.map((m) => `${m.chamada_insta || m.titulo}\n\n${semMd(m.em_uma_linha || m.linha_fina || '')}\n\nSalve e mande para quem precisa saber. Texto completo no site, link na bio.\n\n${tags}`),
-    colunas: cols.map((m) => `Coluna de economia | ${semMd(m.chamada_insta || m.titulo)}\n\n${semMd(m.linha_fina || '')}\n\n${semMd(m.em_uma_linha || '')}\n\nPor ${m.autor || 'Matheus Senra'}. Coluna completa no site, link na bio. Salve e mande para quem precisa saber.\n\n#TheSummit #Economia #SeuBolso #Coluna`),
+    colunas: cols.map((m) => `${rotuloColuna(m)} | ${semMd(m.chamada_insta || m.titulo)}\n\n${semMd(m.linha_fina || '')}\n\n${semMd(m.em_uma_linha || '')}\n\nPor ${m.autor || 'Matheus Senra'}. Coluna completa no site, link na bio. Salve e mande para quem precisa saber.\n\n${ehEconomia(m) ? '#TheSummit #Economia #SeuBolso #Coluna' : `#TheSummit #Opinião${m.etiqueta ? ` #${m.etiqueta.split('·')[0].trim().replace(/\s+/g, '')}` : ''} #Coluna`}`),
   };
   writeFileSync(join(pasta, 'legendas.json'), JSON.stringify(legendas, null, 1));
   return { carrossel: car.imagens, stories: sto.imagens, noticias, colunas, legendas, cortes: car.cortes + sto.cortes + noticias.reduce((s, n) => s + n.cortes, 0) + colunas.reduce((s, n) => s + n.cortes, 0) };

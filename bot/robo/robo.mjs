@@ -20,7 +20,7 @@
 //   TELEGRAM_TOKEN=123456:ABC...
 //   TELEGRAM_CHAT_ID=-1004327842907        (opcional; pode ter vários separados por vírgula)
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
@@ -483,8 +483,9 @@ async function gerarPedido(chat, { claude = false, local = null } = {}) {
   p += `########## PARTE 2 · MATERIAL DE HOJE ##########\n\n`;
   p += `numero: ${ed.numero}\ndata: ${ed.data}\ndia_coberto: ${ed.dia_coberto}\n\n`;
   if (estado.obs.length) p += `OBSERVAÇÕES DO MATHEUS (siga):\n${estado.obs.map((o) => `- ${o}`).join('\n')}\n\n`;
-  if (estado.colunas.length)
-    p += `COLUNAS DESTA EDIÇÃO (já prontas, NÃO escreva; só para você saber e não repetir o assunto):\n${estado.colunas.map((c) => `- ${c.autor}: "${c.titulo}"`).join('\n')}\n\n`;
+  const prontas = [...estado.colunas, ...colunasProntas(ymdDe(ed.data))];
+  if (prontas.length)
+    p += `COLUNAS DESTA EDIÇÃO (já prontas, NÃO escreva; só para você saber e não repetir o assunto):\n${prontas.map((c) => `- ${c.autor}: "${c.titulo}"`).join('\n')}\n\n`;
   p += `=== MERCADO (fechamento de hoje) ===\n| Indicador | Valor | Variação | Fonte |\n|---|---|---|---|\n${merc.join('\n')}\n\n`;
   lista.forEach((n, k) => {
     p += `=== NOTÍCIA ${k + 1} · editoria sugerida: ${NOME_ED[n.editoria]} ===\n`;
@@ -544,6 +545,22 @@ Ele está escrevendo agora. A revista, o carrossel e a legenda chegam aqui sozin
 
 // ------------------------------------------------------------ 3. edição do Claude -> revista
 
+// colunas já prontas guardadas no repositório (pedido do Henrique, 18/12: coluna do Lennon que ele mandou pronta):
+// edicoes-claude/colunas/AAAA-MM-DD-qualquer-nome.txt, cada uma um bloco === MATÉRIA === completo (secao: Coluna),
+// que entra do jeito que está na edição desse dia, antes da agenda. Não depende do Telegram nem do Claude.
+function colunasProntas(ymd) {
+  const pasta = join(AQUI, '..', '..', 'edicoes-claude', 'colunas');
+  if (!existsSync(pasta)) return [];
+  return readdirSync(pasta)
+    .filter((f) => f.startsWith(`${ymd}-`) && f.endsWith('.txt'))
+    .sort()
+    .map((f) => {
+      const bloco = readFileSync(join(pasta, f), 'utf8').replace(/\r/g, '').trim();
+      const campo = (k) => bloco.match(new RegExp(`^${k}:\\s*(.*)$`, 'm'))?.[1]?.trim() || '';
+      return { arquivo: f, autor: campo('autor'), titulo: campo('titulo'), bloco: bloco.startsWith('=== MATÉRIA ===') ? bloco : `=== MATÉRIA ===\n${bloco}` };
+    });
+}
+
 function juntarColunas(bruto, ed) {
   let txt = bruto.replace(/\r/g, '').replace(/^```[a-z]*\n?/gm, '').replace(/^```\s*$/gm, '').trim();
   const i = txt.indexOf('=== EDIÇÃO ===');
@@ -556,7 +573,7 @@ function juntarColunas(bruto, ed) {
       (c) =>
         `=== MATÉRIA ===\nsecao: Coluna\netiqueta: Coluna · ${c.autor}\ntitulo: ${c.titulo}\nlinha_fina: ${c.linhaFina}\nautor: ${c.autor}\nrevisada: sim\nfontes:\n- Coluna de opinião de ${c.autor}\n---\n${c.texto}\n\n`,
     )
-    .join('');
+    .join('') + colunasProntas(ymdDe(ed.data)).map((c) => `${c.bloco}\n\n`).join('');
   const a = txt.indexOf('=== AGENDA ===');
   return a >= 0 ? txt.slice(0, a) + blocos + txt.slice(a) : txt + '\n\n' + blocos;
 }
