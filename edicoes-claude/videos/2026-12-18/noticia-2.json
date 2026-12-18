@@ -1,0 +1,373 @@
+{
+ "formato": "lousa",
+ "noticia": 2,
+ "titulo": "Congresso derruba 18 vetos e recria o contrato de Primeiro Emprego",
+ "editoria": "Brasil · Seus direitos · Trabalho",
+ "manchete": "Congresso recria o contrato de Primeiro Emprego",
+ "youtube": {
+  "titulo": "Primeiro emprego com menos direitos: o Congresso trouxe de volta?",
+  "descricao": "Na quinta-feira (17), o Congresso Nacional manteve 23 vetos e derrubou 18. Um deles recria o Contrato de Primeiro Emprego, para jovens de 18 a 29 anos que nunca tiveram carteira assinada.\n\nO contrato promete vagas para quem não tem experiência, mas a empresa paga menos FGTS e menos contribuição à Previdência. Os críticos dizem que isso cria um trabalhador de segunda categoria. O autor diz que 10 milhões de jovens podem ser beneficiados.\n\nNeste vídeo você vê de onde a ideia saiu, em 2019, o caminho até o veto de junho e o que muda na prática. Nada vale até a promulgação.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\nFontes: Agência Brasil, Agência Gov, Agência Senado, Politize, CUT.",
+  "tags": ["primeiro emprego", "vetos", "Congresso Nacional", "FGTS", "jovens", "carteira assinada", "Irajá", "escala 5x2", "direitos trabalhistas", "emprego"]
+ },
+ "miniatura": { "texto": "Seu *primeiro emprego* vai custar menos?", "apoio": "Congresso derruba veto e recria contrato", "pessoa": "Irajá", "foto": "Plenário do Congresso Nacional" },
+ "short": { "manchete": "Congresso recria o contrato de Primeiro Emprego", "cenas": [3, 20, 26, 35] },
+ "fontes": [
+  { "veiculo": "Agência Brasil", "titulo": "Congresso derruba 18 vetos e restabelece reajustes de servidores", "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-derruba-18-vetos-e-restabelece-reajustes-de-servidores" },
+  { "veiculo": "Agência Senado", "titulo": "Senado aprova incentivo ao primeiro emprego para jovens (27/05/2026)", "url": "https://www12.senado.leg.br/noticias/materias/2026/05/27/senado-aprova-incentivo-ao-primeiro-emprego-para-jovens" },
+  { "veiculo": "Agência Gov", "titulo": "Governo do Brasil veta PL que precariza contrato de trabalho para jovens (18/06/2026)", "url": "https://agenciagov.ebc.com.br/noticias/202606/governo-do-brasil-veta-pl-que-precariza-contrato-de-trabalho-para-jovens" },
+  { "veiculo": "Politize", "titulo": "Contrato Verde e Amarelo: o que previa e por que a MP perdeu a validade", "url": "https://www.politize.com.br/contrato-verde-e-amarelo/" },
+  { "veiculo": "Rádio Senado", "titulo": "Comissão de Assuntos Sociais analisa projeto que institui a nova Lei do Primeiro Emprego (30/09/2019)", "url": "https://www12.senado.leg.br/radio/1/noticia/2019/09/30/comissao-de-assuntos-sociais-analisa-projeto-que-institui-a-nova-lei-do-primeiro-emprego" },
+  { "veiculo": "CUT", "titulo": "Governo veta projeto que retira direitos trabalhistas de jovens no primeiro emprego", "url": "https://www.cut.org.br/noticias/governo-veta-projeto-que-retira-direitos-trabalhistas-de-jovens-no-primeiro-empr-3fb2" },
+  { "veiculo": "Perfil Brasil", "titulo": "Última sessão do ano: Congresso derruba vetos de Lula e libera aumentos salariais", "url": "https://brasil.perfil.com/politica/derrubada-vetos-congresso-reajustes-judiciario-armas-2026.phtml" }
+ ],
+ "cenas": [
+  { "ato": "inicio", "capitulo": "Um *currículo* vazio.", "quadro": "novo",
+   "fala": "Você tem 20 anos, termina a faculdade e manda currículo para tudo. Todo mundo pergunta a mesma coisa: cadê a experiência?",
+   "elementos": [
+    { "id": "voce", "boneco": "parado", "item": "documento", "onde": "centro", "tam": "g", "rotulo": "Você", "em": "currículo", "balao": { "texto": "Cadê a experiência?", "em": "experiência", "tipo": "pensa" } },
+    { "id": "facul", "foto": "Faculdade de Direito da Universidade de São Paulo", "legenda": "Faculdade", "onde": "esq", "em": "faculdade", "reserva": "escola" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Um *currículo* vazio.", "quadro": "mesmo",
+   "fala": "É o clássico: a empresa só quer quem já trabalhou, e ninguém consegue trabalhar sem uma primeira chance. Esse nó é o assunto de hoje.",
+   "elementos": [
+    { "id": "emp1", "icone": "empresa", "onde": "dir", "rotulo": "Empresa", "em": "empresa" }
+   ],
+   "setas": [ { "de": "emp1", "para": "voce", "rotulo": "só quer", "em": "só quer", "cor": "vermelho" } ],
+   "marcas": [ { "alvo": "voce", "tipo": "circulo", "em": "primeira chance", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Um *currículo* vazio.", "quadro": "novo",
+   "fala": "Ontem, o Congresso decidiu derrubar um veto e trazer de volta uma tentativa de resolver isso. Só que a história é bem mais velha. Vamos voltar no tempo.",
+   "elementos": [
+    { "id": "congr", "foto": "Congresso Nacional Brasília", "legenda": "Congresso", "onde": "centro", "tam": "p", "em": "Congresso", "reserva": "congresso" },
+    { "id": "ampu", "icone": "ampulheta", "onde": "baixo", "em": "voltar no tempo" },
+    { "id": "cal19", "icone": "calendario", "onde": "esq_baixo", "rotulo": "2019", "em": "mais velha" }
+   ],
+   "setas": [ { "de": "ampu", "para": "cal19", "em": "voltar no tempo", "cor": "vermelho", "curva": 1 } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "Em 2019, um senador de Tocantins, o Irajá, apresentou um projeto para criar o Contrato de Primeiro Emprego, para quem nunca teve carteira assinada.",
+   "elementos": [
+    { "id": "iraja", "rosto": "Irajá Silvestre Filho", "onde": "esq", "rotulo": "Irajá", "em": "Irajá" },
+    { "id": "carteira", "foto": "Carteira de Trabalho e Previdência Social", "legenda": "Carteira", "onde": "centro", "tam": "p", "em": "carteira assinada", "reserva": "documento" },
+    { "id": "f2019", "icone": "folhinha", "texto_icone": "ANO|2019", "onde": "alto", "em": "2019" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "mesmo",
+   "fala": "A versão original era bem menor: jovens de 16 a 24 anos, estudando, com contrato de até 12 meses e encargos reduzidos para a empresa.",
+   "elementos": [
+    { "id": "c1624", "icone": "caixa", "texto_icone": "16 a 24", "onde": "baixo", "em": "16 a 24 anos" },
+    { "id": "estud", "boneco": "andando", "onde": "dir_baixo", "rotulo": "Estudando", "em": "estudando" },
+    { "id": "e12", "icone": "etiqueta", "texto_icone": "12 meses", "onde": "dir", "em": "12 meses" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "Pouco depois, em novembro de 2019, o governo Bolsonaro editou uma medida provisória com a mesma ideia, o Contrato Verde e Amarelo.",
+   "elementos": [
+    { "id": "plan", "foto": "Palácio do Planalto Brasília", "legenda": "Planalto", "onde": "esq_alto", "tam": "p", "em": "governo", "reserva": "governo" },
+    { "id": "bolso", "rosto": "Jair Bolsonaro", "onde": "dir_alto", "rotulo": "Bolsonaro", "em": "Bolsonaro" },
+    { "id": "mp", "icone": "documento", "onde": "centro", "rotulo": "Verde e Amarelo", "em": "medida provisória" },
+    { "id": "fnov", "icone": "folhinha", "texto_icone": "NOV|11", "onde": "alto", "em": "novembro de 2019" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "mesmo",
+   "fala": "Ela valia para jovens de 18 a 29 anos. O FGTS que a empresa deposita caía de 8% para 2%, e a multa do FGTS, de 40% para 20%.",
+   "elementos": [
+    { "id": "e1829", "icone": "etiqueta", "texto_icone": "18 a 29", "onde": "esq_baixo", "em": "18 a 29 anos" },
+    { "id": "efgts", "icone": "etiqueta", "texto_icone": "FGTS 8% → 2%", "onde": "baixo", "em": "2%" },
+    { "id": "emulta", "icone": "etiqueta", "texto_icone": "multa 40% → 20%", "onde": "dir_baixo", "em": "20%" }
+   ], "setas": [], "marcas": [ { "alvo": "efgts", "tipo": "x", "em": "caía", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "A empresa também ficaria sem a contribuição patronal de 20% ao INSS. Para quem contrata, mais barato. Para quem é contratado, menos proteção.",
+   "elementos": [
+    { "id": "emp2", "icone": "empresa", "onde": "esq", "rotulo": "Empresa", "em": "empresa" },
+    { "id": "inss1", "icone": "cofrinho", "onde": "dir", "rotulo": "INSS", "em": "INSS" },
+    { "id": "contr", "boneco": "parado", "onde": "baixo", "rotulo": "Contratado", "em": "contratado" }
+   ],
+   "setas": [ { "de": "emp2", "para": "inss1", "em": "contribuição patronal", "fluxo": "moeda", "curva": -1 } ],
+   "marcas": [ { "alvo": "inss1", "tipo": "x", "em": "sem", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "Aí veio o problema. A medida provisória precisa ser votada em 180 dias. A Câmara aprovou em 15 de abril de 2020, mas o Senado não votou.",
+   "elementos": [
+    { "id": "cam", "foto": "Plenário da Câmara dos Deputados Brasília", "legenda": "Câmara", "onde": "esq", "tam": "p", "em": "Câmara", "reserva": "congresso" },
+    { "id": "sen", "icone": "congresso", "rotulo": "Senado", "onde": "dir", "em": "Senado" },
+    { "id": "fabr15", "icone": "folhinha", "texto_icone": "ABR|15", "onde": "centro", "em": "15 de abril" },
+    { "id": "nvot", "icone": "carimbo", "texto_icone": "NÃO VOTOU", "onde": "dir_baixo", "em": "não votou" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "mesmo",
+   "fala": "O presidente do Senado, Davi Alcolumbre, disse que faltou tempo e consenso. Em 20 de abril de 2020, Bolsonaro revogou a medida.",
+   "elementos": [
+    { "id": "alco", "rosto": "Davi Alcolumbre", "onde": "baixo", "rotulo": "Alcolumbre", "em": "Alcolumbre" },
+    { "id": "fabr20", "icone": "folhinha", "texto_icone": "ABR|20", "onde": "esq_baixo", "em": "20 de abril" },
+    { "id": "revog", "icone": "carimbo", "texto_icone": "REVOGADA", "onde": "alto", "em": "revogou" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "geral",
+   "fala": "O projeto do Irajá, porém, continuou andando. Passou pelo Senado, foi para a Câmara e voltou alterado ao Senado.",
+   "elementos": [],
+   "setas": [
+    { "de": "iraja", "para": "sen", "rotulo": "projeto", "em": "pelo Senado", "cor": "vermelho" },
+    { "de": "sen", "para": "cam", "em": "Câmara", "cor": "vermelho", "curva": -1 },
+    { "de": "cam", "para": "sen", "em": "voltou alterado", "cor": "vermelho", "curva": 1 }
+   ], "marcas": [ { "alvo": "sen", "tipo": "circulo", "em": "continuou andando", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "O que o projeto *prevê*.", "quadro": "novo",
+   "fala": "A versão que chegou ao fim é de jovens de 18 a 29 anos que nunca tiveram carteira assinada, e que estudam ou já terminaram o curso.",
+   "elementos": [
+    { "id": "jov1", "boneco": "parado", "onde": "centro", "tam": "g", "rotulo": "Jovem", "em": "18 a 29 anos", "balao": { "texto": "Nunca tive carteira", "em": "nunca tiveram", "tipo": "fala" } },
+    { "id": "esc1", "icone": "escola", "onde": "esq", "rotulo": "Estudam", "em": "estudam" },
+    { "id": "dipl", "icone": "documento", "onde": "dir", "rotulo": "Diploma", "em": "terminaram" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O que o projeto *prevê*.", "quadro": "novo",
+   "fala": "Pode ser curso superior, curso técnico ou educação de jovens e adultos. É para quem está matriculado ou já concluiu.",
+   "elementos": [
+    { "id": "fsup", "icone": "escola", "rotulo": "Superior", "onde": "esq", "em": "superior" },
+    { "id": "ftec", "icone": "fabrica", "rotulo": "Técnico", "onde": "centro", "em": "técnico" },
+    { "id": "feja", "icone": "grupo", "rotulo": "Jovens e adultos", "onde": "dir", "em": "jovens e adultos" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O que o projeto *prevê*.", "quadro": "novo",
+   "fala": "Para a empresa, o FGTS cai de 8% para 2%, 4% ou 6%, conforme o tamanho. E a contribuição à Previdência cai de 20% para 10% do salário.",
+   "elementos": [
+    { "id": "grfgts", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Hoje", "valor": 8, "texto": "8%" }, { "rotulo": "Porte A", "valor": 2, "texto": "2%" }, { "rotulo": "Porte B", "valor": 4, "texto": "4%" }, { "rotulo": "Porte C", "valor": 6, "texto": "6%" } ], "destaque": 1 }, "onde": "esq", "rotulo": "FGTS da empresa", "em": "2%, 4% ou 6%" },
+    { "id": "prev", "numero": "10%", "onde": "dir", "rotulo": "Previdência: era *20%*", "em": "10%" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O que o projeto *prevê*.", "quadro": "mesmo",
+   "fala": "O contrato dura no mínimo seis meses, com até três prorrogações, e vai no máximo a 24 meses. A empresa pode efetivar o jovem a qualquer momento.",
+   "elementos": [
+    { "id": "f6m", "icone": "folhinha", "texto_icone": "MIN|6 meses", "onde": "baixo", "em": "seis meses" },
+    { "id": "f24m", "icone": "folhinha", "texto_icone": "MAX|24 meses", "onde": "dir_baixo", "em": "24 meses" },
+    { "id": "efet", "boneco": "comemorando", "onde": "dir_alto", "rotulo": "Efetivado", "em": "efetivar" }
+   ], "setas": [ { "de": "f6m", "para": "f24m", "em": "prorrogações", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Quem *puxou* isso.", "quadro": "novo",
+   "fala": "Em maio de 2026, o Senado aprovou a versão final. O relator, Renan Calheiros, tirou um trecho da Câmara que criava incentivo para quem tem mais de 50 anos.",
+   "elementos": [
+    { "id": "senp", "foto": "Plenário do Senado Federal", "legenda": "Senado", "onde": "esq", "em": "Senado", "reserva": "congresso" },
+    { "id": "renan", "rosto": "Renan Calheiros", "onde": "centro", "rotulo": "Renan Calheiros", "em": "Renan Calheiros" },
+    { "id": "idoso", "boneco": "parado", "cor": "cinza", "onde": "dir", "rotulo": "Mais de 50", "em": "mais de 50 anos" }
+   ], "setas": [], "marcas": [ { "alvo": "idoso", "tipo": "x", "em": "tirou", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Quem *puxou* isso.", "quadro": "novo",
+   "fala": "O autor comemorou. Para Irajá, era uma conquista para 10 milhões de jovens brasileiros e um novo ambiente de estímulo à contratação de quem não tem experiência.",
+   "elementos": [
+    { "id": "iraja2", "rosto": "Irajá Silvestre Filho", "onde": "esq", "rotulo": "Irajá", "em": "Irajá" },
+    { "id": "n10m", "numero": "10 milhões", "onde": "dir", "rotulo": "jovens, segundo Irajá", "em": "10 milhões" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O *veto*.", "quadro": "novo",
+   "fala": "Mas o projeto ainda precisava passar pela caneta presidencial. Em 18 de junho de 2026, o presidente em exercício, Geraldo Alckmin, vetou o texto inteiro.",
+   "elementos": [
+    { "id": "alck", "rosto": "Geraldo Alckmin", "onde": "centro", "rotulo": "Alckmin", "em": "Alckmin" },
+    { "id": "fjun", "icone": "folhinha", "texto_icone": "JUN|18", "onde": "esq", "em": "18 de junho" },
+    { "id": "vetado", "icone": "carimbo", "texto_icone": "VETADO", "onde": "dir", "em": "inteiro" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O *veto*.", "quadro": "mesmo",
+   "fala": "O governo disse que a jornada de 44 horas semanais ia contra a proposta de reduzir a carga para 40 horas, e que dificultaria conciliar trabalho e estudo.",
+   "elementos": [
+    { "id": "r44", "icone": "relogio", "onde": "esq_baixo", "rotulo": "44h", "em": "44 horas" },
+    { "id": "cans", "boneco": "preocupado", "onde": "dir_baixo", "rotulo": "Trabalho e estudo", "em": "estudo" }
+   ], "setas": [], "marcas": [ { "alvo": "r44", "tipo": "x", "em": "contra", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "O *veto*.", "quadro": "novo",
+   "fala": "Também disse que os benefícios iriam mais para a empresa que para o jovem e que o contrato poderia desestimular o Jovem Aprendiz, que dá jornada menor e capacitação.",
+   "elementos": [
+    { "id": "cofgov", "icone": "cofrinho", "onde": "esq", "rotulo": "Benefício", "em": "benefícios" },
+    { "id": "emp3", "icone": "empresa", "onde": "dir", "rotulo": "Empresa", "em": "empresa" },
+    { "id": "aprend", "numero": "700 mil", "onde": "baixo", "rotulo": "aprendizes", "em": "Jovem Aprendiz" }
+   ],
+   "setas": [ { "de": "cofgov", "para": "emp3", "em": "iriam mais", "fluxo": "moeda", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O *veto*.", "quadro": "novo",
+   "fala": "Para quem critica o projeto, como a central sindical CUT, o texto reduz a proteção trabalhista e previdenciária dos jovens.",
+   "elementos": [
+    { "id": "citcut", "citacao": { "texto": "reduz a proteção trabalhista e previdenciária dos jovens", "autor": "CUT, central sindical" }, "onde": "centro", "em": "proteção" },
+    { "id": "triste", "boneco": "preocupado", "onde": "dir", "rotulo": "Jovens", "em": "jovens" },
+    { "id": "cutmeg", "icone": "megafone", "onde": "esq", "rotulo": "CUT", "em": "CUT" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O *veto*.", "quadro": "geral",
+   "fala": "O veto voltou ao Congresso, que podia manter ou derrubar. E ficou ali, esperando, até a última sessão do ano.",
+   "elementos": [
+    { "id": "congic", "icone": "congresso", "onde": "dir_alto", "tam": "p", "rotulo": "Congresso", "em": "Congresso" }
+   ],
+   "setas": [ { "de": "alck", "para": "congic", "em": "voltou", "cor": "vermelho" } ],
+   "marcas": [ { "alvo": "congic", "tipo": "circulo", "em": "última sessão", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *sessão*.", "quadro": "novo",
+   "fala": "Até aqui, a história. Agora, o que aconteceu nesta semana.",
+   "elementos": [
+    { "id": "plen", "foto": "Plenário do Congresso Nacional sessão", "legenda": "Plenário", "onde": "esq", "tam": "m", "em": "nesta semana", "reserva": "congresso" },
+    { "id": "c17", "icone": "carimbo", "texto_icone": "17 DEZ", "onde": "dir_alto", "em": "semana" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *sessão*.", "quadro": "mesmo",
+   "fala": "Na quinta-feira, 17 de dezembro, o Congresso se reuniu e analisou 41 vetos. Manteve 23 e derrubou 18, e seis dos derrubados eram vetos integrais.",
+   "elementos": [
+    { "id": "n23", "numero": "23", "onde": "centro", "rotulo": "mantidos", "em": "23" },
+    { "id": "n18", "numero": "18", "onde": "dir", "rotulo": "*derrubados*", "em": "18" }
+   ], "setas": [], "marcas": [ { "alvo": "n18", "tipo": "circulo", "em": "seis", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *sessão*.", "quadro": "mesmo",
+   "fala": "Os textos restabelecidos agora seguem para promulgação, quando viram lei de verdade. Até lá, nada disso vale.",
+   "elementos": [
+    { "id": "aguarda", "icone": "carimbo", "texto_icone": "AGUARDA PROMULGAÇÃO", "onde": "baixo", "em": "promulgação" },
+    { "id": "leiv", "icone": "lei", "onde": "dir_baixo", "rotulo": "Lei", "em": "lei de verdade" }
+   ], "setas": [ { "de": "aguarda", "para": "leiv", "em": "viram", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O Primeiro *Emprego*.", "quadro": "novo",
+   "fala": "Um dos vetos derrubados, votado separadamente, foi o do Contrato de Primeiro Emprego. Ou seja, a ideia do Irajá voltou.",
+   "elementos": [
+    { "id": "docpe", "icone": "documento", "onde": "centro", "tam": "p", "rotulo": "Primeiro Emprego", "em": "Primeiro Emprego" },
+    { "id": "vderr", "icone": "carimbo", "texto_icone": "VETO DERRUBADO", "onde": "dir", "em": "vetos derrubados" },
+    { "id": "iraja3", "rosto": "Irajá Silvestre Filho", "onde": "esq", "rotulo": "Irajá", "em": "Irajá" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O Primeiro *Emprego*.", "quadro": "mesmo",
+   "fala": "Para o jovem de 18 a 29 anos que nunca teve carteira assinada, a ideia é que a vaga fique mais barata para a empresa.",
+   "elementos": [
+    { "id": "loja", "foto": "Loja de roupas comércio", "legenda": "Loja de bairro", "onde": "dir_baixo", "tam": "p", "em": "vaga", "reserva": "loja" },
+    { "id": "jovporta", "boneco": "andando", "onde": "esq_baixo", "rotulo": "Jovem", "em": "jovem", "vai_para": { "onde": "baixo", "em": "vaga" } },
+    { "id": "barata", "icone": "etiqueta", "texto_icone": "mais barata", "onde": "esq_alto", "em": "mais barata" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O Primeiro *Emprego*.", "quadro": "novo",
+   "fala": "A conta é esta: a empresa deposita menos de FGTS e paga menos contribuição à Seguridade Social. Quem decide se compensa é a empresa.",
+   "elementos": [
+    { "id": "cofg", "icone": "cofrinho", "onde": "esq", "rotulo": "FGTS", "em": "FGTS" },
+    { "id": "cofi", "icone": "cofrinho", "onde": "dir", "rotulo": "INSS", "em": "Seguridade Social" },
+    { "id": "menor", "icone": "seta_baixa", "onde": "centro", "rotulo": "menor", "em": "menos" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo",
+   "fala": "A deputada Erika Kokay, do PT do Distrito Federal, criticou. Para ela, o Congresso está criando uma subcategoria que vai penalizar a própria juventude.",
+   "elementos": [
+    { "id": "kokay", "rosto": "Erika Kokay", "onde": "esq", "rotulo": "Erika Kokay", "em": "Erika Kokay" },
+    { "id": "citerika", "citacao": { "texto": "Estamos criando uma subcategoria que vai penalizar a própria juventude.", "autor": "Erika Kokay, deputada" }, "onde": "centro", "em": "subcategoria" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo",
+   "fala": "Do outro lado, o autor diz que o mercado recusa jovens sem experiência, e que o contrato mais barato cria um ambiente de estímulo para contratá-los.",
+   "elementos": [
+    { "id": "iraja4", "rosto": "Irajá Silvestre Filho", "onde": "dir", "rotulo": "Autor", "em": "autor" },
+    { "id": "porta", "icone": "porta", "onde": "centro", "em": "recusa" },
+    { "id": "jovpt", "boneco": "andando", "onde": "esq", "rotulo": "Jovem", "em": "estímulo" }
+   ], "setas": [ { "de": "jovpt", "para": "porta", "em": "estímulo", "cor": "vermelho", "curva": 0 } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os dois *lados*.", "quadro": "novo",
+   "fala": "Resumindo o debate: de um lado, a promessa de vagas para quem não tem experiência. Do outro, a crítica de que o jovem terá menos proteção.",
+   "elementos": [
+    { "id": "bal", "icone": "balanca", "onde": "centro", "tam": "g", "rotulo": "Debate", "em": "debate" },
+    { "id": "vagas", "boneco": "comemorando", "onde": "esq", "rotulo": "Mais vagas", "em": "vagas" },
+    { "id": "cadeado", "icone": "cadeado", "onde": "dir", "rotulo": "Mais direitos", "em": "proteção" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *jornada*.", "quadro": "novo",
+   "fala": "A jornada prevista é de 44 horas semanais. Mas a PEC da escala 5x2, aprovada na Câmara, prevê 40 horas ao fim de um ano de transição.",
+   "elementos": [
+    { "id": "cal52", "icone": "calendario", "onde": "esq", "rotulo": "Escala 5x2", "em": "5x2" },
+    { "id": "r4440", "icone": "relogio", "onde": "dir", "rotulo": "44h → 40h", "em": "40 horas" }
+   ], "setas": [ { "de": "cal52", "para": "r4440", "rotulo": "transição", "em": "transição", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *jornada*.", "quadro": "novo",
+   "fala": "Por isso o Primeiro Emprego terá de se adaptar quando a PEC virar regra. A jornada curta pode ajudar o jovem que também estuda.",
+   "elementos": [
+    { "id": "jovest", "boneco": "andando", "onde": "centro", "rotulo": "Estuda", "em": "estuda" },
+    { "id": "fesc", "foto": "Escola Estadual fachada São Paulo", "legenda": "Escola", "onde": "esq", "em": "estuda", "reserva": "escola" },
+    { "id": "fesr", "foto": "Open plan office", "legenda": "Escritório", "onde": "dir", "em": "jornada curta", "reserva": "predio" }
+   ], "setas": [ { "de": "fesc", "para": "fesr", "rotulo": "=", "em": "adaptar", "cor": "vermelho", "curva": 0 } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *mais* caiu.", "quadro": "novo",
+   "fala": "O Congresso derrubou outros vetos. Servidores do Judiciário e do Ministério Público da União voltam a ter reajustes de 8% em julho de 2027 e de mais 8% em julho de 2028.",
+   "elementos": [
+    { "id": "stf", "foto": "Supremo Tribunal Federal Brasília", "legenda": "Judiciário", "onde": "esq", "em": "Judiciário", "reserva": "tribunal" },
+    { "id": "j27", "icone": "folhinha", "texto_icone": "JUL|2027", "onde": "centro", "rotulo": "+8%", "em": "julho de 2027" },
+    { "id": "j28", "icone": "folhinha", "texto_icone": "JUL|2028", "onde": "dir", "rotulo": "+8%", "em": "julho de 2028" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *mais* caiu.", "quadro": "novo",
+   "fala": "No Senado e no TCU, os reajustes de 2027 a 2029 valem, mas sem pagamento retroativo. O Ministério da Fazenda não informou o custo.",
+   "elementos": [
+    { "id": "fsen2", "foto": "Cúpula do Senado Federal Brasília", "legenda": "Senado", "onde": "esq", "tam": "p", "em": "Senado", "reserva": "congresso" },
+    { "id": "ftcu", "foto": "Tribunal de Contas da União Brasília", "legenda": "TCU", "onde": "centro", "tam": "p", "em": "TCU", "reserva": "predio" },
+    { "id": "retro", "icone": "moeda", "onde": "dir", "rotulo": "Retroativo", "em": "retroativo" },
+    { "id": "custo", "icone": "pilha_dinheiro", "onde": "dir_baixo", "rotulo": "Custo: ?", "em": "custo" }
+   ], "setas": [], "marcas": [ { "alvo": "retro", "tipo": "x", "em": "sem pagamento", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que *mais* caiu.", "quadro": "novo",
+   "fala": "Também caiu o veto à renda de safrista fora do cálculo do Bolsa Família, e voltou a idade máxima de 35 anos nos concursos da Polícia Militar e dos bombeiros.",
+   "elementos": [
+    { "id": "colh", "foto": "Colheita de cana-de-açúcar", "legenda": "Safrista", "onde": "esq_alto", "tam": "m", "em": "safrista", "reserva": "trabalhador" },
+    { "id": "safr", "boneco": "carregando", "item": "sacola", "onde": "esq_baixo", "rotulo": "Safrista", "em": "renda" },
+    { "id": "fpm", "foto": "Viatura Polícia Militar", "legenda": "PM", "onde": "dir_alto", "tam": "p", "em": "Polícia Militar", "reserva": "policia" },
+    { "id": "fbomb", "foto": "Corpo de Bombeiros viatura Brasil", "legenda": "Bombeiros", "onde": "dir_baixo", "tam": "p", "em": "bombeiros", "reserva": "alerta" },
+    { "id": "e35", "icone": "etiqueta", "texto_icone": "35 anos", "onde": "dir", "em": "35 anos" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *mais* caiu.", "quadro": "novo",
+   "fala": "E o Congresso também derrubou o veto que dispensava municípios de até 65 mil habitantes de certas exigências para receber verbas voluntárias da União.",
+   "elementos": [
+    { "id": "pref", "icone": "predio", "onde": "dir", "rotulo": "65 mil habitantes", "em": "65 mil" },
+    { "id": "uniao", "icone": "governo", "onde": "esq", "rotulo": "União", "em": "União" }
+   ], "setas": [ { "de": "uniao", "para": "pref", "rotulo": "verbas", "em": "verbas voluntárias", "fluxo": "documento" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *mais* caiu.", "quadro": "mesmo",
+   "fala": "O governo argumentou que isso permitiria receber dinheiro mesmo com pendências em tributos e prestação de contas.",
+   "elementos": [
+    { "id": "inad", "icone": "carimbo", "texto_icone": "INADIMPLENTE", "onde": "dir_alto", "em": "pendências" },
+    { "id": "govbal", "personagem": { "oculos": false, "mulher": false }, "onde": "baixo", "rotulo": "Governo", "em": "governo", "balao": { "texto": "Mesmo devendo?", "em": "mesmo", "tipo": "fala" } }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *mais* caiu.", "quadro": "novo",
+   "fala": "Voltaram ainda a isenção de pedágio para transporte público coletivo urbano e o uso do vale-cultura em eventos esportivos.",
+   "elementos": [
+    { "id": "pedag", "foto": "Praça de pedágio Brasil", "legenda": "Pedágio", "onde": "esq", "tam": "p", "em": "pedágio", "reserva": "carro" },
+    { "id": "onib", "icone": "onibus", "onde": "baixo", "rotulo": "Ônibus livre", "em": "transporte público" },
+    { "id": "vcult", "icone": "etiqueta", "texto_icone": "vale-cultura", "onde": "centro", "em": "vale-cultura" },
+    { "id": "estad", "foto": "Estádio Maracanã", "legenda": "Eventos esportivos", "onde": "dir", "em": "eventos esportivos", "reserva": "predio" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo",
+   "fala": "E agora? O próximo passo é a promulgação. O Primeiro Emprego retoma as regras gerais da Carteira Verde e Amarela de 2019, que acabou sem ser votada.",
+   "elementos": [
+    { "id": "calpro", "icone": "calendario", "onde": "dir", "rotulo": "?", "em": "promulgação" },
+    { "id": "docant", "icone": "documento", "onde": "esq", "rotulo": "Verde e Amarela", "em": "Verde e Amarela" }
+   ], "setas": [ { "de": "docant", "para": "calpro", "em": "retoma", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "mesmo",
+   "fala": "Em junho, o governo chamou o texto de inconstitucional e de contrário ao interesse público. Esse debate pode seguir depois da promulgação.",
+   "elementos": [
+    { "id": "stf2", "foto": "Praça dos Três Poderes Supremo", "legenda": "STF", "onde": "alto", "tam": "p", "em": "inconstitucional", "reserva": "tribunal" },
+    { "id": "bal2", "icone": "balanca", "onde": "esq_baixo", "rotulo": "?", "em": "debate" },
+    { "id": "v542", "icone": "carimbo", "texto_icone": "VETO 542/2026", "onde": "dir_baixo", "em": "junho" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "Se você tem de 18 a 29 anos e nunca teve carteira assinada, pode aparecer uma vaga com salário igual, mas com FGTS e INSS menores.",
+   "elementos": [
+    { "id": "voce2", "boneco": "segurando", "item": "nota", "onde": "centro", "tam": "g", "rotulo": "Você", "em": "você" },
+    { "id": "efg2", "icone": "etiqueta", "texto_icone": "FGTS ↓", "onde": "esq", "em": "FGTS" },
+    { "id": "ein2", "icone": "etiqueta", "texto_icone": "INSS ↓", "onde": "dir", "em": "INSS" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "mesmo",
+   "fala": "O FGTS é o saldo que você tem se for demitido. Com depósito menor, esse saldo cresce mais devagar. Em compensação, você ganha a primeira experiência.",
+   "elementos": [
+    { "id": "cofs", "icone": "cofrinho", "onde": "esq_baixo", "tam": "p", "rotulo": "Saldo menor", "em": "saldo" },
+    { "id": "fesc2", "icone": "predio", "rotulo": "Experiência", "onde": "dir_baixo", "em": "experiência" }
+   ], "setas": [ { "de": "voce2", "para": "fesc2", "em": "ganha", "cor": "verde" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "Se você é pai ou mãe de um jovem, vale perguntar antes de assinar: quanto tempo dura o contrato, qual a jornada e se há chance de efetivação.",
+   "elementos": [
+    { "id": "adulto", "boneco": "apontando", "onde": "esq", "rotulo": "Pai ou mãe", "em": "perguntar" },
+    { "id": "doc44", "icone": "documento", "onde": "centro", "rotulo": "Contrato", "em": "assinar" },
+    { "id": "eprazo", "icone": "etiqueta", "texto_icone": "prazo", "onde": "dir_alto", "em": "tempo dura" },
+    { "id": "ejorn", "icone": "etiqueta", "texto_icone": "jornada", "onde": "dir", "em": "jornada" },
+    { "id": "eefet", "icone": "etiqueta", "texto_icone": "efetivação", "onde": "dir_baixo", "em": "efetivação" }
+   ], "setas": [ { "de": "doc44", "para": "eprazo", "em": "tempo dura", "curva": 0 }, { "de": "doc44", "para": "ejorn", "em": "jornada", "curva": 0 }, { "de": "doc44", "para": "eefet", "em": "efetivação", "curva": 0 } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "E se você é safrista contratado para a colheita, essa renda passa a ficar fora da conta do Bolsa Família, depois da promulgação.",
+   "elementos": [
+    { "id": "lavo", "foto": "Cafezal", "legenda": "Colheita", "onde": "esq_alto", "tam": "p", "em": "colheita", "reserva": "trabalhador" },
+    { "id": "safr2", "boneco": "carregando", "item": "sacola", "onde": "esq_baixo", "rotulo": "Safrista", "em": "safrista" },
+    { "id": "rendas", "icone": "dinheiro", "onde": "centro", "rotulo": "Renda", "em": "renda" },
+    { "id": "bolsaf", "icone": "cartao", "onde": "dir", "rotulo": "Bolsa Família", "em": "Bolsa Família" }
+   ], "setas": [ { "de": "safr2", "para": "rendas", "em": "essa renda", "fluxo": "moeda", "curva": 1 } ], "marcas": [ { "alvo": "bolsaf", "tipo": "x", "em": "fora da conta", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "Para quem contrata, o contrato tem prazo de 6 a 24 meses, e a empresa pode efetivar o jovem a qualquer momento.",
+   "elementos": [
+    { "id": "emp4", "icone": "empresa", "onde": "esq", "rotulo": "Empresa", "em": "contrata" },
+    { "id": "f624", "icone": "folhinha", "texto_icone": "6 a 24|meses", "onde": "centro", "em": "prazo" },
+    { "id": "jovcr", "boneco": "comemorando", "onde": "dir", "rotulo": "Efetivado", "em": "efetivar" },
+    { "id": "crach", "icone": "cracha", "onde": "dir_baixo", "tam": "p", "em": "efetivar" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "novo",
+   "fala": "Resumindo: o Congresso derrubou 18 vetos na quinta, 17 de dezembro, entre eles o do Contrato de Primeiro Emprego.",
+   "elementos": [
+    { "id": "congr2", "icone": "congresso", "onde": "centro", "tam": "m", "rotulo": "Congresso", "em": "Congresso" },
+    { "id": "n18b", "numero": "18", "onde": "esq", "rotulo": "*vetos* derrubados", "em": "18 vetos" },
+    { "id": "vder2", "icone": "carimbo", "texto_icone": "VETO DERRUBADO", "onde": "dir", "em": "Primeiro Emprego" }
+   ], "setas": [ { "de": "congr2", "para": "vder2", "em": "entre eles", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "geral",
+   "fala": "A ideia nasceu em 2019, passou pela medida provisória do Verde e Amarelo, foi vetada em junho e agora volta, dividindo quem defende emprego e quem defende direitos.",
+   "elementos": [
+    { "id": "bal3", "icone": "balanca", "onde": "baixo", "rotulo": "Emprego x direitos", "em": "dividindo" }
+   ],
+   "setas": [
+    { "de": "f2019", "para": "mp", "em": "medida provisória", "cor": "vermelho" },
+    { "de": "mp", "para": "fjun", "em": "vetada", "cor": "vermelho" },
+    { "de": "fjun", "para": "congr2", "em": "agora volta", "cor": "vermelho" }
+   ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "geral",
+   "fala": "Nada vale até a promulgação. Quando valer, o jovem de 18 a 29 anos terá uma porta mais fácil de abrir, e uma proteção menor atrás dela.",
+   "elementos": [],
+   "setas": [
+    { "de": "voce2", "para": "porta", "em": "porta mais fácil", "cor": "vermelho" },
+    { "de": "porta", "para": "cofg", "em": "proteção menor", "cor": "vermelho" }
+   ], "marcas": [ { "alvo": "aguarda", "tipo": "circulo", "em": "promulgação", "cor": "vermelho" } ] }
+ ]
+}
