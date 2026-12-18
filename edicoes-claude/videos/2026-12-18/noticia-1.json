@@ -1,0 +1,493 @@
+{
+ "formato": "lousa",
+ "noticia": 1,
+ "titulo": "13º salário: hoje é o último dia para receber a 2ª parcela",
+ "editoria": "Economia e Mercados · Seu bolso",
+ "manchete": "Hoje vence a 2ª parcela do 13º e o IR pode ser zero",
+ "youtube": {
+  "titulo": "13º salário: hoje é o último dia e o imposto pode ter sumido do seu",
+  "descricao": "Hoje, sexta-feira (18), termina o prazo para as empresas pagarem a segunda parcela do 13º salário. O dia 20 cai num domingo, e por isso o pagamento foi antecipado.\n\nNeste ano tem uma novidade no desconto: a Lei 15.270 ampliou a isenção do Imposto de Renda, e a regra vale também para o 13º. Até R$ 5 mil, o imposto do 13º vai a zero. O INSS continua sendo descontado.\n\nO vídeo volta a 1962, quando o 13º virou lei depois de greves, pressão dos sindicatos e previsões de desastre, e mostra como a conta funciona hoje, o que fazer se o dinheiro não cair e como cobrar a empresa.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\nFontes: Senado Notícias, Senado (Lei 15.270/2025), InvestNews, Dieese (via CUT), TNH1, Contábeis.",
+  "tags": ["13º salário", "segunda parcela do 13º", "imposto de renda", "isenção até R$ 5 mil", "Lei 15.270", "INSS", "direitos trabalhistas", "seu bolso", "décimo terceiro 2026"]
+ },
+ "miniatura": { "texto": "Hoje é o *último* dia do seu 13º", "apoio": "2ª parcela e IR zerado até R$ 5 mil", "pessoa": "João Goulart", "foto": "Carteira de trabalho Brasil" },
+ "short": { "manchete": "Hoje vence a 2ª parcela do 13º e o IR pode ser zero", "cenas": [0, 22, 28, 46] },
+ "fontes": [
+  { "veiculo": "Senado Notícias", "titulo": "13º salário foi criado em meio a intensa disputa ideológica entre esquerda e direita", "url": "https://www12.senado.leg.br/noticias/especiais/arquivo-s/13o-salario-foi-criado-em-meio-a-intensa-disputa-ideologica-entre-esquerda-e-direita" },
+  { "veiculo": "Senado Notícias", "titulo": "13º vence previsão negativa e chega aos 50 anos", "url": "https://www12.senado.leg.br/noticias/especiais/especial-cidadania/13o-vence-previsao-negativa-e-chega-aos-50-anos" },
+  { "veiculo": "Senado Federal (Legis)", "titulo": "Lei nº 15.270, de 26 de novembro de 2025", "url": "https://legis.senado.leg.br/norma/41758136/publicacao/41762089" },
+  { "veiculo": "InvestNews", "titulo": "Imposto de renda no 13º salário", "url": "https://investnews.com.br/economia/imposto-de-renda-no-13o-salario/" },
+  { "veiculo": "CUT (análise do Dieese)", "titulo": "Pagamento do 13º salário poderá colocar R$ 399,1 bilhões na economia do país", "url": "https://www.cut.org.br/noticias/pagamento-do-13-salario-podera-colocar-r-399-1-bilhoes-na-economia-do-pais-c93b/" },
+  { "veiculo": "TNH1", "titulo": "Segunda parcela do 13º é antecipada para sexta (18), e tem descontos", "url": "https://www.tnh1.com.br/noticia/nid/segunda-parcela-do-13-e-antecipada-para-sexta-18-e-tem-descontos-veja-valor-e-quem-recebe/" },
+  { "veiculo": "Contábeis", "titulo": "13º salário: atraso no pagamento pode gerar multas", "url": "https://www.contabeis.com.br/noticias/62356/13o-salario-atraso-no-pagamento-pode-gerar-multas/" },
+  { "veiculo": "The Summit", "titulo": "matéria da edição de 18/12/2026 (G1 e Folha)", "url": "https://thesummitbrasil.com.br" }
+ ],
+ "cenas": [
+  { "ato": "inicio", "capitulo": "Dia de *pagamento*", "quadro": "novo",
+    "fala": "Sexta-feira, 18 de dezembro. Você abre o aplicativo do banco e olha o saldo. O 13º já caiu? Ou ainda não?",
+    "elementos": [
+     { "id": "voce", "boneco": "segurando", "item": "celular", "onde": "centro", "tam": "m", "em": "Você abre", "balao": { "texto": "Caiu?", "em": "ainda não", "tipo": "pensa" } },
+     { "id": "cel", "icone": "celular", "onde": "esq", "tam": "m", "em": "aplicativo do banco" },
+     { "id": "saldo", "icone": "etiqueta", "texto_icone": "R$ ?", "onde": "dir", "tam": "m", "em": "saldo" }
+    ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Dia de *pagamento*", "quadro": "mesmo",
+    "fala": "Hoje é o último dia para a empresa pagar a segunda parcela. E neste ano tem uma novidade no imposto, que pode deixar o valor maior.",
+    "elementos": [
+     { "id": "f18a", "icone": "folhinha", "texto_icone": "DEZ|18", "onde": "dir_baixo", "tam": "p", "em": "último dia" },
+     { "id": "empresa", "icone": "empresa", "onde": "esq_baixo", "tam": "p", "em": "empresa" },
+     { "id": "imposto", "icone": "imposto", "onde": "dir_alto", "tam": "p", "em": "imposto" }
+    ],
+    "setas": [ { "de": "empresa", "para": "cel", "em": "empresa pagar", "rotulo": "paga", "fluxo": "moeda" } ],
+    "marcas": [ { "alvo": "f18a", "tipo": "circulo", "em": "último dia", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Dia de *pagamento*", "quadro": "novo",
+    "fala": "Vamos entender de onde vem esse dinheiro extra. Para isso, a gente precisa voltar no tempo, mais de 60 anos.",
+    "elementos": [
+     { "id": "ampul", "icone": "ampulheta", "onde": "centro", "tam": "m", "em": "voltar no tempo" },
+     { "id": "n60", "numero": "60", "onde": "dir", "tam": "m", "rotulo": "anos", "em": "60 anos" }
+    ],
+    "setas": [ { "de": "voce", "para": "ampul", "em": "voltar no tempo", "cor": "vermelho", "curva": -1 } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Antes do *13º*", "quadro": "novo",
+    "fala": "Antes de 1962, não existia 13º por lei. No fim do ano, alguns patrões davam um presente, se quisessem, e o valor era o que escolhessem.",
+    "elementos": [
+     { "id": "fabr", "foto": "Indústrias Matarazzo", "legenda": "Fábrica", "onde": "esq_alto", "tam": "m", "em": "Antes de 1962" },
+     { "id": "patrao", "personagem": {}, "onde": "esq_baixo", "rotulo": "Patrão", "em": "patrões" },
+     { "id": "pacote", "icone": "pacote", "onde": "baixo", "tam": "p", "em": "presente" },
+     { "id": "operario", "boneco": "parado", "onde": "dir_baixo", "tam": "m", "em": "se quisessem" },
+     { "id": "lei1", "icone": "lei", "onde": "centro", "tam": "p", "em": "por lei" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "lei1", "tipo": "x", "em": "não existia", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Antes do *13º*", "quadro": "mesmo",
+    "fala": "Um metalúrgico contou ao Senado que o patrão tratava aquilo como gorjeta e pagava o que quisesse.",
+    "elementos": [
+     { "id": "trab", "icone": "trabalhador", "onde": "dir", "tam": "m", "em": "metalúrgico", "balao": { "texto": "Gorjeta?", "em": "gorjeta", "tipo": "fala" } },
+     { "id": "cong5", "icone": "congresso", "onde": "alto", "tam": "p", "em": "Senado" }
+    ],
+    "setas": [ { "de": "trab", "para": "cong5", "em": "contou", "rotulo": "contou" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Antes do *13º*", "quadro": "novo",
+    "fala": "A ideia de transformar isso em direito veio do chão da fábrica, com greves desde 1921, segundo o historiador Murilo Pereira Neto.",
+    "elementos": [
+     { "id": "linha", "foto": "Linha de montagem", "legenda": "Fábrica", "onde": "centro", "dy": -80, "tam": "m", "em": "fábrica" },
+     { "id": "g1", "boneco": "comemorando", "onde": "esq_baixo", "dy": 30, "tam": "p", "em": "chão da fábrica" },
+     { "id": "g2", "boneco": "comemorando", "onde": "baixo", "dy": 30, "tam": "p", "em": "greves" },
+     { "id": "g3", "boneco": "comemorando", "onde": "dir_baixo", "dy": 30, "tam": "p", "em": "direito" },
+     { "id": "f1921", "icone": "folhinha", "texto_icone": "1921", "onde": "dir_alto", "tam": "p", "em": "1921" },
+     { "id": "hist", "icone": "etiqueta", "texto_icone": "historiador", "onde": "esq_alto", "tam": "p", "em": "Murilo Pereira Neto" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "f1921", "tipo": "circulo", "em": "1921", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Antes do *13º*", "quadro": "novo",
+    "fala": "Em 1959, o deputado Aarão Steinbruch, do Rio de Janeiro, apresentou o projeto do 13º. Ele era advogado e já tinha assessorado sindicatos.",
+    "elementos": [
+     { "id": "aarao", "personagem": {}, "rotulo": "Aarão Steinbruch", "onde": "centro", "tam": "m", "em": "Aarão Steinbruch" },
+     { "id": "cong", "foto": "Congresso Nacional Brasília", "legenda": "Congresso", "onde": "esq", "tam": "m", "em": "deputado" },
+     { "id": "f1959", "icone": "folhinha", "texto_icone": "1959", "onde": "dir_alto", "tam": "p", "em": "1959" },
+     { "id": "sind", "icone": "grupo", "onde": "dir_baixo", "tam": "p", "em": "sindicatos" }
+    ],
+    "setas": [ { "de": "aarao", "para": "sind", "em": "assessorado", "rotulo": "assessorou" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Antes do *13º*", "quadro": "novo",
+    "fala": "Empresários eram contra. A Fiesp, a federação das indústrias de São Paulo, dizia que o 13º aumentaria o custo da mão de obra.",
+    "elementos": [
+     { "id": "fiesp", "foto": "Fiesp building São Paulo", "legenda": "Fiesp", "onde": "esq", "tam": "p", "em": "Fiesp" },
+     { "id": "indus", "icone": "fabrica", "onde": "esq_baixo", "tam": "p", "em": "indústrias" },
+     { "id": "din8", "icone": "dinheiro", "onde": "centro", "dx": -90, "tam": "p", "em": "custo" },
+     { "id": "alta8", "icone": "seta_alta", "onde": "centro", "dx": 90, "tam": "p", "em": "aumentaria" },
+     { "id": "terno8", "personagem": {}, "onde": "dir", "tam": "m", "em": "contra", "balao": { "texto": "Caro demais", "em": "aumentaria", "tipo": "fala" } }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Antes do *13º*", "quadro": "novo",
+    "fala": "Em abril de 1962, o jornal O Globo estampou: \"Considerado desastroso para o país o 13º mês de salário\". Era o medo do peso nas empresas e da inflação.",
+    "elementos": [
+     { "id": "globo", "citacao": { "texto": "Considerado desastroso para o país o 13º mês de salário", "autor": "O Globo, abril de 1962" }, "onde": "centro", "tam": "m", "em": "Considerado desastroso" },
+     { "id": "medo", "icone": "alerta", "onde": "esq", "tam": "p", "em": "medo" },
+     { "id": "infl", "icone": "grafico", "onde": "dir", "tam": "p", "em": "inflação" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "A *pressão* das ruas", "quadro": "novo",
+    "fala": "Os sindicatos foram para a rua. Em 14 de dezembro de 1961, começou uma greve geral em São Paulo, depois de a Câmara adiar a votação por 48 horas.",
+    "elementos": [
+     { "id": "rua", "foto": "Praça da Sé São Paulo", "legenda": "São Paulo", "onde": "alto", "tam": "m", "em": "São Paulo" },
+     { "id": "mar1", "boneco": "andando", "onde": "esq_baixo", "tam": "p", "em": "foram para a rua" },
+     { "id": "mar2", "boneco": "andando", "onde": "baixo", "tam": "p", "em": "greve geral" },
+     { "id": "mar3", "boneco": "andando", "onde": "dir_baixo", "tam": "p", "em": "sindicatos" },
+     { "id": "f1214", "icone": "folhinha", "texto_icone": "DEZ|14", "onde": "dir_alto", "tam": "p", "em": "14 de dezembro" },
+     { "id": "cam10", "icone": "congresso", "onde": "esq_alto", "tam": "p", "em": "Câmara" },
+     { "id": "amp10", "icone": "ampulheta", "onde": "esq", "tam": "p", "em": "48 horas" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "A *pressão* das ruas", "quadro": "novo",
+    "fala": "A greve foi duramente reprimida, e houve prisões. Mesmo assim, a pressão continuou, com abaixo-assinados, passeatas e comitivas em Brasília.",
+    "elementos": [
+     { "id": "pres", "boneco": "mao_na_cabeca", "onde": "centro", "tam": "m", "em": "prisões" },
+     { "id": "pol1", "icone": "policia", "onde": "dir_alto", "tam": "p", "em": "reprimida" },
+     { "id": "pol2", "icone": "policia", "onde": "dir", "tam": "p", "em": "duramente" },
+     { "id": "cad", "icone": "cadeado", "onde": "dir_baixo", "tam": "p", "em": "houve prisões" },
+     { "id": "cong11", "icone": "congresso", "onde": "esq_baixo", "tam": "m", "em": "Brasília" }
+    ],
+    "setas": [ { "de": "pres", "para": "cong11", "em": "pressão", "rotulo": "pressão", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "A *pressão* das ruas", "quadro": "novo",
+    "fala": "A Câmara aprovou o projeto em 24 de abril de 1962. O Senado aprovou em 27 de junho, sem emendas no plenário.",
+    "elementos": [
+     { "id": "fabr24", "icone": "folhinha", "texto_icone": "ABR|24", "onde": "esq", "tam": "m", "em": "24 de abril" },
+     { "id": "fjun27", "icone": "folhinha", "texto_icone": "JUN|27", "onde": "dir", "tam": "m", "em": "27 de junho" },
+     { "id": "cam12", "icone": "congresso", "onde": "esq_alto", "tam": "p", "em": "Câmara" },
+     { "id": "sen", "foto": "Senado Federal do Brasil", "legenda": "Senado", "onde": "dir_alto", "dy": -30, "tam": "p", "em": "Senado" },
+     { "id": "ap1", "icone": "carimbo", "texto_icone": "APROVADO", "onde": "esq_baixo", "tam": "p", "em": "aprovou o projeto" },
+     { "id": "ap2", "icone": "carimbo", "texto_icone": "APROVADO", "onde": "dir_baixo", "tam": "p", "em": "aprovou em" }
+    ],
+    "setas": [ { "de": "fabr24", "para": "fjun27", "em": "27 de junho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "A *pressão* das ruas", "quadro": "novo",
+    "fala": "No dia 13 de julho de 1962, o presidente João Goulart sancionou a Lei 4.090. Nascia o 13º salário, para todo empregado.",
+    "elementos": [
+     { "id": "jango", "rosto": "João Goulart", "rotulo": "João Goulart", "onde": "centro", "tam": "m", "em": "João Goulart" },
+     { "id": "fjul13", "icone": "folhinha", "texto_icone": "JUL|13", "onde": "esq", "tam": "m", "em": "13 de julho" },
+     { "id": "lei13", "icone": "lei", "rotulo": "4.090", "onde": "dir", "tam": "m", "em": "Lei 4.090" },
+     { "id": "emp13", "boneco": "comemorando", "onde": "dir_baixo", "tam": "p", "em": "Nascia" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "A *pressão* das ruas", "quadro": "mesmo",
+    "fala": "A previsão de desastre não se confirmou. O Senado registra que não se conhece nenhuma empresa arruinada pelo 13º salário.",
+    "elementos": [
+     { "id": "alerta14", "icone": "alerta", "onde": "esq_alto", "tam": "p", "em": "previsão de desastre" },
+     { "id": "empr14", "icone": "empresa", "onde": "esq_baixo", "tam": "p", "em": "empresa" },
+     { "id": "cong14", "icone": "congresso", "onde": "alto", "tam": "p", "em": "Senado" }
+    ],
+    "setas": [ { "de": "cong14", "para": "empr14", "em": "registra", "rotulo": "registra" } ],
+    "marcas": [ { "alvo": "alerta14", "tipo": "x", "em": "não se confirmou", "cor": "vermelho" }, { "alvo": "empr14", "tipo": "circulo", "em": "arruinada", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como ficou a *regra*", "quadro": "novo",
+    "fala": "Em 1965, outra lei, a 4.749, obrigou o patrão a adiantar metade do 13º entre fevereiro e novembro. Daí vêm as duas parcelas de hoje.",
+    "elementos": [
+     { "id": "f1965", "icone": "folhinha", "texto_icone": "1965", "onde": "esq_alto", "tam": "p", "em": "Em 1965" },
+     { "id": "m1", "icone": "moedas", "rotulo": "1/2", "onde": "centro", "dx": -150, "tam": "m", "em": "metade" },
+     { "id": "m2", "icone": "moedas", "rotulo": "1/2", "onde": "centro", "dx": 150, "tam": "m", "em": "duas parcelas" },
+     { "id": "placa", "icone": "placa", "texto_icone": "FEV a NOV", "onde": "esq_baixo", "tam": "p", "em": "fevereiro e novembro" }
+    ],
+    "setas": [ { "de": "placa", "para": "m1", "em": "fevereiro e novembro" } ],
+    "marcas": [ { "alvo": "m1", "tipo": "circulo", "em": "duas parcelas", "cor": "vermelho" }, { "alvo": "m2", "tipo": "circulo", "em": "duas parcelas", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como ficou a *regra*", "quadro": "novo",
+    "fala": "Hoje funciona assim: a primeira parcela vem até 30 de novembro, sem desconto nenhum. A segunda vem em dezembro.",
+    "elementos": [
+     { "id": "ma", "icone": "moedas", "onde": "esq", "tam": "m", "em": "primeira parcela" },
+     { "id": "fnov", "icone": "folhinha", "texto_icone": "NOV|30", "onde": "esq_alto", "tam": "p", "em": "30 de novembro" },
+     { "id": "semdesc", "icone": "carimbo", "texto_icone": "SEM DESCONTO", "onde": "esq_baixo", "tam": "p", "em": "sem desconto nenhum" },
+     { "id": "mb", "icone": "moedas", "onde": "dir", "tam": "m", "em": "A segunda" },
+     { "id": "fdez", "icone": "folhinha", "texto_icone": "DEZ|18", "onde": "dir_alto", "tam": "p", "em": "dezembro" }
+    ],
+    "setas": [ { "de": "ma", "para": "mb", "em": "A segunda" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como ficou a *regra*", "quadro": "mesmo",
+    "fala": "É na segunda que entram os descontos: a contribuição ao INSS e o Imposto de Renda, calculados sobre o valor total do 13º.",
+    "elementos": [
+     { "id": "gov17", "icone": "governo", "rotulo": "INSS", "onde": "dir_baixo", "dx": -200, "tam": "p", "em": "INSS" },
+     { "id": "rec17", "icone": "receita", "rotulo": "IR", "onde": "dir_baixo", "dx": 200, "tam": "p", "em": "Imposto de Renda" }
+    ],
+    "setas": [ { "de": "mb", "para": "gov17", "em": "INSS", "fluxo": "moeda" }, { "de": "mb", "para": "rec17", "em": "Imposto de Renda", "fluxo": "moeda", "curva": -1 } ],
+    "marcas": [ { "alvo": "ma", "tipo": "circulo", "em": "valor total", "cor": "vermelho" }, { "alvo": "mb", "tipo": "circulo", "em": "valor total", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como ficou a *regra*", "quadro": "novo",
+    "fala": "Quem tem direito: empregado de carteira assinada, trabalhador rural, doméstico e avulso. Aposentados do INSS também recebem, num calendário próprio.",
+    "elementos": [
+     { "id": "q1", "boneco": "segurando", "item": "documento", "rotulo": "Carteira", "onde": "esq_alto", "dx": -100, "tam": "p", "em": "carteira assinada" },
+     { "id": "q2", "boneco": "segurando", "item": "mapa_brasil", "rotulo": "Rural", "onde": "esq_alto", "dx": 200, "tam": "p", "em": "rural" },
+     { "id": "q3", "boneco": "segurando", "item": "casa", "rotulo": "Doméstico", "onde": "alto", "dx": 30, "tam": "p", "em": "doméstico" },
+     { "id": "q4", "boneco": "segurando", "item": "pacote", "rotulo": "Avulso", "onde": "dir_alto", "tam": "p", "em": "avulso" },
+     { "id": "apos", "boneco": "parado", "rotulo": "Aposentado", "onde": "esq_baixo", "tam": "p", "em": "Aposentados" },
+     { "id": "cal18", "icone": "calendario", "onde": "baixo", "tam": "p", "em": "calendário próprio" }
+    ],
+    "setas": [ { "de": "apos", "para": "cal18", "em": "calendário próprio" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como ficou a *regra*", "quadro": "novo",
+    "fala": "Ficam de fora estagiários, autônomos e quem trabalha como PJ. O Bolsa Família e o BPC também não pagam 13º, porque são benefícios assistenciais.",
+    "elementos": [
+     { "id": "est", "boneco": "segurando", "item": "notebook", "rotulo": "Estagiário", "onde": "esq", "tam": "p", "em": "estagiários" },
+     { "id": "aut", "boneco": "segurando", "item": "entregador", "rotulo": "Autônomo", "onde": "centro", "tam": "p", "em": "autônomos" },
+     { "id": "pj", "icone": "caixa", "texto_icone": "PJ", "onde": "dir", "tam": "p", "em": "PJ" },
+     { "id": "bolsa", "icone": "cartao", "rotulo": "Bolsa Família", "onde": "baixo", "tam": "p", "em": "Bolsa Família" }
+    ],
+    "setas": [],
+    "marcas": [ { "alvo": "est", "tipo": "x", "em": "estagiários", "cor": "vermelho" }, { "alvo": "aut", "tipo": "x", "em": "autônomos", "cor": "vermelho" }, { "alvo": "pj", "tipo": "x", "em": "PJ", "cor": "vermelho" }, { "alvo": "bolsa", "tipo": "x", "em": "não pagam", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como ficou a *regra*", "quadro": "novo",
+    "fala": "A conta é simples: 1/12 do salário por mês trabalhado. Mas o mês só entra se você trabalhou pelo menos 15 dias nele.",
+    "elementos": [
+     { "id": "doze", "icone": "caixa", "texto_icone": "1/12", "onde": "centro", "tam": "g", "em": "1/12" },
+     { "id": "cal20", "icone": "calendario", "onde": "esq", "tam": "m", "em": "por mês trabalhado" },
+     { "id": "rel20", "icone": "relogio", "rotulo": "15 dias", "onde": "dir", "tam": "m", "em": "15 dias" },
+     { "id": "ap20", "boneco": "apontando", "onde": "baixo", "tam": "p", "em": "A conta" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "cal20", "tipo": "circulo", "em": "por mês trabalhado", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Como ficou a *regra*", "quadro": "novo",
+    "fala": "Entram na base o salário, adicionais como insalubridade e periculosidade, e a média de horas extras e comissões. Vale-transporte e vale-alimentação ficam de fora.",
+    "elementos": [
+     { "id": "cesta", "icone": "cesta", "onde": "centro", "tam": "m", "em": "base" },
+     { "id": "sal21", "icone": "dinheiro", "onde": "esq_alto", "tam": "p", "em": "salário" },
+     { "id": "per21", "icone": "alerta", "onde": "alto", "tam": "p", "em": "periculosidade" },
+     { "id": "hex21", "icone": "relogio", "onde": "dir_alto", "tam": "p", "em": "horas extras" },
+     { "id": "com21", "icone": "moeda", "onde": "dir", "tam": "p", "em": "comissões" },
+     { "id": "vt21", "icone": "onibus", "onde": "esq_baixo", "tam": "p", "em": "Vale-transporte" },
+     { "id": "va21", "icone": "restaurante", "onde": "dir_baixo", "tam": "p", "em": "vale-alimentação" }
+    ],
+    "setas": [ { "de": "sal21", "para": "cesta", "em": "salário" }, { "de": "per21", "para": "cesta", "em": "periculosidade" }, { "de": "hex21", "para": "cesta", "em": "horas extras" }, { "de": "com21", "para": "cesta", "em": "comissões" }, { "de": "vt21", "para": "cesta", "em": "Vale-transporte", "cor": "vermelho" }, { "de": "va21", "para": "cesta", "em": "vale-alimentação", "cor": "vermelho" } ],
+    "marcas": [ { "alvo": "vt21", "tipo": "x", "em": "ficam de fora", "cor": "vermelho" }, { "alvo": "va21", "tipo": "x", "em": "ficam de fora", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*", "quadro": "geral",
+    "fala": "Até aqui, a história. Agora, o que aconteceu nesta semana: chegou o dia em que termina o prazo da segunda parcela do 13º.",
+    "elementos": [],
+    "setas": [ { "de": "fabr", "para": "lei13", "em": "a história" }, { "de": "lei13", "para": "mb", "em": "segunda parcela", "cor": "vermelho" } ],
+    "marcas": [ { "alvo": "mb", "tipo": "circulo", "em": "prazo", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*", "quadro": "novo",
+    "fala": "O prazo legal é 20 de dezembro. Mas esse dia cai num domingo, e por isso o pagamento foi antecipado para esta sexta, dia 18.",
+    "elementos": [
+     { "id": "lei23", "icone": "lei", "onde": "alto", "tam": "p", "em": "prazo legal" },
+     { "id": "f20", "icone": "folhinha", "texto_icone": "DEZ|20", "rotulo": "DOM", "onde": "esq", "tam": "m", "em": "20 de dezembro" },
+     { "id": "f18b", "icone": "folhinha", "texto_icone": "DEZ|18", "rotulo": "SEX", "onde": "dir", "tam": "m", "em": "dia 18" }
+    ],
+    "setas": [ { "de": "f20", "para": "f18b", "em": "antecipado", "rotulo": "antecipa" } ],
+    "marcas": [ { "alvo": "f20", "tipo": "x", "em": "domingo", "cor": "vermelho" }, { "alvo": "f18b", "tipo": "circulo", "em": "sexta", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*", "quadro": "mesmo",
+    "fala": "Se o dinheiro ainda não entrou, confira com o RH se o depósito sai até o fim do dia.",
+    "elementos": [
+     { "id": "pre24", "boneco": "preocupado", "item": "celular", "onde": "esq_baixo", "tam": "p", "em": "ainda não" },
+     { "id": "rh", "personagem": {}, "rotulo": "RH", "onde": "dir_baixo", "tam": "p", "em": "RH" },
+     { "id": "rel24", "icone": "relogio", "onde": "baixo", "tam": "p", "em": "fim do dia" }
+    ],
+    "setas": [ { "de": "pre24", "para": "rh", "em": "confira", "rotulo": "pergunta" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*", "quadro": "novo",
+    "fala": "O Dieese calcula que o 13º de 2026 vai colocar R$ 399,1 bilhões na economia ao longo do ano. Isso é cerca de 2,9% de tudo o que o país produz.",
+    "elementos": [
+     { "id": "n399", "numero": "R$ 399,1 bi", "rotulo": "na economia", "onde": "alto", "tam": "m", "em": "R$ 399,1 bilhões" },
+     { "id": "pilha", "icone": "pilha_dinheiro", "onde": "esq", "tam": "m", "em": "economia" },
+     { "id": "pib", "icone": "caixa", "texto_icone": "2,9% do PIB", "onde": "dir", "tam": "m", "em": "2,9%" },
+     { "id": "mundo", "icone": "mundo", "onde": "dir_baixo", "tam": "p", "em": "o país" },
+     { "id": "diees", "icone": "etiqueta", "texto_icone": "Dieese", "onde": "esq_baixo", "tam": "p", "em": "Dieese" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*", "quadro": "novo",
+    "fala": "São cerca de 99,7 milhões de pessoas, entre trabalhadores, aposentados e servidores, com pagamento médio de R$ 3.720.",
+    "elementos": [
+     { "id": "grupo26", "icone": "grupo", "onde": "esq", "tam": "m", "em": "99,7 milhões" },
+     { "id": "n997", "numero": "99,7 mi", "rotulo": "pessoas", "onde": "centro", "tam": "m", "em": "99,7 milhões" },
+     { "id": "med", "icone": "etiqueta", "texto_icone": "R$ 3.720", "rotulo": "média", "onde": "dir", "tam": "m", "em": "R$ 3.720" },
+     { "id": "t1", "boneco": "parado", "onde": "esq_alto", "dx": -160, "dy": -30, "tam": "p", "em": "trabalhadores" },
+     { "id": "t2", "boneco": "parado", "onde": "esq_alto", "dy": -30, "tam": "p", "em": "aposentados" },
+     { "id": "t3", "boneco": "parado", "onde": "esq_alto", "dx": 160, "dy": -30, "tam": "p", "em": "servidores" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A notícia de *hoje*", "quadro": "novo",
+    "fala": "Os trabalhadores formais, domésticos incluídos, levam R$ 287,4 bilhões, para 62,5 milhões de pessoas. Aposentados e pensionistas ficam com R$ 111,6 bilhões.",
+    "elementos": [
+     { "id": "barras", "grafico": { "tipo": "barras", "pontos": [ { "rotulo": "Trabalhadores", "valor": 287.4, "texto": "R$ 287,4 bi" }, { "rotulo": "Aposentados", "valor": 111.6, "texto": "R$ 111,6 bi" } ], "destaque": 0 }, "onde": "centro", "tam": "m", "em": "R$ 287,4 bilhões" },
+     { "id": "trab27", "icone": "trabalhador", "onde": "esq_baixo", "tam": "p", "em": "Os trabalhadores" },
+     { "id": "pes27", "icone": "pessoa", "onde": "dir_baixo", "tam": "p", "em": "R$ 111,6 bilhões" },
+     { "id": "mi625", "icone": "caixa", "texto_icone": "62,5 mi", "onde": "esq_alto", "tam": "p", "em": "62,5 milhões" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "novo",
+    "fala": "Mas a grande novidade deste ano é o imposto. A Lei 15.270, sancionada em 26 de novembro de 2025, ampliou a isenção do Imposto de Renda.",
+    "elementos": [
+     { "id": "lei28", "icone": "lei", "rotulo": "15.270", "onde": "alto", "tam": "m", "em": "Lei 15.270" },
+     { "id": "fnov26", "icone": "folhinha", "texto_icone": "NOV|26", "onde": "dir_alto", "tam": "p", "em": "26 de novembro de 2025" },
+     { "id": "rec28", "icone": "receita", "rotulo": "IR", "onde": "centro", "dy": 40, "tam": "m", "em": "Imposto de Renda" },
+     { "id": "baixa28", "icone": "seta_baixa", "onde": "dir", "dy": 40, "tam": "p", "em": "isenção" },
+     { "id": "plan", "foto": "Palácio do Planalto Brasília", "legenda": "Planalto", "onde": "esq_baixo", "tam": "p", "em": "sancionada" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "novo",
+    "fala": "Desde 1º de janeiro de 2026, quem tem renda de até R$ 5 mil por mês não paga Imposto de Renda.",
+    "elementos": [
+     { "id": "fjan", "icone": "folhinha", "texto_icone": "JAN|1", "onde": "esq_alto", "tam": "p", "em": "1º de janeiro de 2026" },
+     { "id": "n5mil", "numero": "R$ 5 mil", "onde": "centro", "tam": "m", "em": "R$ 5 mil" },
+     { "id": "com29", "boneco": "comemorando", "onde": "esq_baixo", "tam": "p", "em": "quem tem renda" },
+     { "id": "rec29", "icone": "receita", "onde": "dir_alto", "tam": "p", "em": "Imposto de Renda" },
+     { "id": "zero", "icone": "carimbo", "texto_icone": "ZERO", "onde": "dir_baixo", "tam": "p", "em": "não paga" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "rec29", "tipo": "x", "em": "Imposto de Renda", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "novo",
+    "fala": "E o 13º entra na regra. A lei diz que a redução vale também para o imposto cobrado na fonte sobre o 13º.",
+    "elementos": [
+     { "id": "d13", "icone": "dinheiro", "rotulo": "13º", "onde": "esq", "tam": "m", "em": "O 13º" },
+     { "id": "lei30", "icone": "lei", "onde": "dir", "tam": "m", "em": "A lei" },
+     { "id": "emp30", "icone": "empresa", "onde": "baixo", "tam": "p", "em": "na fonte" },
+     { "id": "rec30", "icone": "receita", "onde": "dir_baixo", "tam": "p", "em": "imposto" }
+    ],
+    "setas": [ { "de": "lei30", "para": "d13", "em": "vale", "rotulo": "vale" }, { "de": "emp30", "para": "rec30", "em": "cobrado", "rotulo": "retém" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "mesmo",
+    "fala": "O 13º é tributado separado do salário do mês, e o imposto retido é definitivo. Não é cobrado de novo na declaração anual.",
+    "elementos": [
+     { "id": "sal31", "icone": "dinheiro", "rotulo": "Salário", "onde": "esq_alto", "tam": "p", "em": "salário" },
+     { "id": "def", "icone": "carimbo", "texto_icone": "DEFINITIVO", "onde": "centro", "tam": "p", "em": "definitivo" },
+     { "id": "doc31", "icone": "documento", "onde": "dir_alto", "tam": "p", "em": "declaração anual" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "doc31", "tipo": "x", "em": "Não é cobrado", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "novo",
+    "fala": "Como funciona: a empresa calcula o imposto pela tabela e abate uma redução. Até R$ 5 mil, a redução cobre tudo, e o imposto vai a zero.",
+    "elementos": [
+     { "id": "emp32", "icone": "empresa", "onde": "esq", "dx": -130, "tam": "p", "em": "a empresa" },
+     { "id": "bal32", "icone": "balanca", "onde": "esq", "dx": 200, "tam": "p", "em": "tabela" },
+     { "id": "red", "icone": "caixa", "texto_icone": "redução", "onde": "centro", "dx": 100, "tam": "p", "em": "abate uma redução" },
+     { "id": "r0", "icone": "caixa", "texto_icone": "R$ 0", "onde": "dir", "dx": 40, "tam": "p", "em": "vai a zero" },
+     { "id": "ate5", "icone": "etiqueta", "texto_icone": "até R$ 5 mil", "onde": "alto", "dx": -200, "tam": "p", "em": "R$ 5 mil" }
+    ],
+    "setas": [ { "de": "emp32", "para": "bal32", "em": "calcula" }, { "de": "bal32", "para": "red", "em": "abate", "rotulo": "-" }, { "de": "red", "para": "r0", "em": "vai a zero" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "novo",
+    "fala": "Exemplo: um 13º de R$ 4.000 teria R$ 114,76 de imposto pela tabela. Com a redução, o imposto a pagar é zero.",
+    "elementos": [
+     { "id": "p4000", "icone": "etiqueta", "texto_icone": "R$ 4.000", "onde": "esq", "tam": "m", "em": "R$ 4.000" },
+     { "id": "c114", "icone": "caixa", "texto_icone": "R$ 114,76", "onde": "centro", "tam": "m", "em": "R$ 114,76" },
+     { "id": "z33", "icone": "carimbo", "texto_icone": "R$ 0", "onde": "dir", "tam": "m", "em": "zero" },
+     { "id": "com33", "boneco": "comemorando", "onde": "dir_baixo", "tam": "p", "em": "a pagar" }
+    ],
+    "setas": [ { "de": "p4000", "para": "c114", "em": "pela tabela", "rotulo": "tabela" } ], "marcas": [ { "alvo": "c114", "tipo": "x", "em": "Com a redução", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "novo",
+    "fala": "Entre R$ 5.000,01 e R$ 7.350, a redução vai diminuindo. Com um 13º de R$ 6.000, o imposto fica em R$ 385,10.",
+    "elementos": [
+     { "id": "linhaIR", "grafico": { "tipo": "linha", "pontos": [ { "rotulo": "R$ 5 mil", "valor": 100, "texto": "redução total" }, { "rotulo": "R$ 6.000", "valor": 57, "texto": "imposto R$ 385,10" }, { "rotulo": "R$ 7.350", "valor": 0, "texto": "sem redução" } ], "destaque": 1 }, "onde": "centro", "tam": "m", "em": "a redução vai diminuindo" },
+     { "id": "c385", "icone": "caixa", "texto_icone": "R$ 385,10", "onde": "esq_alto", "tam": "p", "em": "R$ 385,10" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "mesmo",
+    "fala": "Acima de R$ 7.350, não há redução nenhuma, e vale a tabela normal.",
+    "elementos": [
+     { "id": "bal35", "icone": "balanca", "onde": "dir_alto", "tam": "m", "em": "tabela normal" },
+     { "id": "sem", "icone": "carimbo", "texto_icone": "SEM REDUÇÃO", "onde": "dir_baixo", "tam": "p", "em": "nenhuma" },
+     { "id": "pre35", "boneco": "preocupado", "onde": "esq_baixo", "tam": "p", "em": "Acima" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "linhaIR", "tipo": "circulo", "em": "R$ 7.350", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "novo",
+    "fala": "Atenção: o que conta é o valor bruto do 13º, não só o salário. Horas extras e comissões na média podem empurrar esse valor para cima.",
+    "elementos": [
+     { "id": "bruto", "icone": "etiqueta", "texto_icone": "13º bruto", "onde": "centro", "tam": "m", "em": "valor bruto" },
+     { "id": "rel36", "icone": "relogio", "onde": "esq_alto", "tam": "p", "em": "Horas extras" },
+     { "id": "moe36", "icone": "moeda", "onde": "esq_baixo", "tam": "p", "em": "comissões" },
+     { "id": "alta36", "icone": "seta_alta", "onde": "dir_alto", "tam": "p", "em": "para cima" },
+     { "id": "c5mil", "icone": "caixa", "texto_icone": "R$ 5 mil", "onde": "dir_baixo", "tam": "p", "em": "empurrar" }
+    ],
+    "setas": [ { "de": "rel36", "para": "bruto", "em": "na média", "rotulo": "média" }, { "de": "moe36", "para": "bruto", "em": "comissões" } ],
+    "marcas": [ { "alvo": "c5mil", "tipo": "circulo", "em": "empurrar", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "novo",
+    "fala": "E o INSS continua. A tabela é progressiva, de 7,5% a 14%, e o desconto sai na segunda parcela.",
+    "elementos": [
+     { "id": "inss37", "icone": "governo", "rotulo": "INSS", "onde": "esq", "tam": "m", "em": "INSS" },
+     { "id": "faixa", "icone": "caixa", "texto_icone": "7,5% a 14%", "onde": "dir", "tam": "m", "em": "7,5% a 14%" },
+     { "id": "esc", "icone": "seta_alta", "onde": "dir_alto", "tam": "p", "em": "progressiva" },
+     { "id": "d37", "icone": "dinheiro", "rotulo": "13º", "onde": "baixo", "tam": "p", "em": "segunda parcela" }
+    ],
+    "setas": [ { "de": "d37", "para": "inss37", "em": "o desconto", "rotulo": "desconta", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O imposto *zerado*", "quadro": "novo",
+    "fala": "Exemplo: com salário de R$ 3.000, a primeira parcela é de R$ 1.500. O INSS leva R$ 248,60, e a segunda parcela líquida fica em R$ 1.251,40.",
+    "elementos": [
+     { "id": "p1500", "icone": "etiqueta", "texto_icone": "R$ 1.500", "onde": "esq_alto", "tam": "p", "em": "R$ 1.500" },
+     { "id": "c248", "icone": "caixa", "texto_icone": "- R$ 248,60", "onde": "alto", "tam": "p", "em": "R$ 248,60" },
+     { "id": "n1251", "numero": "R$ 1.251,40", "rotulo": "2ª parcela", "onde": "baixo", "tam": "p", "em": "R$ 1.251,40" },
+     { "id": "bon38", "boneco": "segurando", "item": "dinheiro", "onde": "esq_baixo", "tam": "p", "em": "com salário" }
+    ],
+    "setas": [ { "de": "p1500", "para": "c248", "em": "O INSS", "rotulo": "INSS" }, { "de": "c248", "para": "n1251", "em": "segunda parcela líquida" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os dois *lados*", "quadro": "novo",
+    "fala": "Para quem ganha menos, o ganho é direto: sem imposto, o 13º líquido pode ser maior que em anos anteriores. O G1 diz que milhões de trabalhadores podem receber mais.",
+    "elementos": [
+     { "id": "com39", "boneco": "comemorando", "onde": "esq", "tam": "m", "em": "quem ganha menos" },
+     { "id": "rec39", "icone": "receita", "onde": "centro", "tam": "p", "em": "sem imposto" },
+     { "id": "gra39", "icone": "grafico", "onde": "dir", "tam": "p", "em": "maior" },
+     { "id": "grp39", "icone": "grupo", "rotulo": "G1", "onde": "dir_alto", "tam": "p", "em": "milhões" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "rec39", "tipo": "x", "em": "sem imposto", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Os dois *lados*", "quadro": "mesmo",
+    "fala": "Para a empresa, o desafio é ter o dinheiro na mão e pagar no dia certo. Atrasar custa caro.",
+    "elementos": [
+     { "id": "emp40", "icone": "empresa", "onde": "esq_baixo", "tam": "m", "em": "empresa" },
+     { "id": "cof40", "icone": "cofrinho", "onde": "baixo", "tam": "p", "em": "dinheiro na mão" },
+     { "id": "f18c", "icone": "folhinha", "texto_icone": "DEZ|18", "onde": "dir_baixo", "tam": "p", "em": "no dia certo" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "f18c", "tipo": "circulo", "em": "no dia certo", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Os dois *lados*", "quadro": "novo",
+    "fala": "A multa é aplicada por auditor-fiscal do Ministério do Trabalho, de cerca de R$ 170 por empregado, e pode dobrar se a empresa reincidir.",
+    "elementos": [
+     { "id": "mtb", "foto": "Ministério do Trabalho e Emprego Brasília", "legenda": "Ministério do Trabalho", "onde": "alto", "tam": "m", "em": "Ministério do Trabalho" },
+     { "id": "audit", "personagem": {}, "rotulo": "Auditor-fiscal", "onde": "esq_baixo", "tam": "m", "em": "auditor-fiscal" },
+     { "id": "emp41", "icone": "empresa", "onde": "dir_baixo", "tam": "p", "em": "empresa" },
+     { "id": "p170", "icone": "etiqueta", "texto_icone": "~R$ 170", "rotulo": "pode dobrar", "onde": "centro", "dy": 50, "tam": "p", "em": "R$ 170" }
+    ],
+    "setas": [ { "de": "audit", "para": "emp41", "em": "multa", "rotulo": "multa" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Os dois *lados*", "quadro": "mesmo",
+    "fala": "Esse dinheiro da multa não vai para o trabalhador. A empresa continua devendo o 13º, com correção monetária.",
+    "elementos": [
+     { "id": "gov42", "icone": "governo", "onde": "esq", "tam": "p", "em": "dinheiro da multa" },
+     { "id": "trab42", "boneco": "parado", "onde": "dir", "tam": "p", "em": "trabalhador" },
+     { "id": "corr", "icone": "caixa", "texto_icone": "+ correção", "onde": "baixo", "tam": "p", "em": "correção monetária" }
+    ],
+    "setas": [ { "de": "p170", "para": "gov42", "em": "dinheiro da multa" }, { "de": "emp41", "para": "trab42", "em": "continua devendo", "rotulo": "deve", "fluxo": "nota" } ],
+    "marcas": [ { "alvo": "trab42", "tipo": "x", "em": "não vai", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "E daqui para frente? A regra do imposto nasceu da Lei 15.270 e vale desde 1º de janeiro de 2026. O seu contracheque deste ano já mostra o novo desenho.",
+    "elementos": [
+     { "id": "lei43", "icone": "lei", "rotulo": "15.270", "onde": "esq", "tam": "m", "em": "Lei 15.270" },
+     { "id": "fjan2", "icone": "folhinha", "texto_icone": "JAN|1", "onde": "dir", "tam": "m", "em": "1º de janeiro de 2026" },
+     { "id": "doc43", "icone": "documento", "rotulo": "Contracheque", "onde": "baixo", "tam": "m", "em": "contracheque" },
+     { "id": "ap43", "boneco": "apontando", "onde": "esq_baixo", "tam": "p", "em": "daqui para frente" }
+    ],
+    "setas": [ { "de": "lei43", "para": "fjan2", "em": "vale desde" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "mesmo",
+    "fala": "A lei prevê também uma redução anual, que só vale a partir da declaração de 2027, sobre o ano de 2026.",
+    "elementos": [
+     { "id": "caixaIR", "icone": "seta_baixa", "onde": "centro", "tam": "p", "em": "redução anual" },
+     { "id": "f2026", "icone": "folhinha", "texto_icone": "2026", "onde": "alto", "tam": "p", "em": "ano de 2026" },
+     { "id": "f2027", "icone": "folhinha", "texto_icone": "2027", "onde": "dir_alto", "tam": "p", "em": "declaração de 2027" }
+    ],
+    "setas": [ { "de": "f2026", "para": "f2027", "em": "ano de 2026", "rotulo": "ano de 2026" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "Na prática: some a primeira e a segunda parcela e compare com o seu salário dividido por 12, vezes os meses trabalhados.",
+    "elementos": [
+     { "id": "pen45", "boneco": "pensando", "onde": "centro", "tam": "m", "em": "compare", "balao": { "texto": "Bateu?", "em": "compare", "tipo": "pensa" } },
+     { "id": "nota1", "icone": "nota", "onde": "esq_alto", "tam": "p", "em": "primeira" },
+     { "id": "nota2", "icone": "nota", "onde": "esq_baixo", "tam": "p", "em": "segunda parcela" },
+     { "id": "mais", "icone": "caixa", "texto_icone": "+", "onde": "esq", "tam": "p", "em": "some" },
+     { "id": "div", "icone": "caixa", "texto_icone": "÷ 12", "onde": "dir_alto", "tam": "p", "em": "dividido por 12" },
+     { "id": "cal45", "icone": "calendario", "onde": "dir_baixo", "tam": "p", "em": "meses trabalhados" }
+    ],
+    "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "Confira o contracheque. O INSS vai aparecer. O Imposto de Renda só deve aparecer se o seu 13º bruto passou de R$ 5 mil.",
+    "elementos": [
+     { "id": "doc46", "icone": "documento", "rotulo": "Contracheque", "onde": "centro", "tam": "m", "em": "contracheque" },
+     { "id": "lupa", "icone": "lupa", "onde": "alto", "tam": "p", "em": "Confira" },
+     { "id": "inss46", "icone": "etiqueta", "texto_icone": "INSS", "onde": "esq_baixo", "tam": "p", "em": "INSS" },
+     { "id": "ir46", "icone": "etiqueta", "texto_icone": "IR ?", "onde": "dir_baixo", "tam": "p", "em": "Imposto de Renda" },
+     { "id": "mais5", "icone": "caixa", "texto_icone": "> R$ 5 mil", "onde": "dir_alto", "tam": "p", "em": "R$ 5 mil" }
+    ],
+    "setas": [ { "de": "mais5", "para": "ir46", "em": "passou" } ], "marcas": [ { "alvo": "inss46", "tipo": "circulo", "em": "vai aparecer", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "Se o dinheiro não cair hoje, cobre o RH por escrito e guarde o contracheque.",
+    "elementos": [
+     { "id": "voce47", "boneco": "segurando", "item": "documento", "onde": "esq", "tam": "m", "em": "cobre" },
+     { "id": "rh47", "icone": "empresa", "rotulo": "RH", "onde": "dir", "tam": "m", "em": "RH" },
+     { "id": "doc47", "icone": "documento", "onde": "esq_baixo", "tam": "p", "em": "contracheque" },
+     { "id": "cofre", "icone": "caixa_forte", "onde": "baixo", "tam": "p", "em": "guarde" }
+    ],
+    "setas": [ { "de": "voce47", "para": "rh47", "em": "por escrito", "rotulo": "cobra" }, { "de": "doc47", "para": "cofre", "em": "guarde" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*", "quadro": "novo",
+    "fala": "Se não resolver, procure o sindicato da categoria. Depois, o Ministério do Trabalho. E, em último caso, uma ação trabalhista.",
+    "elementos": [
+     { "id": "bon48", "boneco": "andando", "onde": "esq", "tam": "p", "em": "Se não resolver" },
+     { "id": "sind48", "icone": "grupo", "rotulo": "Sindicato", "onde": "esq_baixo", "tam": "p", "em": "sindicato" },
+     { "id": "gov48", "icone": "governo", "rotulo": "Ministério", "onde": "centro", "tam": "p", "em": "Ministério do Trabalho" },
+     { "id": "trib", "icone": "tribunal", "rotulo": "Ação", "onde": "dir_alto", "tam": "p", "em": "ação trabalhista" }
+    ],
+    "setas": [ { "de": "bon48", "para": "sind48", "em": "procure" }, { "de": "sind48", "para": "gov48", "em": "Depois" }, { "de": "gov48", "para": "trib", "em": "último caso" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "geral",
+    "fala": "Resumindo: em 1962, o 13º virou lei depois de anos de pressão, de greves e de previsões de desastre que não se confirmaram.",
+    "elementos": [],
+    "setas": [ { "de": "fabr", "para": "linha", "em": "greves", "cor": "vermelho" }, { "de": "linha", "para": "jango", "em": "virou lei" } ],
+    "marcas": [ { "alvo": "fjul13", "tipo": "circulo", "em": "1962", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "geral",
+    "fala": "Hoje vence o prazo da segunda parcela, antecipado para sexta porque o dia 20 cai num domingo. É nela que saem o INSS e o Imposto de Renda.",
+    "elementos": [],
+    "setas": [ { "de": "f18b", "para": "mb", "em": "Hoje vence", "rotulo": "hoje", "cor": "vermelho" }, { "de": "mb", "para": "gov17", "em": "INSS" }, { "de": "mb", "para": "rec17", "em": "Imposto de Renda", "curva": -1 } ],
+    "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "geral",
+    "fala": "E neste ano o 13º de até R$ 5 mil não paga Imposto de Renda. Acima disso, a redução diminui até R$ 7.350, e depois some.",
+    "elementos": [
+     { "id": "com51", "boneco": "comemorando", "onde": "dir_baixo", "tam": "p", "em": "não paga" }
+    ],
+    "setas": [ { "de": "linhaIR", "para": "lei28", "em": "a redução diminui" } ],
+    "marcas": [ { "alvo": "n5mil", "tipo": "circulo", "em": "R$ 5 mil", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "*Resumindo*", "quadro": "geral",
+    "fala": "Agora é conferir se o seu já caiu. Porque hoje, sim, é o último dia.",
+    "elementos": [
+     { "id": "voce52", "boneco": "andando", "item": "celular", "onde": "baixo", "tam": "m", "em": "já caiu" },
+     { "id": "f18d", "icone": "folhinha", "texto_icone": "DEZ|18", "onde": "esq_alto", "tam": "m", "em": "último dia" }
+    ],
+    "setas": [], "marcas": [ { "alvo": "f18d", "tipo": "circulo", "em": "último dia", "cor": "vermelho" } ] }
+ ]
+}
