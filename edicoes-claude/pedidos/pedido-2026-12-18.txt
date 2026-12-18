@@ -1,0 +1,1294 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 26
+data: 18/12/2026
+dia_coberto: quinta-feira, 17 de dezembro
+
+COLUNAS DESTA EDIÇÃO (já prontas, NÃO escreva; só para você saber e não repetir o assunto):
+- Lennon Romão: "O antissemitismo lulopetista"
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX | indisponível | | HTTP 304 |
+| Dólar comercial | R$ 5,6708 | +0,08% | Yahoo Finanças (teste), 04h27 |
+| Ibovespa | 165.026 pontos | +0,87% | Yahoo Finanças (teste), 18h16 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Congresso derruba 18 vetos e restabelece reajustes de servidores
+Deram: Folha, InfoMoney, Agência Brasil, Valor, CNN Brasil, JOTA, Poder360, Agência Câmara (8 veículos)
+Resumo: A sessão do Congresso Nacional desta quinta-feira (17) manteve 23 e derrubou 18 vetos presidenciais, dos quais seis foram integrais. Os textos restabelecidos seguem para promulgação. Os parlamentares devem votar ainda hoje o Orçamento de 2027, aprovado mais cedo na Comissão Mista de Orçamento . Notícias relacionadas: CMO aprova Orçamento de 2027; texto será votado ainda hoje no plenário. O Congresso Nacional derrubou quatro vetos presidenciais a reajustes salariais e benefícios de servidores do Judiciário, do Ministério Público da União, do Senado e do Tribunal de Contas da União (TCU). Com a...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-derruba-18-vetos-e-restabelece-reajustes-de-servidores | Agência Câmara: https://www.camara.leg.br/noticias/1331009-congresso-rejeita-vetos-a-18-projetos-que-serao-convertidos-em-norma-legal | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/congresso-concede-reajustes-a-servidores-da-camara-tcu-e-defensoria-publica-da-uniao.shtml | InfoMoney: https://www.infomoney.com.br/politica/congresso-derruba-vetos-de-lula-a-reajustes-salariais-de-servidores/
+
+--- Texto da reportagem (Agência Brasil) ---
+A sessão do Congresso Nacional desta quinta-feira (17) manteve 23 e derrubou 18 vetos presidenciais, dos quais seis foram integrais. Os textos restabelecidos seguem para promulgação.
+
+Os parlamentares devem votar ainda hoje o Orçamento de 2027, aprovado mais cedo na Comissão Mista de Orçamento .
+
+O Congresso Nacional derrubou quatro vetos presidenciais a reajustes salariais e benefícios de servidores do Judiciário, do Ministério Público da União, do Senado e do Tribunal de Contas da União (TCU). Com a derrubada, foram restabelecidos os reajustes de 8% em julho de 2027 e de mais 8% em julho de 2028 para os servidores do Judiciário e do MPU.
+
+No caso dos servidores do Senado e do TCU, a derrubada foi parcial. Ficam valendo os reajustes escalonados de 2027 a 2029, mas foram mantidos os vetos aos efeitos financeiros retroativos a fevereiro de 2026, no Senado, e a janeiro de 2026, no TCU.
+
+Também foi derrubado o veto que impedia os municípios de até 65 mil habitantes de serem dispensados de comprovar algumas exigências previstas na Lei de Responsabilidade Fiscal para receber transferências voluntárias.
+
+O governo argumentou que a dispensa permitiria que municípios recebessem transferências voluntárias da União mesmo estando inadimplentes com tributos, contribuições da seguridade social, empréstimos ou financiamentos, ou ainda sem prestar contas de recursos já recebidos.
+
+O Congresso derrubou ainda o veto que impedia a padronização em todo o país de idade limite para concorrer em concursos da polícia militar e do corpo de bombeiros militar. Com a derrubada, foi restabelecia a idade máxima de 35 anos para concorrer aos cargos de oficiais e praças e de 40 anos para oficiais médicos ou de áreas especializadas. Atualmente, cada estado define suas regras.
+
+Os parlamentares derrubaram o veto que proibia a isenção de pedágio para os veículos usados no transporte público coletivo urbano nos contratos firmados a partir da entrada em vigor do marco legal, sancionado em junho de 2026.
+
+Também foi restabelecida a destinação de pelo menos 60% da arrecadação da Cide-Combustíveis, incidente sobre importação e comercialização de petróleo, gás natural e álcool etílico, para as áreas urbanas e derrubado o veto que proibia o uso do vale-cultura em eventos esportivos.
+
+Além disso, os congressistas restabeleceram a distribuição de cordões de girassol pelo Sistema Único de Saúde (SUS) para identificar pessoas com deficiências ocultas e a criação de um símbolo nacional de acessibilidade para pessoas com visão monocular.
+
+Os congressistas derrubaram o veto integral do governo ao projeto de lei que flexibiliza regras para a entrada no mercado de trabalho de jovens com idades entre 18 e 29 anos que nunca tiveram carteira assinada, o chamado Programa Contrato de Primeiro Emprego.
+
+A proposta, votada separadamente, estabelece redução da alíquota do Fundo de Garantia do Tempo de Serviço (FGTS) e da contribuição à Previdência como incentivos para as empresas contratarem pessoas sem experiência.
+
+--- Texto da reportagem (Agência Câmara) ---
+Você está usando um navegador defasado . Por favor, atualize seu navegador para melhorar sua experiência e sua segurança.
+
+O Congresso Nacional rejeitou vetos a 18 projetos de lei, alguns vetados integralmente e que agora serão convertidos em norma legal.
+
+Foi rejeitado o veto ao Projeto de Lei 5228/19, do Senado, que diminui o recolhimento do FGTS e da Previdência Social por parte do empregador na concessão de primeiro emprego a jovens de 18 a 29 anos. A proposta vai dar origem à chamada Lei do Primeiro Emprego.
+
+O texto a ser promulgado é a maior parte do substitutivo da deputada Adriana Ventura (Novo-SP) para o projeto, aprovado em 2023, e que retoma as regras gerais da Carteira Verde e Amarela, objeto da Medida Provisória 905/19, que perdeu a vigência sem ser votada na época.
+
+Nessas contratações, a alíquota do Fundo de Garantia do Tempo de Serviço (FGTS) devida pelo empregador passará de 8% para:
+
+A indenização na demissão sem justa causa segue a legislação. Já a contribuição à Seguridade Social passa de 20% para 10% do salário.
+
+Os contratos são considerados por prazo determinado mínimo de seis meses, permitidas até três prorrogações até o limite máximo de 24 meses de contratação.
+
+Para acessar o emprego com essas regras, o candidato deverá ter concluído curso de nível superior ou de educação profissional e tecnológica ou estar matriculado neles ou ainda na educação de jovens e adultos.
+
+Caso o candidato não tenha concluído esse nível de formação e esteja fora da sala de aula, terá o prazo de dois meses para apresentar a matrícula escolar ao empregador e retornar efetivamente à escola.
+
+Embora estabeleça jornada de 44 horas, essa modalidade terá de se adaptar à PEC da escala 5x2, que prevê 40 horas semanais ao fim de um período de transição de um ano.
+
+Adriana Ventura defendeu a derrubada do veto à Lei do Primeiro Emprego. "Sabemos que o Brasil tem milhares de pessoas abaixo da linha da pobreza, problemas estruturais. E a única coisa que devolve dignidade para as pessoas, faz com que elas saiam da pobreza, da dependência, é o emprego", disse.
+
+O autor da proposta que originou a lei, senador Irajá (PSD-TO), destacou que serão beneficiados cerca de 10 milhões de jovens. "Daremos um ambiente de negócio, um ambiente regulado às empresas para que possam contratar um jovem sem experiência profissional", afirmou.
+
+Porém, a deputada Erika Kokay (PT-DF) avaliou que a lei representa uma “profunda precarização”. "Estamos criando uma subcategoria que vai penalizar a própria juventude. Com essa jornada de trabalho [44 horas semanais] você está impedindo que o jovem trabalhador tenha desempenho na escola", disse.
+
+Outro veto rejeitado constava do Projeto de Lei 1825/22, convertido na Lei Geral do Esporte ( Lei 14.597/23 ). O dispositivo a ser incluído na legislação concede isenção do Imposto de Importação (II) e do Imposto sobre Produtos Industrializados ( IPI ) na importação de equipamentos ou de materiais esportivos destinados às competições, ao treinamento e à preparação de atletas e de equipes brasileiras.
+
+Essa isenção será exclusivamente para modalidades habilitadas em jogos olímpicos, paralímpicos, panamericanos, parapanamericanos, nacionais e mundiais.
+
+Outra condição é que o equipamento ou material esportivo não tenha similar nacional homologado pela organização esportiva internacional da respectiva modalidade esportiva para as competições citadas.
+
+Quanto às regras de transparência exigidas pela Lei Geral do Esporte, a derrubada de um veto permite a dispensa de publicação na internet de dados sobre organizações privadas sem fins lucrativos do setor se elas não tiverem condições para isso.
+
+Os dados de transparência envolvem, por exemplo, relação nominal atualizada dos dirigentes da organização e seus efetivos salários; documentos e informações relativos à prestação de contas; e cópia integral dos convênios com o Executivo federal.
+
+Ainda na Lei Geral do Esporte será incorporado trecho que condiciona o acesso de torcedores aos estádios à inscrição prévia no Cadastro Nacional de Torcedores, mantido pelo Poder Executivo federal. Sua implementação ocorrerá em parceria com os estados, o Distrito Federal e as organizações esportivas que atuam na modalidade.
+
+A intenção é controlar o acesso e monitorar torcedores em estádios de futebol. A utilização desse cadastro será obrigatória nos estádios de futebol com capacidade superior a 20 mil espectadores.
+
+Quanto ao Estatuto da Segurança Privada ( Lei 14.967/24 ), os parlamentares rejeitaram vetos a trechos do PL 4238/12 para permitir a bancos, sociedades de crédito, associações de poupança e cooperativas singulares de crédito participarem do controle societário de empresas especializadas em segurança privada.
+
+Poderão ainda constituir serviços próprios (orgânicos) de segurança privada relacionados ao transporte de numerário, bens ou valores. O prazo de adaptação à regra será de dois anos.
+
+No âmbito do Sistema Único de Saúde (SUS), foi rejeitado o veto total ao Projeto de Lei 2621/23 a fim de tornar obrigatória a distribuição do cordão de fita com desenhos de girassóis para a identificação de pessoas com deficiências ocultas.
+
+Outro veto total derrubado é ao Projeto de Lei 1469/20, que estabelece idades máximas como requisito para ingresso nas carreiras das polícias militares e dos corpos de bombeiros militares dos estados e do Distrito Federal.
+
+Assim, o candidato ou a candidata deverão ter, na data da publicação do edital do concurso público, no máximo 35 anos.
+
+A idade será de 40 anos no caso dos oficiais médicos, de saúde ou de outras especializações eventualmente existentes.
+
+Também será publicado como lei o PL 715/23, antes vetado totalmente, e que exclui os rendimentos obtidos por quem for contratado para a colheita de safras (safrista) da base cálculo da renda média familiar utilizada para saber se a pessoa tem direito a receber ou continuar recebendo o Bolsa Família.
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Comissão Mista de Orçamento aprova Lei Orçamentária de 2027; texto será votado agora pelo Plenário do Congresso Nacional
+Deram: G1, Valor, Agência Câmara, Folha, CNN Brasil, Agência Brasil, Poder360, Agência Senado (8 veículos)
+Resumo: Proposta prevê despesas de R$ 7,5 trilhões e salário-mínimo de R$ 1.741
+Links: Agência Câmara: https://www.camara.leg.br/noticias/1331116-comissao-mista-de-orcamento-aprova-lei-orcamentaria-de-2027-texto-sera-votado-agora-pelo-plenario-do-congresso-nacional | Agência Brasil: https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/congresso-aprova-orcamento-para-2027-com-despesas-de-r-75-trilhoes | Agência Senado: https://www12.senado.leg.br/noticias/materias/2026/12/17/congresso-nacional-aprova-orcamento-2027 | G1: https://g1.globo.com/politica/noticia/2026/12/17/relator-do-orcamento-propoe-recorde-de-r-687-bilhoes-emendas-parlamentares.ghtml
+
+--- Texto da reportagem (Agência Câmara) ---
+Você está usando um navegador defasado . Por favor, atualize seu navegador para melhorar sua experiência e sua segurança.
+
+A Comissão Mista de Orçamento aprovou o relatório final do Orçamento de 2027 ( PLN 24/26 ) que prevê despesas de R$ 7,5 trilhões. O salário-mínimo utilizado nas contas foi de R$ 1.741, mas os cálculos atuais indicam um valor de R$ 1.743. O valor definitivo será fixado por decreto presidencial.
+
+O texto prevê que as contas fechem com receitas maiores que despesas em R$ 108,5 bilhões, resultado das medidas de ajuste aprovadas recentemente e de revisão de parâmetros econômicos. A meta fiscal indicada na Lei de Diretrizes Orçamentárias ( PLN 2/26 ) é de R$ 73,2 bilhões.
+
+O objetivo dos superávits nas contas é buscar a estabilização da dívida pública, hoje em torno de 84% do Produto Interno Bruto ( PIB ).
+
+“Eu vejo um esforço fiscal grande, mas o Banco Central sinaliza para uma taxa de juros de 13% ao ano no final do ano que vem. E todo esse esforço cai por terra se a desaceleração econômica se intensificar”, ponderou o deputado [[Lindbergh Farias]].
+
+O relator do Orçamento, senador Eduardo Braga (MDB-AM), classificou o nível atual das taxas de juros de “engrenagem perversa” que escraviza o povo e as empresas. Para ele, existem investidores brasileiros que trabalham contra o país.
+
+Do total de R$ 7,5 trilhões, R$ 2,2 trilhões compõem as emissões de títulos públicos para refinanciamento da dívida. A diferença é o Orçamento composto por receitas de impostos e contribuições. Para 2027, o limite da despesa do governo foi fixado em R$ 2,56 trilhões.
+
+Se a inflação medida de janeiro a dezembro de 2026 se mostrar superior à acumulada entre julho de 2025 e junho de 2026, o limite de despesas do Poder Executivo poderá ser ampliado por meio de crédito adicional.
+
+O senador Eduardo Braga disse que foram incluídos no projeto despesas condicionadas a esse crédito no valor de R$ 14,6 bilhões, recursos alocados no programa Bolsa-Família.
+
+Ele explicou ainda que com a Emenda Constitucional 143, o limite de crescimento das despesas acima da inflação foi ajustado de 2,5% para 1,8% em 2027. Portanto, todos os órgãos terão que se adaptar a esse limite durante o ano.
+
+No relatório, também foram atendidos ofícios do Ministério do Planejamento e Orçamento que pediram aumento de R$ 16,7 bilhões nas dotações do Bolsa-Família para pagar o reajuste feito neste ano; corte de R$ 16 bilhões nos benefícios previdenciários e assistenciais por causa de programas de combate a fraudes; e corte de R$ 15,5 bilhões nas despesas de execução não obrigatória.
+
+Foram apresentadas 7.976 emendas individuais e coletivas à despesa do Orçamento: 6.297 de deputados, 1.387 de senadores, 247 de bancadas estaduais e 45 de comissões permanentes. O relatório destinou R$ 57,4 bilhões a essas emendas.
+
+O relator considerou toda a correção possível pela legislação em relação a 2026. Mas lembrou que a Emenda Constitucional 143 prevê um corte de 10% caso isso seja necessário para atingir o limite real de crescimento das despesas de 1,8%.
+
+Outros R$ 11,3 bilhões em emendas estão no Orçamento em ações controladas pelo Executivo.
+
+As 14 emendas apresentadas pelo senador Flávio Bolsonaro (PL-RJ) foram consideradas inadmitidas porque decisão do Supremo Tribunal Federal suspendeu a sua tramitação até que sejam esclarecidas as circunstâncias da viagem do senador para o exterior.
+
+Segundo o relatório, o piso constitucional das despesas com educação em 2027 foi calculado em R$ 138,4 bilhões. Mas o projeto destina R$ 213,6 bilhões para essas despesas.
+
+Já o piso da saúde tinha um cálculo de R$ 275,8 bilhões, mas o relatório prevê a aplicação de R$ 282,7 bilhões.
+
+No caso das despesas com pessoal, elas estão previstas em R$ 508 bilhões, um total um pouco menor que o indicado no projeto original. De qualquer forma, estão contados R$ 12,8 bilhões para ajustes remuneratórios e R$ 3,8 bilhões para o provimento de 50.912 cargos, funções e gratificações.
+
+A lei do arcabouço fiscal (LC 200/23) estabelece que os investimentos não podem ser inferiores a 0,6% do PIB estimado para o ano. Para 2027, o PIB esperado é de R$ 14,8 trilhões, fazendo com que o piso de investimentos seja de R$ 88,7 bilhões. O relatório aprovado destina R$ 84,8 bilhões para investimentos diversos e R$ 51,2 bilhões para o financiamento de programas habitacionais.
+
+As empresas estatais programaram investimentos de R$ 209,6 bilhões para 2027.
+
+Use esse formulário para comunicar erros ou fazer sugestões sobre o novo portal da Câmara dos Deputados. Para qualquer outro assunto, utilize o Fale Conosco .
+
+--- Texto da reportagem (Agência Brasil) ---
+O Congresso Nacional aprovou na noite desta quinta-feira (17), em sessão conjunta, o Projeto de Lei Orçamentária Anual (PLOA) de 2027 (PLN 24/26). A proposta será encaminhada à sanção presidencial.
+
+O texto prevê despesas de R$ 7,5 trilhões e fixa o salário mínimo no valor atualizado de R$ 1.743.
+
+O orçamento do próximo ano destina R$ 57,4 bilhões para emendas parlamentares. A proposta já leva em conta as medidas de ajuste fiscal, aprovadas recentemente pelo parlamento.
+
+"Sao recursos que chegarão a estados e municipios para obras, serviços e políticas públicas indicados pelos representantes da população. Este orçamento alia resposabildade fiscal com o cumprimento integral dos mínimos constitucionais e atenção às prioridades do país", disse o relator do Orçamento, senador Eduardo Braga (MDB-AM).
+
+Outros R$ 11,3 bilhões em emendas estão no Orçamento em ações controladas pelo Executivo.
+
+O Orçamento prevê ainda que as contas fechem com receitas maiores que as despesas em R$ 108,5 bilhões. Já a meta fiscal será de R$ 73,2 bilhões, o equivalente a 0,5% do Produto Interno Bruto (PIB), com margem de tolerância de R$ 36,61 bilhões para mais ou para menos.
+
+As despesas com Educação foram fixadas em R$ 214 bilhões e em R$ 283 bilhões para as despesas com Saúde.
+
+O relator incluiu ainda no projeto despesas de R$ 14,6 bilhões, que devem ser alocadas no programa Bolsa Família.
+
+O relator também incluiu R$ 5 bilhões para os desembolsos do programa Desenrola 3.0, R$ 1,75 bilhão para o programa Pé-de-Meia Universitário e R$ 1,25 bilhão para o PixMEI . Estes dois últimos programas ainda dependem da aprovação de leis específicas.
+
+No caso das despesas com pessoal, elas estão previstas em R$ 508 bilhões, um total um pouco menor que o indicado no projeto original. De qualquer forma, estão contados R$ 12,8 bilhões para ajustes remuneratórios e R$ 3,8 bilhões para o provimento de 50.912 cargos, funções e gratificações.
+
+O relator da proposta disse que trabalhou para que o orçamento fosse realista e contemplasse os compromissos assumidos pelo governo reeleito em outubro.
+
+“Esses compromissos não estavam na peça do PLOA, que foi elaborado em junho. Há anos não se construía um orçamento com um entendimento tão aprofundado com o Ministério do Planejamento do governo federal”, disse Eduardo Braga.
+
+Do montante total de despesas do Orçamento, R$ 2,2 trilhões compõem as emissões de títulos públicos para refinanciamento da dívida. Já o pagamento dos juros e amortizações da Dívida Interna abocanhou o montante de R$ 1.262 trilhão.
+
+O pagamento com os serviços da dívida pública foi criticado por parlamentares. A deputada Jandira Feghali (PCdoB-RJ) defendeu a discussão sobre a política monetária adotada pelo Banco Central (BC).
+
+“Parece que tem algo muito intocável na LDO [Lei de Diretrizes Orçamentárias], no orçamento do Brasil, que é exatamente a taxa de juros. O quanto a gente sequestra do orçamento público para sustentar a financeirização e o lucro dos bancos. Nós estamos vendo hoje que um trilhão e quase 300 bilhões são sequestrados do orçamento para a rolagem da dívida. O Banco Central tem muita responsabilidade precisa ser enfrentada. O Conselho Monetário Nacional precisa debater nas suas competências essa taxa”, criticou.
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Erika Hilton confirma filiação ao PT após encontro com Lula: 'O futuro é nosso'
+Deram: G1, Valor, CNN Brasil, Estadão (4 veículos)
+Resumo: Lula e Erika Hilton Divulgação A deputada federal Erika Hilton (PSOL-SP) confirmou nesta quinta-feira (17) que vai deixar o PSOL e se filiar ao Partido dos Trabalhadores (PT), após uma reunião com o presidente Luiz Inácio Lula da Silva (PT), no Palácio do Planalto, em Brasília. O anúncio foi feito pela parlamentar nas redes sociais, em uma carta na qual confirmou a mudança de partido e agradeceu à antiga legenda pela trajetória de mais de dez anos. Erika foi a deputada federal mais votada da história, com 1.596.472 votos, a segunda maior votação do estado de São Paulo. "Entro no PT muito bem...
+Links: G1: https://g1.globo.com/sp/sao-paulo/noticia/2026/12/17/erika-hilton-confirma-filiacao-ao-pt-apos-encontro-com-lula-o-futuro-e-nosso.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/17/de-olho-em-2028-erika-hilton-acerta-filiao-com-lula-no-pt.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/erika-hilton-deixa-psol-e-anuncia-filiacao-ao-pt-apos-reuniao-com-lula/ | Estadão: https://www.estadao.com.br/politica/erika-hilton-confirma-filiacao-pt-apos-reuniao-lula-nprp/
+
+--- Texto da reportagem (G1) ---
+A deputada federal Erika Hilton ( PSOL -SP) confirmou nesta quinta-feira (17) que vai deixar o PSOL e se filiar ao Partido dos Trabalhadores ( PT ), após uma reunião com o presidente Luiz Inácio Lula da Silva (PT), no Palácio do Planalto, em Brasília.
+
+O anúncio foi feito pela parlamentar nas redes sociais, em uma carta na qual confirmou a mudança de partido e agradeceu à antiga legenda pela trajetória de mais de dez anos. Erika foi a deputada federal mais votada da história, com 1.596.472 votos, a segunda maior votação do estado de São Paulo .
+
+"Entro no PT muito bem recebida e com a liberdade, garantida pelo próprio Presidente Lula, para seguir levando adiante o meu trabalho pela igualdade, prosperidade e garantia dos direitos de todas as pessoas", escreveu.
+
+Na publicação, Erika afirmou que decidiu ingressar no PT por entender que o partido oferece a base de sustentação necessária para a construção de um país mais digno. Ela também citou como prioridades a defesa da classe trabalhadora, das mulheres, da população negra, da comunidade LGBTQIA+ e de grupos marginalizados.
+
+A deputada também fez um balanço de sua passagem pelo PSOL, partido pelo qual foi vereadora em São Paulo antes de chegar à Câmara dos Deputados. Ela afirmou que deixa a legenda com orgulho pelo trabalho construído ao lado da militância e da bancada.
+
+"O que vem agora é o amanhã, sempre ao lado de vocês, meus eleitores, apoiadores e pessoas pelas quais eu seguirei trabalhando todos os dias. Já tiraram muito de pessoas como eu, de pessoas como nós, mas, no que depender de mim, o futuro é nosso. Esse compromisso nunca vai mudar", afirmou.
+
+A filiação será oficializada em um ato nesta sexta-feira (18), ao lado de Lula, no Sindicato dos Metalúrgicos do ABC, em São Bernardo do Campo, na Grande São Paulo. O evento também marcará a entrada do ministro da Secretaria-Geral da Presidência, Guilherme Boulos , e de outros integrantes do grupo político ligado a ele no PT.
+
+Lula e Dilma participarão da filiação de Boulos e Érika. A presença dos dois foi anunciada pelo ministro nesta quarta-feira (16), em uma publicação nas redes sociais feita em conjunto com o perfil oficial do PT.
+
+O evento está marcado para as 17h30, na sede do Sindicato dos Metalúrgicos do ABC, em São Bernardo do Campo, na Grande São Paulo, onde Lula se projetou nacionalmente como liderança sindical. A cerimônia será aberta ao público.
+
+Além de Boulos e Erika, o ato marcará a filiação de deputados federais, deputados estaduais, vereadores e militantes da Revolução Solidária, corrente interna do PSOL que decidiu na semana passada deixar o partido e migrar para o PT .
+
+Em entrevista ao g1 no último dia 1º, a presidente nacional do PSOL, Paula Coradi, afirmou que o partido não pretende recorrer à Justiça para reivindicar os mandatos dos parlamentares que migrarem para o PT. Ela ponderou, contudo, que suplentes podem tomar essa iniciativa individualmente.
+
+Na ocasião, a dirigente disse que o partido ainda tentava convencer os parlamentares a permanecer na legenda e atribuiu a possível saída do grupo a diferenças em relação ao projeto partidário para os próximos quatro anos.
+
+Coradi afirmou que o PSOL continuará na base de apoio ao governo Lula, mas manterá uma postura de independência crítica em relação à gestão petista.
+
+"Independentemente disso, somos e continuaremos sendo do campo mesmo democrático, progressista e popular", afirmou.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+TSE suspende diplomação de Deltan Dallagnol após ministros formarem maioria para rejeitar candidatura
+
+LDO de 2027 prevê proteção a agências reguladoras e sistema para acompanhar emendas
+
+Universidades e institutos federais ficaram sem proteção contra bloqueios orçamentários.
+
+Congresso derruba vetos de Lula e autoriza aumentos salariais para servidores públicos
+
+Presidente da Casa quer manter mandato de 8 anos para senadores em reforma eleitoral.
+
+Paraná pode ter nova eleição para o Senado se Dallagnol for barrado; entenda
+
+PF prende Leonardo Valverde, suspeito de repassar dinheiro de Vorcaro a Ibaneis
+
+Ibaneis Rocha, ex-governador do DF, foi alvo de buscas da PF na terça (15).
+
+Com pneumonia e insuficiência cardíaca, Sarney viaja para SP em UTI aérea
+
+--- Texto da reportagem (Valor) ---
+Deputada federal mais bem votada da história, com 1,59 milhão de votos, Erika Hilton acertou nesta quinta-feira (17) sua saída do Psol e filiação ao PT, em reunião com o presidente Luiz Inácio Lula da Silva. A parlamentar é cotada para concorrer à Prefeitura de São Paulo em 2028 .
+
+Erika reuniu-se com Lula em Brasília. Amanhã, o presidente e a ex-presidente Dilma Rousseff participarão da filiação no PT de Erika, do ministro Guilherme Boulos (Secretaria-Geral da Presidência) e de outros deputados federais, estaduais e vereadores que foram eleitos pelo Psol, em evento no Sindicato dos Metalúrgicos do ABC, em São Bernardo do Campo (SP).
+
+A deputada disse que a conversa com Lula foi “muito produtiva” e que sua eventual candidatura à Prefeitura de São Paulo não foi o tema do encontro. “A chegada ao partido é para fortalecer as bases, para fazer a disputa da sociedade e fortalecer o governo Lula 4”, afirmou ao Valor . “Não abordei a questão da candidatura em 2028 porque achei que poderia ser um pouco precoce, meio prematuro levar esse tema para aquele momento. Mas claro que nós temos os nossos próprios interesses pessoais, particulares, mas eu não queria que parecesse que isso estava condicionado [à filiação ao PT], disse a parlamentar. “É um processo que vai sendo construído ao longo do tempo.”
+
+Além de Erika e Boulos, mais 13 parlamentares eleitos pelo Psol migrarão para o PT nesta quinta-feira. São os deputados federais Luciene Cavalcante (SP), Natália Boulos (SP) e Rick Azevedo (RJ); os estaduais Leo Suricate (CE), Sofia Favero (SP), Ediane Maria (SP), Renata Souza (RJ), Dani Monteiro (RJ); os vereadores da capital paulista Amanda Pascoal e Celso Giannazi ; a vereadora do Rio Thais Ferreira ; a vereadora de Recife Jô Cavalcanti , e o vereador de Guarulhos Edmilson Souza .
+
+Com a filiação, o PT ampliará sua bancada federal de 70 para 74 deputados na próxima legislatura e o Psol passará de 14 para 10 e será uma das menores da Câmara.
+
+Nos casos em que trabalhador recebeu o valor parcelado, descontos só recaem no último pagamento
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Michelle Bolsonaro declara apoio a Marinho para a presidência do Senado
+Deram: Folha, Valor, Poder360, Metrópoles (4 veículos)
+Resumo: A ex-primeira-dama e senadora eleita Michelle Bolsonaro ( PL -DF) declarou apoio nesta quinta-feira (17) ao colega Rogério Marinho (PL-RN) para a presidência do Senado , pondo fim às especulações sobre o voto dela na senadora Tereza Cristina (PP-MS). Sem citar o nome de Tereza, Michelle disse que a "candidatura do coração era uma", mas que o veto do Supremo à conversa de Jair Bolsonaro (PL) com os dois candidatos "demandou mudanças" e fez com que o "desejo do coração" desse lugar a uma nova estratégia.
+Links: Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/michelle-bolsonaro-declara-apoio-a-marinho-para-a-presidencia-do-senado.shtml | Valor: https://valor.globo.com/politica/noticia/2026/12/17/michelle-bolsonaro-declara-apoio-a-candidatura-de-rogerio-marinho-para-presidencia-do-senado.ghtml | Poder360: https://www.poder360.com.br/poder-congresso/michelle-declara-apoio-a-marinho-na-disputa-pela-presidencia-do-senado/ | Metrópoles: https://www.metropoles.com/colunas/gustavo-zucchi/aliados-de-marinho-esperam-que-michelle-traga-apoio-de-damares-ao-senador
+
+--- Texto da reportagem (Folha) ---
+Repórter em Brasília. Antes, na Rádio CBN. é formada em jornalismo pela Universidade de Brasília \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/08/21/17873429716a88b07bf3697_1787342971_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/thaisa-oliveira.shtml","https://twitter.com/olv_thaisa"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884859209360836", "articlePublishTime": "2026-12-17T18:16:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-17T20:01:00Z", "author": "Thaísa Oliveira", "categories": "Poder", "hierarchy": "/poder/", "section": "Poder", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A ex-primeira-dama e senadora eleita Michelle Bolsonaro ( PL -DF) declarou apoio nesta quinta-feira (17) ao colega Rogério Marinho (PL-RN) para a presidência do Senado , pondo fim às especulações sobre o voto dela na senadora Tereza Cristina (PP-MS). Sem citar o nome de Tereza, Michelle disse que a "candidatura do coração era uma", mas que o veto do Supremo à conversa de Jair Bolsonaro (PL) com os dois candidatos "demandou mudanças" e fez com que o "desejo do coração" desse lugar a uma nova estratégia.
+
+"Para presidência do Senado, a minha candidatura do coração era uma, mas a alteração de cenário (proibição da conversa do meu marido com os candidatos) demandou mudanças e, novamente, o desejo do coração precisará dar lugar a uma nova estratégia", disse.
+
+Tanto Marinho como Tereza pediram ao ministro do STF (Supremo Tribunal Federal) Alexandre de Moraes para conversar com Bolsonaro, que está preso em regime domiciliar por tentativa de golpe de Estado. Moraes não autorizou as visitas. Junto ao texto desta quinta, Michelle divulgou uma foto ao lado de Marinho e do presidente do PL, Valdemar Costa Neto. Na publicação, a ex-primeira-dama afirmou que a estratégia envolvendo os dois candidatos foi redefinida por ela e pelo marido durante a semana.
+
+Michelle faltou ao lançamento da candidatura de Marinho , no começo de novembro, e disse que preparava o almoço de Bolsonaro na hora.
+
+As especulações sobre o apoio dela a Tereza aumentaram, porém, por causa da posição da senadora Damares Alves (Republicanos-DF), de quem é muito amiga. Damares afirmou publicamente que pretende votar em Tereza e fazer campanha para ela.
+
+Em entrevista à Folha no mês passado , Tereza contou que a ex-primeira-dama disse para ela que estava feliz por ter uma mulher no páreo. As duas conversaram rapidamente, segundo Tereza, e Michelle não disse em quem votaria.
+
+"Ela me disse que ficava muito feliz de ter uma mulher candidata. Vocês sabem a trajetória da Michelle, eu acompanhei desde que ela era primeira-dama, eu vi o crescimento político dela. Ela transformou o PL Mulher , ela andou esse país todo trazendo mulheres para se filiar, se candidatar", disse Tereza.
+
+--- Texto da reportagem (Valor) ---
+A senadora eleita Michelle Bolsonaro (PL-DF) declarou apoio nesta quinta-feira (17) à candidatura do senador Rogério Marinho (PL-RN) para disputar a presidência do Senado. O pleito será realizado no início de fevereiro de 2027.
+
+"Nessa semana, meu marido [Jair Bolsonaro] e eu conversamos e redefinimos a nossa estratégia que envolve o Rogério e a Tereza. Hoje, manifesto, oficialmente, o meu apoio à candidatura do Senador Rogério Marinho", publicou a ex-primeira-dama nas redes sociais.
+
+A manifestação foi feita após uma reunião de Michelle com o líder da oposição no Senado e o presidente nacional do PL, Valdemar Costa Neto . Integrantes da oposição na Casa acreditavam que a esposa do ex-presidente Jair Bolsonaro pudesse apoiar a candidatura de Tereza Cristina (PP-MS) à chefia do Congresso. Também disputará o cargo o atual presidente do Senado, Davi Alcolumbre (União-AP) .
+
+Na publicação, a senadora eleita chega a dizer que Marinho não era a sua "candidatura do coração", mas que a decisão do ministro Alexandre de Moraes , do Supremo Tribunal Federal (STF), de proibir que o senador e Tereza se encontrem com Bolsonaro para discutir a disputa levou a uma mudança de estratégia.
+
+"Para presidência do Senado, a minha candidatura do coração era uma, mas a alteração de cenário (proibição da conversa do meu marido com os candidatos) demandou mudanças e, novamente, o desejo do coração precisará dar lugar à uma nova estratégia", disse Michelle.
+
+Tereza tem admitido a aliados que Michelle nunca declarou apoio à candidatura dela para a presidência do Senado, mas que ouviu de pessoas próximas dela que a ex-primeira-dama tem "simpatia" pela senadora estar na disputa. Aliadas da esposa de Bolsonaro, como a senadora Damares Alves (Republicanos-DF) , apoiam a candidatura da líder do PP.
+
+Marinho e Tereza têm dito publicamente que devem conversar em janeiro para discutir qual candidatura da oposição à presidência do Senado deve prevalecer. Nos bastidores, contudo, senadores veem chance de o líder da oposição não desistir da candidatura mesmo que a da colega se mostre mais competitiva, enquanto ela já afirmou a interlocutores que os dois podem acabar disputando o pleito um contra o outro.
+
+Nos casos em que trabalhador recebeu o valor parcelado, descontos só recaem no último pagamento
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: Conselho do FGTS aprova redução de juros e aumento dos limites em faixas do Minha Casa, Minha Vida
+Deram: Valor, Folha, G1 (3 veículos)
+Resumo: O Conselho Curador do Fundo de Garantia do Tempo de Serviço (FGTS) aprovou mudanças nas condições de financiamento do programa Minha Casa, Minha Vida (MCMV), com redução dos juros para parte das famílias da faixa 3 e da classe média, como é chamada a faixa 4, e aumento dos limites de valor dos imóveis nas faixas 1 e 2. As mudanças foram apresentadas pelo Ministério das Cidades em reunião extraordinária do colegiado, nesta quinta-feira (17). Na modalidade para a classe média, destinada a famílias com renda mais elevada, a taxa cai para 9% ao ano na subfaixa de renda de R$ 9,6 mil até R$ 11,6...
+Links: Valor: https://valor.globo.com/brasil/noticia/2026/12/17/conselho-do-fgts-aprova-reducao-de-juros-e-aumento-dos-limites-em-faixas-do-minha-casa-minha-vida.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/fgts-reduz-juros-do-minha-casa-minha-vida-para-parte-da-classe-media.shtml | G1: https://g1.globo.com/economia/noticia/2026/12/17/conselho-do-fgts-reduz-juros-do-minha-casa-minha-vida-e-aumenta-teto-de-valor-para-imoveis.ghtml
+
+--- Texto da reportagem (Valor) ---
+O Conselho Curador do Fundo de Garantia do Tempo de Serviço (FGTS) aprovou mudanças nas condições de financiamento do programa Minha Casa, Minha Vida (MCMV), com redução dos juros para parte das famílias da faixa 3 e da classe média, como é chamada a faixa 4, e aumento dos limites de valor dos imóveis nas faixas 1 e 2.
+
+As mudanças foram apresentadas pelo Ministério das Cidades em reunião extraordinária do colegiado, nesta quinta-feira (17). Na modalidade para a classe média, destinada a famílias com renda mais elevada, a taxa cai para 9% ao ano na subfaixa de renda de R$ 9,6 mil até R$ 11,6 mil. Para famílias com renda entre R$ 11,6 mil e R$ 13 mil, os juros permanecem em 10% ao ano.
+
+Criada em abril de 2025 por determinação do presidente Luiz Inácio Lula da Silva (PT), a faixa 4 ampliou o Minha Casa, Minha Vida para atender a famílias de classe média, com renda acima dos limites das faixas tradicionais do programa. A modalidade para classe média permite o financiamento de imóveis de até R$ 600 mil.
+
+Na faixa 3, que atende a famílias com renda de R$ 5 mil a R$ 9,6 mil, foi criada uma subfaixa de R$ 5 mil a R$ 7,6 mil, com juros de 7% ao ano. Para rendas entre R$ 7,6 mil e R$ 9,6 mil, a taxa aplicada segue em 7,66%.
+
+Segundo o Ministério das Cidades, a divisão das faixas em novas subcategorias permite oferecer condições mais adequadas aos diferentes níveis de renda, ampliar o acesso ao crédito habitacional e tornar mais gradual a transição entre as faixas de renda do programa.
+
+Na faixa 3, a redução dos juros deve elevar em R$ 15 mil a capacidade de financiamento de uma família com renda de R$ 5,5 mil, de R$ 217 mil para R$ 232 mil, segundo simulação apresentada pelo ministério. Na classe média, o aumento estimado é de R$ 28 mil para uma família com renda de R$ 10 mil, de R$ 291 mil para R$ 319 mil.
+
+O colegiado também aprovou a revisão dos limites de valor dos imóveis financiados nas faixas 1 e 2, para famílias com rendas até R$ 5 mil. As mudanças ocorrem após revisões dos tetos realizadas em 2025 e 2026.
+
+No geral, os valores passam de R$ 210 mil e R$ 225 mil para R$ 275 mil e R$ 290 mil, conforme os diferentes recortes de localidade.
+
+Nos casos em que trabalhador recebeu o valor parcelado, descontos só recaem no último pagamento
+
+--- Texto da reportagem (Folha) ---
+Jornalista formada pelo Mackenzie. Repórter da Folha desde 2010. Especializada em economia popular, direitos do consumidor e previdência, atualmente cobre economia, negócios e mercado imobiliário. Acompanha como juros, crédito, políticas públicas e estratégias empresariais afetam o setor imobiliário e o bolso do consumidor. \r\n", "image": "https://f.i.uol.com.br/fotografia/2022/04/19/1650388591625eee6fa895b_1650388591_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/ana-paula-branco.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/17/17975359866b2438f24d547_1797535986_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Danilo Verpa" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884853683743016", "articlePublishTime": "2026-12-17T17:12:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-17T21:04:00Z", "author": "Ana Paula Branco", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Famílias com renda mensal de até R$ 11,6 mil terão acesso a juros menores no financiamento pelo Minha Casa Minha Vida . O conselho curador do FGTS aprovou nesta quinta-feira (17), em reunião extraordinária, a redução da taxa de 10% para 9% ao ano para quem ganha entre R$ 9.600 e R$ 11.600, grupo que passa a contar com uma nova condição dentro da faixa destinada à classe média. Para a renda de R$ 11.800 até R$ 13 mil foi mantida a taxa de 10%.
+
+A decisão também reduz os juros para parte dos beneficiários da Faixa 3, que contempla famílias com renda mensal entre R$ 5.000 e R$ 7.600, a taxa de juros foi reduzida de 8,16% para 7,5% ao ano.
+
+As novas condições ainda serão regulamentadas pelo Ministério das Cidades antes de começarem a ser oferecidas à população.
+
+As mudanças alteram as condições de financiamento em duas faixas do programa, mas não modificam os limites de renda já estabelecidos. Na Faixa 4, voltada a famílias com ganhos de até R$ 13 mil, os juros continuam em 10% ao ano.
+
+Nessa modalidade, podem ser financiados imóveis de até R$ 600 mil. O Ministério das Cidades informa que há R$ 7 bilhões disponíveis para atender à demanda da linha.
+
+Fora do Minha Casa, Minha Vida, o crédito imobiliário tem custo mais elevado, sobretudo nas linhas de financiamento que utilizam recursos da poupança. Nessas operações, as taxas de juros cobradas pelos bancos estão em torno de 13% ao ano , além da Taxa Referencial (TR), o que amplia a diferença em relação às condições oferecidas pelo programa habitacional.
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: Inframerica arremata bloco com aeroporto de Brasília em leilão sem concorrentes
+Deram: Folha, Valor, G1 (3 veículos)
+Resumo: A Inframerica, atual concessionária do aeroporto de Brasília , arrematou o leilão de repactuação do terminal. A empresa passará a operar também outros dez aeroportos regionais que foram incluídos pelo governo federal na concessão.
+Links: Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/infraestrutura/2026/12/inframerica-arremata-bloco-com-aeroporto-de-brasilia-em-leilao-sem-concorrentes.shtml | Valor: https://valor.globo.com/empresas/noticia/2026/12/17/leilao-aeroporto-sem-competicao-inframerica-conclui-renegociacao-e-mantem-concessao-do-terminal-de-brasilia.ghtml | G1: https://g1.globo.com/df/distrito-federal/noticia/2026/12/17/inframerica-da-unico-lance-vence-leilao-e-mantem-administracao-do-aeroporto-de-brasilia.ghtml
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+São Paulo A Inframerica, atual concessionária do aeroporto de Brasília , arrematou o leilão de repactuação do terminal. A empresa passará a operar também outros dez aeroportos regionais que foram incluídos pelo governo federal na concessão.
+
+A Inframerica ofereceu alíquota de 30,07% de contribuição variável sobre a receita bruta que deve ser paga pela concessionária à União. A alíquota mínima era de 5,13% —anteriormente, o percentual mínimo previsto era de 5,9%, mas foi reduzido em razão da inclusão de novos investimentos obrigatórios no contrato.
+
+A participação da Inframerica já estava prevista no edital do leilão , que ocorreu em processo competitivo simplificado. No entanto, se outra empresa participasse e oferecesse uma proposta melhor, esse contrato pode trocar de dono —não foi o caso.
+
+O percentual proposto pela concessionária ficou bem acima do piso mínimo fixado pelo governo. Em entrevista a jornalistas após o certame, o diretor-presidente da Inframerica, Jorge Arruda, disse que a companhia esperava concorrência na repactuação do aeroporto.
+
+"Existia a expectativa de ter concorrência, e a gente veio preparado com a intuição de ganhar, mas com muita responsabilidade e muita serenidade para assegurar que o aeroporto e que a concessão sejam totalmente sustentáveis e geradores de dividendos públicos", afirma.
+
+O ministro de Portos e Aeroportos, Tomé Franca, disse que o dinheiro que ficará com a União, relacionado ao pagamento da alíquota pela concessionária, irá para o Fnac (Fundo Nacional de Aviação Civil).
+
+"A gente tem esse ágio aí de 5% para mais de 30%. Isso significa que o poder público vai capturar uma maior parcela das receitas do aeroporto. Isso é importante, porque são recursos que vão para o Fundo Nacional de Aviação Civil e, consequentemente, dá maior fôlego para que o poderpúblico possa fazer investimentos em aeroportos regionais através de termos de compromisso com os entes subnacionais, estados e municípios", afirmou.
+
+A Anac (Agência Nacional de Aviação Civil) prevê aportes de R$ 2,1 bilhões nos 11 aeroportos até o fim da vigência do contrato, que vale até julho de 2037.
+
+Desse montante, R$ 1,2 bilhão será destinado somente ao aeroporto de Brasília. O aporte será utilizado para construção de um novo terminal internacional, implantação de um edifício-garagem e de uma nova via de acesso ao aeroporto e aquisição de equipamentos de segurança e inspeção de passageiros e bagagens.
+
+A proponente ganhadora ficará responsável por investir quase R$ 864 milhões para ampliar, manter e operar os dez aeroportos regionais. São eles os terminais de Juína (MT), Cáceres (MT), Tangará da Serra (MT), Alto Paraíso (GO), São Miguel do Araguaia (GO), Bonito (MS), Dourados (MS), Três Lagoas (MS), Ponta Grossa (PR) e Barreiras (BA).
+
+A incorporação dos terminais regionais faz parte da segunda rodada do AmpliAR (Programa de Investimentos Privados em Aeroportos Regionais, do Ministério de Portos e Aeroportos.
+
+No aeroporto de Brasília, a Infraero não fará mais parte da concessão. A empresa possuía 49% de participação na administração do terminal. Agora, a Inframerica terá de assumir a totalidade do empreendimento e adquirir a participação da companhia estatal, fixada no valor de R$ 628,76 milhões, atualizado pelo CDI (Certificado de Depósito Interbancário).
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+OUTRO LADO: Representantes da empresa afirmaram à autarquia que companhia não foi comunicada com antecedência e que não havia funcionários aptos a atender fiscalização
+
+Técnica explorada na Universidade da Califórnia contrapõe investimento pesado em cenas reais para treinar robôs
+
+OUTRO LADO: Casa Branca e JBS USA não responderam a perguntas feitas pela reportagem
+
+Cadastro será exigido a partir de janeiro para determinados profissionais liberais e autônomos, locadores de imóveis e outros
+
+Com autorização, assistente lê emails e acompanha mudanças na agenda mesmo com o aplicativo fechado; saiba como limitar acesso e apagar dados
+
+O C-Level é o canal de notícias de negócios, finanças, infraestrutura, agronegócios, inteligência artificial e economia sustentável da Folha de S.Paulo .
+
+--- Texto da reportagem (Valor) ---
+A Inframérica concluiu a renegociação de sua concessão do aeroporto de Brasília e garantiu que se manterá à frente do terminal. O processo competitivo do contrato, última etapa da repactuação, foi realizado nesta quinta-feira (17), na sede da B3 , em São Paulo.
+
+Nos casos em que trabalhador recebeu o valor parcelado, descontos só recaem no último pagamento
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: 13º salário: prazo para pagamento da 2ª parcela termina hoje; calculadora mostra o valor a receber
+Deram: G1, Folha (2 veículos)
+Resumo: Décimo terceiro: gastar, pagar dívidas ou guardar dinheiro? Termina nesta sexta-feira (18) o prazo para as empresas pagarem a segunda parcela do 13º salário aos trabalhadores com carteira assinada. Quem ainda não recebeu o dinheiro deve conferir se a empresa fará o depósito até o fim do dia. ➡️ O 13º salário é um direito dos trabalhadores contratados pela Consolidação das Leis do Trabalho (CLT). A primeira parcela, ou o valor integral para quem recebeu o benefício de uma só vez, deveria ter sido paga até 30 de novembro. A segunda parcela é o pagamento final do benefício e concentra os...
+Links: G1: https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/18/13o-salario-pagamento-2a-parcela-calculadora.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/empresas-pagam-2a-parcela-do-13o-nesta-sexta-veja-regras.shtml
+
+--- Texto da reportagem (G1) ---
+Termina nesta sexta-feira (18) o prazo para as empresas pagarem a segunda parcela do 13º salário aos trabalhadores com carteira assinada. Quem ainda não recebeu o dinheiro deve conferir se a empresa fará o depósito até o fim do dia.
+
+➡️ O 13º salário é um direito dos trabalhadores contratados pela Consolidação das Leis do Trabalho (CLT). A primeira parcela, ou o valor integral para quem recebeu o benefício de uma só vez, deveria ter sido paga até 30 de novembro.
+
+A segunda parcela é o pagamento final do benefício e concentra os descontos obrigatórios, como a contribuição ao INSS e o Imposto de Renda.
+
+Neste ano, porém, milhões de trabalhadores podem receber um valor maior do que em anos anteriores, já descontados os impostos. Isso porque as novas regras do Imposto de Renda passaram a isentar quem ganha até R$ 5 mil por mês e reduziram o imposto para parte dos contribuintes que recebem acima desse valor.
+
+Essa mudança pode aumentar o valor da segunda parcela do 13º salário, quando são aplicados os descontos obrigatórios.
+
+🧮 Para ajudar os trabalhadores a conferir quanto devem receber, o g1 criou uma calculadora que estima o valor do 13º salário após os descontos. A ferramenta considera o tempo trabalhado durante o ano, a contribuição ao INSS e as novas regras do Imposto de Renda.
+
+A ferramenta calcula o 13º salário proporcional ao tempo trabalhado, estima os descontos obrigatórios e mostra o valor de cada parcela. O prazo para o pagamento da segunda parcela termina nesta sexta-feira (18), e as novas regras do Imposto de Renda podem aumentar o valor recebido por parte dos trabalhadores.
+
+📌 Importante: a calculadora do g1 foi elaborada com base na legislação vigente e validada pelo Sindicato das Empresas de Serviços Contábeis e das Empresas de Assessoramento, Perícias, Informações e Pesquisas (Sescon) e por Vanderlei Goulart, fundador, CEO e diretor-presidente da Meta Assessoria Empresarial.
+
+Como o 13º salário é calculado? Qual é o tempo mínimo de registro para ter direito? Como funcionam os descontos? O que muda com a nova regra do Imposto de Renda? Quem tem direito ao 13º salário? Quando o dinheiro deve cair na conta? A empresa pode dividir o benefício em mais de duas parcelas? O que fazer se o valor estiver errado ou não for pago? Quais são as punições para empresas que não pagam o benefício? O atraso gera indenização?
+
+Apesar de ser conhecido como um salário extra, o 13º não corresponde necessariamente ao valor exato do salário mensal.
+
+O benefício depende de dois fatores principais: o tempo trabalhado ao longo do ano e a remuneração recebida pelo empregado.
+
+A regra determina que o trabalhador tem direito a 1/12 do salário para cada mês trabalhado. Quem trabalhou durante os 12 meses do ano recebe o benefício integral. Já quem foi admitido ou desligado ao longo de 2026 recebe o valor de forma proporcional.
+
+"O pagamento é proporcional ao tempo trabalhado. Ou seja, mesmo que o funcionário tenha sido contratado em julho, ele ainda receberá o valor referente aos meses em que esteve na empresa", explica o advogado trabalhista Luís Gustavo Nicoli.
+
+Segundo Nicoli, a legislação exige que a empresa inclua no cálculo outras parcelas que tenham natureza salarial e sejam pagas com habitualidade.
+
+"Na base de cálculo entram o salário-base, adicionais como insalubridade, periculosidade e adicional noturno, além da média de horas extras e comissões."
+
+📎 Por isso, trabalhadores que recebem comissões regularmente ou fazem horas extras com frequência podem ter um 13º maior do que o salário-base.
+
+Em contrapartida, valores pagos a título de indenização ou reembolso normalmente não entram no cálculo. É o caso de benefícios como vale-transporte, vale-alimentação, ajuda de custo e auxílio-creche.
+
+Uma dúvida comum surge entre trabalhadores que começaram em um emprego novo ou deixaram a empresa durante o ano.
+
+A regra estabelece que o mês só entra na conta quando o empregado trabalhou pelo menos 15 dias naquele período .
+
+"Cada mês com mais de 15 dias de trabalho conta como um mês integral para o cálculo do 13º. Se o empregado trabalhou menos de 15 dias em determinado mês, aquele período não será considerado", afirma Nicoli.
+
+Isso significa que uma contratação feita nos últimos dias do mês pode não gerar direito àquele avo do 13º. Já uma admissão realizada na primeira metade do mês normalmente permite que aquele período seja considerado integralmente.
+
+Após definido o valor bruto do benefício, a empresa aplica os descontos obrigatórios.
+
+É justamente nesse momento que muitos trabalhadores percebem uma diferença entre o valor esperado e o valor efetivamente recebido, explica o professor de Direito Processual do Trabalho e ex-juiz do Tribunal Regional do Trabalho da 18ª Região (TRT-18).
+
+"Vale lembrar que os descontos de INSS e Imposto de Renda incidem apenas na segunda parcela", explica Platon Neto.
+
+As novas regras sancionadas pelo governo federal garantem isenção do Imposto de Renda para quem recebe até R$ 5 mil por mês.
+
+Na prática, muitos trabalhadores deixarão de ter qualquer desconto de IR sobre o benefício.
+
+Quem recebe acima desse valor continuará sujeito à tributação. Dependendo da faixa de renda, porém, o desconto poderá ser menor do que o verificado em anos anteriores.
+
+Por isso, trabalhadores que mantiveram salários semelhantes aos do ano passado podem receber um valor líquido maior neste ano.
+
+O benefício é garantido aos trabalhadores contratados pelo regime da Consolidação das Leis do Trabalho (CLT).
+
+empregados da iniciativa privada; trabalhadores urbanos; trabalhadores rurais; empregados domésticos; trabalhadores avulsos.
+
+Aposentados e pensionistas do INSS também recebem gratificação natalina, embora o calendário siga regras próprias da Previdência Social.
+
+Já estagiários, trabalhadores autônomos e profissionais contratados como pessoa jurídica (PJ) não têm direito ao 13º salário.
+
+"Como não há relação de emprego, não se aplica a eles o pagamento do benefício", afirma Nicoli.
+
+--- Texto da reportagem (Folha) ---
+Graduada e pós-graduada pela Unesp, é jornalista há mais de 20 anos. Na Folha, escreve sobre Previdência , Imposto de Renda , Trabalho, Judiciário e funcionalismo \r\n", "image": "https://f.i.uol.com.br/fotografia/2022/03/23/1648057315623b5be3d432f_1648057315_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/cristiane-gercina.shtml","https://www.linkedin.com/in/cristiane-gercina-da-silva-614316119/","https://www.facebook.com/cristiane.g.dasilva.9","https://x.com/Crisgercina","https://www.instagram.com/crisgercina/"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2023/11/21/1700588960655ceda02789c_1700588960_3x2_md.jpg", "creator": { "@type": "Person", "name": "Gabriel Cabral" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884868200712831", "articlePublishTime": "2026-12-18T04:00:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Cristiane Gercina", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+As empresas e órgãos públicos pagam nesta sexta-feira (18) a segunda parcela do 13º salário a trabalhadores com carteira assinada e servidores públicos . Por lei, a segunda cota da gratificação natalina deve ser paga até 20 de dezembro, mas neste ano, a data cai em um domingo, e o benefício será anteicpado.
+
+O 13º é um direito garantido pela Constituição Federal e regulamentado pela lei n.º 4.090, de 1962. O valor pode ser dividido em duas parcelas. A primeira deve ser paga entre fevereiro e 30 de novembro , enquanto a segunda deve ser depositada até esta sexta-feira .
+
+A parcela liberada nesta sexta inclui o desconto da contribuição ao INSS (Instituto Nacional do Seguro Social) e do Imposto de Renda no caso de quem é obrigado a pagar. O cálculo dos tributos é sobre o valor total. No início deste ano, a isenção do IR subiu para R$ 5.000 e quem ganha até este valor não paga imposto.
+
+Segundo a CNC (Confederação Nacional do Comércio de Bens, Serviços e Turismo), a segunda parcela do 13º salário deverá injetar R$ 176,6 bilhões na economia brasileira neste ano, crescimento de 19,3% em relação ao ano anterior, o que equivale a R$ 28,6 bilhões a mais.
+
+Do total, R$ 98 bilhões deverão ser destinados ao consumo imediato de bens e serviços, segundo estudo da confederação. O benefício deverá alcançar 101,58 milhões de brasileiros em 2026, com valor médio de R$ 3.862 por pessoa e um total de R$ 392,4 bilhões.
+
+=== NOTÍCIA 8 · editoria sugerida: Direito ===
+Título: Dino pede explicações ao TRE do Paraná sobre diplomação de Dallagnol
+Deram: G1, Valor, Estadão, Folha, JOTA, Agência Brasil, CNN Brasil, InfoMoney (8 veículos)
+Resumo: O ministro do Supremo Tribunal Federal Flávio Dino deu um prazo de 24 horas para que o Tribunal Regional Eleitoral (TRE) do Paraná explique porque diplomou o ex-procurador e senador eleito do estado Deltan Dallagnol. No documento, o ministro afirmou que o TRE-PR foi informado nesta quinta-feira, antes da diplomação, sobre a decisão da Primeira Turma do Supremo que, por unanimidade, confirmou a decisão do próprio Flávio Dino suspendendo a diplomação do senador eleito. Notícias relacionadas: TSE suspende diplomação de Deltan Dallagnol . Gilmar pede sessão urgente para limitar decisões...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/dino-pede-explicacoes-ao-tre-do-parana-sobre-diplomacao-de-dallagnol | G1: https://g1.globo.com/politica/noticia/2026/12/17/dino-pede-que-tre-pr-explique-documento-entregue-a-dallagnol-apos-decisoes-sobre-diplomacao.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/17/ministro-do-tse-suspende-diplomacao-de-deltan-dallagnol.ghtml | Estadão: https://www.estadao.com.br/politica/blog-do-fausto-macedo/ministro-do-tse-suspende-diplomacao-de-deltan-dallagnol/
+
+--- Texto da reportagem (Agência Brasil) ---
+O ministro do Supremo Tribunal Federal Flávio Dino deu um prazo de 24 horas para que o Tribunal Regional Eleitoral (TRE) do Paraná explique porque diplomou o ex-procurador e senador eleito do estado Deltan Dallagnol.
+
+No documento, o ministro afirmou que o TRE-PR foi informado nesta quinta-feira, antes da diplomação, sobre a decisão da Primeira Turma do Supremo que, por unanimidade, confirmou a decisão do próprio Flávio Dino suspendendo a diplomação do senador eleito.
+
+Mesmo assim, afirma Dino, “há notícia de que teria ocorrido a entrega de um documento ao Sr. Deltan Martinazzo Dallagnol em evento do TRE do Paraná, na data de hoje”. Dino diz ainda que “não há vontade individual que esteja acima de uma decisão do colegiado competente do STF, no caso a 1ª Turma, onde tramita regularmente processo sobre a matéria”.
+
+Na quarta-feira (16), o ministro Flávio Dino suspendeu a diplomação de Dallagnol e dos dois suplentes dele, Wilson Picler (PL) e Markenson Marques dos Santos (Novo), até que o caso do senador eleito fosse julgado pelo Tribunal Superior Eleitoral.
+
+No mesmo dia, horas depois, o ministro Luiz Fux derrubou a liminar de Flávio Dino e determinou a diplomação de Deltan Dallagnol.
+
+A decisão de Flávio Dino, porém, foi confirmada nesta quinta-feira por decisão colegiada da Primeira Turma do Supremo. O Tribunal Superior Eleitoral também formou maioria hoje para negar o registro de candidatura de Dallagnol. O julgamento, porém, foi adiado após um pedido de vista do ministro André Mendonça.
+
+No fim do dia, o ministro do TSE Floriano de Azevedo Marques tornou sem efeito a diplomação de Dallagnol até que o julgamento seja finalizado no Tribunal.
+
+--- Texto da reportagem (G1) ---
+Flávio Dino pede ao TRE-PR explicações sobre diplomação de Deltan Dallagnol; entenda
+
+O ministro Flávio Dino, do Supremo Tribunal Federal ( STF ), deu 24 horas para que o Tribunal Regional Eleitoral do Paraná (TRE-PR) dê explicações sobre a diplomação do senador eleito Deltan Dallagnol, que disputou as eleições de outubro, e o diploma entregue a ele.
+
+Na decisão desta quinta-feira (17), sem chamar de diploma, o ministro afirmou que "todavia, há notícia de que teria ocorrido a entrega de um documento ao Sr. Deltan Martinazzo Dallagnol em evento do TRE do Paraná, na data de hoje".
+
+O ministro Floriano de Azevedo, relator do caso no Tribunal Superior Eleitoral (TSE), suspendeu os efeitos da diplomação também na tarde desta quinta. Com isso, na prática, ele não poderá tomar posse no Senado Federal.
+
+A diplomação de Dallagnol foi suspensa pelo próprio Dino, decisão referendada pela Primeira Turma da Corte, na quarta-feira (16) em um processo no STF. Pouco tempo depois, o ministro Luiz Fux suspendeu a decisão de Dino e determinou a manutenção de Deltan na cerimônia, marcada para 15h desta quinta.
+
+Na decisão, Dino afirmou que secretaria do TRE-PR foi informada, por volta das 14 horas desta quinta, sobre a decisão da Primeira Turma do Supremo que, por unanimidade, confirmou a ordem de suspensão da diplomação.
+
+"Não há vontade individual que esteja acima de uma decisão do Colegiado competente do STF, no caso a 1ª Turma, onde tramita regularmente processo sobre a matéria, conforme deliberação colegiada na data de hoje", afirmou Dino.
+
+Caso de Deltan Dallagnol é marcado por decisões judiciais — Foto: Foto: Pablo Valadares/ Câmara dos Deputados
+
+Além disso, Dino ressaltou que, pela terceira vez, o Tribunal Superior Eleitoral (TSE) formou maioria para declarar a inelegibilidade de Dallagnol por violação à Lei da Ficha Limpa na sessão desta quinta.
+
+"Ou seja, as determinações emitidas por este relator estão quatro vezes respaldadas pelos Colegiados competentes", escreveu Dino.
+
+O julgamento foi suspenso após um pedido de vista do ministro André Mendonça. Quatro ministros votaram contra a candidatura do ex-procurador: Floriano de Azevedo Marques, Estela Aranha, Sebastião Reis Júnior e Ricardo Villas Bôas Cueva.
+
+Os votos também foram pela anulação dos votos recebidos por Dallagnol nas eleições de outubro. Ele obteve 2.904.594 votos (25,14%), segundo mais votado para o Senado no Paraná.
+
+A ala de Dino no STF defende que a decisão da Primeira Turma, por ser colegiada, prevalece sobre a do Fux e precisa ser seguida.
+
+"Nenhuma decisão judicial, além das acima resumidas, tem relevância para o deslinde da controvérsia em foco. Assim, é dispensável qualquer análise sobre atos teratológicos, inexistentes ou absolutamente nulos, e exclusivamente monocráticos, sem amparo em qualquer deliberação colegiada", disse o ministro na decisão.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+TSE suspende diplomação de Deltan Dallagnol após ministros formarem maioria para rejeitar candidatura
+
+LDO de 2027 prevê proteção a agências reguladoras e sistema para acompanhar emendas
+
+Universidades e institutos federais ficaram sem proteção contra bloqueios orçamentários.
+
+Congresso derruba vetos de Lula e autoriza aumentos salariais para servidores públicos
+
+Presidente da Casa quer manter mandato de 8 anos para senadores em reforma eleitoral.
+
+Paraná pode ter nova eleição para o Senado se Dallagnol for barrado; entenda
+
+PF prende Leonardo Valverde, suspeito de repassar dinheiro de Vorcaro a Ibaneis
+
+Ibaneis Rocha, ex-governador do DF, foi alvo de buscas da PF na terça (15).
+
+Com pneumonia e insuficiência cardíaca, Sarney viaja para SP em UTI aérea
+
+=== NOTÍCIA 9 · editoria sugerida: Direito ===
+Título: Maioria do STF rejeita adiamento da reforma tributária
+Deram: Folha, Valor, JOTA, InfoMoney (4 veículos)
+Resumo: A maioria dos ministros do STF (Supremo Tribunal Federal) votou por manter o cronograma e as regras de implementação da reforma tributária , negando o pedido de entidades empresariais para postergar a mudança.
+Links: Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/maioria-do-stf-rejeita-adiamento-da-reforma-tributaria.shtml | Valor: https://valor.globo.com/legislacao/noticia/2026/12/17/maioria-no-stf-vota-para-manter-cronograma-da-reforma-tributria.ghtml | JOTA: https://www.jota.info/tributos/reforma-tributaria-stf-forma-maioria-para-negar-adiamento-da-aplicacao-da-cbs-e-ibs | InfoMoney: https://www.infomoney.com.br/politica/stf-forma-maioria-para-manter-inicio-da-reforma-tributaria-em-1o-de-janeiro/
+
+--- Texto da reportagem (Folha) ---
+Jornalista com MBA em finanças. Começou a trabalhar na Folha em 1999. Foi repórter de economia e secretário de Redação na Sucursal de Brasília, onde se dedicou à cobertura de Ministério da Fazenda e Banco Central. Especializou-se em macroeconomia e tributação, com destaque para assuntos relacionados a contas públicas, política monetária, sistema financeiro e reforma tributária. Também é responsável pelo blog Que imposto é Esse. \r\n", "image": "https://f.i.uol.com.br/fotografia/2024/10/14/1728923837670d48bd343ac_1728923837_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/eduardo-cucolo.shtml","https://twitter.com/ecucolo"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/07/10/17837237626a5176f24e3a5_1783723762_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Pedro Ladeira - 8.abr.26" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1884861139039084", "articlePublishTime": "2026-12-17T19:53:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Eduardo Cucolo", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A maioria dos ministros do STF (Supremo Tribunal Federal) votou por manter o cronograma e as regras de implementação da reforma tributária , negando o pedido de entidades empresariais para postergar a mudança.
+
+Até a publicação deste texto, haviam votado nesse sentido 6 dos 10 ministros: Dias Toffoli (relator do caso), Flávio Dino, Cristiano Zanin, Cármen Lúcia, Alexandre de Moraes e Edson Fachin. Os demais ainda não apresentaram seus votos.
+
+O caso está sendo analisado em plenário virtual. O julgamento está marcado para terminar nesta sexta-feira (18) às 11h.
+
+As ações foram apresentadas por três entidades: Confederação da Agricultura e Pecuária do Brasil, Confederação Nacional do Comércio de Bens, Serviços e Turismo e Confederação Nacional do Transporte.
+
+Em seu voto, Toffoli afirmou que o "novo sempre causa incertezas", e que as preocupações quanto aos riscos de elevação da carga tributária efetiva e aos impactos sobre os diversos setores da economia são legítimas.
+
+Disse, no entanto, que a maioria das medidas necessárias já foram implementadas ou estão em fase de implementação, segundo informações apresentadas pelas autoridades, "o que afasta, a priori, o perigo de dano irreparável ou de difícil reparação".
+
+Ele também citou a impossibilidade de extensão do período de testes por decisão da Suprema Corte e afirmou que é necessário reconhecer a complexidade da implantação de um novo regime tributário "e os esforços de todos os atores envolvidos".
+
+O próximo marco da reforma tributária sobre o consumo é o início da cobrança da CBS (Contribuição sobre Bens e Serviços), em 1º de janeiro de 2027.
+
+--- Texto da reportagem (Valor) ---
+Seis dos dez ministros do Supremo Tribunal Federal ( STF ) votaram para manter o cronograma da reforma tributária , que dará início a cobrança da Contribuição sobre Bens e Serviços (CBS) em janeiro de 2027. O julgamento termina nessa sexta-feira, às 12 horas, e poderá ser suspenso até lá.
+
+Nos casos em que trabalhador recebeu o valor parcelado, descontos só recaem no último pagamento
+
+=== NOTÍCIA 10 · editoria sugerida: Direito ===
+Título: Gilmar contrapõe críticas de Fux, questiona os métodos do colega e propõe fim de guerra de liminares
+Deram: Estadão, JOTA, G1 (3 veículos)
+Resumo: Ministro diz que é preciso que Supremo “se vacine contra tendências autofágicas”
+Links: Estadão: https://www.estadao.com.br/politica/blog-do-fausto-macedo/apos-guerra-de-liminares-gilmar-propoe-que-stf-impeca-que-um-ministro-revogue-decisao-de-outro/ | JOTA: https://www.jota.info/stf/do-supremo/gilmar-contrapoe-criticas-de-fux-questiona-os-metodos-do-colega-e-propoe-fim-de-guerra-de-liminares | G1: https://g1.globo.com/politica/noticia/2026/12/17/guerra-de-liminares-fux-suspende-decisao-do-tse-e-restabelece-diplomacao-de-deltan-dallagnol.ghtml
+
+--- Texto da reportagem (Estadão) ---
+Notícias e artigos do mundo do Direito: a rotina da Polícia, Ministério Público e Tribunais
+
+Notícias e artigos do mundo do Direito: a rotina da Polícia, Ministério Público e Tribunais
+
+BRASÍLIA – O ministro Gilmar Mendes , o mais antigo na atual composição do Supremo Tribunal Federal , propôs que a Corte julgue uma questão de ordem para impedir que um ministro possa revogar decisão de outro colega. A iniciativa foi tomada após a guerra de liminares mais recente em que Flávio Dino tentou impedir a diplomação do senador eleito Deltan Dallagnol e sua decisão foi revogada por Luiz Fux.
+
+No pedido, Gilmar faz duras críticas ao que vem ocorrendo no STF. “Há algum tempo tenho advertido para a necessidade de que o Supremo se vacine contra tendências autofágicas, consubstanciadas na admissão, sem critério ou forma processual minimamente reconhecível, do exercício de poderes jurisdicionais de uns Ministros sobre os outros”, escreveu o ministro.
+
+Ele citou as disputas em relação ao afastamento do diretor da Polícia Federal e os casos que tratam das investigações sobre ministros do STF por conta de envolvimento com o Banco Master. Gilmar sustenta que não é possível a Corte ter reiterados casos em que um magistrado se julga no direito de revogar sozinho a decisão de um outro magistrado do Supremo.
+
+“Não há – nem nunca houve – hierarquia entre membros do Supremo. Procedimentos dessa natureza desagregam a Corte e esvaziam a previsibilidade que se espera na aplicação de suas normas regimentais”, sustentou.
+
+Gilmar fala ainda que o STF vive sob “risco de autofagia” com reflexos negativos para a Corte. “Percebo, no contexto, verdadeiro risco de autofagia institucional, expressão que, empregada em evidente sentido metafórico, alude ao risco de que os integrantes do Tribunal passem a exercer, uns sobre os outros, poderes derivados dos processos circunstancialmente submetidos às suas relatorias”, disse Gilmar.
+
+O decano do tribunal pediu que o STF estabeleça uma nova regra para impedir a sobreposição de decisões de ministros sobre o mesmo tema.
+
+Dino dá 24 horas para TRE-PR explicar por que cumpriu decisão de Fux e diplomou Dallagnol
+
+Para tentar barrar Deltan, Dino usou atalho em ação que serviu para liberar post sobre Nossa Senhora
+
+Fux derruba decisão de ministro do TSE que suspendia diplomação de Dallagnol
+
+--- Texto da reportagem (G1) ---
+Fux suspende decisão do TSE e restabelece diplomação de Deltan Dallagnol
+
+O ministro Luiz Fux , do Supremo Tribunal Federal ( STF ), decidiu na noite desta quinta-feira (17) restabelecer a validade da diplomação do senador eleito Deltan Dallagnol (Novo-PR).
+
+Fux determinou que a decisão do ministro Floriano de Azevedo Marques, do Tribunal Superior Eleitoral (TSE) – que havia suspendido os efeitos da etapa que formaliza o resultado das urnas e permite a posse – não se aplique ao parlamentar até a conclusão do julgamento de sua candidatura pelo TSE. A análise do registro de Dallagnol, iniciada nesta quinta, foi suspensa após pedido de vista do ministro André Mendonça.
+
+A entrega do diploma a Dallagnol, realizada no Tribunal Regional Eleitoral do Paraná (TRE-PR) , ocorreu horas depois da sessão do TSE e em meio a um impasse causado por decisões individuais de ministros do STF e da Justiça Eleitoral sobre o tema.
+
+Foram quatro entendimentos conflitantes sobre o assunto em menos de 48 horas .
+
+Após a solenidade, o ministro do STF Flávio Dino, relator de uma das decisões sobre o assunto, pediu esclarecimentos do TRE-PR sobre a entrega do documento.
+
+Na nova decisão desta quinta-feira, Fux também determinou que o tribunal paranaense não precisa atender à ordem de Dino e que a diplomação não pode gerar responsabilização a nenhum dos envolvidos.
+
+A decisão de Floriano Azevedo Marques havia ocorrido após o TSE formar maioria para negar o registro de candidatura de Dallagnol em sessão realizada na manhã desta quinta. O julgamento, no entanto, foi suspenso após um pedido de vista do ministro André Mendonça.
+
+Quatro ministros votaram contra a candidatura do ex-procurador: Floriano de Azevedo Marques, Estela Aranha, Sebastião Reis Júnior e Ricardo Villas Bôas Cueva. Os votos também foram pela anulação dos votos recebidos por Dallagnol nas eleições de outubro.
+
+O pedido de vista apresentado por Mendonça permite que um ministro tenha mais tempo para analisar o processo. Com isso, a sessão desta quinta foi encerrada sem uma decisão definitiva sobre a validade da candidatura de Dallagnol.
+
+Na quarta (16), o ministro Flávio Dino determinou a suspensão da diplomação . Horas depois, Fux derrubou a decisão do colega e autorizou a realização da cerimônia.
+
+Deste então, a Primeira Turma do STF aprovou por unanimidade a decisão de Dino – e a decisão foi encaminhada ao TRE paranaense.
+
+Diante do impasse, o presidente da Suprema Corte, Edson Fachin, pediu que o TSE concluísse a análise da candidatura de Dallagnol.
+
+Nesta quinta, em meio às decisões sobre o assunto, o ministro do STF Gilmar Mendes pediu que Fachin marque uma sessão extraordinária para debater regras que evitem decisões individuais conflitantes.
+
+A discussão sobre a candidatura de Deltan Dallagnol começou nas eleições de 2022. Em 2023, o TSE cassou o registro do ex-procurador, o que levou à perda de seu mandato de deputado federal.
+
+Na ocasião, os ministros entenderam que Dallagnol havia cometido fraude à Lei da Ficha Limpa ao deixar o Ministério Público Federal (MPF) enquanto respondia a procedimentos internos que poderiam resultar em sua demissão.
+
+A legislação prevê restrições à candidatura de integrantes do Ministério Público que deixam o cargo para escapar de punições.
+
+Apesar dessa decisão, Dallagnol voltou a disputar uma eleição em 2026, desta vez para o Senado pelo Paraná. O Tribunal Regional Eleitoral do Paraná (TRE-PR) autorizou sua candidatura por quatro votos a três.
+
+Ex-procurador Deltan Dallagnol em foto de 2019 — Foto: FELIPE RAU/ESTADÃO
+
+Adversários do ex-procurador recorreram ao TSE, argumentando que a decisão de 2023 ainda impediria sua candidatura.
+
+Durante o julgamento desta quinta, a defesa sustentou que a situação de elegibilidade deve ser reavaliada a cada eleição e que fatos posteriores à decisão de 2023 precisam ser considerados.
+
+A advogada Maria Cláudia Bucchianeri afirmou que procedimentos administrativos que pesaram contra Dallagnol tiveram desfechos favoráveis ao ex-procurador, incluindo arquivamentos e reconhecimento de ausência de elementos para responsabilização.
+
+Segundo a defesa, esses acontecimentos afastariam os fundamentos que levaram à perda do mandato em 2023.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+TSE suspende diplomação de Deltan Dallagnol após ministros formarem maioria para rejeitar candidatura
+
+LDO de 2027 prevê proteção a agências reguladoras e sistema para acompanhar emendas
+
+Universidades e institutos federais ficaram sem proteção contra bloqueios orçamentários.
+
+Congresso derruba vetos de Lula e autoriza aumentos salariais para servidores públicos
+
+Presidente da Casa quer manter mandato de 8 anos para senadores em reforma eleitoral.
+
+Paraná pode ter nova eleição para o Senado se Dallagnol for barrado; entenda
+
+PF prende Leonardo Valverde, suspeito de repassar dinheiro de Vorcaro a Ibaneis
+
+Ibaneis Rocha, ex-governador do DF, foi alvo de buscas da PF na terça (15).
+
+Com pneumonia e insuficiência cardíaca, Sarney viaja para SP em UTI aérea
+
+=== NOTÍCIA 11 · editoria sugerida: Rio de Janeiro ===
+Título: Alerj aprova deputado não reeleito para agência de saneamento e ignora, há 6 meses, indicações para 4 vagas abertas na de transportes
+Deram: G1 Rio (1 veículo)
+Resumo: Alerj aprova orçamento do estado para 2027 A Assembleia Legislativa do Rio de Janeiro (Alerj) aprovou, nesta quinta-feira (17), a indicação do deputado estadual Fred Pacheco (PL) para o cargo de conselheiro da Agência Reguladora de Energia e Saneamento Básico do Estado do Rio de Janeiro (Agenersa). O parlamentar, que não conseguiu se reeleger, terá mandato de quatro anos no órgão responsável pela regulação e fiscalização de serviços públicos de energia e saneamento no estado. 📱Baixe o app do g1 para ver notícias do RJ em tempo real e de graça A aprovação ocorreu em uma sessão extraordinária,...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/17/alerj-agencia-de-saneamento-e-vagas-abertas-transportes.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+A Alerj aprovou, nesta quinta-feira (17), o deputado Fred Pacheco como conselheiro da Agenersa. O parlamentar, que não foi reeleito, terá um mandato de 4 anos.
+
+Por outro lado, a Alerj mantém sem votação 4 indicações para a Agetransp enviadas em 18 de agosto. A agência opera sem quórum mínimo desde julho.
+
+Com o recesso parlamentar, as indicações só serão analisadas em fevereiro. Os nomes continuam em tramitação em uma comissão interna da Alerj.
+
+A Assembleia Legislativa do Rio de Janeiro (Alerj) aprovou, nesta quinta-feira (17), a indicação do deputado estadual Fred Pacheco (PL) para o cargo de conselheiro da Agência Reguladora de Energia e Saneamento Básico do Estado do Rio de Janeiro (Agenersa). O parlamentar, que não conseguiu se reeleger , terá mandato de quatro anos no órgão responsável pela regulação e fiscalização de serviços públicos de energia e saneamento no estado.
+
+A aprovação ocorreu em uma sessão extraordinária, realizada no último dia de trabalho da Assembleia em 2026. A indicação, feita pelo governador Ricardo Couto em 20 de outubro, recebeu 66 votos favoráveis e duas abstenções, após uma sabatina realizada às 9h30.
+
+A vaga estava aberta desde maio. Com a aprovação do nome do parlamentar, o conselho da agência voltará a ter sua composição completa.
+
+A Agenersa é responsável pela regulação e fiscalização de serviços públicos concedidos nas áreas de energia e saneamento no estado do Rio de Janeiro.
+
+Enquanto a Alerj aprovou a indicação de Pacheco, outras quatro nomeações para a Agência Reguladora de Transportes do Estado do Rio de Janeiro (Agetransp) continuam sem votação, apesar de terem sido encaminhadas pelo governador em 18 de agosto.
+
+Desde julho, a Agetransp funciona com apenas um dos cinco conselheiros com mandato . Sem o número mínimo de integrantes necessário para formar quórum, a agência não consegue realizar deliberações sobre processos regulatórios.
+
+O problema afeta o funcionamento do órgão responsável por fiscalizar serviços de transporte concedidos pelo estado, como metrô, trens e barcas.
+
+Agetransp quer saber o que pode melhorar e mudar no transporte do estado — Foto: Reprodução/TV Globo
+
+Com o início do recesso parlamentar, as quatro indicações para a Agetransp só deverão ser analisadas após a retomada dos trabalhos legislativos, em fevereiro.
+
+Atualmente, apenas o presidente da agência, Adolpho Konder, permanece como conselheiro com mandato. Segundo informações disponíveis no site da própria Agetransp, a última sessão regulatória do Conselho Diretor aconteceu em 25 de junho de 2026.
+
+Desde então, os processos em andamento ficam concentrados em um único relator, o presidente da agência, sem que o colegiado tenha condições de deliberar sobre eles.
+
+Entre as atribuições do Conselho Diretor está a definição de índices de reajuste das tarifas de serviços de transporte sob responsabilidade do estado.
+
+O governador Ricardo Couto encaminhou à Alerj, em 18 de agosto, os nomes de quatro indicados para preencher as vagas abertas no Conselho Diretor da Agetransp.
+
+Giane Luza Zimmer Freitas : diretora da Arteris. Fábio Amorim da Rocha : servidor da Agenersa. Sérgio Sahione Ferreira : delegado de polícia. Soraya Portela Cesarino : procuradora concursada do município de Niterói.
+
+Diferentemente da indicação de Fred Pacheco para a Agenersa, os quatro nomes apresentados para a Agetransp não ocupam cargos eletivos, conforme as informações fornecidas.
+
+Apesar de as indicações terem sido encaminhadas há cerca de quatro meses, nenhuma delas foi submetida à votação do plenário.
+
+Procurada sobre a situação das indicações para a Agetransp, a Assembleia Legislativa informou que os quatro nomes ainda estão em análise na Comissão de Normas Internas e Proposições Externas.
+
+Segundo a Alerj, as mensagens do Executivo com as indicações de Giane Luza Zimmer Freitas, Fábio Amorim da Rocha, Sérgio Sahione Ferreira e Soraya Portela Cesarino permanecem em tramitação na comissão.
+
+A Assembleia informou que as indicações serão analisadas após o recesso parlamentar.
+
+Devedor contumaz: Alerj aprova projeto que prevê punições para inadimplência tributária — Foto: André Coelho / Globo News
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+TSE suspende diplomação de Deltan Dallagnol após ministros formarem maioria para rejeitar candidatura
+
+LDO de 2027 prevê proteção a agências reguladoras e sistema para acompanhar emendas
+
+Universidades e institutos federais ficaram sem proteção contra bloqueios orçamentários.
+
+Congresso derruba vetos de Lula e autoriza aumentos salariais para servidores públicos
+
+Presidente da Casa quer manter mandato de 8 anos para senadores em reforma eleitoral.
+
+Paraná pode ter nova eleição para o Senado se Dallagnol for barrado; entenda
+
+PF prende Leonardo Valverde, suspeito de repassar dinheiro de Vorcaro a Ibaneis
+
+Ibaneis Rocha, ex-governador do DF, foi alvo de buscas da PF na terça (15).
+
+Com pneumonia e insuficiência cardíaca, Sarney viaja para SP em UTI aérea
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: MP denuncia Doca, Gardenal, Pedro Bala e mais 8 pela morte de policial civil durante megaoperação no Rio; Justiça decreta prisões
+Deram: G1 Rio (1 veículo)
+Resumo: Cenas de guerra: megaoperação contra facção é a mais letal da história do RJ O Ministério Público do Rio de Janeiro (MPRJ) denunciou o traficante Doca e mais 10 pessoas pela morte do policial civil Marcus Vinicius Cardoso de Carvalho, conhecido como Máscara, durante a megaoperação – realizada nos complexos da Penha e do Alemão, na Zona Norte do Rio, em outubro de 2025. A Justiça aceitou a denúncia do Grupo de Atuação Especializada em Segurança Pública (Gaesp) e decretou, na terça-feira (15), a prisão preventiva dos acusados por homicídio qualificado. 📱Baixe o app do g1 para ver notícias do RJ...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/17/mp-denuncia-11-pela-morte-de-policial-civil-durante-megaoperacao.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+O MPRJ denunciou 11 pessoas pela morte do policial Marcus Vinicius em 2025. A Justiça decretou a prisão preventiva dos acusados nesta terça-feira (15).
+
+3 líderes do Comando Vermelho planejaram a resistência armada e ordenaram o crime. Os outros 8 acusados são apontados como executores.
+
+Marcus Vinicius morreu baleado no dia 28 de outubro de 2025. Ele foi promovido a comissário de polícia um dia antes do confronto.
+
+Cenas de guerra: megaoperação contra facção é a mais letal da história do RJ
+
+O Ministério Público do Rio de Janeiro (MPRJ) denunciou o traficante Doca e mais 10 pessoas pela morte do policial civil Marcus Vinicius Cardoso de Carvalho , conhecido como Máscara, durante a megaoperação – realizada nos complexos da Penha e do Alemão, na Zona Norte do Rio, em outubro de 2025.
+
+A Justiça aceitou a denúncia do Grupo de Atuação Especializada em Segurança Pública (Gaesp) e decretou, na terça-feira (15), a prisão preventiva dos acusados por homicídio qualificado.
+
+Entre os denunciados estão três integrantes da cúpula do Comando Vermelho (CV) no Complexo da Penha, apontados pelo Ministério Público como mandantes do assassinato:
+
+Edgar Alves de Andrade, o Doca ; Carlos da Costa Neves, o Gardenal ; e Pedro Paulo Guedes, o Pedro Bala .
+
+Doca e Gardenal teriam envolvimento com morte de turista, segundo a polícia — Foto: Reprodução
+
+Segundo o Gaesp, os três planejaram e coordenaram a resistência armada à Operação Contenção, realizada em 28 de outubro de 2025.
+
+De acordo com a denúncia, os criminosos teriam ordenado a morte de policiais para impedir o cumprimento de mandados de prisão contra integrantes da facção e preservar o domínio territorial do grupo criminoso.
+
+O Ministério Público atribui aos três o mando do homicídio, mesmo sem a participação direta deles nos disparos que mataram o policial. Os outros oito denunciados são apontados como executores do crime.
+
+Ao receber a denúncia, a 3ª Vara Criminal da Capital também acolheu o pedido de prisão preventiva dos 11 acusados. Como sete deles já estavam presos, a Justiça determinou o cumprimento urgente dos mandados de prisão contra Doca, Gardenal, Pedro Bala e Matheus Silva de Moura.
+
+A decisão considerou a necessidade de garantir a ordem pública, evitar a repetição de crimes e preservar a produção de provas durante o processo.
+
+Imagem de drone mostra corpos levados a praça no Complexo da Penha, na Zona Norte do Rio de Janeiro, no dia 29 de outubro de 2025. — Foto: Ricardo Moraes/Reuters
+
+Marcus Vinicius Cardoso de Carvalho morreu na manhã de 28 de outubro de 2025, durante um confronto armado na Vila Cruzeiro, no Complexo da Penha.
+
+Conhecido pelos colegas como Máscara, o policial era chefe do Setor de Investigações da 53ª DP (Mesquita) e participava da Operação Contenção, realizada pelas forças de segurança do estado contra integrantes do Comando Vermelho.
+
+Segundo o Ministério Público, Marcus Vinicius foi atingido no tórax enquanto tentava identificar a origem dos disparos efetuados contra as equipes policiais. O agente chegou a ser socorrido e levado ao Hospital Estadual Getúlio Vargas, na Penha, mas não resistiu aos ferimentos .
+
+Na véspera da operação, em 27 de outubro, Marcus Vinicius havia sido promovido a comissário de polícia, o cargo máximo que um investigador pode alcançar na instituição.
+
+Marcus Vinícius Cardoso de Carvalho e Rodrigo Velloso Cabral — Foto: Reprodução
+
+As investigações apontam que sete dos oito denunciados como executores do homicídio foram presos em flagrante em uma área de mata próxima ao local onde o policial foi baleado. Com o grupo, os agentes apreenderam armas de fogo que apresentavam sinais de uso recente.
+
+O oitavo acusado de participar diretamente do ataque, Matheus Silva de Moura, teria admitido, em publicações nas redes sociais, que efetuou disparos contra policiais durante a megaoperação.
+
+O Ministério Público sustenta que os responsáveis pelos disparos utilizaram um recurso que dificultou a defesa da vítima, circunstância que fundamenta uma das qualificadoras atribuídas ao homicídio.
+
+A decisão judicial, no entanto, ressalva que a perícia não conseguiu confirmar se o disparo que matou Marcus Vinicius partiu do local onde os sete acusados foram presos. Essa circunstância deverá ser esclarecida ao longo da ação penal.
+
+O GAESP/MPRJ pediu que os 11 denunciados sejam submetidos a julgamento pelo Tribunal do Júri. O órgão também solicitou que, em caso de condenação, seja fixado um valor de indenização aos familiares do policial assassinado.
+
+Megaoperação contra o Comando Vermelho na Penha e no Alemão, no Rio — Foto: Reuters; Estadão Conteúdo; Reprodução/TV Globo
+
+Marcus Vinicius Cardoso de Carvalho ingressou na Polícia Civil em junho de 1999. Sua primeira lotação foi na Delegacia de Repressão a Entorpecentes (DRE), onde integrou a equipe da inspetora Marina Magessi, que morreu em 2017.
+
+Foi justamente na DRE que ganhou o apelido de Máscara. Os colegas identificaram semelhanças entre o policial e o personagem do filme "O Máskara", estrelado pelo ator Jim Carrey.
+
+Ao longo da carreira, Marcus Vinicius também integrou a equipe da 18ª DP (Praça da Bandeira) e chegou à chefia do Setor de Investigações da 53ª DP (Mesquita).
+
+Criminosos interditam vias em vários pontos do Rio em retaliação a operação
+
+Em setembro de 2025, um de seus últimos trabalhos de investigação resultou em uma operação da Polícia Civil contra integrantes do Comando Vermelho envolvidos em roubos de veículos nas zonas Norte e Central do Rio e na Baixada Fluminense.
+
+A investigação, iniciada na 18ª DP, resultou na obtenção de um mandado de prisão contra lideranças da facção. Na segunda-feira (27), um dia antes de ser morto, o policial havia sido promovido a comissário de polícia.
+
+A Operação Contenção foi realizada em 28 de outubro de 2025 nos complexos da Penha e do Alemão, na Zona Norte do Rio, com o objetivo de combater a atuação do Comando Vermelho.
+
+=== NOTÍCIA 13 · editoria sugerida: Mundo ===
+Título: Deputados dos EUA tentam derrubar veto de Trump a projeto sobre caso Epstein
+Deram: BBC, G1, Reuters, Le Monde, Al Jazeera (5 veículos)
+Resumo: Um globo de neve inflável com estátuas retratando o presidente Donald Trump e Jeffrey Epstein é exibido na Times Square, em Nova York, em 9 de dezembro de 2026. AP Photo/Sydney Schaefer - Sydney Schaefer Deputados dos Estados Unidos foram convocados para uma votação de emergência nesta quinta-feira (17) para tentar derrubar o veto do presidente Donald Trump a um projeto de lei que prevê mais transparência na divulgação de documentos do caso Jeffrey Epstein. O republicano barrou a proposta na quarta-feira (16), pouco antes de sua entrada em vigor. Trump justificou a decisão alegando que a...
+Links: BBC: https://www.bbc.co.uk/news/videos/cv0l33067j22o?at_medium=RSS&at_campaign=rss | G1: https://g1.globo.com/mundo/noticia/2026/12/17/eua-deputados-votam-para-tentar-derrubar-veto-de-trump-sobre-caso-epstein.ghtml | Reuters: https://news.google.com/rss/articles/CBMivAFBVV95cUxOYmE2VHdEWHB3b3laZXRMM1BHR25CY0hydmlxODdseWRMd2k2UWc0T2JvNHIxV2p1TllQN2tLNmthLXdYcGxkaHkwa3pEQUFNRi15M2s2d1B6cXgzOEF6Y1ZyY0o2cWE2S0NZaklKTEtvbUtHZ3ZxSkFncFExWHJvRDY3UDV6RGpJT3ZkVjBQYXhNRHphcnlrRTRsRDhMdzQzSDAxQjR2UVZ4UWpYWGE0WFRhd3hocnhSanV3Sg?oc=5 | Le Monde: https://www.lemonde.fr/international/video/2026/12/17/affaire-epstein-la-chambre-des-representants-s-est-opposee-au-veto-de-donald-trump_6822613_3210.html
+
+--- Texto da reportagem (BBC) ---
+US President Donald Trump has vetoed a bill that would have forced his administration to release more files connected to the late convicted sex offender Jeffrey Epstein.
+
+The veto was announced 20 minutes before the bill was set to become law on Wednesday in a letter by the president that was read out to the House of Representatives for ten minutes.
+
+Trump said the legislation was "unconstitutional, anti-victim and anti-witness disaster" and called the Epstein files "old yesterday's news".
+
+The Epstein Files Transparency Act II would have allowed victims, members of Congress and state prosecutors to sue the justice department over documents they believe were unlawfully withheld or redacted.
+
+Watch: Moment Trump's last-minute veto of Epstein bill is read to House. Video, 00:01:37 Watch: Moment Trump's last-minute veto of Epstein bill is read to House
+
+Up Next. BBC explains the Trump-related Epstein files the DOJ is accused of withholding. Video, 00:02:54 BBC explains the Trump-related Epstein files the DOJ is accused of withholding
+
+Watch: Why is no-one being prosecuted over the Epstein files? Video, 00:01:14 Watch: Why is no-one being prosecuted over the Epstein files?
+
+Why has TikTok been fined €1.9bn? Video, 00:00:51 Why has TikTok been fined €1.9bn?
+
+BBC Verify breaks down CCTV footage showing moments before deadly New York subway attack. Video, 00:01:52 BBC Verify breaks down CCTV footage showing moments before deadly New York subway attack
+
+'We had a great chat': New Harry Potter on meeting Daniel Radcliffe. Video, 00:00:49 'We had a great chat': New Harry Potter on meeting Daniel Radcliffe
+
+How does the public feel about a universal fee for the BBC? Video, 00:01:15 How does the public feel about a universal fee for the BBC?
+
+What's behind Marvel's Avengers: Doomsday's bad reviews? Video, 00:00:56 What's behind Marvel's Avengers: Doomsday's bad reviews?
+
+What does the £150 'household fee' mean for the BBC? Video, 00:01:02 What does the £150 'household fee' mean for the BBC?
+
+'Agonising wait' for families of miners trapped in India's West Bengal. Video, 00:01:07 'Agonising wait' for families of miners trapped in India's West Bengal
+
+Watch: Trying out South Korea's free official AI chatbot. Video, 00:01:06 Watch: Trying out South Korea's free official AI chatbot
+
+Watch: Crowds cross border in major Ukraine-Russia prisoner swap. Video, 00:00:59 Watch: Crowds cross border in major Ukraine-Russia prisoner swap
+
+Watch: Massive search operation after mine explosion in West Bengal. Video, 00:01:15 Watch: Massive search operation after mine explosion in West Bengal
+
+Copyright © 2026 BBC. The BBC is not responsible for the content of external sites. Read about our approach to external linking.
+
+--- Texto da reportagem (G1) ---
+Um globo de neve inflável com estátuas retratando o presidente Donald Trump e Jeffrey Epstein é exibido na Times Square, em Nova York, em 9 de dezembro de 2026. — Foto: AP Photo/Sydney Schaefer - Sydney Schaefer
+
+Deputados dos Estados Unidos foram convocados para uma votação de emergência nesta quinta-feira (17) para tentar derrubar o veto do presidente Donald Trump a um projeto de lei que prevê mais transparência na divulgação de documentos do caso Jeffrey Epstein. O republicano barrou a proposta na quarta-feira (16), pouco antes de sua entrada em vigor.
+
+Trump justificou a decisão alegando que a medida prejudicaria as vítimas do financista e seria inconstitucional.
+
+O veto provocou reação de parlamentares dos dois partidos. O deputado republicano Thomas Massie, coautor do projeto, informou que a Câmara dos Representantes foi convocada para votar a questão às 14h GMT (11h em Brasília).
+
+"O presidente da Câmara, Mike Johnson, escolheu o caminho mais justo e honroso ao colocar na pauta uma votação para derrubar o veto presidencial", declarou Massie na rede social X.
+
+O deputado democrata Maxwell Frost também defendeu a derrubada do veto. "Votaremos para derrubar este veto e continuaremos lutando para que a verdade venha à tona e que seja feita justiça às vítimas", afirmou.
+
+O projeto busca reforçar uma lei aprovada pelo Congresso no ano passado, que determina que o Departamento de Justiça divulgue integralmente os documentos da investigação sobre Jeffrey Epstein, que morreu na prisão em 2019, antes de ser julgado.
+
+A proposta também previa que vítimas de Epstein, magistrados e integrantes do Congresso pudessem processar o Departamento de Justiça caso houvesse obstrução à divulgação de documentos.
+
+Brasileira vítima de Jeffrey Epstein fala ao Fantástico: ‘Perdi a noção do que era certo ou errado’
+
+O secretário de Justiça, Todd Blanche, é alvo de críticas de vítimas do financista, que questionam a falta de transparência na divulgação dos arquivos, especialmente pela quantidade de trechos ocultados nos documentos.
+
+Em mensagem à Câmara dos Representantes divulgada pela Casa Branca na noite de quarta-feira, Trump classificou a proposta como "manifestamente inconstitucional".
+
+"Ela não traria mais transparência. Pelo contrário, prejudicaria as vítimas de Epstein e as testemunhas inocentes", escreveu o presidente.
+
+O líder da minoria democrata no Senado, Chuck Schumer, classificou a decisão como "um dos vetos presidenciais mais patéticos de todos os tempos".
+
+O senador republicano Tom Cotton também se manifestou contra o veto. "Os americanos esperam transparência total neste escândalo", afirmou, defendendo que o Congresso derrube a decisão de Trump.
+
+Para derrubar um veto presidencial nos Estados Unidos, são necessários votos favoráveis de dois terços dos integrantes da Câmara dos Representantes e do Senado.
+
+Os parlamentares têm pouco tempo para analisar a questão antes do recesso de fim de ano e da posse do novo Congresso, prevista para janeiro.
+
+Desde a aprovação da proposta, Trump vinha criticando a iniciativa, que classificou como uma "perda de tempo". Na ocasião, afirmou que o Congresso tinha "coisas melhores para fazer".
+
+O presidente americano manteve uma relação próxima com Epstein durante os anos 1990, quando ambos frequentavam círculos sociais de Nova York e da Flórida. Trump afirma que rompeu o contato com o financista muito antes de ele enfrentar problemas com a Justiça e nega ter conhecimento dos crimes sexuais.
+
+"Fui totalmente inocentado e nunca sequer fui alvo da investigação sobre Epstein", declarou Trump na quarta-feira.
+
+Trump e Epstein eram amigos, mas presidente americano alega ter cortado laços com bilionários antes das primeiras acusações de exploração sexual de menores — Foto: Getty Images
+
+A controvérsia sobre a divulgação dos documentos do caso Epstein acompanha Trump desde o início de seu segundo mandato.
+
+Epstein foi preso e acusado, em julho de 2019, de exploração sexual de menores e associação criminosa. Ele morreu na prisão em agosto daquele ano, aos 66 anos, enquanto aguardava julgamento.
+
+A autópsia concluiu que a morte foi suicídio. O caso, no entanto, alimentou teorias da conspiração sobre um possível assassinato para impedir a divulgação de informações envolvendo personalidades influentes.
+
+Os democratas, que assumirão o controle do Congresso em janeiro, prometeram intensificar as investigações sobre a rede de Epstein e a atuação do governo na condução e divulgação dos documentos do caso.
+
+Epstein e Trump juntos na propriedade de Trump em Mar-a-Lago, na Flórida, em uma foto de arquivo de 1997 — Foto: Getty Images via BBC
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+TSE suspende diplomação de Deltan Dallagnol após ministros formarem maioria para rejeitar candidatura
+
+LDO de 2027 prevê proteção a agências reguladoras e sistema para acompanhar emendas
+
+Universidades e institutos federais ficaram sem proteção contra bloqueios orçamentários.
+
+Congresso derruba vetos de Lula e autoriza aumentos salariais para servidores públicos
+
+Presidente da Casa quer manter mandato de 8 anos para senadores em reforma eleitoral.
+
+Paraná pode ter nova eleição para o Senado se Dallagnol for barrado; entenda
+
+PF prende Leonardo Valverde, suspeito de repassar dinheiro de Vorcaro a Ibaneis
+
+Ibaneis Rocha, ex-governador do DF, foi alvo de buscas da PF na terça (15).
+
+Com pneumonia e insuficiência cardíaca, Sarney viaja para SP em UTI aérea
+
+=== NOTÍCIA 14 · editoria sugerida: Mundo ===
+Título: Conselho de Paz de Trump e Egito assinam acordo para treinar nova força policial de Gaza
+Deram: NYT, Reuters, Al Jazeera, BBC (4 veículos)
+Resumo: Funcionários do Conselho de Paz estão otimistas em trabalhar com o primeiro-ministro Gadi Eisenkot, de Israel, em seus planos para o enclave palestino depois que ele destituiu Benjamin Netanyahu do cargo.
+Links: NYT: https://www.nytimes.com/2026/12/17/world/middleeast/gaza-police-board-of-peace-israel.html | Reuters: https://news.google.com/rss/articles/CBMitgFBVV95cUxPUjNidVRpWnlZV2RaVThzcmNjZHdsaFZveVJ4cDN5ME5vQ1p6aWh2bHcySTBQSjVFWklaX3RZMkdUZi16eEcxVUJweVBYdW1XYVIxLXhyd1VvYzFVWE5GOE1JZ1pXeGZGTmV0ZE5oSUt1ZzhwanluZ0J2dXV2c0pNNTBGamJUWXJyLU4zdXJZYlQ1Q3p1MlEzSE5melZ0ZHRJZWpmZjVfRzRQQkVaTTJWYlplR3ZvZw?oc=5 | Al Jazeera: https://www.aljazeera.com/news/2026/12/18/egypt-signs-agreement-with-board-of-peace-gaza-body-for-police-training?traffic_source=rss | BBC: https://www.bbc.co.uk/news/articles/ckg5rrpvl33go?at_medium=RSS&at_campaign=rss
+
+--- Texto da reportagem (Al Jazeera) ---
+Nearly 400 Palestinians are expected to participate in a training programme in Egypt, The New York Times reports.
+
+The US-backed Board of Peace announced that it and the National Committee ⁠⁠for the Administration of Gaza (NCAG) have signed an agreement with Egypt to train a new police force for the Palestinian enclave.
+
+The Board of Peace said in a statement on Thursday the agreement is part of a broader effort under US President Donald Trump’s Gaza peace plan, which includes the so-called International Stabilization Force .
+
+Egypt’s Ministry of Interior will host the training programme for the police force.
+
+“Building a professional and accountable Palestinian police force is … essential,” Nickolay Mladenov, the Board of Peace’s high representative for Gaza, said in a statement. Today’s agreement is an important step in that direction, and I am grateful to Egypt for its partnership.”
+
+The board did not say when the force would be deployed. Egypt trained a class of Palestinian recruits in March, but a second round planned for October was postponed for reasons related to Israel, two ⁠Egyptian security sources told the Reuters news agency. They did not provide details.
+
+Nearly 400 Palestinians are expected to participate in a 10-week training programme scheduled to start in January, two Board of Peace officials told The New York Times, which first reported on the agreement.
+
+Senior Egyptian, US, Board of Peace and NCAG officials attended a signing ceremony for the agreement in Cairo, according to Egyptian state media.
+
+The NCAG, established to take over Gaza’s administration from ⁠⁠Hamas, opened recruitment ⁠⁠for the new police force in February, with about 2,000 ⁠⁠Palestinians applying within hours, according to Reuters.
+
+“This agreement will help establish the foundations for a professional, vetted, impartial police force that serves the community, protects individual rights, responds to local needs, and follows established legal standards,” NCAG’s Chief Commissioner Ali Shaath said on Thursday.
+
+Questions over the force’s composition and security arrangements have complicated ‌‌efforts to establish a new administration in the territory.
+
+The newly formed Israeli government, led by Prime Minister Gadi Eisenkot, had reportedly approved Palestinian police force recruits to leave Gaza for training in Egypt, with assurances that they will be allowed to return, the Israeli Haaretz newspaper reported on Monday, citing unnamed sources.
+
+However, Eisenkot’s Yashar party said on Monday it was former Prime Minister Benjamin Netanyahu’s decision to approve the new arrangement, in response to Netanyahu’s Likud party claim that the new government made the decision.
+
+=== NOTÍCIA 15 · editoria sugerida: Mundo ===
+Título: Japão eleva juros para 1,50%, patamar mais alto desde 1995
+Deram: Valor, Poder360 (2 veículos)
+Resumo: O Banco do Japão (BoJ) elevou sua taxa básica de juros ao nível mais alto em três décadas, concretizando o terceiro aumento do ano, em um cenário no qual a inflação persistente pressiona o orçamento das famílias. Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+Links: Valor: https://valor.globo.com/financas/noticia/2026/12/18/japao-eleva-juros-para-150percent-patamar-mais-alto-desde-1995.ghtml | Poder360: https://www.poder360.com.br/poder-economia/banco-do-japao-eleva-juros-a-15-maior-taxa-em-31-anos/
+
+--- Texto da reportagem (Valor) ---
+O Banco do Japão (BoJ) elevou sua taxa básica de juros ao nível mais alto em três décadas, concretizando o terceiro aumento do ano, em um cenário no qual a inflação persistente pressiona o orçamento das famílias.
+
+Nos casos em que trabalhador recebeu o valor parcelado, descontos só recaem no último pagamento
+
+--- Texto da reportagem (Poder360) ---
+Por 7 votos a 2, decisão foi tomada nesta 6ª feira (18.dez); alta se soma ao aperto monetário nos EUA
+
+O BoJ (Banco do Japão) elevou a taxa básica de juros de 1,25% para 1,5% ao ano. A alta de 0,25 ponto percentual leva os juros japoneses ao maior patamar em 31 anos e se soma ao aperto monetário em outras economias desenvolvidas, o que dificulta a redução da Selic no Brasil.
+
+A decisão foi tomada nesta 6ª feira (18.dez.2026), por 7 votos a 2, com os integrantes do conselho Toichiro Asada e Ayano Sato –que defendem uma postura monetária mais flexível– manifestando-se contra o aumento. Eis a íntegra do comunicado (PDF – 218 kB).
+
+A taxa chegou a 1,25% em setembro de 2026 e foi mantida em outubro , quando só 1 dos 9 integrantes do colegiado defendeu a alta para 1,5%. Na série histórica do BoJ , o último registro mensal acima de 1,5% foi em março de 1995, quando a taxa estava em 1,75%.
+
+“O banco continuará a elevar a taxa básica de juros e a ajustar o grau de acomodação monetária, em resposta à evolução da atividade econômica, dos preços e das condições financeiras” , afirmou o BoJ em comunicado.
+
+O Brasil chega a 2027 com menos espaço para baixar a Selic diante dos juros externos do que tinha ao fim do 2º mandato de Dilma Rousseff (PT). Em dezembro de 2015, o Fed (Federal Reserve, banco central dos Estados Unidos) elevou os juros para uma faixa de 0,25% a 0,5% ao ano.
+
+Em 2016, o Japão adotou uma taxa de −0,1% sobre parte das reservas bancárias, e o BCE (Banco Central Europeu) zerou sua taxa principal de refinanciamento. No Brasil, a Selic chegou a 14,25% em 2015. O ciclo de cortes começou em outubro de 2016, já depois do impeachment da petista.
+
+Os juros dos EUA estão de 4% a 4,25% ao ano, depois da alta de 9 de dezembro. No mesmo dia, o Comitê de Política Monetária manteve a Selic em 13,75% e mencionou a política monetária mais restritiva nas economias avançadas e os efeitos dos conflitos no Oriente Médio sobre o preço do petróleo.
+
+Juros mais altos nas economias desenvolvidas tornam seus títulos mais atraentes e podem reduzir o fluxo de capital para países emergentes. No Brasil, isso pode pressionar o dólar e encarecer os produtos importados. A pressão sobre os preços se soma às incertezas sobre a dívida pública e dificulta a queda da Selic.
+
+Disponível em: https://www.poder360.com.br/poder-economia/banco-do-japao-eleva-juros-a-15-maior-taxa-em-31-anos/
+
+Este conteúdo pode ter sido atualizado após a impressão. Consulte a versão online para a mais recente.
+
+a) Para receber as informações solicitadas, você nos autoriza a usar o seu nome, endereço de e-mail e/ou telefone e assuntos de interesse (a depender da opção assinalada e do interesse indicado). Independentemente da sua escolha, note que o Poder360 poderá lhe contatar para assuntos regulares.
+
+b) Caso não deseje oferecer o seu consentimento para as divulgações do Poder360, é possível seguir sem receber as informações assinaladas acima. Você poderá, a qualquer momento, se descadastrar de nossos contatos ou revogar o consentimento dado abaixo pelos nossos canais de atendimento.
+
+c) O Poder360 garantirá o exercício de quaisquer direitos e prerrogativas de proteção de dados pessoais em conformidade com a Lei 13.709/2018.
+
+O Poder360 enviou um e-mail para você confirmar a inscrição. Clique no link enviado para o seu e-mail para concluir o cadastro.
+
+Não chegou ainda? Dê uma olhada na caixa de spam se a mensagem não tiver aparecido em alguns minutos.
+
+=== NOTÍCIA 16 · editoria sugerida: Religião ===
+Título: Síria: quatro boinas-azuis da ONU mortos em ataque das FDI. Israel inicia investigação
+Deram: Vatican News (1 veículo)
+Resumo: O incidente ocorreu no lado sírio do Monte Hermon. As vítimas são quatro soldados do contingente do Nepal. O primeiro-ministro israelense Eisenkot pediu desculpas, e seu governo abriu uma investigação para apurar os fatos. Condolências da União Europeia Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/mundo/news/2026-12/siria-mortos-engano-quatro-boinas-azuis-onu-israel-investigacao.html
+
+--- Texto da reportagem (Vatican News) ---
+Quatro soldados nepaleses da Força de Paz da ONU foram mortos por um tiro de artilharia das Forças de Defesa de Israel (FDI) disparado contra território sírio na tarde de quarta-feira. Pelo menos 15 pessoas teriam ficado feridas. O exército israelense se justificou explicando que o tiro teria sido disparado “por engano”, atingindo a posição 12 da força UNDOF, nas proximidades da vila de Arnah, no lado sírio do Monte Hermon, um setor guarnecido pelo contingente nepalês da força criada em 1974. Israel iniciou uma investigação sobre o ocorrido.
+
+De acordo com as primeiras reconstruções das FDI, teria se tratado de um projétil “perdido” que atingiu acidentalmente um posto avançado no nevado Monte Hermon. As tropas estavam realizando “tiros de interdição contra rotas de infiltração em áreas abertas” e o tiro teria errado o alvo por 1.300 metros, acabando por atingir o posto da ONU e matando imediatamente três soldados. Oito militares, incluindo duas mulheres, ficaram feridos, e quatro deles foram internados em hospitais israelenses, onde uma das vítimas acabou falecendo.
+
+O novo primeiro-ministro, Gadi Eisenkot, expressou imediatamente seu “profundo pesar”, reiterando “o compromisso de Israel com a segurança do pessoal da ONU”. Por sua vez, o secretário-geral das Nações Unidas, Antonio Guterres, afirmou que “Israel reconheceu ter atingido o posto de forma involuntária e anunciou uma investigação”. Enquanto isso, na manhã desta quinta-feira, o exército de Telaviv ordenou a suspensão de todos os bombardeios de artilharia e morteiros nas frentes síria e libanesa até a conclusão da investigação. é o que relata a mídia israelense.
+
+A interpretação do Ministério das Relações Exteriores da Síria foi contundente, tendo definido o episódio como um “ataque flagrante”, parte de uma “escalada contínua” contra o território sírio “por meio de incursões militares, ataques repetidos e a violação da soberania nacional”. Trata-se, segundo o representante de Damasco na ONU, de uma violação do Acordo de Desengajamento de 1974 e de uma consequência das políticas do governo israelense adotadas desde 8 de dezembro de 2024 (dia em que o ex-presidente Bashar al Assad foi derrubado). A posição do governo de Katmandu também foi clara. O primeiro-ministro nepalês, Balendra Shah, condenou o ocorrido: “Este ataque aos nossos soldados da paz, que encheram o Nepal de orgulho ao atuarem na linha de frente em condições difíceis para proteger a paz no mundo, é inaceitável”, afirmou. Está prevista também a visita de uma delegação do país tanto à Síria quanto a Israel, liderada pelo ministro das Relações Exteriores do Nepal. é o que teria sido informado por funcionários do governo ao “The Katmandu Post”.
+
+“Em momentos como este, o caminho mais sensato é o da paciência. Exortamos todas as partes a darem provas de moderação, a manterem os canais de comunicação abertos e a permitirem que a ONU e Israel concluam suas investigações. O trabalho de redução da tensão entre os países vizinhos continua e não se deve permitir que um único evento trágico o interrompa”. Foi o que afirmou Tom Barrack, embaixador dos EUA na Turquia e representante especial de Donald Trump para a Síria e o Iraque, em uma declaração divulgada no X, após as notícias vindas da Síria. A União Europeia expressou “pesar” pelo ocorrido por meio do porta-voz da Comissão, que também manifestou satisfação com a abertura da investigação sobre o caso. A União Europeia reiterou, em seguida, seu apelo a Israel para que “respeite a zona de interposição desmilitarizada” e os termos do acordo de retirada das forças de 1974. A afirmação foi feita em um comunicado pelo porta-voz do Serviço Europeu para a Ação Externa.
+
+=== NOTÍCIA 17 · editoria sugerida: Religião ===
+Título: Papa sobre dependências: fragilidade se transformou em lucro. Reprimir não basta
+Deram: Vatican News (1 veículo)
+Resumo: Leão XIV advertiu para a profunda desumanização que as dependências provocam, com o agravante de transformar a fragilidade das pessoas em fonte de lucro. "Ninguém se salva sozinho; renascemos quando estamos juntos, caminhando lado a lado, reconstruindo laços autênticos." Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/papa/news/2026-12/papa-leao-xiv-audiencia-recuperacao-prevencao-toxicodependencia.html
+
+--- Texto da reportagem (Vatican News) ---
+As toxicodependências foram tema de audiência hoje no Vaticano. O Papa Leão recebeu profissionais e representantes de comunidades terapêuticas da Itália, junto a voluntários, familiares e jovens que estão enfrentando ou já percorreram um caminho de renascimento.
+
+Em seu discurso, o Pontífice reiterou a importância da colaboração entre as instituições estatais, o tecido social, as famílias e as comunidades eclesiais. Trata-se de uma necessidade moral e civil, afirmou, diante de feridas profundas e complexas como as provocadas pelas dependências. Para o trabalho de prevenção e tratamento, o Papa indicou olhar para a realidade sem preconceitos e sem pretender ter soluções fáceis.
+
+"Muitas vezes, o mal-estar existencial e as dependências são apresentados como um problema restrito às periferias, entre os mais pobres e os imigrantes. A realidade nos mostra, porém, que o mal-estar espiritual atravessa transversalmente todos os ambientes, todas as gerações e todas as classes sociais."
+
+Mudam as substâncias, os contextos e as formas de mascarar a fragilidade, disse o Papa, mas o vazio interior e a perda de sentido podem estar presentes tanto nas ruas mais marginalizadas quanto nos locais de trabalho, de sucesso e de poder.
+
+Para o Santo Padre, as drogas tradicionais ou sintéticas, o abuso de álcool, o jogo de azar e as novas dependências digitais e comportamentais são formas de escravidão que hoje ameaçam a liberdade humana, e em todas elas existe uma profunda desumanização sobre a qual insistem a especulação e negócios de grande porte.
+
+“Todas as dependências são facetas diferentes da mesma sede insaciável, ilusões que prometem alívio e acabam roubando o futuro e envenenando a mente e o coração. é indispensável combatê-las todas com coerência, sem ceder à chantagem econômica dos lucros que muitas vezes as alimentam. Penso, em particular, na praga do jogo, que devora as economias das famílias, destrói a dignidade do trabalho e transforma a fragilidade das pessoas em fonte de lucro.”
+
+Quanto à raiz das dependências, o Pontífice inclui a tentativa ilusória de suportar ritmos desumanos de trabalho, como maneira de anestesiar o cansaço ou a ansiedade. Todavia, apontou, uma sociedade que não valoriza os limites, a lentidão e a fragilidade acaba gerando uma necessidade contínua de fuga. Mas quando o ser humano é reduzido ao seu desempenho, mais cedo ou mais tarde ele desaba e clama por socorro.
+
+Ninguém é definido para sempre por seu fracasso, afirmou o Papa, mas que cada pessoa tem a possibilidade de se redimir e recomeçar: "A experiência das comunidades nos mostra uma verdade essencial: isso nunca acontece na solidão; ninguém se salva sozinho; renascemos quando estamos juntos, caminhando lado a lado, reconstruindo laços autênticos". Dirigindo-se diretamente aos jovens, recordou que cada um é necessário e único.
+
+No horizonte da recuperação, Leão XIV recordou a importância das regras, mas advertiu quanto à repressão que, por si só, "nunca é suficiente para curar o coração humano; pelo contrário, quando se torna a única resposta, acaba quase sempre atingindo os mais fracos e os mais desfavorecidos, deixando intactas as causas profundas do mal-estar e as grandes redes de interesse que lucram com isso".
+
+Assim, educar, prevenir, acompanhar e oferecer novas possibilidades são os verdadeiros pilares de uma justiça que se propõe a ser humana, mas também da segurança para todos os cidadãos. Concluindo, o Pontífice se dirigiu novamente à juventude:
+
+"Queridos jovens, ao olhar para os rostos de vocês, vejo o cansaço da jornada, mas também a luz daqueles que escolheram a vida. Não tenham medo de suas fragilidades: justamente ali onde se sentiram mais fracos, floresceu uma vida nova, capaz de ajudar outros irmãos e irmãs a não desistirem. A todos vocês — jovens, famílias, profissionais, educadores, servidores públicos — gostaria de dizer: não se cansem e não parem. Mesmo quando o caminho é íngreme ou os resultados parecem demorar, lembrem-se de que sempre há mais um passo possível para cada um. Caminhemos juntos, apoiando-nos mutuamente, para que cada pessoa possa redescobrir a beleza de sua dignidade".
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Sem sessão marcada.
+Câmara:
+- Sem evento principal.
