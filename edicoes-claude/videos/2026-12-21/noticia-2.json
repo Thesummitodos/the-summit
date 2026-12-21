@@ -1,0 +1,497 @@
+{
+ "formato": "lousa",
+ "noticia": 2,
+ "titulo": "BC limita a R$ 7 mil o dinheiro recebido à noite e em fim de semana",
+ "editoria": "Economia e Mercados · Seu bolso · Pix",
+ "manchete": "Pix à noite: BC limita a R$ 7 mil o que você recebe",
+ "youtube": {
+  "titulo": "O dinheiro que cai no seu Pix à noite vai ficar preso? O que o BC mudou",
+  "descricao": "O Banco Central aprovou em 18 de dezembro de 2026 uma resolução que limita o uso do dinheiro recebido entre 20h e 6h, nos fins de semana e nos feriados. O teto é de R$ 7 mil para pessoa física e de R$ 30 mil para pessoas jurídicas não autorizadas a funcionar pelo BC.\n\nO que passar do limite só pode ser movimentado a partir das 6h do primeiro dia útil seguinte. A regra vale para todo o sistema de pagamentos, inclusive o Pix, e o objetivo é dificultar a fuga rápida do dinheiro de fraudes.\n\nEntre 1º de janeiro e 28 de fevereiro de 2027, os bancos devem avisar os clientes. A partir de 1º de março de 2027, a regra é obrigatória. Quem precisa de mais pode pedir ao banco um limite maior, e o banco avalia o risco e registra a decisão.\n\nNo vídeo, voltamos ao começo do Pix, em 2016, passamos pela trava noturna de 2021 e explicamos como a regra nova pesa no bolso de quem recebe valores altos fora do horário comercial.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\nFontes: Times Brasil (CNBC), Agência Brasil, Money Times, Istoé Dinheiro, Bloomberg Línea, Gazeta do Povo, g1.",
+  "tags": ["Pix", "Banco Central", "limite Pix", "Pix à noite", "golpe do Pix", "fraude Pix", "resolução BC", "MED", "seu bolso", "economia"]
+ },
+ "miniatura": { "texto": "Seu Pix vai *travar*?", "apoio": "Novo limite do BC: R$ 7 mil", "foto": "Banco Central do Brasil Brasília" },
+ "short": { "manchete": "Dinheiro do Pix à noite: só R$ 7 mil", "cenas": [0, 1, 26, 45] },
+ "fontes": [
+  { "veiculo": "Times Brasil (CNBC)", "titulo": "BC limita uso de valores recebidos à noite e em fins de semana", "url": "https://timesbrasil.com.br/brasil/bc-limita-uso-de-valores-recebidos-a-noite-e-em-fins-de-semana/" },
+  { "veiculo": "Agência Brasil", "titulo": "Documentos do BC mostram que bases do Pix foram lançadas em 2018", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/documentos-do-bc-mostram-que-bases-do-pix-foram-lancadas-em-2018" },
+  { "veiculo": "Money Times", "titulo": "Pix completa cinco anos neste domingo e já movimenta R$ 30 trilhões por ano", "url": "https://www.moneytimes.com.br/pix-completa-cinco-anos-neste-domingo-e-ja-movimenta-r-30-trilhoes-por-ano-vtra/" },
+  { "veiculo": "Bloomberg Línea", "titulo": "Segurança no Pix: 12 medidas simples evitam golpes em transferência instantânea (27/08/2021)", "url": "https://www.bloomberglinea.com.br/2021/08/27/seguranca-no-pix-12-medidas-simples-evitam-golpes-em-transferencia-instantanea/" },
+  { "veiculo": "Istoé Dinheiro", "titulo": "Teto de R$ 15 mil no Pix: entenda (06/09/2025)", "url": "https://istoedinheiro.com.br/teto-15-mil-pix-entenda" },
+  { "veiculo": "Gazeta do Povo", "titulo": "Regras do Pix limitam transferências e retêm valores por até 72 horas (27/04/2026)", "url": "https://www.gazetadopovo.com.br/economia/regras-do-pix-limitam-transferencias-a-r-1-mil-e-retem-valores-por-ate-72-horas-entenda-mudancas/" },
+  { "veiculo": "g1", "titulo": "Limites do BC para dinheiro recebido fora do horário comercial (21/12/2026)", "url": "https://g1.globo.com/economia/" }
+ ],
+ "cenas": [
+  { "ato": "inicio", "capitulo": "Sábado à *noite*.", "quadro": "novo",
+   "fala": "Sábado, nove da noite. Você vendeu uma moto usada, e o comprador acaba de mandar o Pix. O dinheiro caiu na conta.",
+   "elementos": [
+    { "id": "voce", "boneco": "comemorando", "item": "celular", "onde": "centro", "tam": "m", "rotulo": "Você", "em": "Sábado" },
+    { "id": "moto", "foto": "Honda CG 125 motocicleta", "legenda": "Moto", "onde": "esq", "tam": "p", "em": "moto", "reserva": "moto" },
+    { "id": "rel21", "icone": "relogio", "onde": "alto", "tam": "p", "rotulo": "21h", "em": "nove" },
+    { "id": "din1", "icone": "dinheiro", "onde": "dir", "em": "caiu" }
+   ],
+   "setas": [ { "de": "din1", "para": "voce", "em": "caiu", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Sábado à *noite*.", "quadro": "mesmo",
+   "fala": "Imagine que foram 12 mil reais. Pela regra nova do Banco Central, só 7 mil poderiam sair daquela conta até as 6h da segunda-feira.",
+   "elementos": [
+    { "id": "n12", "numero": "R$ 12 mil", "onde": "baixo", "em": "12 mil reais" },
+    { "id": "banco1", "icone": "banco", "onde": "dir_baixo", "rotulo": "R$ 7 mil", "em": "7 mil" },
+    { "id": "cad1", "icone": "cadeado", "onde": "esq_baixo", "tam": "p", "em": "segunda-feira" }
+   ],
+   "setas": [ { "de": "n12", "para": "banco1", "em": "7 mil", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Sábado à *noite*.", "quadro": "novo",
+   "fala": "Para entender por que isso existe, vamos voltar no tempo e ver como o Pix nasceu e como as travas de segurança foram aparecendo.",
+   "elementos": [
+    { "id": "ampu", "icone": "ampulheta", "onde": "centro", "tam": "g", "em": "tempo" },
+    { "id": "voce0", "boneco": "pensando", "espelhar": true, "onde": "dir_baixo", "tam": "p", "em": "Pix" }
+   ],
+   "setas": [ { "de": "voce", "para": "ampu", "rotulo": "voltar", "em": "voltar", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "Em dezembro de 2016, o presidente do Banco Central, Ilan Goldfajn, lançou a Agenda BC+, com a meta de deixar o sistema financeiro mais eficiente.",
+   "elementos": [
+    { "id": "ilan", "rosto": "Ilan Goldfajn", "onde": "esq", "rotulo": "Ilan Goldfajn", "em": "Ilan Goldfajn" },
+    { "id": "fdez16", "icone": "folhinha", "texto_icone": "DEZ|2016", "onde": "alto", "em": "dezembro de 2016" },
+    { "id": "bcmais", "icone": "documento", "onde": "dir", "rotulo": "BC+", "em": "Agenda BC+" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "mesmo",
+   "fala": "Em maio de 2018, o BC criou o Lift, um laboratório de inovações financeiras, e um grupo de trabalho para estudar pagamentos instantâneos.",
+   "elementos": [
+    { "id": "fmai18", "icone": "folhinha", "texto_icone": "MAI|2018", "onde": "dir_alto", "em": "maio de 2018" },
+    { "id": "lift", "icone": "notebook", "onde": "baixo", "rotulo": "Lift", "em": "Lift" },
+    { "id": "gt", "icone": "grupo", "onde": "esq_baixo", "em": "grupo de trabalho" }
+   ],
+   "setas": [ { "de": "fdez16", "para": "fmai18", "em": "maio de 2018" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "O grupo reuniu cerca de 130 representantes de bancos, escritórios de advocacia, consultorias e governo. Em 21 de dezembro de 2018, o BC divulgou as bases do Pix.",
+   "elementos": [
+    { "id": "grp130", "icone": "grupo", "onde": "alto", "tam": "g", "em": "bancos" },
+    { "id": "n130", "numero": "130", "onde": "esq_alto", "rotulo": "representantes", "em": "130 representantes" },
+    { "id": "fdez21", "icone": "folhinha", "texto_icone": "DEZ|21", "onde": "dir_alto", "em": "21 de dezembro de 2018" },
+    { "id": "bc1", "icone": "banco", "onde": "baixo", "tam": "p", "rotulo": "Banco Central", "em": "bases" }
+   ],
+   "setas": [ { "de": "grp130", "para": "fdez21", "em": "divulgou", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "O nome Pix foi anunciado em fevereiro de 2020 por Roberto Campos Neto, então presidente do BC. Em outubro, o serviço ficou gratuito para pessoas físicas.",
+   "elementos": [
+    { "id": "campos", "rosto": "Roberto Campos Neto", "onde": "esq", "rotulo": "Campos Neto", "em": "Roberto Campos Neto" },
+    { "id": "pixet", "icone": "etiqueta", "texto_icone": "Pix", "onde": "centro", "em": "nome Pix" },
+    { "id": "gratis", "icone": "carimbo", "texto_icone": "GRÁTIS", "onde": "dir", "em": "gratuito" },
+    { "id": "pf", "icone": "pessoa", "onde": "dir_baixo", "tam": "p", "em": "pessoas físicas" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+   "fala": "O lançamento oficial veio em 16 de novembro de 2020, funcionando 24 horas por dia. Dinheiro que anda a qualquer hora também pode fugir a qualquer hora.",
+   "elementos": [
+    { "id": "fnov20", "icone": "folhinha", "texto_icone": "NOV|16", "onde": "alto", "em": "16 de novembro de 2020" },
+    { "id": "rel24", "icone": "relogio", "onde": "centro", "rotulo": "24h", "em": "24 horas" },
+    { "id": "bon8a", "boneco": "segurando", "item": "celular", "onde": "esq_baixo", "em": "Dinheiro" },
+    { "id": "bon8b", "boneco": "segurando", "item": "celular", "espelhar": true, "onde": "dir_baixo", "em": "fugir" }
+   ],
+   "setas": [ { "de": "bon8a", "para": "bon8b", "em": "anda", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "mesmo",
+   "fala": "Hoje, cerca de 170 milhões de adultos e mais de 20 milhões de empresas usam o Pix. Em 2024, ele movimentou R$ 26,4 trilhões.",
+   "elementos": [
+    { "id": "n170", "numero": "170 milhões", "onde": "esq", "tam": "p", "dx": -60, "rotulo": "adultos", "em": "170 milhões" },
+    { "id": "emp20", "icone": "empresa", "onde": "dir", "rotulo": "20 milhões", "em": "20 milhões" },
+    { "id": "pilha26", "icone": "pilha_dinheiro", "onde": "dir_alto", "rotulo": "R$ 26,4 trilhões", "em": "26,4 trilhões" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O susto de *2021*.", "quadro": "novo",
+   "fala": "Em agosto de 2021, o Pix tinha menos de um ano, e crescia o medo do sequestro relâmpago, quando a vítima é obrigada a fazer transferências.",
+   "elementos": [
+    { "id": "fago21", "icone": "folhinha", "texto_icone": "AGO|2021", "onde": "alto", "em": "agosto de 2021" },
+    { "id": "bon10", "boneco": "mao_na_cabeca", "onde": "centro", "em": "sequestro" },
+    { "id": "alert10", "icone": "alerta", "onde": "dir", "em": "relâmpago" },
+    { "id": "cel10", "icone": "celular", "onde": "baixo", "em": "transferências" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O susto de *2021*.", "quadro": "mesmo",
+   "fala": "Em 27 de agosto de 2021, o BC anunciou 12 medidas de segurança, depois de pedidos dos bancos. A principal mirava a noite.",
+   "elementos": [
+    { "id": "banco11", "icone": "banco", "onde": "esq_alto", "em": "bancos" },
+    { "id": "bc2", "foto": "Edifício-sede do Banco Central do Brasil", "legenda": "BC", "onde": "dir_alto", "tam": "p", "em": "BC", "reserva": "banco" },
+    { "id": "c12", "icone": "caixa", "texto_icone": "12", "onde": "esq_baixo", "em": "12 medidas" }
+   ],
+   "setas": [ { "de": "banco11", "para": "bc2", "rotulo": "pedem", "em": "pedidos", "cor": "vermelho" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O susto de *2021*.", "quadro": "novo",
+   "fala": "Entre 20h e 6h, transferências entre pessoas físicas ficariam limitadas a R$ 1 mil, valendo para Pix, TED e transferência dentro do mesmo banco.",
+   "elementos": [
+    { "id": "fcel12", "foto": "Mobile banking smartphone", "legenda": "Aplicativo", "onde": "alto", "dy": -70, "tam": "p", "em": "transferências", "reserva": "celular" },
+    { "id": "rel12", "icone": "relogio", "onde": "centro", "tam": "p", "dy": 40, "rotulo": "20h às 6h", "em": "20h e 6h" },
+    { "id": "c1mil", "icone": "caixa", "texto_icone": "R$ 1 mil", "onde": "dir", "em": "R$ 1 mil" },
+    { "id": "ipix", "icone": "celular", "onde": "esq_baixo", "tam": "p", "rotulo": "Pix", "em": "Pix" },
+    { "id": "ited", "icone": "banco", "onde": "baixo", "tam": "p", "rotulo": "TED", "em": "TED" },
+    { "id": "imesmo", "icone": "documento", "onde": "dir_baixo", "tam": "p", "rotulo": "mesmo banco", "em": "mesmo banco" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O susto de *2021*.", "quadro": "novo",
+   "fala": "Aumentar o limite pelo aplicativo passou a levar de 24 a 48 horas. Assim, ninguém conseguia liberar tudo na hora, nem sob pressão de um bandido.",
+   "elementos": [
+    { "id": "bon13", "boneco": "apontando", "onde": "esq", "em": "aplicativo" },
+    { "id": "amp13", "icone": "ampulheta", "onde": "centro", "rotulo": "24 a 48 h", "em": "24 a 48 horas" },
+    { "id": "pilha13", "icone": "pilha_dinheiro", "onde": "dir_alto", "em": "tudo" },
+    { "id": "cad13", "icone": "cadeado", "onde": "dir", "tam": "p", "em": "liberar" }
+   ],
+   "setas": [ { "de": "cad13", "para": "pilha13", "em": "liberar" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O susto de *2021*.", "quadro": "novo",
+   "fala": "O cliente também podia escolher quando a noite começava, às 20h ou às 22h, e baixar o limite a qualquer momento.",
+   "elementos": [
+    { "id": "p20", "icone": "placa", "texto_icone": "20h", "onde": "esq", "em": "20h" },
+    { "id": "p22", "icone": "placa", "texto_icone": "22h", "onde": "dir", "em": "22h" },
+    { "id": "queda14", "icone": "queda", "onde": "baixo", "em": "baixar" }
+   ],
+   "setas": [ { "de": "p22", "para": "queda14", "em": "baixar", "curva": 1 } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O susto de *2021*.", "quadro": "novo",
+   "fala": "Em 16 de novembro de 2021, no primeiro aniversário do Pix, entrou em vigor o MED, o Mecanismo Especial de Devolução, para tentar recuperar dinheiro de golpes.",
+   "elementos": [
+    { "id": "fnov21", "icone": "folhinha", "texto_icone": "NOV|16", "onde": "alto", "em": "16 de novembro de 2021" },
+    { "id": "med", "icone": "caixa", "texto_icone": "MED", "onde": "centro", "em": "MED" },
+    { "id": "bon15", "boneco": "segurando", "item": "moeda", "onde": "baixo", "em": "recuperar" }
+   ],
+   "setas": [ { "de": "med", "para": "bon15", "em": "Devolução", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "O susto de *2021*.", "quadro": "geral",
+   "fala": "Era a primeira grande trava do Pix: não proibia nada, só limitava quanto podia sair de madrugada. Quem precisasse de mais, esperava.",
+   "elementos": [],
+   "setas": [
+    { "de": "fdez16", "para": "fmai18", "em": "primeira grande trava" },
+    { "de": "fmai18", "para": "fnov20", "em": "não proibia nada" },
+    { "de": "fnov20", "para": "fnov21", "em": "madrugada" }
+   ],
+   "marcas": [ { "alvo": "cad13", "tipo": "circulo", "em": "primeira grande trava", "cor": "vermelho" } ] },
+  { "ato": "inicio", "capitulo": "Os golpes *continuam*.", "quadro": "novo",
+   "fala": "Em setembro de 2025, o BC apertou de novo: instituições de pagamento sem autorização do BC ficaram com teto de R$ 15 mil por transação.",
+   "elementos": [
+    { "id": "fset25", "icone": "folhinha", "texto_icone": "SET|2025", "onde": "alto", "em": "setembro de 2025" },
+    { "id": "emp17", "icone": "empresa", "onde": "centro", "rotulo": "sem autorização", "em": "sem autorização" },
+    { "id": "c15", "icone": "caixa", "texto_icone": "R$ 15 mil", "onde": "dir", "em": "R$ 15 mil" },
+    { "id": "teto", "icone": "carimbo", "texto_icone": "TETO", "onde": "dir_baixo", "em": "teto" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Os golpes *continuam*.", "quadro": "mesmo",
+   "fala": "Essas instituições somam menos de 3% das contas, e o limite atinge menos de 0,03% das transações, segundo o BC.",
+   "elementos": [
+    { "id": "n3", "numero": "3%", "onde": "esq", "rotulo": "das contas", "em": "menos de 3%" },
+    { "id": "n003", "numero": "0,03%", "onde": "baixo", "rotulo": "das transações", "em": "0,03%" }
+   ],
+   "setas": [
+    { "de": "n3", "para": "c15", "em": "menos de 3%" },
+    { "de": "n003", "para": "c15", "em": "limite atinge", "curva": -1 }
+   ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Os golpes *continuam*.", "quadro": "novo",
+   "fala": "Em 2026, o MED ganhou uma versão 2.0, obrigatória para todos os bancos desde 2 de fevereiro. O dinheiro pode ser rastreado mesmo dividido em várias contas.",
+   "elementos": [
+    { "id": "med2", "icone": "carimbo", "texto_icone": "MED 2.0", "onde": "alto", "em": "2.0" },
+    { "id": "pilha19", "icone": "pilha_dinheiro", "onde": "esq", "em": "dinheiro" },
+    { "id": "b19a", "icone": "banco", "onde": "dir_alto", "tam": "p", "em": "várias contas" },
+    { "id": "b19b", "icone": "banco", "onde": "dir", "tam": "p", "em": "várias contas" },
+    { "id": "b19c", "icone": "banco", "onde": "dir_baixo", "tam": "p", "em": "várias contas" },
+    { "id": "lupa19", "icone": "lupa", "onde": "baixo", "em": "rastreado" }
+   ],
+   "setas": [
+    { "de": "pilha19", "para": "b19a", "em": "dividido" },
+    { "de": "pilha19", "para": "b19b", "em": "dividido" },
+    { "de": "pilha19", "para": "b19c", "em": "dividido" },
+    { "de": "lupa19", "para": "b19c", "em": "rastreado", "cor": "vermelho" }
+   ], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Os golpes *continuam*.", "quadro": "novo",
+   "fala": "Os bancos também podem segurar por até 72 horas um Pix estranho, como um valor alto em horário atípico. Em celular novo, o limite é R$ 200 por operação.",
+   "elementos": [
+    { "id": "rel72", "icone": "relogio", "onde": "esq_alto", "rotulo": "72h", "em": "72 horas" },
+    { "id": "cel200", "icone": "celular", "onde": "esq_baixo", "rotulo": "R$ 200", "em": "celular novo" },
+    { "id": "bon20", "boneco": "pensando", "onde": "centro", "em": "R$ 200" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Os golpes *continuam*.", "quadro": "novo",
+   "fala": "Mesmo assim, recuperar o dinheiro de um golpe leva tempo: até cerca de 11 dias depois da contestação oficial da vítima.",
+   "elementos": [
+    { "id": "cal11", "icone": "calendario", "onde": "centro", "em": "tempo" },
+    { "id": "n11", "numero": "11", "onde": "esq", "rotulo": "dias", "em": "11 dias" },
+    { "id": "bon21", "boneco": "mao_na_cabeca", "onde": "dir", "rotulo": "Vítima", "em": "vítima" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "inicio", "capitulo": "Os golpes *continuam*.", "quadro": "geral",
+   "fala": "É nesse cenário que chega a regra desta semana. E ela olha para outro ponto: não só o dinheiro que sai, mas o que acabou de chegar.",
+   "elementos": [],
+   "setas": [ { "de": "cal11", "para": "voce", "rotulo": "chegou", "em": "acabou de chegar", "cor": "vermelho" } ],
+   "marcas": [ { "alvo": "voce", "tipo": "circulo", "em": "chega a regra", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "A *virada*.", "quadro": "novo",
+   "fala": "Até aqui, a história. Agora, o que aconteceu: na sexta-feira, 18 de dezembro, o Banco Central aprovou uma resolução que limita o uso do dinheiro recebido.",
+   "elementos": [
+    { "id": "bc3", "foto": "Banco Central Brasília fachada", "legenda": "Banco Central", "onde": "alto", "tam": "p", "em": "Banco Central", "reserva": "banco" },
+    { "id": "fdez18", "icone": "folhinha", "texto_icone": "DEZ|18", "onde": "esq", "em": "18 de dezembro" },
+    { "id": "aprov", "icone": "carimbo", "texto_icone": "APROVADO", "onde": "dir", "em": "aprovou" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *virada*.", "quadro": "mesmo",
+   "fala": "Ela vale para todo o sistema de pagamentos, inclusive o Pix. Quem recebe passa a ter um limite sobre o que pode fazer com esse dinheiro.",
+   "elementos": [
+    { "id": "cel24", "icone": "celular", "onde": "centro", "tam": "p", "dy": 60, "rotulo": "Pix", "em": "Pix" },
+    { "id": "bon24", "boneco": "segurando", "item": "moeda", "onde": "baixo", "tam": "p", "dy": 80, "em": "recebe" },
+    { "id": "cad24", "icone": "cadeado", "onde": "dir_baixo", "tam": "p", "em": "limite" },
+    { "id": "fcel24", "icone": "chip", "onde": "esq_baixo", "tam": "p", "rotulo": "Pagamentos", "em": "sistema de pagamentos" }
+   ],
+   "setas": [ { "de": "cel24", "para": "bon24", "em": "recebe", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "A *virada*.", "quadro": "novo",
+   "fala": "Em 2021, o foco era quanto você mandava à noite. Agora, o foco é o dinheiro que entra nesses horários, e o que dá para fazer com ele.",
+   "elementos": [
+    { "id": "f2021", "icone": "folhinha", "texto_icone": "ANO|2021", "onde": "esq_alto", "em": "2021" },
+    { "id": "bon25a", "boneco": "parado", "onde": "esq", "em": "mandava" },
+    { "id": "cel25a", "icone": "celular", "onde": "esq_baixo", "tam": "p", "em": "você" },
+    { "id": "f2026", "icone": "folhinha", "texto_icone": "ANO|2026", "onde": "dir_alto", "em": "Agora" },
+    { "id": "bon25b", "boneco": "parado", "espelhar": true, "onde": "dir", "em": "dinheiro" },
+    { "id": "cel25b", "icone": "celular", "onde": "dir_baixo", "tam": "p", "em": "horários" }
+   ],
+   "setas": [
+    { "de": "cel25a", "para": "bon25a", "em": "mandava", "fluxo": "moeda" },
+    { "de": "bon25b", "para": "cel25b", "em": "entra", "fluxo": "moeda", "cor": "vermelho" }
+   ],
+   "marcas": [ { "alvo": "cel25b", "tipo": "circulo", "em": "entra", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que a regra *diz*.", "quadro": "novo",
+   "fala": "A restrição vale para recursos recebidos entre 20h e 6h, nos fins de semana e nos feriados. Fora desses horários, essa regra não se aplica.",
+   "elementos": [
+    { "id": "rel26", "icone": "relogio", "onde": "alto", "rotulo": "20h às 6h", "em": "20h e 6h" },
+    { "id": "sabdom", "icone": "placa", "texto_icone": "sáb e dom", "onde": "esq", "em": "fins de semana" },
+    { "id": "feriado", "icone": "etiqueta", "texto_icone": "FERIADO", "onde": "dir", "em": "feriados" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que a regra *diz*.", "quadro": "mesmo",
+   "fala": "Pessoa física, incluindo empresário individual, pode usar até R$ 7 mil desse dinheiro. Pessoa jurídica não autorizada a funcionar pelo BC, até R$ 30 mil.",
+   "elementos": [
+    { "id": "bon27", "boneco": "parado", "onde": "esq_baixo", "em": "Pessoa física" },
+    { "id": "cx7", "icone": "caixa", "texto_icone": "R$ 7 mil", "onde": "centro", "em": "R$ 7 mil" },
+    { "id": "emp27", "icone": "empresa", "onde": "dir_baixo", "em": "Pessoa jurídica" },
+    { "id": "cx30", "icone": "caixa", "texto_icone": "R$ 30 mil", "onde": "baixo", "em": "R$ 30 mil" }
+   ], "setas": [],
+   "marcas": [
+    { "alvo": "cx7", "tipo": "circulo", "em": "R$ 7 mil", "cor": "vermelho" },
+    { "alvo": "cx30", "tipo": "circulo", "em": "R$ 30 mil", "cor": "vermelho" }
+   ] },
+  { "ato": "meio", "capitulo": "O que a regra *diz*.", "quadro": "novo",
+   "fala": "Atenção ao detalhe: o limite é acumulado. São R$ 7 mil no total das operações com aquele dinheiro, e não R$ 7 mil por pagamento.",
+   "elementos": [
+    { "id": "pilha28", "icone": "pilha_dinheiro", "onde": "esq", "em": "dinheiro" },
+    { "id": "pac1", "icone": "pacote", "onde": "alto", "tam": "p", "em": "operações" },
+    { "id": "pac2", "icone": "pacote", "onde": "centro", "tam": "p", "em": "operações" },
+    { "id": "pac3", "icone": "pacote", "onde": "baixo", "tam": "p", "em": "operações" },
+    { "id": "cx28", "icone": "caixa", "texto_icone": "R$ 7 mil", "onde": "dir", "em": "no total" }
+   ],
+   "setas": [
+    { "de": "pilha28", "para": "pac1", "em": "operações" },
+    { "de": "pilha28", "para": "pac2", "em": "operações" },
+    { "de": "pilha28", "para": "pac3", "em": "operações" }
+   ],
+   "marcas": [ { "alvo": "cx28", "tipo": "sublinha", "em": "acumulado", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que a regra *diz*.", "quadro": "novo",
+   "fala": "E o que passa do limite? Fica parado até as 6h do primeiro dia útil seguinte. Dinheiro recebido na sexta à noite só se libera na segunda de manhã.",
+   "elementos": [
+    { "id": "pilha29", "icone": "pilha_dinheiro", "onde": "esq", "em": "limite" },
+    { "id": "cad29", "icone": "cadeado", "onde": "esq_baixo", "tam": "p", "em": "parado" },
+    { "id": "sex", "icone": "etiqueta", "texto_icone": "SEX", "onde": "dir_alto", "em": "sexta" },
+    { "id": "seg", "icone": "etiqueta", "texto_icone": "SEG", "onde": "dir_baixo", "em": "segunda de manhã" },
+    { "id": "rel29", "icone": "relogio", "onde": "esq_alto", "tam": "p", "rotulo": "6h", "em": "6h" }
+   ],
+   "setas": [ { "de": "sex", "para": "seg", "em": "segunda de manhã" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "O que *não* vale.", "quadro": "novo",
+   "fala": "O limite só vale para dinheiro que entrou nesses períodos. O resto do dinheiro da conta fica fora dessa regra.",
+   "elementos": [
+    { "id": "cofre", "icone": "caixa_forte", "onde": "centro", "tam": "g", "em": "limite" },
+    { "id": "etrec", "icone": "etiqueta", "texto_icone": "recebido à noite", "onde": "esq", "em": "entrou" },
+    { "id": "etresto", "icone": "etiqueta", "texto_icone": "o resto", "onde": "dir", "em": "O resto" }
+   ],
+   "setas": [], "marcas": [ { "alvo": "etrec", "tipo": "circulo", "em": "entrou", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que *não* vale.", "quadro": "mesmo",
+   "fala": "Cheque especial e outros limites de crédito pré-aprovados não contam como saldo anterior. Não dá para usar o crédito para driblar a regra.",
+   "elementos": [
+    { "id": "cartao", "icone": "cartao", "onde": "dir_alto", "rotulo": "cheque especial", "em": "Cheque especial" },
+    { "id": "cad31", "icone": "cadeado", "onde": "baixo", "tam": "p", "em": "saldo anterior" }
+   ],
+   "setas": [ { "de": "cartao", "para": "cad31", "em": "usar o crédito", "curva": 1 } ],
+   "marcas": [ { "alvo": "cartao", "tipo": "x", "em": "driblar", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que *não* vale.", "quadro": "novo",
+   "fala": "Dividir em vários pagamentos pequenos também não adianta. Segundo o g1, os bancos somam as transações feitas e as agendadas.",
+   "elementos": [
+    { "id": "pq1", "icone": "pacote", "onde": "esq_alto", "tam": "p", "em": "pagamentos" },
+    { "id": "pq2", "icone": "pacote", "onde": "esq", "tam": "p", "em": "pagamentos" },
+    { "id": "pq3", "icone": "pacote", "onde": "esq_baixo", "tam": "p", "em": "pagamentos" },
+    { "id": "pq4", "icone": "pacote", "onde": "alto", "tam": "p", "em": "pequenos" },
+    { "id": "pq5", "icone": "pacote", "onde": "baixo", "tam": "p", "em": "pequenos" },
+    { "id": "bal", "icone": "balanca", "onde": "centro", "tam": "g", "em": "somam" },
+    { "id": "agend", "icone": "calendario", "onde": "dir", "rotulo": "agendadas", "em": "agendadas" }
+   ],
+   "setas": [
+    { "de": "pq1", "para": "bal", "em": "somam" },
+    { "de": "pq2", "para": "bal", "em": "somam" },
+    { "de": "pq3", "para": "bal", "em": "somam" },
+    { "de": "pq4", "para": "bal", "em": "somam" },
+    { "de": "pq5", "para": "bal", "em": "somam" }
+   ],
+   "marcas": [ { "alvo": "pq4", "tipo": "x", "em": "não adianta", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "O que *não* vale.", "quadro": "novo",
+   "fala": "Os bancos também terão de acompanhar com mais atenção as operações nas duas horas antes e nas duas horas depois desses períodos.",
+   "elementos": [
+    { "id": "lupa33", "icone": "lupa", "onde": "baixo", "em": "acompanhar" },
+    { "id": "rel33", "icone": "relogio", "onde": "centro", "rotulo": "20h às 6h", "em": "desses períodos" },
+    { "id": "h2a", "icone": "etiqueta", "texto_icone": "2h", "onde": "esq", "em": "duas horas antes" },
+    { "id": "h2b", "icone": "etiqueta", "texto_icone": "2h", "onde": "dir", "em": "duas horas depois" }
+   ],
+   "setas": [
+    { "de": "h2a", "para": "rel33", "em": "duas horas antes" },
+    { "de": "rel33", "para": "h2b", "em": "duas horas depois" }
+   ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Por que o *BC* fez.", "quadro": "novo",
+   "fala": "Segundo o BC, o problema é a transferência sucessiva entre contas e instituições, em horários e dias de menor fiscalização.",
+   "elementos": [
+    { "id": "ag34", "foto": "Agência do Bradesco", "legenda": "Agência", "onde": "alto", "tam": "p", "em": "instituições", "reserva": "banco" },
+    { "id": "b34a", "icone": "banco", "onde": "esq", "tam": "p", "em": "sucessiva" },
+    { "id": "b34b", "icone": "banco", "onde": "centro", "tam": "p", "em": "contas" },
+    { "id": "b34c", "icone": "banco", "onde": "dir", "tam": "p", "em": "contas" },
+    { "id": "b34d", "icone": "banco", "onde": "dir_baixo", "tam": "p", "em": "instituições" },
+    { "id": "noite34", "icone": "placa", "texto_icone": "noite", "onde": "esq_baixo", "em": "horários" },
+    { "id": "fds34", "icone": "placa", "texto_icone": "fim de semana", "onde": "baixo", "em": "menor fiscalização" }
+   ],
+   "setas": [
+    { "de": "b34a", "para": "b34b", "em": "sucessiva", "fluxo": "moeda" },
+    { "de": "b34b", "para": "b34c", "em": "sucessiva", "fluxo": "moeda" },
+    { "de": "b34c", "para": "b34d", "em": "sucessiva", "fluxo": "moeda" }
+   ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Por que o *BC* fez.", "quadro": "novo",
+   "fala": "Isso, diz o BC, dificulta identificar as irregularidades e recuperar os valores. Quando o dinheiro pula de conta em conta, fica difícil achar o caminho.",
+   "elementos": [
+    { "id": "b35a", "icone": "banco", "onde": "esq", "tam": "p", "em": "conta em conta" },
+    { "id": "b35b", "icone": "banco", "onde": "centro", "tam": "p", "em": "pula" },
+    { "id": "pin35", "icone": "pin", "onde": "dir", "em": "caminho" },
+    { "id": "lupa35", "icone": "lupa", "onde": "baixo", "em": "identificar" }
+   ],
+   "setas": [
+    { "de": "b35a", "para": "b35b", "em": "pula", "fluxo": "moeda" },
+    { "de": "lupa35", "para": "b35b", "em": "dificulta", "cor": "vermelho" },
+    { "de": "b35b", "para": "pin35", "em": "caminho", "curva": -1 }
+   ],
+   "marcas": [ { "alvo": "lupa35", "tipo": "x", "em": "dificulta", "cor": "vermelho" } ] },
+  { "ato": "meio", "capitulo": "Por que o *BC* fez.", "quadro": "novo",
+   "fala": "Em nota, o BC resumiu o objetivo da mudança. A citação está na tela.",
+   "elementos": [
+    { "id": "cit", "citacao": { "texto": "As mudanças buscam dificultar a rápida movimentação de recursos obtidos em fraudes, especialmente à noite, nos fins de semana e nos feriados.", "autor": "Banco Central, em nota" }, "onde": "centro", "tam": "g", "em": "citação" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Por que o *BC* fez.", "quadro": "novo",
+   "fala": "Os limites, diz o BC, foram definidos para atender à necessidade da ampla maioria dos clientes. Ou seja, o BC aposta que a maioria quase não vai sentir.",
+   "elementos": [
+    { "id": "grp37", "icone": "grupo", "onde": "esq", "tam": "g", "rotulo": "Maioria", "em": "ampla maioria" },
+    { "id": "bon37a", "boneco": "parado", "onde": "centro", "em": "clientes", "balao": { "texto": "ok", "em": "quase não vai sentir", "tipo": "fala" } },
+    { "id": "bon37b", "boneco": "preocupado", "item": "celular", "espelhar": true, "onde": "dir", "em": "sentir" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem *libera*.", "quadro": "novo",
+   "fala": "E se você precisa de mais? Dá para pedir ao banco um limite maior. Ele analisa o risco, olhando seu perfil e sua atividade econômica.",
+   "elementos": [
+    { "id": "bon38", "boneco": "segurando", "item": "documento", "onde": "esq", "em": "precisa de mais", "balao": { "texto": "Mais limite", "em": "limite maior", "tipo": "fala" } },
+    { "id": "banco38", "icone": "banco", "onde": "centro", "em": "pedir" },
+    { "id": "lupa38", "icone": "lupa", "onde": "dir", "rotulo": "perfil", "em": "perfil" }
+   ],
+   "setas": [ { "de": "bon38", "para": "banco38", "em": "pedir", "fluxo": "documento" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem *libera*.", "quadro": "mesmo",
+   "fala": "O banco também olha informações sobre possíveis fraudes e precisa registrar a justificativa. Os limites devem ser revisados pelo menos uma vez por ano.",
+   "elementos": [
+    { "id": "reg39", "icone": "carimbo", "texto_icone": "REGISTRADO", "onde": "alto", "em": "registrar" },
+    { "id": "ano39", "icone": "folhinha", "texto_icone": "1x|ano", "onde": "dir_alto", "em": "uma vez por ano" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem *libera*.", "quadro": "novo",
+   "fala": "Quem mais pode esbarrar na regra? Quem costuma receber e usar valores altos fora do horário comercial, como um pagamento grande recebido num sábado.",
+   "elementos": [
+    { "id": "bon40", "boneco": "carregando", "item": "pacote", "onde": "centro", "em": "receber" },
+    { "id": "loja40", "icone": "loja", "onde": "dir", "em": "usar" },
+    { "id": "floja", "icone": "sacola", "onde": "alto", "dy": -80, "tam": "p", "rotulo": "Horário comercial", "em": "horário comercial" },
+    { "id": "sab40", "icone": "etiqueta", "texto_icone": "SÁB", "onde": "esq_alto", "em": "sábado" },
+    { "id": "moedas40", "icone": "moedas", "onde": "esq_baixo", "em": "valores altos" }
+   ],
+   "setas": [ { "de": "moedas40", "para": "bon40", "em": "pagamento grande", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "meio", "capitulo": "Quem *libera*.", "quadro": "geral",
+   "fala": "Resumindo a regra: limite acumulado, só para o dinheiro recebido fora do horário comercial, e o excedente liberado no próximo dia útil.",
+   "elementos": [],
+   "setas": [
+    { "de": "rel26", "para": "cx7", "em": "limite acumulado" },
+    { "de": "cx30", "para": "cad29", "em": "excedente" },
+    { "de": "cad29", "para": "seg", "em": "próximo dia útil" },
+    { "de": "cartao", "para": "cad31", "em": "dinheiro recebido", "cor": "vermelho" },
+    { "de": "banco38", "para": "cx7", "em": "liberado", "cor": "verde" }
+   ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo",
+   "fala": "Agora, o calendário. De 1º de janeiro a 28 de fevereiro de 2027, os bancos devem avisar os clientes sobre os novos limites.",
+   "elementos": [
+    { "id": "fjan1", "icone": "folhinha", "texto_icone": "JAN|1", "onde": "esq", "em": "1º de janeiro" },
+    { "id": "ffev28", "icone": "folhinha", "texto_icone": "FEV|28", "onde": "dir", "em": "28 de fevereiro de 2027" },
+    { "id": "mega42", "icone": "megafone", "onde": "centro", "em": "avisar" },
+    { "id": "banco42", "icone": "banco", "onde": "baixo", "em": "bancos" }
+   ],
+   "setas": [ { "de": "banco42", "para": "mega42", "em": "avisar" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "mesmo",
+   "fala": "Nesse período, quem quiser pode adotar as regras antes. A partir de 1º de março de 2027, tudo passa a ser obrigatório.",
+   "elementos": [
+    { "id": "fmar1", "icone": "folhinha", "texto_icone": "MAR|1", "onde": "dir_baixo", "em": "1º de março de 2027" },
+    { "id": "obrig", "icone": "carimbo", "texto_icone": "OBRIGATÓRIO", "onde": "alto", "em": "obrigatório" },
+    { "id": "bon43", "boneco": "acenando", "onde": "esq_baixo", "em": "antes" }
+   ],
+   "setas": [ { "de": "ffev28", "para": "fmar1", "em": "A partir de" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "O que *vem*.", "quadro": "novo",
+   "fala": "Vale ficar atento às mensagens do seu banco nesses dois meses e conferir o seu limite, para não ser pego de surpresa num sábado.",
+   "elementos": [
+    { "id": "bon44", "boneco": "segurando", "item": "celular", "onde": "esq", "em": "atento" },
+    { "id": "msg44", "icone": "documento", "onde": "centro", "rotulo": "Mensagem", "em": "mensagens" },
+    { "id": "lupa44", "icone": "lupa", "onde": "dir", "rotulo": "meu limite", "em": "conferir" }
+   ],
+   "setas": [],
+   "marcas": [ { "alvo": "msg44", "tipo": "circulo", "em": "mensagens", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "Se você quase nunca recebe valores altos à noite ou no fim de semana, provavelmente quase nada muda. É nisso que o BC aposta.",
+   "elementos": [
+    { "id": "bon45", "boneco": "segurando", "item": "moeda", "onde": "centro", "em": "quase nada muda" },
+    { "id": "cofre45", "icone": "cofrinho", "onde": "dir", "em": "quase nunca recebe" }
+   ],
+   "setas": [ { "de": "bon45", "para": "cofre45", "em": "valores altos", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "Agora, se você recebe 12 mil reais num sábado e precisa pagar um fornecedor, só poderá usar 7 mil até segunda. O resto espera as 6h.",
+   "elementos": [
+    { "id": "voce2", "boneco": "parado", "item": "celular", "onde": "esq", "rotulo": "Você", "em": "recebe" },
+    { "id": "cx46", "icone": "caixa", "texto_icone": "R$ 7 mil", "onde": "centro", "em": "7 mil" },
+    { "id": "emp46", "icone": "empresa", "onde": "dir", "dy": -60, "rotulo": "Fornecedor", "em": "fornecedor" },
+    { "id": "galpao", "foto": "Galpão armazém logística Brasil", "legenda": "Armazém", "onde": "dir_baixo", "tam": "p", "dy": 50, "em": "pagar", "reserva": "fabrica" },
+    { "id": "cad46", "icone": "cadeado", "onde": "baixo", "tam": "p", "em": "O resto" },
+    { "id": "seg46", "icone": "etiqueta", "texto_icone": "SEG", "onde": "alto", "em": "segunda" }
+   ],
+   "setas": [ { "de": "voce2", "para": "emp46", "em": "pagar", "fluxo": "moeda" } ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "A saída é pedir ao banco um limite maior antes do aperto. Ele precisa avaliar o risco e registrar a justificativa.",
+   "elementos": [
+    { "id": "banco47", "icone": "banco", "onde": "esq_alto", "tam": "p", "em": "banco" },
+    { "id": "cx47", "icone": "caixa", "texto_icone": "limite maior", "onde": "dir_alto", "em": "limite maior" },
+    { "id": "aprov47", "icone": "carimbo", "texto_icone": "APROVADO", "onde": "esq_baixo", "em": "registrar" }
+   ],
+   "setas": [
+    { "de": "voce2", "para": "banco47", "em": "pedir", "cor": "vermelho" },
+    { "de": "banco47", "para": "cx47", "em": "avaliar", "cor": "vermelho" }
+   ], "marcas": [] },
+  { "ato": "fim", "capitulo": "No seu *bolso*.", "quadro": "novo",
+   "fala": "A pergunta que fica é: limite no Pix à noite protege você ou atrapalha? Para o golpista, é obstáculo. Para quem trabalha, pode ser mais um passo.",
+   "elementos": [
+    { "id": "cad48", "icone": "cadeado", "onde": "esq", "rotulo": "protege", "em": "protege" },
+    { "id": "bon48", "boneco": "mao_na_cabeca", "onde": "dir", "rotulo": "atrapalha", "em": "atrapalha" },
+    { "id": "bal48", "icone": "balanca", "onde": "centro", "rotulo": "pergunta", "em": "pergunta" }
+   ], "setas": [], "marcas": [] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "geral",
+   "fala": "Resumindo: em 18 de dezembro, o BC aprovou uma regra que limita o uso do dinheiro recebido à noite, nos fins de semana e nos feriados.",
+   "elementos": [],
+   "setas": [
+    { "de": "fdez16", "para": "fnov21", "em": "Resumindo" },
+    { "de": "fnov21", "para": "fset25", "em": "regra" },
+    { "de": "fset25", "para": "fdez18", "em": "18 de dezembro", "cor": "vermelho" }
+   ], "marcas": [ { "alvo": "fdez18", "tipo": "circulo", "em": "18 de dezembro", "cor": "vermelho" } ] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "mesmo",
+   "fala": "O teto é de R$ 7 mil para pessoa física e R$ 30 mil para pessoa jurídica não autorizada. O que passar disso só se mexe a partir do próximo dia útil.",
+   "elementos": [
+    { "id": "cal50", "icone": "calendario", "onde": "alto", "rotulo": "dia útil", "em": "próximo dia útil" }
+   ],
+   "setas": [ { "de": "cad29", "para": "cal50", "em": "próximo dia útil" } ],
+   "marcas": [
+    { "alvo": "cx7", "tipo": "circulo", "em": "R$ 7 mil", "cor": "vermelho" },
+    { "alvo": "cx30", "tipo": "circulo", "em": "R$ 30 mil", "cor": "vermelho" }
+   ] },
+  { "ato": "fim", "capitulo": "*Resumindo*.", "quadro": "mesmo",
+   "fala": "Os bancos avisam de 1º de janeiro a 28 de fevereiro, e em 1º de março de 2027 vale para todos. Quem precisar de mais, peça ao banco.",
+   "elementos": [
+    { "id": "voce3", "boneco": "comemorando", "item": "celular", "onde": "esq_baixo", "tam": "p", "rotulo": "Você", "em": "peça ao banco" }
+   ],
+   "setas": [
+    { "de": "fjan1", "para": "ffev28", "em": "1º de janeiro" },
+    { "de": "ffev28", "para": "fmar1", "em": "1º de março de 2027" }
+   ], "marcas": [] }
+ ]
+}
