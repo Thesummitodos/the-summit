@@ -1,0 +1,1262 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 28
+data: 22/12/2026
+dia_coberto: segunda-feira, 21 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6807 | -0,78% sobre 17/12/2026 | Banco Central, 18/12/2026 |
+| Dólar comercial | R$ 5,6812 | +0,05% | Yahoo Finanças (teste), 12h12 |
+| Ibovespa | 166.277 pontos | +0,74% | Yahoo Finanças (teste), 11h57 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Ex-premiê da Sérvia é preso em investigação sobre corrupção
+Deram: Valor (1 veículo)
+Polêmica: 🔥🔥🔥 (corrupção, lavagem de dinheiro, protesto, abuso)
+Resumo: A polícia da Sérvia prendeu nesta segunda-feira (21) o ex-primeiro-ministro Milos Vucevic e outras oito pessoas no âmbito de uma investigação sobre corrupção envolvendo suspeitas de abuso de poder, tráfico de influência e lavagem de dinheiro. Leia também: 'Foi um apocalipse': como uma das maiores fábricas de armas da Sérvia explodiu As prisões ocorreram dois meses depois de o governo da Sérvia ser derrotado nas urnas por um movimento de protesto liderado por estudantes, inaugurando uma nova era política no país dos Bálcãs. A Procuradoria Superior de Novi Sad, segunda maior cidade da Sérvia,...
+Links: Valor: https://valor.globo.com/mundo/noticia/2026/12/21/ex-premi-da-srvia-preso-em-investigao-sobre-corrupo.ghtml
+
+--- Texto da reportagem (Valor) ---
+A polícia da Sérvia prendeu nesta segunda-feira (21) o ex-primeiro-ministro Milos Vucevic e outras oito pessoas no âmbito de uma investigação sobre corrupção envolvendo suspeitas de abuso de poder, tráfico de influência e lavagem de dinheiro.
+
+As prisões ocorreram dois meses depois de o governo da Sérvia ser derrotado nas urnas por um movimento de protesto liderado por estudantes, inaugurando uma nova era política no país dos Bálcãs.
+
+A Procuradoria Superior de Novi Sad, segunda maior cidade da Sérvia, anunciou as prisões em comunicado no qual identificou os detidos por suas iniciais, entre elas MV. O ex-presidente Aleksandar Vucic, aliado de Vucevic, confirmou a prisão do ex-primeiro-ministro.
+
+“Eles estão fazendo buscas no apartamento dele neste momento”, disse Vucic à emissora sérvia Pink TV nesta segunda-feira.
+
+O escritório de Vucevic e seus advogados não puderam ser contatados de imediato para comentar.
+
+Vucevic, que foi prefeito de Novi Sad entre 2012 e 2022, tornou-se premiê em maio de 2024. Ele renunciou em janeiro de 2025 em meio a manifestações multitudinárias contra o governo, desencadeadas pelo desabamento fatal da cobertura de uma estação ferroviária na cidade em novembro de 2024. Os protestos, liderados por estudantes, acabaram levando à derrota do governo nas eleições de outubro.
+
+Vucevic é suspeito de ter usado seu cargo de prefeito de Novi Sad para ajudar uma empresa privada a obter milhões de dinares (moeda sérvia) em recursos públicos por meio de pagamentos superfaturados de indenizações por desapropriação de terrenos. A área destinava-se à construção de uma via de serviço que nunca foi executada, afirmaram os promotores em comunicado.
+
+Os nove suspeitos, investigados por crimes que incluem tráfico de influência, abuso de poder, lavagem de dinheiro e evasão fiscal, podem permanecer detidos por até 48 horas antes de serem interrogados.
+
+Para a acusação, a Laep teria se financiado, sem informar adequadamente o mercado, com o dinheiro dos compradores dos BDRs
+
+Movimento dá continuidade à recuperação das bolsas americanas vista na semana passada
+
+Manifestação de apoiadores de Benjamin Netanyahu deixou mais de 60 feridos em Tel Aviv; ministro da Segurança Pública acusa ex-premiê de incitar a violência para obter ganhos políticos
+
+Medidas como tarifas e cotas só poderão ser aplicadas após investigação e comprovação de prejuízo ou ameaça à indústria nacional
+
+Receitas de Randoncorp e Frasle em novembro ficaram em linha com as estimativas do Santander
+
+Desde 30 de outubro, o saldo positivo dos investidores estrangeiros na bolsa brasileira encolheu 77,7%, de R$ 35,5 bilhões para R$ 7,9 bilhões
+
+Investidores ativistas pressionam a Nvidia por maior prestação de contas do conselho e transparência nos gastos com lobby
+
+Empréstimos para pessoa física com recursos livres deve avançar 1,5% em novembro impulsionada pelo desempenho do cartão de crédito à vista e das linhas rotativas durante a Black Friday
+
+Cenário macroeconômico e desempenho menos expressivo da área de vendas prejudicam geração de caixa
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Girão defende retomada da PEC do fim da reeleição
+Deram: Agência Senado (1 veículo)
+Polêmica: 🔥 (privilégio)
+Resumo: Em pronunciamento no Plenário na sexta-feira (18), o senador Eduardo Girão (Novo-CE) defendeu a retomada da análise da Proposta de Emenda à Constituição (PEC 12/2022), que acaba com a reeleição para cargos do Executivo e estabelece mandatos de cinco anos, em vez dos atuais quatro. O parlamentar pediu a manutenção do texto aprovado pela Comissão de Constituição, Justiça e Cidadania (CCJ), que prevê mandatos de cinco anos também para deputados e senadores. Para Girão, a unificação das eleições permitiria reduzir os custos das campanhas e evitar a interrupção das atividades administrativas a cada...
+Links: Agência Senado: https://www12.senado.leg.br/noticias/materias/2026/12/21/girao-defende-retomada-da-pec-do-fim-da-reeleicao
+
+--- Texto da reportagem (Agência Senado) ---
+Compartilhe este conteúdo no Whatsapp Compartilhe este conteúdo no Facebook Compartilhe este conteúdo no X Compartilhe este conteúdo no Telegram Compartilhe este conteúdo no Linkedin
+
+Em pronunciamento no Plenário na sexta-feira (18), o senador Eduardo Girão (Novo-CE) defendeu a retomada da análise da Proposta de Emenda à Constituição ( PEC 12/2022 ), que acaba com a reeleição para cargos do Executivo e estabelece mandatos de cinco anos, em vez dos atuais quatro. O parlamentar pediu a manutenção do texto aprovado pela Comissão de Constituição, Justiça e Cidadania (CCJ), que prevê mandatos de cinco anos também para deputados e senadores.
+
+Para Girão, a unificação das eleições permitiria reduzir os custos das campanhas e evitar a interrupção das atividades administrativas a cada dois anos. Ele também elogiou a retirada de pauta da proposta que poderia ampliar para dez anos o mandato dos senadores, medida que, em sua avaliação, representaria um privilégio.
+
+— Nós vamos ter um calendário único de eleições, acabar com esse negócio de parar o Brasil de dois em dois anos para fazer gastos de bilhões. São pelo menos R$ 6 bilhões que se gastam em cada eleição, fora a falta de planejamento, de previsibilidade daqueles gestores que estão se planejando. O Brasil vai ganhar com isso. Estavam querendo botar dez, a gente reduziu para cinco, e foi aprovado por unanimidade — declarou.
+
+Girão também criticou o aumento dos recursos destinados às emendas parlamentares no Orçamento de 2027, aprovado pelo Congresso Nacional na quinta-feira (17). A previsão é de R$ 68,7 bilhões para essas emendas. O senador afirmou que a distribuição dessas verbas pode servir como instrumento de negociação política e favorecer a permanência de parlamentares no poder, além de comprometer a independência do Legislativo na fiscalização do Executivo.
+
+— Moeda de troca, muitas vezes, compra de apoio político para nunca saírem do poder. Isso desequilibra o processo eleitoral! O Congresso não era para fazer isso, inclusive, eu também deixei sementes aqui que vão frutificar no tempo certo — afirmou.
+
+Agência Senado (Reprodução autorizada mediante citação da Agência Senado)
+
+MAIS NOTÍCIAS SOBRE: Plenário do Senado Senador Eduardo Girão Emendas parlamentares Reeleição
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: CVM multa em mais de R$ 100 milhões acusados em suposta fraude envolvendo Laep Investments
+Deram: Valor (1 veículo)
+Polêmica: 🔥 (fraude)
+Resumo: O colegiado da Comissão de Valores Mobiliários (CVM) condenou a Laep Investments e outros acusados ao pagamento de multas que somam R$ 100,1 milhões em dois processos que tratavam de supostas operações fraudulentas envolvendo a companhia, antiga controladora da Parmalat no país. Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+Links: Valor: https://valor.globo.com/financas/noticia/2026/12/21/cvm-multa-em-mais-de-r-100-milhoes-acusados-em-suposta-fraude-envolvendo-laep-investments.ghtml
+
+--- Texto da reportagem (Valor) ---
+O colegiado da Comissão de Valores Mobiliários (CVM) condenou a Laep Investments e outros acusados ao pagamento de multas que somam R$ 100,1 milhões em dois processos que tratavam de supostas operações fraudulentas envolvendo a companhia, antiga controladora da Parmalat no país.
+
+Para a acusação, a Laep teria se financiado, sem informar adequadamente o mercado, com o dinheiro dos compradores dos BDRs
+
+Movimento dá continuidade à recuperação das bolsas americanas vista na semana passada
+
+Manifestação de apoiadores de Benjamin Netanyahu deixou mais de 60 feridos em Tel Aviv; ministro da Segurança Pública acusa ex-premiê de incitar a violência para obter ganhos políticos
+
+Medidas como tarifas e cotas só poderão ser aplicadas após investigação e comprovação de prejuízo ou ameaça à indústria nacional
+
+Receitas de Randoncorp e Frasle em novembro ficaram em linha com as estimativas do Santander
+
+Desde 30 de outubro, o saldo positivo dos investidores estrangeiros na bolsa brasileira encolheu 77,7%, de R$ 35,5 bilhões para R$ 7,9 bilhões
+
+Investidores ativistas pressionam a Nvidia por maior prestação de contas do conselho e transparência nos gastos com lobby
+
+Empréstimos para pessoa física com recursos livres deve avançar 1,5% em novembro impulsionada pelo desempenho do cartão de crédito à vista e das linhas rotativas durante a Black Friday
+
+Cenário macroeconômico e desempenho menos expressivo da área de vendas prejudicam geração de caixa
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Sobe para 19 número de mortos em inundações e deslizamentos no Equador
+Deram: Agência Brasil (1 veículo)
+Resumo: O número de vítimas das inundações e deslizamentos de terras que devastaram uma aldeia na costa do Oceano Pacífico, no Equador, subiu para 19 mortos e um desaparecido, informaram as autoridades. Quatro rios transbordaram na sexta-feira (18) em San Vicente, arrastando, inclusive, túmulos de um cemitério no meio de avalanche de lama. A mesma localidade já tinha sofrido com um deslizamento 15 dias antes. Notícias relacionadas: Deslizamento de terra no Peru deixa pelo menos 19 mortos. Verão sob efeito do El Niño terá calor excessivo e chuvas extremas. Um balanço inicial, divulgado na sexta-feira,...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/sobe-para-19-numero-de-mortos-em-inundacoes-e-deslizamentos-no-equador
+
+--- Texto da reportagem (Agência Brasil) ---
+O número de vítimas das inundações e deslizamentos de terras que devastaram uma aldeia na costa do Oceano Pacífico, no Equador, subiu para 19 mortos e um desaparecido, informaram as autoridades.
+
+Quatro rios transbordaram na sexta-feira (18) em San Vicente, arrastando, inclusive, túmulos de um cemitério no meio de avalanche de lama. A mesma localidade já tinha sofrido com um deslizamento 15 dias antes.
+
+A localidade, situada na foz do Rio Chone, onde, em condições normais, é possível passear pelos canais do delta, tornou-se irreconhecível.
+
+Os rios transbordaram devido às chuvas intensas, gerando torrentes de lama que arrastaram troncos de árvores e destruíram tudo o que encontraram pelo caminho: casas, estabelecimentos comerciais, veículos e até o cemitério.
+
+As chuvas intensas associadas ao El Niño, que começaram no final de agosto, quando foi declarado alerta vermelho no Equador, já deixaram 85 mortos, informou a Secretaria Nacional de Gestão de Riscos (SNGR).
+
+O El Niño é um fenômeno climático cíclico que aquece as águas do Pacífico equatorial a cada período de dois a sete anos, provocando alterações significativas nos padrões de ventos, pressão e chuvas no mundo.
+
+O episódio atual é o mais intenso já registrado e poderá prolongar-se até meados de 2027, com elevado risco de inundações ou secas extremas.
+
+Segundo a SNGR, há ainda três pessoas desaparecidas na província de Manabí e mais uma na província de Guayas, ambas situadas na zona costeira do país.
+
+Um total de 150.009, das 307.746 pessoas afetadas pelo El Niño, sofreram danos graves no país.
+
+De acordo com o último relatório da SNGR, 79.315 habitações foram afetadas e 311 foram destruídas pelas chuvas, que danificaram também estradas, pontes, instituições de ensino, unidades de saúde e milhares de hectares de plantações.
+
+Até agora, quatro das 24 províncias do país, todas situadas na costa, estão entre as mais afetadas pelo mau tempo, entre elas Manabí, onde se situa San Vicente, e Guayas, a província mais populosa do Equador.
+
+Enquanto prosseguem os trabalhos de limpeza, assistência e apoio nas áreas mais afetadas, as aulas mantêm-se suspensas nas unidades educativas públicas, conveniadas, municipais e privadas de toda a província de Santa Elena e em Manabí, onde está sendo adotada a modalidade virtual de ensino.
+
+Como ocorreu no Peru no início de novembro, o Equador declarou estado de emergência por três meses no dia 14 de dezembro . A medida permite ao governo reforçar os recursos das autoridades públicas para fazer face à crise, possibilitando, inclusive, a mobilização de fundos por meio de créditos concedidos por organizações internacionais.
+
+O governo equatoriano manifestou gratidão pela ajuda prestada pela União Europeia, China, Israel, Índia, Alemanha e Estados Unidos, acrescentando que continua a trabalhar para coordenar mais apoio internacional..
+
+O fenômeno El Niño mais intenso já registrado no Equador desde 1950 foi o de 1997-1998, que deixou quase 300 mortos e cerca de 20 mil pessoas afetadas, de acordo com dados oficiais.
+
+Segundo a Organização Meteorológica Mundial, não existem provas de que as alterações climáticas aumentem a frequência ou a intensidade dos eventos El Niño, mas sabe-se que podem ampliar seus impactos.
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: Casas Bahia tem prejuízo de quase R$ 4,5 bilhões no 3º trimestre
+Deram: G1, Folha, Valor (3 veículos)
+Polêmica: 🔥 (mais caro)
+Resumo: Unidade da Casas Bahia: três lojas foram fechadas no Espírito Santo Varejo/Divulgação A Casas Bahia registrou prejuízo líquido de R$ 4,48 bilhões no terceiro trimestre de 2026, período marcado pelo início do processo de recuperação judicial da companhia. "Os resultados do período refletiram a redução da escala operacional e os efeitos de eventos não recorrentes associados à recuperação judicial", informou a empresa, que afirmou ter acelerado a redução de suas operações no trimestre. 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 O prejuízo líquido foi cerca de nove vezes maior que a...
+Links: G1: https://g1.globo.com/economia/negocios/noticia/2026/12/21/casas-bahia-tem-prejuizo-de-quase-r-45-bilhoes-no-3o-trimestre.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/casas-bahia-tem-prejuizo-de-quase-r-45-bi-no-3o-trimestre-com-transicao-para-recuperacao-judicial.shtml | Valor: https://valor.globo.com/empresas/noticia/2026/12/21/em-recuperacao-judicial-grupo-casas-bahia-tem-prejuizo-de-r-45-bi-no-3o-tri.ghtml
+
+--- Texto da reportagem (G1) ---
+Resultado negativo foi cerca de nove vezes maior que o registrado no mesmo período de 2025.
+
+Receita líquida da companhia caiu quase 38% em relação ao terceiro trimestre do ano passado, para R$ 4,28 bilhões.
+
+Empresa atribuiu o resultado à redução das operações e a efeitos extraordinários ligados à recuperação judicial.
+
+Indicador de alavancagem financeira saltou de 1,9 vez para 27,5 vezes em um ano, segundo o balanço.
+
+Unidade da Casas Bahia: três lojas foram fechadas no Espírito Santo — Foto: Varejo/Divulgação
+
+A Casas Bahia registrou prejuízo líquido de R$ 4,48 bilhões no terceiro trimestre de 2026, período marcado pelo início do processo de recuperação judicial da companhia .
+
+"Os resultados do período refletiram a redução da escala operacional e os efeitos de eventos não recorrentes associados à recuperação judicial", informou a empresa, que afirmou ter acelerado a redução de suas operações no trimestre.
+
+O prejuízo líquido foi cerca de nove vezes maior que a perda de R$ 496 milhões registrada no mesmo período de 2025 . Já a receita líquida caiu quase 38%, para R$ 4,28 bilhões.
+
+O resultado antes de juros, impostos, depreciação e amortização (Ebitda) ajustado ficou negativo em R$ 1,89 bilhão , ante um resultado positivo de R$ 587 milhões no mesmo período de 2025. A margem Ebitda ajustada passou de 8,5% positivos para 44,1% negativos.
+
+O caixa da empresa, incluindo valores a receber ainda não antecipados, totalizou R$ 1,7 bilhão. Já o indicador de alavancagem financeira, que relaciona a dívida líquida ao Ebitda ajustado dos últimos 12 meses, ficou em 27,5 vezes, ante 1,9 vez no mesmo período de 2025.
+
+A empresa também informou que fechou 309 lojas nos últimos 12 meses , das quais 299 apenas no terceiro trimestre. Com isso, encerrou setembro com 735 unidades.
+
+Os primeiros sinais da crise do Grupo Casas Bahia apareceram no terceiro trimestre de 2022, quando a empresa registrou o primeiro de uma série de prejuízos trimestrais.
+
+Naquela época, a companhia já havia começado a fechar lojas com desempenho abaixo do esperado e enfrentava vendas pressionadas por uma economia ainda enfraquecida pelos efeitos da pandemia de Covid-19.
+
+No fim daquele ano, em meio ao cenário de alta dos juros iniciado em 2021, a empresa já buscava aumentar a rentabilidade e alcançar um crescimento mais sustentável, com foco na geração de caixa. Em 2023, a companhia anunciou seu Plano de Transformação, baseado nesses dois pilares e com previsão de crescimento após 2025.
+
+À época, o presidente da Via, dona das marcas Casas Bahia e Ponto (antigo Ponto Frio), Renato Horta Franflin, afirmou que a companhia já havia adotado uma estratégia de crescimento focada nas vendas digitais, além da abertura de novos canais, da expansão de lojas e da aposta em fintechs.
+
+"Nós entendemos que isso tudo foi feito. Construímos uma super plataforma, e ela já é grande. Então, entre investir para crescer mais essa plataforma ou pegar e rentabilizar o que tenho aqui, preferimos ganhar dinheiro com o que tem aqui", diz.
+
+Ao longo daquele ano, no entanto, mesmo com o fechamento de dezenas de lojas e milhares de postos de trabalho, o cenário continuou desafiador para o varejo brasileiro, diante dos juros elevados, do crédito mais caro e do maior endividamento dos consumidores. Com o Grupo Casas Bahia não foi diferente.
+
+Assim, apenas oito meses após o anúncio do plano, o Grupo Casas Bahia deu um novo passo na reestruturação financeira e pediu recuperação extrajudicial para alongar e renegociar dívidas estimadas em R$ 4,1 bilhões.
+
+A homologação do pedido de recuperação extrajudicial do grupo ocorreu em abril de 2024 e suspendeu, por 180 dias, as execuções movidas por credores contra a empresa.
+
+Em 2025, como parte da transformação de sua estrutura de capital, o grupo conseguiu reduzir a alavancagem — o quanto uma empresa depende de dinheiro emprestado para operar e crescer — e cortar em 75% sua dívida líquida.,
+
+No primeiro semestre deste ano, no entanto, a situação da empresa voltou a piorar, em meio a uma nova pressão sobre o caixa. Apesar de ter reduzido a dívida líquida em R$ 2,7 bilhões no primeiro trimestre, o grupo logo sinalizou a necessidade de reorganizar suas obrigações financeiras.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Espancado ao defender mulher no RJ, professor diz que PM foi omissa: 'Me sinto abandonado pela polícia'
+
+Longe de Kaio César, Vasco mira Matheus Gonçalves, ex-Flamengo, para reforçar o ataque
+
+Xuxa chora ao cantar 'Lua de Cristal' ao lado de Sasha grávida: 'Um mundo melhor para meu neto'
+
+Ataque a tiros em festa tipo 'paredão' deixa 8 mortos e 3 feridos na Bahia
+
+OpenAI para experimento após agentes de IA organizarem casamento coletivo
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Prefeitura de SP põe cercadinhos em enfeites de Natal por risco de choque
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Gdansk (Polônia) | Reuters A Casas Bahia registrou um prejuízo líquido de quase R$ 4,48 bilhões no terceiro trimestre, período marcado pela transição do grupo para o contexto da recuperação judicial .
+
+"Os resultados do período refletiram a redução da escala operacional e os efeitos de eventos não recorrentes associados à recuperação judicial ", informou a empresa, que disse ter acelerado o redimensionamento da sua operação neste período.
+
+Entre julho e setembro, a companhia teve um prejuízo líquido bem acima da perda de R$ 496 milhões registrada um ano antes, tendo a receita líquida caído quase 38% para os R$ 4,28 bilhões.
+
+O resultado medido pelo Ebitda (lucro antes de juros, impostos, depreciação e amortização) ajustado passou para R$ 1,89 bilhão negativo, ante R$ 587 milhões positivos no mesmo período de 2025. A margem nessa linha é agora negativa em 44,1%, ante 8,5% positivos.
+
+O caixa incluindo recebíveis não descontados totalizou R$ 1,7 bilhão e o indicador de alavancagem financeira, medido pela dívida líquida/Ebitda ajustado dos últimos 12 meses, ficou em 27,5 vezes, contra 1,9 vez no mesmo período do ano passado.
+
+A empresa comunicou ainda que fechou 309 lojas nos últimos 12 meses, sendo 299 apenas no terceiro trimestre , encerrando setembro com 735 unidades.
+
+Fundação: 1952, em São Caetano do Sul (SP) Faturamento: R$ 29,1 bilhões em 2025 Funcionários: Cerca de 25 mil Principais concorrentes: Magazine Luiza, Amazon, Mercado Livre e Shopee
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Eurico Marcos Diniz de Santi escreve sobre pedido ao STF para postergar reforma tributária
+
+Mudança, que será votada nesta segunda (21) na ANP, é criticada por comercializadoras de gás natural
+
+Dona do ChatGPT diz que agentes agiram de forma autônoma, fizeram poemas, músicas e queriam agir indefinidamente
+
+Varejista vê dívida disparar na comparação com o ano passado, que teve perda de R$ 496 milhões
+
+Presidente da mineradora diz que produção de aço pode quadruplicar nas próximas duas ou três décadas na região
+
+O C-Level é o canal de notícias de negócios, finanças, infraestrutura, agronegócios, inteligência artificial e economia sustentável da Folha de S.Paulo .
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: Mercado aumenta expectativa de inflação em 2027 e reduz a de juros
+Deram: CNN Brasil, Agência Brasil (2 veículos)
+Polêmica: 🔥 (mais caro)
+Resumo: O mercado financeiro aumentou as projeções para a inflação e o dólar ao fim de 2027 e reduziu as estimativas de crescimento da economia e da taxa básica de juros. As previsões estão no penúltimo boletim Focus de 2026, divulgado nesta segunda-feira (21). O relatório é uma sondagem sobre os principais indicadores econômicos do país, que o Banco Central (BC) faz semanalmente com agentes do mercado financeiro, como bancos, gestoras de recursos e corretoras. Inflação acima do teto da meta Notícias relacionadas: Mercado financeiro eleva previsão da inflação para 5,2% este ano. El Niño e ciclo do...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/mercado-aumenta-expectativa-de-inflacao-em-2027-mas-reduz-de-juros | CNN Brasil: https://www.cnnbrasil.com.br/economia/money/macroeconomia/mercado-reduz-previsao-para-juros-e-ve-economia-mais-fraca-em-2027-mostra-focus/
+
+--- Texto da reportagem (Agência Brasil) ---
+O mercado financeiro aumentou as projeções para a inflação e o dólar ao fim de 2027 e reduziu as estimativas de crescimento da economia e da taxa básica de juros.
+
+As previsões estão no penúltimo boletim Focus de 2026, divulgado nesta segunda-feira (21). O relatório é uma sondagem sobre os principais indicadores econômicos do país, que o Banco Central (BC) faz semanalmente com agentes do mercado financeiro, como bancos, gestoras de recursos e corretoras.
+
+De acordo com o Focus, a expectativa mediana do mercado para o Índice Nacional de Preços ao Consumidor Amplo (IPCA) em 2027 passou de 5,32%, na semana passada, para 5,38%. Para 2026, o relatório manteve a projeção de 5,20%
+
+O IPCA é o índice de inflação oficial do país. Tanto a projeção de 2026 quanto a de 2027 estão acima da meta do governo, que é de 3% no acumulado de 12 meses, com margem de tolerância de 1,5 ponto percentual (p.p.) para mais ou para menos, isto é, o teto da meta vai a 4,5%.
+
+A meta é considerada descumprida se o acumulado de 12 meses ficar seis meses seguidos acima do teto.
+
+No último dia 11, o Instituto Brasileiro de Geografia e Estatística (IBGE) mostrou que o IPCA até novembro alcançou 4,82% em 12 meses, configurando o terceiro mês seguido acima do limite.
+
+Na próxima quarta-feira (23) o IBGE divulgará o IPCA-15 de dezembro. O índice é considerado a prévia da inflação.
+
+De acordo com a previsão do Focus, a inflação brasileira terminará 2028 (4,07%) e 2029 (4%) dentro do intervalo de tolerância.
+
+A principal ferramenta do BC para tentar controlar a inflação é a taxa básica de juros da economia, a Selic, estabelecida pelo Comitê de Política Monetária (Copom) do BC a cada 45 dias.
+
+Apesar de enxergar aumento na projeção de inflação, o mercado financeiro reduziu a estimativa da Selic para 2027, passando de 13% ao ano para 12,75%.
+
+Na última reunião do Copom, em 9 de dezembro, o colegiado decidiu manter a Selic em 13,75% pela segunda vez seguida . O próximo encontro deliberativo será nos dias 26 e 27 de janeiro.
+
+O setor produtivo reclama da Selic em patamares altos, uma vez que, quanto maior o juro, mais caro fica o crédito e menor é a propensão ao consumo e aos investimentos, o que tende a esfriar a economia e reduzir as pressões inflacionárias.
+
+O Copom sustenta que o cenário internacional, ainda marcado pela guerra no Oriente Médio, a instabilidade no câmbio e o fenômeno climático El Niño, com reflexos na produção agrícola, justificam a manutenção da taxa .
+
+O mercado manteve as estimativas para a Selic em 2028 (11%) e 2029 (10,5%).
+
+Os agentes do mercado financeiro consideram que o dólar terminará 2026 em R$ 5,68, patamar em linha com a cotação no início desta segunda-feira . No Focus da semana passada, a projeção era de R$ 5,60.
+
+O boletim Focus apresenta também estimativa de variação do Produto Interno Bruto, o PIB, que representa o valor total dos bens e serviços finais produzidos no país em determinado período.
+
+Para 2026, o mercado acredita em crescimento de 1,69%. Na semana passada, era 1,70%. É a décima semana seguida de recuo na projeção para o ano que vem.
+
+Para 2027, a projeção passou de 0,7% para 0,6%, o que significa desaceleração na comparação com este ano.
+
+O resultado oficial do PIB de 2026 será divulgado pelo IBGE em 2 de março . A divulgação mais recente do instituto, referente ao terceiro trimestre, mostrou alta de 2% no acumulado de quatro trimestres.
+
+--- Texto da reportagem (CNN Brasil) ---
+O mercado revisou para baixo as expectativas para os juros e a atividade econômica em 2027, ao mesmo tempo que elevou a previsão para a inflação, segundo dado do Boletim Focus publicados pelo BC (Banco Central), nesta segunda-feira (21).
+
+Analistas esperam que a Selic encerre o próximo ano em 12,75%, ante a previsão de 13% das últimas três semanas. Atualmente, a taxa básica de juros do BC está em 13,75% ao ano .
+
+As expectativas para os juros em 2028 e 2029 foram mantidas em 11% e 10,5%, respectivamente.
+
+Os analistas consultados pelo BC também voltaram a reduzir as expectativas para o desempenho da economia no próximo ano, prevendo PIB (Produto Interno Bruto) de 0,6%. Foi a 10ª semana seguida de revisão para baixo . Na última edição do Focus, a expectativa estava para avanço de 0,7%.
+
+Já a previsão para a inflação foi revisada para cima em 2027. Agora, a expectativa é que o IPCA (Índice de Preços ao Consumidor Amplo) feche o próximo ano em 5,38%, contra 5,32% na semana passada.
+
+O centro da meta oficial para a inflação é de 3%, com margem de tolerância de 1,5 ponto percentual para mais ou menos.
+
+Por fim, o câmbio deste ano deve encerrar em R$ 5,68, ante 5,60 da semana anterior, enquanto em 2027 deve terminar o ano em R$ 5,55, ante R$ 5,50.
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: PIX bate novo recorde e registra 331,3 milhões de transações em um único dia
+Deram: G1, Valor, Folha (3 veículos)
+Resumo: O volume diário de transações por Pix bateu um novo recorde na última sexta-feira (18), com 331,3 milhões de transações, que movimentaram R$ 220,7 bilhões. Os dados foram divulgados nesta segunda-feira (21) pelo Banco Central (BC). 🔎 Até então, o recorde era de 330,5 milhões de transações, registrado em 4 de dezembro. De acordo com o BC, o resultado é "mais uma demonstração da importância do Pix como infraestrutura digital pública, para o funcionamento da economia nacional". 6 anos do PIX: sistema é o mais usado do país PIX O PIX, sistema de pagamentos instantâneos do Banco Central do Brasil...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/21/pix-bate-novo-recorde-e-registra-3313-milhoes-de-transacoes-em-um-unico-dia.ghtml | Valor: https://valor.globo.com/financas/noticia/2026/12/21/volume-diario-de-transacoes-feitas-pelo-pix-atinge-3313-mi-e-bate-recorde.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/pix-bate-novo-recorde-e-chega-a-3313-transferencias-em-um-dia-afirma-bc.shtml
+
+--- Texto da reportagem (G1) ---
+O volume diário de transações por Pix bateu um novo recorde na última sexta-feira (18), com 331,3 milhões de transações, que movimentaram R$ 220,7 bilhões. Os dados foram divulgados nesta segunda-feira (21) pelo Banco Central (BC).
+
+🔎 Até então, o recorde era de 330,5 milhões de transações, registrado em 4 de dezembro.
+
+De acordo com o BC, o resultado é "mais uma demonstração da importância do Pix como infraestrutura digital pública, para o funcionamento da economia nacional".
+
+O PIX, sistema de pagamentos instantâneos do Banco Central do Brasil (BC), completou seis anos neste ano.
+
+Em setembro, o Banco Central anunciou uma atualização nas diretrizes do PIX voltada a reforçar a segurança do sistema e aprimorar a experiência de quem é vítima de golpes.
+
+Entre as principais novidades, os aplicativos de bancos e instituições financeiras passarão a permitir que o cliente anexe documentos e comprovantes no momento de contestar uma transferência fraudulenta, facilitando a identificação dos criminosos e a análise dos casos.
+
+As alterações estão na versão 7.4 do Manual de Requisitos Mínimos para a Experiência do Usuário do PIX. Segundo o BC, as novas regras entrarão em vigor no dia 1º de março de 2027, prazo definido para que as instituições adequem os sistemas e interfaces de seus aplicativos.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Espancado ao defender mulher no RJ, professor diz que PM foi omissa: 'Me sinto abandonado pela polícia'
+
+Longe de Kaio César, Vasco mira Matheus Gonçalves, ex-Flamengo, para reforçar o ataque
+
+Xuxa chora ao cantar 'Lua de Cristal' ao lado de Sasha grávida: 'Um mundo melhor para meu neto'
+
+Ataque a tiros em festa tipo 'paredão' deixa 8 mortos e 3 feridos na Bahia
+
+OpenAI para experimento após agentes de IA organizarem casamento coletivo
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Prefeitura de SP põe cercadinhos em enfeites de Natal por risco de choque
+
+--- Texto da reportagem (Valor) ---
+O Banco Central (BC) informou hoje que o volume diário de transações feitas pelo Pix atingiu novo recorde na sexta-feira, com 331,3 milhões de transações em um único dia, chegando ao valor financeiro de R$ 220,7 bilhões.
+
+Para a acusação, a Laep teria se financiado, sem informar adequadamente o mercado, com o dinheiro dos compradores dos BDRs
+
+Movimento dá continuidade à recuperação das bolsas americanas vista na semana passada
+
+Manifestação de apoiadores de Benjamin Netanyahu deixou mais de 60 feridos em Tel Aviv; ministro da Segurança Pública acusa ex-premiê de incitar a violência para obter ganhos políticos
+
+Medidas como tarifas e cotas só poderão ser aplicadas após investigação e comprovação de prejuízo ou ameaça à indústria nacional
+
+Receitas de Randoncorp e Frasle em novembro ficaram em linha com as estimativas do Santander
+
+Desde 30 de outubro, o saldo positivo dos investidores estrangeiros na bolsa brasileira encolheu 77,7%, de R$ 35,5 bilhões para R$ 7,9 bilhões
+
+Investidores ativistas pressionam a Nvidia por maior prestação de contas do conselho e transparência nos gastos com lobby
+
+Empréstimos para pessoa física com recursos livres deve avançar 1,5% em novembro impulsionada pelo desempenho do cartão de crédito à vista e das linhas rotativas durante a Black Friday
+
+Cenário macroeconômico e desempenho menos expressivo da área de vendas prejudicam geração de caixa
+
+=== NOTÍCIA 8 · editoria sugerida: Direito ===
+Título: Fachin marca sessão extraordinária para analisar proposta que impede ministros do STF de derrubar decisões de colegas
+Deram: CNN Brasil, Valor, JOTA, Estadão (4 veículos)
+Polêmica: 🔥 (derruba)
+Resumo: Iniciativa de Gilmar Mendes foi apresentada em meio a embate entre Fux e Dino sobre diplomação de Deltan Dallagnol; Julgamento começa nesta segunda (21) no plenário virtual e vai até janeiro
+Links: CNN Brasil: https://www.cnnbrasil.com.br/politica/fachin-marca-sessao-extraordinaria-para-analisar-proposta-que-impede-ministros-do-stf-de-derrubar-decisoes-de-colegas/ | Valor: https://valor.globo.com/politica/noticia/2026/12/21/fachin-convoca-sessao-extrordinaria-do-stf-para-analisar-proposta-de-proibir-guerra-de-decisoes-entre-ministros.ghtml | JOTA: https://www.jota.info/stf/do-supremo/fachin-convoca-sessao-extraordinaria-para-frear-batalha-de-decisoes-individuais-no-stf | Estadão: https://www.estadao.com.br/politica/fachin-convoca-sessao-extraordinaria-virtual-pra-decidir-sobre-guerra-de-liminares-no-stf/
+
+--- Texto da reportagem (CNN Brasil) ---
+O presidente do STF (Supremo Tribunal Federal), ministro Edson Fachin, convocou para esta segunda-feira (21) uma sessão extraordinária para analisar uma proposta que impede magistrados da Corte de derrubar decisões de colegas .
+
+A iniciativa foi apresentada pelo ministro Gilmar Mendes em meio a embate entre Luiz Fux e Flávio Dino sobre a diplomação do senador eleito Deltan Dallagnol (Novo-PR).
+
+No despacho, Fachin defende que acolher a convocação da sessão extraordinária não significa concordar com as premissas ou conclusões do relator , nem emitir parecer sobre o mérito ou interferir nas competências da Justiça Eleitoral, "mas tão somente viabilizar o debate e a votação pelo conjunto dos ministros" e evitar mais uma decisão monocrática.
+
+Gilmar Mendes apresentou a questão de ordem na última quinta-feira (17) e pediu a Fachin uma sessão extraordinária com urgência para analisar a proposta. O julgamento ocorrerá no plenário virtual entre 12h desta segunda e 12h do dia 8 de janeiro.
+
+O decano afirmou que não vai "assistir em silêncio" à escalada dos conflitos internos no Supremo. "Já se disse que este Tribunal seria um arquipélago de onze ilhas. A imagem, que sempre me pareceu injusta, corre o risco de se tornar benevolente. Ilhas, ao menos, não suspendem as decisões umas das outras" , redigiu na quinta.
+
+O ministro Luiz Fux suspendeu na última quarta-feira (16) uma liminar de Flávio Dino e liberou a diplomação do senador eleito Deltan Dallagnol. Na quinta, Gilmar afirmou que a decisão de Fux tem "grave potencial de desestabilização institucional" e também criticou o fato de Fux ter usado um processo sobre a responsabilidade das plataformas digitais para decidir sobre uma questão eleitoral.
+
+"Não há, nem nunca houve, hierarquia entre membros do Supremo. Procedimentos dessa natureza desagregam a Corte e esvaziam a previsibilidade que se espera na aplicação de suas normas regimentais", escreveu Mendes na questão de ordem que originou a sessão extraordinária.
+
+O magistrado criticou ainda a determinação de Fux de suspender antecipadamente os efeitos de uma eventual confirmação da liminar de Dino pela Primeira Turma. "O erro de um Ministro, se e quando existente, corrige-se pelo colegiado competente. Não se corrige pela liminar de outro", declarou.
+
+--- Texto da reportagem (Valor) ---
+O presidente do Supremo Tribunal Federal (STF) , ministro Edson Fachin , convocou nesta segunda-feira (21) uma sessão virtual extraordinária no plenário para analisar a proposta do ministro Gilmar Mendes para proibir a um magistrado da Corte cassar individualmente a decisão de um colega. A solicitação foi feita depois da crise causada pela diplomação do senador eleito Deltan Dallagnol (Novo-PR) .
+
+O julgamento da questão de ordem sobre os limites das decisões monocráticas no âmbito do STF terá início às 12h desta segunda e será encerrado às 12h de 8 janeiro de 2027, durante o período de recesso. Segundo o despacho de Fachin, as questões apresentadas por Gilmar ultrapassam os interesses do caso concreto e dizem respeito à organização do exercício da jurisdição no Supremo.
+
+O presidente do Supremo justificou a convocação afirmando que o objetivo é evitar que ele precise adotar uma "intervenção monocrática" para solucionar a controvérsia, submetendo a decisão ao colegiado, para que o plenário dê a palavra final. Fachin afirmou que persiste um "quadro de instabilidade jurídica e a ausência, até o momento, de um desfecho conclusivo no Tribunal Superior Eleitoral (TSE) " sobre o caso de Dallagnol.
+
+De acordo com o ministro, a sessão extraordinária virtual do plenário foi convocada por causa da "excepcionalidade das circunstâncias" e da "necessidade de pronta estabilização do quadro jurídico".
+
+A proposta feita por Gilmar busca proibir a utilização de decisões monocráticas para rever ordens individuais de colegas .
+
+O decano da Corte apresentou uma questão de ordem pedindo que o plenário do STF defina que “é vedado ao relator, em processo sob sua condução, proferir decisão monocrática que casse, suspenda ou por qualquer modo neutralize os efeitos de decisão proferida por outro integrante ou por órgão colegiado do Supremo em processo diverso”.
+
+O argumento do ministro é que inexiste “hierarquia entre os membros da Corte” e que disputas de liminares violam a garantia do juiz natural. Para ele, a revisão de decisões proferidas por um integrante ou por um colegiado do STF só é possível quando há recurso cabível ou, em hipóteses excepcionais, “por ação autônoma regularmente distribuída”, como em mandado de segurança ou em habeas corpus.
+
+Ainda de acordo com Gilmar Mendes, compete exclusivamente ao plenário apreciar, em referendo ou recurso, medida que trate de “ato jurisdicional de integrante ou de órgão colegiado” do Supremo.
+
+Para o ministro, também deve ficar definido que liminares precisam ser referendadas apenas pelo órgão colegiado competente, sem que os relatores possam escolher um órgão diferente. Por fim, ele pediu para ser definido que toda decisão que suspende ou esvazia os efeitos de ato do presidente da República, das Mesas da Câmara e do Senado ou de ministros do STF seja submetida imediatamente ao referendo do plenário.
+
+Segundo o decano, por vezes o STF é descrito como um “arquipélago de onze ilhas” que não conversam. A comparação se deve ao poder individual dos ministros e pela possibilidade de que profiram decisões liminares. Gilmar diz que essa imagem sempre lhe pareceu "injusta", mas que pode se tornar real se for permitido que ministros cassem decisões de colegas.
+
+“A imagem, que sempre me pareceu injusta, corre o risco de se tornar benevolente. Ilhas, ao menos, não suspendem as decisões umas das outras. Não tenho a menor disposição de assistir, em silêncio, à conversão do Supremo Tribunal Federal em um colegiado no qual cada ministro revê o que o outro decide e escolhe quem haverá de lhe dar razão".
+
+Para a acusação, a Laep teria se financiado, sem informar adequadamente o mercado, com o dinheiro dos compradores dos BDRs
+
+Movimento dá continuidade à recuperação das bolsas americanas vista na semana passada
+
+Manifestação de apoiadores de Benjamin Netanyahu deixou mais de 60 feridos em Tel Aviv; ministro da Segurança Pública acusa ex-premiê de incitar a violência para obter ganhos políticos
+
+Medidas como tarifas e cotas só poderão ser aplicadas após investigação e comprovação de prejuízo ou ameaça à indústria nacional
+
+Receitas de Randoncorp e Frasle em novembro ficaram em linha com as estimativas do Santander
+
+Desde 30 de outubro, o saldo positivo dos investidores estrangeiros na bolsa brasileira encolheu 77,7%, de R$ 35,5 bilhões para R$ 7,9 bilhões
+
+Investidores ativistas pressionam a Nvidia por maior prestação de contas do conselho e transparência nos gastos com lobby
+
+Empréstimos para pessoa física com recursos livres deve avançar 1,5% em novembro impulsionada pelo desempenho do cartão de crédito à vista e das linhas rotativas durante a Black Friday
+
+Cenário macroeconômico e desempenho menos expressivo da área de vendas prejudicam geração de caixa
+
+=== NOTÍCIA 9 · editoria sugerida: Direito ===
+Título: Dosimetria: Moraes assinou redução de pena de 134 condenados por atos golpistas
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (redução de pena)
+Resumo: Alexandre de Moraes em sessão plenária do STF - 10/12/2026 Sophia Santos/STF O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), assinou nesta segunda-feira (21) mais 27 decisões que reduzem as penas de condenados por crimes contra o Estado Democrático de Direito, com base na Lei da Dosimetria. Com isso, 134 condenados tiveram a pena reduzida com base na legislação desde o início do trabalho de revisão das penas, na última quinta-feira (17). A decisão foi tomada após o STF confirmar, na última semana semana, a validade da Lei da Dosimetria, que flexibilizou o cálculo e o...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/21/dosimetria-moraes-assinou-reducao-de-pena-de-134-condenados-por-atos-golpistas.ghtml
+
+--- Texto da reportagem (G1) ---
+Alexandre de Moraes em sessão plenária do STF - 10/12/2026 — Foto: Sophia Santos/STF
+
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), assinou nesta segunda-feira (21) mais 27 decisões que reduzem as penas de condenados por crimes contra o Estado Democrático de Direito, com base na Lei da Dosimetria.
+
+Com isso, 134 condenados tiveram a pena reduzida com base na legislação desde o início do trabalho de revisão das penas, na última quinta-feira (17).
+
+A decisão foi tomada após o STF confirmar, na última semana semana, a validade da Lei da Dosimetria, que flexibilizou o cálculo e o cumprimento das penas para crimes contra o Estado Democrático de Direito.
+
+Segundo o STF, Moraes, relator das execuções penais, tem priorizado os casos de pessoas que estão presas e de condenados a penas menores.
+
+A revisão também pode permitir que condenados inicialmente ao regime fechado passem ao semiaberto, que autoriza trabalhar fora da prisão, conforme as condições previstas na legislação. É o caso de réus que receberam penas entre 10 e 12 anos de prisão, reduzidas para períodos entre seis anos e três meses e sete anos e 11 meses.
+
+🔎A lei aprovada no Congresso prevê uma redução de penas para condenados por crimes contra o Estado Democrático de Direito. Isso inclui presos pela invasão às Sedes dos Três Poderes, em 8 de janeiro de 2023, e outros réus, como o ex-presidente Jair Bolsonaro.
+
+Na prática, cabe ao ministro Alexandre de Moraes, relator dos processos, analisar os pedidos e decidir se os condenados têm direito aos benefícios previstos na nova lei.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Motorista que chegava em casa encontra Jiboia enroscada no portão; veja VÍDEO
+
+Veja as tabelas dos principais campeonatos do Brasil e do exterior em um só lugar
+
+Juliette se machuca em aula de surfe na lua de mel nas Maldivas: 'Me lasquei'
+
+Ataque a tiros em festa tipo 'paredão' deixa 8 mortos e 3 feridos na Bahia
+
+OpenAI para experimento após agentes de IA organizarem casamento coletivo
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+=== NOTÍCIA 10 · editoria sugerida: Direito ===
+Título: Eisenkot condena violência em protesto contra seu governo em Israel
+Deram: Valor (1 veículo)
+Polêmica: 🔥🔥 (rebate, protesto, revolta)
+Resumo: O primeiro-ministro de Israel, Gadi Eisenkot, condenou no domingo (20) a violência durante uma manifestação de apoiadores de seu antecessor, Benjamin Netanyahu, que deixou mais de 60 policiais e manifestantes feridos. O protesto, realizado na noite de sábado em Tel Aviv, foi o maior contra o novo governo israelense desde que Eisenkot assumiu o cargo no início de dezembro, segundo a agência de notícias Associated Press (AP). Leia também: Netanyahu incita protestos em Israel ONGs dizem que restrições à ajuda a Gaza persistem sob novo governo de Israel Governo Trump contorna Congresso para vender...
+Links: Valor: https://valor.globo.com/mundo/noticia/2026/12/21/eisenkot-condena-violncia-em-protesto-contra-seu-governo-em-israel.ghtml
+
+--- Texto da reportagem (Valor) ---
+O primeiro-ministro de Israel, Gadi Eisenkot, condenou no domingo (20) a violência durante uma manifestação de apoiadores de seu antecessor, Benjamin Netanyahu, que deixou mais de 60 policiais e manifestantes feridos. O protesto, realizado na noite de sábado em Tel Aviv, foi o maior contra o novo governo israelense desde que Eisenkot assumiu o cargo no início de dezembro, segundo a agência de notícias Associated Press (AP).
+
+Em pronunciamento a seu gabinete no domingo, Eisenkot afirmou que apoia o direito à manifestação, mas ressaltou que a violência é um limite que não deve ser ultrapassado. “Quem incita a violência e quer ver violência nas ruas para promover uma agenda política está fazendo algo muito perigoso. Não permitiremos que isso aconteça”, declarou o premiê.
+
+Durante o ato, participantes bloquearam uma importante rodovia, atearam fogo e entraram em confronto com as forças de segurança, relatou a AP. De acordo com a polícia israelense, milhares de manifestantes atiraram pedras e objetos metálicos contra os agentes e dispararam fogos de artifício.
+
+Além disso, alguns dos pontos dos protestos tiveram como alvos de violência cidadãos árabes e foram marcados por gritos de “Morte aos árabes”, informou a AP. Cerca de 20% da população de Israel é composta por árabes palestinos com cidadania israelense. O comparecimento expressivo desses eleitores às urnas nas eleições de 27 de outubro conferiu aos partidos liderados por árabes um papel crucial, ainda que indireto, na formação do novo governo que derrubou Netanyahu.
+
+Os policiais responderam às ofensivas com um canhão de água e granadas de efeito moral. Ao todo, 43 membros da corporação ficaram feridos, dos quais 13 precisaram ser encaminhados a hospitais, e 45 pessoas foram presas. Os serviços de emergência informaram que outras 24 pessoas foram hospitalizadas.
+
+Desde que perdeu o poder, Netanyahu tem questionado a legitimidade do novo governo e incentivado sua base religiosa e nacionalista a se mobilizar contra Eisenkot. No sábado, o ex-premiê discursou aos manifestantes por meio de uma transmissão ao vivo de um local próximo ao protesto.
+
+Netanyahu também tem acusado falsamente Eisenkot de se aliar a “apoiadores do terrorismo” e questionado a legitimidade da cooperação com partidos liderados por árabes.
+
+As tensões começaram a se intensificar antes mesmo da formação do novo governo, quando Netanyahu e seus aliados passaram a questionar a legitimidade da votação e a acusar os cidadãos palestinos de Israel e seus representantes políticos de deslealdade.
+
+Em Abu Ghosh, vilarejo próximo a Jerusalém, moradores árabes ouvidos pela AP relataram preocupação com a escalada da violência e da retórica inflamatória.
+
+Apesar de Eisenkot não ter mencionado seu antecessor nominalmente em suas declarações, o ministro da Segurança Pública, Yair Golan, acusou Netanyahu de incentivar a violência para obter ganhos políticos.
+
+“Não permitiremos que o grupo de fascistas que ocupava os assentos do governo anterior nos conduza a uma intifada interna”, afirmou Golan, ex-general responsável pela supervisão da polícia israelense, em referência ao termo associado às revoltas palestinas contra Israel.
+
+O Likud, partido de Netanyahu, rebateu as declarações, afirmando que as palavras do ministro difamavam “uma ampla parcela da população que ama Israel”, e pediu que seus aliados condenassem os comentários.
+
+Para a acusação, a Laep teria se financiado, sem informar adequadamente o mercado, com o dinheiro dos compradores dos BDRs
+
+Movimento dá continuidade à recuperação das bolsas americanas vista na semana passada
+
+Manifestação de apoiadores de Benjamin Netanyahu deixou mais de 60 feridos em Tel Aviv; ministro da Segurança Pública acusa ex-premiê de incitar a violência para obter ganhos políticos
+
+Medidas como tarifas e cotas só poderão ser aplicadas após investigação e comprovação de prejuízo ou ameaça à indústria nacional
+
+Receitas de Randoncorp e Frasle em novembro ficaram em linha com as estimativas do Santander
+
+Desde 30 de outubro, o saldo positivo dos investidores estrangeiros na bolsa brasileira encolheu 77,7%, de R$ 35,5 bilhões para R$ 7,9 bilhões
+
+Investidores ativistas pressionam a Nvidia por maior prestação de contas do conselho e transparência nos gastos com lobby
+
+Empréstimos para pessoa física com recursos livres deve avançar 1,5% em novembro impulsionada pelo desempenho do cartão de crédito à vista e das linhas rotativas durante a Black Friday
+
+Cenário macroeconômico e desempenho menos expressivo da área de vendas prejudicam geração de caixa
+
+=== NOTÍCIA 11 · editoria sugerida: Rio de Janeiro ===
+Título: Preso por matar Catiri ofereceu R$ 500 semanais por silêncio; Adilsinho teria ameaçado rival: 'Você é o próximo'
+Deram: G1 Rio (1 veículo)
+Polêmica: 🔥🔥 (impunidade, propina, ataque)
+Resumo: Bicheiro Adilsinho, ao ser preso na Região dos Lagos. Reprodução Um dos homens acusados e presos por participar do assassinato do miliciano Marquinho Catiri, em novembro de 2022, ofereceu R$ 500 por semana à ex-companheira para que ela não revelasse o crime à polícia, segundo o Ministério Público do Rio. Segundo testemunhas ouvidas pela polícia, George Garcia de Souza Alcovias confessou a participação no crime e atribuiu a ordem ao bicheiro Adilson Oliveira Coutinho Filho, o Adilsinho, denunciado como mandante do crime. Segundo depoimentos reunidos pelo Grupo de Atuação Especializada e Combate...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/21/denuncia-mp-adilsinho-compra-silencio-ameaca.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+George Garcia de Souza Alcovias, preso pelo assassinato do miliciano Marquinho Catiri, ofereceu R$ 500 por semana à ex-companheira para ela não revelar o crime.
+
+O crime ocorreu em novembro de 2022. Segundo investigações, Alcovias confessou a participação e apontou o bicheiro Adilsinho como o mandante do duplo homicídio.
+
+Em abril de 2023, Luiz Cabral Waddington Neto afirmou ter sido ameaçado por Adilsinho. O bicheiro exigiu que ele abandonasse o jogo do bicho sob ameaça de morte.
+
+Durante audiência em outubro de 2024, Cabral recuou em parte das acusações. Ele declarou ter sido induzido por Bernardo Bello a citar Adilsinho e outros bicheiros.
+
+Em junho de 2026, Cabral foi preso na Mangueira com uma pistola. Posteriormente, na operação Remissão, comparsas de Adilsinho foram presos novamente pela polícia.
+
+Bicheiro Adilsinho, ao ser preso na Região dos Lagos. — Foto: Reprodução
+
+Um dos homens acusados e presos por participar do assassinato do miliciano Marquinho Catiri, em novembro de 2022, ofereceu R$ 500 por semana à ex-companheira para que ela não revelasse o crime à polícia, segundo o Ministério Público do Rio.
+
+Segundo testemunhas ouvidas pela polícia, George Garcia de Souza Alcovias confessou a participação no crime e atribuiu a ordem ao bicheiro Adilson Oliveira Coutinho Filho, o Adilsinho , denunciado como mandante do crime.
+
+Segundo depoimentos reunidos pelo Grupo de Atuação Especializada e Combate ao Crime Organizado (Gaeco) do MPRJ, Alcovias também ameaçou matar a ex-companheira caso ela contasse o que sabia. Ele foi preso pelo crime em dezembro de 2022.
+
+A prática, segundo a denúncia do MP, revela que a quadrilha adotava "medidas destinadas à ocultação dos fatos e à preservação da impunidade dos integrantes da organização criminosa."
+
+A organização criminosa comandada por Adilsinho foi alvo de uma operação do Ministério Público e da Polícia Civil na última semana.
+
+Cinco meses depois, a morte do miliciano voltou a ser mencionada em outra denúncia de ameaça. Em depoimento à Delegacia de Homicídios da Capital, Luiz Cabral Waddington Neto afirmou que foi ameaçado de morte por Adilsinho, durante uma chamada de vídeo, em abril de 2023.
+
+Luiz Cabral também denunciou à polícia a disputa pelo controle do jogo do bicho na Zona Norte do Rio . Entre os crimes que relacionou ao conflito, estava o assassinato de Fernando Marcos Ferreira Ribeiro, o Fabinho, morto a tiros em abril de 2023, na Tijuca . Segundo Cabral, os dois trabalhavam para o bicheiro Bernardo Bello, rival de Adilsinho.
+
+Na época, Cabral afirmou que homens ligados a Adilsinho tentavam tomar pontos de jogo do bicho controlados por Bernardo Bello . Para o contraventor, a morte de Fabinho estava relacionada à disputa entre os grupos.
+
+Suspeitos foram presos por monitorar Fernando Marcos Ferreira Ribeiro na véspera de sua execução — Foto: Reprodução
+
+Marco Antonio Figueiredo Martins, o Marquinho Catiri ou Marquinho do Ouro — Foto: Reprodução
+
+Marco Antônio Figueiredo Martins, o Marquinho Catiri, e Alexsandro José da Silva, o Sandrinho, foram mortos a tiros de fuzil em novembro de 2022, na comunidade da Guarda, em Del Castilho, na Zona Norte do Rio.
+
+Catiri era apontado como chefe de uma milícia que atuava na região e mantinha uma aliança com o bicheiro Bernardo Bello.
+
+George Alcovias foi identificado como um dos suspeitos do duplo homicídio e preso em dezembro daquele ano, em Francisco Morato, na Grande São Paulo.
+
+Carro com marcas de bala perto do lugar onde Marquinho Catiri foi morto, na Zona Norte do Rio — Foto: Reprodução
+
+Sua mulher e sua ex-companheira afirmaram à Polícia Civil que ele confessou o crime, que teria contado com a participação de 11 ou 12 homens, sob ordens do "Patrão". O mandante do crime, segundo a Delegacia de Homicídios da Capital e o Ministério Público, foi Adilsinho.
+
+A ex-mulher de Alcovias relatou à DH que ele ofereceu o pagamento de R$ 500 mil por semana para comprar seu silêncio, sem deixar de ameaçá-la:
+
+"Se vacilar comigo, mando te matar sem hesitar", relatou a ex-mulher sobre a ameaça de George Alcovias, em depoimento citado na denúncia do MPRJ.
+
+A ameaça foi relatada pela testemunha em depoimento citado na denúncia do Ministério Público.
+
+Em 13 de abril de 2023, Luiz Cabral Waddington Neto afirmou ter sido ameaçado pelo próprio Adilsinho durante uma videochamada , enquanto percorria pontos de jogo do bicho no Morro dos Macacos, em Vila Isabel, na Zona Norte.
+
+Segundo seu depoimento, um desconhecido o abordou em um bar e fez uma chamada de vídeo. De acordo com Luiz Cabral, Adilsinho teria exigido que ele abandonasse os negócios do jogo do bicho e citado a execução de Catiri como exemplo do que poderia acontecer caso não obedecesse.
+
+“O papo já está dado, última oportunidade que estou te dando, ou larga tudo e some, ou você é o próximo. Eu já peguei o grandão lá, e para pegar você vai ser fácil”
+
+Luiz Cabral afirmou que a referência a "grandão" era ao miliciano Marquinho Catiri.
+
+Cabral, que havia denunciado uma guerra pelo controle do jogo do bicho no Rio, voltou atrás em parte das acusações durante uma audiência judicial, em outubro de 2024.
+
+O contraventor afirmou, nos depoimentos à 6ª DP (Cidade Nova) e à Delegacia de Homicídios da Capital, que foi “induzido” e “instruído” por seu chefe, o bicheiro Bernardo Bello, a citar os nomes de Adilson Oliveira Coutinho Filho, o Adilsinho, além de Rogério Andrade e Vinícius Drummond, filho de Luizinho Drummond , como integrantes de uma "nova cúpula" do jogo do bicho.
+
+"Bernardo (Bello) mandou eu falar na delegacia o nome dessas três pessoas. Dei muitas declarações induzidas pelo Bernardo", afirmou na ocasião.
+
+Polícia prende 2 suspeitos de monitorar vítima executada por disputas do jogo do bicho
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Helena é o nome mais registrado nos cartórios do RJ pelo 3º ano consecutivo
+Deram: G1 Rio (1 veículo)
+Resumo: Certidão de nascimento Arquivo/CNJ Pelo terceiro ano consecutivo, Helena foi o nome mais escolhido pelas famílias para registrar seus filhos nos cartórios do Rio de Janeiro. Em 2026, foram 2.470 registros, segundo levantamento da Associação Nacional dos Registradores de Pessoas Naturais (Arpen-Brasil), divulgado por meio do Portal da Transparência do Registro Civil. Na sequência do ranking estadual aparecem Arthur (1.710), Ravi (1.703), Miguel (1.677) e Theo (1.670). Entre os cinco nomes mais registrados no RJ, quatro são masculinos, cenário diferente do ranking nacional, em que quatro dos...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/21/helena-e-o-nome-mais-registrado-nos-cartorios-do-rj-pelo-3o-ano-consecutivo.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Helena foi o nome mais registrado nos cartórios do Rio de Janeiro pelo 3º ano consecutivo. Em 2026, o nome teve 2.470 registros no estado.
+
+No ranking estadual masculino, Arthur lidera a preferência. No feminino, Helena ocupa o 1º lugar, seguida de Cecília e Maitê.
+
+Helena também lidera o ranking nacional com 28.430 registros em 2026. O levantamento aponta ainda queda na preferência por nomes compostos.
+
+Pelo terceiro ano consecutivo, Helena foi o nome mais escolhido pelas famílias para registrar seus filhos nos cartórios do Rio de Janeiro. Em 2026, foram 2.470 registros , segundo levantamento da Associação Nacional dos Registradores de Pessoas Naturais (Arpen-Brasil), divulgado por meio do Portal da Transparência do Registro Civil.
+
+Na sequência do ranking estadual aparecem Arthur (1.710), Ravi (1.703), Miguel (1.677) e Theo (1.670). Entre os cinco nomes mais registrados no RJ, quatro são masculinos, cenário diferente do ranking nacional, em que quatro dos cinco primeiros são femininos.
+
+Entre os meninos, Arthur lidera a preferência, seguido por Ravi e Miguel. Já entre as meninas, Helena ocupa o primeiro lugar, à frente de Cecília (1.635) e Maitê (1.633).
+
+Confira abaixo a lista completa, incluindo nomes masculinos e femininos.
+
+Helena – 2.470 Arthur – 1.710 Ravi – 1.703 Miguel – 1.677 Theo – 1.670 Cecília – 1.635 Maitê – 1.633 Aurora – 1.515 Heitor – 1.426 Benício – 1.421
+
+Arthur – 1.710 Ravi – 1.703 Miguel – 1.677 Theo – 1.670 Heitor – 1.426 Benício – 1.421 Bernardo – 1.344 Noah – 1.251 Levi – 1.220 Davi – 1.120
+
+Helena – 2.470 Cecília – 1.635 Maitê – 1.633 Aurora – 1.515 Antonella – 1.314 Laura – 1.276 Maria Cecília – 1.239 Alice – 1.085 Isis – 1.015 Maria Alice – 921
+
+No ranking nacional, Helena também aparece na primeira posição pelo terceiro ano consecutivo, com 28.430 registros em 2026. Em seguida estão Cecília (21.246), Miguel (20.831), Maria Cecília (19.090) e Aurora (18.731).
+
+O levantamento também aponta uma mudança na preferência por nomes compostos. Em 2015, sete dos dez nomes mais registrados no país eram compostos. Em 2026, apenas Maria Cecília aparece entre os dez primeiros colocados.
+
+“O levantamento fluminense evidencia que as preferências locais nem sempre acompanham a ordem nacional. Essa diversidade é parte da história que os Cartórios de Registro Civil ajudam a preservar”, explica Celso Belmiro, presidente da Associação dos Notários e Registradores do estado do Rio de Janeiro (Anoreg/RJ).
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Espancado ao defender mulher no RJ, professor diz que PM foi omissa: 'Me sinto abandonado pela polícia'
+
+Longe de Kaio César, Vasco mira Matheus Gonçalves, ex-Flamengo, para reforçar o ataque
+
+Xuxa chora ao cantar 'Lua de Cristal' ao lado de Sasha grávida: 'Um mundo melhor para meu neto'
+
+Ataque a tiros em festa tipo 'paredão' deixa 8 mortos e 3 feridos na Bahia
+
+OpenAI para experimento após agentes de IA organizarem casamento coletivo
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+=== NOTÍCIA 13 · editoria sugerida: Mundo ===
+Título: Senado dos EUA aprova lei de controle de exportações em meio a preocupações com Nvidia
+Deram: CNN Brasil, Valor (2 veículos)
+Polêmica: 🔥 (escândalo)
+Resumo: Medida busca limitar o acesso da China a tecnologias avançadas após escândalo envolvendo a gigante de inteligência artificial
+Links: CNN Brasil: https://www.cnnbrasil.com.br/economia/money/macroeconomia/senado-dos-eua-aprova-lei-de-controle-de-exportacoes-em-meio-a-preocupacoes-com-nvidia/ | Valor: https://valor.globo.com/mundo/noticia/2026/12/21/senado-dos-eua-aprova-restries-exportao-de-chips-aps-escndalo-da-nvidia.ghtml
+
+--- Texto da reportagem (CNN Brasil) ---
+O Senado dos Estados Unidos aprovou no domingo uma lei de controle de exportações, após um aumento da pressão sobre os ​parlamentares para que restringissem o acesso da China a tecnologias ​norte-americanas sensíveis, em meio a um escândalo que envolve a Nvidia e seu presidente-executivo.
+
+O projeto de lei aprovado pelo Senado — que deve ser analisado pela Câmara dos Representantes dos EUA na segunda-feira — daria ao Congresso poder sobre as exportações de chips avançados, imporia novos requisitos para que as empresas rastreiem seus chips a fim de combater o contrabando e exigiria que os aliados dos EUA restringissem ainda mais as vendas de equipamentos para fabricação de chips à China.
+
+A legislação afetaria a ⁠gigante holandesa de tecnologia ASML, a empresa mais ​valiosa da Europa, e fabricantes de equipamentos para chips no Japão, outro aliado próximo dos EUA.
+
+Os ​defensores de controles mais rígidos sobre as exportações de chips argumentam que eles são necessários para manter a vantagem ⁠tecnológica dos EUA sobre a China, especialmente à luz das ⁠alegações de que entidades chinesas estariam adquirindo chips fabricados pela Nvidia.
+
+Jensen Huang , presidente-executivo da Nvidia, ​foi ‌interrogado por membros de ambos os partidos em recentes audiências no Congresso e admitiu ter tido um caso com a ⁠ex-executiva da Megaspeed , Alice Huang , cuja empresa adquiriu bilhões de dólares em chips avançados de IA da Nvidia e é suspeita de ter ligações com a inteligência chinesa.
+
+“Um mundo em que a China comunista lidera em IA é ruim para os Estados Unidos ‌e ⁠para o resto do ‌mundo”, afirmou o senador republicano Pete Ricketts em comunicado.
+
+O Ministério das Relações Exteriores da China afirmou na segunda-feira que instaria os EUA a não politizar nem usar as questões comerciais como arma.
+
+“A China tomará medidas resolutas para salvaguardar firmemente sua própria soberania, segurança ⁠e interesses de desenvolvimento, bem como para proteger os direitos e ⁠interesses legítimos das empresas chinesas”, disse o porta-voz do ministério, Guo Jiakun, a repórteres em uma coletiva em Pequim.
+
+Akira Minamikawa, consultor da empresa de ‌pesquisa Omdia, disse que é provável que isso afete os fabricantes japoneses de equipamentos para chips, especialmente nos setores de manutenção, serviços e reparos, que apresentam margens de lucro mais elevadas.
+
+“Haverá um certo grau de impacto negativo sobre os fabricantes japoneses de equipamentos para fabricação de chips”, disse ele. “O suporte é um negócio muito lucrativo. Portanto, acho que ‌não há como evitar um impacto nessa área.”
+
+O primeiro-ministro holandês, Rob Jetten, disse este mês ao presidente dos EUA, Donald Trump , que a Match Act era um “projeto de lei muito, muito ruim”.
+
+Entre os principais fabricantes japoneses de equipamentos ⁠para chips estão a Advantest , a Tokyo Electron e a Nikon . Tanto a Tokyo Electron quanto a Nikon afirmaram que estavam acompanhando de perto a situação. Um porta-voz da Advantest não estava disponível imediatamente para comentar.
+
+As disposições do projeto de lei incorporaram versões da Lei de Monitoramento da IA (AI Overwatch Act), da Lei de ​Segurança de Chips (Chip Security Act) e da Lei Match (Match Act) — três projetos de lei distintos que os parlamentares vinham promovendo para fortalecer as leis de controle de exportação.
+
+Os senadores optaram por aprová-los como parte de um pacote após um projeto de lei anual de defesa não ter sido aprovado.
+
+--- Texto da reportagem (Valor) ---
+O Senado dos Estados Unidos aprovou um projeto de lei de controle de exportações na madrugada de domingo (20), após o aumento da pressão sobre parlamentares para restringir o acesso da China a tecnologias sensíveis americanas, em meio a um escândalo envolvendo a Nvidia e seu CEO, Jensen Huang.
+
+O texto aprovado pelo Senado — que deverá ser analisado pela Câmara dos Deputados nesta segunda-feira — daria ao Congresso poder sobre as exportações de chips avançados, imporia novas exigências às empresas para rastrear seus chips a fim de combater o contrabando e exigiria que aliados dos EUA ampliassem as restrições à venda de equipamentos de fabricação de chips à China. A legislação afetaria a gigante holandesa de tecnologia ASML, a empresa mais valiosa da Europa, e fabricantes de equipamentos para a produção de chips no Japão, outro aliado próximo de Washington.
+
+Defensores de controles mais rígidos sobre as exportações de chips têm apresentado essas medidas como necessárias para preservar a vantagem tecnológica dos EUA sobre a China, especialmente diante das alegações de que entidades chinesas adquiriram semicondutores fabricados pela Nvidia. Huang, CEO da Nvidia, foi submetido a duros questionamentos por parlamentares de ambos os partidos em recentes audiências no Congresso e admitiu ter mantido um relacionamento extraconjugal com Alice Huang, ex-executiva da Megaspeed, empresa que adquiriu bilhões de dólares em chips avançados de inteligência artificial (IA) da Nvidia e é suspeita de ter vínculos com os serviços de inteligência chineses.
+
+“Um mundo em que a China comunista lidera em IA é ruim para os Estados Unidos e para o restante do mundo”, afirmou o senador americano Pete Ricketts, republicano de Nebraska, em comunicado.
+
+O Ministério das Relações Exteriores da China afirmou na segunda-feira que instaria os EUA a não politizar nem usar questões comerciais como arma.
+
+“A China adotará medidas firmes para salvaguardar sua soberania, segurança e interesses de desenvolvimento e proteger os direitos e interesses legítimos das empresas chinesas”, disse o porta-voz do ministério, Guo Jiakun, a jornalistas durante uma entrevista coletiva em Pequim.
+
+Akira Minamikawa, consultor da empresa de pesquisas Omdia, afirmou que a medida provavelmente afetaria os fabricantes japoneses de equipamentos para a produção de chips, particularmente os segmentos de manutenção, serviços e reparos, que apresentam margens de lucro mais elevadas.
+
+“Haverá algum grau de impacto negativo sobre os fabricantes japoneses de equipamentos para a produção de chips”, disse ele. “O suporte técnico é um negócio muito lucrativo. Portanto, acho que não há como evitar um impacto nessa área.”
+
+Ricketts e o senador americano Andy Kim, democrata de Nova Jersey, foram coautores do projeto de lei de Alinhamento Multilateral dos Controles Tecnológicos sobre Hardware (Match Act, na sigla em inglês), que pressionaria os aliados dos EUA a restringir a venda e a manutenção de equipamentos avançados para a fabricação de chips, incluindo os equipamentos de litografia por imersão com ultravioleta profundo da ASML.
+
+O primeiro-ministro da Holanda, Rob Jetten, disse neste mês ao presidente dos EUA, Donald Trump, que o Match Act era um projeto de lei “ruim, muito ruim”.
+
+Entre os principais fabricantes japoneses de equipamentos para a produção de chips estão a Advantest, a Tokyo Electron e a Nikon. Tanto a Tokyo Electron quanto a Nikon afirmaram estar acompanhando de perto a situação. Um porta-voz da Advantest não estava imediatamente disponível para comentar.
+
+Dispositivos do projeto incorporaram versões do AI Overwatch Act, do Chip Security Act e do Match Act, três projetos de lei distintos que parlamentares vinham defendendo para fortalecer a legislação de controle de exportações. Os senadores optaram por aprová-los como parte de um pacote após um projeto de lei anual de defesa não conseguir ser aprovado.
+
+“Aprovamos um pacote bipartidário que protegerá nossa tecnologia, fortalecerá nossos controles de exportação e responsabilizará aqueles que agem de má-fé”, afirmou Ricketts.
+
+O líder democrata no Senado, Chuck Schumer, de Nova York, afirmou que a legislação tinha como alvo a Nvidia. “Quando a Câmara aprovar esse projeto amanhã, estará erguendo uma gigantesca placa de ‘pare’, dizendo a Jensen Huang e à Nvidia: parem de colocar seus lucros acima da segurança americana”, disse Schumer no domingo.
+
+Na semana passada, senadores questionaram o secretário de Comércio, Howard Lutnick, sobre se o governo não teria feito o suficiente para garantir o cumprimento das restrições já existentes às exportações de chips da Nvidia para a China.
+
+O senador republicano Jim Banks, de Indiana, afirmou no domingo que a mais recente audiência do Comitê Bancário do Senado, na qual parlamentares questionaram o secretário de Comércio, Howard Lutnick, sobre o contrabando de chips avançados da Nvidia para a China, reforçou a necessidade da legislação.
+
+“O projeto foi aprovado por unanimidade. E a razão é que não podemos confiar em grandes empresas como a Nvidia nem no secretário de Comércio”, disse Banks ao programa “The Sunday Briefing”, da Fox News.
+
+Banks foi o autor do AI Overwatch Act, que restringiria a exportação de chips avançados de IA para a China e outros países considerados motivo de preocupação.
+
+“As audiências sobre a Nvidia e Lutnick nas últimas duas semanas mostraram aos americanos que não há tempo a perder”, afirmou o senador americano Andy Kim, democrata de Nova Jersey. “Precisamos de todos esses projetos de lei, atuando em conjunto, para proteger nossa segurança nacional e econômica.”
+
+Para a acusação, a Laep teria se financiado, sem informar adequadamente o mercado, com o dinheiro dos compradores dos BDRs
+
+Movimento dá continuidade à recuperação das bolsas americanas vista na semana passada
+
+=== NOTÍCIA 14 · editoria sugerida: Mundo ===
+Título: Ibovespa sobe com reforma tributária e inflação dos EUA no radar; dólar cai
+Deram: CNN Brasil, InfoMoney (2 veículos)
+Resumo: Enquanto bom humor do pregão brasileiro vai se formando, mercado internacional já dá sinais de recuperação em meio a ganhos no setor de tecnologia
+Links: CNN Brasil: https://www.cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-21-dezembro-2026/ | InfoMoney: https://www.infomoney.com.br/onde-investir/tesouro-direto-taxas-sobem-com-focus-e-reforma-tributaria-no-radar/
+
+--- Texto da reportagem (CNN Brasil) ---
+A bolsa paulista abria com tom positivo nesta segunda-feira, acompanhando o viés de praças acionárias no exterior, em pregão com agenda macroeconômica esvaziada e expectativa de menor liquidez em razão da proximidade do encerramento de 2026.
+
+Às 10h05, o Ibovespa , referência do mercado acionário brasileiro, subia 0,46%, a 165.815,50 pontos. O contrato futuro do índice com vencimento mais curto, em 17 de fevereiro, avançava 0,53%.
+
+Enquanto isso, o dólar opera em queda ante o real. Após ter alta de 0,27% na abertura, a moeda virou o sinal e cede de forma controlada. No mesmo horário, o dólar tinha leve queda de 0,11%, a R$ 5,6722.
+
+O movimento positivo do pregão brasileiro acompanha os mercados internacionais, que davam novos sinais de recuperação após as turbulências recentes, embora persistissem dúvidas sobre o boom de inteligência artificial.
+
+Na Ásia, as bolsas fecharam em alta sustentada pelas gigantes de chips TSMC e Samsung , enquanto os índices europeus operam no positivo.
+
+Em relação a juros mundo afora, o mercado aponta para uma probabilidade de 83% de que o Federal Reserve volte a elevar os juros em sua próxima reunião, em 27 de janeiro, e já precifica integralmente uma alta adicional de 25 pontos-base até junho.
+
+Essas probabilidades podem mudar dependendo do que mostrar o indicador de inflação preferido do Fed na quarta-feira (23).
+
+Analistas estimam que o núcleo do índice de preços PCE tenha subido 0,2% em novembro, o que elevaria a taxa anual para 3,4%, afastando-a ainda mais da meta de 2% do Fed.
+
+Voltando ao cenário nacional, o presidente Luiz Inácio Lula da Silva (PT) confirmou no domingo quatro nomes para a composição de seu ministério para o próximo mandato, incluindo Audo Faleiro para assumir o Ministério das Relações Exteriores.
+
+Lula também confirmou a permanência de Esther Dweck à frente do Ministério da Gestão e da Inovação em Serviços Públicos, de Luiz Marinho no Ministério do Trabalho e Emprego e de Margareth Menezes no Ministério da Cultura.
+
+Analistas podem repercutir ainda a decisão do Ministério da Fazenda, em conjunto com a Advocacia-Geral da União e o Comitê Gestor do IBS, de acolher o pedido das Confederações Nacionais representativas de todos os setores econômicos brasileiros para proporem ao Supremo Tribunal Federal a prorrogação do período de testes da reforma tributária até 1º de março de 2027 .
+
+Na sexta-feira, o STF (Supremo Tribunal Federal) havia confirmado o início da cobrança da CBS (Contribuição sobre Bens e Serviços) e do IBS (Imposto sobre Bens e Serviços) a partir de 1º de janeiro de 2027.
+
+--- Texto da reportagem (InfoMoney) ---
+Os títulos públicos começaram a semana do Natal pagando mais ao investidor. Na atualização das 10h50 desta segunda-feira (21), todas as taxas dos papéis prefixados e atrelados à inflação disponíveis no Tesouro Direto estavam acima do fechamento de sexta-feira (18).
+
+Entre os prefixados, a maior alta ficou com o Tesouro Prefixado 2032, que avançou 0,11 ponto percentual e passou de 13,87% para 13,98% ao ano. O Tesouro Prefixado com Juros Semestrais 2037 foi de 14,00% para 14,10%, e o Prefixado 2029, de 13,50% para 13,59%.
+
+Nos títulos atrelados ao IPCA (Índice Nacional de Preços ao Consumidor Amplo, a inflação oficial), o destaque foi o Tesouro IPCA+ 2040, cuja taxa real subiu 0,13 ponto, de IPCA + 7,07% para IPCA + 7,20% ao ano. Os vencimentos de 2045, 2050 e 2060 avançaram 0,09 ponto cada, enquanto o IPCA+ 2032 ficou praticamente estável, a IPCA + 7,47%.
+
+O movimento acontece depois do Boletim Focus elevar a projeção para o IPCA de 2027, de 5,32% para 5,38% . No campo fiscal o Ministério da Fazenda, a Advocacia-Geral da União (AGU) e o Comitê Gestor do IBS anunciaram um acordo com confederações empresariais para estender por dois meses o período de testes da reforma tributária . O adiamento pode custar até R$ 11,3 bilhões à União em 2027, segundo estimativas enviadas pelo governo ao Supremo Tribunal Federal.
+
+=== NOTÍCIA 15 · editoria sugerida: Mundo ===
+Título: A crise da Crimeia na Rússia: como é que a Ucrânia está a atacar novamente a ponte de Kerch?
+Deram: Al Jazeera, Reuters (2 veículos)
+Resumo: Ponte liga a Crimeia à Rússia atravessando o Estreito de Kerch, que divide o Mar de Azov do Mar Negro.
+Links: Al Jazeera: https://www.aljazeera.com/news/2026/12/21/how-and-why-is-ukraine-striking-the-kerch-bridge-again?traffic_source=rss | Reuters: https://news.google.com/rss/articles/CBMixAFBVV95cUxNZU5Sem5JSXdyWmg3WDRDVUYzOXZDR1puZHVPRDlzOVlnWFB3X1ZvVDMzSGJoOWI5ZjlUendHMVlvaVV0Tl9GYmRLSWZMUVhNT1k2ZWdjQ19mMFBtWjBxOE5PUkxwUTZ3cG9kdzhQellMYVdZcXNsRWtZY3VjYkF2ZGs2cmZDa1ctUGZmY1ZpUl9YZzlPNHJIZ0JvZDM3WlQwMlhZbmtpRmVKU3p5VHpKOEZzR09DekJOUWRVVEwtWWpNSHZN?oc=5
+
+--- Texto da reportagem (Al Jazeera) ---
+Bridge links Crimea to Russia by straddling the Kerch Strait, which divides the Sea of Azov from the Black Sea.
+
+Ukraine has launched large-scale drone and missile attacks against the Kerch Bridge twice this month as it seeks to sever Russia’s remaining rail supply link to annexed Crimea and retaliate against Moscow’s attacks on Ukrainian cities.
+
+Kyiv’s attacks on the bridge – first on Friday and again on Sunday – came less than a week before a planned holiday ceasefire negotiated by United States President Donald Trump. Ukraine also struck the bridge about a month ago, hailing the “unprecedented” hit.
+
+The bridge links Crimea to Russia by straddling the Kerch Strait, which divides the Sea of Azov from the Black Sea.
+
+While the bridge is often hailed as a crowning achievement of Russian President Vladimir Putin’s leadership, Kyiv has long denounced its construction as “illegal”.
+
+Why is Ukraine renewing attacks against the Kerch bridge? Here’s what we know:
+
+On Friday, Kyiv launched air strikes targeting the bridge, but the extent of the damage was not immediately clear.
+
+Sergey Aksyonov, Crimea’s Russia-installed leader, said traffic over the bridge was temporarily suspended and rail traffic was restored shortly after 1:30pm (10:30 GMT). Russian officials reported intercepting 341 Ukrainian drones over Crimea and Russian territories during Friday’s attack.
+
+Ukraine’s General Staff said its troops carried out a multistage operation using only Ukrainian-made weapons, including Flamingo and Neptune missiles. It said they resulted in more than 20 strikes on the railway portion of the bridge, damaging an arch, support pillar, structural joints and tracks.
+
+“Currently, all transport links to temporarily occupied Crimea have been completely halted,” its statement said.
+
+“The only place where the Kerch Bridge truly belongs is at the bottom of the Black Sea,” Ukrainian Defence Minister Yevhenii Khmara said in a statement on Sunday, according to the Reuters news agency. “We are steadily moving toward that goal.”
+
+Russian officials said they intercepted more than 200 drones and missiles during Sunday’s air attacks from Ukraine.
+
+A Russia-installed official said Kyiv’s attacks on the bridge resulted in a power blackout in Crimea.
+
+Personally opened by Putin in 2018, the multibillion-dollar crossing serves as a major symbol of Moscow’s 2014 unilateral annexation of Ukraine’s Crimean Peninsula.
+
+They were assembled, welded and painted with anticorrosion coating onshore before crews operating giant, floating construction cranes installed them on top of the bridge.
+
+Only the Syvash, a labyrinth of lagoons, salt marshes and wetlands known as the Rotten Sea, divides Crimea from southern Ukraine. Just three strips of land were wide and firm enough for the road and rail link, which has become a symbol of Russia’s hold over Crimea.
+
+The bridge also served as a major transport hub for millions of tourists and Russian soldiers who invaded Ukraine in 2022.
+
+Harry Nedelcu, partner and senior director for geopolitics at Rasmussen Global, told Al Jazeera it has “a symbolic element”.
+
+“This has been kind of Vladimir Putin’s main project, linking Crimea by bridge with the rest of Russia,” he said.
+
+“Then there’s also a practical, operational and logistical element to it because the land bridge to Crimea is oftentimes the most conducive for the Russians to supply themselves.”
+
+Kyiv describes the bridge as a “vital artery” used to transport fuel, ammunition, equipment and personnel to Russian forces in southern Ukraine.
+
+Kyiv has repeatedly attacked the bridge, hoping Moscow is then forced to rely on longer overland supply routes running along the front lines, where Russian cargo is more vulnerable to Ukrainian drone attacks.
+
+In November, Kyiv carried out a complex operation on the Kerch Bridge, which brought down its road section over three days of strikes. Before that attack, Ukraine had worked for weeks to knock out Russian air defence systems, radar and drone-jamming equipment guarding the bridge.
+
+In both the November and December attacks on the bridge, Kyiv has primarily used domestically produced cruise missiles, long-range kamikaze drones and signal-relaying drones.
+
+In previous attacks on the bridge, Ukraine has used other tactics. In June last year, for example, the Security Service of Ukraine mined the bridge’s support columns with roughly 1,100kg (2,425lb) of TNT-equivalent explosives.
+
+Ian Lesser, a distinguished fellow at the German Marshall Fund of the United States, told Al Jazeera that Kyiv’s strategy to target the bridge is “a concerted effort to demonstrate that even the Russian hold on Crimea is not secure and comes with costs”.
+
+“It may also be meant to signal Ukraine’s operational prowess at a time of evolving policy in the West, including the changes to the balance of power in Washington after the midterm elections,” he added.
+
+After the November attacks, the Kremlin accused the “neo-Nazi junta” in Kyiv of escalating the war.
+
+“The Kyiv regime keeps striking civilian targets,” Kremlin spokesman Dmitry Peskov said at the time.
+
+“There is no doubt that the bridge will be restored and will be even better than before,” he said, adding that Moscow is determined to “continue the hostilities”.
+
+Efforts to end the war remain deadlocked despite renewed US-led mediation throughout 2026 as Moscow and Kyiv maintain fundamentally incompatible demands over territory and security.
+
+Putin insists there can be no peace until Ukraine relinquishes all territory claimed by Moscow and has warned that Russia will seize the remaining land by force if necessary.
+
+In a November interview with Al Jazeera , Ukrainian President Volodymyr Zelenskyy reiterated that while he is willing to compromise, he is constitutionally barred from recognising Russian control over Ukrainian soil, and refuses to do so.
+
+=== NOTÍCIA 16 · editoria sugerida: Religião ===
+Título: Papa Leão XIV cobra ação firme do Vaticano contra abusos sexuais na Igreja
+Deram: G1, Valor (2 veículos)
+Polêmica: 🔥🔥 (escândalo, abuso)
+Resumo: Papa Leão XIV cobra ação firme do Vaticano contra abusos sexuais na Igreja O papa Leão XIV cobrou dos principais cardeais do Vaticano, nesta segunda-feira (21), que trabalhem "com toda a diligência devida" para acabar com os abusos sexuais cometidos por membros do clero católico. A ordem pública, considerada incomum, foi direcionada à alta cúpula da Igreja em meio a décadas de escândalos. 📱Favorite o g1 no Google e acompanhe as principais notícias do dia O apelo foi feito aos líderes dos departamentos do Vaticano durante o tradicional discurso anual de felicitações de Natal. A fala ocorre...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/21/papa-leao-xiv-cobra-acao-firme-do-vaticano-contra-abusos-sexuais-na-igreja.ghtml | Valor: https://valor.globo.com/mundo/noticia/2026/12/21/papa-leo-xiv-pede-a-vaticano-que-aja-com-firmeza-contra-abusos-sexuais-do-clero.ghtml
+
+--- Texto da reportagem (G1) ---
+O papa Leão XIV cobrou dos principais cardeais do Vaticano, nesta segunda-feira (21), que trabalhem pelo fim dos abusos sexuais na Igreja.
+
+O apelo ocorreu durante o discurso de Natal, após relatório crítico da comissão de proteção a menores sobre a atuação da Igreja.
+
+Os escândalos prejudicaram a credibilidade da instituição de 1,4 bilhão de fiéis. O caso gerou gastos milionários em acordos judiciais.
+
+Abordar abusos no Natal é raro e ocorreu pela última vez em 2018. O falecido papa Francisco tratou de acusações contra Theodore McCarrick.
+
+O atual pontífice acelerou encontros com sobreviventes. Apenas neste ano, ele se reuniu com vítimas na Espanha, França, Argentina e Peru.
+
+Papa Leão XIV cobra ação firme do Vaticano contra abusos sexuais na Igreja
+
+O papa Leão XIV cobrou dos principais cardeais do Vaticano , nesta segunda-feira (21), que trabalhem "com toda a diligência devida" para acabar com os abusos sexuais cometidos por membros do clero católico.
+
+A ordem pública, considerada incomum, foi direcionada à alta cúpula da Igreja em meio a décadas de escândalos.
+
+O apelo foi feito aos líderes dos departamentos do Vaticano durante o tradicional discurso anual de felicitações de Natal. A fala ocorre semanas após a comissão de proteção a menores da própria Santa Sé divulgar, no início deste mês, um relatório excepcionalmente crítico sobre o tema.
+
+O pontífice pediu ações firmes para ajudar as vítimas e prevenir novos casos.
+
+"Gostaria que continuássemos trabalhando juntos, e com toda a diligência devida, para prevenir, enfrentar e trazer cura para o grave problema do abuso sexual, abuso de poder e abuso de consciência que ocorre nos ambientes da Igreja", declarou o papa.
+
+"Esse compromisso de proteger os mais fracos [...] deve ser buscado com determinação", acrescentou Leão.
+
+A Igreja Católica, que conta com 1,4 bilhão de fiéis , tem sido abalada há décadas por escândalos em todo o mundo envolvendo abusos e acobertamentos.
+
+Os casos prejudicaram a credibilidade da instituição e custaram centenas de milhões de dólares em acordos judiciais.
+
+O relatório da comissão do Vaticano, publicado em 3 de dezembro, apontou que "muito ainda precisa ser feito" para melhorar a forma como a Igreja lida com os casos de abuso .
+
+O documento destacou que os sobreviventes frequentemente relatam se sentir manipulados por bispos.
+
+É raro que um papa aborde a questão dos abusos no discurso anual de Natal. A última vez em que isso aconteceu foi com o falecido papa Francisco, em 2018.
+
+Naquele ano, surgiram denúncias de que o ex-cardeal norte-americano Theodore McCarrick havia abusado de seminaristas .
+
+McCarrick, que já foi o influente arcebispo de Washington, foi considerado culpado por um tribunal da Igreja. Ele sempre manteve a alegação de inocência e nunca foi condenado criminalmente antes de sua morte, em 2025.
+
+Nos últimos anos, o Vaticano tem buscado fortalecer os esforços globais de prevenção e demonstrar que está ouvindo os sobreviventes, embora a recepção por parte das vítimas ainda seja mista.
+
+O papa Leão, por sua vez, acelerou o ritmo de suas reuniões com sobreviventes de abusos. Apenas neste ano, durante suas três últimas viagens internacionais, ele realizou encontros com vítimas na Espanha, França, Argentina e Peru.
+
+O papa Leão XIV abençoa os fiéis durante a oração do Angelus, ao meio-dia, da janela de seu escritório com vista para a Praça de São Pedro, no Vaticano, neste domingo (20) — Foto: (AP Photo/Andrew Medichini)
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Espancado ao defender mulher no RJ, professor diz que PM foi omissa: 'Me sinto abandonado pela polícia'
+
+Longe de Kaio César, Vasco mira Matheus Gonçalves, ex-Flamengo, para reforçar o ataque
+
+Xuxa chora ao cantar 'Lua de Cristal' ao lado de Sasha grávida: 'Um mundo melhor para meu neto'
+
+Ataque a tiros em festa tipo 'paredão' deixa 8 mortos e 3 feridos na Bahia
+
+OpenAI para experimento após agentes de IA organizarem casamento coletivo
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Prefeitura de SP põe cercadinhos em enfeites de Natal por risco de choque
+
+--- Texto da reportagem (Valor) ---
+O papa Leão XIV pediu nesta segunda-feira (21) aos principais cardeais do Vaticano que trabalhem “com toda a diligência necessária” para pôr fim aos abusos sexuais cometidos pelo clero católico, em uma orientação pública incomum às mais altas autoridades da Igreja, que enfrenta décadas de escândalos.
+
+Em discurso aos responsáveis pelos departamentos do Vaticano, após a própria comissão de proteção de menores da Santa Sé publicar neste mês um relatório excepcionalmente crítico sobre os abusos, o papa instou os cardeais a agir com firmeza para ajudar as vítimas e prevenir novos casos.
+
+“Gostaria que continuássemos trabalhando juntos, e com toda a diligência necessária, para prevenir, enfrentar e sanar o grave problema dos abusos sexuais, dos abusos de poder e dos abusos de consciência que ocorrem em ambientes eclesiásticos”, afirmou.
+
+“Esse compromisso com a proteção dos mais frágeis [...] deve ser levado adiante com determinação”, prosseguiu ele em seu discurso anual de felicitações natalinas aos cardeais.
+
+A Igreja, que conta com 1,4 bilhão de fiéis, tem sido abalada há décadas por escândalos de abusos e acobertamento em todo o mundo, que prejudicaram sua credibilidade e lhe custaram centenas de milhões de dólares em acordos de indenização.
+
+O relatório de 3 de dezembro da comissão do Vaticano afirmou que “ainda há muito a ser feito” para melhorar a maneira como a Igreja lida com os casos de abuso e que os sobreviventes frequentemente relatam sentir-se manipulados por bispos.
+
+É incomum que um papa aborde a questão dos abusos no tradicional discurso de Natal. A última vez que isso ocorreu foi em 2018, com o falecido papa Francisco, ano em que vieram à tona relatos de que o ex-cardeal americano Theodore McCarrick, também já falecido, havia abusado de seminaristas.
+
+McCarrick, que foi um influente arcebispo de Washington, foi considerado culpado por um tribunal eclesiástico, mas sustentou sua inocência e nunca foi condenado criminalmente antes de sua morte, em 2025.
+
+Nos últimos anos, o Vaticano tem procurado fortalecer os esforços de prevenção da Igreja em todo o mundo e demonstrar que está ouvindo os sobreviventes, iniciativas que têm suscitado reações distintas entre as vítimas.
+
+Leão XIV intensificou a frequência de seus encontros com sobreviventes de abusos, reunindo-se com vítimas na Espanha, na França, na Argentina e no Peru neste ano, durante suas três últimas viagens ao exterior.
+
+Para a acusação, a Laep teria se financiado, sem informar adequadamente o mercado, com o dinheiro dos compradores dos BDRs
+
+Movimento dá continuidade à recuperação das bolsas americanas vista na semana passada
+
+Manifestação de apoiadores de Benjamin Netanyahu deixou mais de 60 feridos em Tel Aviv; ministro da Segurança Pública acusa ex-premiê de incitar a violência para obter ganhos políticos
+
+Medidas como tarifas e cotas só poderão ser aplicadas após investigação e comprovação de prejuízo ou ameaça à indústria nacional
+
+Receitas de Randoncorp e Frasle em novembro ficaram em linha com as estimativas do Santander
+
+Desde 30 de outubro, o saldo positivo dos investidores estrangeiros na bolsa brasileira encolheu 77,7%, de R$ 35,5 bilhões para R$ 7,9 bilhões
+
+Investidores ativistas pressionam a Nvidia por maior prestação de contas do conselho e transparência nos gastos com lobby
+
+Empréstimos para pessoa física com recursos livres deve avançar 1,5% em novembro impulsionada pelo desempenho do cartão de crédito à vista e das linhas rotativas durante a Black Friday
+
+Cenário macroeconômico e desempenho menos expressivo da área de vendas prejudicam geração de caixa
+
+=== NOTÍCIA 17 · editoria sugerida: Religião ===
+Título: Papa à Cúria Romana: combater os abusos é uma forma indispensável de servir a esperança
+Deram: Vatican News (1 veículo)
+Polêmica: 🔥 (abuso)
+Resumo: No tradicional encontro para as felicitações natalinas, Leão XIV convidou os colaboradores da Cúria Romana e do Governatorato a refletirem sobre a Igreja como organismo vivo, a virtude da esperança e a gratidão. O Pontífice pediu determinação na proteção dos mais vulneráveis e propôs um exame de consciência antes do Natal. Se hoje as pessoas de fora da Igreja nos observassem com atenção, seriam levadas a dizer “Como eles se amam uns aos outros”? Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/papa/news/2026-12/papa-leao-xiv-curia-romana-felicitacao-natal-2026-combater-abuso.html
+
+--- Texto da reportagem (Vatican News) ---
+O Papa Leão XIV recebeu na manhã desta segunda-feira, 21 de dezembro, os colaboradores da Cúria Romana e do Governatorato do Estado da Cidade do Vaticano para a tradicional troca de felicitações natalinas.
+
+Após agradecer ao cardeal Luis Antonio Tagle, decano do Colégio Cardinalício, pelas “afáveis palavras” de saudação, o Santo Padre destacou que o encontro é uma “ocasião propícia para refletir, ao concluir o ano e à luz do Natal que se aproxima, sobre a missão da Santa Sé a serviço da Igreja e, portanto, sobre a importância do trabalho, do sacrifício e do esforço de cada um de vocês”.
+
+Três foram os aspectos escolhidos por Leão XIV para a reflexão deste ano: a Igreja como organismo vivo, a virtude da esperança e a gratidão.
+
+“A Igreja é uma realidade viva, da qual nós – graças a Deus – fazemos parte”, afirmou o Pontífice, ao recordar as imagens utilizadas pelos apóstolos Pedro e Paulo para descrevê-la. Enquanto o primeiro fala de uma construção feita de pedras vivas firmemente unidas a Cristo, a pedra angular, o segundo a define como um corpo do qual Cristo é a cabeça. Em ambos os casos, explicou o Papa, “a imagem é a de um organismo vivo, no qual a unidade é garantida pela presença de Cristo e pela ação do Espírito Santo”.
+
+Foi o Concílio Vaticano II, prosseguiu Leão XIV, que nos ensinou a conhecer e a amar a Igreja como mistério de comunhão, uma ponte entre a terra e o Céu, entre o transitório e o Eterno. “A natureza transcendente da Igreja em nada diminui o seu ‘valor’ histórico; pelo contrário, reforça-o.” Daí também a importância das instituições, que oferecem a estrutura necessária para construir comunhão, unidade e coesão.
+
+“Coube a nós, caríssimos, o chamado a trabalhar nesta parte da vinha do Senhor que é a Santa Sé. Aqui, o trabalho de cada um adquire um valor peculiar, porque faz parte desta grande realidade institucional que é, em si mesma, promotora de unidade e comunhão na Igreja.”
+
+Nesse sentido, o Santo Padre convidou a aprofundar os princípios fundamentais que inspiram a Constituição Apostólica Praedicate Evangelium e que se estendem, por analogia, também às estruturas do Governatorato. Em particular, as dimensões sinodal e missionária, que recordam o método – trabalhar em conjunto – e “a finalidade do nosso trabalho: estar a serviço do ministério petrino e, portanto, do crescimento da Igreja, mistério de comunhão para o bem da humanidade”.
+
+“A Porta Santa – como bem foi observado – se fechou, mas a peregrinação continua.” Ao abordar o segundo aspecto de sua reflexão, Leão XIV recordou que o ano de 2026 teve início com o encerramento do Jubileu da Esperança e convidou os presentes a retomarem a experiência jubilar e o dom da graça que dela decorreu para toda a Igreja. E questionou:
+
+"Ainda temos esse espírito de esperança em nós? Ou será que nos esquecemos dele?”
+
+A graça jubilar, explicou o Pontífice, compromete todos a concretizar a virtude da esperança também no ambiente de trabalho, por exemplo, no desejo de zelar pela qualidade das relações interpessoais. A esse propósito, Leão XIV retomou o desafio lançado no discurso do ano passado de construir uma amizade sincera com os colegas.
+
+O Papa mencionou ainda a esperança nos frutos de um diálogo maior e melhor entre os Dicastérios, sobretudo ao abordar questões que envolvem diferentes competências. Um pedido particular do Santo Padre foi dedicado ao combate aos abusos nos ambientes eclesiais:
+
+“Em particular, gostaria que continuássemos a trabalhar juntos e de forma aprofundada em prol da prevenção, do combate e da cura do triste fenômeno dos abusos sexuais, de poder e de consciência que ocorrem nos ambientes eclesiais. Esse compromisso com a proteção dos mais vulneráveis, que a Igreja assumiu já há algum tempo, deve prosseguir com determinação, tanto por meio de uma ação coordenada no âmbito dos Dicastérios e dos organismos da Cúria Romana, quanto nas Igrejas particulares, nos Institutos de Vida Consagrada e em todas as formas de instituições eclesiais. Trabalhar com humildade, transparência e determinação nesse campo é uma forma eficaz e, hoje em dia, indispensável de servir a esperança.”
+
+Por fim, a gratidão. “Esta é muito mais do que um sentimento; trata-se, para nós, cristãos, da virtude típica dos filhos para com o Pai celestial e dos irmãos entre si.” “O Senhor Jesus é o nosso mestre na arte de dar graças”, afirmou o Papa, ao recordar, entre outros episódios do Evangelho, a cura dos dez leprosos, dos quais apenas um, um samaritano, voltou para agradecer.
+
+“Tudo o que fizermos – e podemos pensar em todas as nossas atividades e tarefas –, como cristãos, somos chamados a realizar com espírito de gratidão. Tal atitude, que se dirige sobretudo a Deus, fonte de todo o bem e de toda a graça, encontra a sua confirmação na capacidade de agradecermos uns aos outros.”
+
+Inspirado em um texto de Tertuliano sobre o amor mútuo entre os primeiros cristãos, Leão XIV propôs aos seus colaboradores e a si mesmo um exame de consciência antes do Natal: “Se hoje as pessoas de fora da Igreja nos observassem com atenção, a impressão geral que teriam as levaria a dizer: ‘Como eles se amam uns aos outros’?”
+
+Não faltou, ao final do discurso, um agradecimento pessoal do Papa pelas orações recebidas por ocasião dos recentes problemas de saúde:
+
+“Pessoalmente, agradeço a todos vocês que rezaram por mim quando passei por um momento delicado em relação à minha saúde. Vocês estiveram ao meu lado e sou sinceramente grato a todos. No entanto, sei que outros entre nós também viveram situações difíceis. Como é importante estarmos juntos, não apenas em um local de trabalho, mas ainda mais em uma comunidade cristã, onde se pode reconhecer que somos verdadeiramente discípulos de Cristo.”
+
+Com os votos de um santo e feliz Natal, “à maneira de Maria Santíssima e de São Francisco de Assis”, o Pontífice concedeu a todos os presentes e aos seus entes queridos a Bênção Apostólica.
+
+=== NOTÍCIA 18 · editoria sugerida: Economia e Mercados ===
+Título: Nove pessoas são indiciadas por ataque hacker milionário a banco francês
+Deram: G1 (1 veículo)
+Polêmica: 🔥🔥 (desvio, lavagem de dinheiro, ataque)
+Resumo: Confissão de suspeito preso por ataque hacker detalha esquema que desviou mais de R$ 540 milhões Fantástico Nove pessoas foram indiciadas e cinco tiveram a prisão preventiva decretada por suspeita de participação em um ciberataque ao banco francês Crédit Mutuel Arkéa. Os criminosos conseguiram roubar parte dos recursos da própria instituição, em uma ação inédita no setor financeiro europeu. A invasão dos sistemas informáticos, o furto e as operações de lavagem de dinheiro ocorreram entre 1º de julho e 15 de dezembro de 2026, segundo o Ministério Público de Paris. Inicialmente, o órgão...
+Links: G1: https://g1.globo.com/tecnologia/ciberseguranca/noticia/2026/12/21/nove-pessoas-sao-indiciadas-por-ataque-hacker-milionario-a-banco-frances.ghtml
+
+--- Texto da reportagem (G1) ---
+Presidente do Crédit Mutuel Arkéa estima perdas de R$ 607 milhões, mas valor definitivo ainda não foi determinado.
+
+Hackers invadiram o computador de um terceiro autorizado e conseguiram acessar os sistemas internos do banco.
+
+Valores roubados foram convertidos em criptomoedas e distribuídos por diferentes plataformas de negociação.
+
+Presidente do banco descreveu a invasão como inédita pela sofisticação e complexidade técnica.
+
+Ministério Público de Paris investiga crimes de invasão de sistemas, furto e lavagem de dinheiro.
+
+Confissão de suspeito preso por ataque hacker detalha esquema que desviou mais de R$ 540 milhões — Foto: Fantástico
+
+Nove pessoas foram indiciadas e cinco tiveram a prisão preventiva decretada por suspeita de participação em um ciberataque ao banco francês Crédit Mutuel Arkéa. Os criminosos conseguiram roubar parte dos recursos da própria instituição , em uma ação inédita no setor financeiro europeu.
+
+A invasão dos sistemas informáticos, o furto e as operações de lavagem de dinheiro ocorreram entre 1º de julho e 15 de dezembro de 2026, segundo o Ministério Público de Paris. Inicialmente, o órgão mencionou um prejuízo de 220 milhões de euros (cerca de R$ 1,34 bilhão), mas depois esclareceu que esse valor "não é certo neste momento" e que as perdas definitivas ainda não podem ser determinadas "nesta fase".
+
+A estratégia utilizada foi semelhante à de outros ataques cibernéticos, como o que atingiu a plataforma Binance . Hackers invadiram o computador de um terceiro autorizado a realizar transações financeiras e, dessa forma, conseguiram acesso aos sistemas internos do banco.
+
+O caráter inédito está no fato de os criminosos terem conseguido desviar recursos da própria instituição, sem atingir as contas dos clientes.
+
+Em seguida, os valores roubados foram convertidos em criptomoedas e distribuídos por diversas plataformas de negociação. Entre elas estava a americana Kraken, que deu o alerta em 3 de novembro, após identificar transferências de valores excepcionalmente elevados para um banco europeu, e bloqueou as operações em andamento.
+
+Uma investigação judicial foi aberta na sexta-feira (18) para apurar crimes relacionados à invasão dos sistemas informáticos , além de furto praticado por organização criminosa, associação criminosa e lavagem de dinheiro, informou o Ministério Público.
+
+"No mesmo dia, nove pessoas foram apresentadas a um juiz de instrução", acrescentou o órgão. Cinco delas tiveram a prisão preventiva decretada, enquanto as outras quatro ficaram sob controle judicial.
+
+Após o ataque, o presidente do Crédit Mutuel Arkéa, Julien Carmona, descreveu a ação, em entrevista à AFP, como "inédita em termos de sofisticação" e "complexidade técnica".
+
+O dirigente afirmou ter a "duvidosa honra de ser o primeiro banco francês — e, creio eu, europeu — a ser alvo de um ataque fraudulento (...) bem-sucedido". A instituição tem sede perto de Brest, no noroeste da França, a cerca de 600 quilômetros de Paris.
+
+Segundo Carmona, as perdas financeiras são estimadas em "cerca de € 100 milhões" (aproximadamente R$ 607 milhões), o equivalente a "1% do patrimônio líquido" do banco ou a "um trimestre de resultados". Por isso, "a solidez da instituição não foi, de forma alguma, afetada", assegurou.
+
+O presidente do Arkéa afirmou que não havia recebido "informações" nem "reivindicações" dos autores do ataque. "Com base nas informações de que dispomos (...), pode-se falar de um grupo criminoso muito bem organizado, muito bem equipado e muito bem aparelhado", que realizou um "novo tipo de assalto".
+
+Para especialistas, o ataque representa um alerta inédito para o sistema bancário europeu. Embora os bancos estejam entre as instituições mais fiscalizadas em termos de segurança cibernética, os mecanismos de controle não impediram o desvio de uma quantia excepcionalmente elevada.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Espancado ao defender mulher no RJ, professor diz que PM foi omissa: 'Me sinto abandonado pela polícia'
+
+Longe de Kaio César, Vasco mira Matheus Gonçalves, ex-Flamengo, para reforçar o ataque
+
+Xuxa chora ao cantar 'Lua de Cristal' ao lado de Sasha grávida: 'Um mundo melhor para meu neto'
+
+Ataque a tiros em festa tipo 'paredão' deixa 8 mortos e 3 feridos na Bahia
+
+OpenAI para experimento após agentes de IA organizarem casamento coletivo
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Prefeitura de SP põe cercadinhos em enfeites de Natal por risco de choque
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- **14:00, Senado:** sessão deliberativa ordinária
+Câmara:
+- Sem evento principal.
