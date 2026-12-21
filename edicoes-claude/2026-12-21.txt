@@ -1,0 +1,311 @@
+=== EDIÇÃO ===
+numero: 27
+data: 21/12/2026
+dia_coberto: domingo, 20 de dezembro
+abertura_titulo: pix com limite à noite
+abertura: bom dia. o tse ainda não decidiu se deltan dallagnol perde o mandato, o banco central vai limitar o pix à noite e imóveis sociais de são paulo aparecem anunciados acima do teto.
+capa_destaque: 4 a 0
+capa_manchete: Deltan foi diplomado, mas o TSE já tem 4 votos contra a candidatura
+capa_foto: Plenário do Tribunal Superior Eleitoral | Imagem: a definir
+chamadas:
+- Seus direitos | Deltan foi diplomado, mas o TSE já tem 4 votos contra ele
+- Seu bolso | BC limita a R$ 7 mil o dinheiro recebido à noite
+- Seu bolso | Imóveis sociais de SP anunciados acima do teto
+- Seus direitos | 107 condenados do 8/1 já tiveram a pena reduzida
+---
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Eleições
+titulo: Diplomados, mas ainda podem perder o mandato: o caso Deltan e outros cinco eleitos
+linha_fina: O TSE tem 4 votos contra a chapa de Deltan Dallagnol, mas o julgamento parou num pedido de vista. Outros cinco eleitos estão com o registro sob recurso
+autor: Redação The Summit
+foto: Deltan Dallagnol, senador eleito pelo Paraná | Imagem: a definir
+busca_foto: Deltan Dallagnol | Tribunal Superior Eleitoral | Senado Federal
+numeros:
+- 4 a 0 | Placar no TSE pela impugnação
+- 6 | Eleitos diplomados com recurso
+- 90 dias | Prazo do TRE para nova eleição
+- 1º fev | Posse dos senadores
+citacao: É o TSE quem decide se Deltan está inelegível e cassa o diploma dele. | Alberto Rollo, especialista em Direito Eleitoral
+resumo: Deltan Dallagnol foi diplomado senador do Paraná na quinta (17), mas o TSE já tinha 4 votos a 0 contra a chapa dele quando André Mendonça pediu vista e parou o julgamento, segundo o g1. Outros cinco eleitos também foram diplomados com o registro sob recurso, entre eles o governador eleito do Amapá, Dr. Furlan. // Se o TSE rejeitar o registro depois da posse, o mandato cai e os suplentes não assumem. No Paraná, haveria eleição suplementar em até 90 dias. O recesso não conta no prazo da vista, e o caso pode ficar para depois da posse, em 1º de fevereiro.
+em_uma_linha: Diplomado não é garantido: se o TSE rejeitar o registro depois da posse, o mandato cai.
+chamada_insta: Deltan foi diplomado, mas o TSE já tem 4 votos contra ele. Outros cinco também podem perder o mandato.
+pergunta_insta: Isso é justo?
+pergunta_leitor: Quem tem o registro contestado na Justiça deveria tomar posse antes do julgamento?
+fontes:
+- G1: seis políticos diplomados com registro sob recurso (20/12/2026)
+- G1: como fica o mandato de Deltan Dallagnol no Paraná (20/12/2026)
+---
+Deltan Dallagnol (Novo-PR) foi diplomado senador na quinta (17), mas o TSE já tem maioria contra a candidatura dele. O placar estava em 4 a 0 pela impugnação da chapa quando o ministro André Mendonça pediu vista e o julgamento parou, segundo o g1. Deltan não é o único: ao menos outros cinco políticos eleitos foram diplomados com o registro ainda sob recurso.
+
+## Por que dá para ser diplomado e perder depois
+
+O prazo da diplomação terminou na sexta (18). O ato oficializa o resultado das urnas e habilita o eleito a tomar posse, mas não impede que ele perca o cargo se a Justiça rejeitar o registro. Enquanto vale uma decisão favorável, o candidato pode ser diplomado e empossado, explica a advogada Daniela Poli Vlavianos ao g1.
+
+## Os seis casos
+
+Deltan teve a diplomação suspensa por uma liminar de Flávio Dino, do STF, e liberada horas depois por outra, de Luiz Fux. Dr. Furlan (PSD-AP), governador eleito, aguarda desde setembro o fim do julgamento: Dias Toffoli votou contra, e Mendonça pediu vista. O Ministério Público Eleitoral diz que ele renunciou à Prefeitura de Macapá para escapar de um processo de cassação. A defesa diz que o protocolo do pedido foi adulterado.
+
+## O outro lado
+
+O g1 procurou as defesas, e até a publicação não houve retorno. Na avaliação de Alberto Rollo, o que vale é o julgamento do registro, não a guerra de liminares. Para o professor Fernando Neisser, mesmo um recurso de Deltan ao STF não suspende automaticamente uma nova eleição.
+
+:::quadro Os outros cinco eleitos
+- **Dr. Furlan (PSD-AP):** governador eleito, julgamento parado desde setembro.
+- **Fábio Henrique (MDB-SE):** deputado estadual, já teve 7 votos pela rejeição no TSE.
+- **Ney Santos (Republicanos-SP):** o relator votou por anular 118.566 votos.
+- **Antônio Rueda (União-RJ):** há um voto favorável, e o julgamento deve terminar após a posse.
+- **Márcio Canella (União-RJ):** diplomado por procuração na sexta (18), dia em que saiu da prisão por suspeita de vínculo com o crime organizado.
+:::
+
+## O que muda agora
+
+O pedido de vista dura 30 dias, prorrogáveis por mais 30, e o recesso do Judiciário, de 20 de dezembro a 6 de janeiro, não entra na conta. O caso pode voltar só depois da posse dos senadores, em 1º de fevereiro. Se Deltan tomar posse e o TSE declarar a inelegibilidade, o mandato cai, e os suplentes Wilson Picler e Markenson Marques dos Santos não assumem. A vaga só seria preenchida por eleição suplementar, que o TRE teria até 90 dias para fazer.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Pix
+titulo: BC limita a R$ 7 mil o dinheiro recebido à noite e em fim de semana
+linha_fina: A regra vale para todo o sistema de pagamentos, inclusive o Pix, e vira obrigatória em 1º de março de 2027
+autor: Redação The Summit
+foto: Celular com aplicativo de pagamento aberto | Imagem: a definir
+busca_foto: Banco Central do Brasil | Pix | Smartphone pagamento
+numeros:
+- R$ 7 mil | Limite para pessoa física
+- R$ 30 mil | Limite para empresas
+- 20h às 6h | Janela com limite
+- 1º mar | Regra obrigatória em 2027
+citacao: As mudanças buscam dificultar a rápida movimentação de recursos obtidos em fraudes, especialmente à noite, nos fins de semana e nos feriados. | Banco Central, em nota
+resumo: O Banco Central vai limitar o uso do dinheiro recebido entre 20h e 6h, nos fins de semana e nos feriados: R$ 7 mil por pessoa física e R$ 30 mil por empresa. O que passar disso só pode ser movimentado a partir das 6h do próximo dia útil, segundo o g1. A regra vale para todo o sistema de pagamentos, inclusive o Pix. // O objetivo é dificultar a fuga rápida do dinheiro de golpes. Você pode pedir ao banco um limite maior. Os bancos avisam os clientes entre 1º de janeiro e 28 de fevereiro de 2027, e a regra passa a ser obrigatória em 1º de março.
+em_uma_linha: Dinheiro recebido à noite, em fim de semana ou feriado terá limite de R$ 7 mil por pessoa física.
+chamada_insta: O dinheiro que cair na sua conta à noite ou no fim de semana só poderá sair até R$ 7 mil.
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Limite no Pix à noite protege você ou atrapalha?
+fontes:
+- G1: limites do BC para dinheiro recebido fora do horário comercial (21/12/2026)
+- Banco Central: nota sobre as mudanças, citada pelo g1
+---
+O Banco Central (BC) vai limitar o uso do dinheiro que você recebe à noite, nos fins de semana e nos feriados. A regra vale para todo o sistema de pagamentos brasileiro, inclusive o Pix, segundo o g1.
+
+## Quais são os limites
+
+Pagamentos feitos com recursos recebidos entre 20h e 6h, em fins de semana e em feriados ficam limitados a R$ 7 mil para pessoas físicas, incluindo empresários individuais, e a R$ 30 mil para pessoas jurídicas. O que passar disso só pode ser movimentado a partir das 6h do próximo dia útil.
+
+## O que não muda
+
+A restrição não vale para todo o dinheiro da conta, só para o que entrou nesses períodos. Cheque especial e outros limites de crédito pré-aprovados não contam como saldo anterior e não servem para contornar a regra. Dividir em vários pagamentos pequenos também não adianta: os bancos somam as transações feitas e as agendadas.
+
+## Por que o BC fez isso
+
+Em nota, o BC diz que as transferências em sequência à noite e nos fins de semana dificultam a identificação das fraudes e a recuperação dos valores. Segundo o BC, os limites foram definidos para atender à necessidade da ampla maioria dos clientes.
+
+## O que isso muda pra você
+
+Se você costuma receber e usar quantias altas fora do horário comercial, como um pagamento grande recebido num sábado, pode esbarrar no limite. Dá para pedir ao banco um limite maior. Ele avalia o risco, olhando o perfil do cliente, a atividade econômica e indícios de fraude, e precisa registrar a justificativa.
+
+:::quadro Como fica
+- **Pessoa física:** até R$ 7 mil.
+- **Empresa:** até R$ 30 mil.
+- **Quando vale:** das 20h às 6h, em fins de semana e em feriados.
+- **O excedente:** liberado a partir das 6h do próximo dia útil.
+:::
+
+## O que muda agora
+
+De 1º de janeiro a 28 de fevereiro de 2027, os bancos devem avisar os clientes sobre os novos limites e deixar quem quiser adotá-los antes. A partir de 1º de março de 2027, a regra é obrigatória para todas as instituições abrangidas.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Moradia
+titulo: Imóveis de habitação social em SP são anunciados acima do teto legal
+linha_fina: O g1 achou ao menos 82 anúncios irregulares em 18 empreendimentos feitos com incentivos públicos, mesmo depois de multas e CPI
+autor: Redação The Summit
+foto: Prédios residenciais na zona sul de São Paulo | Imagem: a definir
+busca_foto: Habitação de Interesse Social São Paulo | Vila Olímpia prédios | Apartamento São Paulo
+numeros:
+- 82 | Anúncios acima do limite legal
+- R$ 2.917 | Teto de aluguel mensal (HIS-2)
+- R$ 5.449 | Aluguel pedido por um studio
+- 12 mil | Notificações de cartórios ao MP
+citacao: Naquele apartamento, você pega R$ 5 mil por mês. | Corretor, durante visita do g1
+resumo: O g1 encontrou ao menos 82 anúncios de imóveis sociais em São Paulo acima do teto legal, 45 à venda e 37 para alugar, em 18 empreendimentos feitos com incentivos públicos. Num condomínio da zona sul, um studio de 26 m² era anunciado por R$ 5.449 por mês, 87% acima do limite de R$ 2.917,80. // O imóvel é de habitação social, feita para famílias com renda de até R$ 9.726. Entre março de 2025 e novembro de 2026, o Ministério Público recebeu cerca de 12 mil notificações de cartórios sobre vendas suspeitas. A prefeitura diz que aplicou R$ 79,4 milhões em multas.
+em_uma_linha: Imóvel social tem teto de venda de R$ 383.636,74 em 2026, mas há anúncios muito acima disso.
+chamada_insta: Imóvel de habitação social anunciado a R$ 5.449 de aluguel, 87% acima do teto legal.
+pergunta_insta: Quem paga essa conta?
+pergunta_leitor: Imóvel feito com incentivo público deveria ter fiscalização mais dura?
+fontes:
+- G1: visita a imóveis sociais anunciados acima do teto em SP (20/12/2026)
+- Prefeitura de São Paulo: nota e dados de fiscalização, citados pelo g1
+---
+"Naquele apartamento, você pega R$ 5 mil por mês." A promessa foi feita por um corretor ao g1, durante uma visita a um condomínio da zona sul de São Paulo construído com incentivos públicos para habitação social. A reportagem encontrou ao menos 82 anúncios acima dos limites legais: 45 imóveis à venda e 37 para alugar, em 18 empreendimentos.
+
+## O que diz a regra
+
+Todas as unidades do prédio visitado são de Habitação de Interesse Social 2 (HIS-2), segundo a prefeitura e o certificado de conclusão da obra. Em 2026, a venda tem teto de R$ 383.636,74, e o aluguel, de R$ 2.917,80 por mês, já com condomínio e IPTU. A categoria é para famílias com renda de até R$ 9.726. Reforma ou mobília não autorizam preço maior.
+
+## Os preços anunciados
+
+No mesmo condomínio, um studio de 26 m² era anunciado por R$ 5.449 por mês, 87% acima do teto. Outro, também de 26 m², estava à venda por R$ 755 mil, quase o dobro do limite. O corretor contou que o dono de um studio só venderia por R$ 1,2 milhão, mais de três vezes o teto legal.
+
+## O outro lado
+
+A Prefeitura de São Paulo diz que intensificou a fiscalização. Desde janeiro de 2024, analisou 271.227 unidades em 1.103 empreendimentos, monitorou 62.836 anúncios digitais e aplicou R$ 79,4 milhões em multas. O corretor não informou que o prédio era HIS-2 e disse desconhecer a classificação.
+
+## O que isso muda pra você
+
+Se você procura imóvel para comprar ou alugar, pergunte se o prédio é de habitação social e peça o certificado de conclusão da obra, o habite-se, como o g1 fez. Preço acima do teto numa unidade classificada como social está fora da regra municipal.
+
+:::quadro Tetos do HIS-2 em 2026
+- **Venda:** R$ 383.636,74.
+- **Aluguel:** R$ 2.917,80 por mês, com condomínio e IPTU.
+- **Renda da família:** até R$ 9.726 por mês.
+:::
+
+## O que muda agora
+
+Os casos seguem sendo registrados mesmo depois de uma CPI na Câmara Municipal e do endurecimento das regras em 2025. Entre março de 2025 e novembro de 2026, o Ministério Público de São Paulo recebeu cerca de 12 mil notificações de cartórios sobre vendas potencialmente fraudulentas.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STF
+titulo: Penas do 8 de Janeiro caem para 107 condenados, e as famílias ainda querem anistia
+linha_fina: A Lei da Dosimetria já reduziu penas de condenados pelo ataque de 2023. A advogada das famílias diz que a luta por anistia continua
+autor: Redação The Summit
+foto: Fachada do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Alexandre de Moraes | Praça dos Três Poderes
+numeros:
+- 107 | Condenados com pena reduzida
+- 17 para 11 | Anos, no caso de Fátima de Tubarão
+- 27a 3m | Pena atual de Bolsonaro
+- 22a 1m | Pena que a defesa pede
+citacao: Os familiares estão muito felizes, é uma esperança. Mas eles ainda esperam a anistia. A luta vai continuar. | Carolina Siebra, advogada da Asfav
+resumo: Até domingo (20), 107 condenados pelo 8 de Janeiro tiveram a pena reduzida por Alexandre de Moraes com a Lei da Dosimetria, segundo a Folha. Fátima de Tubarão passou de 17 anos para 11 anos e seis meses, e Nelson Ribeiro Fonseca Júnior, de 17 para 12 anos e seis meses. // A advogada Carolina Siebra, da Asfav, diz que as famílias seguem pedindo anistia ampla. A defesa de Jair Bolsonaro pede que os 27 anos e três meses de pena caiam para 22 anos e um mês, e o caso ainda não foi avaliado.
+em_uma_linha: A lei reduziu as penas de 107 condenados do 8 de Janeiro, e as famílias seguem pedindo anistia.
+chamada_insta: 107 condenados do 8 de Janeiro já tiveram a pena reduzida, e as famílias ainda querem anistia.
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Você concorda com a redução das penas do 8 de Janeiro?
+fontes:
+- Folha: advogada diz que a dosimetria não encerra os pedidos de anistia (21/12/2026)
+- Supremo Tribunal Federal: julgamento das quatro ações sobre a lei, citado pela Folha
+---
+Os condenados pelo ataque de 8 de Janeiro vão continuar pedindo anistia ampla, mesmo com as penas menores. É o que diz a advogada Carolina Siebra, da Asfav (Associação de Familiares e Vítimas do 8 de Janeiro), segundo a Folha. Até este domingo (20), 107 condenados já tinham tido a pena reduzida pelo ministro Alexandre de Moraes, relator das execuções penais no STF.
+
+## Como a lei foi aplicada
+
+A revisão dos processos começou na quinta (17), depois que o plenário do STF concluiu, na terça (15), o julgamento de quatro ações que questionavam a constitucionalidade da lei. A maioria dos ministros reconheceu a validade do texto. Segundo Siebra, Moraes tem adotado a fórmula menos benéfica aos presos em todos os casos observados até agora.
+
+## Por que a lei existe
+
+O Congresso aprovou a Dosimetria para tentar pôr fim à pressão de bolsonaristas por uma anistia ampla e pela soltura de Jair Bolsonaro.
+
+## O outro lado
+
+Para os familiares, a redução é uma esperança, mas não basta. O texto da Folha não traz a posição de críticos da redução. O que consta é que a lei foi aprovada pelo Congresso e que a maioria do STF reconheceu a validade dela.
+
+:::quadro Dois casos citados
+- **Fátima de Tubarão:** de 17 anos para 11 anos e seis meses. Está em prisão domiciliar desde abril.
+- **Nelson Ribeiro Fonseca Júnior:** de 17 anos para 12 anos e seis meses. Ele roubou uma bola autografada por Neymar que estava exposta na Câmara.
+:::
+
+## O que isso muda pra você
+
+A discussão atinge todo mundo que acompanha como a Justiça aplica a pena: o STF aplicando a lei caso a caso e, de outro lado, o pedido de anistia ampla, que segue vivo entre os familiares.
+
+## O que muda agora
+
+A defesa de Bolsonaro pede que a pena caia de 27 anos e três meses para 22 anos e um mês. O ministro Alexandre de Moraes ainda não avaliou o pedido. Outros processos de condenados seguem em revisão.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Bancos
+titulo: BRB: de 639 mil para 7,6 milhões de clientes, e agora um acordo para se salvar
+linha_fina: O banco do DF cresceu rápido, entrou em crise com as operações do Banco Master e tenta se recuperar com um acordo homologado pelo STF
+autor: Redação The Summit
+foto: Fachada da sede do Banco de Brasília | Imagem: a definir
+busca_foto: Banco de Brasília | BRB sede Brasília | Arena BRB Mané Garrincha
+numeros:
+- 639 mil | Clientes em dez. de 2018
+- 7,6 mi | Clientes em 2023
+- R$ 608 mi | Lucro líquido de 2021
+- R$ 32 mi | Repasse mínimo anual ao Flamengo
+citacao: Os números de 2021 refletiam a estratégia de diversificação das linhas de resultado, ampliação da base de clientes e expansão das atividades em nível nacional. | Paulo Henrique Costa, então presidente do BRB
+resumo: O Banco de Brasília (BRB) saiu de 639 mil clientes em 2018 para 7,6 milhões em 2023 e virou um banco nacional, com patrocínios como o do Flamengo, segundo o g1. As operações com o Banco Master levaram o banco à maior crise da sua história, com suspeitas de irregularidades e perdas bilionárias. // Na sexta (18), o governo federal e o do DF fecharam um acordo para tentar salvar o banco, já homologado pelo STF. A implementação deve levar algumas semanas e avançar por 2027. O material de hoje não detalha o custo do acordo.
+em_uma_linha: O BRB cresceu rápido, entrou em crise com o Master e agora tenta se salvar com um acordo.
+chamada_insta: O BRB foi de 639 mil para 7,6 milhões de clientes e hoje tenta se salvar com um acordo do governo.
+pergunta_insta: Quem paga essa conta?
+pergunta_leitor: Banco público que entra em crise deve ser salvo com dinheiro do governo?
+fontes:
+- G1: da expansão ao colapso do BRB (20/12/2026)
+- Tribunal de Contas do DF: investigação do patrocínio ao Flamengo, citada pelo g1
+---
+O Banco de Brasília (BRB) passou, em poucos anos, de banco regional a banco com presença nacional. Tinha 639 mil clientes em dezembro de 2018, 3,5 milhões no fim de 2021, quase 7 milhões em 2022 e 7,6 milhões em 2023, segundo o g1. O crescimento deu lugar à maior crise da história da instituição.
+
+## A expansão
+
+Em 2019, primeiro ano de Ibaneis Rocha (MDB) no governo do DF, o banco começou a crescer para fora da capital. O lucro líquido foi de R$ 418 milhões em 2019 e de R$ 608 milhões em 2021. A carteira de crédito ampla chegou a R$ 35,8 bilhões em 2023. Um dos passos foi o patrocínio ao Flamengo, com contrato de repasses mínimos de R$ 32 milhões por ano, que o Tribunal de Contas do DF passou a investigar.
+
+## A crise
+
+As operações com o Banco Master colocaram o BRB no centro de um escândalo financeiro, com suspeitas de irregularidades, perdas bilionárias e questionamentos sobre a gestão. Paulo Henrique Costa, que presidiu o banco na expansão, esteve no centro das investigações sobre o Master. Em 2026, o cenário é de ações desvalorizadas e necessidade de reforçar o patrimônio.
+
+## O que muda agora
+
+Na sexta (18), o governo federal e o governo do DF chegaram a um acordo, já homologado pelo STF, para tentar salvar o BRB. A implementação deve levar algumas semanas e avançar 2027 adentro. O material de hoje não detalha o custo do acordo nem quem vai pagá-lo, e essa é a pergunta que fica.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: Adiar a reforma tributária custa até R$ 11,3 bi
+linha_fina: O governo quer dois meses a mais, o STF pode decidir esta semana e o juro real segue perto de 8,5%. Quem sente a incerteza é você.
+chamada_insta: Adiar a reforma tributária custa até R$ 11,3 bi
+numeros:
+- R$ 11,3 bi | Custo máximo do adiamento em 2027
+- 2 meses | Adiamento da reforma
+- 13,75% | Selic, ao ano
+- 8,5% | Juro real, já tirada a inflação
+em_uma_linha: O adiamento pode ser necessário, mas veio tarde e deixa dúvida jurídica, e com juro real de 8,5% a incerteza custa caro.
+resumo: O governo quer adiar por dois meses o início da reforma tributária, e o Estadão diz que o atraso pode custar até R$ 11,3 bilhões aos cofres federais em 2027. A Folha informa que os ministros do STF, com as férias adiadas, podem julgar o pedido ainda nesta semana. // No seu bolso, as fontes de hoje não falam de efeito imediato no preço. O risco é a regra mudar de novo e a dúvida jurídica atrasar as empresas. Com a Selic em 13,75% e o juro real perto de 8,5%, se der para adiar uma compra grande parcelada, adie.
+fontes:
+- Estadão: adiamento pode custar até R$ 11,3 bi em 2027 (21/12/2026)
+- Folha: STF pode julgar o adiamento nesta semana (20/12/2026)
+- Valor: tributarista vê adiamento necessário, mas tardio e frágil (20/12/2026)
+- Money Times: adiamento sujeito a questionamentos jurídicos
+- Banco Central: Selic e Boletim Focus
+- IBGE: IPCA em 12 meses
+---
+Vamos direto ao ponto. O governo quer adiar por dois meses o início da reforma tributária, e a conta já aparece: o Estadão diz que o atraso pode custar até R$ 11,3 bilhões aos cofres federais em 2027. Outras estimativas ficam em torno de R$ 10 bilhões.
+
+## O pedido e o STF
+
+O pedido ao STF foi anunciado um dia depois de a corte votar pela manutenção do cronograma original, segundo o Money Times. A Folha informa que os ministros abriram mão das férias e podem julgar o caso ainda esta semana.
+
+## Necessário, mas frágil
+
+O tributarista Breno Vasconcelos disse ao Valor que adiar é boa decisão, mas veio tarde e por um caminho juridicamente frágil. Ele lembra que as alíquotas da CBS saíram em 9 de dezembro. Traduzindo: as empresas ainda estão se adaptando, e há risco de contestação na Justiça.
+
+## O que pesa de verdade
+
+Faça a conta: com Selic em 13,75% e inflação de 4,82%, o juro real é de cerca de 8,5%. É o que sobra para quem empresta, depois da inflação, e por isso crédito e financiamento seguem caros. O Focus de 11/12 vê PIB de apenas 0,70% em 2027 e IPCA de 5,32%, acima dos 4,82% de hoje.
+
+Por volta das 4h30 desta segunda (21), o dólar estava em R$ 5,678, e o petróleo Brent, em US$ 87,63, com queda de 2,65%.
+
+## O que isso muda pra você
+
+Nenhuma fonte de hoje fala em efeito imediato no preço. O risco é de ruído: regra que muda de novo e empresa sem saber quanto imposto embutir. Se der para adiar uma compra grande parcelada, adie, e antes de parcelar compare o custo total com o do pagamento à vista.
+
+:::quadro Para acompanhar
+- **Esta semana:** o STF pode julgar o adiamento da reforma.
+- **Quarta (23):** o IBGE divulga o IPCA e o IPCA-15.
+- **Segunda (28), 8h30:** o Banco Central divulga o Boletim Focus.
+:::
+
+Minha leitura: o adiamento pode ser necessário, mas veio tarde e deixa dúvida jurídica, e com juro real de 8,5% a incerteza custa caro.
+
+=== AGENDA ===
+---
+- **Hoje (21), 16h:** abrem as inscrições do concurso da Receita Federal, com 146 vagas e salários de até R$ 22.921,71. Vão até 4 de fevereiro de 2027.
+- **Quarta (23):** o IBGE divulga o IPCA, a inflação oficial, e o IPCA-15, a prévia da inflação.
+- **Segunda (28), 8h30:** o Banco Central divulga o Boletim Focus.
