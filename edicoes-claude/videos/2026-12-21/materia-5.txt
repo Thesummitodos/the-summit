@@ -1,0 +1,36 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Bancos
+titulo: BRB: de 639 mil para 7,6 milhões de clientes, e agora um acordo para se salvar
+linha_fina: O banco do DF cresceu rápido, entrou em crise com as operações do Banco Master e tenta se recuperar com um acordo homologado pelo STF
+autor: Redação The Summit
+foto: Fachada da sede do Banco de Brasília | Imagem: a definir
+busca_foto: Banco de Brasília | BRB sede Brasília | Arena BRB Mané Garrincha
+numeros:
+- 639 mil | Clientes em dez. de 2018
+- 7,6 mi | Clientes em 2023
+- R$ 608 mi | Lucro líquido de 2021
+- R$ 32 mi | Repasse mínimo anual ao Flamengo
+citacao: Os números de 2021 refletiam a estratégia de diversificação das linhas de resultado, ampliação da base de clientes e expansão das atividades em nível nacional. | Paulo Henrique Costa, então presidente do BRB
+resumo: O Banco de Brasília (BRB) saiu de 639 mil clientes em 2018 para 7,6 milhões em 2023 e virou um banco nacional, com patrocínios como o do Flamengo, segundo o g1. As operações com o Banco Master levaram o banco à maior crise da sua história, com suspeitas de irregularidades e perdas bilionárias. // Na sexta (18), o governo federal e o do DF fecharam um acordo para tentar salvar o banco, já homologado pelo STF. A implementação deve levar algumas semanas e avançar por 2027. O material de hoje não detalha o custo do acordo.
+em_uma_linha: O BRB cresceu rápido, entrou em crise com o Master e agora tenta se salvar com um acordo.
+chamada_insta: O BRB foi de 639 mil para 7,6 milhões de clientes e hoje tenta se salvar com um acordo do governo.
+pergunta_insta: Quem paga essa conta?
+pergunta_leitor: Banco público que entra em crise deve ser salvo com dinheiro do governo?
+fontes:
+- G1: da expansão ao colapso do BRB (20/12/2026)
+- Tribunal de Contas do DF: investigação do patrocínio ao Flamengo, citada pelo g1
+---
+O Banco de Brasília (BRB) passou, em poucos anos, de banco regional a banco com presença nacional. Tinha 639 mil clientes em dezembro de 2018, 3,5 milhões no fim de 2021, quase 7 milhões em 2022 e 7,6 milhões em 2023, segundo o g1. O crescimento deu lugar à maior crise da história da instituição.
+
+## A expansão
+
+Em 2019, primeiro ano de Ibaneis Rocha (MDB) no governo do DF, o banco começou a crescer para fora da capital. O lucro líquido foi de R$ 418 milhões em 2019 e de R$ 608 milhões em 2021. A carteira de crédito ampla chegou a R$ 35,8 bilhões em 2023. Um dos passos foi o patrocínio ao Flamengo, com contrato de repasses mínimos de R$ 32 milhões por ano, que o Tribunal de Contas do DF passou a investigar.
+
+## A crise
+
+As operações com o Banco Master colocaram o BRB no centro de um escândalo financeiro, com suspeitas de irregularidades, perdas bilionárias e questionamentos sobre a gestão. Paulo Henrique Costa, que presidiu o banco na expansão, esteve no centro das investigações sobre o Master. Em 2026, o cenário é de ações desvalorizadas e necessidade de reforçar o patrimônio.
+
+## O que muda agora
+
+Na sexta (18), o governo federal e o governo do DF chegaram a um acordo, já homologado pelo STF, para tentar salvar o BRB. A implementação deve levar algumas semanas e avançar 2027 adentro. O material de hoje não detalha o custo do acordo nem quem vai pagá-lo, e essa é a pergunta que fica.

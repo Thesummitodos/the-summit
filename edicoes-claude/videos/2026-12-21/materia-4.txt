@@ -1,0 +1,49 @@
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STF
+titulo: Penas do 8 de Janeiro caem para 107 condenados, e as famílias ainda querem anistia
+linha_fina: A Lei da Dosimetria já reduziu penas de condenados pelo ataque de 2023. A advogada das famílias diz que a luta por anistia continua
+autor: Redação The Summit
+foto: Fachada do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Alexandre de Moraes | Praça dos Três Poderes
+numeros:
+- 107 | Condenados com pena reduzida
+- 17 para 11 | Anos, no caso de Fátima de Tubarão
+- 27a 3m | Pena atual de Bolsonaro
+- 22a 1m | Pena que a defesa pede
+citacao: Os familiares estão muito felizes, é uma esperança. Mas eles ainda esperam a anistia. A luta vai continuar. | Carolina Siebra, advogada da Asfav
+resumo: Até domingo (20), 107 condenados pelo 8 de Janeiro tiveram a pena reduzida por Alexandre de Moraes com a Lei da Dosimetria, segundo a Folha. Fátima de Tubarão passou de 17 anos para 11 anos e seis meses, e Nelson Ribeiro Fonseca Júnior, de 17 para 12 anos e seis meses. // A advogada Carolina Siebra, da Asfav, diz que as famílias seguem pedindo anistia ampla. A defesa de Jair Bolsonaro pede que os 27 anos e três meses de pena caiam para 22 anos e um mês, e o caso ainda não foi avaliado.
+em_uma_linha: A lei reduziu as penas de 107 condenados do 8 de Janeiro, e as famílias seguem pedindo anistia.
+chamada_insta: 107 condenados do 8 de Janeiro já tiveram a pena reduzida, e as famílias ainda querem anistia.
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Você concorda com a redução das penas do 8 de Janeiro?
+fontes:
+- Folha: advogada diz que a dosimetria não encerra os pedidos de anistia (21/12/2026)
+- Supremo Tribunal Federal: julgamento das quatro ações sobre a lei, citado pela Folha
+---
+Os condenados pelo ataque de 8 de Janeiro vão continuar pedindo anistia ampla, mesmo com as penas menores. É o que diz a advogada Carolina Siebra, da Asfav (Associação de Familiares e Vítimas do 8 de Janeiro), segundo a Folha. Até este domingo (20), 107 condenados já tinham tido a pena reduzida pelo ministro Alexandre de Moraes, relator das execuções penais no STF.
+
+## Como a lei foi aplicada
+
+A revisão dos processos começou na quinta (17), depois que o plenário do STF concluiu, na terça (15), o julgamento de quatro ações que questionavam a constitucionalidade da lei. A maioria dos ministros reconheceu a validade do texto. Segundo Siebra, Moraes tem adotado a fórmula menos benéfica aos presos em todos os casos observados até agora.
+
+## Por que a lei existe
+
+O Congresso aprovou a Dosimetria para tentar pôr fim à pressão de bolsonaristas por uma anistia ampla e pela soltura de Jair Bolsonaro.
+
+## O outro lado
+
+Para os familiares, a redução é uma esperança, mas não basta. O texto da Folha não traz a posição de críticos da redução. O que consta é que a lei foi aprovada pelo Congresso e que a maioria do STF reconheceu a validade dela.
+
+:::quadro Dois casos citados
+- **Fátima de Tubarão:** de 17 anos para 11 anos e seis meses. Está em prisão domiciliar desde abril.
+- **Nelson Ribeiro Fonseca Júnior:** de 17 anos para 12 anos e seis meses. Ele roubou uma bola autografada por Neymar que estava exposta na Câmara.
+:::
+
+## O que isso muda pra você
+
+A discussão atinge todo mundo que acompanha como a Justiça aplica a pena: o STF aplicando a lei caso a caso e, de outro lado, o pedido de anistia ampla, que segue vivo entre os familiares.
+
+## O que muda agora
+
+A defesa de Bolsonaro pede que a pena caia de 27 anos e três meses para 22 anos e um mês. O ministro Alexandre de Moraes ainda não avaliou o pedido. Outros processos de condenados seguem em revisão.

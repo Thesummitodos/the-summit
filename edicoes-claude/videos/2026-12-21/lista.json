@@ -1,0 +1,42 @@
+[
+ {
+  "n": 1,
+  "titulo": "Diplomados, mas ainda podem perder o mandato: o caso Deltan e outros cinco eleitos",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · Eleições",
+  "hype": 8.5,
+  "hypeInfo": "google 5 (Diplomados perder mandato caso), radar 1, bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "BC limita a R$ 7 mil o dinheiro recebido à noite e em fim de semana",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Pix",
+  "hype": 36,
+  "hypeInfo": "google 32 (BC limita 7 dinheiro), radar 1, bolso 1, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "Imóveis de habitação social em SP são anunciados acima do teto legal",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Moradia",
+  "hype": 38.5,
+  "hypeInfo": "google 35 (Imóveis habitação social SP), radar 1, bolso 1, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "Penas do 8 de Janeiro caem para 107 condenados, e as famílias ainda querem anistia",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · STF",
+  "hype": 17,
+  "hypeInfo": "google 13 (Penas 8 Janeiro caem), radar 2, bolso 0, ordem 0"
+ },
+ {
+  "n": 5,
+  "titulo": "BRB: de 639 mil para 7,6 milhões de clientes, e agora um acordo para se salvar",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Bancos",
+  "hype": 4,
+  "hypeInfo": "google 1 (BRB 639), radar 1, bolso 1, ordem 0"
+ }
+]
