@@ -1,0 +1,276 @@
+=== EDIÇÃO ===
+numero: 28
+data: 22/12/2026
+dia_coberto: segunda-feira, 21 de dezembro
+abertura_titulo: penas, emendas e prejuízo
+abertura: bom dia. moraes já reduziu a pena de 134 condenados por atos golpistas, o orçamento de 2027 traz r$ 68,7 bilhões em emendas e as casas bahia tiveram prejuízo de r$ 4,48 bilhões em três meses.
+capa_destaque: 134
+capa_manchete: Moraes já reduziu a pena de 134 condenados por atos golpistas
+capa_foto: Alexandre de Moraes em sessão plenária do STF | Imagem: a definir
+chamadas:
+- Seus direitos | Moraes assina mais 27 reduções de pena, e já são 134
+- Seu bolso | Emendas somam R$ 68,7 bi no Orçamento de 2027
+- Seus direitos | Fachin leva ao plenário a guerra de liminares no STF
+- Seu bolso | Casas Bahia tem prejuízo de R$ 4,48 bi e fecha 299 lojas
+---
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STF
+titulo: Moraes já reduziu a pena de 134 condenados por atos golpistas
+linha_fina: Só nesta segunda (21), o ministro assinou 27 novas decisões com base na Lei da Dosimetria, e presos e penas menores vêm primeiro
+autor: Redação The Summit
+foto: Alexandre de Moraes em sessão plenária do STF | Imagem: a definir
+busca_foto: Alexandre de Moraes | Supremo Tribunal Federal plenário
+numeros:
+- 134 | Condenados com pena reduzida
+- 27 | Decisões assinadas nesta segunda
+- 10 a 12 | Anos de pena original, em parte
+- Fechado | Regime que pode virar semiaberto
+resumo: Alexandre de Moraes assinou nesta segunda (21) mais 27 decisões que reduzem penas de condenados por crimes contra o Estado Democrático de Direito, com base na Lei da Dosimetria. Já são 134 condenados com pena menor desde quinta (17), segundo o G1. O ministro prioriza presos e penas menores. // Em alguns casos, quem pegou entre 10 e 12 anos passa a ter entre seis anos e três meses e sete anos e 11 meses, e o regime fechado pode virar semiaberto. A lei alcança também réus como Jair Bolsonaro. O pedido de hoje não diz quantos processos ainda faltam.
+em_uma_linha: A lei já reduziu a pena de 134 condenados por atos golpistas, e Moraes segue assinando novas decisões.
+chamada_insta: Moraes assinou mais 27 reduções de pena. Já são 134 condenados por atos golpistas com pena menor.
+pergunta_insta: Isso é justo?
+pergunta_leitor: A pena de quem atacou os Três Poderes deveria ser revista?
+fontes:
+- G1: Moraes assina mais 27 reduções de pena e chega a 134 (21/12/2026)
+- Supremo Tribunal Federal: priorização de presos e penas menores, citada pelo G1
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), assinou nesta segunda (21) mais 27 decisões que reduzem as penas de condenados por crimes contra o Estado Democrático de Direito, com base na Lei da Dosimetria. Com isso, 134 condenados tiveram a pena reduzida desde quinta (17), quando começou o trabalho de revisão, segundo o G1.
+
+## O que a lei muda
+
+A decisão veio depois de o STF confirmar, na semana passada, que a lei é válida. Ela flexibilizou o cálculo e o cumprimento das penas e prevê redução para os presos pela invasão às sedes dos Três Poderes, em 8 de janeiro de 2023, e para outros réus, como o ex-presidente Jair Bolsonaro. O material de hoje não diz se a pena dele já foi revista.
+
+## Quem sai na frente
+
+Moraes é o relator das execuções penais e analisa os pedidos um a um. Segundo o STF, ele tem priorizado os presos e os condenados a penas menores. A revisão também pode levar condenados do regime fechado ao semiaberto, que permite trabalhar fora da prisão. É o caso de réus que pegaram entre 10 e 12 anos e agora ficam entre seis anos e três meses e sete anos e 11 meses.
+
+## O outro lado
+
+A reportagem do G1 não ouve críticos nem defensores da redução. A pergunta de fundo é de proporção: que pena cabe a quem atacou as sedes dos Três Poderes.
+
+## O que isso muda pra você
+
+Não há efeito direto no bolso. O efeito é no direito: a lei muda como a Justiça calcula a pena nesse tipo de crime, inclusive para quem já foi condenado.
+
+:::quadro Como a revisão funciona
+- **Quem decide:** Moraes, relator das execuções penais.
+- **Quem vem primeiro:** presos e penas menores.
+- **Efeito possível:** do fechado ao semiaberto.
+:::
+
+## O que muda agora
+
+Moraes segue assinando decisões, e o material de hoje não informa quantos processos ainda faltam.
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Dinheiro público
+titulo: Emendas somam R$ 68,7 bi em 2027, e Girão fala em moeda de troca
+linha_fina: O senador critica o aumento das verbas do Orçamento e pede a volta da PEC que acaba com a reeleição no Executivo
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: a definir
+busca_foto: Plenário do Senado Federal | Eduardo Girão | Congresso Nacional
+numeros:
+- R$ 68,7 bi | Emendas no Orçamento de 2027
+- R$ 6 bi | Gasto por eleição, segundo Girão
+- 5 anos | Mandato previsto na PEC 12/2022
+- 10 anos | Mandato de senador, fora de pauta
+citacao: Moeda de troca, muitas vezes, compra de apoio político para nunca saírem do poder. | Eduardo Girão, senador (Novo-CE)
+resumo: O Orçamento de 2027, aprovado pelo Congresso na quinta (17), prevê R$ 68,7 bilhões em emendas parlamentares, segundo a Agência Senado. Na sexta (18), o senador Eduardo Girão (Novo-CE) criticou o aumento e disse que a distribuição dessas verbas pode servir de moeda de troca política e favorecer a permanência de parlamentares no poder. // Girão também pediu a volta da PEC 12/2022, que acaba com a reeleição no Executivo e fixa mandatos de cinco anos. Para ele, eleições unificadas evitariam gastos de pelo menos R$ 6 bilhões a cada pleito. O material não traz resposta de outros parlamentares às críticas.
+em_uma_linha: O Orçamento de 2027 prevê R$ 68,7 bi em emendas, e um senador diz que o dinheiro vira moeda de troca.
+chamada_insta: R$ 68,7 bi em emendas em 2027, e um senador diz que o dinheiro vira moeda de troca política.
+pergunta_insta: Quem paga essa conta?
+pergunta_leitor: O fim da reeleição no Executivo seria bom para o país?
+fontes:
+- Agência Senado: Girão defende retomada da PEC do fim da reeleição (21/12/2026)
+- Agência Senado: valor das emendas no Orçamento de 2027, aprovado em 17/12
+---
+O senador Eduardo Girão (Novo-CE) criticou, em pronunciamento no Plenário na sexta (18), o aumento das emendas parlamentares no Orçamento de 2027, aprovado pelo Congresso na quinta (17). A previsão é de R$ 68,7 bilhões para essas emendas, segundo a Agência Senado. O senador também pediu a retomada da PEC que acaba com a reeleição no Executivo.
+
+## O que Girão diz sobre as emendas
+
+Para ele, a distribuição dessas verbas pode servir de instrumento de negociação política e favorecer a permanência de parlamentares no poder. "Moeda de troca, muitas vezes, compra de apoio político para nunca saírem do poder", afirmou.
+
+## A PEC 12/2022
+
+A proposta acaba com a reeleição para cargos do Executivo e fixa mandatos de cinco anos, em vez dos atuais quatro. O texto aprovado na Comissão de Constituição e Justiça (CCJ) prevê cinco anos também para deputados e senadores. Girão defende um calendário único de eleições, para não parar o país a cada dois anos. Segundo ele, cada eleição custa "pelo menos R$ 6 bilhões". Ele elogiou a retirada de pauta de uma proposta que poderia ampliar para dez anos o mandato dos senadores, o que, na avaliação dele, seria um privilégio.
+
+## O outro lado
+
+O material da Agência Senado traz só a fala de Girão, sem resposta de outros parlamentares. O valor de R$ 6 bilhões por eleição é estimativa do próprio senador.
+
+## O que isso muda pra você
+
+Emenda parlamentar é dinheiro do Orçamento da União. A discussão é sobre quem decide onde ele é aplicado e com que critério. Já o fim da reeleição, se aprovado, mudaria por quanto tempo presidente, governador e prefeito ficam no cargo.
+
+:::quadro O que está em jogo
+- **Emendas em 2027:** R$ 68,7 bilhões.
+- **PEC 12/2022:** sem reeleição no Executivo, mandatos de cinco anos.
+:::
+
+## O que muda agora
+
+Girão pede a retomada da análise da PEC e a manutenção do texto aprovado na CCJ. O material de hoje não informa data para a votação.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STF
+titulo: Fachin leva ao plenário a guerra de liminares entre ministros do STF
+linha_fina: A proposta de Gilmar Mendes proíbe um ministro de derrubar sozinho a decisão de um colega, e o julgamento vai até 8 de janeiro
+autor: Redação The Summit
+foto: Fachada do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Edson Fachin | Gilmar Mendes
+numeros:
+- 16 dez | Fux suspende liminar de Dino
+- 17 dez | Gilmar apresenta questão de ordem
+- 21 dez | Julgamento virtual começa, às 12h
+- 8 jan | Julgamento termina, às 12h
+citacao: O erro de um Ministro, se e quando existente, corrige-se pelo colegiado competente. Não se corrige pela liminar de outro. | Gilmar Mendes, ministro do STF
+resumo: O presidente do STF, Edson Fachin, convocou uma sessão virtual extraordinária para julgar a proposta de Gilmar Mendes que impede um ministro de derrubar sozinho a decisão de um colega. O julgamento vai das 12h desta segunda (21) às 12h de 8 de janeiro, em pleno recesso, segundo a CNN Brasil e o Valor. // A briga começou quando Luiz Fux suspendeu, na quarta (16), uma liminar de Flávio Dino e liberou a diplomação de Deltan Dallagnol. Fachin diz que convocar a sessão não é concordar com Gilmar, e sim evitar mais uma decisão individual e dar ao plenário a palavra final.
+em_uma_linha: O STF vai decidir se um ministro pode derrubar sozinho a liminar de outro, e a resposta vale para todos os processos.
+chamada_insta: O STF vai votar se um ministro pode derrubar sozinho a decisão de outro. A resposta mexe com todos os processos.
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Um ministro do STF deveria poder derrubar sozinho a liminar de outro?
+fontes:
+- CNN Brasil: Fachin marca sessão extraordinária (21/12/2026)
+- Valor: Fachin convoca sessão para proibir guerra de decisões (21/12/2026)
+- JOTA e Estadão: convocação da sessão virtual extraordinária
+---
+O presidente do Supremo Tribunal Federal (STF), Edson Fachin, convocou para esta segunda (21) uma sessão virtual extraordinária para analisar a proposta do ministro Gilmar Mendes que impede um ministro de derrubar a decisão de um colega. O julgamento vai das 12h desta segunda até as 12h de 8 de janeiro de 2027, durante o recesso, segundo a CNN Brasil e o Valor.
+
+## Como chegamos aqui
+
+Na quarta (16), Luiz Fux suspendeu uma liminar de Flávio Dino e liberou a diplomação do senador eleito Deltan Dallagnol (Novo-PR). Na quinta (17), Gilmar apresentou a questão de ordem e disse que a decisão de Fux tem "grave potencial de desestabilização institucional".
+
+## O que Gilmar propõe
+
+Que fique vedado ao relator proferir decisão monocrática que case, suspenda ou neutralize os efeitos de decisão de outro ministro ou de um colegiado do STF em processo diverso. Ele quer também que liminares sejam referendadas só pelo órgão colegiado competente.
+
+## O que diz Fachin
+
+No despacho, Fachin afirmou que convocar a sessão não significa concordar com as conclusões de Gilmar. O objetivo, segundo ele, é viabilizar a votação pelo conjunto dos ministros e evitar mais uma decisão monocrática. Ele citou um "quadro de instabilidade jurídica" no caso de Dallagnol.
+
+## O outro lado
+
+O material de hoje não traz a manifestação de Fux nem de Dino sobre a proposta.
+
+## O que isso muda pra você
+
+A regra que sair do plenário vale para qualquer processo no STF: define se a liminar de um ministro pode ser derrubada por outro. Para Gilmar, o que se perde nessas disputas é a previsibilidade.
+
+:::quadro Os prazos
+- **Início:** segunda (21), 12h, no plenário virtual.
+- **Fim:** 8 de janeiro de 2027, 12h.
+:::
+
+## O que muda agora
+
+Os ministros votam durante o recesso. Se a proposta for aprovada como Gilmar a redigiu, nenhum ministro poderá derrubar sozinho a decisão de um colega em processo diverso.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Varejo
+titulo: Casas Bahia tem prejuízo de R$ 4,48 bi e fecha 299 lojas em três meses
+linha_fina: O balanço é o primeiro da rede em recuperação judicial: a receita caiu quase 38% e a rede fechou setembro com 735 lojas
+autor: Redação The Summit
+foto: Loja da Casas Bahia | Imagem: a definir
+busca_foto: Casas Bahia loja | Varejo loja fechada | Via Varejo
+numeros:
+- R$ 4,48 bi | Prejuízo líquido no 3º trimestre
+- 38% | Queda da receita líquida
+- 299 | Lojas fechadas no 3º trimestre
+- 735 | Lojas ao fim de setembro
+citacao: Os resultados do período refletiram a redução da escala operacional e os efeitos de eventos não recorrentes associados à recuperação judicial. | Casas Bahia, em comunicado
+resumo: A Casas Bahia teve prejuízo líquido de R$ 4,48 bilhões no terceiro trimestre de 2026, período marcado pelo início da recuperação judicial. É cerca de nove vezes a perda de R$ 496 milhões de um ano antes, segundo o G1, a Folha e o Valor. A receita líquida caiu quase 38%, para R$ 4,28 bilhões. // A rede fechou 309 lojas em 12 meses, 299 delas só no terceiro trimestre, e terminou setembro com 735 unidades. O Ebitda ajustado, uma medida do resultado da operação, ficou negativo em R$ 1,89 bilhão. A empresa diz que o resultado reflete a redução da escala e a recuperação judicial.
+em_uma_linha: A Casas Bahia perdeu R$ 4,48 bi em três meses e fechou 299 lojas, no primeiro balanço em recuperação judicial.
+chamada_insta: Casas Bahia perdeu R$ 4,48 bi em três meses e fechou 299 lojas. Receita caiu quase 38%.
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você compraria de uma rede em recuperação judicial?
+fontes:
+- G1: Casas Bahia tem prejuízo de quase R$ 4,5 bilhões no 3º trimestre (21/12/2026)
+- Folha: prejuízo na transição para a recuperação judicial (21/12/2026)
+- Valor: ações abrem em forte queda após o balanço (21/12/2026)
+---
+A Casas Bahia teve prejuízo líquido de R$ 4,48 bilhões no terceiro trimestre de 2026, período marcado pelo início do processo de recuperação judicial. O resultado é cerca de nove vezes maior que a perda de R$ 496 milhões do mesmo período de 2025, segundo o G1, a Folha e o Valor.
+
+## Os números do balanço
+
+A receita líquida caiu quase 38%, para R$ 4,28 bilhões. O Ebitda ajustado, que é o lucro antes de juros, impostos, depreciação e amortização, ficou negativo em R$ 1,89 bilhão, ante um resultado positivo de R$ 587 milhões um ano antes. O caixa somou R$ 1,7 bilhão. A alavancagem, que mede a dívida em relação ao resultado, saltou de 1,9 para 27,5 vezes.
+
+## As lojas
+
+A empresa fechou 309 lojas em 12 meses, 299 delas só no terceiro trimestre, e terminou setembro com 735 unidades.
+
+## Como chegamos aqui
+
+Os primeiros sinais da crise apareceram no terceiro trimestre de 2022. Em 2024, a rede pediu recuperação extrajudicial para renegociar dívidas estimadas em R$ 4,1 bilhões, homologada em abril daquele ano. Em 2025, cortou 75% da dívida líquida, mas a situação voltou a piorar neste ano, segundo o G1.
+
+## O que isso muda pra você
+
+Se você tem compra, troca ou garantia com a rede, guarde nota fiscal e comprovantes. O material de hoje não traz regra nova para clientes nem fala em prazo de entrega. Com menos lojas, a rede fica mais distante de quem comprava no balcão.
+
+:::quadro Casas Bahia em números
+- **Prejuízo:** R$ 4,48 bi no 3º trimestre.
+- **Receita:** R$ 4,28 bi, queda de quase 38%.
+- **Lojas:** 735 ao fim de setembro.
+:::
+
+## O que muda agora
+
+As ações abriram a segunda (21) em queda de 4,76%, a R$ 0,60, por volta das 10h52, segundo o Valor. O balanço é o primeiro da companhia depois da entrada na recuperação judicial, deferida em outubro.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: Mercado vê juro menor em 2027, mas a inflação sobe
+linha_fina: O Focus baixou a Selic prevista e subiu o IPCA. Enquanto isso, o juro real segue perto de 8,5% e o crédito, caro.
+chamada_insta: Mercado vê juro menor em 2027, mas a inflação sobe
+numeros:
+- 5,38% | IPCA previsto para 2027
+- 12,75% | Selic prevista para o fim de 2027
+- 0,6% | PIB previsto para 2027
+- 8,5% | Juro real, já tirada a inflação
+em_uma_linha: o mercado já aposta em juro menor, mas com a inflação acima do teto o alívio no seu crédito ainda está longe.
+resumo: O Boletim Focus de ontem (21) mostra o mercado subindo a previsão de inflação de 2027, de 5,32% para 5,38%, e baixando a de Selic para o fim do ano que vem, de 13% para 12,75%. O PIB de 2027 foi revisado de 0,7% para 0,6%, a décima queda seguida, segundo a Agência Brasil. // Hoje a Selic está em 13,75% e o IPCA em 12 meses, em 4,82%, o que deixa o juro real perto de 8,5%. Crédito e parcelamento seguem caros, e o alívio, se vier, será lento. Se der para adiar uma compra grande parcelada, adie.
+fontes:
+- Agência Brasil: Focus de 21/12 eleva inflação de 2027 e reduz juros
+- CNN Brasil: mercado reduz previsão para juros e vê economia mais fraca
+- InfoMoney: taxas do Tesouro Direto sobem após o Focus
+- Banco Central: Selic e Boletim Focus
+- IBGE: IPCA em 12 meses
+---
+Vamos direto ao ponto. O mercado espera juro menor em 2027, mas também inflação maior. No Boletim Focus de ontem (21), a Selic prevista para o fim do ano que vem caiu de 13% para 12,75%, e o IPCA previsto subiu de 5,32% para 5,38%, segundo a Agência Brasil e a CNN Brasil.
+
+## A inflação continua acima do teto
+
+A projeção do Focus para 2026 ficou em 5,20%. O teto da meta é 4,5%, e o IPCA em 12 meses está em 4,82%, o terceiro mês seguido acima dele, segundo o IBGE. A meta só é considerada descumprida se isso durar seis meses seguidos. O Copom manteve a Selic em 13,75% em 9 de dezembro, pela segunda vez seguida, e cita o cenário externo e o El Niño.
+
+## Economia mais fraca
+
+O PIB de 2027 foi revisado de 0,7% para 0,6%, a décima semana seguida de revisão para baixo. Traduzindo: o mercado vê uma economia andando devagar com o preço ainda subindo. O dólar também entra na conta: a previsão é de R$ 5,68 no fim de 2026 e R$ 5,55 no fim de 2027.
+
+## O que pesa de verdade
+
+Faça a conta: com a Selic em 13,75% e a inflação em 4,82%, o juro real é de cerca de 8,5%. O Tesouro Direto diz o mesmo. Ontem, às 10h50, o IPCA+ 2040 pagava IPCA mais 7,20% ao ano, ante 7,07% na sexta (18), e o Prefixado 2032 foi de 13,87% para 13,98%, segundo o InfoMoney.
+
+## O que isso muda pra você
+
+O juro alto segue caro para quem parcela e financia, e uma parcela que cabe hoje pesa mais se a renda não acompanhar. A queda prevista para 2027 é aposta do mercado, não promessa do Banco Central. Se der para adiar uma compra grande parcelada, adie, e compare o custo total antes de financiar.
+
+:::quadro Para acompanhar
+- **Quarta (23):** o IBGE divulga o IPCA e o IPCA-15, a prévia da inflação.
+- **26 e 27 de janeiro:** o Copom decide a Selic.
+- **Segunda (28), 8h30:** o Banco Central divulga o Boletim Focus.
+:::
+
+Minha leitura: o mercado já aposta em juro menor, mas com a inflação acima do teto o alívio no seu crédito ainda está longe.
+
+=== AGENDA ===
+---
+- **Hoje (22), 14h:** o Senado faz sessão deliberativa ordinária.
+- **Quarta (23):** o IBGE divulga o IPCA, a inflação oficial, e o IPCA-15, a prévia da inflação.
+- **Segunda (28), 8h30:** o Banco Central divulga o Boletim Focus.
