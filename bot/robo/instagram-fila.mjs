@@ -105,7 +105,10 @@ export function filaDoDia({ dia, numero, base, carrossel, stories, noticias, col
 export async function gravarFilaDoDia(nova) {
   const fila = await lerFila();
   const jaFoi = nova.itens.filter((i) => fila.postados[i.chave]);
-  await gravarFila({ ...fila, ...nova, postados: fila.postados });
+  // o que ainda falta postar de OUTRO dia (e ainda está no prazo) continua na fila (21/12: a edição de amanhã,
+  // publicada por engano ao meio-dia, apagou os posts das 15h, 18h e 21h de hoje)
+  const resto = (fila.itens || []).filter((i) => !i.chave.startsWith(`${nova.dia}/`) && !fila.postados[i.chave] && Date.now() - Date.parse(i.quando) < VALIDADE_H * 3600e3);
+  await gravarFila({ ...fila, ...nova, itens: [...resto, ...nova.itens], postados: fila.postados });
   return jaFoi.length;
 }
 
@@ -209,9 +212,35 @@ export function textoDoResultado({ feitos, erros }) {
   return l.join('\n');
 }
 
+// conserto (21/12): tira da fila os itens do dia ERRADO (não postados) e devolve os itens ainda não postados do dia
+// CERTO, pegando a última versão do Gist que os tinha. Uso: node instagram-fila.mjs --consertar 2026-12-22 2026-12-21
+export async function consertarFila(errado, certo) {
+  const id = process.env.ROBO_GIST_ID;
+  const h = { authorization: `Bearer ${process.env.ROBO_GIST_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo' };
+  const versoes = await (await fetch(`https://api.github.com/gists/${id}/commits?per_page=100`, { headers: h })).json();
+  let antigos = [];
+  for (const v of versoes) {
+    const g = await (await fetch(`https://api.github.com/gists/${id}/${v.version}`, { headers: h })).json();
+    const f = g.files?.[ARQ];
+    if (!f) continue;
+    const txt = f.truncated ? await (await fetch(f.raw_url)).text() : f.content;
+    const its = (JSON.parse(txt || '{}').itens || []).filter((i) => i.chave.startsWith(`${certo}/`));
+    if (its.length) { antigos = its; console.log(`Itens de ${certo} achados na versão ${v.version} (${v.committed_at})`); break; }
+  }
+  const fila = await lerFila();
+  const fora = fila.itens.filter((i) => i.chave.startsWith(`${errado}/`) && !fila.postados[i.chave]);
+  const voltam = antigos.filter((i) => !fila.postados[i.chave] && !fila.itens.some((x) => x.chave === i.chave));
+  fila.itens = [...fila.itens.filter((i) => !fora.includes(i)), ...voltam];
+  await gravarFila(fila);
+  console.log(`Tirei ${fora.length} itens de ${errado}; voltaram ${voltam.length} de ${certo}: ${voltam.map((i) => i.chave).join(', ')}`);
+}
+
 // uso direto (workflow instagram.yml)
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  if (process.argv.includes('--ver')) {
+  if (process.argv.includes('--consertar')) {
+    const k = process.argv.indexOf('--consertar');
+    await consertarFila(process.argv[k + 1], process.argv[k + 2]);
+  } else if (process.argv.includes('--ver')) {
     // confere o token com uma leitura (não posta nada)
     const cfg = ig.configInstagram();
     if (cfg.pronto) {

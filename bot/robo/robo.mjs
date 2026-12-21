@@ -917,7 +917,8 @@ async function autoPublicar(u) {
         signal: AbortSignal.timeout(30000),
       })
         .then((x) => (x.ok ? x.json() : { tree: [] }))
-        .then((j) => (j.tree || []).filter((t) => t.type === 'blob' && t.path.startsWith('public/insta/')).map((t) => t.path))
+        // só saem as imagens de 2 dias ou mais antes desta edição (as da véspera podem ter posts ainda na fila)
+        .then((j) => (j.tree || []).filter((t) => t.type === 'blob' && t.path.startsWith('public/insta/') && (t.path.slice(13, 21) || '0') < new Date(Date.parse(`${ymd}T12:00:00Z`) - 864e5).toISOString().slice(0, 10).replace(/-/g, '')).map((t) => t.path))
         .catch(() => []);
   const sha = await gravarNoGitHub({
     repo: process.env.GITHUB_REPOSITORY,

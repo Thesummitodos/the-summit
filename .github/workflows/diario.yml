@@ -51,8 +51,13 @@ jobs:
         id: dia
         run: |
           D="${{ inputs.data }}"
-          if [ -z "$D" ]; then
-            H=$(TZ=America/Sao_Paulo date +%-H)
+          H=$(TZ=America/Sao_Paulo date +%-H)
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # agendado: sempre a edição de HOJE. O GitHub já atrasou a rodada das 4h47 para 12h11 (21/12) e ela
+            # publicou a edição de amanhã; depois das 10h o agendado não faz nada (a de hoje já saiu ou sai na mão)
+            D=$(TZ=America/Sao_Paulo date +%F)
+            if [ "$H" -ge 10 ]; then echo "pular=sim" >> "$GITHUB_OUTPUT"; echo "Agendado atrasado demais ($H h): não faço edição."; fi
+          elif [ -z "$D" ]; then
             if [ "$H" -lt 12 ]; then D=$(TZ=America/Sao_Paulo date +%F); else D=$(TZ=America/Sao_Paulo date -d tomorrow +%F); fi
           fi
           [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Data inválida: $D"; exit 1; }

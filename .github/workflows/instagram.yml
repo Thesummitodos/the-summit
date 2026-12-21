@@ -15,6 +15,9 @@ on:
       antecipar:
         description: 'Postar já, sem esperar o horário (ex.: coluna; noticia; coluna,noticia). Vazio = só o que deu a hora'
         required: false
+      consertar:
+        description: 'Conserto da fila: "DIA_ERRADO DIA_CERTO" (tira o dia errado e devolve o que faltava do certo)'
+        required: false
 
 permissions:
   contents: read
@@ -49,6 +52,8 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ANTECIPAR: ${{ inputs.antecipar }}
+          CONSERTAR: ${{ inputs.consertar }}
         run: |
+          [ -n "$CONSERTAR" ] && node bot/robo/instagram-fila.mjs --consertar $CONSERTAR
           node bot/robo/instagram-fila.mjs --ver || true
           node bot/robo/instagram-fila.mjs
