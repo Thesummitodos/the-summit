@@ -1,0 +1,81 @@
+PEDIDO DA COLUNA DE ECONOMIA · segunda-feira, 21/12/2026
+Dados para a coluna de economia de Henrique Neves na edição do dia. Siga coluna/INSTRUCOES-EDITAL.md.
+
+=== MERCADO (por volta das 04h28) ===
+Dólar: R$ 5,678 ▲ +0,25%
+Euro: R$ 6,066 ▼ -0,09%
+Ibovespa: 165.061 pts ▲ +0,02%
+S&P 500: 7.301 pts ▲ +1,46%
+Petróleo Brent: US$ 87,63 ▼ -2,65%
+Selic: 13,75% ao ano
+IPCA 12 meses: 4,82% (até 11/2026)
+Juro real (Selic descontada a inflação de 12 meses): 8,5%
+
+=== BOLETIM FOCUS (11/12/2026; seta = mudança em 1 semana) ===
+IPCA 2026: 5,20% ↑ · 2027: 5,32%
+Selic 2027: 13,00%
+PIB 2026: 1,70% · 2027: 0,70% ↓
+Dólar 2026: R$ 5,60 · 2027: R$ 5,50
+
+=== NOTÍCIAS MAIS REPERCUTIDAS (da mais para a menos repercutida) ===
+
+1. Adiamento da reforma tributária terá impacto em torno de R$ 10 bi para a União, indicam estimativas  [4 veículos: Estadão, Folha, Valor, Money Times]
+   - Estadão: "Adiamento da reforma tributária pode custar até R$ 11,3 bi aos cofres do governo federal em 2027"
+     https://www.estadao.com.br/economia/adiamento-da-reforma-tributaria-pode-custar-ate-r-113-bi-aos-cofres-do-governo-federal-em-2027/
+   - Folha: "Com férias adiadas, ministros do STF podem julgar adiamento da reforma tributária nesta semana" — A decisão dos ministros do STF (Supremo Tribunal Federal) de abrir mão de férias durante o recesso do Judiciário neste fim de ano pode viabilizar uma decisão sobre a postergação da reforma tributária nos próximos dias. Leia mais (12/20/2026 - 23h00)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/com-ferias-adiadas-ministros-do-stf-podem-julgar-adiamento-da-reforma-tributaria-nesta-semana.shtml
+   - Valor: "Adiamento da reforma tributária é necessário, mas veio tarde e por um caminho frágil, diz tributarista" — Adiar a reforma tributária é uma boa decisão, diante da publicação ainda recente de normas às quais as empresas terão de se adaptar. A medida, porém, veio tarde e por um caminho juridicamente frágil, avalia o tributarista Breno Vasconcelos, sócio do Mannrich Vasconcelos. Ele cita, por exemplo, a divulgação recente das alíquotas da CBS, em 9 de dezembro, e a publicação, no dia 16, da lei que estabe
+     https://valor.globo.com/brasil/noticia/2026/12/20/adiamento-da-reforma-tributria-necessrio-mas-veio-tarde-e-por-um-caminho-frgil-diz-tributarista.ghtml
+   - Money Times: "Adiamento da reforma tributária está sujeito a questionamentos, dizem tributaristas" — A decisão do governo de adiar por dois meses o início da reforma tributária, embora considerada necessária para a preparação das empresas, estará sujeita a contestações jurídicas, segundo advogados tributaristas. O pedido de prorrogação ao Supremo Tribunal Federal (STF) foi anunciado um dia depois de a corte votar pela manutenção do cronograma original da reforma. […]
+     https://www.moneytimes.com.br/adiamento-da-reforma-tributaria-esta-sujeito-a-questionamentos-dizem-tributaristas/
+
+2. Senado dos EUA aprova novas restrições à exportação de chips após escândalo da Nvidia  [3 veículos: Poder360, InfoMoney, Folha]
+   - Poder360: "Senado dos EUA aprova novas restrições à exportação de chips" — Medidas que miram impedir acesso chinês a semicondutores avançados avançam na esteira de escândalos envolvendo a Nvidia
+     https://www.poder360.com.br/poder-internacional/senado-dos-eua-aprova-novas-restricoes-a-exportacao-de-chips/
+   - InfoMoney: "Senado dos EUA aprova novas restrições a chips e amplia pressão sobre a China" — Medidas contrariam posição de Trump, aumentam a fiscalização sobre as exportações e podem afetar empresas de países aliados The post Senado dos EUA aprova novas restrições a chips e amplia pressão sobre a China appeared first on InfoMoney .
+     https://www.infomoney.com.br/mundo/senado-dos-eua-aprova-novas-restricoes-a-chips-e-amplia-pressao-sobre-a-china/
+   - Folha: "Senado dos EUA aprova novas restrições à exportação de chips após escândalo da Nvidia" — O Senado dos Estados Unidos aprovou neste domingo (20) três projetos de lei para reforçar o controle sobre as exportações de chips após o escândalo envolvendo a fabricante Nvidia . As medidas podem provocar uma reação da China e reacender o conflito comercial entre as duas potências . Leia mais (12/20/2026 - 16h37)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/senado-dos-eua-aprova-novas-restricoes-a-exportacao-de-chips-apos-escandalo-da-nvidia.shtml
+
+3. Lula anuncia permanência de 3 ministros e confirma Faleiro em Relações Exteriores  [3 veículos: Money Times, Valor, Exame]
+   - Money Times: "Lula anuncia permanência de 3 ministros e confirma Faleiro em Relações Exteriores" — O presidente Luiz Inácio Lula da Silva anunciou, neste domingo (20), a permanência de três ministros em seu próximo governo, que começa em janeiro de 2027. Durante uma transmissão ao vivo com o deputado federal André Janones (Rede-MG), o petista confirmou a continuidade de Margareth Menezes, Luiz Marinho e Esther Dweck em suas respectivas pastas. […]
+     https://www.moneytimes.com.br/lula-anuncia-permanencia-de-3-ministros-veja-quais-rnda/
+   - Valor: "Lula confirma nomes para Ministérios da Gestão e Inovação, Relações Exteriores, Cultura e Trabalho" — O presidente Luiz Inácio Lula da Silva (PT) confirmou neste domingo (20) durante uma live com o deputado federal reeleito André Janones (Rede-MG) novos nomes que farão parte da equipe de ministros do seu próximo governo. Lula afirmou que a ministra Esther Dweck continuará à frente da Gestão e Inovação, bem como a ministra Margareth Menezes na Cultura e Luiz Marinho no Trabalho. O presidente ainda
+     https://valor.globo.com/politica/noticia/2026/12/20/lula-confirma-nomes-para-ministrios-da-gesto-e-inovao-relaes-exteriores-cultura-e-trabalho.ghtml
+   - Exame: "Lula mantém Luiz Marinho no Ministério do Trabalho e Emprego" — Anúncio foi feito pelo presidente em transmissão ao vivo com o deputado André Janones neste domingo, 20
+     https://exame.com/brasil/lula-mantem-luiz-marinho-no-ministerio-do-trabalho-e-emprego/
+
+4. Receita Federal abre inscrições para concurso com salários de até R$ 22,9 mil; veja como participar  [2 veículos: Folha, G1]
+   - Folha: "Receita Federal abre concurso com 146 vagas e salários de até R$ 22,9 mil" — A Receita Federal publicou edital de concurso público com 146 vagas para auditor-fiscal e analista-tributário. São 30 oportunidades para auditor-fiscal, com remuneração inicial de R$ 22.921,71, e 116 para analista-tributário, com salário de R$ 12.735,99. Leia mais (12/21/2026 - 04h00)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/receita-federal-abre-concurso-com-146-vagas-e-salarios-de-ate-r-229-mil.shtml
+   - G1: "Receita Federal abre inscrições para concurso com salários de até R$ 22,9 mil; veja como participar" — A fachada da Superintendência da Receita Federal. Pillar Pedreira/Agência Senado As inscrições para o novo concurso público da Receita Federal começam nesta segunda-feira (21), às 16h. Ao todo, são oferecidas 146 vagas para cargos de nível superior, com salários iniciais que chegam a R$ 22.921,71. As inscrições ficam abertas até 4 de fevereiro de 2027, também às 16h, e devem ser feitas pelo site d
+     https://g1.globo.com/trabalho-e-carreira/concursos/noticia/2026/12/21/receita-federal-abre-inscricoes-para-concurso-com-salarios-de-ate-r-229-mil-veja-como-participar.ghtml
+
+5. Mauro Vieira publica nota com tom de despedida das Relações Exteriores e deseja sucesso ao sucessor  [2 veículos: InfoMoney, Valor]
+   - InfoMoney: "Mauro Vieira se despede do Itamaraty após Lula anunciar troca na chancelaria" — Na nota, Mauro Vieira diz que participou do "exitoso esforço de tirar o Brasil do isolamento internacional" The post Mauro Vieira se despede do Itamaraty após Lula anunciar troca na chancelaria appeared first on InfoMoney .
+     https://www.infomoney.com.br/politica/mauro-vieira-se-despede-do-itamaraty-apos-lula-anunciar-troca-na-chancelaria/
+   - Valor: "Mauro Vieira publica nota com tom de despedida das Relações Exteriores e deseja sucesso ao sucessor" — O ministro das Relações Exteriores, Mauro Vieira, divulgou um comunicado, em tom de despedida, agradecendo ao presidente Luiz Inácio Lula da Silva pela "confiança e respaldo" ao longo dos quase quatro anos à frente da pasta. Vieira ainda desejou êxito ao sucessor no cargo, Audo Faleiro, que foi confirmado para o posto neste domingo (20). Matéria exclusiva para assinantes. Para ter acesso completo,
+     https://valor.globo.com/brasil/noticia/2026/12/20/mauro-vieira-publica-nota-com-tom-de-despedida-das-relaes-exteriores-e-deseja-sucesso-ao-sucessor.ghtml
+
+6. TSE admite ação contra prefeito de Salvador e Flávio Bolsonaro por redução de frota de ônibus no 2º turno  [2 veículos: Valor, InfoMoney]
+   - Valor: "TSE admite ação contra prefeito de Salvador e Flávio Bolsonaro por redução de frota de ônibus no 2º turno" — O corregedor-geral eleitoral, Ricardo Villas Bôas Cueva, admitiu o processamento de uma Ação de Investigação Judicial Eleitoral (AIJE) contra o senador e candidato derrotado à presidência da República, Flávio Bolsonaro (PL-RJ), o seu candidato à vice, Alfredo Gaspar (PL-AL), o prefeito de Salvador, Bruno Reis (União-BA) e o secretário de Mobilidade da capital baiana, Pablo Silva Souza. A ação foi
+     https://valor.globo.com/politica/noticia/2026/12/20/tse-admite-ao-contra-prefeito-de-salvador-e-flvio-bolsonaro-por-reduo-de-frota-de-nibus-no-2-turno.ghtml
+   - InfoMoney: "TSE admite ação contra Flávio e prefeito por reduzir ônibus no 2º turno em Salvador" — Também são alvos da ação o deputado federal Alfredo Gaspar, que disputou a Vice-Presidência na chapa de Flávio, e o secretário municipal de Mobilidade de Salvador, Pablo Silva Souza The post TSE admite ação contra Flávio e prefeito por reduzir ônibus no 2º turno em Salvador appeared first on InfoMoney .
+     https://www.infomoney.com.br/politica/tse-admite-acao-contra-flavio-e-prefeito-por-reduzir-onibus-no-2o-turno-em-salvador/
+
+7. Frigorífico de SC anuncia encerramento das atividades e cita Reforma Tributária e escala 5×2  [2 veículos: CNN Brasil, Poder360]
+   - CNN Brasil: "Frigorífico de SC anuncia encerramento das atividades e cita Reforma Tributária e escala 5×2" — Empresa afirma que cenário econômico, Reforma Tributária, redução da jornada de trabalho e adoção da escala 5x2 ampliaram dificuldades para manter as operações
+     https://www.cnnbrasil.com.br/agro/frigorifico-de-sc-anuncia-encerramento-das-atividades-e-cita-reforma-tributaria-e-escala-5x2/
+   - Poder360: "Com 5 X 2 e reforma tributária, 2027 será um desastre, diz Sachsida"
+     https://news.google.com/rss/articles/CBMirgFBVV95cUxNQkJkSE1BczlNdnI0T25qM003Tkp6ZzVXMWdsa2dsQ0V4RjhqVHc1eGtzNUxfbnJ4MVVzb1IxOFZYWm0wdmx4TEVBT3FjV1FweDJMU0p4bHh6YUVwYzNCM2xDNThMRjF2dTlMVndpSUlId0hCVjBtSVBkMXJDandLamRsWmItTFdNT2J1TWFsamR4elRMcXRQSTktenFHMGI5Q2dLMTlMVWVLMktJR1E?oc=5
+
+8. Financial Times elege Dario e Daniela Amodei, cofundadores da Anthropic, como 'Personalidades do Ano'  [2 veículos: InfoMoney, Valor]
+   - InfoMoney: "Financial Times elege irmãos fundadores da Anthropic como personalidades do ano" — Irmãos Dario e Daniela Amodei foram reconhecidos pela influência no desenvolvimento da inteligência artificial e no debate sobre a segurança da tecnologia The post Financial Times elege irmãos fundadores da Anthropic como personalidades do ano appeared first on InfoMoney .
+     https://www.infomoney.com.br/business/financial-times-elege-irmaos-fundadores-da-anthropic-como-personalidades-do-ano/
+   - Valor: "Financial Times elege Dario e Daniela Amodei, cofundadores da Anthropic, como 'Personalidades do Ano'" — Nunca foi uma questão de dinheiro, embora tenham ganhado muito com isso. Essa é uma opinião com a qual parecem concordar as pessoas que conhecem Dario e Daniela Amodei, os irmãos que conduziram sua empresa, a Anthropic, à linha de frente da revolução da inteligência artificial (IA). Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+     https://valor.globo.com/empresas/inteligencia-artificial/noticia/2026/12/20/financial-times-elege-dario-e-daniela-amodei-cofundadores-da-anthropic-como-personalidades-do-ano.ghtml
+
+=== AGENDA (próximos 7 dias) ===
+- quarta-feira 23/12/2026: IBGE divulga IPCA (inflação oficial)
+- quarta-feira 23/12/2026: IBGE divulga IPCA-15 (prévia da inflação)
+- segunda-feira 28/12/2026 8h30: Banco Central divulga o Boletim Focus

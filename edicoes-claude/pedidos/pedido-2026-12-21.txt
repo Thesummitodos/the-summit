@@ -1,0 +1,1511 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 27
+data: 21/12/2026
+dia_coberto: domingo, 20 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6807 | -0,78% sobre 17/12/2026 | Banco Central, 18/12/2026 |
+| Dólar comercial | R$ 5,6782 | +0,00% | Yahoo Finanças (teste), 01h16 |
+| Ibovespa | 165.061 pontos | +0,02% | Yahoo Finanças (teste), 18h19 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Com Seu Jorge e Pabllo, veja lista final de shows na posse de Lula
+Deram: G1, Folha, CNN Brasil, Estadão, Agência Brasil, Poder360 (6 veículos)
+Resumo: Os cantores Seu Jorge, Pabllo Vittar, Ney Matogrosso, Alceu Valença, Gloria Groove e Tati Quebra Barraco fazem parte da nova lista de artistas que se apresentarão em shows no Festival do Brasil, programação cultural que marcará a cerimônia de posse do presidente Luiz Inácio Lula da Silva, no dia 5 de janeiro, em Brasília. A relação dos novos nomes foi divulgada neste domingo (20) pela Coordenação da Posse Presidencial 2027, durante live realizada pelo presidente. Com a nova relação, a lista definitiva de atrações chega a 77 nomes. Serão oito grandes shows na Esplanada dos Ministérios. De...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/com-seu-jorge-e-pabllo-veja-lista-final-de-shows-na-posse-de-lula | G1: https://g1.globo.com/politica/noticia/2026/12/20/janja-anuncia-novas-atracoes-para-posse-de-lula-veja-o-que-se-sabe.ghtml | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/festival-na-posse-de-lula-tera-ney-matogrosso-pabllo-vittar-alceu-valenca-e-baiana-system.shtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/planalto-anuncia-lista-final-de-artistas-que-se-apresentarao-na-posse-de-lula-saiba-quais/
+
+--- Texto da reportagem (Agência Brasil) ---
+Os cantores Seu Jorge, Pabllo Vittar, Ney Matogrosso, Alceu Valença, Gloria Groove e Tati Quebra Barraco fazem parte da nova lista de artistas que se apresentarão em shows no Festival do Brasil, programação cultural que marcará a cerimônia de posse do presidente Luiz Inácio Lula da Silva, no dia 5 de janeiro, em Brasília.
+
+A relação dos novos nomes foi divulgada neste domingo (20) pela Coordenação da Posse Presidencial 2027, durante live realizada pelo presidente.
+
+Com a nova relação, a lista definitiva de atrações chega a 77 nomes. Serão oito grandes shows na Esplanada dos Ministérios.
+
+De acordo com os organizadores, o mix de artistas inclui nomes de diferentes gerações, regiões e estilos musicais, “celebrando a diversidade e a riqueza da cultura brasileira”.
+
+A coordenação reforçou que nenhum artista receberá cachê para participar da programação. As despesas do festival serão viabilizadas por meio de patrocínios captados por meio de uma chamada pública da Agência Brasileira de Promoção Internacional do Turismo (Embratur).
+
+De acordo com a instituição pública federal, a chamada é direcionada a empresas privadas interessadas em associar as marcas delas à promoção da imagem do Brasil no exterior.
+
+A chamada pública termina na próxima quarta-feira (23). Na sequência, todas as marcas serão divulgadas.
+
+--- Texto da reportagem (G1) ---
+Por Luiz Felipe Barbiéri , Mariana Laboissière , g1 e TV Globo — Brasília
+
+A primeira-dama Janja Lula da Silva anunciou neste domingo (20) novos nomes que participarão do Festival do Brasil, evento previsto para a posse do presidente Luiz Inácio Lula da Silva (PT), em 5 de janeiro, na Esplanada dos Ministérios, em Brasília.
+
+Entre os nomes anunciados durante uma transmissão ao vivo de Lula com o deputado federal André Janones (Rede-MG) estão Ney Matogrosso, Pabllo Vittar, Alceu Valença, Seu Jorge, Marina Lima, Nando Reis e Baco Exu do Blues.
+
+Janja afirmou que a programação artística estava fechada e que haveria apresentações conjuntas. Os detalhes sobre a organização dos shows seriam divulgados posteriormente.
+
+Mais tarde, o governo federal divulgou a lista oficial completa das atrações. Ao todo, mais de 70 artistas participarão do festival, que terá oito grandes shows ( veja lista completa abaixo ).
+
+Ao lado de Lula, Janja anuncia shows de Zeca Pagodinho, Maria Rita e Xamã na posse
+
+A programação inclui ainda nomes como Roger Waters, Daniela Mercury, Liniker, Zeca Pagodinho e Maria Rita.
+
+Segundo a coordenação da posse, os artistas não receberão cachês para participar do evento. As despesas serão custeadas por patrocínios privados, selecionados por meio de uma chamada pública da Agência Brasileira de Promoção Internacional do Turismo (Embratur).
+
+O prazo para participação das empresas interessadas termina na quarta-feira (23). Depois disso, serão divulgadas as marcas patrocinadoras.
+
+O prazo para participação das empresas interessadas termina na quarta-feira (23). Depois disso, serão divulgadas as marcas patrocinadoras.
+
+Ney Matogrosso Marina Lima Liniker Igor Kannário Alceu Valença Zeca Pagodinho Jão Maria Rita Roger Waters e Mona Miari Daniela Mercury Nando Reis Pabllo Vittar Manu Chao Seu Jorge Fafá de Belém Tom Morello Geraldo Azevedo Margareth Menezes Chico César Priscila Senna Teresa Cristina Diogo Nogueira Plebe Rude Gloria Groove Luedji Luna Fernanda Takai Lia de Itamaracá Fernanda Abreu Maria Gadú Zélia Duncan Zeca Baleiro Gaby Amarantos MC Cabelinho Fresno Baco Exu do Blues Duda Beat Paulinho Moska Xamã Black Pantera Nação Zumbi BaianaSystem Roberta Sá Tati Quebra Barraco Johnny Hooker Ego Kill Talent Andreas Kisser Dead Fish Don L Rodrigo Koala Rappin' Hood Gog Ju Moraes Delacruz Ebony Tássia Reis Drik Barbosa Tasha & Tracie Michele Andrade A Cor do Som Xênia França Rapadura Jup do Bairro Katú Mirim Kaê Guajajara Urias Ju Strassacapa Jessica Caitano Mestrinho Rita Benneditto Djuena Tikuna Luiza Martins Juliana Linhares Kleber Lucas Sophie Charlotte Alice Carvalho Cannibal (Devotos) Coruja
+
+Lula faz transmissão ao vivo ao lado de Janones — Foto: Reprodução/Youtube
+
+A coordenação da posse informou que a programação reunirá artistas de diferentes gerações, regiões e estilos musicais.
+
+Os participantes serão distribuídos em oito grandes shows, mas a organização ainda não detalhou como serão divididas as apresentações.
+
+A atriz Alice Carvalho, que participou do filme "O Agente Secreto", também está entre os nomes confirmados. Durante a transmissão ao vivo, Janja afirmou que ela cantará com o grupo BaianaSystem.
+
+Ao comentar a posse, Lula disse que espera uma grande participação popular e classificou a celebração como uma festa da democracia.
+
+"Vai ter, espero que tenha muita gente, porque a festa do povo brasileiro é a festa da vitória da democracia", declarou.
+
+O presidente também afirmou que a participação popular não deve se limitar às eleições e defendeu que a população acompanhe e cobre as ações do governo.
+
+"Democracia não foi só votar. Democracia é cobrar. Democracia é exigir", disse.
+
+Lula afirmou ainda que pretende fazer uma nova transmissão ao vivo antes do Ano-Novo, na qual deverá apresentar a composição completa de seu próximo ministério.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Veja momento em que Manu Bahtidão é atingida por fogos durante show no Amazonas
+
+Entidades de diplomatas elogiam escolha de Audo Faleiro, mas cobram valorização da carreira
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Emília Corrêa retornava do desfile 'A Luz do Natal'. Segundo a assessoria, o veículo alvejado é blindado.
+
+Lojistas da 25 de Março tentam se reerguer após incêndio que durou mais de 90 horas
+
+Falhas, superlotação e passageiros nos trilhos: a crise dos trens de SP que levou à intervenção do governo
+
+Médico explica procedimento que retirou milho do pulmão de bebê do Acre
+
+Quais os desafios do agro diante das barreiras comerciais internacionais
+
+Número de casos de mpox no Brasil passa de 3 mil e quase triplica em 2026
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Além de Deltan, outros cinco políticos foram diplomados e ainda podem perder os mandatos na Justiça
+Deram: G1 (1 veículo)
+Polêmica: 🔥🔥🔥 (arquivamento, desvio, lavagem de dinheiro, derruba)
+Resumo: Da esquerda para a direita, de cima para baixo: Deltan Dallagnol (Novo-PR), Dr. Furlan (PSD-AP), Fábio Henrique (MDB-SE), Antônio Rueda (União-RJ), Ney Santos (Republicanos-SP) e Márcio Canella (União-RJ). Os seis foram diplomados, mas ainda têm registros de candidatura sob recurso na Justiça Eleitoral. Montagem/g1 Além do senador eleito pelo Paraná Deltan Dallagnol (Novo), ao menos outros cinco políticos que venceram as eleições de outubro foram diplomados e ainda podem perder seus mandatos por decisões da Justiça Eleitoral. São eles: Dr. Furlan (PSD-AP), governador eleito; Ney Santos...
+Links: G1: https://g1.globo.com/politica/eleicoes/2026/noticia/2026/12/20/deltan-dallagnol-eleitos-diplomados-candidaturas-recurso-justica-eleitoral.ghtml
+
+--- Texto da reportagem (G1) ---
+Assim como Deltan Dallagnol (Novo-PR), o deputado estadual eleito Fábio Henrique (MDB-SE) já teve maioria no TSE contra sua candidatura. O julgamento chegou a reunir sete votos pela rejeição do registro, mas foi interrompido por um pedido de vista.
+
+O governador eleito do Amapá, Dr. Furlan (PSD), aguarda desde setembro a conclusão do julgamento que poderá levar à realização de uma nova eleição no estado.
+
+No caso de Ney Santos (Republicanos-SP), o relator votou pela anulação dos 118.566 votos recebidos pelo deputado federal eleito. O MDB pediu ingresso no processo diante da possibilidade de mudanças nas bancadas da Câmara.
+
+Já Antônio Rueda (União-RJ) tem um voto favorável à manutenção de sua candidatura em julgamento previsto para terminar após a posse dos deputados federais.
+
+Márcio Canella (União-RJ) foi diplomado por procuração na sexta-feira (18), mesmo dia em que deixou a prisão por suspeita de vínculo com o crime organizado. O recurso contra sua candidatura ainda aguarda julgamento.
+
+Da esquerda para a direita, de cima para baixo: Deltan Dallagnol (Novo-PR), Dr. Furlan (PSD-AP), Fábio Henrique (MDB-SE), Antônio Rueda (União-RJ), Ney Santos (Republicanos-SP) e Márcio Canella (União-RJ). Os seis foram diplomados, mas ainda têm registros de candidatura sob recurso na Justiça Eleitoral. — Foto: Montagem/g1
+
+Além do senador eleito pelo Paraná Deltan Dallagnol ( Novo ), ao menos outros cinco políticos que venceram as eleições de outubro foram diplomados e ainda podem perder seus mandatos por decisões da Justiça Eleitoral.
+
+Dr. Furlan ( PSD -AP), governador eleito; Ney Santos ( Republicanos -SP), deputado federal eleito; Antônio Rueda (União-RJ), deputado federal eleito; Márcio Canella (União-RJ), deputado estadual eleito; Fábio Henrique ( MDB -SE), deputado estadual eleito.
+
+🔎 O prazo para a diplomação dos eleitos terminou na sexta-feira (18). O ato oficializa o resultado das urnas e habilita os políticos a tomar posse , mas não impede que eles percam os cargos posteriormente caso a Justiça rejeite seus registros de candidatura.
+
+Uma eventual rejeição das candidaturas pode levar os eleitores do Amapá e do Paraná a voltar às urnas, além de provocar mudanças na composição da Câmara dos Deputados e das assembleias legislativas do Rio de Janeiro e de Sergipe.
+
+Governador : uma decisão desfavorável a Dr. Furlan poderá atingir também o vice-governador e levar à convocação de uma nova eleição. Até a posse do novo governador, a chefia do Executivo estadual deverá ser exercida interinamente pelo presidente da Assembleia Legislativa. Senador : caso o registro da chapa de Deltan seja rejeitado, os dois suplentes também poderão perder as vagas, o que levaria à realização de uma nova eleição. Deputados federais e estaduais : as vagas poderão ser ocupadas por suplentes dos respectivos partidos ou federações. Se os votos forem anulados, poderá haver uma redistribuição de cadeiras, beneficiando outras siglas.
+
+O g1 procurou as defesas dos políticos citados nesta reportagem. Até a publicação, não houve retorno.
+
+A existência de um recurso na Justiça Eleitoral não impede a diplomação. Segundo Daniela Poli Vlavianos, sócia do Poli, Porto & Andreghetto Advogados, "enquanto subsistir a decisão favorável ao registro da candidatura, o candidato poderá ser diplomado e tomar posse , desde que não exista outra decisão judicial eficaz que impeça esses atos".
+
+Mesmo quando o TSE já formou maioria contra uma candidatura, como nos casos de Deltan Dallagnol e Fábio Henrique, o resultado ainda pode mudar.
+
+"A situação do candidato só se altera com a conclusão do julgamento, até porque o voto-vista pode mudar o entendimento dos demais julgadores, que podem rever seus votos até a proclamação do resultado", explica Jonatas Moreth, advogado com atuação em direito eleitoral e conselheiro seccional da OAB-DF.
+
+O regimento do TSE prevê até 60 dias para a devolução de pedidos de vista, considerando a possibilidade de prorrogação. "O recesso suspende essa contagem, o que pode empurrar decisões para depois da posse", afirma Márcio Nogueira, presidente da OAB de Rondônia e especialista em direito eleitoral.
+
+Veja o que está em discussão em cada processo e o que poderá acontecer com as vagas:
+
+Dr. Furlan: renúncia à prefeitura motiva recurso, e julgamento está suspenso desde setembro
+
+Dr. Furlan, durante cerimônia de diplomação em Macapá. — Foto: Isadora Pereira/g1
+
+O Ministério Público Eleitoral (MPE) sustenta que o governador eleito do Amapá, Dr. Furlan, renunciou à Prefeitura de Macapá, em 5 de março, para escapar de um possível processo de cassação.
+
+Um dia antes, segundo os registros da Câmara Municipal, havia sido protocolado um pedido de abertura de processo contra ele por suspeitas de desvio de recursos destinados ao Hospital Geral Municipal de Macapá. A Lei da Ficha Limpa prevê a inelegibilidade de políticos que renunciam ao mandato nessas circunstâncias.
+
+A defesa afirma que a data do protocolo desse pedido foi adulterada para fazer parecer que ele havia sido apresentado antes da renúncia e sustenta que Furlan deixou a prefeitura para disputar o governo estadual.
+
+"O protocolo da Câmara, senhor relator, senhores ministros, é falso", afirmou a advogada Amanda Figueiredo durante sustentação oral no TSE.
+
+Diplomado em 11 de dezembro, Furlan aguarda a conclusão do julgamento no TSE desde setembro, quando o relator, Dias Toffoli , votou contra sua candidatura e André Mendonça pediu vista.
+
+➡️ Se o registro for rejeitado: toda a chapa poderá ser invalidada, incluindo o vice-governador, e uma nova eleição deverá ser convocada. Até a posse do novo governador, o presidente da Assembleia Legislativa do Amapá assumirá interinamente o governo. O segundo colocado nas eleições de outubro não assume automaticamente o cargo.
+
+Deltan Dallagnol: TSE tem maioria contra candidatura, mas decisão de Fux mantém diplomação
+
+Em meio a disputa judicial, Deltan Dallagnol é diplomado senador do Paraná — Foto: Aline Pavaneli/RPC
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Lula confirma Esther Dweck na Gestão, Luiz Marinho no Trabalho, Margareth Menezes na Cultura e Audo Faleiro no Itamaraty
+Deram: G1, Valor, CNN Brasil, Estadão (4 veículos)
+Resumo: Lula anuncia Audo Faleiro para o Itamaraty; outros ministros seguem no cargo O presidente Luiz Inácio Lula da Silva (PT) confirmou neste domingo (20) que Esther Dweck continuará no Ministério da Gestão e da Inovação, Luiz Marinho permanecerá no Ministério do Trabalho e Emprego e Margareth Menezes seguirá à frente do Ministério da Cultura no próximo mandato. Lula também confirmou a escolha do diplomata Audo Faleiro para comandar o Ministério das Relações Exteriores, no lugar de Mauro Vieira. As declarações foram feitas durante uma transmissão ao vivo com o deputado federal André Janones...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/20/lula-confirma-esther-dweck-na-gestao-e-luiz-marinho-no-trabalho.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/20/lula-confirma-nomes-para-ministrios-da-gesto-e-inovao-relaes-exteriores-cultura-e-trabalho.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/lula-confirma-permanencia-de-esther-dweck-margareth-menezes-e-luiz-marinho-no-4o-mandato-e-anuncia-audo-faleiro-no-itamaraty/ | Estadão: https://www.estadao.com.br/politica/lula-decide-manter-margareth-menezes-esther-dweck-e-luiz-marinho-na-equipe-ministerial/
+
+--- Texto da reportagem (G1) ---
+Por Luiz Felipe Barbiéri , Mariana Laboissière , Filipe Matoso , g1 e TV Globo — Brasília
+
+O presidente Lula confirmou neste domingo (20) a permanência de 3 ministros e a escolha do diplomata Audo Faleiro para chefiar o Ministério das Relações Exteriores.
+
+Esther Dweck continuará na Gestão, Luiz Marinho seguirá no Trabalho e Margareth Menezes permanecerá na Cultura. A decisão foi anunciada durante transmissão com o deputado André Janones.
+
+Lula elogiou o desempenho de Margareth Menezes, chamando a ministra de "uma surpresa extraordinária". O presidente afirmou que eventuais divergências no setor serão resolvidas pelo diálogo.
+
+O novo chanceler Audo Faleiro é diplomata de carreira desde 1996. Ele substitui Mauro Vieira após atuar como assessor-chefe-adjunto na Assessoria Especial da Presidência da República.
+
+Lula pretende concluir a definição dos demais ministérios a partir desta segunda-feira (21). O presidente indicou a possibilidade de anunciar toda a equipe antes do Natal.
+
+Lula anuncia Audo Faleiro para o Itamaraty; outros ministros seguem no cargo
+
+O presidente Luiz Inácio Lula da Silva (PT) confirmou neste domingo (20) que Esther Dweck continuará no Ministério da Gestão e da Inovação, Luiz Marinho permanecerá no Ministério do Trabalho e Emprego e Margareth Menezes seguirá à frente do Ministério da Cultura no próximo mandato.
+
+Lula também confirmou a escolha do diplomata Audo Faleiro para comandar o Ministério das Relações Exteriores, no lugar de Mauro Vieira.
+
+As declarações foram feitas durante uma transmissão ao vivo com o deputado federal André Janones (Rede-MG).
+
+Ao comentar a composição de sua próxima equipe, Lula elogiou o trabalho de Esther Dweck e confirmou sua permanência no Ministério da Gestão e da Inovação.
+
+Inicialmente, o presidente mencionou o Ministério do Planejamento, mas, mais adiante, André Janones esclareceu que Esther continuará na Gestão e Inovação.
+
+Lula também confirmou a continuidade de Luiz Marinho à frente do Ministério do Trabalho e Emprego.
+
+Lula ainda confirmou a permanência de Margareth Menezes no Ministério da Cultura e elogiou o desempenho da ministra.
+
+O presidente disse que Margareth ganhou experiência no cargo e reconheceu a existência de divergências no setor cultural, que pretende resolver por meio do diálogo. Segundo Lula, essas diferenças podem ser resolvidas por meio do diálogo.
+
+Lula faz transmissão ao vivo ao lado de Janones — Foto: Reprodução/Youtube
+
+A escolha de Audo Faleiro para substituir Mauro Vieira no Ministério das Relações Exteriores já havia sido antecipada pelo g1 na sexta (18), mas ainda não havia sido confirmada publicamente pelo presidente.
+
+Atualmente, Faleiro ocupa o cargo de assessor-chefe-adjunto da Assessoria Especial da Presidência da República e trabalha diretamente com o embaixador Celso Amorim, assessor especial de Lula para assuntos internacionais.
+
+Diplomata de carreira desde 1996, Faleiro já atuou em representações brasileiras em Paris, Caracas, Quito e Genebra.
+
+Ele também participou de reuniões de alto nível entre Brasil e Estados Unidos, incluindo encontros relacionados às tarifas comerciais impostas pelo governo de Donald Trump.
+
+Durante a cúpula do G20, em Miami, Faleiro participou da preparação do posicionamento brasileiro e esteve entre os diplomatas que apoiaram a decisão de Lula de não assinar o documento final do encontro.
+
+Ao comentar a escolha, Lula elogiou a trajetória do diplomata e afirmou que ele trabalha com sua equipe desde o primeiro mandato presidencial.
+
+O presidente também elogiou o trabalho de Mauro Vieira à frente do Itamaraty.
+
+Audo Faleiro (à esquerda) em audiência no Senado Federal ao lado de Celso Amorim (ao centro) — Foto: Roque de Sá/Agência Senado
+
+Lula afirmou que pretende concluir a definição da equipe de seu próximo governo a partir de segunda-feira (21).
+
+Segundo o presidente, antes de divulgar a composição completa, será necessário conversar tanto com os integrantes que permanecerão no governo quanto com aqueles que deixarão seus cargos.
+
+"Eu vou, a partir de amanhã, definir o governo. Amanhã eu defino todo mundo e aí eu quero anunciar todo mundo, mas eu tenho que conversar com as pessoas que vão ficar, com as pessoas que vão sair", declarou.
+
+O presidente também mencionou a possibilidade de anunciar os demais nomes antes do Natal.
+
+Em nota oficial divulgada neste domingo (20), a Presidência da República confirmou os quatro nomes anunciados por Lula.
+
+O comunicado oficializou a escolha de Audo Faleiro para o Ministério das Relações Exteriores e a permanência de Esther Dweck, Luiz Marinho e Margareth Menezes em suas respectivas pastas.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Veja momento em que Manu Bahtidão é atingida por fogos durante show no Amazonas
+
+Entidades de diplomatas elogiam escolha de Audo Faleiro, mas cobram valorização da carreira
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Emília Corrêa retornava do desfile 'A Luz do Natal'. Segundo a assessoria, o veículo alvejado é blindado.
+
+Lojistas da 25 de Março tentam se reerguer após incêndio que durou mais de 90 horas
+
+Falhas, superlotação e passageiros nos trilhos: a crise dos trens de SP que levou à intervenção do governo
+
+Médico explica procedimento que retirou milho do pulmão de bebê do Acre
+
+Quais os desafios do agro diante das barreiras comerciais internacionais
+
+Número de casos de mpox no Brasil passa de 3 mil e quase triplica em 2026
+
+--- Texto da reportagem (Valor) ---
+O presidente Luiz Inácio Lula da Silva (PT) confirmou neste domingo (20) durante uma live com o deputado federal reeleito André Janones (Rede-MG) novos nomes que farão parte da equipe de ministros do seu próximo governo.
+
+Lula afirmou que a ministra Esther Dweck continuará à frente da Gestão e Inovação, bem como a ministra Margareth Menezes na Cultura e Luiz Marinho no Trabalho. O presidente ainda confirmou a nomeação de Audo Faleiro como o novo ministro das Relações Exteriores, no lugar de Mauro Vieira.
+
+O presidente ainda disse que irá anunciar a partir de segunda-feira (21) todo o governo. "A partir de amanhã eu defino o governo, defino todo mundo. Quero anunciar todo mundo, mas tenho que conversar com as pessoas que vão ficar e que vão sair. Não quero antecipar as coisas, estou muito tranquilo", afirmou.
+
+Até então, Lula havia confirmado quatro ministro que integrarão seu quarto mandato. São eles: Luiz Carlos Trabuco para a Fazenda, Geraldo Alckmin (PSB) para a Segurança Pública, Márcio Elias rosa para a Defesa e Alexandre Padilha para a Saúde.
+
+Após a confirmação de seu nome, a ministra Esther Dweck disse estar "honrada e feliz" com o convite do presidente Lula e afirmou, em publicação no X, que "com o que acumulamos nesses quatro anos, o MGI está preparado para apoiar o salto de desenvolvimento de que o Brasil precisa, e que o presidente tanto deseja".
+
+Novo nome anunciado, o embaixador Audo Faleiro, da Assessoria Especial da presidência da República, é o braço direito de Celso Amorim. Como mostrou o Valor, a mudança faz parte de um pleito interno do governo por um ajuste no tom da diplomacia brasileira. Vieira tem décadas de experiência de carreira diplomática e é considerado um dos funcionários mais experientes do Itamaraty. Contudo, internamente, havia uma pressão para que Lula recalibrasse a política externa brasileira e Faleiro, com perfil mais dinâmico, tornou-se o favorito.
+
+Ao comentar a indicação, o petista classificou que o embaixador como uma pessoa "de muita qualidade, um jovem".
+
+"O Audo trabalha há muitos anos, desde o meu primeiro mandato, quando ele trabalhava com Marco Aurélio (Garcia, ex-assessor da Presidência para assuntos internacionais). É uma pessoa de muita qualidade, um jovem. Acho que ele só será ministro no governo como o meu", declarou Lula.
+
+A atuação de Faleiro no último ano foi considerada determinante para a escola de Lula. O embaixador tornou-se um dos principais consultores do presidente, tenho acompanhado o chefe do Executivo em viagens consideradas importantes para a diplomacia brasileira. Faleiro participou, por exemplo, da primeira reunião bilateral entre o líder brasileiro e o presidente dos Estados Unidos, Donald Trump, sobre o tarifaço, que ocorreu na Malásia em 2025. Além disso, ele também acompanhou as conversas técnicas seguintes para tentar avançar um acordo em torno das tarifas.
+
+Dentre outros destaques, Faleiro também participou da viagem de Lula ao G20, nesta semana, quando o Brasil decidiu não assinar a declaração final da cúpula. O país foi o único que recusou chancelar o texto.
+
+O embaixador também foi um dos conselheiros de Lula sobre assuntos como Venezuela. Após a captura de Nicolás Maduro do país pelos Estados Unidos, no começo do ano, por exemplo, Lula conversou com Vieira, Mauro e Faleiro sobre o tema.
+
+Graduado em Agronomia pela Universidade Federal do Paraná, e diplomata desde 1996, Faleiro foi ministro-conselheiro na Embaixada em Paris, serviu em Caracas e Quito, e na missão do Brasil junto aos organismos internacionais em Genebra. Também integrou anteriormente a Assessoria Especial da Presidência da República de 2009 a 2015.
+
+Neel Nanda estuda como os modelos de inteligência artificial chegam a suas respostas
+
+Para o economista, a mudança de prazo, seja para janeiro ou para três meses depois, não deve alterar de forma significativa o risco de judicialização da reforma
+
+Para Breno Vasconcelos, o adiamento vinha sendo reivindicado há meses, mas o governo se manteve contrário à medida
+
+A votação no Senado, com 56 votos a favor e 42 contra, ficou quatro votos aquém dos 60 necessários para levar adiante a Lei de Autorização de Defesa Nacional para apreciação
+
+Mudança faz parte de um pleito interno do governo por um ajuste no tom da diplomacia brasileira.
+
+Responsabilizar publicamente os funcionários pelos resultados negativos pode comprometer a confiança na liderança
+
+O mandato provisório deve começar em 1º de janeiro e seguir até 28 de fevereiro
+
+O impacto pode ser absorvido pela folga de R$ 35,3 bilhões em relação ao centro da meta fiscal, de superávit de 0,5% do PIB (R$ 73,2 bilhões)
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: BRB, da expansão ao colapso: entenda como o banco do DF cresceu, entrou em crise e agora tenta se salvar
+Deram: G1 (1 veículo)
+Polêmica: 🔥🔥🔥 (fraude, escândalo, ataca, veta)
+Resumo: Foto de 19 de novembro de 2025 mostra a fachada do prédio do Banco de Brasília (BRB) Joédson Alves/Agência Brasil Em poucos anos, enquanto o mundo entrava e saía de uma pandemia, o Banco de Brasília (BRB) passou de uma instituição financeira de pequeno porte, com atuação concentrada no Distrito Federal, a um banco com presença nacional, milhões de clientes e resultados expressivos. Entre 2019 e 2025, o banco público viveu um período de forte expansão, marcado pelo crescimento da carteira de crédito, pelo aumento do patrimônio e pela ampliação de seus negócios. ✅ Clique aqui para seguir o canal...
+Links: G1: https://g1.globo.com/df/distrito-federal/noticia/2026/12/20/brb-da-expansao-ao-colapso-entenda-como-o-banco-do-df-cresceu-entrou-em-crise-e-agora-tenta-se-salvar.ghtml
+
+--- Texto da reportagem (G1) ---
+Foto de 19 de novembro de 2025 mostra a fachada do prédio do Banco de Brasília (BRB) — Foto: Joédson Alves/Agência Brasil
+
+Em poucos anos, enquanto o mundo entrava e saía de uma pandemia, o Banco de Brasília (BRB) passou de uma instituição financeira de pequeno porte, com atuação concentrada no Distrito Federal, a um banco com presença nacional, milhões de clientes e resultados expressivos.
+
+Entre 2019 e 2025, o banco público viveu um período de forte expansão, marcado pelo crescimento da carteira de crédito, pelo aumento do patrimônio e pela ampliação de seus negócios.
+
+O crescimento meteórico, no entanto, deu lugar a uma crise igualmente gigante -- a maior da história da instituição.
+
+As operações com o Banco Master colocaram o BRB no centro de um escândalo financeiro, com suspeitas de irregularidades, perdas bilionárias e questionamentos sobre a gestão do banco.
+
+Em 2026, o cenário é de desvalorização das ações, necessidade de reforçar o patrimônio e busca por alternativas para recuperar a saúde financeira da instituição .
+
+Na sexta (18), o governo federal e o governo do DF chegaram a um acordo, já homologado pelo Supremo Tribunal Federal (STF), para tentar salvar o BRB da crise . A implementação do novo arranjo ainda deve levar algumas semanas e avançar 2027 adentro.
+
+❓ Mas... como o BRB saiu de um período de expansão e resultados expressivos para uma crise dessa dimensão?
+
+O g1 reconstituiu a trajetória do banco entre 2019 e dezembro de 2026, desde os primeiros passos da expansão nacional até as operações com o Master e as tentativas de recuperação.
+
+Em 2019, primeiro ano de Ibaneis Rocha (MDB) à frente do governo do DF, o BRB começou a ampliar seus negócios para além dos limites da capital. A ideia era diversificar a carteira, conquistar clientes e aumentar sua presença no mercado financeiro nacional. Naquele ano, o banco registrou:
+
+Lucro líquido: R$ 418 milhões Crescimento do lucro: 69% em relação a 2018 Clientes: pouco mais de 600 mil Resultado: maior lucro da história da instituição até então.
+
+A expansão ocorreu durante a gestão de Paulo Henrique Costa, que presidiu o banco no período de crescimento e posteriormente esteve no centro das investigações sobre o Master.
+
+Reportagem exibida pelo DF2 em fevereiro de 2020 abordou os números da nova fase de expansão. Veja:
+
+Um dos movimentos mais importantes para a nacionalização da marca foi a parceria com o Flamengo.
+
+O BRB passou a patrocinar o clube e lançou um banco digital voltado aos torcedores, o Nação BRB FLA . A iniciativa permitiu ao banco alcançar consumidores fora de Brasília e ampliar sua presença nacional.
+
+O patrocínio também foi alvo de questionamentos de órgãos de controle. O Tribunal de Contas do DF passou a investigar a parceria , cujo contrato previa repasses mínimos de R$ 32 milhões anuais ao Flamengo.
+
+O BRB encerrou 2021 com lucro líquido de R$ 608 milhões — o que representou um crescimento de 35,2% na comparação com 2020.
+
+O crescimento foi acompanhado por uma expansão expressiva da base de clientes e da carteira de crédito.
+
+Lucro líquido: R$ 608 milhões Crescimento do lucro: 35,2% Clientes: 3,5 milhões Carteira de crédito ampla: R$ 21,8 bilhões Crédito imobiliário: R$ 4,5 bilhões Crescimento do crédito imobiliário: 81,9% Retorno anualizado sobre patrimônio médio: 26,5%
+
+Em dezembro de 2018, o BRB tinha 639 mil clientes. Três anos depois, encerrou 2021 com 3,5 milhões. Em fevereiro de 2022, chegou à 4 milhões de clientes. O banco também já atendia clientes em mais de 5 mil municípios brasileiros.
+
+À época, Paulo Henrique Costa disse que os números obtidos em 2021 "refletiam a estratégia de diversificação das linhas de resultado, ampliação da base de clientes e expansão das atividades em nível nacional".
+
+Também em dezembro de 2021, o BRB fechou um contrato de R$ 7,5 milhões para adquirir os direitos de nome do Estádio Nacional Mané Garrincha , que passou a ser chamado de Arena BRB em janeiro de 2022.
+
+Estádio Mané Garrincha, que se chamou Arena BRB durante contrato de 'naming rights' — Foto: reprodução/Arena BRB
+
+Em 2022, o BRB chegou a quase 7 milhões de clientes, praticamente o dobro do registrado no ano anterior, distribuídos em 92% de todo o território nacional (5.100 municípios), 32 países e em todos os continentes.
+
+O banco chegou ao final do ano anterior com crescimento de 30,8% nos ativos totais, em 12 meses, atingindo o patamar de R$ 41,5 bilhões.
+
+A instituição também ampliou a carteira de crédito em 39,7%, atingindo R$ 30,4 bilhões e consolidando sua atuação no financiamento imobiliário.
+
+Lucro líquido ajustado: R$ 345 milhões Clientes: quase 7 milhões Crescimento da base de clientes:8 2% Carteira de crédito ampla: R$ 30,4 bilhões Crescimento da carteira de crédito: 39,7% Crédito imobiliário:R $ 6,75 bilhões Crescimento do crédito imobiliário: 49%
+
+O banco informou que o lucro ajustado de 2021, de R$ 573 milhões, havia sido beneficiado por R$ 358 milhões relacionados a operações estratégicas com Visa e Wiz.
+
+🔎 No acumulado de 2019 a 2022, o banco informou lucro líquido de R$ 1,8 bilhão e distribuição de R$ 774 milhões em dividendos.
+
+Foto de 18 de novembro de 2025 mostra a fachada do prédio do Banco de Brasília (BRB) — Foto: Mateus Bonom/Reuters
+
+Segundo as demonstrações financeiras da instituição, o ativo total contábil passou de aproximadamente R$ 40,1 bilhões em 2022 para R$ 49,2 bilhões em 2023. Isso representa um crescimento de aproximadamente 22,7%.
+
+Lucro líquido ajustado/recorrente: R$ 200 milhões Clientes: 7,6 milhões Crescimento da base de clientes: 13,3% Carteira de crédito ampla: R$ 35,8 bilhões Crescimento da carteira de crédito ampla: 17,7% Crédito imobiliário: cerca de R$ 9,25 bilhões Crescimento do crédito imobiliário: cerca de 37%
+
+No entanto, enquanto o banco ampliava as suas operações, as ações já sofriam uma breve desvalorização. As ações preferenciais (BSLI4), que valiam R$ 13,02 no fim de 2022, passaram a R$ 12,13 no fim de 2023. A queda foi de aproximadamente 6,8%.
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: 500 currículos enviados e nada: a luta de uma universitária para encontrar emprego na China
+Deram: G1 (1 veículo)
+Polêmica: 🔥🔥 (aumento salarial, cortes, critica)
+Resumo: Xiao Zhang se candidatou a 500 vagas de empregos durante um ano, mas não teve sucesso BBC Com um nó no estômago, uma ajuda financeira vinda das economias da família e um pacote de comida pronta que a mãe enfiou no meio da bagagem, Xiao Zhang estava pronta para embarcar em uma árdua jornada: a busca por emprego em Pequim. Xiao Zhang se candidatou a mais de 500 vagas de emprego no ano passado, mas não teve sorte. A busca começou em um quarto do alojamento universitDesaceleração econômica e avanço da automação dificultam a entrada de recém-formados no mercado de trabalho. Para muitos jovens, o...
+Links: G1: https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/20/500-curriculos-enviados-e-nada-a-luta-de-uma-universitaria-para-encontrar-emprego-na-china.ghtml
+
+--- Texto da reportagem (G1) ---
+Xiao Zhang se candidatou a 500 vagas de empregos durante um ano, mas não teve sucesso — Foto: BBC
+
+Com um nó no estômago, uma ajuda financeira vinda das economias da família e um pacote de comida pronta que a mãe enfiou no meio da bagagem, Xiao Zhang estava pronta para embarcar em uma árdua jornada: a busca por emprego em Pequim.
+
+Xiao Zhang se candidatou a mais de 500 vagas de emprego no ano passado, mas não teve sorte. A busca começou em um quarto do alojamento universitDesaceleração econômica e avanço da automação dificultam a entrada de recém-formados no mercado de trabalho. Para muitos jovens, o diploma universitário já não é garantia de ascensão social.ário em Pequim e continuou quando voltou para sua terra natal: Acheng, em uma área industrial decadente no nordeste do país, próxima da fronteira com a Rússia.
+
+Ela pensou que as chances melhorariam se voltasse para Pequim, a agitada capital do país, com 21 milhões de habitantes.
+
+Em tese, a estudante de comunicação de 22 anos, de uma universidade de prestígio, teria mais facilidade para conseguir uma vaga de emprego.
+
+Aluna exemplar, Xiao Zhang parecia ter feito tudo certo. Mas, em uma estação de trem numa manhã de setembro do ano passado, os olhos se encheram de lágrimas: o plano não estava dando certo.
+
+A mãe a abraçou e se despediu: "Você é uma guerreira. Vá e mostre a eles do que você é capaz."
+
+Ela era uma entre os mais de 12 milhões de graduados que disputavam um emprego com alguma qualidade. Em agosto, o desemprego entre jovens de 16 a 24 anos atingiu o recorde de 18,9%.
+
+Histórias de buscas de emprego infrutíferas por parte de graduados se tornaram comuns na internet.
+
+Xiao Zhang compartilhava dessa frustração: "Muitos da minha geração, eu inclusive, sentimos que nascemos na época errada."
+
+Ela se compara com a geração anterior, quando a China entrou no século 21 impulsionada por um boom na indústria e nas exportações que transformou a vida de milhões de pessoas. O rápido crescimento deu origem a uma classe média ambiciosa, cujos filhos ingressaram na universidade.
+
+Mas agora, para muitos jovens chineses, a crença de que o ensino superior levará a uma vida melhor está começando a ruir em uma economia em desaceleração que nunca se recuperou totalmente após a pandemia.
+
+Um dos principais motivos é a prolongada crise imobiliária que abalou a confiança, levando as pessoas a gastarem menos. Isso significa queda nas vendas e menos empregos. Enquanto isso, a inteligência artificial começou a mudar as próprias empresas e escritórios onde os recém-formados esperavam iniciar suas carreiras.
+
+Munidos de diplomas conquistados com muito esforço, toda uma geração de graduados na China se pergunta como vencer essas adversidades.
+
+A batalha de Xiao Zhang começou em um quarto de um hostel sem janelas, que custava o equivalente a R$ 90 por noite, no centro de Pequim. Esse seria seu lar pelas próximas quatro semanas, enquanto ela procurava emprego.
+
+Ela tranquilizou a mãe durante uma chamada de vídeo, dizendo que conseguiria aguentar por um tempo. "É difícil", respondeu a mãe.
+
+Xiao Zhang se candidatou a cerca de 100 vagas de emprego no mês seguinte. Ela passou horas atualizando os aplicativos de emprego, apenas para ver as mesmas vagas aparecerem repetidamente.
+
+As entrevistas eram raras, então ela vagava pela cidade para escapar do quarto abafado do hostel. Caminhava por Sanlitun, um bairro animado com lojas e vida noturna, mas com atrações que pareciam inatingíveis para quem não tinha um emprego.
+
+Na maioria dos dias, ela dava mais de 10 mil passos só para se cansar. Tinha dificuldade para dormir, muitas vezes se revirando na cama até as 3 da manhã.
+
+Consciente de que estava gastando as economias da família, Xiao Zhang perguntou em restaurantes do KFC, redes de bubble tea e cafés se precisavam de funcionários de meio período. Não, não precisavam.
+
+A esperança de um ano atrás — de trabalhar em "uma empresa de renome" — havia desaparecido. "Aceito qualquer emprego decente", disse ela a uma amiga.
+
+Não houve um momento específico em que ela desabou. Foi a rotina diária que a levou a isso.
+
+"Viver num espaço escuro e apertado por muito tempo realmente afeta a saúde mental. Parece um buraco negro. Eu não sabia quando isso ia acabar", disse ela.
+
+Em uma viagem de táxi, ela fica constrangida. Ouve de um taxista que um homem formado na prestigiosa Universidade de Pequim trabalhava dirigindo táxis, ganhando R$ 150 por dia.
+
+Pouco impressionado, o motorista bate com a mão no volante: "Com um diploma desses, eu conseguiria facilmente um emprego bem remunerado. Pelo amor de Deus!". Xiao Zhang fica em silêncio.
+
+No final, ela recebeu três ofertas de emprego. Nenhuma era ideal. Uma era um estágio e outra para vender aulas particulares oferecidas por uma escola, com apenas dois dias de folga por mês.
+
+A terceira proposta era de uma empresa que fabricava brinquedos sexuais. Ela aceitou, mas depois de algumas conversas, Xiao Zhang disse que tomou um "ghosting", eles simplesmente desapareceram. Exausta e quase sem dinheiro, ela decidiu voltar para casa.
+
+"Quando eu era criança, as pessoas me viam como uma criança de alto desempenho. Agora, depois de me formar, entrei direto no desemprego. Sinto vergonha de encarar meus pais."
+
+Os anos passados em frente à escrivaninha, estudando e fazendo provas, levaram Xiao Zhang para muito longe de Acheng. Voltar para a cidade de origem parecia um fracasso.
+
+Quando ela era criança, seu pai trabalhava em Pequim para sustentar a família, voltando para casa uma vez por ano.
+
+Muitas mulheres e homens da zona rural na China viajam para longe em busca de salários melhores para que seus filhos possam ter uma vida melhor. E acreditavam que o caminho de ascensão passa pela universidade.
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: BC estabelece limites de até R$ 7 mil para movimentação de dinheiro recebido fora do horário comercial
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (fraude)
+Resumo: Brasília, 10/07/2024 - Prédio do Banco Central do Brasil. Raphael Ribeiro/BCB O Banco Central (BC) vai estabelecer limites para a movimentação de dinheiro recebido durante a noite (entre 20h e 6h), nos fins de semana e feriados. A norma, anunciada na última semana, vale para todo o Sistema de Pagamentos Brasileiro, inclusive o PIX. "As mudanças buscam dificultar a rápida movimentação de recursos obtidos em fraudes, especialmente à noite, nos fins de semana e nos feriados, quando a realização de transferências sucessivas entre contas e instituições dificulta a identificação das irregularidades...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/21/bc-estabelece-limites-de-ate-r-7-mil-para-movimentacao-de-dinheiro-recebido-fora-do-horario-comercial.ghtml
+
+--- Texto da reportagem (G1) ---
+Brasília, 10/07/2024 - Prédio do Banco Central do Brasil. — Foto: Raphael Ribeiro/BCB
+
+O Banco Central (BC) vai estabelecer limites para a movimentação de dinheiro recebido durante a noite (entre 20h e 6h), nos fins de semana e feriados. A norma, anunciada na última semana, vale para todo o Sistema de Pagamentos Brasileiro, inclusive o PIX.
+
+"As mudanças buscam dificultar a rápida movimentação de recursos obtidos em fraudes, especialmente à noite, nos fins de semana e nos feriados, quando a realização de transferências sucessivas entre contas e instituições dificulta a identificação das irregularidades e a recuperação dos valores", afirma a autoridade monetária, em nota.
+
+Pelas novas regras, os pagamentos feitos com recursos recebidos entre 20h e 6h, nos fins de semana e feriados ficarão limitados a:
+
+R$ 7 mil para pessoas físicas, incluindo empresários individuais; R$ 30 mil para pessoas jurídicas e instituições não autorizadas a funcionar pelo BC.
+
+Os valores que ultrapassarem esses limites só poderão ser movimentados a partir das 6h do próximo dia útil.
+
+A restrição não vale para todo o dinheiro disponível na conta, apenas para os recursos recebidos nos períodos definidos pelo BC. Limites de crédito pré-aprovados, como cheque especial e conta garantida, não serão considerados parte do saldo anterior e, portanto, não poderão ser usados para contornar a restrição.
+
+Para evitar que os clientes dividam os pagamentos em várias operações menores, as instituições financeiras deverão considerar o valor total das transações realizadas ou programadas durante o período de restrição.
+
+"O cálculo considera o valor total das transações, inclusive as agendadas, evitando que os limites sejam contornados pelo fracionamento das operações. As instituições deverão ainda reforçar a vigilância nas duas horas anteriores e posteriores aos períodos definidos", explicou o BC.
+
+Clientes que precisarem movimentar valores superiores aos limites estabelecidos poderão solicitar uma ampliação à instituição financeira.
+
+Os bancos deverão avaliar o risco de cada pedido, considerando fatores como: o perfil do cliente; a atividade econômica exercida; a existência de informações ou indícios de fraude.
+
+As instituições também terão de registrar as justificativas para suas decisões e revisar os limites concedidos pelo menos uma vez por ano.
+
+Segundo o Banco Central, os valores foram definidos para atender às necessidades de movimentação da ampla maioria dos clientes que recebem e utilizam recursos nos períodos previstos pela norma.
+
+De 1º de janeiro a 28 de fevereiro de 2027: as instituições deverão informar os clientes sobre os novos limites e oferecer a possibilidade de adotá-los antecipadamente; A partir de 1º de março de 2027: a aplicação das regras será obrigatória para todas as instituições abrangidas pela medida.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Veja momento em que Manu Bahtidão é atingida por fogos durante show no Amazonas
+
+Entidades de diplomatas elogiam escolha de Audo Faleiro, mas cobram valorização da carreira
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Emília Corrêa retornava do desfile 'A Luz do Natal'. Segundo a assessoria, o veículo alvejado é blindado.
+
+Lojistas da 25 de Março tentam se reerguer após incêndio que durou mais de 90 horas
+
+Falhas, superlotação e passageiros nos trilhos: a crise dos trens de SP que levou à intervenção do governo
+
+Médico explica procedimento que retirou milho do pulmão de bebê do Acre
+
+Quais os desafios do agro diante das barreiras comerciais internacionais
+
+Número de casos de mpox no Brasil passa de 3 mil e quase triplica em 2026
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: 'Você aluga por R$ 5 mil por mês': g1 visita imóveis sociais em SP anunciados acima do teto legal
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (fraude)
+Resumo: Além do Airbnb: como imóveis sociais são negociados acima do teto legal em SP “Naquele apartamento, você pega R$ 5 mil por mês. [...] Quanto mais bonito, maior o valor do aluguel.” A promessa de rendimento foi feita por um corretor durante uma visita do g1 a um condomínio na zona sul de São Paulo. 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 O empreendimento foi construído com incentivos públicos destinados à habitação social, mas reúne apartamentos anunciados para venda e aluguel por valores muito superiores aos permitidos pela legislação municipal. A reportagem demonstrou interesse...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/20/teto-legal-imoveis-sociais-em-sp.ghtml
+
+--- Texto da reportagem (G1) ---
+Uma visita do g1 a habitações sociais na Zona Sul de São Paulo identificou apartamentos sendo anunciados para venda e aluguel acima dos limites legais estabelecidos.
+
+A reportagem encontrou ao menos 82 anúncios irregulares em 18 empreendimentos construídos com incentivos públicos. Os limites municipais foram ignorados mesmo após punições e CPI.
+
+Entre março de 2025 e novembro de 2026, o Ministério Público recebeu cerca de 12 mil notificações de cartórios sobre vendas potencialmente fraudulentas dessas unidades.
+
+A prefeitura informou ter intensificado a fiscalização e aplicado R$ 79,4 milhões em multas. Ela analisou mais de 271 mil moradias sociais desde janeiro de 2024.
+
+Além do Airbnb: como imóveis sociais são negociados acima do teto legal em SP
+
+“Naquele apartamento, você pega R$ 5 mil por mês. [...] Quanto mais bonito, maior o valor do aluguel.”
+
+A promessa de rendimento foi feita por um corretor durante uma visita do g1 a um condomínio na zona sul de São Paulo.
+
+O empreendimento foi construído com incentivos públicos destinados à habitação social, mas reúne apartamentos anunciados para venda e aluguel por valores muito superiores aos permitidos pela legislação municipal.
+
+A reportagem demonstrou interesse em comprar uma unidade e visitou três apartamentos do condomínio. Durante a negociação, o corretor apresentou os imóveis como oportunidades de investimento e afirmou que um deles poderia ser vendido por até R$ 650 mil .
+
+O problema é que todas as unidades residenciais do prédio são classificadas como Habitação de Interesse Social 2 (HIS-2), segundo dados da Prefeitura de São Paulo. A informação foi confirmada pelo g1 no certificado de conclusão total do empreendimento, conhecido como "habite-se", emitido em novembro de 2024.
+
+Pelas regras municipais, imóveis HIS-2 só podem ser vendidos por até R$ 383.636,74 em 2026. A categoria é destinada a famílias com renda mensal de até R$ 9.726. Na locação, o limite é de R$ 2.917,80 mensais, já incluídos condomínio e IPTU.
+
+Entenda, na imagem abaixo, a dinâmica da política de habitação social de São Paulo e quais são os limites estabelecidos em lei.
+
+Durante a visita, o corretor não informou que se tratava de um empreendimento HIS-2 e indicou desconhecer a classificação do prédio. Um dos apartamentos era visivelmente projetado para aluguel de curta temporada.
+
+A visita faz parte de uma investigação do g1 que identificou mais de 80 anúncios de imóveis sociais com preços acima dos limites legais em São Paulo. Leia a reportagem completa abaixo.
+
+A prática continua sendo registrada mesmo após uma Comissão Parlamentar de Inquérito (CPI) sobre o tema na Câmara Municipal , a aplicação de multas e o endurecimento das regras de fiscalização.
+
+As ofertas encontradas pela reportagem envolvem 45 imóveis à venda e 37 para aluguel, distribuídos por 18 empreendimentos construídos com incentivos públicos a partir de 2021.
+
+Mas os indícios de irregularidades vão muito além. Entre março de 2025 e novembro de 2026, o Ministério Público de São Paulo (MPSP) recebeu cerca de 12 mil notificações de cartórios de imóveis da capital sobre vendas potencialmente fraudulentas de unidades construídas com incentivos públicos.
+
+Questionada pelo g1 , a Prefeitura de São Paulo afirmou que intensificou a fiscalização da habitação social e que, desde janeiro de 2024, analisou 271.227 unidades em 1.103 empreendimentos, além de monitorar 62.836 anúncios digitais. (leia a nota completa mais abaixo)
+
+No mesmo condomínio visitado pela reportagem, um studio de 26 metros quadrados era anunciado para locação por R$ 5.449 mensais , incluindo IPTU, condomínio e taxas. O valor supera em 87% o teto de R$ 2.917,80 estabelecido para imóveis HIS-2.
+
+Outro apartamento, também de 26 metros quadrados, aparecia em uma plataforma imobiliária por R$ 755 mil , quase o dobro do limite permitido para a categoria.
+
+Reformado e mobiliado, o imóvel não tem vaga de garagem e fica a cerca de 20 minutos a pé da estação de trem mais próxima. Ainda assim, o preço pedido equivalia a aproximadamente R$ 29 mil por metro quadrado.
+
+Antes da visita do g1 ao condomínio, o corretor conversou com o proprietário para agendar um encontro, mas ele acabou desistindo da venda.
+
+Segundo o corretor, o dono afirmou que só venderia por um valor "meio fora da curva", já que o apartamento estava "bem alugado" . Questionado sobre quanto pediria, respondeu: "Um milhão e duzentos mil reais".
+
+O valor mencionado é mais de três vezes superior ao teto legal de venda para a categoria HIS-2.
+
+Proprietário de studio de 26 m² em empreendimento HIS-2 afirma que imóvel está 'bem alugado' e só aceita vendê-lo por R$ 1,2 milhão. — Foto: Reprodução
+
+Pelas regras municipais, o fato de um apartamento estar reformado ou mobiliado não permite que seja vendido ou alugado por valores superiores aos limites estabelecidos.
+
+A regulamentação foi endurecida em 2025 e determina que os tetos devem ser respeitados independentemente das benfeitorias realizadas nos imóveis.
+
+Os imóveis foram identificados a partir de um cruzamento entre dados oficiais da Prefeitura de São Paulo e anúncios disponíveis em plataformas imobiliárias.
+
+A reportagem analisou uma planilha enviada pela própria administração municipal à CPI da Habitação de Interesse Social, na Câmara Municipal, com milhares de endereços de empreendimentos classificados como HIS-1 , HIS-2 ou Habitação de Mercado Popular ( HMP ).
+
+O levantamento encontrou ao menos 82 anúncios acima dos limites legais, principalmente de apartamentos e studios reformados e mobiliados. Os casos se concentram em regiões valorizadas da capital, como Vila Olímpia, Pinheiros, Moema e centro expandido.
+
+Como parte da checagem, o g1 também consultou certificados de conclusão total de obra para verificar a classificação dos empreendimentos.
+
+=== NOTÍCIA 8 · editoria sugerida: Direito ===
+Título: TSE abre ação para apurar frota de ônibus em Salvador no 2º turno; Flávio Bolsonaro e prefeito são alvos
+Deram: Folha, InfoMoney, Estadão, Valor (4 veículos)
+Polêmica: 🔥 (abuso)
+Resumo: O TSE (Tribunal Superior Eleitoral) admitiu a abertura de uma ação de investigação judicial eleitoral contra o senador Flávio Bolsonaro (PL-RJ) e o prefeito de Salvador , Bruno Reis ( União Brasil ) por suspeita de abuso de poder político relacionado à frota de ônibus no segundo turno das eleições .
+Links: Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/tse-abre-acao-para-apurar-frota-de-onibus-em-salvador-no-2o-turno-flavio-bolsonaro-e-prefeito-sao-alvos.shtml | InfoMoney: https://www.infomoney.com.br/politica/tse-admite-acao-contra-flavio-e-prefeito-por-reduzir-onibus-no-2o-turno-em-salvador/ | Estadão: https://www.estadao.com.br/politica/tse-aceita-acao-contra-flavio-e-prefeito-por-reducao-da-frota-de-onibus-em-salvador-na-eleicao/ | Valor: https://valor.globo.com/politica/noticia/2026/12/20/tse-admite-ao-contra-prefeito-de-salvador-e-flvio-bolsonaro-por-reduo-de-frota-de-nibus-no-2-turno.ghtml
+
+--- Texto da reportagem (Folha) ---
+Formado em Jornalismo e mestre em Comunicação e Cultura Contemporâneas pela UFBA (Universidade Federal da Bahia). Recebeu o Prêmio IREE de Jornalismo em 2023 e foi finalista do Prêmio Gabo em 2024 com a série de reportagens Política da Seca . \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/03/03/177255870869a7197423ca6_1772558708_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/joao-pedro-pitombo.shtml","https://www.linkedin.com/in/jo%C3%A3o-p-aa994918a/","https://twitter.com/jppitombo","https://www.instagram.com/jppitombo"], "workLocation": { "@type": "Place", "name": "Salvador " } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885112678303907", "articlePublishTime": "2026-12-20T14:02:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "João Pedro Pitombo", "categories": "Poder", "hierarchy": "/poder/", "section": "Poder", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O TSE (Tribunal Superior Eleitoral) admitiu a abertura de uma ação de investigação judicial eleitoral contra o senador Flávio Bolsonaro (PL-RJ) e o prefeito de Salvador , Bruno Reis ( União Brasil ) por suspeita de abuso de poder político relacionado à frota de ônibus no segundo turno das eleições .
+
+A capital baiana enfrentou uma série de atrasos na operação dos ônibus no dia da votação, o que motivou uma série de ações do PT na Justiça Eleitoral. Em uma delas, o Tribunal Regional Eleitoral da Bahia determinou a prisão em flagrante do secretário municipal de Mobilidade, Pablo Souza. Ele estava fora do país em missão oficial e não chegou a ser detido.
+
+A Prefeitura de Salvador nega ter determinado a redução da oferta de ônibus por motivação eleitoral e afirma que prestará todos os esclarecimentos à Justiça. Flávio Bolsonaro foi procurado na manhã deste domingo (20) por meio de sua assessoria, mas não houve resposta.
+
+A admissão da ação judicial foi publicada na sexta-feira (18) pelo corregedor-geral da Justiça Eleitoral , ministro Ricardo Villas Bôas Cueva, que acolheu um pedido da federação formada pelo PT, PV e PC do B e pela coligação Brasil Pronto pra Mais, do presidente Lula (PT). Os partidos pedem a declaração de inelegibilidade dos investigados e a aplicação de multas.
+
+A decisão dá início à investigação, mas não significa que as acusações sejam verdadeiras ou que os investigados sejam culpados, que terão direito à defesa ao longo do processo.
+
+PT, PC do B e PV acusam a prefeitura de não colocar em circulação toda a frota de ônibus da capital baiana no dia 25 de outubro, domingo das eleições, apesar da determinação de que o sistema operasse com a frota semelhante à de um dia útil.
+
+Ao todo, 944 ônibus permaneceram nas garagens no dia da votação, segundo registros do Procon da Bahia e inspeção de juízes auxiliares do Tribunal Regional Eleitoral. A secretaria só teria determinado a operação integral da frota às 13h, após uma ordem judicial.
+
+--- Texto da reportagem (InfoMoney) ---
+O corregedor-geral da Justiça Eleitoral, ministro Ricardo Villas Bôas Cueva, do Tribunal Superior Eleitoral (TSE), admitiu uma ação contra o senador Flávio Bolsonaro e o prefeito de Salvador, Bruno Reis (União Brasil), por suposto abuso de poder político envolvendo a redução da frota de ônibus na capital baiana no segundo turno das eleições presidenciais deste ano. Apresentada pela coligação do presidente Luiz Inácio Lula da Silva e pela federação formada por PT, PCdoB e PV, a ação pede a declaração de inelegibilidade dos investigados.
+
+Também são alvos da ação o deputado federal Alfredo Gaspar, que disputou a Vice-Presidência na chapa de Flávio, e o secretário municipal de Mobilidade de Salvador, Pablo Silva Souza. Cueva determinou a notificação dos quatro para que apresentem defesa no prazo de cinco dias. A decisão será submetida a referendo do plenário do TSE.
+
+O ministro também determinou que as concessionárias responsáveis pelo transporte coletivo da capital baiana preservem registros da operação dos ônibus nos dois turnos das eleições, incluindo dados de GPS, escalas de motoristas e comunicações com a prefeitura. Cueva fixou multa de R$ 100 mil por descumprimento individualizado das determinações.
+
+Inscreva-se gratuitamente e receba em primeira mão a manchete de amanhã do InfoMoney
+
+Em balanço divulgado na última terça-feira, 15, foram confirmados 2.932 casos de Mpox em 2026
+
+Segundo os autores da ação, embora um decreto municipal tenha determinado que o transporte coletivo de Salvador operasse gratuitamente e com frota equivalente à de um dia útil no segundo turno, a Secretaria Municipal de Mobilidade teria mantido a mesma programação do primeiro turno, sem convocar os motoristas necessários para ampliar a circulação dos veículos.
+
+A coligação sustenta que, no dia da votação, 944 ônibus foram encontrados parados nas garagens, conforme registros do Procon da Bahia. A situação também foi alvo de inspeção por juízes auxiliares do Tribunal Regional Eleitoral da Bahia (TRE-BA). A operação integral da frota, de acordo com a ação, só teria sido determinada pela administração municipal por volta das 13h, após uma ordem judicial.
+
+Os autores da ação destacam ainda que Bruno Reis apoiava publicamente a candidatura de Flávio Bolsonaro e que Lula havia obtido 65,26% dos votos válidos na capital baiana no primeiro turno. A acusação também aponta que o secretário municipal de Mobilidade estava fora do país desde pelo menos três dias antes da votação.
+
+Além de abuso de poder político, a coligação atribui aos investigados a prática de conduta vedada pela legislação eleitoral, que proíbe a utilização de bens públicos em benefício de candidaturas.
+
+Ao admitir a ação, Cueva afirmou que a derrota de Flávio e Gaspar na disputa presidencial não impede o prosseguimento do processo, uma vez que os pedidos de declaração de inelegibilidade e de aplicação de multa independem de os candidatos terem sido eleitos.
+
+O ministro ressaltou, contudo, que a participação ou a anuência de cada um dos investigados nas supostas irregularidades deverá ser esclarecida ao longo do processo.
+
+“O recebimento da ação não importa reconhecimento da veracidade das alegações, da ilicitude das condutas ou da responsabilidade dos investigados, matérias que dependerão da instrução probatória”, escreveu Cueva.
+
+Ao determinar a preservação dos registros, o corregedor-geral apontou o risco de perda de elementos que podem ajudar a esclarecer as circunstâncias da operação do transporte público no dia das eleições.
+
+Além dos documentos em poder das concessionárias, Cueva determinou que a Secretaria de Segurança Pública da Bahia preserve as imagens ainda disponíveis de câmeras de monitoramento instaladas nos acessos às garagens de ônibus e em corredores de transporte da capital baiana. A medida abrange os registros feitos entre as 5h e as 19h do dia 25 de outubro, data do segundo turno.
+
+“A controvérsia central da ação diz respeito à frota efetivamente posta em circulação no dia da votação, à programação transmitida pelo poder concedente, à convocação dos motoristas e à origem da orientação de redução da frota”, afirmou o ministro.
+
+Cueva destacou que os registros eletrônicos e as imagens de câmeras de segurança estão sujeitos a rotinas de descarte ou de sobrescrita. Um pedido de preservação desses elementos já havia sido apresentado à Corregedoria-Geral da Justiça Eleitoral no próprio dia da votação, mas não chegou a ser apreciado porque o procedimento foi extinto por perda de objeto.
+
+O ministro rejeitou, por ora, o pedido de produção antecipada de provas. Com isso, embora os registros tenham de ser preservados, não precisarão ser imediatamente encaminhados ao TSE. Os pedidos de acesso aos documentos, realização de perícias e oitiva de testemunhas serão analisados em uma etapa posterior, após a apresentação das defesas dos investigados.
+
+As concessionárias e a Secretaria de Segurança Pública da Bahia terão cinco dias para informar ao tribunal as providências adotadas para preservar os registros. Cueva também determinou que a Procuradoria-Geral Eleitoral (PGE) seja comunicada da decisão.
+
+No dia do segundo turno, denúncias de redução da oferta de transporte público em municípios da Bahia e de São Paulo levaram o ministro Cristiano Zanin, do Supremo Tribunal Federal (STF), a prorrogar por duas horas o horário de votação em todo o país, até as 19h.
+
+À época, a prefeitura de Salvador negou motivação eleitoral e atribuiu as interrupções na circulação dos ônibus à necessidade de retirar adesivos irregulares de propaganda eleitoral dos veículos. Na ocasião, a administração municipal informou que a operação havia sido normalizada.
+
+=== NOTÍCIA 9 · editoria sugerida: Direito ===
+Título: Diplomado, mas com maioria no TSE para ser cassado: como fica o mandato de Deltan Dallagnol no Paraná?
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (fraude)
+Resumo: Fachin pede fim de guerra de liminares no caso Dallagnol. E faz um apelo pela contenção dos ministros do STF O julgamento do Tribunal Superior Eleitoral (TSE) sobre a inelegibilidade de Deltan Dallagnol (Novo), iniciado na última quinta-feira (17), foi suspenso após o ministro André Mendonça pedir vista, alegando não ter tido tempo para analisar o processo. Com isso, a sessão foi encerrada sem concluir o julgamento, cujo placar estava em 4 a 0 pela impugnação da chapa. O resultado parcial já tem maioria para declarar o candidato inelegível e cassar o registro de candidatura. ✅ Siga o canal do...
+Links: G1: https://g1.globo.com/pr/parana/noticia/2026/12/20/diplomado-mas-com-maioria-no-tse-para-ser-cassado-como-fica-o-mandato-de-deltan-dallagnol-no-parana.ghtml
+
+--- Texto da reportagem (G1) ---
+Fachin pede fim de guerra de liminares no caso Dallagnol. E faz um apelo pela contenção dos ministros do STF
+
+O julgamento do Tribunal Superior Eleitoral (TSE) sobre a inelegibilidade de Deltan Dallagnol ( Novo ), iniciado na última quinta-feira (17), foi suspenso após o ministro André Mendonça pedir vista, alegando não ter tido tempo para analisar o processo.
+
+Com isso, a sessão foi encerrada sem concluir o julgamento, cujo placar estava em 4 a 0 pela impugnação da chapa . O resultado parcial já tem maioria para declarar o candidato inelegível e cassar o registro de candidatura.
+
+No entanto, sem a conclusão da discussão no TSE, Deltan Dallagnol pôde receber o diploma de senador, em cerimônia realizada pelo Tribunal Regional Eleitoral do Paraná (TRE-PR) na tarde de quinta, horas depois da sessão do TSE. Uma liminar do ministro Flavio Dino, do Supremo Tribunal Federal (STF), chegou a suspender a diplomação. Contudo, pouco tempo depois, o ministro Luiz Fux, também do STF, publicou uma outra liminar, autorizando Dallagnol a receber o diploma.
+
+🔎 A diplomação é o ato pelo qual a Justiça Eleitoral oficializa que o candidato ou a candidata foi efetivamente eleito ou eleita e, por isso, pode tomar posse no cargo.
+
+Pelo regimento do TSE, o pedido de vista tem duração de 30 dias e André Mendonça pode estendê-lo por mais 30. Como o Judiciário entra em recesso entre os dias 20 de dezembro de 2026 e 6 de janeiro de 2027 – período que não é considerado para o prazo do pedido de vista –, o caso pode voltar a ser julgado só depois da posse dos senadores , que acontece no dia 1º de fevereiro .
+
+Mendonça também pode retornar seu pedido de vista antes do fim do prazo de 30 dias, para que o TSE julgue o caso antes da posse.
+
+Sem uma decisão do TSE, no momento não há impedimento para que Dallagnol tome posse do cargo . No entanto, se ele for empossado antes do julgamento e a decisão for pela inelegibilidade, o mandato é cassado.
+
+Como a decisão de invalidar o registro de candidatura afeta toda a chapa, os suplentes de Dallagnol, Wilson Picler (PL) e Markenson Marques dos Santos (Novo), não assumem o cargo.
+
+A formação da maioria dos ministros do Tribunal não garante que Dallagnol será declarado inelegível no ano que vem, já que os ministros podem mudar os votos registrados durante o julgamento, se entenderem que há algum novo fato ou argumento apresentado que justifique a mudança.
+
+Para o especialista em Direito Eleitoral Alberto Rollo, Dallagnol deve tomar posse, caso o julgamento não seja concluído antes do dia 1º de fevereiro. "Não adianta ficar dando liminar para lá e para cá, porque o que interessa é o julgamento do registro de candidatura, que não terminou", comenta , se referindo à guerra de liminares entre ministros do Supremo Tribunal Federal sobre a diplomação do senador eleito . "É o TSE quem decide se Deltan está inelegível e cassa o diploma dele. Em consequência, cassado o diploma, não tem mais mandato, então automaticamente ele está cassado", destaca.
+
+Se confirmada a inelegibilidade de Deltan Dallagnol, o Paraná fica com uma cadeira a menos para o Senado em 2027. Nesse caso, o senador Filipe Barros, eleito este ano, se junta a Luis Felipe Cunha (União Brasil), suplente do senador Sergio Moro, que vai deixar o cargo após ter sido eleito governador do Paraná.
+
+A terceira cadeira, segundo o voto do relator do processo no TSE, ministro Floriano de Azevedo Marques, só pode ser preenchida após o Tribunal convocar uma eleição suplementar. Os outros três ministros que registraram votos na sessão acompanharam a decisão do relator.
+
+Ainda não há prazo definido para a realização da nova eleição . Ao concluir a votação, o TSE decide também sobre como preencher a vaga, em caso de cassação do mandato. "O acórdão já sai com a ordem para que o TRE do Paraná marque e prepare a eleição suplementar. A partir daí o TRE tem até 90 dias para realizar as eleições", afirma o professor de Direito Eleitoral da FGV, Fernando Neisser.
+
+Neisser explica que, ainda que Dallagnol entre com um recurso extraordinário no Supremo Tribunal Federal, essa medida não suspende automaticamente a realização da nova eleição.
+
+"Deltan tende a tentar pedir um efeito suspensivo, que depende muito de quem vai ser sorteado, ministro ou ministra, para relatar o caso no STF. Sendo que no Supremo não podem participar do sorteio – por se tratar de caso que vem do TSE – nem o ministro Fachin, que é presidente do STF, nem os três ministros titulares do TSE que são do Supremo [André Mendonça, Kassio Nunes Marques e Dias Toffoli]", afirma o professor.
+
+Alberto Rollo destaca que a eleição suplementar deve seguir o mesmo processo das eleições regulares, embora tenha apenas um cargo em disputa.
+
+"Mesmas regras eleitorais, campanha eleitoral, registro de quaisquer candidatos que queiram participar... Só que os prazos são menores, prazo de registro menor, prazo convenção dos partidos menor, prazo de campanha eleitoral menor, todos os prazos menores, para fazer a eleição o mais rápido possível. Porque o estado do Paraná tem direito a ter três senadores, como todos os outros estados", diz Rollo.
+
+Por que o terceiro candidato mais votado não assume a vaga de Dallagnol?
+
+Com a candidatura de Deltan Dallagnol invalidada, a vaga não seria preenchida pelo próximo candidato com maior número de votos. Isso porque uma decisão do ministro Kassio Nunes Marques, presidente do TSE, fez com que os votos recebidos por Dallagnol fossem computados nas urnas, em vez de serem considerados votos nulos.
+
+=== NOTÍCIA 10 · editoria sugerida: Direito ===
+Título: Advogada de condenados por 8/1 diz que dosimetria não encerrará pedidos por anistia
+Deram: Folha (1 veículo)
+Polêmica: 🔥🔥 (anistia, ataque)
+Resumo: A advogada Carolina Siebra, da Asfav (Associação de Familiares e Vítimas do 8 de Janeiro), afirma que os condenados pelo ataque de 8 de Janeiro vão insistir na aprovação de uma anistia ampla , apesar da diminuição das penas.
+Links: Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/advogada-de-condenados-por-81-diz-que-dosimetria-nao-encerrara-pedidos-por-anistia.shtml
+
+--- Texto da reportagem (Folha) ---
+Repórter em Brasília. Antes, na Rádio CBN. é formada em jornalismo pela Universidade de Brasília \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/08/21/17873429716a88b07bf3697_1787342971_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/thaisa-oliveira.shtml","https://twitter.com/olv_thaisa"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2023/05/22/1684777807646bab4f9620a_1684777807_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Pedro Ladeira - 8.jan.23" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885117483601740", "articlePublishTime": "2026-12-20T15:00:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-20T17:22:00Z", "author": "Thaísa Oliveira", "categories": "Painel", "hierarchy": "/colunas/painel/", "section": "Painel", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Editado por Bruno Ribeiro (interino), espaço traz notícias e bastidores da política. Com Carlos Petrocilo e Gabriela Echenique
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A advogada Carolina Siebra, da Asfav (Associação de Familiares e Vítimas do 8 de Janeiro), afirma que os condenados pelo ataque de 8 de Janeiro vão insistir na aprovação de uma anistia ampla , apesar da diminuição das penas.
+
+"Os familiares estão muito felizes, é uma esperança. Mas eles ainda esperam a anistia. A luta vai continuar", diz Siebra sobre a aplicação da chamada Lei da Dosimetria .
+
+Até este domingo (20), 107 pessoas condenadas pelo ataque golpista de 2023 haviam tido as penas reduzidas pelo ministro do STF (Supremo Tribunal Federal) Alexandre de Moraes , relator das execuções penais.
+
+Segundo a advogada, Moraes tem adotado a fórmula menos benéfica para os presos em todos os casos observados até aqui.
+
+Um dos processos analisados pelo magistrado foi o de Maria de Fátima Mendonça Jacinto, que ficou conhecida como Fátima de Tubarão . A pena da idosa passou de 17 anos de prisão para 11 anos e seis meses. Ela está em prisão domiciliar desde abril.
+
+Também foi beneficiado Nelson Ribeiro Fonseca Júnior. Ele participou da invasão às sedes dos Três Poderes e roubou uma bola autografada pelo jogador Neymar que ficava em exposição na Câmara dos Deputados. A pena de Nelson caiu de 17 anos para 12 anos e seis meses.
+
+O Congresso Nacional aprovou a Dosimetria para tentar pôr fim à pressão feita por bolsonaristas para que houvesse uma anistia ampla e o ex-presidente Jair Bolsonaro fosse solto. A defesa dele pede a Moraes a redução da pena de 27 anos e três meses para 22 anos e um mês. O caso ainda não foi avaliado.
+
+A revisão dos processos começou na quinta (17) após o plenário do STF concluir, na terça (15), o julgamento de quatro ações que questionavam a constitucionalidade da lei. A maioria dos ministros reconheceu a validade do texto.
+
+=== NOTÍCIA 11 · editoria sugerida: Rio de Janeiro ===
+Título: Quadrilha de Adilsinho pagava ‘auxílio-prisão’ a integrantes presos em operações policiais, diz MPRJ
+Deram: G1 Rio (1 veículo)
+Polêmica: 🔥🔥 (desvio, propina, lavagem de dinheiro)
+Resumo: O bicheiro Adilson Oliveira Coutinho Filho, o Adilsinho, na sede da PF Reprodução/TV Globo A organização criminosa conhecida como Escritório do Crime de Caxias, ou Banca da Grande Rio, comandada pelo bicheiro Adilson Oliveira Coutinho Filho, o Adilsinho, mantinha uma espécie de “auxílio-prisão” para integrantes detidos em operações policiais, segundo o Ministério Público do Rio de Janeiro (MPRJ). Um dos casos citados na denúncia do MP é o de Fábio César Moura Pereira, preso em 2022 por um sequestro relacionado à atuação da máfia dos cigarros. Após a prisão, a mulher dele passou a receber...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/20/quadrilha-adilsinho-auxilio-prisao.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Segundo o MPRJ, a quadrilha do bicheiro Adilson Oliveira Coutinho Filho, o Adilsinho, pagava um "auxílio-prisão" para integrantes detidos em ações policiais.
+
+A denúncia aponta 51 acusados, sendo 23 policiais militares. Os chefes do grupo ficavam com 70% dos lucros obtidos com o comércio ilegal de cigarros.
+
+O sobrinho do bicheiro, Bernardo Coutinho Loyola, é investigado por lavagem de dinheiro. Outros integrantes comandavam um grupo de matadores de aluguel na região.
+
+Gerentes controlavam a distribuição de cigarros e ameaçavam comerciantes concorrentes em mais de 40 municípios. O grupo arrecadava valores de jogos ilícitos de bicheiro rival.
+
+Carros alugados eram usados para monitorar alvos de assassinatos. Policiais militares atuavam na segurança do grupo e na escala de atividades, mas a defesa de Adilsinho nega acusações.
+
+O bicheiro Adilson Oliveira Coutinho Filho, o Adilsinho, na sede da PF — Foto: Reprodução/TV Globo
+
+A organização criminosa conhecida como Escritório do Crime de Caxias, ou Banca da Grande Rio, comandada pelo bicheiro Adilson Oliveira Coutinho Filho , o Adilsinho, mantinha uma espécie de “auxílio-prisão” para integrantes detidos em operações policiais , segundo o Ministério Público do Rio de Janeiro (MPRJ).
+
+Um dos casos citados na denúncia do MP é o de Fábio César Moura Pereira, preso em 2022 por um sequestro relacionado à atuação da máfia dos cigarros.
+
+Após a prisão, a mulher dele passou a receber transferências bancárias de integrantes do grupo, entre eles o policial militar Thiago Alves Benício, conhecido como Coala, também denunciado pelo MPRJ.
+
+Ao todo, ela recebeu R$ 6,52 mil, segundo as investigações. Thiago chegou a pedir que ela transmitisse um “abraço” ao amigo.
+
+Segundo o Grupo de Atuação Especializada e Combate ao Crime Organizado (Gaeco), a quadrilha destinava 70% dos lucros do comércio ilegal de cigarros aos seus chefes , usava contas de terceiros para lavar dinheiro do crime e mantinha um grupo de matadores que pode ser responsável por mais de 30 crimes entre 2018 e 2025.
+
+Com base na denúncia do MPRJ contra 51 pessoas, entre elas 23 policiais militares , o g1 detalha como funcionavam os quatro níveis da organização criminosa, que reunia familiares do contraventor, operadores financeiros, gerentes de negócios ilegais e matadores.
+
+MP e Polícia Civil cumprem 43 mandados de prisão; 23 PMs foram denunciados
+
+Adilsinho e Claudio Nunes Coutinho foram denunciados por suspeita de participar da Máfia do Cigarro — Foto: Reprodução TV Globo
+
+Segundo o Ministério Público, Adilsinho dividia o comando da quadrilha com o irmão, Cláudio Nunes Coutinho, e Pedro Henrique Pinheiro Carvalho.
+
+Os três eram chamados de "patrões" e ficavam com 70% dos lucros do comércio ilegal de cigarros . Os 30% restantes eram destinados aos gerentes.
+
+Cláudio e Pedro Henrique mantinham uma relação comercial que, de acordo com o Gaeco, ajudava a conectar os negócios formais ao patrimônio de integrantes da organização.
+
+Os dois são sócios da X10 Gestão Empresarial e Financeira Ltda. e já haviam respondido, ao lado de Adilsinho, a uma ação penal anterior relacionada ao comércio de cigarros.
+
+Pedro Henrique Carvalho, denunciado pelo MPRJ como um dos chefes da "Banca da Grande Rio" — Foto: Reprodução
+
+Em uma operação para cumprir mandados de busca sobre o assassinato do advogado Rodrigo Marinho Crespo, em 2024, os agentes encontraram documentos relacionados ao patrimônio de Cláudio Coutinho : uma fazenda em Queluz, no interior de São Paulo, e documentos de compra de gado.
+
+Para o Grupo de Atuação Integrada e Combate ao Crime Organizado (Gaeco) do MPRJ, o material apreendido indica que Pedro Henrique participava da administração de bens e negócios de Cláudio.
+
+Bernardo Coutinho Loyola, o Bê, sobrinho e apontado como braço direito de Adilsinho, também integrava a cúpula da organização, segundo o Ministério Público.
+
+Bernardo Coutinho e o tio, Adilsinho em festa no Copacabana Palace — Foto: Reprodução
+
+Ele teria poder de decisão e participação na produção e venda de cigarros em fábricas clandestinas de Duque de Caxias. No entanto, ele não participava da divisão de 70% dos lucros nos negócios de cigarro.
+
+Bernardo também é investigado por suspeita de lavagem de dinheiro . Apesar de declarar renda mensal de R$ 6 mil, movimentava valores incompatíveis com seus rendimentos.
+
+Uma de suas empresas, a BCL Produções e Eventos, recebeu depósitos em espécie sem origem comprovada durante a pandemia. Ele também era beneficiário de aplicações de previdência privada feitas pelo avô, que somavam R$ 1,24 milhão.
+
+A investigação apontou ainda que Pedro Henrique operava uma conta bancária em nome de um terceiro, utilizada para transferir mais de R$ 200 mil a Evandro Marques da Silva, o Magrinho, e Leandro Machado da Silva, conhecido como Rabanada ou Cara de Pedra.
+
+Evandro Marques, conhecido como Magrinho, recebeu mais de R$ 1 milhão da Fictor, aponta investigação — Foto: Reprodução
+
+Magrinho foi denunciado como integrante do núcleo armado, responsável por pagamentos às equipes de segurança, e é investigado por suspeita de participação em homicídios.
+
+Segundo a Polícia Civil, parte dos recursos recebidos por ele teria vindo da Fictor Holding, empresa sediada em São Paulo , que nega envolvimento em atividades criminosas.
+
+O policial militar Leandro Machado da Silva — Foto: Betinho Casas Novas/TV Globo
+
+Já Leandro Machado foi condenado por ter sido o coordenador do homicídio de Rodrigo Crespo, no Centro do Rio. Sua esposa também recebeu transferências bancárias de Magrinho, segundo a Polícia Civil.
+
+Após o desaparecimento do PM Rafael do Nascimento Dutra, o Sem Alma, foi apontado pelas investigações como o novo comandante do grupo de matadores de aluguel de Duque de Caxias. Ambos eram PMs do 15º BPM (Duque de Caxias).
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Grupo é preso com arma e dólares falsos em apart-hotel no Rio após golpes bancários em Rio das Ostras, diz polícia
+Deram: G1 Rio (1 veículo)
+Polêmica: 🔥 (fraude)
+Resumo: Grupo é preso em apart-hotel no Rio após golpes bancários em Rio das Ostras A Polícia Civil prendeu quatro homens em flagrante, neste domingo (20), suspeitos de integrar uma quadrilha interestadual especializada em golpes bancários após agirem na cidade de Rio das Ostras (RJ). O grupo foi encontrado em um apart-hotel na Barra da Tijuca, no Rio de Janeiro, depois que passou a ser monitorado pelos agentes do setor de inteligência da 128ª Delegacia de Polícia. Foram presos Jorge Daoud Neto, Valmir Rodrigues, Bruno Ramos dos Santos e Felipe Ricardo Palmeira Padilha. De acordo com as investigações,...
+Links: G1 Rio: https://g1.globo.com/rj/regiao-dos-lagos/noticia/2026/12/20/grupo-e-preso-com-arma-e-dolares-falsos-em-apart-hotel-no-rio-apos-golpes-bancarios-em-rio-das-ostras.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+A Polícia Civil prendeu neste domingo (20) quatro homens em um apart-hotel na Barra da Tijuca. Eles são suspeitos de integrar quadrilha de golpes bancários.
+
+Segundo as investigações, três suspeitos chegaram do Paraná cooptados pelo líder, Jorge Daoud Neto. O grupo enviava boletos falsos e trocava cartões em caixas eletrônicos.
+
+Na ação, os agentes apreenderam 1 pistola, munições, 22 notas de 100 dólares falsas e 1 veículo BMW X1. Os 4 homens foram autuados por associação criminosa.
+
+Grupo é preso em apart-hotel no Rio após golpes bancários em Rio das Ostras
+
+A Polícia Civil prendeu quatro homens em flagrante, neste domingo (20), suspeitos de integrar uma quadrilha interestadual especializada em golpes bancários após agirem na cidade de Rio das Ostras (RJ).
+
+O grupo foi encontrado em um apart-hotel na Barra da Tijuca, no Rio de Janeiro, depois que passou a ser monitorado pelos agentes do setor de inteligência da 128ª Delegacia de Polícia. Foram presos Jorge Daoud Neto, Valmir Rodrigues, Bruno Ramos dos Santos e Felipe Ricardo Palmeira Padilha.
+
+De acordo com as investigações, conduzidas pelo delegado Luis Maurício Armond Campos, o grupo mantinha uma base operacional clandestina no local para aplicar golpes. O g1 não havia conseguido contato com a defesa dos citados até a última atualização desta reportagem.
+
+Segundo a polícia, após atuarem em Rio das Ostras, os agentes decidiram agir para evitar que o bando fizesse novas vítimas, já que as investigações apontaram que o grupo planejava executar mais fraudes financeiras entre este domingo e segunda-feira (21).
+
+Suspeitos de integrarem quadrilha de fraudes bancários foram presos na Barra da Tijuca após aplicar golpes em Rio das Ostras — Foto: Polícia Civil
+
+Ao g1 , a Polícia Civil informou que a quadrilha atuava em várias frentes, como envio de boletos falsos para o e-mail das vítimas, troca de cartão no caixa eletrônico e uso de cartão falso.
+
+Ainda de acordo com a polícia, três dos quatro presos chegaram do Paraná exclusivamente para cometer os crimes no estado do Rio de Janeiro, após serem cooptados por Jorge Daoud Neto, que é apontado como o líder do esquema e acumula dez registros de ocorrência no estado.
+
+Entre as passagens, segundo a polícia, estão registros por tráfico interestadual de drogas, homicídio, estelionato, roubo e outros delitos patrimoniais.
+
+Durante a ação, os agentes apreenderam uma pistola de calibre .22 com numeração suprimida, um carregador, oito munições, cinco celulares, 22 cédulas falsas de 100 dólares, duas folhas de cheque em nome de terceiros e um veículo BMW X1.
+
+Os quatro suspeitos foram autuados em flagrante por porte compartilhado de arma de fogo com numeração suprimida e associação criminosa. A 128ª DP segue com as investigações para identificar possíveis vítimas em Rio das Ostras e em outras regiões, além de apurar a participação de outros envolvidos.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Veja momento em que Manu Bahtidão é atingida por fogos durante show no Amazonas
+
+Entidades de diplomatas elogiam escolha de Audo Faleiro, mas cobram valorização da carreira
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Emília Corrêa retornava do desfile 'A Luz do Natal'. Segundo a assessoria, o veículo alvejado é blindado.
+
+Lojistas da 25 de Março tentam se reerguer após incêndio que durou mais de 90 horas
+
+Falhas, superlotação e passageiros nos trilhos: a crise dos trens de SP que levou à intervenção do governo
+
+Médico explica procedimento que retirou milho do pulmão de bebê do Acre
+
+Quais os desafios do agro diante das barreiras comerciais internacionais
+
+Número de casos de mpox no Brasil passa de 3 mil e quase triplica em 2026
+
+=== NOTÍCIA 13 · editoria sugerida: Mundo ===
+Título: Senado dos EUA aprova mais restrições à exportação de chips após escândalo da Nvidia
+Deram: G1, Folha, InfoMoney, Poder360 (4 veículos)
+Polêmica: 🔥🔥 (desvio, escândalo)
+Resumo: O logotipo da Nvidia é exibido em um painel durante a conferência Nvidia. Mark Schiefelbein / AP O Senado dos Estados Unidos aprovou neste domingo (20) três projetos de lei para reforçar o controle das exportações de chips após o escândalo envolvendo a fabricante Nvidia, o que pode provocar uma reação negativa da China e reacender o conflito comercial entre as duas potências. Siga o canal do g1 no WhatsApp Os três projetos de lei, que também preocupam aliados de Washington que seriam afetados por algumas dessas restrições, precisam passar agora pela Câmara dos Representantes para aprovação...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/20/eua-restricoes-exportacao-chips.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/ia/2026/12/senado-dos-eua-aprova-novas-restricoes-a-exportacao-de-chips-apos-escandalo-da-nvidia.shtml | InfoMoney: https://www.infomoney.com.br/mundo/senado-dos-eua-aprova-novas-restricoes-a-chips-e-amplia-pressao-sobre-a-china/ | Poder360: https://www.poder360.com.br/poder-internacional/senado-dos-eua-aprova-novas-restricoes-a-exportacao-de-chips/
+
+--- Texto da reportagem (G1) ---
+O Senado dos Estados Unidos aprovou neste domingo (20) um pacote de medidas para endurecer o controle sobre as exportações de chips de inteligência artificial.
+
+As propostas avançaram após o escândalo envolvendo o presidente da Nvidia, Jensen Huang, e suspeitas de espionagem e contrabando de chips para a China.
+
+Entre as medidas estão a criação de mecanismos para rastrear os chips exportados e a ampliação do poder de fiscalização do Congresso.
+
+Uma das propostas também pressiona aliados dos EUA a adotar restrições semelhantes, o que enfrenta resistência da União Europeia.
+
+A Câmara dos Representantes pode votar o pacote nesta segunda-feira (21), antes do recesso de Natal.
+
+O logotipo da Nvidia é exibido em um painel durante a conferência Nvidia. — Foto: Mark Schiefelbein / AP
+
+O Senado dos Estados Unidos aprovou neste domingo (20) três projetos de lei para reforçar o controle das exportações de chips após o escândalo envolvendo a fabricante Nvidia , o que pode provocar uma reação negativa da China e reacender o conflito comercial entre as duas potências.
+
+Os três projetos de lei, que também preocupam aliados de Washington que seriam afetados por algumas dessas restrições, precisam passar agora pela Câmara dos Representantes para aprovação definitiva. A votação está prevista para segunda-feira.
+
+Os parlamentares têm pouco tempo, já que o período de sessões do Congresso termina nesta semana, antes do recesso de Natal.
+
+Se a Câmara dos Representantes não aprovar os textos, o Senado terá que recomeçar o processo em janeiro, quando terá uma nova composição, de maioria democrata, após as eleições legislativas de meio de mandato de novembro.
+
+A tramitação ocorre após o escândalo de adultério envolvendo o chefe da Nvidia, Jensen Huang, em uma trama de suposta espionagem e contrabando de chips para a China, em meio à corrida mundial pela inteligência artificial.
+
+A iniciativa de impor restrições mais rigorosas, apoiada por vários parlamentares dos dois partidos, contraria a posição do presidente Donald Trump , que defendeu a Nvidia e Huang.
+
+A senadora democrata Elizabeth Warren comemorou a aprovação no Senado como "um passo fundamental para garantir que a tecnologia avançada americana não acabe nas mãos da China ou de outros países".
+
+Um dos projetos, a Lei de Segurança dos Chips (CHIP Security Act), prevê um mecanismo para verificar a localização dos chips destinados à exportação. Também exigiria que os exportadores autorizados de chips informassem qualquer suspeita de desvio.
+
+Os esforços da China "para comprar, contrabandear, roubar e copiar nossas tecnologias de ponta representam uma ameaça direta à segurança nacional dos Estados Unidos e à sua vantagem tecnológica de longo prazo", afirmou no X o senador republicano Tom Cotton, um dos defensores das novas restrições.
+
+Outro projeto de lei, a Lei de Supervisão da IA (AI Overwatch Act), daria ao Congresso maior capacidade de fiscalização sobre as decisões do Departamento de Comércio americano relativas às exportações de chips.
+
+O terceiro, a Lei MATCH, busca impor restrições semelhantes às exportações de aliados dos Estados Unidos, especialmente aos envios para a China. Caso não cumpram as regras, esses países poderão enfrentar dificuldades para importar chips americanos.
+
+A União Europeia e, em particular, os Países Baixos se opõem fortemente a esse projeto.
+
+Antes da cúpula do G20 em Miami, encerrada nesta semana, o primeiro-ministro neerlandês, Rob Jetten, disse que pediria a Trump que se opusesse à Lei MATCH. A gigante tecnológica neerlandesa ASML é fundamental para a produção mundial de chips e poderá ser afetada pela nova legislação.
+
+Nvidia interrompe envio de chips Hopper para a China em meio à crise por espionagem Volta de Huang levanta dúvidas sobre independência do conselho da Nvidia O Assunto: o escândalo da Nvidia e a guerra tecnológica entre Estados Unidos e China
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Veja momento em que Manu Bahtidão é atingida por fogos durante show no Amazonas
+
+Entidades de diplomatas elogiam escolha de Audo Faleiro, mas cobram valorização da carreira
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Emília Corrêa retornava do desfile 'A Luz do Natal'. Segundo a assessoria, o veículo alvejado é blindado.
+
+Lojistas da 25 de Março tentam se reerguer após incêndio que durou mais de 90 horas
+
+Falhas, superlotação e passageiros nos trilhos: a crise dos trens de SP que levou à intervenção do governo
+
+Médico explica procedimento que retirou milho do pulmão de bebê do Acre
+
+Quais os desafios do agro diante das barreiras comerciais internacionais
+
+Número de casos de mpox no Brasil passa de 3 mil e quase triplica em 2026
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Washington | AFP O Senado dos Estados Unidos aprovou neste domingo (20) três projetos de lei para reforçar o controle sobre as exportações de chips após o escândalo envolvendo a fabricante Nvidia . As medidas podem provocar uma reação da China e reacender o conflito comercial entre as duas potências .
+
+Os projetos, que também preocupam aliados de Washington afetados por algumas das restrições, ainda precisam ser aprovados pela Câmara dos Representantes, equivalente à Câmara dos Deputados. A votação está prevista para segunda-feira (21).
+
+Os parlamentares têm pouco tempo, já que o período de sessões do Congresso termina nesta semana, antes do recesso de Natal.
+
+Caso a Câmara não aprove os textos, o Senado terá de reiniciar a tramitação em janeiro, quando terá uma nova composição, de maioria democrata, após as eleições legislativas de meio de mandato de novembro.
+
+A tramitação ocorre após o escândalo envolvendo uma relação extraconjugal do CEO da Nvidia, Jensen Huang, e suspeitas de espionagem e contrabando de chips para a China, no contexto da corrida mundial pela inteligência artificial .
+
+A iniciativa de impor restrições mais rigorosas, apoiada por parlamentares dos dois partidos, contraria a posição do presidente Donald Trump , que defendeu a Nvidia e Huang.
+
+A senadora democrata Elizabeth Warren comemorou a aprovação dos projetos pelo Senado como "um passo fundamental para garantir que a tecnologia americana não acabe nas mãos da China ou de outros países".
+
+Um dos projetos, a Lei de Segurança dos Chips (CHIP Security Act), prevê a criação de um mecanismo para verificar a localização dos chips destinados à exportação. O texto também exige que os exportadores autorizados comuniquem eventuais suspeitas de desvio.
+
+Os esforços da China "para comprar, contrabandear, roubar e copiar nossas tecnologias de ponta representam uma ameaça direta à segurança nacional dos Estados Unidos e à sua vantagem tecnológica de longo prazo", afirmou no X o senador republicano Tom Cotton, um dos defensores das novas restrições.
+
+Outro projeto, a Lei de Supervisão da IA (AI Overwatch Act), ampliaria o poder de fiscalização do Congresso sobre as decisões do Departamento de Comércio americano relativas às exportações de chips.
+
+O terceiro, a Lei MATCH, busca estender restrições semelhantes às exportações de países aliados dos Estados Unidos, especialmente as destinadas à China. Caso não cumpram as regras, esses países poderão enfrentar dificuldades para importar chips americanos.
+
+A União Europeia, em particular os Países Baixos, se opõe fortemente à proposta.
+
+Antes da cúpula do G20 em Miami, encerrada nesta semana, o primeiro-ministro neerlandês, Rob Jetten, afirmou que pediria a Trump que se opusesse à Lei MATCH. A gigante tecnológica neerlandesa ASML, fundamental para a produção mundial de semicondutores, poderá ser afetada pela legislação.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Modelos não atuaram como bons samaritanos em 2026; pelo contrário, hackearam sites e falsificaram identidades
+
+Ataques recentes tiveram origem em vazamentos de credenciais de funcionários
+
+Projetos ampliam fiscalização sobre o destino dos semicondutores americanos
+
+Criador da Embrapa promoveu a realização de mestrado e doutorado de mais de 1.500 brasileiros
+
+Grifes conquistam consumidores chineses com designs locais e preços mais baixos
+
+O C-Level é o canal de notícias de negócios, finanças, infraestrutura, agronegócios, inteligência artificial e economia sustentável da Folha de S.Paulo .
+
+=== NOTÍCIA 14 · editoria sugerida: Mundo ===
+Título: Como o estudante sul-coreano que virou referência em provas e foi alvo de suspeitas de fraude com IA acabou encontrado morto
+Deram: G1 (1 veículo)
+Polêmica: 🔥🔥 (fraude, escândalo)
+Resumo: Lee Jin-woo se apresentava como especialista em técnicas de estudo e chegou a lançar um livro de autoajuda com dicas de preparação para provas Lee Jin-woo/Instagram Lee Jin-woo se apresentava como alguém que havia descoberto a fórmula para a genialidade. Em 2023, ele teve um desempenho excepcional no rigoroso exame nacional de admissão às universidades da Coreia do Sul e conquistou uma vaga na prestigiada Universidade da Coreia. Dois anos depois, repetiu o feito, acertando todas as questões, com exceção de uma. Então, em julho deste ano, tornou-se uma das raríssimas pessoas a alcançar a...
+Links: G1: https://g1.globo.com/educacao/noticia/2026/12/20/como-o-estudante-sul-coreano-que-virou-referencia-em-provas-e-foi-alvo-de-suspeitas-de-fraude-com-ia-acabou-encontrado-morto.ghtml
+
+--- Texto da reportagem (G1) ---
+Lee Jin-woo se apresentava como especialista em técnicas de estudo e chegou a lançar um livro de autoajuda com dicas de preparação para provas — Foto: Lee Jin-woo/Instagram
+
+Lee Jin-woo se apresentava como alguém que havia descoberto a fórmula para a genialidade.
+
+Em 2023, ele teve um desempenho excepcional no rigoroso exame nacional de admissão às universidades da Coreia do Sul e conquistou uma vaga na prestigiada Universidade da Coreia.
+
+Dois anos depois, repetiu o feito, acertando todas as questões, com exceção de uma.
+
+Então, em julho deste ano, tornou-se uma das raríssimas pessoas a alcançar a pontuação máxima no LEET, o notoriamente difícil exame de cinco horas exigido para ingressar nas faculdades de direito do país.
+
+A morte de Lee lançou luz sobre o enorme peso que os exames têm na Coreia do Sul para determinar o futuro dos jovens — e sobre o custo do sucesso.
+
+O autointitulado guru dos estudos e estudante de odontologia havia se envolvido em um escândalo crescente sobre o uso de inteligência artificial (IA) para trapacear em provas. Ele negou ter cometido qualquer fraude. A polícia, que investiga as acusações, afirma que a morte aparenta ter sido um suicídio.
+
+Lee inicialmente conquistou uma vaga na Universidade da Coreia, mas depois se transferiu para outra instituição de prestígio, a Universidade Nacional de Seul, na foto, onde passou a estudar odontologia — Foto: YEONMEDIA
+
+Com olhos atentos e cabelos pretos bem penteados, Lee afirmava ter descoberto a fórmula do sucesso acadêmico e fazia provas repetidas vezes para demonstrar isso. Em seu livro de autoajuda, 'Brain Accel', defendia que qualquer pessoa poderia ter um desempenho excelente nos exames nacionais seguindo alguns truques simples.
+
+Quando fez o exame de admissão à universidade pela primeira vez, em 2012, suas notas variavam entre seis e oito, em uma escala na qual um é a nota mais alta e nove, a mais baixa. Uma década depois, ele já tirava notas um e dois.
+
+Inspirado por Lee, Hee-chan, de 21 anos, foi ao lançamento de *Brain Accel*, realizado nos fundos de uma livraria em Seul. Ele esperava melhorar seus próprios resultados decepcionantes nas provas. Entre as outras 50 pessoas presentes, estava um instrutor de natação na casa dos 40 anos que quase havia desistido do sonho de cursar direito até conhecer a trajetória de Lee.
+
+O livro de Lee, 'Brain Accel', recomendava que os leitores reduzissem o consumo de açúcar, fizessem exercícios físicos curtos e intensos e melhorassem a qualidade do sono. — Foto: Lee Jin-woo
+
+Para muitos sul-coreanos, os exames nacionais são o caminho mais seguro para o sucesso. As provas para o serviço público são usadas na seleção de policiais, diplomatas e funcionários administrativos de condados. Mais de 700 outros exames habilitam profissionais como eletricistas, guias turísticos e contadores.
+
+Para os jovens que perseguem seus sonhos, a pressão é intensa. E muitos não conseguem passar na primeira tentativa.
+
+Hee-chan se identificou com os relatos dos fracassos anteriores de Lee, mas não ficou tão convencido de seus conselhos, que pareciam mais voltados ao estilo de vida do que aos estudos.
+
+Lee incentivava seu público a aceitar o desconforto de abandonar hábitos ruins, como fumar ou passar tempo demais rolando as redes sociais sem parar, como um sinal de progresso. Quando perguntado sobre métodos específicos, recomendava reduzir o consumo de açúcar, dormir bem, fazer séries curtas de exercícios intensos e evitar molhos nos restaurantes.
+
+Para Hee-chan, nada daquilo era novidade. "Sinceramente, achei que o livro trazia informações que eu já conhecia. Não eram os métodos de estudo que me interessavam."
+
+Esses estudantes estavam entre os cerca de 500 mil sul-coreanos que aguardavam o início do importante exame nacional de admissão à universidade no ano passado — Foto: AFP via Getty Images
+
+Lee ganhou notoriedade em uma cultura que reverencia pessoas de alto desempenho, na qual um título como "primeiro colocado em um exame" pode acompanhar alguém por toda a vida. Essa obsessão fica especialmente evidente no dia do Suneung, o exame anual de admissão à universidade, que dura oito horas e paralisa o país. Obras são interrompidas, muitos escritórios começam a funcionar mais tarde e os voos ficam suspensos por 30 minutos durante a prova de compreensão oral em inglês.
+
+Com empregos estáveis e bem remunerados cada vez mais escassos, notas altas são vistas como um passaporte para um futuro seguro.
+
+Foi nesse contexto que a fama de Lee começou a crescer. Ele apareceu nos canais do YouTube de professores-celebridades especializados em preparação para exames, tornou-se consultor de um centro particular de aulas e chegou ao topo das listas de livros mais vendidos.
+
+Mas, no outono daquele ano, suas conquistas começaram a ser questionadas.
+
+Depois de acertar as 70 questões do Teste de Elegibilidade para a Educação Jurídica (LEET, na sigla em inglês), ele mostrou seu caderno de prova em um vídeo no YouTube de outro criador de conteúdo.
+
+Os espectadores notaram algo estranho: a folha parecia limpa demais. Começaram então a perguntar: onde estavam os cálculos e as anotações que ele havia feito para chegar às respostas?
+
+Um dos comentários apontou que Lee havia riscado e reescrito suas respostas às questões 24 a 28. Parecia que as respostas originais correspondiam à sequência correta das questões 25 a 29. Será que ele as havia copiado de algum lugar?
+
+As suspeitas sobre Lee surgiram depois que ele mostrou seu caderno de prova do exame de admissão à faculdade de direito no canal de outro YouTuber — Foto: Mimiminu/YouTube
+
+Alguns meses antes, Han Won-seok, de 34 anos, havia se gabado nas redes sociais de ter tirado 397,5 pontos de um total de 400 na primeira fase do exame nacional para contadores tributários. Pessoas que já haviam feito a prova disseram que o resultado era bom demais para ser verdade, comparando-o a vencer Usain Bolt por alguns segundos em uma corrida de 100 metros.
+
+=== NOTÍCIA 15 · editoria sugerida: Mundo ===
+Título: Novos ataques ucranianos interrompem totalmente o transporte na ponte da Crimeia, diz Kiev
+Deram: Reuters, NYT, BBC (3 veículos)
+Resumo: Novos ataques ucranianos interrompem totalmente o transporte na ponte da Crimeia, diz Kiev    Reuters
+Links: Reuters: https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMEpXc3FrdVNqZUQ5aWV3STRGTDQ2TWZsRVBZVU5OdHlIZ0Q4R3prSkg0QmN3VUFKNUliZWtwQ0t2dGxxSHF2amNiZnNjc1c2cFFKcHFPNHJRZFJxdVhjLTR5VkFQQ1pnRnVsRlo2WlNoSWw3MjE3MFF4czhnSWJHaHJGT24taUQ4U2UyTG5TeVdldEw1TmtvWDEySUU2M0lCcUFSMUdQNUR3WHdHd1hFTEswbW8wOVJTX0xjZGxWQng?oc=5 | NYT: https://www.nytimes.com/2026/12/20/world/europe/crimea-kerch-bridge-ukraine-russia.html | BBC: https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss
+
+--- Texto da reportagem (BBC) ---
+Ukraine's General Staff said it had "completely halted" rail traffic to occupied Crimea following further strikes over the weekend on a key bridge that connects the peninsula to Russia.
+
+Ukrainian forces carried out a "multi-stage" operation on the Crimean Bridge's arch and railway portion, it said in a statement on Sunday.
+
+The Russian-installed head of the region said Ukraine had launched more than 200 drones and missiles in the raid. Services across the bridge have been suspended as officials inspect the structure for damage.
+
+Also known as the Kerch Bridge, it has been repeatedly attacked by Ukrainian forces - part of a wider strategy to isolate Crimea and make it militarily useless to Russia.
+
+The Ministry of Defence in Moscow separately released images of what it said was a successful Russian attack on one of the main bridges over the Dnipro river, in the southern Ukrainian city of Zaporizhzhia. Ukraine has not commented on that reported strike.
+
+More than 20 hits were recorded on the railway section of the Kerch Bridge, the Ukrainian General Staff said referring to the latest strikes, with "several" FP-5 Flamingo missiles directly hitting where the arch column joins the bridge at "one of the most vulnerable parts of the structure".
+
+"The only place where the Kerch Bridge truly belongs is at the bottom of the Black Sea," Ukrainian Defence Minister Yevhenii Khmara said in a statement , external .
+
+Ukraine destroyed a road section and one of the two arches of the 19km-long (12 miles) Kerch Bridge last month. On Friday Ukrainian drones temporarily stopped rail crossings on the bridge.
+
+In-flight video shows the moment one 'Flamingo' missile hit the bridge.
+
+Russia launched a full-scale invasion of Ukraine in February 2022 and President Vladimir Putin opened the Crimean Bridge to great fanfare in 2018 - four years after Russia's annexation of the peninsula.
+
+In addition to serving as one of the main symbols of Russia's continuing occupation of parts of its territory, the bridge has become a vital route for Russia to move troops, fuel and weapons between Crimea and southern Ukraine.
+
+In the summer, the wider campaign also included sustained raids on Russian shipping operating in the Sea of Azov.
+
+In its latest daily report, the Washington-based Institute for the Study of War said that Ukraine's ongoing strike campaign had "severely degraded Russia's ground lines of communication... in southern occupied Ukraine that supply occupied Crimea via land and sea routes".
+
+Last month's Ukrainian drone and missile attack took place over two days, with drones first striking the bridge at night on 16 November and culminating in the collapse of a major section of the bridge a day later.
+
+Major Ukrainian attacks in 2022 and 2023 caused serious damage but left both the road and train spans of the bridge intact.
+
+Denying Russia access to Crimea would be a key strategic win and prove - to the Kremlin and the White House - that far from losing the war, Ukraine still has powerful cards to play.
+
+Since the previous attacks, Russia had increasingly used a land route to Crimea via partially occupied south-eastern Ukrainian regions of Donetsk and Zaporizhzhia - despite Ukrainian drone and missile attacks on Russian truck convoys.
+
+Landmark Crimea bridge hit as Russia reports biggest Ukrainian drone attack of war
+
+UK warns Saudi Arabia that diplomats must obey law after report two fled country
+
+Watch: A look back at Frankie Valli's life and biggest hits. Video Watch: A look back at Frankie Valli's life and biggest hits
+
+Are you using your dehumidifier wrong? Three expert tips on how to get the most out of them
+
+Keep the labels and sell it straight away - how to make money from unwanted Christmas presents
+
+How much damage can a Christmas break actually do to your diet and fitness?
+
+This family share a home with young offenders - and say it's tougher than regular prison
+
+Kylie Minogue on her new track: 'I'm not expecting a Christmas number one'
+
+UK warns Saudi Arabia that diplomats must obey law after report two fled country
+
+Drug-carrying drones leave India's Punjab gripped by fear and addiction
+
+Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says
+
+Are you using your dehumidifier wrong? Three expert tips on how to get the most out of them
+
+Stanford student charged with rape is back in class - many on campus want to know why
+
+Copyright © 2026 BBC. The BBC is not responsible for the content of external sites. Read about our approach to external linking.
+
+=== NOTÍCIA 16 · editoria sugerida: Religião ===
+Título: Ucrânia ataca ponte da Crimeia de novo, diz autoridade russa
+Deram: G1, Folha (2 veículos)
+Polêmica: 🔥🔥 (ataca, ataque)
+Resumo: Imagem de satélite feita em 16 de novembro de 2026 mostra dois pontos de impacto na Ponte de Kerch após um ataque ucraniano. A estrutura liga a Rússia à Crimeia, anexada ilegalmente por Moscou em 2014. A imagem foi registrada um dia antes de um segundo ataque, que teria provocado danos mais extensos à ponte. © Airbus DS 2026 via AP A Ucrânia atacou novamente com drones e mísseis a ponte que liga a Rússia à península anexada da Crimeia, provocando a suspensão do tráfego ferroviário, informou neste domingo (20) uma autoridade russa. "O inimigo atacou novamente a ponte da Crimeia. Ao todo, o...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/20/ucrania-ataca-ponte-da-crimeia-de-novo-diz-autoridade-russa.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/ucrania-volta-a-atacar-ponte-da-crimeia-as-vesperas-de-cessar-fogo-com-a-russia.shtml
+
+--- Texto da reportagem (G1) ---
+Imagem de satélite feita em 16 de novembro de 2026 mostra dois pontos de impacto na Ponte de Kerch após um ataque ucraniano. A estrutura liga a Rússia à Crimeia, anexada ilegalmente por Moscou em 2014. A imagem foi registrada um dia antes de um segundo ataque, que teria provocado danos mais extensos à ponte. — Foto: © Airbus DS 2026 via AP
+
+A Ucrânia atacou novamente com drones e mísseis a ponte que liga a Rússia à península anexada da Crimeia, provocando a suspensão do tráfego ferroviário , informou neste domingo (20) uma autoridade russa.
+
+"O inimigo atacou novamente a ponte da Crimeia. Ao todo, o inimigo lançou mais de 200 drones e mísseis", declarou na plataforma russa de mensagens Max Serguei Aksionov, nomeado pela Rússia como chefe da península, ocupada por Moscou em 2014.
+
+"O tráfego está suspenso no momento", acrescentou, sem detalhar os eventuais danos, reportou a AFP.
+
+Pela ponte, inaugurada em 2018, circulam apenas trens , enquanto o tráfego de veículos permanece suspenso desde que foi alvo de ataques em novembro.
+
+Ainda no domingo, a Ucrânia confirmou à Reuters que foram mais de 20 ataques combinados na parte ferroviária da ponte e que todo o tráfego está suspenso no local.
+
+Na sexta-feira, autoridades russas informaram sobre um ataque ucraniano contra a ponte, que provocou a suspensão da circulação de trens por várias horas.
+
+A ponte que liga o território russo a essa península no Mar Negro foi atacada pela Ucrânia em três ocasiões em novembro.
+
+Esses ataques provocaram a suspensão do tráfego de veículos, depois que o trecho principal desabou e caiu no mar.
+
+O conflito entre Rússia e Ucrânia registrou uma escalada de ataques de longo alcance, frequentemente dirigidos contra instalações civis, como fábricas ou refinarias, em meio aos esforços diplomáticos liderados por Washington para pôr fim aos confrontos.
+
+O papa Leão XIV disse neste domingo que recebeu "com esperança" o anúncio das breves tréguas previstas entre Moscou e Kiev e manifestou o desejo de que elas levem a "um cessar-fogo definitivo".
+
+"Recebi com esperança o anúncio de uma cessação das hostilidades (...) por ocasião das próximas festas de Natal. Desejo que os compromissos sejam respeitados e que as armas se calem de verdade", disse após a oração dominical do Ângelus.
+
+"Rezo para que esta trégua possa abrir caminho para um cessar-fogo definitivo e para um diálogo que conduza a uma paz justa e duradoura", acrescentou o pontífice americano.
+
+Ucranianos e russos concordaram com três breves períodos de trégua nas próximas semanas: de 24 a 26 de dezembro, pelo Natal; de 31 de dezembro a 2 de janeiro, pelo Ano-Novo; e de 6 a 8 de janeiro, pelo Natal ortodoxo.
+
+Esse é, juntamente com a troca de prisioneiros de guerra, um dos poucos resultados da mediação dos Estados Unidos para pôr fim ao conflito iniciado em fevereiro de 2022 com a invasão russa da Ucrânia.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Veja momento em que Manu Bahtidão é atingida por fogos durante show no Amazonas
+
+Entidades de diplomatas elogiam escolha de Audo Faleiro, mas cobram valorização da carreira
+
+Carro com a prefeita de Aracaju é alvo de disparos; ninguém ficou ferido
+
+Emília Corrêa retornava do desfile 'A Luz do Natal'. Segundo a assessoria, o veículo alvejado é blindado.
+
+Lojistas da 25 de Março tentam se reerguer após incêndio que durou mais de 90 horas
+
+Falhas, superlotação e passageiros nos trilhos: a crise dos trens de SP que levou à intervenção do governo
+
+Médico explica procedimento que retirou milho do pulmão de bebê do Acre
+
+Quais os desafios do agro diante das barreiras comerciais internacionais
+
+Número de casos de mpox no Brasil passa de 3 mil e quase triplica em 2026
+
+--- Texto da reportagem (Folha) ---
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A Ucrânia realizou, neste domingo (20), um novo ataque à ponte simbólica que liga a Crimeia ao território russo. O episódio ocorreu no momento em que o líder de uma importante cidade ucraniana, situada na linha de frente, pediu aos moradores que deixassem o local durante um cessar-fogo de Natal.
+
+Segundo Serguei Aksionov, autoridade russa que administra a península anexada pela Rússia em 2014, a Ucrânia lançou mais de 200 drones e mísseis contra a ponte, que já estava danificada. "O inimigo atacou mais uma vez a ponte da Crimeia", declarou Aksionov. "O tráfego está temporariamente suspenso."
+
+Na sexta-feira (18), a Ucrânia também havia atingido a ponte , inaugurada pelo presidente Vladimir Putin em 2018, o que provocou a interrupção do tráfego ferroviário por várias horas.
+
+O Estado-Maior de Kiev disse que os novos ataques ucranianos à ponte "paralisaram completamente" o transporte. Em um comunicado, a entidade afirmou que as forças ucranianas realizaram uma operação em várias etapas, envolvendo mais de 20 ataques à parte ferroviária da ponte.
+
+Desde que ataques ucranianos, em novembro, destruíram o vão principal da parte rodoviária da ponte , apenas trens têm utilizado a travessia, uma vez que o tráfego de carros e caminhões foi suspenso. Na ocasião, Putin condenou os ataques ao que classificou como estrutura "exclusivamente civil" e prometeu, em resposta, ataques "muito mais dolorosos".
+
+O novo ataque à ponte ocorreu pouco antes dos períodos de cessar-fogo acordados para o fim de ano no conflito, que completará cinco anos em fevereiro.
+
+Nos últimos meses, ambos os países intensificaram ataques de longa distância: a Rússia tem visado a rede energética ucraniana, enquanto a Ucrânia tem atacado refinarias e fábricas russas.
+
+No entanto, após negociações mediadas pelos Estados Unidos, Rússia e Ucrânia concordaram com cessar-fogos de três dias: de 24 a 26 de dezembro (Natal), durante o Ano-Novo, e de 6 a 8 de janeiro (Natal ortodoxo).
+
+No domingo, o prefeito de Sloviansk, cidade ucraniana na linha de frente que se encontra sob cerco, implorou para que famílias com crianças deixem o local durante o período de cessar-fogo.
+
+Sloviansk e Kramatorsk, redutos na região de Donetsk, têm enfrentado uma pressão militar crescente, com ataques diários que resultam em mortes, à medida que as forças russas avançam lentamente em direção a essas cidades. A captura de toda a região leste tornou-se uma prioridade para Putin.
+
+"Ir embora foi difícil. Mas voltar à cidade uma semana depois foi ainda mais difícil", disse o prefeito Vadim Liakh, ressaltando que até mesmo escolher uma rota para entrar ou sair de Sloviansk era "uma loteria". "Por isso, dirijo-me agora aos pais com filhos que ainda estão na localidade: arrumem suas coisas. A única oportunidade segura para vocês saírem será no dia 24 de dezembro, quando começa o cessar-fogo", escreveu nas redes sociais.
+
+As autoridades ucranianas emitiram uma ordem de retirada obrigatória para famílias em Sloviansk e Kramatorsk em outubro, mas muitas permanecem nas cidades bombardeadas, que sofrem ataques quase diários com drones e mísseis.
+
+O governador regional, Vadim Filachkin, informou no Telegram que duas pessoas morreram em 23 ataques ocorridos em 24 horas na região de Donetsk. Segundo ele, 118 pessoas, incluindo 12 crianças, foram retiradas de áreas próximas à linha de frente durante esse período.
+
+Em meados de outubro, Iulia Ribakova, chefe dos serviços de proteção à infância em Donetsk, declarou que ainda havia quase 350 crianças vivendo nas zonas de Kramatorsk e Sloviansk abrangidas pelas ordens de retirada.
+
+O papa Leão 14 disse, neste domingo, que espera que o cessar-fogo de fim de ano possa levar a um fim permanente da guerra entre os dois países.
+
+"Rezo para que esta trégua abra caminho para um cessar-fogo permanente e para um diálogo que conduza a uma paz justa e duradoura", afirmou o pontífice durante a oração do Angelus, realizada para os peregrinos na Praça de São Pedro.
+
+"Espero que os compromissos assumidos sejam honrados e que as armas realmente se calem. Que as pessoas, exaustas pela guerra, possam recuperar um pouco de tranquilidade, e que os fiéis consigam participar das celebrações litúrgicas sem medo", acrescentou.
+
+Em seu pronunciamento, Leão também celebrou a libertação de mais de 700 prisioneiros em Cuba , ocorrida antes do Natal, e expressou pesar pela morte, no mar, de pelo menos 19 migrantes, incluindo várias crianças, nas proximidades da ilha italiana de Lampedusa.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Mais de 180 reportagens e análises publicadas a cada dia. Um time com mais de 200 colunistas e blogueiros. Um jornalismo profissional que fiscaliza o poder público, veicula notícias proveitosas e inspiradoras, faz contraponto à intolerância das redes sociais e traça uma linha clara entre verdade e mentira. Quanto custa ajudar a produzir esse conteúdo?
+
+Os comentários não representam a opinião do jornal; a responsabilidade é do autor da mensagem.
+
+Semanalmente, os principais fatos do globo, explicados de forma leve e interessante
+
+Semanalmente, os principais fatos do globo, explicados de forma leve e interessante
+
+Considerando todos os 1.204 pontos de monitoramento que permitem a comparação com o ano anterior, o número de praias classificadas como péssimas passou de 205 para 337
+
+Objetivos financeiros e perfil de risco devem orientar a revisão dos investimentos
+
+CrowdStrike detectou em novembro 91 invasões com uso de IA para cada uma registrada em julho
+
+O jornal Folha de S.Paulo (1921 - 2026) é publicado pela Empresa Folha da Manhã S.A. CNPJ: 60.579.703/0001-48
+
+=== NOTÍCIA 17 · editoria sugerida: Religião ===
+Título: Hebdomada Papae: as notícias em latim
+Deram: Vatican News (1 veículo)
+Resumo: Notícias do Vaticano em latim com tradução para o italiano, transmitidas todos os domingos. No resumo de hoje: 60ª Jornada Mundial da Paz, a mensagem de Leão XIV; a saudação do Papa ao final do Concerto de Natal; o Pontífice anunciou o primeiro consistório. O semanário de notícias — em colaboração com o Escritório de Letras Latinas da Secretaria de Estado — também é divulgado em podcast no Vatican News. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/vaticano/news/2026-12/hebdomada-papae-noticias-latim.html
+
+--- Texto da reportagem (Vatican News) ---
+HEBDóMADA PAPAE” NOTíTIAE VATICáNAE LATíNE RéDDITAE Die undevicésimo mensis Decémbris anno bismillésimo vicésimo sexto
+
+Sexagésimus pacis mundiális dies: cúilibet civi – ait Leo quartus décimus – commúni bono danda est ópera.
+
+Núntium dicat Leo quartus décimus sexagésimum Pacis Diem Mundiálem actúris, qui próximis kaléndis Ianuáriis celebrábitur, cuius arguméntum: "téchnica extenuánda, paci serviéndum. Política áctio prǽviam offícii consciéntiam sibi víndicat". Márius Galgano refert.
+
+Cum géntibus, famíliis, religiónum moderatóribus, Civílibus Potestátibus ómina fáceret Póntifex, institútum Diem, anno millésimo nongentésimo sexagésimo octávo, a sancto Páulo sexto in memóriam Póntifex redúxit. Sexagínta transáctis annis, manéntes contentiónes osténdunt pacem non esse quiddam usque acquisítum, sed bonum ex fidúcia mutuáque curatióne cotídie usque tuéndum. Intellegéntia artificiális magni pónderis suppéditant instruménta ad provocatiónibus re occurréndum, quae tamen adhíbita, absque erga res béllicas vigilántia, hóminum vitam et inter Natiónes securitátem minátur. Ad Pontíficis mentem, hac de re magna est usurpánda prudéntia. Cuiuscúmque civis est commúni bono consúlere. “Ad hómines áttinet morále offícium occupáre consectária propriárum deliberatiónum propriorúmque áctuum in se recipiéndi, argumentátus est Leo quartus décimus Papa, perícula perpéndens novárum technologiárum, ad bella spectántium. Magnae est sollicitúdinis quod oeconómici órdines de vita mórteve decérnere possint aut vitáles structúras vastáre, praeter hóminum inter Natiónes ius.
+
+Die Lunae praetérito in Páuli sexti áula concéntum músicum auscultávit Leo Papa, Natalício Oratório dicátum Ioánnis Sebastiáni Bach Ipséque symbólicum pondus éxtulit congruéntiae, auditiónis ac siléntii. Refert Rosárius Tronnolone .
+
+In Európa, séptimo décimo incoháto sǽculo, bellis discidiísque sauciáta, insígnis Lipsiénsis cantor oecuménico ánimo egit, ut suam per músicam artificióse hospitálem locum confíceret, quo cuiúsvis géneris viri feminǽque conveníre possent. Eius ipsum opus loculénta est imágo mútuae prudéntiae. Namque ipse consónae harmóniae fuit magíster in qua complúres voces, pro rata parte, inter se cóngruunt, ália áliam neque dominántes neque deléntes, at locuplétem concéntum efficiéntes. Quod ipse fecit nos monet músicam artem quamdam exsisténtiae necessitúdinem cum céteris homínibus ac terrárum orbe continére. Sonórum congruéntia in áliis rebus nítitur quae anteferúntur eandémque effíciunt: siléntium fit, ex cuius grémio quílibet cantus óritur atque ubi quaevis vox incólere sciénter debet. étenim polyphónia congruéntiam éfficit solúmmodo si quaeque pars ǽquum réliquis pártibus dat locum, eárum áudiens cursum.
+
+Post Angélicam Precatiónem die praetérito domínico primum sui pontificátus consistórium Póntifex nuntiávit, in quo, die áltero et vicésimo mensis Februárii, septem novi cardináles nominabúntur.
+
+In Generáli Audiéntia die praetérito Mercúrii, Póntifex íterum de Concílii Vaticáni secúndi dísserens, de Decréto Orientálium Ecclesiárum disceptávit.
+
+Sessantesima giornata mondiale della pace: ogni cittadino, ha sottolineato Leone XIV, &egrave; chiamato a contribuire al bene comune.
+
+In occasione della LX Giornata Mondiale della Pace, che si celebra il prossimo gennaio, Papa Leone XIV ha dedicato il suo Messaggio al tema "Disarmare la tecnica, servire la pace. La politica come responsabilità preventiva". Il servizio di Mario Galgano .
+
+Rivolgendo i suoi auguri a popoli, famiglie, leader religiosi e Capi di Stato, il Pontefice ha richiamato l’istituzione della Giornata da parte di San Paolo VI nel 1968. A sessant’anni di distanza, la persistenza dei conflitti dimostra che la pace non &egrave; mai una conquista definitiva, ma &egrave; sempre un bene da custodire quotidianamente attraverso la fiducia e la cura reciproca. L’intelligenza artificiale offre strumenti preziosi per affrontare sfide pratiche, ma un suo impiego privo di controlli adeguati in ambito militare minaccia la vita umana e la sicurezza internazionale. Il pontefice ha invitato invita a una profonda prudenza. Ogni cittadino &egrave; chiamato a contribuire al bene comune. "Spetta alla persona assumere la responsabilità morale delle conseguenze delle proprie decisioni e dei propri atti", ha sottolineato papa Leone XIV analizzando i rischi delle nuove tecnologie belliche. Desta grave allarme la prospettiva di sistemi autonomi capaci di decidere della vita o della morte o di colpire infrastrutture vitali, violando il diritto internazionale umanitario.
+
+Luned&igrave; scorso, Leone XIV, in Aula Nervi, ha assistito al Concerto dedicato all’ Oratorio di Natale di Johann Sebastian Bach, ponendo l’accento sul valore simbolico dell’armonia, dell’ascolto e del silenzio. Il servizio di Rosario Tronnolone .
+
+Nell’Europa del primo Settecento, ferita da guerre e divisioni, il celebre Kantor di Lipsia lavor&ograve; con spirito ecumenico, contribuendo con la sua musica a fare dall’arte un luogo ospitale, dove uomini e donne di molteplici appartenenze si potessero incontrare. La sua stessa opera &egrave; un’immagine eloquente di saggezza dialogata. Egli fu, infatti, maestro di contrappunto: tecnica compositiva in cui voci diverse, ciascuna con la propria linea, convivono senza sovrastarsi né eliminarsi, creando una ricca armonia. La sua produzione ci ricorda che l’arte musicale contiene in sé anche una proposta esistenziale di relazione con gli altri e con il mondo.
+
+Il segreto dell’armonia ha le sue radici in un’altra realtà che la precede e la rende possibile: il silenzio, dal cui grembo nasce ogni canto e che ogni voce deve saper abitare. La polifonia, infatti, produce armonia solo se ciascuna parte lascia il giusto spazio alle altre, in ascolto del loro percorso.
+
+Al termine dell’Angelus di domenica scorsa Il Papa ha annunciato il primo concistoro del suo pontificato, per la creazione, il prossimo 22 febbraio, di sette nuovi porporati
+
+=== NOTÍCIA 18 · editoria sugerida: Brasil ===
+Título: Adiamento da reforma tributária ajuda pequenas e médias empresas a se adaptar, apontam principais entidades empresariais do país
+Deram: G1 (1 veículo)
+Polêmica: 🔥🔥 (encarece, fraude)
+Resumo: As principais entidades empresariais do país apoiaram a decisão do governo federal de aceitar adiar o início da reforma tributária. A avaliação é que a medida ajuda pequenas e médias empresas a se adaptar às novas regras. A reforma tributária está prevista para começar em 1º de janeiro, com a cobrança do novo tributo sobre consumo (Contribuição sobre Bens e Serviços, ou CBS), do Imposto sobre Bens e Serviços (IBS) e do imposto seletivo, conhecido como "imposto do pecado". O governo informou informou no sábado (19) que, em conjunto com a Advocacia Geral da União e o Comitê Gestor do IBS,...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/20/adiamento-da-reforma-tributaria-ajuda-pequenas-e-medias-empresas-a-se-adaptar-apontam-principais-entidades-empresariais-do-pais.ghtml
+
+--- Texto da reportagem (G1) ---
+As principais entidades empresariais do país apoiaram a decisão do governo federal de aceitar adiar o início da reforma tributária . A avaliação é que a medida ajuda pequenas e médias empresas a se adaptar às novas regras.
+
+A reforma tributária está prevista para começar em 1º de janeiro, com a cobrança do novo tributo sobre consumo (Contribuição sobre Bens e Serviços, ou CBS), do Imposto sobre Bens e Serviços (IBS) e do imposto seletivo, conhecido como "imposto do pecado".
+
+O governo informou informou no sábado (19) que, em conjunto com a Advocacia Geral da União e o Comitê Gestor do IBS, representante dos estados, acolheu pedido das Confederações Nacionais representativas de todos os setores econômicos brasileiros para propor ao Supremo Tribunal Federal (STF) um acordo nos processos que questionam o início da Reforma Tributária em 1º de janeiro de 2027.
+
+"Caso o Acordo seja acolhido pelo Supremo Tribunal Federal, o período de testes da Reforma será prorrogado até 1º de março de 2027, data em que começará plenamente a cobrança da CBS, do IBS [com alíquota marginal] e do Imposto Seletivo", informou o Ministério da Fazenda.
+
+Em nota, a Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC), a Confederação Nacional da Indústria (CNI), a Confederação da Agricultura e Pecuária do Brasil (CNA) e a Confederação Nacional do Transporte (CNT) afirmaram que a decisão do governo federal "representa um avanço para assegurar uma transição mais organizada e segura para o novo sistema tributário, especialmente para as pequenas e médias empresas".
+
+"Na avaliação das entidades, a prorrogação do prazo contribui para mitigar riscos e evitar prejuízos às atividades econômicas já nos primeiros dias de 2027. Diante dos desafios enfrentados pelas empresas neste fim de ano, parte da cadeia produtiva não dispôs de tempo suficiente para promover as adaptações necessárias ao cumprimento das novas obrigações fiscais", diz trecho da nota.
+
+As entidades disseram defender adiamento de seis meses, mas entendem que os 60 dias propostos pelo governo "amplia as condições para que o setor produtivo se ajuste às novas exigências tributárias". Por fim, defenderam a implantação da reforma de modo gradual, "com segurança jurídica e previsibilidade para as empresas" (leia a íntegra no final do texto).
+
+➡️O Ministério da Fazenda explicou que, caso o acordo seja aprovado e homologado pelo STF, os testes permanecerão nos meses de janeiro e fevereiro, com PIS, Cofins, IPI e IOF-Seguros permanecendo em vigor até 28 de fevereiro de 2027. "Ou seja, o acordo não suspende a exigibilidade de tributos", explicou o governo federal.
+
+➡️Segundo o governo, o chamado imposto do pecado, antes previsto para começar em fevereiro , também terá início somente em março do próximo ano.
+
+🔎 Criado pela reforma tributária sobre o consumo, o "imposto do pecado" começará a ser cobrado em 2027 e tem o objetivo de encarecer produtos ou atividades que causam danos à saúde ou ao meio ambiente. (Veja mais abaixo como vai funcionar a tributação.)
+
+Secretário da Receita fala sobre reforma tributária e combate a fraudes
+
+Entidades de representação do comércio e da indústria questionaram no STF o início da CBS, o futuro imposto federal sobre o consumo, com alíquota fixada em 10,5% pelo Senado Federal , no início do próximo ano. Elas citaram, entre outros fatores, regulamentação tardia e insegurança operacional. O pedido, porém, não foi aceito pelo STF, que determinou, nesta semana, o início da CBS logo em janeiro de 2027. Até então, o Ministério da Fazenda e a Receita Federal estavam relutantes em atender ao pedido das confederações para adiar o início dos novos tributos. A CBS estava prevista para janeiro e o imposto do pecado para fevereiro.
+
+O Ministério da Fazenda explicou que, até que o acordo seja eventualmente aprovado pelo Supremo, permanece valendo o calendário de início da Reforma em 1º de janeiro de 2027. "As empresas portanto precisam continuar se preparando para essa data", informou.
+
+Após o anúncio da proposta de prorrogação do prazo, as entidades que representam as empresas disseram que a medida "representa um avanço para assegurar uma transição mais organizada e segura para o novo sistema tributário". (Veja a nota na íntegra ao final do texto.)
+
+🔎A CBS substituirá o PIS, a Contribuição para Financiamento da Seguridade Social (Cofins) e, também, uma parte do Imposto Sobre Produtos Industrializados (IPI). 🔎 Se o acordo for aceito, o PIS e a Cofins serão extintas em fevereiro 2026, enquanto o IPI permanecerá somente para itens produzidos na Zona Franca de Manaus (ZFM) — mas com tributação efetiva somente no resto do país. 🔎Caso o acordo seja firmado, o chamado imposto do pecado, antes previsto para começar em fevereiro, também terá início somente em março do próximo ano.
+
+Se confirmado o Acordo, a prorrogação servirá para as empresas se adaptarem às novas normas e concluírem os ajustes nos seus sistemas operacionais, avaliou o Ministério da Fazenda.
+
+"A União e o Comitê Gestor do IBS continuarão dando as bases para esta adaptação. Além disso, o Acordo reitera a posição já adotada pelo Fisco: em 2027 serão priorizadas a orientação e a regularização de inconsistências", concluiu a pasta.
+
+Lula sanciona texto que regulamenta a reforma tributária — Foto: Ricardo Stuckert / PR
+
+Além da CBS do governo federal, a reforma tributária também contempla a cobrança do IBS estadual e municipal, que terá uma alíquota marginal, de 0,1% em 2027 e em 2028.
+
+A partir de 2029, os estados e municípios começam a aumentar, gradualmente, a cobrança do IBS, até 2032. A cobrança integral começa em 2033.
+
+Assim que a alíquota cheia estiver sendo cobrada, estimativas apontam que o imposto sobre o consumo do governo federal, dos estados e dos municípios poderia ser maior do que 30% em 2033 — o primeiro ano com tributação cheia —, uma das maiores alíquotas do mundo.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- **14:00, Senado:** sessão deliberativa ordinária
+Câmara:
+- Sem evento principal.
