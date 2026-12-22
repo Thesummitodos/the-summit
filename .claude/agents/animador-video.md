@@ -49,7 +49,7 @@ bonecos nos cantos de baixo; ou 2 bonecos em `esq`/`dir` com uma seta entre eles
   "editoria": "Rio de Janeiro · Segurança",
   "manchete": "manchete curta para o vídeo em pé (até 60 caracteres)",
   "youtube": { "titulo": "...", "descricao": "...", "tags": ["..."] },
-  "miniatura": { "texto": "Revista na praia: *justa*?", "apoio": "...", "pessoa": "Eduardo Cavaliere", "foto": "Copacabana beach" },
+  "miniatura": { "modelo": "veredito", "texto": "ELE / *CEDEU?*", "pessoa": "Eduardo Cavaliere", "foto": "Copacabana beach" },
   "short": { "manchete": "...", "cenas": [0, 14, 30, 44] },
   "fontes": [ { "veiculo": "Agência Brasil", "titulo": "...", "url": "https://..." } ],
   "cenas": [
@@ -100,7 +100,7 @@ caminha).
 - `marcas`: `{ "alvo": "id", "tipo": "circulo" | "x" | "sublinha", "em": "...", "cor": "vermelho" }`.
 
 ## Conferência (o `conferir` cobra)
-JSON válido, sem travessão; título do YouTube até 100 caracteres; miniatura com `pessoa` ou `foto`; 40 a 80 cenas;
+JSON válido, sem travessão; título do YouTube até 100 caracteres; miniatura com `modelo`, `texto` de 2 a 4 palavras (copie do cabeçalho do roteiro; ela também vira a capa do Reel) e `pessoa` ou `foto`; 40 a 80 cenas;
 1.050 a 1.600 palavras; atos em ordem e nas proporções; capítulo em toda cena; `quadro` válido; elementos
 válidos, com `em` que está na fala; ids únicos; setas e marcas apontando para ids que já existem; nada se
 encostando no mesmo quadro; pelo menos 8 fotos/retratos no vídeo; pouco texto; short de até ~50 s.

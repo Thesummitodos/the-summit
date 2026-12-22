@@ -1,0 +1,33 @@
+# Troca a miniatura de vídeos que já estão no YouTube (padrão novo de 22/12).
+# As imagens aprovadas ficam em edicoes-claude/videos/AAAA-MM-DD/miniatura-N.jpg.
+name: Trocar miniaturas do YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: 'Quais vídeos (ex.: 2026-12-16/1,2026-12-17/4)'
+        required: true
+      ids:
+        description: 'Opcional: ids de vídeos postados à mão (ex.: 2026-12-16/1=abcdEFGhijk)'
+        required: false
+permissions:
+  contents: read
+jobs:
+  trocar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Trocar as miniaturas
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          ROBO_GIST_ID: ${{ secrets.ROBO_GIST_ID }}
+          ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
+          IDS: ${{ inputs.ids }}
+          VIDEOS: ${{ inputs.videos }}
+        run: node bot/video/trocar-miniaturas.mjs "$VIDEOS"

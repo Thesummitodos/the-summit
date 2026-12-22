@@ -36,6 +36,9 @@ export function conferirRoteiro(md) {
   if (!campo('DESCRIÇÃO')) e('falta DESCRIÇÃO');
   const mini = campo('MINIATURA');
   if (!/texto:\s*\S/.test(mini) || !/(pessoa|foto):\s*[^|\s]/.test(mini)) e('MINIATURA precisa de texto e de pessoa ou foto (a miniatura sempre tem foto de verdade)');
+  const txtMini = (mini.match(/texto:\s*([^|]+)/)?.[1] || '').replace(/[*/]/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (txtMini.length > 4) e(`MINIATURA: o texto tem ${txtMini.length} palavras; o padrão novo pede 2 a 4 (ex.: "ELE / *SOLTOU?*")`);
+  if (!/modelo:\s*(alerta|veredito|absurdo|detalhe|confronto)/.test(mini)) e('MINIATURA precisa de "modelo: alerta|veredito|absurdo|detalhe|confronto"');
   if (!/cenas:\s*\d/.test(campo('SHORT'))) e('SHORT precisa de "cenas: 1, 12, ..."');
   const fontes = (md.split(/^## Fontes/m)[1] || '').split(/^## /m)[0].match(/https?:\/\/\S+/g) || [];
   if (fontes.length < 4) e(`liste pelo menos 4 fontes com url em "## Fontes" (achei ${fontes.length})`);
@@ -72,6 +75,9 @@ export function conferirProducao(r) {
   if (!r.youtube?.titulo || r.youtube.titulo.length > 100) e('youtube.titulo vazio ou com mais de 100 caracteres');
   if (!r.youtube?.descricao) e('falta youtube.descricao');
   if (!r.miniatura?.texto || !(r.miniatura.pessoa || r.miniatura.foto)) e('miniatura precisa de texto e de pessoa ou foto');
+  const palMini = String(r.miniatura?.texto || '').replace(/[*/]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+  if (palMini > 4) e(`miniatura.texto tem ${palMini} palavras; o padrão novo pede 2 a 4`);
+  if (!['alerta', 'veredito', 'absurdo', 'detalhe', 'confronto'].includes(r.miniatura?.modelo)) e('miniatura.modelo precisa ser alerta, veredito, absurdo, detalhe ou confronto');
   if (!Array.isArray(r.fontes) || r.fontes.filter((x) => x.url).length < 3) e('liste pelo menos 3 fontes (com url) em "fontes"');
   const cenas = Array.isArray(r.cenas) ? r.cenas : [];
   if (cenas.length < 40 || cenas.length > 80) e(`precisa de 40 a 80 cenas (tem ${cenas.length})`);

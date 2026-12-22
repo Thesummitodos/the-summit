@@ -223,6 +223,29 @@ async function publicar(dia, saida) {
     if (env[ch]?.status !== 'ok') env[ch] = { status: 'ok', url, publico: true, studio: true, quando: new Date().toISOString() };
   }
   if (process.env.LINKS_YOUTUBE) await gravarEnviados(env);
+  // capas dos Reels (padrão novo de 22/12): a Meta só aceita a capa por endereço público. Sobem para o site num commit
+  // só (public/insta/reels/) e, quando a Cloudflare põe no ar, vão como cover_url. Se falhar, o Reel sai sem capa.
+  const capas = {};
+  if (cfgIg.pronto && CFG.reels && process.env.GITHUB_TOKEN && process.env.GITHUB_REPOSITORY) {
+    const comCapa = montados.filter((m) => m.capa && existsSync(m.capa) && env[`${dia}/${m.n}/reel`]?.status !== 'ok');
+    if (comCapa.length)
+      try {
+        const { gravarNoGitHub } = await import(pathToFileURL(join(RAIZ, 'bot', 'robo', 'publicar.mjs')).href);
+        await gravarNoGitHub({
+          repo: process.env.GITHUB_REPOSITORY,
+          token: process.env.GITHUB_TOKEN,
+          arquivos: comCapa.map((m) => ({ caminho: `public/insta/reels/${dia}-${m.n}.jpg`, conteudo: readFileSync(m.capa) })),
+          mensagem: `Capas dos Reels de ${dia}`,
+        });
+        for (const m of comCapa) {
+          const url = `https://thesummitbrasil.com.br/insta/reels/${dia}-${m.n}.jpg`;
+          if (await ig.aguardarNoAr(url, 12)) capas[m.n] = url;
+          else console.log(`  capa do Reel ${m.n}: o site não pôs no ar a tempo (vai sem capa)`);
+        }
+      } catch (e) {
+        console.log(`  capas dos Reels: ${e.message} (vão sem capa)`);
+      }
+  }
   for (const m of montados) {
     const k = `${dia}/${m.n}`;
     const info = m.youtube;
@@ -251,7 +274,7 @@ async function publicar(dia, saida) {
       const leg = `${info.titulo}\n\n${info.descricao.split('\n')[0]}\n\n${chamada}Siga o The Summit. Notícia nova todo dia.\n\n#TheSummit #SeuBolso #SeusDireitos #Notícias`;
       await uma(`${k}/reel`, async () => {
         try {
-          return { container: await ig.enviarVideoIg(cfgIg, m.short.mp4, { tipo: 'REELS', legenda: leg }) };
+          return { container: await ig.enviarVideoIg(cfgIg, m.short.mp4, { tipo: 'REELS', legenda: leg, capa: capas[m.n] }) };
         } catch (e) {
           // a Meta às vezes recusa um vídeo bom ("ProcessingFailedError", 14/12): recodifica no formato mais comum do
           // Instagram (H.264 main, 48 kHz, taxa fixa) e tenta mais uma vez
@@ -263,7 +286,7 @@ async function publicar(dia, saida) {
           console.log(`  ${k}: a Meta recusou o Reel; mando de novo recodificado`);
           // 2ª tentativa também com a legenda curta (título + chamada), caso o problema seja o texto
           const curta = `${info.titulo}\n\n${CFG.youtube === false ? 'Siga o The Summit. Notícia nova todo dia.' : `▶️ Vídeo completo no YouTube, no canal The Summit Brasil${longo?.publico ? `: ${longo.url}` : '.'}`}\n\n#TheSummit`;
-          return { container: await ig.enviarVideoIg(cfgIg, alt, { tipo: 'REELS', legenda: curta }), recodificado: true };
+          return { container: await ig.enviarVideoIg(cfgIg, alt, { tipo: 'REELS', legenda: curta, capa: capas[m.n] }), recodificado: true };
         }
       });
     }

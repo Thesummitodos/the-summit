@@ -481,56 +481,134 @@ async function gravar(html, { W, H, total, wavVoz, trilha, mp4, chrome, ffmpeg, 
   return { quadros, fotos };
 }
 
-// MINIATURA DO YOUTUBE (1280x720), chamativa: fundo escuro, frase grande e ambígua com uma palavra em tarja vermelha
-// e SEMPRE uma foto de verdade (pedido do Henrique, 15/12: "nunca figura animada"). Ordem: a pessoa citada, a foto
-// pedida no roteiro, as buscas de foto da matéria, a primeira foto do vídeo. Só sem nenhuma foto vai o desenho.
-export async function miniatura(roteiro, { pasta, chrome, editoria, buscas = [] }) {
+// MINIATURA DO YOUTUBE (1280x720), PADRÃO NOVO (22/12, guia em thumbnails-the-summit/GUIA-THUMBNAILS-CLAUDE.md):
+// foto de verdade ocupando a tela TODA (sem barra preta, sem tarja de editoria, sem subtítulo, sem logo, sem crédito na
+// imagem: o crédito vai na descrição), 2 a 4 palavras gigantes em fonte condensada com contorno preto, gancho que NÃO
+// repete o título. Cinco modelos (miniatura.modelo), para variar no feed:
+//   alerta    (bolso: banco, Pix, varejo, dívida)    foto do objeto/lugar, palavra forte em AMARELO
+//   veredito  (STF, política, figura pública)        retrato da pessoa na metade direita, palavra forte em CAIXA VERMELHA
+//   absurdo   (preço surreal, desperdício, golpe)    foto do objeto + SETA vermelha + SELO vermelho inclinado ("POPULAR?")
+//   detalhe   (IR, 13º, lei com pegadinha, extrato)  texto no alto, palavra forte em VERDE-LIMÃO, seta vermelha
+//   confronto (Congresso x cidadão, reforma)         poder em azul frio à esquerda, brilho vermelho à direita, texto embaixo
+// Campos: modelo, texto, pessoa (retrato à direita), foto (fundo), foto2 (foto à direita sem pessoa), selo, seta, posicao.
+// Texto: "VAI *FECHAR?*" (entre * = palavra forte); "/" força a quebra de linha. Sempre foto: a pessoa citada, a foto
+// pedida, as buscas da matéria, a primeira foto do vídeo. Só sem nenhuma foto vai o fundo escuro com ícone.
+export const MODELOS_MINIATURA = ['alerta', 'veredito', 'absurdo', 'detalhe', 'confronto'];
+// formato 'empe': a capa do Reel (1080x1920, mesmo estilo, texto centralizado na parte de baixo, dentro do recorte
+// 4:5 que o Instagram mostra na grade do perfil). Pedido do Henrique em 22/12 (referências em thumbnails-the-summit/reels/).
+export async function miniatura(roteiro, { pasta, chrome, buscas = [], arq = null, formato = 'deitado' }) {
+  const empe = formato === 'empe', W = empe ? 1080 : 1280, H = empe ? 1920 : 720;
   const m = roteiro.miniatura || { texto: roteiro.youtube?.titulo || '' };
   const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  let foto = null, retrato = false;
-  for (const nome of [m.pessoa, ...(m.pessoas || [])].filter(Boolean)) {
-    foto = await buscarFoto(nome, PASTA_FOTOS, { retrato: true }).catch(() => null);
-    if (foto) { retrato = true; foto.credito = semTags(foto.credito); break; }
-  }
+  const modelo = MODELOS_MINIATURA.includes(m.modelo) ? m.modelo : m.pessoa ? 'veredito' : 'alerta';
+  let retrato = null, fundo = null;
+  if (modelo === 'veredito' || modelo === 'confronto' || m.usar_pessoa)
+    for (const nome of [m.pessoa, ...(m.pessoas || [])].filter(Boolean)) {
+      retrato = await buscarFoto(nome, PASTA_FOTOS, { retrato: true }).catch(() => null);
+      if (retrato) break;
+    }
+  // foto2: a foto da direita quando não há pessoa (ex.: confronto = Congresso no fundo, carteira de trabalho à direita)
+  if (!retrato && m.foto2 && (modelo === 'veredito' || modelo === 'confronto')) retrato = await buscarFoto(m.foto2, PASTA_FOTOS).catch(() => null);
   for (const b of [m.foto, ...buscas].filter(Boolean)) {
-    if (foto) break;
-    foto = await buscarFoto(b, PASTA_FOTOS).catch(() => null);
+    if (fundo) break;
+    fundo = await buscarFoto(b, PASTA_FOTOS).catch(() => null);
   }
-  if (!foto) {
+  if (!fundo && !retrato) {
     const e = (roteiro.cenas || []).flatMap((c) => c.elementos || []).find((x) => x.dataUrl);
-    if (e) { foto = { dataUrl: e.dataUrl, credito: e.credito }; retrato = !!e.rosto; }
+    if (e) e.rosto ? (retrato = { dataUrl: e.dataUrl, credito: e.credito }) : (fundo = { dataUrl: e.dataUrl, credito: e.credito });
   }
-  if (foto) foto = { ...foto, credito: semTags(foto.credito) };
+  // sem pessoa nos modelos sem rosto: a foto do lugar ocupa tudo; sem foto de lugar no veredito: o retrato ocupa tudo
+  if (!fundo && retrato && modelo !== 'veredito' && modelo !== 'confronto') [fundo, retrato] = [retrato, null];
+  const creditos = [retrato, fundo].filter(Boolean).map((f) => semTags(f.credito)).filter(Boolean);
+  // texto: no máximo 4 palavras; linhas pela "/" ou equilibradas automaticamente
+  const bruto = String(m.texto || '').replace(/\s+/g, ' ').trim().toUpperCase();
+  let linhas = bruto.includes('/') ? bruto.split('/').map((x) => x.trim()).filter(Boolean) : null;
+  if (!linhas) {
+    const pal = bruto.split(' ');
+    if (pal.length <= 1) linhas = pal;
+    else {
+      let melhor = null;
+      for (let k = 1; k < pal.length; k++) {
+        const a = pal.slice(0, k).join(' '), b = pal.slice(k).join(' ');
+        const d = Math.abs(a.replace(/\*/g, '').length - b.replace(/\*/g, '').length);
+        if (!melhor || d < melhor.d) melhor = { d, l: [a, b] };
+      }
+      linhas = melhor.l;
+    }
+  }
+  // um * aberto numa linha e fechado na outra: fecha e reabre
+  let aberto = false;
+  linhas = linhas.map((l) => {
+    let x = (aberto ? '*' : '') + l;
+    const n = (l.match(/\*/g) || []).length;
+    if (n % 2) aberto = !aberto;
+    return aberto ? x + '*' : x;
+  });
+  const htmlLinha = (l) => esc(l).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  // em pé não cabe foto ao lado: o retrato (ou a foto2, no confronto) ocupa a tela toda
+  if (empe && retrato) { fundo = retrato; retrato = null; }
+  const comRetrato = !!retrato && (modelo === 'veredito' || modelo === 'confronto');
+  const largTexto = empe ? 960 : modelo === 'confronto' ? 900 : comRetrato ? 700 : modelo === 'absurdo' || modelo === 'detalhe' ? 640 : 760;
+  const posTexto = empe ? 'align-items:center;text-align:center;justify-content:flex-end;padding-bottom:' + (m.selo ? 300 : 360) + 'px' : { alerta: 'justify-content:center;padding-top:40px', veredito: 'justify-content:center', absurdo: 'justify-content:flex-start;padding-top:46px', detalhe: 'justify-content:flex-start;padding-top:40px', confronto: 'justify-content:flex-end;padding-bottom:44px' }[modelo];
+  const filtroFoto = modelo === 'alerta' || modelo === 'confronto' ? 'contrast(1.18) saturate(1.05) brightness(.85)' : 'contrast(1.12) saturate(1.12) brightness(.92)';
   const { icone } = await import('./icones.mjs');
-  const txt = String(m.texto || '');
-  const tam = txt.length > 34 ? 86 : txt.length > 22 ? 104 : 124;
-  const larguraFoto = retrato ? 620 : 760;
-  const html = `<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@700&family=PT+Serif:wght@700&display=block" rel="stylesheet"><style>
-*{margin:0;box-sizing:border-box}body{width:1280px;height:720px;background:#191612;font-family:'PT Sans Narrow';position:relative;overflow:hidden;color:#F2EEE7}
-.foto{position:absolute;right:0;top:0;width:${larguraFoto}px;height:720px;background-size:cover;background-position:center ${retrato ? '20%' : '50%'};filter:contrast(1.1) saturate(1.12)}
-.sombra{position:absolute;right:0;top:0;width:${larguraFoto}px;height:720px;background:linear-gradient(90deg,#191612 0%,rgba(25,22,18,.75) 16%,rgba(25,22,18,0) 42%)}
-.disco{position:absolute;right:50px;top:150px;width:420px;height:420px;border-radius:50%;background:#F2EEE7;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.bar{position:absolute;left:0;right:0;top:0;height:16px;background:#B3321F}
-.txt{position:absolute;left:64px;top:0;bottom:0;width:${foto ? 700 : 640}px;display:flex;flex-direction:column;justify-content:center}
-.ed{display:inline-block;align-self:flex-start;background:#E2A23B;color:#191612;font-size:32px;letter-spacing:3px;padding:6px 18px;text-transform:uppercase;margin-bottom:22px}
-h1{font-size:${foto ? tam : Math.round(tam * 0.86)}px;line-height:.98;text-transform:uppercase;text-shadow:0 6px 18px rgba(0,0,0,.6)}
-h1 em{font-style:normal;background:#B3321F;color:#F2EEE7;padding:0 12px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-p{font:700 40px/1.2 'PT Serif',serif;color:#D6CDBF;margin-top:24px;text-shadow:0 4px 12px rgba(0,0,0,.6)}
-.lg{position:absolute;left:64px;bottom:34px;font:700 34px 'PT Serif',serif;letter-spacing:6px;color:#F2EEE7}
-.cred{position:absolute;right:14px;bottom:10px;font-size:15px;color:#F2EEE7;opacity:.85;text-shadow:0 1px 4px #000;max-width:600px;text-align:right}
-</style></head><body>
-${foto ? `<div class="foto" style="background-image:url(${foto.dataUrl})"></div><div class="sombra"></div><div class="cred">Imagem: ${esc(foto.credito)}</div>` : `<div class="disco">${icone(m.icone || 'tribunal', 300)}</div>`}
-<div class="bar"></div><div class="txt">${editoria ? `<div class="ed">${esc(editoria)}</div>` : ''}<h1>${esc(txt).replace(/\*([^*]+)\*/g, '<em>$1</em>')}</h1>${m.apoio ? `<p>${esc(m.apoio)}</p>` : ''}</div><div class="lg">THE SUMMIT</div></body></html>`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Anton&display=block" rel="stylesheet"><style>
+*{margin:0;box-sizing:border-box}body{width:${W}px;height:${H}px;background:#0b0d12;font-family:'Anton',Impact,sans-serif;position:relative;overflow:hidden}
+.abs{position:absolute;inset:0}
+.fundo{background-size:cover;background-position:${empe ? m.posicao_empe || 'center 25%' : m.posicao || 'center 40%'};filter:${filtroFoto};${comRetrato ? (modelo === 'confronto' ? 'filter:contrast(1.15) brightness(.82) saturate(.85);' : 'filter:blur(3px) brightness(.62) saturate(.95);transform:scale(1.06);') : ''}}
+.retrato{position:absolute;right:0;top:0;bottom:0;width:${comRetrato ? (modelo === 'confronto' ? 600 : fundo ? 640 : 760) : 0}px;background-size:cover;background-position:center 18%;filter:contrast(1.15) saturate(1.05);
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.esq{background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.55) 34%,rgba(0,0,0,0) 62%)}
+.topo{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 45%)}
+.base{background:linear-gradient(0deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 50%)}
+.vinheta{background:radial-gradient(ellipse at 60% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
+.frio{background:linear-gradient(90deg,rgba(20,45,95,.55) 0%,rgba(20,45,95,.25) 45%,rgba(0,0,0,0) 60%);mix-blend-mode:multiply}
+.quente{background:radial-gradient(circle at 82% 50%,rgba(255,40,20,.5) 0%,rgba(200,20,10,.18) 35%,rgba(0,0,0,0) 60%);mix-blend-mode:screen}
+.txt{position:absolute;left:${empe ? 60 : 58}px;top:0;bottom:0;width:${largTexto}px;display:flex;flex-direction:column;${posTexto}}
+.l{display:block;white-space:nowrap;color:#fff;line-height:1.12;text-transform:uppercase;letter-spacing:1px;
+ -webkit-text-stroke:var(--c) #000;paint-order:stroke fill;text-shadow:0 var(--s) 0 #000,0 10px 34px rgba(0,0,0,.65)}
+.l em{font-style:normal;color:${modelo === 'detalhe' ? '#C8FF1E' : '#FFD60A'}}
+.veredito .l em{color:#fff;background:#D3141B;-webkit-text-stroke:0;text-shadow:none;padding:2px 22px 0;display:inline-block;line-height:1.08;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.selo{position:absolute;font-size:${empe ? 132 : 96}px;color:#E8161D;border:11px solid #E8161D;border-radius:14px;padding:2px 26px 0;transform:rotate(-9deg);
+ background:rgba(15,10,10,.45);-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 0 1px #E0151B;letter-spacing:2px;box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+svg.seta{position:absolute;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+.disco{position:absolute;right:120px;top:150px;width:420px;height:420px;border-radius:50%;background:#F2EEE7;display:flex;align-items:center;justify-content:center}
+</style></head><body class="${modelo}">
+${fundo ? `<div class="abs fundo" style="background-image:url(${fundo.dataUrl})"></div>` : retrato ? '' : `<div class="disco">${icone(m.icone || 'alerta', 300)}</div>`}
+${modelo === 'confronto' ? '<div class="abs frio"></div><div class="abs quente"></div>' : ''}
+${comRetrato ? `<div class="retrato" style="background-image:url(${retrato.dataUrl})"></div>` : ''}
+<div class="abs vinheta"></div>
+${empe ? '<div class="abs" style="background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.55) 30%,rgba(0,0,0,0) 58%)"></div>' : `<div class="abs ${modelo === 'detalhe' ? 'topo' : modelo === 'confronto' ? 'base' : 'esq'}"></div>${modelo === 'detalhe' || modelo === 'confronto' ? '<div class="abs esq" style="opacity:.6"></div>' : ''}`}
+<div class="txt" id="txt">${linhas.map((l) => `<span class="l">${htmlLinha(l)}</span>`).join('')}${m.selo ? `<div class="selo" id="selo">${esc(String(m.selo).toUpperCase())}</div>` : ''}</div>
+${m.seta || modelo === 'absurdo' || modelo === 'detalhe' ? `<svg class="seta" id="seta" width="${empe ? 420 : 300}" height="${empe ? 322 : 230}" viewBox="0 0 300 230"><path d="M18 205 C 110 200, 190 150, 238 58" fill="none" stroke="#E5141B" stroke-width="30" stroke-linecap="round"/><path d="M196 70 L 262 18 L 270 102 Z" fill="#E5141B" stroke="#E5141B" stroke-width="10" stroke-linejoin="round"/></svg>` : ''}
+<script>
+// ajusta o tamanho: a maior fonte em que todas as linhas cabem na largura e na altura
+window.ajustar = () => {
+  const t = document.getElementById('txt'), ls = [...t.querySelectorAll('.l')], selo = document.getElementById('selo');
+  const maxW = ${largTexto}, maxH = ${empe ? 620 : modelo === 'confronto' ? 340 : 600} - (selo ? 120 : 0);
+  let f = ${empe ? 300 : 250};
+  const por = (x) => { ls.forEach((l) => { l.style.fontSize = x + 'px'; l.style.setProperty('--c', Math.round(x * 0.075) + 'px'); l.style.setProperty('--s', Math.round(x * 0.04) + 'px'); }); };
+  for (; f > 60; f -= 4) { por(f); if (ls.every((l) => l.scrollWidth <= maxW) && ls.reduce((a, l) => a + l.offsetHeight, 0) <= maxH) break; }
+  if (selo) { selo.style.position = 'relative'; selo.style.left = '${empe ? 0 : 30}px'; selo.style.marginTop = '18px'; selo.style.alignSelf = '${empe ? 'center' : 'flex-start'}'; }
+  const seta = document.getElementById('seta');
+  if (seta) {
+    const r = (selo || ls[ls.length - 1]).getBoundingClientRect();
+    ${empe ? "const r0 = ls[0].getBoundingClientRect(); seta.style.left = '300px'; seta.style.top = Math.max(200, r0.top - 350) + 'px';" : modelo === 'detalhe' ? "seta.style.left = '780px'; seta.style.top = '400px'; seta.style.transform = 'scaleX(-1) rotate(-8deg)';" : "seta.style.left = Math.min(r.right + 10, 900) + 'px'; seta.style.top = Math.max(120, Math.min(r.top - 40, 470)) + 'px';"}
+  }
+};
+</script></body></html>`;
   const { default: puppeteer } = await import(requerer.resolve('puppeteer-core'));
   const nav = await puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   try {
     const pg = await nav.newPage();
-    await pg.setViewport({ width: 1280, height: 720 });
+    await pg.setViewport({ width: W, height: H });
+    pg.on('pageerror', (e) => console.log('  miniatura (página):', e.message));
     await pg.setContent(html, { waitUntil: 'networkidle0', timeout: 60000 });
     await pg.evaluate(() => document.fonts.ready);
-    const arq = join(pasta, 'miniatura.jpg');
+    await pg.evaluate(() => window.ajustar());
+    arq = arq || join(pasta, empe ? 'capa-reel.jpg' : 'miniatura.jpg');
     writeFileSync(arq, await pg.screenshot({ type: 'jpeg', quality: 92 }));
-    return { arq, credito: foto?.credito || '' };
+    return { arq, credito: creditos.join('; ') };
   } finally {
     await nav.close();
   }
@@ -592,9 +670,12 @@ export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', ma
 
   let credMini = '';
   if (!so || so === 'miniatura') {
-    const mi = await miniatura({ ...roteiro, cenas }, { pasta, chrome: fx.chrome, editoria, buscas }).catch((e) => (console.log('  miniatura falhou:', e.message), null));
+    const mi = await miniatura({ ...roteiro, cenas }, { pasta, chrome: fx.chrome, buscas }).catch((e) => (console.log('  miniatura falhou:', e.message), null));
     res.miniatura = mi?.arq || null;
     credMini = mi?.credito || '';
+    // capa do Reel no mesmo estilo (vai como cover_url ao criar o Reel)
+    const capa = await miniatura({ ...roteiro, cenas }, { pasta, chrome: fx.chrome, buscas, formato: 'empe' }).catch((e) => (console.log('  capa do Reel falhou:', e.message), null));
+    res.capa = capa?.arq || null;
   }
   // créditos de todas as fotos (vão na descrição do YouTube)
   const creds = [...new Set(cenas.flatMap((c) => c.elementos || []).filter((e) => e.credito).map((e) => e.credito))];
@@ -605,7 +686,13 @@ export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', ma
 }
 
 // teste: node bot/video/video.mjs noticia-N.json pasta [longo|short|miniatura]
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+//        node bot/video/video.mjs miniatura noticia-N.json saida.jpg [empe]   (só a miniatura ou a capa do Reel)
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && process.argv[2] === 'miniatura') {
+  const [, arqR, saida, formato] = process.argv.slice(2);
+  const r = JSON.parse(readFileSync(arqR, 'utf8'));
+  const res = await miniatura(r, { pasta: dirname(saida), chrome: ferramentas().chrome, arq: saida, formato });
+  console.log(JSON.stringify(res));
+} else if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [arq, pasta, so] = process.argv.slice(2);
   const r = JSON.parse(readFileSync(arq, 'utf8'));
   const cfgArq = JSON.parse(readFileSync(join(AQUI, 'config.json'), 'utf8'));

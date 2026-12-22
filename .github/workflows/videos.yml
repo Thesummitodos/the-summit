@@ -228,6 +228,7 @@ jobs:
             videos-saida/*/longo.mp4
             videos-saida/*/short.mp4
             videos-saida/*/miniatura.jpg
+            videos-saida/*/capa-reel.jpg
             videos-saida/*/creditos.txt
             videos-saida/*/falado.txt
           retention-days: 5
@@ -266,6 +267,8 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           INSTAGRAM_ID: ${{ secrets.INSTAGRAM_ID }}
           LINKS_YOUTUBE: ${{ inputs.links }}
+          # sobe as capas dos Reels para o site (public/insta/reels)
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           ls videos-saida/montados-*.json > /dev/null 2>&1 || { echo "Nenhum vídeo ficou pronto."; exit 1; }
           # ffmpeg: recodifica o Reel que a Meta recusar

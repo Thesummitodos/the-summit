@@ -82,11 +82,13 @@ export async function publicarStory(cfg, url, antes) {
 // VÍDEO POR ARQUIVO (Reels e stories em vídeo, sem pôr o vídeo no site): cria o contêiner com upload_type=resumable e
 // manda os bytes para rupload.facebook.com. O contêiner vale 24 h; por isso dá para enviar de manhã e publicar à noite.
 // tipo: 'REELS' ou 'STORIES'
-export async function enviarVideoIg(cfg, arquivo, { tipo = 'REELS', legenda = '' } = {}) {
+// capa: endereço público de uma imagem (cover_url); só vale na criação do Reel, depois não dá para trocar pela API
+export async function enviarVideoIg(cfg, arquivo, { tipo = 'REELS', legenda = '', capa = '' } = {}) {
   const { readFile } = await import('node:fs/promises');
   const bytes = await readFile(arquivo);
   const params = { media_type: tipo, upload_type: 'resumable' };
   if (tipo === 'REELS') Object.assign(params, { caption: legenda.slice(0, 2200), share_to_feed: 'true' });
+  if (tipo === 'REELS' && capa) params.cover_url = capa;
   const c = await graph(cfg, `${cfg.id}/media`, params);
   const uri = c.uri || `https://rupload.facebook.com/ig-api-upload/${VERSAO}/${c.id}`;
   for (let t = 0; ; t++) {

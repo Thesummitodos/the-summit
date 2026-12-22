@@ -112,11 +112,20 @@ pessoas, os próximos passos.
 ## Título do YouTube e miniatura (pedido do Henrique)
 - **Título**: até 90 caracteres, chamativo, beirando o caça-clique **mas verdadeiro e sobre o assunto**: pergunta,
   ambiguidade, algo que fica no ar ("A revista na praia é proteção ou constrangimento?").
-- **Miniatura**: frase de até 7 palavras com uma palavra forte entre `*` (vira tarja vermelha), uma linha de apoio,
-  e **SEMPRE uma foto de verdade**, nunca desenho: de preferência o **retrato da pessoa mais conhecida citada**
-  (com o nome exatamente como está na Wikipédia); sem pessoa, a **foto do lugar ou da coisa** mais forte do
-  assunto (ex.: "praia de Copacabana lotada", "fachada do Banco Central"). Preencha os dois (pessoa e foto),
-  porque se a pessoa não tiver retrato livre o programa usa a foto.
+- **Miniatura e capa do Reel (PADRÃO NOVO, 22/12; guia completo em `thumbnails-the-summit/GUIA-THUMBNAILS-CLAUDE.md`,
+  referências em `thumbnails-the-summit/` e `thumbnails-the-summit/reels/`)**: o programa faz as duas com os mesmos campos.
+  Nada de tarja de editoria, subtítulo, logo ou crédito na imagem (o crédito vai na descrição).
+  - `texto`: **2 a 4 palavras** gigantes, gancho tenso ou ambíguo que **NÃO repete o título** e não entrega a resposta
+    ("VAI FECHAR?", "ELE SOLTOU?", "TRAVOU À NOITE?", "ARMADILHA?", "SUMIU DO SEU?", "R$ 1,2 MILHÃO?!"). A palavra forte
+    vai entre `*`; `/` quebra a linha ("ELE / *SOLTOU?*"). Pode provocar, mas tem que ser verdade ou pergunta honesta.
+  - `modelo`, um dos 5 (varie entre os vídeos do dia):
+    `alerta` (bolso: banco, Pix, varejo, dívida; palavra forte amarela), `veredito` (STF, política, figura pública;
+    retrato à direita, palavra forte em caixa vermelha), `absurdo` (preço surreal, desperdício, golpe; seta vermelha +
+    `selo` inclinado como "POPULAR?"), `detalhe` (IR, 13º, lei com pegadinha, documento; texto no alto, verde-limão,
+    seta), `confronto` (Congresso x cidadão, reforma; poder no fundo e `foto2` à direita, texto embaixo).
+  - `pessoa`: nome exatamente como na Wikipédia (retrato livre); `foto`: o que buscar para o fundo (um objeto ou lugar
+    **reconhecível em 0,3 s**, nunca prédio genérico); `foto2`: a foto da direita no confronto (ex.: "Carteira de
+    trabalho Brasil"); `selo`: só no absurdo.
 
 ## Formato do arquivo `roteiro-N.md`
 ```
@@ -126,7 +135,7 @@ TÍTULO DO YOUTUBE: <até 90 caracteres>
 DESCRIÇÃO: <3 a 5 parágrafos curtos: o fato, o que está em jogo, o que muda. Depois "Leia a matéria completa:
 https://thesummitbrasil.com.br" e "Fontes: <veículos>">
 TAGS: <5 a 10 palavras-chave, separadas por vírgula>
-MINIATURA: texto: <...> | apoio: <...> | pessoa: <nome ou vazio> | foto: <o que buscar>
+MINIATURA: modelo: <alerta|veredito|absurdo|detalhe|confronto> | texto: <2 a 4 palavras> | pessoa: <nome ou vazio> | foto: <o que buscar> | foto2: <ou vazio> | selo: <ou vazio>
 SHORT: cenas: <3 a 5 números de cena, de atos diferentes, que juntas fazem sentido em até 50 s> | manchete: <até 60 caracteres>
 
 ## Fontes
