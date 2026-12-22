@@ -3,6 +3,8 @@
 // `node bot/video/video.mjs miniatura noticia-N.json saida.jpg` e aprovadas pelo Henrique).
 // O id do vídeo vem do Gist do robô (videos.json, chave AAAA-MM-DD/N/youtube) ou de IDS="2026-12-16/1=abcdEFGhijk,...".
 // Uso (GitHub, workflow "Trocar miniaturas"): node bot/video/trocar-miniaturas.mjs 2026-12-16/1,2026-12-17/4
+// TIPO=short: troca a do Short (capa em pé capa-reel-N.jpg, chave AAAA-MM-DD/N/short)
+const SHORT = process.env.TIPO === 'short';
 import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +23,7 @@ if (process.env.ROBO_GIST_ID) {
 }
 const idDe = (k) => {
   if (manuais[k]) return manuais[k];
-  const e = enviados[`${k}/youtube`];
+  const e = enviados[`${k}/${SHORT ? 'short' : 'youtube'}`];
   return e?.id || String(e?.url || '').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/)?.[1] || null;
 };
 
@@ -30,7 +32,7 @@ if (!cfg.pronto) throw new Error('faltam os secrets do YouTube');
 let falhas = 0;
 for (const k of lista) {
   const [dia, n] = k.split('/');
-  const jpg = join(RAIZ, 'edicoes-claude', 'videos', dia, `miniatura-${n}.jpg`);
+  const jpg = join(RAIZ, 'edicoes-claude', 'videos', dia, SHORT ? `capa-reel-${n}.jpg` : `miniatura-${n}.jpg`);
   const id = idDe(k);
   if (!existsSync(jpg)) { console.log(`${k}: falta ${jpg}`); falhas++; continue; }
   if (!id) { console.log(`${k}: não achei o vídeo no registro (não foi postado pela API?). Passe IDS="${k}=<id>"`); falhas++; continue; }

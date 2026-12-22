@@ -7,6 +7,10 @@ on:
       videos:
         description: 'Quais vídeos (ex.: 2026-12-16/1,2026-12-17/4)'
         required: true
+      tipo:
+        description: 'youtube (vídeo deitado) ou short (capa em pé no Short)'
+        required: false
+        default: 'youtube'
       ids:
         description: 'Opcional: ids de vídeos postados à mão (ex.: 2026-12-16/1=abcdEFGhijk)'
         required: false
@@ -30,4 +34,5 @@ jobs:
           ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
           IDS: ${{ inputs.ids }}
           VIDEOS: ${{ inputs.videos }}
+          TIPO: ${{ inputs.tipo }}
         run: node bot/video/trocar-miniaturas.mjs "$VIDEOS"

@@ -260,14 +260,17 @@ async function publicar(dia, saida) {
       return r;
     });
     if (CFG.shorts && CFG.youtube !== false)
-      await uma(`${k}/short`, () =>
-        yt.enviarVideo(cfgYt, m.short.mp4, {
+      await uma(`${k}/short`, async () => {
+        const r = await yt.enviarVideo(cfgYt, m.short.mp4, {
           titulo: `${(m.youtube.short_titulo || info.titulo).slice(0, 88)} #Shorts`,
           descricao: `${info.descricao.split('\n')[0]}\n\n${longo?.publico ? `Vídeo completo: ${longo.url}\n\n` : ''}#Shorts #TheSummit`,
           tags: info.tags,
           privacidade: CFG.youtubePrivacidade,
-        }),
-      );
+        });
+        // a capa em pé (mesma do Reel) também vira a miniatura do Short
+        if (m.capa && existsSync(m.capa)) await yt.enviarMiniatura(cfgYt, r.id, m.capa).catch((e) => console.log(`  miniatura do Short: ${e.message}`));
+        return r;
+      });
     if (cfgIg.pronto && CFG.reels) {
       // o Reel chama para o vídeo completo no YouTube (pedido do Henrique, 14/12)
       const chamada = CFG.youtube === false ? '' : `▶️ Quer entender a história toda? O vídeo completo está no YouTube, no canal The Summit Brasil${longo?.publico ? `: ${longo.url}` : '.'}\n\n`;
