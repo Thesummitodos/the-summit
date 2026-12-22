@@ -331,8 +331,8 @@ if (enviar || teste) {
   // uma vez por edição: se já existe campanha enviada com este nome, não manda de novo (correções da edição)
   if (enviar) {
     // enviada ou já marcada para sair (agendada no Brevo): não cria outra
-    for (const st of ['sent', 'queued', 'in_process']) {
-      const ja = await brevo(`/emailCampaigns?status=${st}&limit=50&sort=desc`, null, 'GET');
+    for (const st of ['sent', 'queued', 'inProcess']) {
+      const ja = await brevo(`/emailCampaigns?status=${st}&limit=50&sort=desc`, null, 'GET').catch((e) => (console.log(`Brevo (${st}): ${e.message.slice(0, 120)}`), {}));
       if ((ja.campaigns || []).some((c) => c.name === nomeCampanha)) { console.log(`Já ${st === 'sent' ? 'enviada' : 'agendada'}: ${nomeCampanha}. Nada a fazer.`); process.exit(0); }
     }
   }
