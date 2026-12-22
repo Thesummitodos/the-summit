@@ -330,8 +330,11 @@ if (enviar || teste) {
   for (const s of ['BREVO_API_KEY', 'BREVO_LISTA', 'NEWSLETTER_REMETENTE']) if (!process.env[s]) { console.log(`Newsletter ainda não ligada: falta o secret ${s}. Só a prévia foi feita.`); process.exit(0); }
   // uma vez por edição: se já existe campanha enviada com este nome, não manda de novo (correções da edição)
   if (enviar) {
-    const ja = await brevo('/emailCampaigns?status=sent&limit=50&sort=desc', null, 'GET');
-    if ((ja.campaigns || []).some((c) => c.name === nomeCampanha)) { console.log(`Já enviada: ${nomeCampanha}. Nada a fazer.`); process.exit(0); }
+    // enviada ou já marcada para sair (agendada no Brevo): não cria outra
+    for (const st of ['sent', 'queued', 'in_process']) {
+      const ja = await brevo(`/emailCampaigns?status=${st}&limit=50&sort=desc`, null, 'GET');
+      if ((ja.campaigns || []).some((c) => c.name === nomeCampanha)) { console.log(`Já ${st === 'sent' ? 'enviada' : 'agendada'}: ${nomeCampanha}. Nada a fazer.`); process.exit(0); }
+    }
   }
   // teste: e-mail avulso (transacional) só para a equipe, igual ao da lista
   if (teste) {
@@ -348,8 +351,14 @@ if (enviar || teste) {
   }
   const l = await brevo(`/contacts/lists/${process.env.BREVO_LISTA}`, null, 'GET');
   if (!(l.totalSubscribers || l.uniqueSubscribers)) { console.log('A lista ainda não tem inscritos: nada a enviar.'); process.exit(0); }
+  // HORA CERTA (22/12): o agendamento do GitHub atrasou a newsletter das 6h10 para 15h51 em 21/12. Agora o robô
+  // chama este envio logo depois de publicar a edição; antes das 6h10 de Brasília, quem segura até 6h10 é o Brevo
+  // (campanha agendada), e não o relógio do GitHub.
+  const seisEDez = new Date(`${data}T06:10:00-03:00`);
+  const agendar = Date.now() < seisEDez.getTime() - 60e3;
   // sem anexo: a revista fica no site (campanha com anexo tem limite de 4 MB no Brevo; erro de 30/11/2026)
   const campanha = await brevo('/emailCampaigns', {
+    ...(agendar ? { scheduledAt: seisEDez.toISOString() } : {}),
     name: nomeCampanha,
     subject: assunto,
     previewText: `Hoje: ${limpa(materias[0].titulo)}`.slice(0, 140),
@@ -358,6 +367,10 @@ if (enviar || teste) {
     htmlContent: html,
     recipients: { listIds: [Number(process.env.BREVO_LISTA)] },
   });
-  await brevo(`/emailCampaigns/${campanha.id}/sendNow`);
-  console.log(`Newsletter enviada para a lista ${process.env.BREVO_LISTA}: ${nomeCampanha}.`);
+  if (agendar) {
+    console.log(`Newsletter agendada no Brevo para ${data} às 6h10 (lista ${process.env.BREVO_LISTA}): ${nomeCampanha}.`);
+  } else {
+    await brevo(`/emailCampaigns/${campanha.id}/sendNow`);
+    console.log(`Newsletter enviada para a lista ${process.env.BREVO_LISTA}: ${nomeCampanha}.`);
+  }
 }

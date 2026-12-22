@@ -745,14 +745,16 @@ async function enderecosOcupados(data) {
 async function chamarNewsletter(dataIso) {
   const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date());
   const hora = +new Intl.DateTimeFormat('en-GB', { timeZone: FUSO, hour: '2-digit', hour12: false }).format(new Date()) % 24;
-  if (dataIso !== hoje || hora < 6) return false;
+  // chama sempre logo depois de publicar a edição de hoje: antes das 6h10 o Brevo agenda o envio para 6h10
+  // (o relógio do GitHub atrasou a newsletter quase 10 h em 21/12)
+  if (dataIso !== hoje) return false;
   await fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/newsletter.yml/dispatches`, {
     method: 'POST',
     headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'the-summit-robo', 'content-type': 'application/json' },
     body: JSON.stringify({ ref: 'main', inputs: { data: dataIso, modo: 'enviar' } }),
     signal: AbortSignal.timeout(30000),
   }).catch((e) => console.log('Newsletter: não consegui chamar o workflow:', e.message));
-  return true;
+  return hora < 6 ? 'agendada' : 'agora';
 }
 
 // ------------------------------------------------------------ 3b. fotos escolhidas pela IA (em segundo plano)
@@ -976,7 +978,7 @@ async function autoPublicar(u) {
   const legenda =
     `✅ <b>Edição Nº ${esc(pub.numero)} no ar</b> (${pub.qtd} matérias)\n🌐 ${site}` +
     (pub.slugManchete ? `\n📰 ${site}/materia/${pub.slugManchete}` : '') +
-    `\n📧 Newsletter: ${newsAgora ? 'saindo agora' : 'sai às 6h10'} (a mesma edição, em rolagem)` +
+    `\n📧 Newsletter: ${newsAgora === 'agora' ? 'saindo agora' : newsAgora === 'agendada' ? 'agendada para 6h10' : 'sai às 6h10'} (a mesma edição, em rolagem)` +
     linhaIg;
   const enviado = await enviarArquivo(chat, pdf, legenda, DEPOIS_PDF).catch(async (e) => (console.log('Telegram:', e.message), enviar(chat, legenda, VOLTAR).catch(() => null)));
   estado.ultimoPdfId = enviado?.document?.file_id || estado.ultimoPdfId;

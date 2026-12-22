@@ -8,6 +8,9 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 ## Estado atual (atualizado em 14/12/2026)
 
+### Horários (22/12)
+- 21/12: a rodada de reserva do GitHub (4h47) rodou às 12h11 e publicou a edição de 22/12 (Nº 28) no dia 21, apagando os posts das 15h, 18h e 21h de 21/12; a newsletter de 21/12 saiu às 15h51 (o agendamento do GitHub atrasou ~10 h). Consertos: rodada agendada usa sempre a data de hoje e não roda depois das 10h; fila nova não apaga pendentes da véspera nem as imagens deles; `instagram.yml` tem o campo `consertar` ("DIA_ERRADO DIA_CERTO") que devolve itens pelo histórico do Gist; a newsletter é chamada logo depois de publicar e, antes das 6h10, fica agendada no próprio Brevo para 6h10.
+
 ### Despertador da Cloudflare (14/12)
 - O relógio do GitHub atrasou ~3 h e pulou horários em 14/12 (a edição das 4h27 não rodou; o post das 9h não saiu). Agora o Worker **`the-summit-despertador`** (conta Cloudflare da marca, código em `cloudflare/despertador/`, cron `4,27,34 * * * *` UTC) chama o GitHub na hora exata, de seg a sex: `diario.yml` às 4h27; `instagram.yml` às 6h, 9h, 12h, 15h, 18h, 21h e 7h30/10h30/13h30/16h30/19h30 (Reels, quando houver). Os horários do próprio GitHub ficam como reserva (rodar duas vezes não repete nada).
 - Secret do Worker: `GITHUB_TOKEN` = chave fina "Despertador Cloudflare" (conta Thesummitodos, só o repo the-summit, Actions: read/write), **vence em ~14/12/2027**: gerar outra e rodar `npx wrangler secret put GITHUB_TOKEN` na pasta `cloudflare/despertador`. Conferir: abrir https://the-summit-despertador.thesummitodos.workers.dev (mostra o que rodaria agora). Testado em 14/12: GitHub aceitou.
