@@ -1,11 +1,12 @@
 // CONFERÊNCIA DOS ROTEIROS DOS VÍDEOS (15/12/2026). Cada erro volta para o agente corrigir.
 //   conferirRoteiro(md):   o roteiro do agente roteirista (roteiro-N.md: FALA + TELA de cada cena)
-//   conferirProducao(obj): o roteiro de produção do agente animador (noticia-N.json, formato "lousa")
+//   conferirProducao(obj): o roteiro de produção do agente animador (noticia-N.json, formato "plano"; os antigos, "lousa")
 
-import { ONDE, caixa } from './lousa.mjs';
+import { LISTA_CENARIOS, ESPECIAIS } from './plano/plano.mjs';
 import { temIcone, ICONES_COM_TEXTO } from './icones.mjs';
 
-const POSES = ['parado', 'andando', 'apontando', 'pensando', 'comemorando', 'preocupado', 'mao_na_cabeca', 'empurrando', 'carregando', 'segurando', 'acenando'];
+const POSES = ['parado', 'andando', 'apontando', 'pensando', 'comemorando', 'preocupado', 'mao_na_cabeca', 'empurrando', 'carregando', 'segurando', 'acenando', 'explicando'];
+const ONDE = Object.fromEntries(['esq_alto', 'alto', 'dir_alto', 'esq', 'centro', 'dir', 'esq_baixo', 'baixo', 'dir_baixo'].map((k) => [k, 1]));
 const TIPOS = ['foto', 'rosto', 'boneco', 'personagem', 'icone', 'numero', 'grafico', 'citacao', 'texto'];
 const contar = (s = '') => String(s).split(/\s+/).filter(Boolean).length;
 const limpo = (s = '') => ` ${String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^\p{L}\p{N}%$]+/gu, ' ').trim()} `;
@@ -52,17 +53,17 @@ export function conferirRoteiro(md) {
     if (!fala) e(`cena ${i + 1}: falta FALA`);
     else if (contar(fala) > 45) e(`cena ${i + 1}: FALA longa demais (${contar(fala)} palavras; até ~30)`);
     if (!cap) e(`cena ${i + 1}: falta o capítulo no título ("### N · ato · capítulo")`);
-    if (!/^\[(QUADRO NOVO|MESMO QUADRO|VISÃO GERAL)\]/i.test(tela)) e(`cena ${i + 1}: a TELA tem que começar com [QUADRO NOVO], [MESMO QUADRO] ou [VISÃO GERAL]`);
-    else if (!/^\[VIS/i.test(tela) && tela.length < 60) e(`cena ${i + 1}: TELA curta demais; descreva o que aparece, onde e em que palavra`);
+    if (!/^\[[^\]]+\]/.test(tela)) e(`cena ${i + 1}: a TELA tem que começar com o cenário entre colchetes: [${LISTA_CENARIOS.join('], [')}]`);
+    else if (!LISTA_CENARIOS.includes(limpo(tela.match(/^\[([^\]]+)\]/)[1]).trim()) && !/^\[(QUADRO NOVO|MESMO QUADRO|VISÃO GERAL)\]/i.test(tela)) e(`cena ${i + 1}: cenário ${tela.match(/^\[[^\]]+\]/)[0]} não existe (use ${LISTA_CENARIOS.join(', ')})`);
+    else if (tela.length < 40) e(`cena ${i + 1}: TELA curta demais; descreva o que aparece, onde e em que palavra`);
     return { ato: a, fala, tela };
   });
   if (cenas.length < 40 || cenas.length > 80) e(`precisa de 45 a 75 cenas (tem ${cenas.length})`);
-  if (cenas[0] && !/^\[QUADRO NOVO\]/i.test(cenas[0].tela)) e('a cena 1 começa com [QUADRO NOVO]');
   proporcoes(cenas, e);
   const fotos = cenas.filter((c) => /\b(foto|retrato)/i.test(c.tela)).length;
   if (fotos < 8) e(`poucas fotos: só ${fotos} cenas pedem foto ou retrato (mínimo 8, ideal 10 a 20). Lugar, prédio ou pessoa pública citados pedem foto`);
-  const gerais = cenas.filter((c) => /^\[VIS/i.test(c.tela)).length;
-  if (gerais < 2) e(`use a [VISÃO GERAL] de 2 a 4 vezes (tem ${gerais})`);
+  const planta = cenas.filter((c) => /^\[planta\]/i.test(c.tela)).length, novo = !/^\[QUADRO NOVO\]/i.test(cenas[0]?.tela || '');
+  if (novo && cenas.length && (planta / cenas.length < 0.3 || planta / cenas.length > 0.7)) e(`alterne os cenários: ${planta} de ${cenas.length} cenas em [planta] (o certo é de 30% a 70%)`);
   return erros;
 }
 
@@ -71,7 +72,8 @@ export function conferirProducao(r) {
   const erros = [];
   const e = (m) => erros.push(m);
   if (/[—–]/.test(JSON.stringify(r))) e('tem travessão (— ou –)');
-  if (r.formato !== 'lousa') e('falta "formato": "lousa"');
+  if (!['plano', 'lousa'].includes(r.formato)) e('falta "formato": "plano"');
+  const plano = r.formato === 'plano';
   if (!r.youtube?.titulo || r.youtube.titulo.length > 100) e('youtube.titulo vazio ou com mais de 100 caracteres');
   if (!r.youtube?.descricao) e('falta youtube.descricao');
   if (!r.miniatura?.texto || !(r.miniatura.pessoa || r.miniatura.foto)) e('miniatura precisa de texto e de pessoa ou foto');
@@ -84,18 +86,18 @@ export function conferirProducao(r) {
   if (cenas.filter((c) => c.capitulo).length < cenas.length) e('preencha "capitulo" em todas as cenas');
   proporcoes(cenas, e);
   const ids = new Set();
-  let q = -1, noQuadro = [];
   let fotos = 0, textos = 0;
   cenas.forEach((c, i) => {
     const E = (m) => e(`cena ${i}: ${m}`);
     const fala = limpo(c.fala);
     if (!c.fala) E('fala vazia');
     else if (contar(c.fala) > 45) E('fala longa demais (até ~30 palavras)');
-    if (!['novo', 'mesmo', 'geral'].includes(c.quadro)) E('"quadro" tem que ser "novo", "mesmo" ou "geral"');
-    if (i === 0 && c.quadro !== 'novo') E('a primeira cena é "quadro": "novo"');
-    if (c.quadro === 'novo' || q < 0) { q++; noQuadro = []; }
+    if (c.cenario && !LISTA_CENARIOS.includes(c.cenario)) E(`cenário "${c.cenario}" não existe (${LISTA_CENARIOS.join(', ')})`);
+    if (plano && !c.cenario) E('falta "cenario"');
     const els = Array.isArray(c.elementos) ? c.elementos : [];
-    if (c.quadro !== 'geral' && !els.length) E('sem elementos: toda cena desenha alguma coisa nova');
+    if (c.quadro !== 'geral' && !els.length) E('sem elementos: toda cena mostra alguma coisa');
+    if (plano && els.length > 5) E(`${els.length} elementos: o máximo é 5 (ideal 1 a 3)`);
+    if (plano && els.filter((x) => x?.boneco || x?.personagem).length > 2) E('no máximo 2 pessoas por cena');
     const temEm = (em, onde) => {
       if (!em) return E(`${onde} sem "em"`);
       if (!fala.includes(limpo(em))) E(`${onde}: "em" = "${em}" não está na fala desta cena`);
@@ -111,27 +113,15 @@ export function conferirProducao(r) {
       if (!ONDE[el.onde]) E(`${nome}: "onde" inválido (${Object.keys(ONDE).join(', ')})`);
       if (el.tam && !['p', 'm', 'g'].includes(el.tam)) E(`${nome}: "tam" é p, m ou g`);
       if (el.boneco && !POSES.includes(el.boneco)) E(`${nome}: pose "${el.boneco}" não existe (${POSES.join(', ')})`);
-      if (el.icone && !temIcone(el.icone) && !ICONES_COM_TEXTO.includes(el.icone)) E(`${nome}: ícone "${el.icone}" não existe`);
-      if (el.item && !temIcone(el.item)) E(`${nome}: item "${el.item}" não é um ícone`);
+      if (el.icone && !temIcone(el.icone) && !ESPECIAIS.includes(el.icone) && !ICONES_COM_TEXTO.includes(el.icone)) E(`${nome}: ícone "${el.icone}" não existe`);
+      if (el.item && !temIcone(el.item) && !['carne', 'recibo'].includes(el.item)) E(`${nome}: item "${el.item}" não é um ícone`);
       if (el.texto != null && contar(String(el.texto).replace(/\*/g, '')) > 6) E(`${nome}: texto longo (até 5 palavras): mostre com desenho`);
       if (el.grafico && !(el.grafico.pontos || []).length) E(`${nome}: gráfico sem pontos`);
       if (el.balao) temEm(el.balao.em, `${nome} (balão)`);
       if (el.vai_para) { temEm(el.vai_para.em, `${nome} (vai_para)`); if (!ONDE[el.vai_para.onde]) E(`${nome}: vai_para.onde inválido`); }
       if (el.foto || el.rosto) fotos++;
       if (el.texto != null) textos++;
-      // espaço no quadro (onde ele fica no fim da cena)
-      const [px, py] = ONDE[el.vai_para?.onde] || ONDE[el.onde] || ONDE.centro;
-      const [w, h] = caixa(el);
-      const cx = px + (+el.dx || 0), cy = py + (+el.dy || 0);
-      const bx = [cx - w / 2, cy - h / 2 - (el.balao ? 120 : 0), w, h + (el.balao ? 120 : 0)];
-      for (const o of noQuadro) {
-        const ix = Math.max(0, Math.min(bx[0] + bx[2], o.b[0] + o.b[2]) - Math.max(bx[0], o.b[0]));
-        const iy = Math.max(0, Math.min(bx[1] + bx[3], o.b[1] + o.b[3]) - Math.max(bx[1], o.b[1]));
-        if (ix * iy > 0.12 * Math.min(bx[2] * bx[3], o.b[2] * o.b[3])) E(`${nome} encosta em "${o.id}" (mesmo quadro): mude "onde"/"dx"/"dy", diminua "tam" ou use "quadro": "novo"`);
-      }
-      noQuadro.push({ id: el.id, b: bx });
     });
-    if (noQuadro.length > 7) E(`o quadro está cheio (${noQuadro.length} coisas): use "quadro": "novo"`);
     (c.setas || []).forEach((s, j) => {
       if (!ids.has(s.de) || !ids.has(s.para)) E(`seta ${j}: "de"/"para" tem que ser id de elemento desta cena ou de antes`);
       temEm(s.em, `seta ${j}`);
@@ -143,6 +133,8 @@ export function conferirProducao(r) {
     });
   });
   if (fotos < 8) e(`poucas fotos e retratos: ${fotos} (mínimo 8, ideal 10 a 20)`);
+  const naPlanta = cenas.filter((c) => c.cenario === 'planta').length;
+  if (plano && cenas.length && (naPlanta / cenas.length < 0.25 || naPlanta / cenas.length > 0.75)) e(`alterne os cenários: ${naPlanta} de ${cenas.length} cenas em "planta" (o certo é de 30% a 70%)`);
   if (textos > Math.ceil(cenas.length / 4)) e(`texto demais na tela: ${textos} elementos "texto" (máximo 1 a cada 4 cenas): troque por desenho, foto ou número`);
   // duração estimada do short (2,6 palavras por segundo + 1 s por cena)
   const sc = (r.short?.cenas || []).filter((i) => cenas[i]);

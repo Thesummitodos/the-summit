@@ -4,8 +4,8 @@
 //   1. baixa as fotos (lugares, prédios) e os retratos (pessoas) de licença livre do Wikimedia Commons;
 //   2. narra cada cena com a voz neural (edge-tts; se falhar, a Faber do Piper) e descobre o instante de cada palavra;
 //   3. cada desenho entra na palavra em que é falado ("em" no roteiro);
-//   4. página da LOUSA (lousa.mjs, 15/12/2026): uma folha só, a câmera passeia pelos quadros; o Chrome fotografa só
-//      os quadros que mudam; o ffmpeg junta com a voz e a trilha.
+//   4. página do ESTILO PLANO (plano/, 22/12/2026, no lugar da lousa): repórter, cenários e legenda; alguns navegadores
+//      em paralelo fotografam os quadros e o ffmpeg junta com a voz, os efeitos e a trilha.
 // Teste visual sem voz: ESTIMAR=1 (tempo estimado e vídeo mudo).
 
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
@@ -13,19 +13,14 @@ import { join, dirname } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { homedir, tmpdir } from 'node:os';
+import { homedir, tmpdir, cpus } from 'node:os';
 import { prepararFala, wav } from '../../minuto/falar.mjs';
-import { paginaLousa, ONDE, origemQuadro } from './lousa.mjs';
+import { linhaPlano, somPlano, paginaPlano } from './plano/plano.mjs';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..', '..');
 const requerer = createRequire(join(RAIZ, 'minuto', 'package.json')); // puppeteer-core e ffmpeg-static vêm do minuto/
 const FPS = 30;
-const ANTES = 0.15; // o desenho entra um pouco antes da palavra (o olho precisa de tempo)
-const ENTRADA = 0.3; // a voz começa logo depois de a cena começar
-const ENTRA_NOVO = 0.9; // quadro novo: a câmera chega antes da voz
-const RESPIRO = 0.45; // silêncio depois de cada fala
-const MIN_CENA = 2.6;
 const MAX_SHORT = 58;
 
 export const FECHO = {
@@ -144,7 +139,7 @@ export function narrar(falas, { fx, cfg = {}, pasta }) {
 }
 
 // ------------------------------------------------------------ em que instante da fala está o trecho "em"
-function quando(fala, audio, em, depoisDe = 0) {
+export function quando(fala, audio, em, depoisDe = 0) {
   if (!em) return null;
   const f = norm(fala), alvo = norm(em).trim();
   let pos = f.indexOf(alvo, depoisDe);
@@ -159,141 +154,6 @@ function quando(fala, audio, em, depoisDe = 0) {
   let k = 0;
   for (let i = 0; i < ws.length; i++) if (ws[i].pos <= pos) k = i;
   return { t: audio.tempos[k] ?? 0, pos };
-}
-
-// ------------------------------------------------------------ linha do tempo da lousa
-// itens: cenas do roteiro com .audio. Devolve elementos (com x, y, t0), setas, marcas, cenas (com câmera) e o áudio.
-export function linhaLousa(itens, { abertura = 0, fecho = null } = {}) {
-  const elementos = [], setas = [], marcas = [], cenas = [], trechos = [];
-  const atual = {}; // id do roteiro -> id único na página (o mais recente com aquele nome)
-  const porId = {};
-  const doQuadro = []; // quadro -> ids
-  const doCapitulo = {}; // capítulo -> quadros
-  let t = abertura, q = -1, n = 0;
-  itens.forEach((c, i) => {
-    const tipo = i === 0 || q < 0 || c.quadro === 'novo' ? 'novo' : c.quadro === 'geral' ? 'geral' : 'mesmo';
-    if (tipo === 'novo') doQuadro[++q] = [];
-    (doCapitulo[c.capitulo || ''] ||= new Set()).add(q);
-    const entrada = tipo === 'novo' ? ENTRA_NOVO : tipo === 'geral' ? 0.8 : ENTRADA;
-    const { audio, fala } = c;
-    // gancho do YouTube: 10 s cravados (respiro curto no fim; a fala é escrita para caber)
-    const dur = c.durMin ? Math.max(c.durMin, entrada + audio.dur + 0.15) : Math.max(MIN_CENA, entrada + audio.dur + RESPIRO);
-    const at = (x) => Math.max(0.05, entrada + x - ANTES);
-    const lim = (x) => Math.min(x, dur - 0.9);
-    // quando cada elemento entra: na palavra "em"; sem "em", espalhado entre os vizinhos
-    const els = (c.elementos || []).filter((e) => e && typeof e === 'object');
-    let cursor = 0;
-    const ach = els.map((e) => {
-      if (e.rapido != null) return 0.15 + e.rapido * 0.18;
-      const r = quando(fala, audio, e.em, cursor);
-      if (r) cursor = r.pos + 1;
-      return r ? at(r.t) : null;
-    });
-    for (let j = 0; j < ach.length; j++) {
-      if (ach[j] != null) continue;
-      const ka = ach.slice(0, j).reduce((acc, x, m) => (x != null ? m : acc), -1);
-      const a = ka >= 0 ? ach[ka] : entrada - 0.1;
-      const kb = ach.findIndex((x, m) => m > j && x != null);
-      const b = kb >= 0 ? ach[kb] : Math.max(a + 0.5, entrada + audio.dur * 0.7);
-      ach[j] = a + ((b - a) * (j - ka)) / ((kb >= 0 ? kb : ach.length) - ka);
-    }
-    // quadro novo nunca fica vazio: o 1º desenho chega junto com a câmera
-    if (tipo === 'novo' && ach.length) {
-      const m = Math.min(...ach);
-      if (m > entrada + 0.5) ach[ach.indexOf(m)] = entrada - 0.15;
-    }
-    const [ox, oy] = origemQuadro(q);
-    els.forEach((e0, j) => {
-      const e = { ...e0 };
-      const nome = String(e.id || `c${i}e${j}`);
-      e.id = `${nome.replace(/[^\w-]/g, '_')}_${n++}`;
-      atual[nome] = e.id;
-      porId[e.id] = e;
-      const [px, py] = ONDE[e.onde] || ONDE.centro;
-      e.x = Math.round(ox + px + (+e.dx || 0));
-      e.y = Math.round(oy + py + (+e.dy || 0));
-      e.t0 = t + lim(ach[j]);
-      if (e.balao) {
-        const r = quando(fala, audio, e.balao.em);
-        e.balao = { ...e.balao, t0: t + lim(r ? Math.max(at(r.t), ach[j] + 0.4) : ach[j] + 0.7) };
-      }
-      if (e.vai_para && ONDE[e.vai_para.onde]) {
-        const r = quando(fala, audio, e.vai_para.em);
-        const [vx, vy] = ONDE[e.vai_para.onde];
-        e.vai = { dx: vx - px, dy: vy - py, t0: t + Math.min(dur - 1.5, r ? Math.max(at(r.t), ach[j] + 0.8) : ach[j] + 1.2) };
-      }
-      elementos.push(e);
-      doQuadro[q].push(e.id);
-    });
-    const idDe = (x) => atual[String(x)];
-    const focoExtra = [];
-    for (const s0 of c.setas || []) {
-      const de = idDe(s0.de), para = idDe(s0.para);
-      if (!de || !para) continue;
-      const r = quando(fala, audio, s0.em);
-      const base = Math.max(porId[de].t0, porId[para].t0) - t + 0.35;
-      setas.push({ de, para, rotulo: s0.rotulo || '', fluxo: s0.fluxo || '', cor: s0.cor || '', curva: s0.curva, t0: t + lim(r ? Math.max(at(r.t), base) : base + 0.2), ate: t + dur });
-      focoExtra.push(de, para);
-    }
-    for (const m0 of c.marcas || []) {
-      const alvo = idDe(m0.alvo);
-      if (!alvo) continue;
-      const r = quando(fala, audio, m0.em);
-      const base = porId[alvo].t0 - t + 0.4;
-      marcas.push({ tipo: m0.tipo || 'circulo', alvo, cor: m0.cor || 'vermelho', t0: t + lim(r ? Math.max(at(r.t), base) : base + 0.3) });
-      focoExtra.push(alvo);
-    }
-    const foco = [...new Set([...(tipo === 'geral' ? [...doCapitulo[c.capitulo || '']].flatMap((k) => doQuadro[k]) : doQuadro[q]), ...focoExtra])];
-    const ws = palavras(fala);
-    // em pé a tela é estreita: a câmera enquadra só o que a cena desenha (e o que as setas dela ligam)
-    const focoCena = [...new Set([...elementos.filter((e) => e.t0 >= t).map((e) => e.id), ...focoExtra])];
-    cenas.push({ ini: t, dur, capitulo: c.capitulo || '', cam: { tipo, foco, focoCena }, legenda: ws.map((w, k) => [w.w.replace(/[<>&*]/g, ''), +(entrada + (audio.tempos[k] ?? 0)).toFixed(3)]) });
-    trechos.push([t + entrada, audio.pcm]);
-    t += dur;
-  });
-  let fim = null;
-  if (fecho) {
-    const dur = Math.max(MIN_CENA, 1.2 + fecho.audio.dur + 0.8);
-    const ws = palavras(fecho.fala);
-    cenas.push({ ini: t, dur, capitulo: '', cam: { tipo: 'geral', tudo: true }, legenda: ws.map((w, k) => [w.w, +(1.2 + (fecho.audio.tempos[k] ?? 0)).toFixed(3)]) });
-    trechos.push([t + 1.2, fecho.audio.pcm]);
-    fim = { t0: t + 1.6, texto: fecho.texto, apoio: fecho.apoio };
-    t += dur;
-  }
-  return { elementos, setas, marcas, cenas, trechos, abertura, fecho: fim, total: t + 0.3, taxa: itens[0]?.audio.taxa || 24000 };
-}
-
-// corte em pé: as cenas escolhidas, cada uma com o que já estava desenhado no quadro dela (entra rapidinho)
-function cenasDoShort(itens, idx) {
-  const quadroDe = [];
-  let q = -1;
-  itens.forEach((c, i) => { if (i === 0 || c.quadro === 'novo') q++; quadroDe[i] = q; });
-  const out = [];
-  let ultimoQ = null;
-  const ja = new Set();
-  for (const i of idx) {
-    const qi = quadroDe[i];
-    const ctx = [];
-    for (let j = 0; j < i; j++) {
-      if (quadroDe[j] !== qi) continue;
-      for (const e of itens[j].elementos || []) if (!ja.has(e)) ctx.push(e);
-    }
-    const contexto = ctx.map((e, k) => {
-      const { balao, vai_para, ...resto } = e;
-      return { ...resto, onde: vai_para?.onde || e.onde, em: null, rapido: k };
-    });
-    ctx.forEach((e) => ja.add(e));
-    (itens[i].elementos || []).forEach((e) => ja.add(e));
-    out.push({ ...itens[i], quadro: qi === ultimoQ ? 'mesmo' : 'novo', elementos: [...contexto, ...(itens[i].elementos || [])] });
-    ultimoQ = qi;
-  }
-  return out;
-}
-
-function mixarVoz({ total, trechos, taxa }) {
-  const buf = Buffer.alloc(Math.ceil(total * taxa) * 2);
-  for (const [ini, pcm] of trechos) pcm.copy(buf, Math.round(ini * taxa) * 2, 0, Math.max(0, Math.min(pcm.length, buf.length - Math.round(ini * taxa) * 2)));
-  return wav(buf, taxa);
 }
 
 // ------------------------------------------------------------ fotos (só licença livre do Wikimedia Commons)
@@ -433,24 +293,36 @@ async function gravar(html, { W, H, total, wavVoz, trilha, mp4, chrome, ffmpeg, 
   const arqVoz = join(pasta, `voz-${W}x${H}.wav`);
   writeFileSync(arqVoz, wavVoz);
   const { default: puppeteer } = await import(requerer.resolve('puppeteer-core'));
+  // estilo plano: todo quadro se mexe, então vários navegadores dividem os quadros
+  const paralelos = Math.max(1, Math.min(4, +process.env.NAVEGADORES || cpus().length));
   const gpu = /brave/.test(chrome) ? ['--ignore-gpu-blocklist', '--enable-gpu-rasterization'] : [];
-  const nav = await puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', ...gpu] });
-  const pg = await nav.newPage();
+  const navs = [];
+  const fechar = () => Promise.all(navs.map((n) => n.close().catch(() => {})));
   const errosPg = [];
-  pg.on('pageerror', (e) => errosPg.push(e.message));
-  await pg.setViewport({ width: W, height: H });
-  await pg.goto('file://' + arqHtml, { waitUntil: 'networkidle0', timeout: 120000 });
-  await pg.waitForFunction(() => typeof window.render === 'function' || window.ERRO_LOUSA, { timeout: 60000 }).catch(() => {});
-  const erro = await pg.evaluate(() => (typeof window.render === 'function' ? '' : window.ERRO_LOUSA || 'render não existe'));
-  if (erro) {
-    await nav.close();
-    throw new Error(`a página do vídeo tem erro: ${(errosPg.join(' | ') + ' ' + erro).slice(0, 400)}`);
+  const abrir = async () => {
+    const nav = await puppeteer.launch({ executablePath: chrome, args: ['--no-sandbox', '--disable-dev-shm-usage', '--hide-scrollbars', ...gpu] });
+    navs.push(nav);
+    const pg = await nav.newPage();
+    pg.on('pageerror', (e) => errosPg.push(e.message));
+    await pg.setViewport({ width: W, height: H });
+    await pg.goto('file://' + arqHtml, { waitUntil: 'networkidle0', timeout: 120000 });
+    await pg.waitForFunction(() => typeof window.render === 'function' || window.ERRO_LOUSA, { timeout: 60000 }).catch(() => {});
+    const erro = await pg.evaluate(() => (typeof window.render === 'function' ? '' : window.ERRO_LOUSA || 'render não existe'));
+    if (erro) throw new Error(`a página do vídeo tem erro: ${(errosPg.join(' | ') + ' ' + erro).slice(0, 400)}`);
+    return pg;
+  };
+  let pgs;
+  try {
+    pgs = await Promise.all(Array.from({ length: paralelos }, abrir));
+  } catch (e) {
+    await fechar();
+    throw e;
   }
   const nvenc = /nvenc/.test(ffmpeg);
   const temTrilha = trilha && existsSync(trilha);
   const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', arqVoz,
     ...(temTrilha ? ['-stream_loop', '-1', '-i', trilha] : []),
-    '-filter_complex', `[1:a]volume=1.4,apad[voz]` + (temTrilha ? `;[2:a]volume=0.07,afade=t=in:st=0:d=1,afade=t=out:st=${(total - 2).toFixed(2)}:d=2[mus];[voz][mus]amix=inputs=2:duration=first:normalize=0[a]` : ';[voz]anull[a]'),
+    '-filter_complex', `[1:a]volume=1.4,apad[voz]` + (temTrilha ? `;[2:a]volume=0.07,afade=t=in:st=0:d=1,afade=t=out:st=${(total - 2).toFixed(2)}:d=2[mus];[voz][mus]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]` : ';[voz]alimiter=limit=0.95[a]'),
     '-map', '0:v', '-map', '[a]', '-t', total.toFixed(2),
     ...(nvenc ? ['-c:v', 'h264_nvenc', '-preset', 'p5', '-cq', '23'] : ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-threads', '2']),
     '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', mp4];
@@ -459,23 +331,23 @@ async function gravar(html, { W, H, total, wavVoz, trilha, mp4, chrome, ffmpeg, 
   fim.catch(() => {});
   ff.stdin.on('error', () => {});
   const quadros = Math.ceil(total * FPS);
-  let ultimo = null, animAntes = true, fotos = 0;
-  for (let i = 0; i < quadros; i++) {
-    const anim = await pg.evaluate((x) => window.render(x), i / FPS);
-    // parado e já fotografado parado: repete o último quadro (economiza muito tempo)
-    if (anim || animAntes || !ultimo) {
-      ultimo = await pg.screenshot({ type: 'jpeg', quality: 90 });
-      fotos++;
-    }
-    animAntes = anim;
-    if (ff.exitCode !== null) break;
-    if (!ff.stdin.write(ultimo)) await new Promise((r) => ff.stdin.once('drain', r));
-  }
-  ff.stdin.end();
+  let fotos = 0;
   try {
+    for (let i = 0; i < quadros && ff.exitCode === null; i += pgs.length) {
+      const lote = await Promise.all(pgs.slice(0, quadros - i).map(async (pg, k) => {
+        await pg.evaluate((x) => window.render(x), (i + k) / FPS);
+        return pg.screenshot({ type: 'jpeg', quality: 90, optimizeForSpeed: true });
+      }));
+      for (const f of lote) {
+        fotos++;
+        if (!ff.stdin.write(f)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), fim.catch(() => {})]);
+      }
+    }
+    ff.stdin.end();
     await fim;
   } finally {
-    await nav.close();
+    ff.stdin.end();
+    await fechar();
   }
   if (errosPg.length) console.log(`  avisos da página: ${errosPg.join(' | ').slice(0, 300)}`);
   return { quadros, fotos };
@@ -621,7 +493,8 @@ export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', ma
   const fx = ferramentas();
   if (!fx.chrome || !fx.ffmpeg) throw new Error(`faltam ferramentas: ${[!fx.chrome && 'Chrome', !fx.ffmpeg && 'ffmpeg'].filter(Boolean).join(', ')}`);
   roteiro = structuredClone(roteiro);
-  const cenas = roteiro.cenas.filter((c) => c.fala);
+  // no estilo plano não há quadros: "novo" = troca de capítulo (é onde os ganchos entram)
+  const cenas = roteiro.cenas.filter((c) => c.fala).map((c, i, l) => ({ ...c, quadro: i && l[i - 1].capitulo === c.capitulo ? 'mesmo' : 'novo' }));
   const falta = await fotosDoRoteiro({ cenas }, PASTA_FOTOS);
   if (falta.length) console.log(`  sem foto livre (vira desenho): ${falta.join(', ')}`);
   // sem YouTube (pausa): o corte em pé termina chamando para seguir o perfil, não para o canal
@@ -640,10 +513,11 @@ export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', ma
   const res = {};
 
   if (!so || so === 'longo') {
-    const L = linhaLousa(itensLongo, { abertura: 1.8, fecho: fechoD });
-    const html = paginaLousa(L, { formato: 'deitado', editoria });
+    const L = linhaPlano(itensLongo, { quando, fecho: fechoD });
+    const som = somPlano(L);
+    const html = paginaPlano(L, { boca: som.boca });
     const mp4 = join(pasta, 'longo.mp4');
-    const g = await gravar(html, { W: 1920, H: 1080, total: L.total, wavVoz: mixarVoz(L), trilha, mp4, ...fx, pasta });
+    const g = await gravar(html, { W: 1920, H: 1080, total: L.total, wavVoz: wav(som.pcm, L.taxa), trilha, mp4, ...fx, pasta });
     res.longo = { mp4, dur: L.total, ...g };
     console.log(`  longo: ${L.total.toFixed(1)} s, ${g.fotos}/${g.quadros} quadros fotografados`);
   }
@@ -652,18 +526,19 @@ export async function montarVideos(roteiro, { pasta, cfg = {}, editoria = '', ma
     let idx = (roteiro.short?.cenas || []).filter((i) => itens[i]);
     if (!idx.length) idx = itens.map((_, i) => i);
     const sel = [];
-    let soma = Math.max(MIN_CENA, 1.2 + fechoE.audio.dur + 0.8);
+    let soma = 0.45 + fechoE.audio.dur + 1.1;
     for (const i of idx) {
-      const d = Math.max(MIN_CENA, ENTRA_NOVO + itens[i].audio.dur + RESPIRO);
+      const d = Math.max(1.6, 0.42 + itens[i].audio.dur + 0.22);
       if (soma + d > MAX_SHORT) break;
       sel.push(i);
       soma += d;
     }
     if (!sel.length) throw new Error('o corte em pé não coube em 60 s (a 1ª cena do short é longa demais)');
-    const L = linhaLousa(cenasDoShort(itens, sel), { fecho: fechoE });
-    const html = paginaLousa(L, { formato: 'empe', editoria, manchete: roteiro.short?.manchete || manchete });
+    const L = linhaPlano(sel.map((i) => itens[i]), { quando, empe: true, fecho: fechoE, manchete: roteiro.short?.manchete || manchete });
+    const som = somPlano(L);
+    const html = paginaPlano(L, { boca: som.boca, empe: true });
     const mp4 = join(pasta, 'short.mp4');
-    const g = await gravar(html, { W: 1080, H: 1920, total: L.total, wavVoz: mixarVoz(L), trilha, mp4, ...fx, pasta });
+    const g = await gravar(html, { W: 1080, H: 1920, total: L.total, wavVoz: wav(som.pcm, L.taxa), trilha, mp4, ...fx, pasta });
     res.short = { mp4, dur: L.total, ...g };
     console.log(`  short: ${L.total.toFixed(1)} s, ${g.fotos}/${g.quadros} quadros fotografados`);
   }

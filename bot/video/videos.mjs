@@ -3,7 +3,7 @@
 //   preparar  separa cada notícia da edição (edicoes-claude/AAAA-MM-DD.txt) em edicoes-claude/videos/AAAA-MM-DD/
 //             materia-N.txt (N = mesma numeração dos posts avulsos do Instagram: as matérias que não são opinião)
 //   (dois agentes do Claude, em .claude/agents/: o roteirista pesquisa e escreve roteiro-N.md, com a FALA e a TELA de
-//    cada cena; o animador transforma em noticia-N.json, que o programa desenha na lousa)
+//    cada cena; o animador transforma em noticia-N.json, que o programa desenha no estilo plano)
 //   conferir-roteiro / conferir [N]  confere o roteiro do roteirista / o do animador (conferir.mjs); erro = o agente corrige
 //   fotos N   diz quais fotos e retratos do noticia-N.json não existem no Commons
 //   montar    monta todos os vídeos (deitado, em pé e miniatura). Se UM falhar, nada é postado.

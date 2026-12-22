@@ -1,6 +1,6 @@
 ---
 name: animador-video
-description: Animador dos vídeos do The Summit. Transforma o roteiro pronto (roteiro-N.md, escrito pelo agente roteirista-video) no roteiro de produção noticia-N.json, que o programa desenha na lousa (fotos, retratos, bonecos, ícones, setas, câmera). Use depois do roteirista, quando pedirem para preparar ou animar o vídeo de uma notícia.
+description: Animador dos vídeos do The Summit. Transforma o roteiro pronto (roteiro-N.md, escrito pelo agente roteirista-video) no roteiro de produção noticia-N.json, que o programa desenha no estilo plano (repórter, cenários, fotos, retratos, ícones, setas). Use depois do roteirista, quando pedirem para preparar ou animar o vídeo de uma notícia.
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -8,7 +8,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 
 Você recebe o roteiro do roteirista (`edicoes-claude/videos/AAAA-MM-DD/roteiro-N.md`: para cada cena, a FALA e a
 descrição da TELA) e escreve o **roteiro de produção** `edicoes-claude/videos/AAAA-MM-DD/noticia-N.json`, que o
-programa (`bot/video/video.mjs` + `bot/video/lousa.mjs`) desenha sozinho.
+programa (`bot/video/video.mjs` + `bot/video/plano/`) desenha sozinho.
 
 - **Não mude o conteúdo**: a FALA vai igualzinha (pode só corrigir um erro de digitação ou tirar um travessão).
   Título, descrição, tags, miniatura, short e fontes vêm do cabeçalho do roteiro.
@@ -23,27 +23,27 @@ programa (`bot/video/video.mjs` + `bot/video/lousa.mjs`) desenha sozinho.
   na Wikipédia: "Copacabana", "Supremo Tribunal Federal", "Port of Santos") ou ponha um ícone no lugar.
 - Grave o arquivo cedo (mesmo incompleto) e vá completando. Não faça commit.
 
-## Como a lousa funciona
-O vídeo é uma folha só, dividida em **quadros** de 1600 x 900. Cada cena coloca **elementos** num quadro; nada
-some. A câmera enquadra sozinha o que está no quadro (e o que as setas da cena ligam). Os quadros ficam em
-zigue-zague (4 para a direita, desce, 4 para a esquerda...), então o quadro novo é sempre vizinho do anterior.
+## Como o vídeo funciona (estilo plano, aprovado pelo Henrique em 22/12/2026)
+Desenho animado colorido, como o Short "Como Diminuir o Calor Dentro de Casa". Cada cena é um **plano próprio**: tem um
+cenário e de 1 a 5 coisas, e a cena seguinte troca tudo (nada fica acumulando). O **repórter do The Summit** (jaqueta
+vermelha, óculos, crachá) é o personagem fixo: mexe a boca com a narração e entra sozinho nas cenas com espaço. A
+legenda com a palavra-chave em laranja, a câmera, as trocas de cena e os efeitos são automáticos. O programa também
+arruma as posições e os tamanhos sozinho, no vídeo deitado e no vídeo em pé.
 
-`quadro` de cada cena:
-- `"novo"`: a câmera vai para um quadro vazio ao lado (a cena 1 é sempre `"novo"`);
-- `"mesmo"`: continua no quadro atual, acrescentando coisas nos lugares livres (a câmera se ajusta);
-- `"geral"`: não precisa de elementos novos; a câmera se afasta e mostra todos os quadros do capítulo atual
-  (pode ter `setas` e `marcas` novas ligando coisas de quadros diferentes).
+`cenario` de cada cena (obrigatório): `planta` (fundo verde-escuro quadriculado: para EXPLICAR com números, gráficos, setas, datas, fotos e citações), `sala`
+  (casa da pessoa, conta, família), `escritorio` (empresa, banco, trabalho), `rua` (cidade, dia a dia), `comercio` (rua de
+  lojas), `campo` (agro, clima), `congresso` (Brasília, política), `tribunal` (STF, Justiça), `hospital`, `escola`, `igreja`.
+- **Alterne**: de 30% a 70% das cenas em `planta`, e nunca mais de 4 seguidas no mesmo cenário.
+- Cena com gráfico, citação ou 2 setas ou mais fica melhor na `planta`.
 
-`onde` (posição no quadro): `esq_alto`, `alto`, `dir_alto`, `esq`, `centro`, `dir`, `esq_baixo`, `baixo`,
-`dir_baixo`. Ajuste fino opcional: `dx`, `dy` (em pixels, de -200 a 200). Dois elementos no mesmo quadro não podem
-se encostar (o conferir avisa): coisa grande ocupa espaço, então use `tam` com cuidado (`p`, `m` padrão, `g`).
-Coisas que costumam caber num quadro: 3 fotos médias em `esq`/`centro`/`dir`; ou 1 foto grande no `centro` e 2
-bonecos nos cantos de baixo; ou 2 bonecos em `esq`/`dir` com uma seta entre eles e um número no `alto`.
+`onde` diz só a **ordem** na tela (`esq`, `centro`, `dir`; `alto` fica acima de `baixo`): `esq_alto`, `alto`, `dir_alto`, `esq`,
+`centro`, `dir`, `esq_baixo`, `baixo`, `dir_baixo`. `tam`: `p`, `m` (padrão), `g`.
+**Ideal: 1 a 3 elementos por cena** (máximo 5, e no máximo 2 pessoas). Menos coisas = maiores e mais bonitas.
 
 ## Formato do `noticia-N.json`
 ```json
 {
-  "formato": "lousa",
+  "formato": "plano",
   "noticia": 4,
   "titulo": "título da matéria",
   "editoria": "Rio de Janeiro · Segurança",
@@ -54,11 +54,10 @@ bonecos nos cantos de baixo; ou 2 bonecos em `esq`/`dir` com uma seta entre eles
   "fontes": [ { "veiculo": "Agência Brasil", "titulo": "...", "url": "https://..." } ],
   "cenas": [
     {
-      "ato": "inicio", "capitulo": "Como tudo *começou*.", "quadro": "novo",
+      "ato": "inicio", "capitulo": "Como tudo *começou*.", "cenario": "rua",
       "fala": "Domingo de sol no Rio. Você desce para a praia com a mochila nas costas.",
       "elementos": [
-        { "id": "voce", "boneco": "andando", "item": "sacola", "onde": "esq", "tam": "g", "rotulo": "Você", "em": "Você",
-          "vai_para": { "onde": "centro", "em": "desce" } },
+        { "id": "voce", "boneco": "andando", "item": "sacola", "onde": "esq", "tam": "g", "rotulo": "Você", "em": "Você" },
         { "id": "copa", "foto": "Copacabana beach", "legenda": "Copacabana", "onde": "dir", "em": "praia" }
       ],
       "setas": [ { "de": "voce", "para": "copa", "em": "praia" } ],
@@ -71,39 +70,42 @@ bonecos nos cantos de baixo; ou 2 bonecos em `esq`/`dir` com uma seta entre eles
 - `em`: o trecho da `fala` (copiado igualzinho, 1 a 3 palavras) em que o elemento aparece. **Obrigatório em todo
   elemento, seta e marca**, e tem que existir na fala daquela cena.
 - `id`: único no vídeo inteiro, curto, sem espaço (`copa`, `stf`, `voce2`). Setas e marcas podem apontar para
-  elementos de cenas anteriores (até de outro quadro: a câmera se afasta para mostrar os dois; prefira o quadro
-  vizinho, porque seta muito comprida atravessa a lousa).
+  elementos de cenas anteriores: o elemento citado volta a aparecer na cena (conta no máximo de 5).
+- `destaque` (opcional, na cena): lista de palavras da fala que saem em laranja na legenda. Números e as palavras dos
+  `em` já saem sozinhos.
 
 ### Elementos (cada um tem UM destes tipos)
 | tipo | campos | observação |
 |---|---|---|
-| `foto` | `"foto": "o que buscar"`, `legenda` (1 a 3 palavras, opcional), `reserva` (ícone se não houver foto) | polaroide com fita e crédito "Imagem:". Busca no Wikimedia Commons: nome de lugar ou prédio **sempre com a cidade ou o país**, para não vir um lugar com o mesmo nome em outro país ("Praia de Copacabana Rio de Janeiro", não só "Copacabana", que traz a da Bolívia; "Palácio do Planalto Brasília"). Não repita a mesma busca em duas fotos. Tamanhos: p 300, m 430, g 620 px de largura. |
+| `foto` | `"foto": "o que buscar"`, `legenda` (1 a 3 palavras, opcional), `reserva` (ícone se não houver foto) | polaroide com crédito "Imagem:". Busca no Wikimedia Commons: nome de lugar ou prédio **sempre com a cidade ou o país**, para não vir um lugar com o mesmo nome em outro país ("Praia de Copacabana Rio de Janeiro", não só "Copacabana", que traz a da Bolívia; "Palácio do Planalto Brasília"). Não repita a mesma busca em duas fotos. |
 | `rosto` | `"rosto": "Nome como na Wikipédia"`, `rotulo` (o nome) | retrato real em círculo. Sem retrato livre vira o personagem de terno. |
-| `boneco` | `"boneco": "pose"`, `item`, `cor` (preto, vermelho, verde, cinza, dourado), `espelhar` (true: olha para a esquerda), `rotulo`, `balao`, `vai_para` | poses: parado, andando, apontando, pensando, comemorando, preocupado, mao_na_cabeca, empurrando, carregando, segurando, acenando. `item` (com "segurando"): celular, nota, moeda, documento, pacote, sacola, cartao... |
+| `boneco` | `"boneco": "pose"`, `item`, `rotulo`, `balao`, `pele` (clara, media, morena, escura) | **sem `rotulo` ou com `"Você"` é o repórter**; com outro rótulo é outra pessoa (a mesma, com o mesmo rótulo, no vídeo todo). Poses: parado, explicando, andando, apontando, pensando, comemorando, preocupado, mao_na_cabeca, empurrando, carregando, segurando, acenando. `item` (com "segurando"): celular, nota, moeda, documento, pacote, sacola, cartao... |
 | `personagem` | `"personagem": { "oculos": false, "mulher": false }`, `rotulo` | autoridade sem retrato. |
 | `icone` | `"icone": "nome"`, `rotulo`; ícones com texto: `"texto_icone": "..."` | lista no fim. Com texto: etiqueta, carimbo, folhinha ("DEZ\|16"), placa, caixa, botao_texto. |
 | `numero` | `"numero": "769"` (ou "R$ 48 bi", "11%", "2.635"), `rotulo` | conta do zero até o valor. |
-| `grafico` | `"grafico": { "tipo": "barras" ou "linha", "pontos": [ { "rotulo", "valor" (número), "texto" } ], "destaque": índice }` | só números das fontes. Ocupa quase meio quadro. |
+| `grafico` | `"grafico": { "tipo": "barras" ou "linha", "pontos": [ { "rotulo", "valor" (número), "texto" } ], "destaque": índice }` | só números das fontes. Use sozinho ou com mais 1 coisa. |
 | `citacao` | `"citacao": { "texto": "frase exata", "autor": "Nome, cargo" }` | nota de papel. |
 | `texto` | `"texto": "Só *11%* na areia"` | 2 a 5 palavras, `*palavra*` em vermelho. No máximo 1 a cada 4 cenas. |
 
 Extras de qualquer elemento: `tam` (`p`, `m`, `g`), `rotulo` (1 a 3 palavras embaixo; `*palavra*` em vermelho),
-`balao`: `{ "texto": "até 4 palavras", "em": "...", "tipo": "fala" ou "pensa" }` (fica em cima do elemento:
-deixe espaço livre acima), `vai_para`: `{ "onde": "...", "em": "..." }` (o elemento anda até lá; o boneco
-caminha).
+`balao`: `{ "texto": "até 4 palavras", "em": "...", "tipo": "fala" ou "pensa" }` (só em boneco e personagem).
 
 ### Setas e marcas
-- `setas`: `{ "de": "id", "para": "id", "rotulo": "1 ou 2 palavras", "em": "...", "fluxo": "moeda", "cor": "vermelho", "curva": 1 }`.
+- `setas`: `{ "de": "id", "para": "id", "rotulo": "1 ou 2 palavras", "em": "...", "fluxo": "moeda", "cor": "vermelho" }`.
   `fluxo` (opcional): um ícone que corre pela seta (moeda, nota, documento, pacote, imposto, dinheiro...). `cor`:
-  preto (padrão), vermelho, verde. `curva`: 1 padrão, 0 reta, -1 para o outro lado (use quando duas setas se
-  cruzam).
+  preto (padrão), vermelho, verde. No máximo 2 setas por cena.
 - `marcas`: `{ "alvo": "id", "tipo": "circulo" | "x" | "sublinha", "em": "...", "cor": "vermelho" }`.
 
 ## Conferência (o `conferir` cobra)
 JSON válido, sem travessão; título do YouTube até 100 caracteres; miniatura com `modelo`, `texto` de 2 a 4 palavras (copie do cabeçalho do roteiro; ela também vira a capa do Reel) e `pessoa` ou `foto`; 40 a 80 cenas;
-1.050 a 1.600 palavras; atos em ordem e nas proporções; capítulo em toda cena; `quadro` válido; elementos
-válidos, com `em` que está na fala; ids únicos; setas e marcas apontando para ids que já existem; nada se
-encostando no mesmo quadro; pelo menos 8 fotos/retratos no vídeo; pouco texto; short de até ~50 s.
+1.050 a 1.600 palavras; atos em ordem e nas proporções; capítulo e `cenario` em toda cena, com os cenários alternados; elementos
+válidos, com `em` que está na fala; ids únicos; setas e marcas apontando para ids que já existem; no máximo 5 elementos e 2 pessoas por cena; pelo menos 8 fotos/retratos no vídeo; pouco texto; short de até ~50 s.
+
+**Objetos animados** (use sempre que couber, são os mais bonitos): `loja_fechada` (a porta de enrolar desce e aparece
+"FECHADA"), `pote_dinheiro` (um pote que esvazia, para prejuízo ou dinheiro que sumiu), `geladeira`, `carne` (carnê de prestação),
+`recibo` (comprovante). `carne` e `recibo` também servem de `item` na mão da pessoa.
+
+**Ícone `loja`**: com `rotulo` começando em maiúscula (até 14 letras), o nome vai na fachada.
 
 **Ícones**: pessoa, grupo, trabalhador, tribunal, congresso, governo, empresa, fabrica, banco, dinheiro, moedas,
 documento, lei, martelo, casa, escola, hospital, igreja, celular, carrinho, mundo, grafico, queda, relogio,

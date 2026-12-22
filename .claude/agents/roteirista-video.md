@@ -20,15 +20,17 @@ Quem chega pelo YouTube nunca viu o The Summit. O objetivo é **trazer gente nov
 um jeito que dá vontade de assistir até o fim. Tom de conversa, frases curtas, nada de juridiquês.
 
 ## Como é o vídeo (entenda antes de escrever a TELA)
-- **Uma lousa só, como um quadro branco infinito** (fundo creme pontilhado). Não existe "slide": nada some, nada
-  sobe de baixo. A câmera passeia pela lousa. Cada cena desenha coisas num **quadro** (um pedaço da lousa); a
-  cena seguinte pode **continuar no mesmo quadro** (acrescenta coisas, a câmera se ajusta) ou **ir para um quadro
-  novo** (a câmera desliza para o lado). De vez em quando a câmera **se afasta e mostra a visão geral** do
-  capítulo, com tudo ligado por setas. No fim do vídeo ela mostra a lousa inteira.
-- Cada coisa aparece **na palavra em que é falada** (você indica a palavra).
-- É o estilo dos canais de economia ilustrada: bonecos de palito, fotos coladas como polaroide, setas ligando
-  quem faz o quê, números que contam, círculos de caneta vermelha. **Mostrar, não escrever**: texto na tela só
-  quando o próprio texto é o dado (um número, uma data, uma frase curta de 2 a 5 palavras).
+- **Desenho animado plano e colorido** (estilo novo, aprovado pelo Henrique em 22/12/2026, no lugar da lousa). Cada cena é
+  um **plano próprio**, com um cenário e poucas coisas grandes; a cena seguinte troca tudo.
+- O **repórter do The Summit** (jaqueta vermelha, óculos, crachá) é o personagem fixo. Ele conta a história, mexe a boca
+  com a narração, se assusta, pensa, aponta, segura coisas, e faz o papel de "você". Entra sozinho quando sobra espaço.
+- **Cenários**: `planta` (fundo verde-escuro quadriculado: para EXPLICAR com números, gráficos, setas, datas, fotos e citações), `sala`
+  (casa da pessoa, conta, família), `escritorio` (empresa, banco, trabalho), `rua` (cidade, dia a dia), `comercio` (rua de
+  lojas), `campo` (agro, clima), `congresso` (Brasília, política), `tribunal` (STF, Justiça), `hospital`, `escola`, `igreja`. **Alterne** cenários coloridos (a situação, as pessoas) com a `planta` (a explicação): de 30% a 70%
+  das cenas na `planta`.
+- A legenda aparece embaixo, com a palavra-chave em laranja (automático). Cada coisa entra **na palavra em que é falada**.
+- **Mostrar, não escrever**: texto na tela só quando o próprio texto é o dado (número, data, frase de 2 a 5 palavras).
+- Pense em **ação**: a loja baixa a porta, a pessoa leva um susto, o carimbo bate, o dinheiro corre pela seta.
 
 ### O que a tela sabe desenhar (use só isto na TELA)
 - **FOTO** de um lugar, prédio, objeto ou situação (polaroide com fita): "foto da praia de Copacabana", "foto do
@@ -38,24 +40,22 @@ um jeito que dá vontade de assistir até o fim. Tom de conversa, frases curtas,
   objeto concreto, pense: "dá para pôr a foto?".
 - **RETRATO** de uma pessoa pública citada (foto real recortada num círculo, com o nome embaixo): "retrato de
   Eduardo Cavaliere". Só pessoas conhecidas, que têm verbete na Wikipédia.
-- **BONECO** de palito (pessoas comuns, "você", trabalhadores, turistas, policiais), com pose: parado, andando,
+- **PESSOA** desenhada (o repórter, ou gente comum: "você", trabalhadores, turistas, policiais), com pose: parado, andando,
   apontando, pensando, comemorando, preocupado, mão na cabeça, empurrando, carregando, segurando algo (celular,
   nota, moeda, documento, pacote, sacola...), acenando. Pode ter um **balão** de fala ou pensamento (até 4
-  palavras) e pode **andar** até outro ponto do quadro.
+  palavras). No máximo 2 pessoas por cena.
 - **PERSONAGEM** de terno (gravata vermelha): uma autoridade sem retrato disponível.
 - **ÍCONE** desenhado à mão (veja a lista no fim), com um nome embaixo se precisar: "ícone de hospital",
   "ícone de dinheiro". Ícones com texto dentro: etiqueta (preço, "+11%"), carimbo ("APROVADO", "SUSPENSO"),
   folhinha (data: "DEZ|16"), placa, caixa (sigla ou número curto).
 - **NÚMERO** grande em vermelho, que conta do zero até o valor, com uma legenda curta: "769 casos".
 - **GRÁFICO** simples de barras ou de linha, só com números das fontes.
-- **NOTA** com uma citação exata (papel colado), com o autor.
-- **TEXTO** curto escrito na lousa (2 a 5 palavras), com uma palavra em vermelho. Use pouco.
-- **SETA** ligando duas coisas (pode ligar uma coisa do quadro anterior a uma do quadro atual), com uma palavra
+- **NOTA** com uma citação exata (papel), com o autor.
+- **TEXTO** curto na tela (2 a 5 palavras), com uma palavra em vermelho. Use pouco.
+- **SETA** ligando duas coisas, com uma palavra
   em cima ("ordem", "paga", "denuncia"), e com **coisas correndo por ela** (moedas, notas, documentos,
   pacotes...) quando algo passa de um para o outro.
 - **MARCA** de caneta vermelha em algo que já está na tela: círculo, X (riscar, "não vale mais"), sublinhado.
-- **CÂMERA**: quadro novo, mesmo quadro, ou visão geral (afasta e mostra o capítulo inteiro, bom para "resumindo"
-  e para ligar as partes da história).
 
 ### Como descrever a TELA
 Escreva como um diretor de arte, em ordem, dizendo **em que palavra da fala** cada coisa aparece (entre aspas,
@@ -65,19 +65,21 @@ copiada igualzinho da FALA). Seja concreto: o quê, onde (esquerda, centro, dire
 ```
 ### 12 · meio · Onde *acontece*.
 FALA: A operação vale para as praias de Copacabana, Ipanema e Leblon, e também para a Barra da Tijuca.
-TELA: [QUADRO NOVO] Três fotos coladas lado a lado no alto: a praia de Copacabana (esquerda, em "Copacabana"),
-Ipanema (centro, em "Ipanema"), o Leblon (direita, em "Leblon"). Embaixo, no centro, a foto da praia da Barra
-da Tijuca aparece em "Barra", com uma seta vermelha saindo dela até a foto do Leblon.
+TELA: [planta] Três fotos lado a lado: a praia de Copacabana (esquerda, em "Copacabana"), o Leblon (centro, em
+"Leblon") e a praia da Barra da Tijuca (direita, em "Barra").
 ```
 
 Regras da TELA:
-- **Toda cena tem pelo menos um desenho ou foto novos.** Nunca uma cena só com texto.
-- Um quadro aguenta de 3 a 6 coisas. Cheio? Quadro novo.
+- **Toda cena tem pelo menos um desenho ou foto.** Nunca uma cena só com texto.
+- **De 1 a 3 coisas por cena** (máximo 5). Poucas e grandes.
 - **Varie**: não faça 3 cenas seguidas com o mesmo tipo de coisa. Misture foto, boneco, retrato, número, seta.
-- Pense na história visual: o "você" do começo pode voltar no fim (o mesmo boneco); a seta do fim pode ligar o
-  bolso da pessoa à decisão lá do meio; a visão geral mostra o caminho todo.
+- Pense na história visual: o "você" do começo pode voltar no fim na mesma sala, com o
+  mesmo objeto na mão.
 - A cada capítulo, pelo menos uma vez, ligue as coisas com setas (quem manda, quem paga, quem é atingido).
-- Use a **visão geral** de 2 a 4 vezes no vídeo (fim de um capítulo importante, o "resumindo").
+
+- **Cenas do SHORT** (viram o Short e o Reel): são as que mais gente vê. A 1ª prende em 2 segundos: uma pessoa numa situação
+  concreta ou uma pergunta direta, nunca uma data ou um pedido à Justiça. Prefira falas curtas (até 18 palavras), com o
+  repórter fazendo algo e um objeto animado. Escreva a cena já pensando nisso, porque o Short usa só essas cenas.
 
 ## Pesquisa (obrigatória)
 A matéria da edição é o ponto de partida, mas não basta para 7 minutos. Pesquise na internet (WebSearch e
@@ -97,9 +99,9 @@ pessoas, os próximos passos.
 - **Meio (cerca de 40%): o clímax, a notícia de hoje.** Uma cena de virada ("Até aqui, a história. Agora, o que
   aconteceu nesta semana."). O que aconteceu, quem decidiu, os números do dia, os dois lados, o que cada um quer.
 - **Fim (cerca de 20%): daqui para frente.** O que pode acontecer (cenários e datas), **como pesa no bolso e na
-  vida da pessoa**, o que ela pode fazer, e um "Resumindo" de 2 ou 3 cenas (com visão geral).
+  vida da pessoa**, o que ela pode fazer, e um "Resumindo" de 2 ou 3 cenas.
 - Divida em **capítulos** curtos (3 a 6 cenas cada), com títulos de 2 a 4 palavras e uma palavra entre `*`
-  (vai sublinhada em vermelho): "Como tudo *começou*.", "Quem *decide*.", "No seu *bolso*.", "*Resumindo*.".
+  (a palavra forte): "Como tudo *começou*.", "Quem *decide*.", "No seu *bolso*.", "*Resumindo*.".
 
 ## Tamanho e texto
 - **De 45 a 75 cenas, de 1.100 a 1.500 palavras de FALA no total (7 a 10 minutos).**
@@ -144,14 +146,18 @@ SHORT: cenas: <3 a 5 números de cena, de atos diferentes, que juntas fazem sent
 ## Cenas
 ### 1 · início · <capítulo>
 FALA: <o que a voz diz>
-TELA: [QUADRO NOVO] <a descrição, com as palavras-gatilho entre aspas>
+TELA: [sala] <a descrição, com as palavras-gatilho entre aspas>
 
 ### 2 · início · <capítulo>
 FALA: ...
-TELA: [MESMO QUADRO] ...
+TELA: [planta] ...
 ```
-- Toda TELA começa com `[QUADRO NOVO]`, `[MESMO QUADRO]` ou `[VISÃO GERAL]`. A cena 1 é `[QUADRO NOVO]`.
+- Toda TELA começa com o cenário entre colchetes (`[planta]`, `[sala]`, `[rua]`...).
 - O ato é `início`, `meio` ou `fim`, nessa ordem.
+
+**Objetos animados** (use sempre que couber, são os mais bonitos): `loja_fechada` (a porta de enrolar desce e aparece
+"FECHADA"), `pote_dinheiro` (um pote que esvazia, para prejuízo ou dinheiro que sumiu), `geladeira`, `carne` (carnê de prestação),
+`recibo` (comprovante). `carne` e `recibo` também servem de `item` na mão da pessoa.
 
 **Ícones disponíveis**: pessoa, grupo, trabalhador, tribunal (STF, Justiça), congresso, governo (Planalto,
 prefeitura, ministério), empresa, fabrica, banco, dinheiro, moedas, documento, lei, martelo, casa, escola,

@@ -15,8 +15,8 @@ O Henrique quer, com o tempo, deixar todo o fluxo diário programado, sem depend
    "em uma linha", busca de foto.
 3. **Roteiro do vídeo** (agente roteirista → `edicoes-claude/videos/AAAA-MM-DD/roteiro-N.md`): FALA e TELA de cada
    cena, título do YouTube, miniatura, short.
-4. **Animação** (agente animador → `noticia-N.json`): elementos da lousa (fotos, retratos, bonecos, ícones, setas,
-   câmera).
+4. **Animação** (agente animador → `noticia-N.json`): elementos de cada cena (cenário, fotos, retratos, pessoas, ícones, setas,
+   marcas).
 5. **Escolha das fotos** (buscas no Wikimedia Commons).
 
 Seu trabalho, todo dia, é **estudar o que a IA fez** e transformar isso em conhecimento que um programa possa usar.
