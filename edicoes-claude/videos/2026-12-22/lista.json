@@ -1,0 +1,34 @@
+[
+ {
+  "n": 1,
+  "titulo": "Moraes já reduziu a pena de 134 condenados por atos golpistas",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · STF",
+  "hype": 46.5,
+  "hypeInfo": "google 39 (Moraes reduziu pena 134), radar 3, bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "Emendas somam R$ 68,7 bi em 2027, e Girão fala em moeda de troca",
+  "secao": "Brasil",
+  "etiqueta": "Seu bolso · Dinheiro público",
+  "hype": 14,
+  "hypeInfo": "google 12 (Emendas somam 68,7 2027), radar 0, bolso 1, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "Fachin leva ao plenário a guerra de liminares entre ministros do STF",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · STF",
+  "hype": 36.5,
+  "hypeInfo": "google 24 (Fachin leva plenário guerra), radar 6, bolso 0, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "Casas Bahia tem prejuízo de R$ 4,48 bi e fecha 299 lojas em três meses",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Varejo",
+  "hype": 47,
+  "hypeInfo": "google 42 (Casas Bahia prejuízo 4,48), radar 2, bolso 1, ordem 0"
+ }
+]

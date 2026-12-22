@@ -1,0 +1,54 @@
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STF
+titulo: Fachin leva ao plenário a guerra de liminares entre ministros do STF
+linha_fina: A proposta de Gilmar Mendes proíbe um ministro de derrubar sozinho a decisão de um colega, e o julgamento vai até 8 de janeiro
+autor: Redação The Summit
+foto: Fachada do Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Supremo Tribunal Federal | Edson Fachin | Gilmar Mendes
+numeros:
+- 16 dez | Fux suspende liminar de Dino
+- 17 dez | Gilmar apresenta questão de ordem
+- 21 dez | Julgamento virtual começa, às 12h
+- 8 jan | Julgamento termina, às 12h
+citacao: O erro de um Ministro, se e quando existente, corrige-se pelo colegiado competente. Não se corrige pela liminar de outro. | Gilmar Mendes, ministro do STF
+resumo: O presidente do STF, Edson Fachin, convocou uma sessão virtual extraordinária para julgar a proposta de Gilmar Mendes que impede um ministro de derrubar sozinho a decisão de um colega. O julgamento vai das 12h desta segunda (21) às 12h de 8 de janeiro, em pleno recesso, segundo a CNN Brasil e o Valor. // A briga começou quando Luiz Fux suspendeu, na quarta (16), uma liminar de Flávio Dino e liberou a diplomação de Deltan Dallagnol. Fachin diz que convocar a sessão não é concordar com Gilmar, e sim evitar mais uma decisão individual e dar ao plenário a palavra final.
+em_uma_linha: O STF vai decidir se um ministro pode derrubar sozinho a liminar de outro, e a resposta vale para todos os processos.
+chamada_insta: O STF vai votar se um ministro pode derrubar sozinho a decisão de outro. A resposta mexe com todos os processos.
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Um ministro do STF deveria poder derrubar sozinho a liminar de outro?
+fontes:
+- CNN Brasil: Fachin marca sessão extraordinária (21/12/2026)
+- Valor: Fachin convoca sessão para proibir guerra de decisões (21/12/2026)
+- JOTA e Estadão: convocação da sessão virtual extraordinária
+---
+O presidente do Supremo Tribunal Federal (STF), Edson Fachin, convocou para esta segunda (21) uma sessão virtual extraordinária para analisar a proposta do ministro Gilmar Mendes que impede um ministro de derrubar a decisão de um colega. O julgamento vai das 12h desta segunda até as 12h de 8 de janeiro de 2027, durante o recesso, segundo a CNN Brasil e o Valor.
+
+## Como chegamos aqui
+
+Na quarta (16), Luiz Fux suspendeu uma liminar de Flávio Dino e liberou a diplomação do senador eleito Deltan Dallagnol (Novo-PR). Na quinta (17), Gilmar apresentou a questão de ordem e disse que a decisão de Fux tem "grave potencial de desestabilização institucional".
+
+## O que Gilmar propõe
+
+Que fique vedado ao relator proferir decisão monocrática que case, suspenda ou neutralize os efeitos de decisão de outro ministro ou de um colegiado do STF em processo diverso. Ele quer também que liminares sejam referendadas só pelo órgão colegiado competente.
+
+## O que diz Fachin
+
+No despacho, Fachin afirmou que convocar a sessão não significa concordar com as conclusões de Gilmar. O objetivo, segundo ele, é viabilizar a votação pelo conjunto dos ministros e evitar mais uma decisão monocrática. Ele citou um "quadro de instabilidade jurídica" no caso de Dallagnol.
+
+## O outro lado
+
+O material de hoje não traz a manifestação de Fux nem de Dino sobre a proposta.
+
+## O que isso muda pra você
+
+A regra que sair do plenário vale para qualquer processo no STF: define se a liminar de um ministro pode ser derrubada por outro. Para Gilmar, o que se perde nessas disputas é a previsibilidade.
+
+:::quadro Os prazos
+- **Início:** segunda (21), 12h, no plenário virtual.
+- **Fim:** 8 de janeiro de 2027, 12h.
+:::
+
+## O que muda agora
+
+Os ministros votam durante o recesso. Se a proposta for aprovada como Gilmar a redigiu, nenhum ministro poderá derrubar sozinho a decisão de um colega em processo diverso.
