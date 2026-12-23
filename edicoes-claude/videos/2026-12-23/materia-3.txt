@@ -1,0 +1,50 @@
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Justiça Eleitoral
+titulo: TSE manda Lula se defender sobre gás, MEI e luz
+linha_fina: Ação de Flávio Bolsonaro diz que benefícios foram usados para ganhar a eleição; receber o processo não significa dar razão a ele
+autor: Redação The Summit
+foto: Sede do Tribunal Superior Eleitoral em Brasília | Imagem: a definir
+busca_foto: Tribunal Superior Eleitoral | Luiz Inácio Lula da Silva | Geraldo Alckmin
+numeros:
+- 5 dias | Prazo para Lula e Alckmin
+- 8 anos | Inelegibilidade pedida
+- 12,6 bi | Reais em dívidas dos MEIs
+- 35 | MPs e decretos citados por Flávio
+citacao: O recebimento da ação não importa reconhecimento da veracidade das alegações, da ilicitude das condutas ou da responsabilidade dos investigados. | Ricardo Villas Bôas Cueva, ministro do TSE
+resumo: O Tribunal Superior Eleitoral aceitou analisar uma ação de Flávio Bolsonaro contra Lula e Geraldo Alckmin por suposto abuso de poder político e econômico. Ficam em apuração o gás de graça, o perdão de dívidas dos microempreendedores e o desconto na conta de luz. A chapa tem cinco dias para se defender. // Flávio pede a cassação e oito anos de inelegibilidade. O ministro relator avisa que aceitar a ação não é reconhecer culpa: as provas ainda serão analisadas. O que se discute é o limite entre política social e propaganda em ano de eleição.
+em_uma_linha: A Justiça vai apurar se benefícios que chegam ao seu bolso foram usados como arma eleitoral.
+chamada_insta: Gás de graça, perdão a MEI e desconto na luz: política social ou arma eleitoral? O TSE vai apurar.
+pergunta_insta: Quem paga essa conta?
+pergunta_leitor: Governo deveria poder criar benefício novo em ano de eleição?
+fontes:
+- Valor: TSE admite ação contra a chapa de Lula (22/12/2026)
+- Poder360: decisão do corregedor e detalhes dos programas (22/12/2026)
+---
+O corregedor-geral eleitoral, ministro Ricardo Villas Bôas Cueva, admitiu no Tribunal Superior Eleitoral (TSE) uma ação do senador Flávio Bolsonaro (PL-RJ) contra o presidente reeleito Lula (PT) e o vice, Geraldo Alckmin (PSB). A decisão foi publicada na quinta (17), segundo o Poder360.
+
+## O que será apurado
+
+São três benefícios: o Gás do Povo, que dá recargas de botijão de 13 kg; o perdão de dívidas dos microempreendedores individuais (MEIs); e o desconto na conta de luz para famílias de baixa renda. Também entra o possível uso deles na propaganda da chapa.
+
+## O que Flávio alega
+
+Segundo os advogados do senador, entre março e outubro Lula editou 35 medidas provisórias e decretos de forte apelo popular, com custo estimado de R$ 73 bilhões no primeiro ano. Eles afirmam que isso pode ter influenciado a virada no segundo turno. A ação pede cassação dos diplomas, oito anos de inelegibilidade e multa.
+
+## O outro lado
+
+O Valor procurou a defesa de Lula no TSE e não teve resposta até a publicação. Cueva também registrou que aceitar a ação não confirma nenhuma acusação.
+
+## O que isso muda pra você
+
+Nada muda agora nos benefícios: a decisão abre a apuração e não suspende programa. O que está em jogo é a regra sobre o que um governo pode anunciar em ano eleitoral.
+
+:::quadro Como fica o processo
+- **Nesta ação:** gás, dívidas dos MEIs e conta de luz.
+- **Em outra, do partido Novo:** as demais medidas, como o reajuste do Bolsa Família.
+- **Julgamento:** as duas serão julgadas juntas.
+:::
+
+## O que muda agora
+
+Lula e Alckmin apresentam defesa e indicam testemunhas. Depois vem a fase de provas. Cueva também admitiu uma ação contra a chapa de Flávio, sobre a redução da frota de ônibus em Salvador no segundo turno.

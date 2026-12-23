@@ -1,0 +1,46 @@
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seus direitos · Polícia Federal
+titulo: PF faz buscas no escritório de Flávio Bolsonaro
+linha_fina: A operação apura suspeita de lavagem de dinheiro com empresas e bets ligadas ao advogado Willer Tomaz; o senador fala em perseguição
+autor: Redação The Summit
+foto: Senador Flávio Bolsonaro no Senado Federal | Imagem: a definir
+busca_foto: Flávio Bolsonaro | Polícia Federal operação | Senado Federal
+numeros:
+- 21 | Mandados autorizados pelo STF
+- 110 mil | Reais em espécie, num cofre
+- R$ 64 mi | Entrada na conta de Willer Tomaz
+- 5 | Cidades com mandados
+citacao: Todas as operações dele e de suas empresas são lícitas, foram documentadas e declaradas às autoridades competentes. | Nota de Willer Tomaz
+resumo: A Polícia Federal fez buscas nesta terça (22) no escritório de advocacia do senador Flávio Bolsonaro (PL), em Brasília, e em endereços ligados ao advogado Willer Tomaz. A suspeita é de lavagem de dinheiro com empresas, contas de terceiros e bets. Num cofre em um hangar de Willer havia R$ 110 mil em espécie. // Flávio chama a operação de perseguição. Willer diz que tudo é lícito e declarado. É investigação, não condenação. Para você, o ponto é saber se dinheiro de origem suspeita passou por apostas e por contratos da loteria do Rio.
+em_uma_linha: A PF apura se uma rede de empresas e bets escondeu dinheiro, e um senador está entre os alvos.
+chamada_insta: PF faz buscas no escritório de Flávio Bolsonaro. Ele diz que é perseguição.
+pergunta_insta: Isso é justo?
+pergunta_leitor: Para você, essa operação é investigação legítima ou perseguição?
+fontes:
+- G1: mandados, alvos, dinheiro apreendido e respostas dos citados (22/12/2026)
+- Folha: movimentações investigadas e vínculo entre Flávio e Willer (22/12/2026)
+---
+A Polícia Federal (PF) cumpriu nesta terça (22) 21 mandados autorizados pelo Supremo Tribunal Federal (STF) numa operação contra lavagem de dinheiro. O escritório de advocacia do senador Flávio Bolsonaro (PL), em Brasília, está entre os alvos, assim como empresas e familiares do advogado Willer Tomaz e a Loteria do Estado do Rio de Janeiro (Loterj).
+
+## O que a PF investiga
+
+A suspeita é de que Willer montou e operou um esquema para esconder dinheiro de origem ilegal, com empresas, contas de parentes, plataformas de apostas e uma holding em Portugal. Segundo a Folha, R$ 64 milhões entraram na conta pessoal dele entre março e maio de 2025, e um valor parecido saiu. Num cofre em um hangar de empresa do advogado, a PF achou cerca de R$ 110 mil em espécie.
+
+## Onde entra o senador
+
+A PF aponta que Flávio tinha acesso a uma conta da Alcazar, holding de Willer, segundo a Folha. Os veículos divergem sobre o advogado: o G1 diz que ele é investigado, mas não era alvo dos mandados desta terça; a Folha o trata como um dos principais alvos.
+
+## O outro lado
+
+Em vídeo, Flávio chamou a investigação de "vergonhosa", falou em "perseguição" e "pescaria probatória" e disse que o caso deveria estar com o ministro André Mendonça. Willer afirma que não houve lavagem nem irregularidade. A Loterj diz que colabora e que rescindiu o contrato com a empresa de pagamentos das loterias.
+
+:::quadro Para entender
+- **Quem autorizou:** o ministro Alexandre de Moraes.
+- **Onde:** Brasília, Curitiba, Foz do Iguaçu, São Paulo e Rio.
+- **Situação:** investigação em curso, sem condenação.
+:::
+
+## O que muda agora
+
+A PF vai analisar o que apreendeu. Os investigados podem responder por lavagem de dinheiro e outros crimes que aparecerem. Flávio está nos Estados Unidos desde outubro, e os passaportes que Moraes mandou entregar não foram entregues, segundo a Folha.

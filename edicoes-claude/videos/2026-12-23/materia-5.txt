@@ -1,0 +1,46 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seus direitos · Pix
+titulo: Falha na Neon expõe dados de 471 mil chaves Pix
+linha_fina: Nome e CPF ficaram visíveis, mas não senhas nem saldos; o aviso aos atingidos chega só pelo aplicativo ou internet banking
+autor: Redação The Summit
+foto: Pessoa usando Pix no celular | Imagem: a definir
+busca_foto: Pix celular | Banco Central do Brasil | Aplicativo de banco
+numeros:
+- 471 mil | Chaves Pix expostas
+- 27º | Incidente desde o início do Pix
+- 7º | Caso do tipo em 2026
+- 27 mi | Clientes da Neon em novembro
+citacao: Não identificamos vazamento de dados ou exposição de dados sensíveis ou protegidos por sigilo bancário. | Neon, em nota
+resumo: Dados ligados a 471.843 chaves Pix de clientes da Neon ficaram expostos entre 1º de agosto e 27 de novembro, informou o Banco Central. Entre eles estão nome, CPF, agência e número da conta. Senhas, saldos e extratos não foram atingidos. A Neon descarta vazamento. // O cuidado agora é com golpe. Quem foi atingido será avisado só pelo aplicativo ou internet banking. Ligação, SMS, e-mail ou mensagem falando do caso não são do Banco Central. Não clique em link e não passe código ou senha a ninguém.
+em_uma_linha: Seus dados podem ter ficado visíveis, e o maior risco agora é o golpe com o seu nome e CPF na mão.
+chamada_insta: Nome e CPF expostos em 471 mil chaves Pix. Aviso por telefone ou SMS é golpe.
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Banco que expõe dados de cliente deveria pagar multa pesada?
+fontes:
+- Agência Brasil: Banco Central comunica exposição de dados e nota da Neon (22/12/2026)
+- G1: dados atingidos e forma de aviso aos clientes (22/12/2026)
+---
+Um total de 471.843 chaves Pix de clientes da Neon Pagamentos teve dados expostos, informou nesta terça (22) o Banco Central (BC). Segundo o BC, isso ocorreu de 1º de agosto a 27 de novembro, por falhas pontuais nos sistemas da instituição.
+
+## O que ficou exposto
+
+Nome, CPF, instituição, agência, número e tipo da conta, a própria chave e estatísticas de fraude do usuário. Ficaram de fora senhas, saldos e extratos. São dados de cadastro, que não permitem movimentar dinheiro nem entrar na conta.
+
+## O que diz a Neon
+
+A empresa afirma ter identificado um padrão incomum de consultas a dados do Pix, mas descarta vazamento e uso por terceiros. Diz também que está adotando medidas corretivas. O BC explica que exposição não quer dizer que tudo vazou: os dados ficaram visíveis por um tempo e podem ter sido capturados.
+
+## O que isso muda pra você
+
+Se você é cliente, confira os avisos dentro do aplicativo. Desconfie de quem ligar citando seu CPF ou sua conta para pedir "confirmação". O BC não manda aviso desse caso por telefone, SMS, e-mail ou aplicativo de mensagem.
+
+:::quadro Para se proteger
+1. Procure o aviso só no aplicativo ou internet banking.
+2. Não clique em link recebido por mensagem.
+3. Não informe senha nem código a ninguém.
+:::
+
+## O que muda agora
+
+O BC vai investigar o caso e pode aplicar punições, que vão de multa a suspensão ou exclusão do Pix, conforme a gravidade. A autoridade também mantém uma página pública com os incidentes envolvendo chaves Pix.

@@ -1,0 +1,51 @@
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Dinheiro público
+titulo: DF vota hoje o plano para tirar o rombo do BRB
+linha_fina: Uma nova estatal fica com dívidas e ativos ligados ao Banco Master, e receitas do Distrito Federal podem servir de garantia
+autor: Redação The Summit
+foto: Sede do Banco de Brasília (BRB) | Imagem: a definir
+busca_foto: BRB Banco de Brasília | Câmara Legislativa do Distrito Federal | Celina Leão
+numeros:
+- R$ 24 bi | Depósitos judiciais, cerca de
+- R$ 3 bi | Linha da Caixa para o BRB
+- 50% | Dividendos do BRB para a estatal
+- 18 dez | Fux homologa o acordo
+citacao: Na data da transferência dos ativos, deverão ser promovidas a baixa do respectivo saldo contábil bruto do balanço do BRB. | Trecho do projeto do governo do DF
+resumo: A Câmara Legislativa do Distrito Federal deve votar nesta quarta (23) o projeto para salvar o BRB, o Banco de Brasília. Uma estatal nova vai assumir obrigações como depósitos judiciais e precatórios, e os ativos problemáticos ligados ao Banco Master saem do balanço do banco. // Se faltar dinheiro, o governo do DF poderá pegar empréstimo na Caixa e dar como garantia receitas que recebe da União. O projeto não fixa limite para essa operação. A União não garante a dívida. O risco fica com o caixa do Distrito Federal.
+em_uma_linha: O plano mantém o BRB público, mas deixa o risco do rombo com o caixa do Distrito Federal.
+chamada_insta: Rombo ligado ao Banco Master: se faltar dinheiro, receitas do DF viram garantia de empréstimo.
+pergunta_insta: Quem paga essa conta?
+pergunta_leitor: Dinheiro público deveria salvar um banco estatal em crise?
+fontes:
+- Agência Brasil: Celina envia projeto para reestruturar o BRB (22/12/2026)
+- Folha: estatal, fundo de reserva e garantias (22/12/2026)
+- Poder360: retirada dos ativos do Banco Master do balanço
+---
+A Câmara Legislativa do Distrito Federal deve votar nesta quarta (23), em regime de urgência, o projeto da governadora Celina Leão (PP) para salvar o Banco de Brasília (BRB). Ele tira do papel o acordo com a União homologado pelo ministro Luiz Fux, do STF, no dia 18.
+
+## Como funciona
+
+O DF cria uma empresa pública que não é banco. Ela passa a administrar e pagar depósitos judiciais (dinheiro guardado enquanto um processo corre), depósitos administrativos e precatórios. Os ativos problemáticos ligados ao Banco Master saem do balanço do BRB e vão para essa estatal. A Caixa ainda entra com uma linha de R$ 3 bilhões para o banco.
+
+## De onde sai o dinheiro
+
+Um fundo de reserva garante os pagamentos, e metade dos dividendos obrigatórios que o BRB paga ao governo pode reforçar a estatal. Se o fundo não bastar, o DF poderá tomar crédito na Caixa, com receitas de fundos como o FPE e o FPM em garantia. Segundo a Agência Brasil, o projeto não limita o valor e dispensa análise prévia do Tesouro Nacional.
+
+## O outro lado
+
+O argumento do acordo é preservar o BRB como banco público. A União não será garantidora nem assume a dívida. As reportagens enviadas não trazem críticas de deputados ao texto.
+
+## O que isso muda pra você
+
+Se você tem dinheiro em processo judicial no BRB, o projeto diz que o valor não pode ser reduzido e que ordens de saque já expedidas continuam valendo.
+
+:::quadro Seu depósito judicial
+- **Valor:** não muda com a transferência.
+- **Rendimento:** o maior entre a poupança e o previsto no processo.
+- **Saque autorizado:** continua válido.
+:::
+
+## O que muda agora
+
+A votação está prevista para a tarde. A nova estatal é temporária e acaba depois de quitar as obrigações e vender os ativos.

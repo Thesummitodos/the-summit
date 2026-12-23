@@ -1,0 +1,42 @@
+[
+ {
+  "n": 1,
+  "titulo": "PF faz buscas no escritório de Flávio Bolsonaro",
+  "secao": "Brasil",
+  "etiqueta": "Seus direitos · Polícia Federal",
+  "hype": 56.5,
+  "hypeInfo": "google 41 (PF buscas escritório Flávio), radar 7, bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "Ceia de Natal fica quase 11% mais cara em 2026",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Preços",
+  "hype": 11,
+  "hypeInfo": "google 7 (Ceia Natal quase 11%), radar 1, bolso 1, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "TSE manda Lula se defender sobre gás, MEI e luz",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · Justiça Eleitoral",
+  "hype": 5.5,
+  "hypeInfo": "google 5 (TSE manda Lula), radar 0, bolso 0, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "DF vota hoje o plano para tirar o rombo do BRB",
+  "secao": "Brasil",
+  "etiqueta": "Seu bolso · Dinheiro público",
+  "hype": 8,
+  "hypeInfo": "google 7 (DF vota plano), radar 0, bolso 1, ordem 0"
+ },
+ {
+  "n": 5,
+  "titulo": "Falha na Neon expõe dados de 471 mil chaves Pix",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seus direitos · Pix",
+  "hype": 20,
+  "hypeInfo": "google 10 (Falha Neon expõe dados), radar 5, bolso 0, ordem 0"
+ }
+]

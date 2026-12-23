@@ -1,0 +1,50 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Preços
+titulo: Ceia de Natal fica quase 11% mais cara em 2026
+linha_fina: É a maior alta desde 2022, segundo a FGV; cebola e batata dispararam, enquanto azeite, pernil e ovos ficaram mais baratos
+autor: Redação The Summit
+foto: Mesa de ceia de Natal com alimentos típicos | Imagem: a definir
+busca_foto: Ceia de Natal | Cebola feira | Bacalhau mercado
+numeros:
+- 11% | Alta aproximada da ceia em 2026
+- 146% | Alta da cebola em um ano
+- 60% | Alta aproximada da batata
+- 25% | Alta aproximada do bacalhau
+citacao: Percebi o aumento de preço em todos os produtos, a ceia ficou muito mais cara. | Rosimeri Antonioli, psicóloga
+resumo: A ceia de Natal ficou quase 11% mais cara em 2026, segundo a FGV Ibre. É a maior alta desde 2022 e mais que o dobro da inflação geral, que ficou abaixo de 5%. A cebola subiu 146% em um ano, a batata quase 60% e o bacalhau quase 25%. // Para gastar menos, olhe o outro lado da lista: azeite, pernil, lombo, ovos e farinha de trigo ficaram mais baratos, e frango e frutas quase não mudaram. Trocar o prato principal pode aliviar a conta de quem ainda vai às compras.
+em_uma_linha: A ceia subiu mais que o dobro da inflação, mas dá para fugir de parte da alta trocando itens.
+chamada_insta: Sua ceia ficou quase 11% mais cara. A cebola subiu 146% em um ano.
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você mudou o cardápio da ceia por causa do preço?
+fontes:
+- G1 Rio: ceia de Natal fica quase 11% mais cara (22/12/2026)
+- FGV Ibre: levantamento de preços dos alimentos da ceia, citado pelo G1
+---
+A ceia de Natal ficou quase 11% mais cara em 2026, segundo levantamento do Instituto Brasileiro de Economia da Fundação Getulio Vargas (FGV Ibre). É a maior alta desde 2022, quando os alimentos da data subiram 15%. E é mais que o dobro da inflação geral, que ficou abaixo de 5% no mesmo período.
+
+## O que mais subiu
+
+A cebola lidera, com alta de 146% em um ano. A batata vem depois, com quase 60%. O bacalhau subiu quase 25%, a carne bovina 14%, o leite longa vida quase 13% e o arroz pouco mais de 4%.
+
+## Por que subiu
+
+Para a FGV, o clima foi o principal motivo. O excesso de chuva no começo do ano prejudicou as plantações, e o intervalo entre uma safra e outra reduziu a oferta. No bacalhau, a causa é outra: a Noruega cortou as cotas de pesca, a oferta mundial caiu e o Brasil depende de importação. É o segundo ano seguido de alta forte do peixe, que já tinha subido quase 19% em 2025.
+
+## O que ficou mais barato
+
+Nem tudo foi para cima. Azeite, pernil, lombo, ovos e farinha de trigo caíram de preço. Frango e frutas ficaram praticamente estáveis.
+
+## O que isso muda pra você
+
+Se o orçamento está curto, a troca é o caminho. Pernil, lombo ou frango no lugar do bacalhau seguram a conta. Nos acompanhamentos, vale reduzir o peso da batata e da cebola.
+
+:::quadro Antes de ir ao mercado
+- **Subiram:** cebola, batata, bacalhau, carne bovina e leite.
+- **Caíram:** azeite, pernil, lombo, ovos e farinha de trigo.
+- **Estáveis:** frango e frutas.
+:::
+
+## O que muda agora
+
+Para as compras deste Natal, os preços que valem são os de agora. Compare entre lojas e feche o cardápio antes de sair de casa.
