@@ -1,5 +1,11 @@
-// QUAIS NOTÍCIAS VIRAM VÍDEO (pedido do Henrique, 16/12/2026): as 2 "mais hypadas" da edição do dia. Sem IA:
-// conta quantos veículos estão dando cada notícia agora.
+// QUAIS NOTÍCIAS VIRAM VÍDEO. Sem IA.
+//
+// 16/12/2026: eram as 2 "mais hypadas" da edição, ou seja, as que MAIS veículos estavam dando.
+// 23/12/2026 (pedido do Henrique, no mesmo dia em que a edição foi invertida): é o contrário. O vídeo sai das
+// notícias que vêm do radar novo, nesta ordem de preferência: a do RIO (bairro, rua, operação, falta de luz),
+// depois a de SERVIÇO (o que diz a lei, quem tem direito), e entre duas iguais ganha a que MENOS veículos deram,
+// porque é a que não disputa atenção com a Folha e o G1. A contagem de veículos continua sendo feita: ela só
+// mudou de sinal (antes somava, agora desempata ao contrário) e continua aparecendo no log.
 //   1. os feeds RSS do radar (radar/fontes.json): veículos com manchete parecida nas últimas 36 horas;
 //   2. o Google Notícias (busca com as palavras do título, último dia): quantos veículos diferentes aparecem.
 // Nota = veículos do Google + 2 × veículos do radar + 1 se for "Seu bolso" + um pouco pela ordem da edição
@@ -10,7 +16,33 @@ import { fileURLToPath } from 'node:url';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 // lido só na hora de medir: a máquina que posta (job publicar) não baixa a pasta radar/
-const fontes = () => JSON.parse(readFileSync(join(AQUI, '..', '..', 'radar', 'fontes.json'), 'utf8')).fontes;
+const config = () => JSON.parse(readFileSync(join(AQUI, '..', '..', 'radar', 'fontes.json'), 'utf8'));
+const fontes = () => config().fontes;
+// as mesmas listas do radar (radar/fontes.json): lugar do Rio, fato concreto e frases de serviço
+const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const montarRegex = (lista = []) =>
+  new RegExp(
+    lista
+      .flatMap((p) => p.split('/'))
+      .map((p) => `(?<![\\p{L}\\p{N}])${escRe(p.replace(/\*$/, '').toLowerCase())}${p.endsWith('*') ? '' : '(?![\\p{L}\\p{N}])'}`)
+      .join('|'),
+    'iu',
+  );
+let listas = null;
+function doRadar() {
+  if (listas) return listas;
+  try {
+    const c = config();
+    listas = {
+      lugar: montarRegex([...(c.rio_lugar || []), ...(c.rio_geral || [])]),
+      fato: montarRegex(c.rio_fato || []),
+      servico: montarRegex(c.servico_direito || []),
+    };
+  } catch {
+    listas = { lugar: null, fato: null, servico: null };
+  }
+  return listas;
+}
 const UA = { 'user-agent': 'Mozilla/5.0 (compatible; RadarTheSummit/1.0; +https://thesummitbrasil.com.br)' };
 
 const VAZIAS = new Set(
@@ -85,18 +117,26 @@ export async function medirHype(lista) {
     const g = await google(x.titulo).catch(() => ({ veiculos: 0, busca: '(falhou)' }));
     const bolso = /seu bolso/i.test(x.etiqueta || '') ? 1 : 0;
     const ordem = Math.max(0, 3 - idx) * 0.5; // manchete +1,5; 2ª +1; 3ª +0,5
-    const hype = Math.round((g.veiculos + 2 * radar + bolso + ordem) * 10) / 10;
-    out.push({ ...x, hype, hypeInfo: `google ${g.veiculos} (${g.busca}), radar ${radar}, bolso ${bolso}, ordem ${ordem}` });
+    // notícia do Rio e notícia de serviço vêm primeiro (23/12); poucos veículos agora SOMA, não tira
+    const l = doRadar();
+    const texto = `${x.titulo} ${x.etiqueta || ''}`;
+    const rio = l.lugar && l.lugar.test(texto) && (!l.fato || l.fato.test(x.titulo)) ? 4 : /\brio\b/i.test(x.etiqueta || '') ? 3 : 0;
+    const servico = l.servico && l.servico.test(texto) ? 2 : 0;
+    const veiculos = g.veiculos + 2 * radar;
+    const exclusiva = Math.max(0, 6 - veiculos) / 2; // ninguém deu: +3; todo mundo deu: 0
+    const hype = Math.round((rio + servico + exclusiva + bolso + ordem) * 10) / 10;
+    out.push({ ...x, hype, veiculos, hypeInfo: `rio ${rio}, serviço ${servico}, exclusiva ${exclusiva} (google ${g.veiculos} em "${g.busca}", radar ${radar}), bolso ${bolso}, ordem ${ordem}` });
   }
   return out;
 }
 
-// as notícias da vez: as de maior nota (empate: a ordem da edição); vídeos especiais ficam de fora
+// as notícias da vez: as de maior nota; empate, ganha a que MENOS veículos deram e depois a ordem da edição.
+// Vídeos especiais ficam de fora.
 export function daVez(lista, quantas) {
   return lista
     .filter((x) => !x.especial)
     .map((x, i) => ({ x, i }))
-    .sort((a, b) => (b.x.hype ?? 0) - (a.x.hype ?? 0) || a.i - b.i)
+    .sort((a, b) => (b.x.hype ?? 0) - (a.x.hype ?? 0) || (a.x.veiculos ?? 0) - (b.x.veiculos ?? 0) || a.i - b.i)
     .slice(0, quantas)
     .map(({ x }) => x)
     .sort((a, b) => a.n - b.n);
