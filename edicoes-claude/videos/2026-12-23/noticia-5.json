@@ -1,0 +1,325 @@
+{
+"formato": "plano",
+"noticia": 5,
+"titulo": "Falha na Neon expõe dados de 471 mil chaves Pix",
+"editoria": "Economia e Mercados · Seus direitos · Pix",
+"manchete": "Falha na Neon: cuidado com quem sabe seu CPF",
+"youtube": {
+"titulo": "Ligaram sabendo seu CPF? A falha que expôs 471 mil chaves Pix",
+"descricao": "O Banco Central informou que dados de 471.843 chaves Pix de clientes da Neon Pagamentos ficaram expostos entre 1º de agosto e 27 de novembro. Entre eles estão nome, CPF, agência e número da conta. Senhas, saldos e extratos ficaram de fora. A Neon diz que não identificou vazamento.\n\nO principal cuidado agora é com golpe: segundo o BC, quem foi atingido será avisado só pelo aplicativo ou internet banking. Ligação, SMS, e-mail ou mensagem sobre o caso devem ser ignorados.\n\nNo vídeo, a origem do Pix, os casos anteriores, o que a lei diz e o que você pode fazer: conferir suas chaves, bloquear a abertura de contas no seu CPF e contestar um Pix feito em golpe.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\n\nFontes: Agência Brasil, Agência Gov, Banco Central, Planalto, gov.br, Gazeta do Povo, Migalhas",
+"tags": ["Pix", "Neon", "chave Pix", "vazamento de dados", "Banco Central", "golpe do Pix", "CPF", "LGPD", "MED"]
+},
+"miniatura": {"modelo": "alerta", "texto": "SEU CPF / *VAZOU?*", "foto": "smartphone na mão"},
+"short": {"manchete": "Falha na Neon: cuidado com quem sabe seu CPF", "cenas": [0, 21, 30, 35]},
+"fontes": [
+{"veiculo": "Agência Brasil", "titulo": "BC comunica exposição de dados de 471 mil chaves Pix", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bc-comunica-exposicao-de-dados-de-471-mil-chaves-pix"},
+{"veiculo": "Agência Brasil", "titulo": "Documentos do BC mostram que bases do Pix foram lançadas em 2018", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/documentos-do-bc-mostram-que-bases-do-pix-foram-lancadas-em-2018"},
+{"veiculo": "Agência Gov", "titulo": "Pix celebra 6 anos como motor de inclusão", "url": "https://agenciagov.ebc.com.br/noticias/202611/pix-celebra-6-anos-como-motor-de-inclusao-e-eficiencia-financeira-em-todo-o-brasil"},
+{"veiculo": "Banco Central", "titulo": "API do DICT, o diretório das chaves Pix", "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/API-DICT.html"},
+{"veiculo": "Agência Brasil", "titulo": "BC comunica vazamento de dados de 238 chaves Pix (com histórico)", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2023-08/bc-comunica-vazamento-de-dados-de-238-chaves-pix"},
+{"veiculo": "Agência Brasil", "titulo": "BC informa que total de chaves Pix vazadas chega a 46,8 milhões", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2025-07/bc-informa-que-total-de-chaves-pix-vazadas-chega-468-milhoes"},
+{"veiculo": "Agência Brasil", "titulo": "BC registra primeiro incidente com chaves Pix em 2026", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-02/bc-registra-primeiro-incidente-com-chaves-pix-em-2026"},
+{"veiculo": "Gazeta do Povo", "titulo": "BC comunica segundo maior vazamento de dados da história do Pix", "url": "https://www.gazetadopovo.com.br/economia/bc-comunica-segundo-maior-vazamento-de-dados-da-historia-do-pix/"},
+{"veiculo": "Agência Brasil", "titulo": "Nova regra do Pix amplia prazo para contestar golpe", "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-09/nova-regra-do-pix-amplia-prazo-para-contestar-golpe"},
+{"veiculo": "Agência Gov", "titulo": "Pix terá botão de contestação", "url": "https://agenciagov.ebc.com.br/noticias/202509/pix-tera-botao-de-contestacao"},
+{"veiculo": "gov.br", "titulo": "Emitir relatório de chaves Pix", "url": "https://www.gov.br/pt-br/servicos/emitir-relatorio-de-chaves-pix"},
+{"veiculo": "gov.br", "titulo": "Proteger-se com o BC Protege+", "url": "https://www.gov.br/pt-br/servicos/proteger-se-com-o-bc-protege"},
+{"veiculo": "Planalto", "titulo": "Lei Geral de Proteção de Dados (13.709/2018)", "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"},
+{"veiculo": "Migalhas", "titulo": "STJ: indenização por compartilhamento de dados exige prova de dano", "url": "https://www.migalhas.com.br/quentes/445198/stj-indenizacao-por-compartilhamento-de-dados-exige-prova-de-dano"},
+{"veiculo": "Migalhas", "titulo": "STJ fortalece proteção de dados ao reconhecer dano moral presumido", "url": "https://www.migalhas.com.br/quentes/440345/stj-fortalece-protecao-de-dados-ao-reconhecer-dano-moral-presumido"}
+],
+"cenas": [
+{"ato": "inicio", "capitulo": "Alô, é do *banco*?", "cenario": "sala", "fala": "O telefone toca. A pessoa do outro lado sabe seu nome, seu CPF e até sua conta. É do banco?",
+ "elementos": [
+  {"id": "rep1", "boneco": "segurando", "item": "celular", "onde": "centro", "tam": "g", "em": "telefone", "balao": {"texto": "Sou do banco", "em": "outro lado", "tipo": "fala"}},
+  {"id": "al1", "icone": "alerta", "onde": "dir_alto", "em": "É do banco"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Alô, é do *banco*?", "cenario": "planta", "fala": "Essa pergunta ficou mais séria para clientes da Neon, por causa de uma falha envolvendo o Pix.",
+ "elementos": [
+  {"id": "cel2", "foto": "smartphone in hand", "legenda": "Clientes da Neon", "reserva": "celular", "onde": "centro", "tam": "g", "em": "clientes da Neon"},
+  {"id": "cad2", "icone": "cadeado", "rotulo": "*falha*", "onde": "dir", "em": "falha"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Alô, é do *banco*?", "cenario": "rua", "fala": "Para entender o que aconteceu, vale voltar no tempo, para quando mandar dinheiro dava bem mais trabalho.",
+ "elementos": [
+  {"id": "bco3", "icone": "banco", "onde": "esq", "em": "trabalho"},
+  {"id": "rep3", "boneco": "andando", "onde": "centro", "em": "voltar no tempo"},
+  {"id": "amp3", "icone": "ampulheta", "onde": "dir_alto", "em": "tempo"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Como o Pix *nasceu*", "cenario": "planta", "fala": "Em dezembro de 2016, o então presidente do Banco Central, Ilan Goldfajn, lançou uma agenda para modernizar o sistema financeiro.",
+ "elementos": [
+  {"id": "dez16", "icone": "folhinha", "texto_icone": "DEZ|2016", "onde": "esq", "em": "dezembro"},
+  {"id": "ilan", "rosto": "Ilan Goldfajn", "rotulo": "Ilan Goldfajn", "onde": "centro", "tam": "g", "em": "Ilan Goldfajn"},
+  {"id": "bc4", "foto": "Edifício-Sede do Banco Central do Brasil", "legenda": "Banco Central", "reserva": "banco", "onde": "dir", "em": "Banco Central"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Como o Pix *nasceu*", "cenario": "escritorio", "fala": "Em maio de 2018, o Banco Central montou um grupo de trabalho só para criar pagamentos instantâneos.",
+ "elementos": [
+  {"id": "mai18", "icone": "folhinha", "texto_icone": "MAI|2018", "onde": "esq_alto", "em": "maio"},
+  {"id": "gt5", "icone": "grupo", "rotulo": "grupo de trabalho", "onde": "centro", "tam": "g", "em": "grupo"},
+  {"id": "rel5", "icone": "relogio", "onde": "dir", "em": "instantâneos"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Como o Pix *nasceu*", "cenario": "planta", "fala": "No fim daquele ano, ainda no governo Temer, saíram as bases do sistema, depois de meses de conversa com cerca de 130 representantes.",
+ "elementos": [
+  {"id": "temer", "rosto": "Michel Temer", "rotulo": "Michel Temer", "onde": "esq", "em": "Temer"},
+  {"id": "doc6", "icone": "documento", "rotulo": "as bases", "onde": "centro", "em": "bases"},
+  {"id": "n130", "numero": "130", "rotulo": "representantes", "onde": "dir", "em": "130"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Como o Pix *nasceu*", "cenario": "planta", "fala": "O nome Pix só foi anunciado em fevereiro de 2020, já com Roberto Campos Neto no comando do Banco Central.",
+ "elementos": [
+  {"id": "fev20", "icone": "folhinha", "texto_icone": "FEV|2020", "onde": "esq", "em": "fevereiro"},
+  {"id": "pix7", "icone": "placa", "texto_icone": "PIX", "onde": "centro", "tam": "g", "em": "Pix"},
+  {"id": "rcn", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Campos Neto", "onde": "dir", "em": "Campos Neto"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Como o Pix *nasceu*", "cenario": "comercio", "fala": "E em 16 de novembro de 2020 ele começou a funcionar de vez, de graça para pessoas físicas.",
+ "elementos": [
+  {"id": "nov16", "icone": "folhinha", "texto_icone": "NOV|16", "onde": "esq_alto", "em": "16 de novembro"},
+  {"id": "rep8", "boneco": "comemorando", "item": "celular", "onde": "centro", "em": "funcionar"},
+  {"id": "gratis8", "icone": "etiqueta", "texto_icone": "GRÁTIS", "onde": "dir", "em": "de graça"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Virou *rotina*", "cenario": "rua", "fala": "Pegou de um jeito impressionante. Hoje são 154 milhões de pessoas usando o Pix.",
+ "elementos": [
+  {"id": "rep9", "boneco": "apontando", "onde": "esq", "em": "Pix"},
+  {"id": "n154", "numero": "154 milhões", "rotulo": "pessoas usam", "onde": "centro", "tam": "g", "em": "154 milhões"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Virou *rotina*", "cenario": "comercio", "fala": "Num único dia, 6 de novembro deste ano, foram quase 320 milhões de transações.",
+ "elementos": [
+  {"id": "rua10", "foto": "Rua 25 de Março São Paulo", "legenda": "Comércio popular", "reserva": "loja", "onde": "esq", "em": "Num único dia"},
+  {"id": "n319", "numero": "319,7 milhões", "rotulo": "transações em um dia", "onde": "dir", "em": "320 milhões"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "O que é a *chave*", "cenario": "planta", "fala": "O truque que facilitou tudo é a chave. Em vez de agência e conta, basta um telefone, um e-mail, o CPF ou um código aleatório.",
+ "elementos": [
+  {"id": "tel11", "icone": "celular", "rotulo": "telefone", "onde": "esq", "em": "telefone"},
+  {"id": "mail11", "icone": "documento", "rotulo": "e-mail", "onde": "esq", "em": "e-mail"},
+  {"id": "cpf11", "icone": "cracha", "rotulo": "CPF", "onde": "centro", "em": "CPF"},
+  {"id": "cod11", "icone": "caixa", "texto_icone": "?#7", "rotulo": "código", "onde": "dir", "em": "aleatório"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "O que é a *chave*", "cenario": "planta", "fala": "Já são mais de 1 bilhão de chaves cadastradas, porque uma pessoa pode ter várias.",
+ "elementos": [
+  {"id": "pes12", "icone": "pessoa", "onde": "esq", "em": "várias"},
+  {"id": "n1bi", "numero": "1 bilhão", "rotulo": "chaves", "onde": "centro", "tam": "g", "em": "1 bilhão"},
+  {"id": "ct1", "icone": "cartao", "onde": "dir_alto", "tam": "p", "em": "várias"},
+  {"id": "ct2", "icone": "cartao", "onde": "dir", "tam": "p", "em": "várias"},
+  {"id": "ct3", "icone": "cartao", "onde": "dir_baixo", "tam": "p", "em": "várias"}],
+ "setas": [{"de": "pes12", "para": "ct1", "em": "várias"}, {"de": "pes12", "para": "ct3", "em": "várias"}], "marcas": []},
+{"ato": "inicio", "capitulo": "O que é a *chave*", "cenario": "planta", "fala": "Todas ficam num cadastro central do Banco Central, que os especialistas chamam de Diretório de Identificadores de Contas Transacionais, o DICT.",
+ "elementos": [
+  {"id": "bc13", "foto": "Prédio do Banco Central Brasília", "legenda": "Banco Central", "reserva": "banco", "onde": "esq", "em": "Banco Central"},
+  {"id": "dict13", "icone": "caixa_forte", "rotulo": "DICT", "onde": "centro", "tam": "g", "em": "DICT"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "O que é a *chave*", "cenario": "planta", "fala": "Quando você digita uma chave, seu banco consulta esse cadastro para mostrar quem vai receber, antes de você confirmar.",
+ "elementos": [
+  {"id": "cel14", "icone": "celular", "rotulo": "seu banco", "onde": "esq", "em": "digita"},
+  {"id": "cof14", "icone": "caixa_forte", "rotulo": "cadastro", "onde": "dir", "em": "cadastro"}],
+ "setas": [{"de": "cel14", "para": "cof14", "rotulo": "consulta", "fluxo": "documento", "em": "consulta"}, {"de": "cof14", "para": "cel14", "rotulo": "quem recebe", "cor": "verde", "em": "quem vai receber"}], "marcas": []},
+{"ato": "inicio", "capitulo": "O que é a *chave*", "cenario": "escritorio", "fala": "Por isso existem limites de consultas: a ideia é impedir que alguém saia varrendo dados em massa.",
+ "elementos": [
+  {"id": "rep15", "boneco": "pensando", "onde": "esq", "em": "limites"},
+  {"id": "lupa15", "icone": "lupa", "onde": "centro", "em": "consultas"},
+  {"id": "lim15", "icone": "carimbo", "texto_icone": "LIMITE", "onde": "dir", "em": "limites"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Não é a *primeira*", "cenario": "planta", "fala": "Mesmo assim, já houve problema. Em agosto de 2021, o Banese, banco do Estado de Sergipe, teve dados de 414,5 mil chaves expostos.",
+ "elementos": [
+  {"id": "aju16", "foto": "Aracaju Sergipe", "legenda": "Aracaju", "reserva": "pin", "onde": "esq", "em": "Sergipe"},
+  {"id": "ago21", "icone": "folhinha", "texto_icone": "AGO|2021", "onde": "alto", "em": "agosto de 2021"},
+  {"id": "n414", "numero": "414,5 mil", "rotulo": "chaves", "onde": "dir", "em": "414,5 mil"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Não é a *primeira*", "cenario": "planta", "fala": "Em 2022 vieram outros casos, entre eles um com 160 mil e outro com 137 mil.",
+ "elementos": [
+  {"id": "g17", "grafico": {"tipo": "barras", "destaque": 1, "pontos": [{"rotulo": "Banese", "valor": 414.5, "texto": "414,5 mil"}, {"rotulo": "Acesso", "valor": 160.1, "texto": "160,1 mil"}, {"rotulo": "Abastece Aí", "valor": 137.3, "texto": "137,3 mil"}]}, "rotulo": "Chaves expostas", "onde": "centro", "tam": "g", "em": "160 mil"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Não é a *primeira*", "cenario": "tribunal", "fala": "O maior de todos veio em julho de 2025, num sistema da Justiça operado pelo Conselho Nacional de Justiça: 46,9 milhões de chaves.",
+ "elementos": [
+  {"id": "cnj18", "foto": "Conselho Nacional de Justiça sede Brasília", "legenda": "CNJ", "reserva": "tribunal", "onde": "esq", "em": "Conselho"},
+  {"id": "n469", "numero": "46,9 milhões", "rotulo": "de chaves", "onde": "dir", "tam": "g", "em": "46,9 milhões"}], "setas": [], "marcas": []},
+{"ato": "inicio", "capitulo": "Não é a *primeira*", "cenario": "planta", "fala": "Em todos esses casos, o Banco Central informou que eram dados de cadastro, sem senhas nem saldos.",
+ "elementos": [
+  {"id": "cad19", "icone": "documento", "rotulo": "cadastro", "onde": "esq", "em": "cadastro"},
+  {"id": "sen19", "icone": "cadeado", "rotulo": "senhas", "onde": "centro", "em": "senhas"},
+  {"id": "sal19", "icone": "dinheiro", "rotulo": "saldos", "onde": "dir", "em": "saldos"}], "setas": [],
+ "marcas": [{"alvo": "sen19", "tipo": "circulo", "cor": "vermelho", "em": "senhas"}, {"alvo": "sal19", "tipo": "circulo", "cor": "vermelho", "em": "saldos"}]},
+{"ato": "inicio", "capitulo": "Não é a *primeira*", "cenario": "escritorio", "fala": "Em 2026, a lista seguiu crescendo, com casos como o do Agibank, em fevereiro, com 5.290 chaves.",
+ "elementos": [
+  {"id": "fev26", "icone": "folhinha", "texto_icone": "FEV|2026", "onde": "esq", "em": "fevereiro"},
+  {"id": "n5290", "numero": "5.290", "rotulo": "chaves no Agibank", "onde": "centro", "em": "5.290"},
+  {"id": "rep20", "boneco": "preocupado", "onde": "dir", "em": "Agibank"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que *aconteceu*", "cenario": "rua", "fala": "Até aqui, a história. Agora, o que aconteceu nesta semana: na terça, 22 de dezembro, o Banco Central fez um novo comunicado.",
+ "elementos": [
+  {"id": "bc21", "icone": "banco", "rotulo": "Banco Central", "onde": "esq", "em": "Banco Central"},
+  {"id": "dez22", "icone": "folhinha", "texto_icone": "DEZ|22", "onde": "centro", "tam": "g", "em": "22 de dezembro"},
+  {"id": "meg21", "icone": "megafone", "onde": "dir", "em": "comunicado"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que *aconteceu*", "cenario": "planta", "fala": "Dados de 471.843 chaves Pix de clientes da Neon Pagamentos ficaram expostos.",
+ "elementos": [
+  {"id": "n471", "numero": "471.843", "rotulo": "chaves da *Neon*", "onde": "centro", "tam": "g", "em": "471.843"},
+  {"id": "al22", "icone": "alerta", "onde": "dir_alto", "em": "expostos"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que *aconteceu*", "cenario": "planta", "fala": "E não foi coisa de um dia. A exposição foi de 1º de agosto a 27 de novembro.",
+ "elementos": [
+  {"id": "ago1", "icone": "folhinha", "texto_icone": "AGO|1", "onde": "esq", "em": "1º de agosto"},
+  {"id": "nov27", "icone": "folhinha", "texto_icone": "NOV|27", "onde": "dir", "em": "27 de novembro"}],
+ "setas": [{"de": "ago1", "para": "nov27", "rotulo": "quase 4 meses", "cor": "vermelho", "em": "27 de novembro"}], "marcas": []},
+{"ato": "meio", "capitulo": "O que *aconteceu*", "cenario": "escritorio", "fala": "Segundo o Banco Central, a causa foram falhas pontuais nos sistemas da instituição.",
+ "elementos": [
+  {"id": "note24", "icone": "notebook", "onde": "centro", "tam": "g", "em": "sistemas"},
+  {"id": "al24", "icone": "alerta", "onde": "alto", "em": "falhas"},
+  {"id": "cit24", "citacao": {"texto": "falhas pontuais", "autor": "Banco Central"}, "onde": "dir", "em": "pontuais"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que *apareceu*", "cenario": "planta", "fala": "Ficaram visíveis o nome, o CPF, o banco, a agência, o número e o tipo da conta.",
+ "elementos": [
+  {"id": "pes25", "icone": "pessoa", "rotulo": "nome", "onde": "esq", "em": "nome"},
+  {"id": "cpf25", "icone": "cracha", "rotulo": "CPF", "onde": "centro", "em": "CPF"},
+  {"id": "ag25", "icone": "banco", "rotulo": "agência e conta", "onde": "dir", "em": "agência"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que *apareceu*", "cenario": "planta", "fala": "Também a própria chave Pix e estatísticas de fraude ligadas ao usuário.",
+ "elementos": [
+  {"id": "ch26", "icone": "caixa", "texto_icone": "CHAVE", "onde": "esq", "em": "chave"},
+  {"id": "gr26", "icone": "grafico", "rotulo": "dados de fraude", "onde": "dir", "em": "fraude"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que *apareceu*", "cenario": "sala", "fala": "O que ficou de fora: senhas, saldos e extratos. Só com o que apareceu, ninguém movimenta seu dinheiro.",
+ "elementos": [
+  {"id": "rep27", "boneco": "segurando", "item": "celular", "onde": "esq", "em": "ficou de fora"},
+  {"id": "cad27", "icone": "cadeado", "rotulo": "senhas", "onde": "centro", "tam": "g", "em": "senhas"},
+  {"id": "dad27", "icone": "documento", "rotulo": "dados", "onde": "alto", "tam": "p", "em": "apareceu"},
+  {"id": "cof27", "icone": "cofrinho", "rotulo": "seu dinheiro", "onde": "dir", "em": "ninguém"}],
+ "setas": [{"de": "dad27", "para": "cof27", "cor": "vermelho", "em": "ninguém"}],
+ "marcas": [{"alvo": "cof27", "tipo": "x", "cor": "vermelho", "em": "ninguém"}]},
+{"ato": "meio", "capitulo": "O que *apareceu*", "cenario": "planta", "fala": "Mas o Banco Central avisa: exposto não quer dizer que tudo vazou. Os dados ficaram visíveis e podem ter sido capturados.",
+ "elementos": [
+  {"id": "doc28", "icone": "documento", "onde": "centro", "tam": "g", "em": "visíveis"},
+  {"id": "lupa28", "icone": "lupa", "onde": "dir", "em": "visíveis"},
+  {"id": "tx28", "texto": "PODEM TER SIDO *copiados*", "onde": "baixo", "em": "capturados"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que *apareceu*", "cenario": "planta", "fala": "E atenção na conta: são 471 mil chaves, não necessariamente 471 mil pessoas, já que cada um pode ter várias.",
+ "elementos": [
+  {"id": "cx29", "icone": "caixa", "texto_icone": "471 mil", "rotulo": "chaves", "onde": "esq", "em": "471 mil chaves"},
+  {"id": "gr29", "icone": "grupo", "rotulo": "471 mil pessoas?", "onde": "dir", "em": "pessoas"}],
+ "setas": [{"de": "cx29", "para": "gr29", "rotulo": "igual?", "em": "não necessariamente"}],
+ "marcas": [{"alvo": "gr29", "tipo": "x", "cor": "vermelho", "em": "não necessariamente"}]},
+{"ato": "meio", "capitulo": "O que diz a *Neon*", "cenario": "escritorio", "fala": "A Neon é um banco digital que tinha 27 milhões de clientes em novembro.",
+ "elementos": [
+  {"id": "neon30", "icone": "banco", "rotulo": "Neon", "onde": "esq", "em": "Neon"},
+  {"id": "n27", "numero": "27 milhões", "rotulo": "clientes em novembro", "onde": "dir", "em": "27 milhões"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "Como vem o *aviso*", "cenario": "sala", "fala": "Foi atingido? O aviso chega só pelo aplicativo ou pelo internet banking.",
+ "elementos": [
+  {"id": "note31", "icone": "notebook", "rotulo": "internet banking", "onde": "esq", "em": "internet banking"},
+  {"id": "rep31", "boneco": "segurando", "item": "celular", "onde": "centro", "tam": "g", "em": "aviso"},
+  {"id": "app31", "icone": "carimbo", "texto_icone": "SÓ NO APP", "onde": "dir", "em": "aplicativo"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que diz a *Neon*", "cenario": "escritorio", "fala": "A empresa diz que identificou um padrão incomum de consultas a dados do Pix, mas descarta vazamento.",
+ "elementos": [
+  {"id": "lupa32", "icone": "lupa", "onde": "esq", "em": "consultas"},
+  {"id": "doc32", "icone": "documento", "onde": "centro", "em": "dados"},
+  {"id": "desc32", "icone": "carimbo", "texto_icone": "DESCARTA VAZAMENTO", "onde": "dir", "em": "descarta"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que diz a *Neon*", "cenario": "planta", "fala": "Em nota: \"Não identificamos vazamento de dados ou exposição de dados sensíveis ou protegidos por sigilo bancário.\"",
+ "elementos": [
+  {"id": "cit33", "citacao": {"texto": "Não identificamos vazamento de dados ou exposição de dados sensíveis ou protegidos por sigilo bancário.", "autor": "Neon, em nota"}, "onde": "centro", "tam": "g", "em": "Não identificamos"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O que diz a *Neon*", "cenario": "escritorio", "fala": "A Neon também afirma que não achou uso das informações por terceiros e que está adotando medidas para corrigir o problema.",
+ "elementos": [
+  {"id": "neon34", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Neon", "onde": "esq", "em": "afirma"},
+  {"id": "porta34", "icone": "porta", "rotulo": "correção", "onde": "dir", "em": "corrigir"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "Os dois *lados*", "cenario": "planta", "fala": "Então temos dois olhares: o Banco Central fala em dados expostos; a empresa diz que não houve vazamento.",
+ "elementos": [
+  {"id": "bc35", "icone": "banco", "rotulo": "Banco Central", "onde": "esq_alto", "em": "Banco Central"},
+  {"id": "exp35", "icone": "caixa", "texto_icone": "EXPOSIÇÃO", "onde": "esq_baixo", "em": "expostos"},
+  {"id": "emp35", "icone": "empresa", "rotulo": "Neon", "onde": "dir_alto", "em": "empresa"},
+  {"id": "sem35", "icone": "caixa", "texto_icone": "SEM VAZAMENTO", "onde": "dir_baixo", "em": "não houve"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "Cuidado com o *golpe*", "cenario": "rua", "fala": "Ligação, SMS, e-mail ou mensagem falando do caso? Ignore. Não é o Banco Central.",
+ "elementos": [
+  {"id": "rep36", "boneco": "preocupado", "item": "celular", "onde": "esq", "em": "Ligação"},
+  {"id": "bal36", "icone": "botao_texto", "texto_icone": "Confirme seu CPF", "onde": "dir", "tam": "g", "em": "SMS"}], "setas": [],
+ "marcas": [{"alvo": "bal36", "tipo": "x", "cor": "vermelho", "em": "Ignore"}]},
+{"ato": "meio", "capitulo": "O *tamanho* disso", "cenario": "planta", "fala": "É o sétimo incidente com chaves Pix só em 2026, e o 27º desde que o sistema nasceu.",
+ "elementos": [
+  {"id": "n7", "numero": "7º", "rotulo": "em 2026", "onde": "esq", "em": "sétimo"},
+  {"id": "n27o", "numero": "27º", "rotulo": "desde 2020", "onde": "dir", "em": "27º"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "O *tamanho* disso", "cenario": "planta", "fala": "Segundo a Gazeta do Povo, é o segundo maior da história do Pix, atrás apenas daquele do sistema da Justiça.",
+ "elementos": [
+  {"id": "g38", "grafico": {"tipo": "barras", "destaque": 1, "pontos": [{"rotulo": "CNJ 2025", "valor": 46900000, "texto": "46,9 milhões"}, {"rotulo": "Neon 2026", "valor": 471843, "texto": "471,8 mil"}]}, "onde": "centro", "tam": "g", "em": "maior da história"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "Quem *apura*", "cenario": "escritorio", "fala": "O Banco Central disse que a lei nem exigia divulgar o caso, pelo baixo impacto potencial, mas tornou público por transparência.",
+ "elementos": [
+  {"id": "bc39", "foto": "Banco Central do Brasil fachada Brasília", "legenda": "Banco Central", "reserva": "banco", "onde": "esq", "em": "Banco Central"},
+  {"id": "baixo39", "icone": "carimbo", "texto_icone": "BAIXO IMPACTO", "onde": "centro", "em": "baixo impacto"},
+  {"id": "meg39", "icone": "megafone", "onde": "dir", "em": "público"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "Quem *apura*", "cenario": "tribunal", "fala": "Agora vem a apuração. As punições possíveis vão de multa a suspensão ou até exclusão do Pix, conforme a gravidade.",
+ "elementos": [
+  {"id": "mul40", "icone": "dinheiro", "rotulo": "multa", "onde": "esq_baixo", "em": "multa"},
+  {"id": "sus40", "icone": "cadeado", "rotulo": "suspensão", "onde": "centro", "em": "suspensão"},
+  {"id": "exc40", "icone": "porta", "rotulo": "exclusão", "onde": "dir_alto", "em": "exclusão"}], "setas": [], "marcas": []},
+{"ato": "meio", "capitulo": "Quem *apura*", "cenario": "planta", "fala": "Por enquanto, nada disso foi decidido: é investigação, não condenação.",
+ "elementos": [
+  {"id": "lupa41", "icone": "lupa", "rotulo": "investigação", "onde": "esq", "tam": "g", "em": "investigação"},
+  {"id": "mart41", "icone": "martelo", "rotulo": "condenação", "onde": "dir", "em": "condenação"}], "setas": [],
+ "marcas": [{"alvo": "mart41", "tipo": "x", "cor": "vermelho", "em": "condenação"}]},
+{"ato": "fim", "capitulo": "E o seu *bolso*?", "cenario": "sala", "fala": "E no seu bolso? A falha, sozinha, não tira um centavo. O perigo é alguém usar seus dados para ganhar sua confiança.",
+ "elementos": [
+  {"id": "rep42", "boneco": "mao_na_cabeca", "onde": "esq", "em": "seu bolso"},
+  {"id": "pote42", "icone": "pote_dinheiro", "rotulo": "seu dinheiro", "onde": "centro", "em": "centavo"},
+  {"id": "golp42", "personagem": {"oculos": false, "mulher": false}, "rotulo": "golpista", "onde": "dir", "em": "usar seus dados", "balao": {"texto": "Confia em mim", "em": "confiança", "tipo": "fala"}}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "E o seu *bolso*?", "cenario": "planta", "fala": "Regra de ouro: não clique em link, não passe senha nem código, e não faça Pix porque alguém mandou por telefone.",
+ "elementos": [
+  {"id": "lk43", "icone": "celular", "rotulo": "link", "onde": "esq", "em": "link"},
+  {"id": "sn43", "icone": "cadeado", "rotulo": "senha e código", "onde": "centro", "em": "senha"},
+  {"id": "px43", "icone": "dinheiro", "rotulo": "Pix", "onde": "dir", "em": "Pix"}], "setas": [],
+ "marcas": [{"alvo": "lk43", "tipo": "x", "cor": "vermelho", "em": "link"}, {"alvo": "px43", "tipo": "x", "cor": "vermelho", "em": "Pix"}]},
+{"ato": "fim", "capitulo": "E o seu *bolso*?", "cenario": "sala", "fala": "Na dúvida, desligue e ligue você mesmo para o canal oficial do seu banco.",
+ "elementos": [
+  {"id": "rep44", "boneco": "segurando", "item": "celular", "onde": "centro", "em": "desligue"},
+  {"id": "bco44", "icone": "banco", "rotulo": "seu banco", "onde": "dir", "em": "banco"}],
+ "setas": [{"de": "rep44", "para": "bco44", "rotulo": "canal oficial", "cor": "verde", "em": "oficial"}], "marcas": []},
+{"ato": "fim", "capitulo": "Se cair no *golpe*", "cenario": "escritorio", "fala": "Caiu em golpe e fez um Pix? Procure seu banco na hora e peça o Mecanismo Especial de Devolução.",
+ "elementos": [
+  {"id": "rep45", "boneco": "preocupado", "item": "recibo", "onde": "esq", "em": "golpe"},
+  {"id": "med45", "icone": "caixa", "texto_icone": "MED", "onde": "centro", "em": "Devolução"},
+  {"id": "bco45", "icone": "banco", "rotulo": "seu banco", "onde": "dir", "em": "banco"}],
+ "setas": [{"de": "rep45", "para": "bco45", "rotulo": "pedido", "em": "Procure"}], "marcas": []},
+{"ato": "fim", "capitulo": "Se cair no *golpe*", "cenario": "planta", "fala": "Desde outubro de 2025, há um botão de contestação no aplicativo do banco para fraude, golpe ou coação. O prazo é de 80 dias, mas quanto antes, melhor.",
+ "elementos": [
+  {"id": "rel46", "icone": "relogio", "onde": "esq", "em": "quanto antes"},
+  {"id": "bot46", "icone": "botao_texto", "texto_icone": "CONTESTAR", "onde": "centro", "tam": "g", "em": "botão"},
+  {"id": "n80", "numero": "80", "rotulo": "dias de prazo", "onde": "dir", "em": "80 dias"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "Se cair no *golpe*", "cenario": "planta", "fala": "A devolução não é garantida: depende da análise e de ainda haver dinheiro na conta que recebeu. Guarde comprovantes e conversas.",
+ "elementos": [
+  {"id": "pote47", "icone": "pote_dinheiro", "onde": "esq", "em": "dinheiro"},
+  {"id": "rec47", "icone": "recibo", "rotulo": "guarde", "onde": "dir", "em": "comprovantes"},
+  {"id": "cel47", "icone": "celular", "rotulo": "conversas", "onde": "dir", "em": "conversas"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "Proteja seu *CPF*", "cenario": "sala", "fala": "Dá para agir antes. No site Meu BC, com sua conta gov.br, você vê todas as chaves Pix no seu nome, de graça.",
+ "elementos": [
+  {"id": "rep48", "boneco": "parado", "onde": "esq", "em": "Meu BC"},
+  {"id": "note48", "icone": "notebook", "rotulo": "Meu BC", "onde": "esq", "em": "site"},
+  {"id": "ct48", "icone": "cartao", "rotulo": "suas chaves", "onde": "dir", "em": "chaves"},
+  {"id": "lupa48", "icone": "lupa", "onde": "dir", "em": "você vê"},
+  {"id": "gr48", "icone": "etiqueta", "texto_icone": "GRÁTIS", "onde": "dir_baixo", "em": "de graça"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "Proteja seu *CPF*", "cenario": "planta", "fala": "O relatório pede conta gov.br nível prata ou ouro. Apareceu chave que você não criou? Fale com o banco onde ela está.",
+ "elementos": [
+  {"id": "rel49", "icone": "documento", "rotulo": "relatório", "onde": "esq", "em": "relatório"},
+  {"id": "prata49", "icone": "caixa", "texto_icone": "PRATA ou OURO", "onde": "centro", "em": "prata"},
+  {"id": "al49", "icone": "alerta", "onde": "dir_alto", "em": "não criou"},
+  {"id": "bco49", "icone": "banco", "rotulo": "banco da chave", "onde": "dir_baixo", "em": "Fale"}],
+ "setas": [{"de": "al49", "para": "bco49", "rotulo": "avise", "em": "Fale"}], "marcas": []},
+{"ato": "fim", "capitulo": "Proteja seu *CPF*", "cenario": "planta", "fala": "Lá também existe o BC Protege+, que bloqueia a abertura de contas novas no seu CPF. É gratuito e dá para desligar quando quiser.",
+ "elementos": [
+  {"id": "rep50", "boneco": "comemorando", "onde": "esq", "em": "gratuito"},
+  {"id": "gc50", "icone": "guarda_chuva", "rotulo": "BC Protege+", "onde": "centro", "tam": "g", "em": "Protege"},
+  {"id": "cad50", "icone": "cadeado", "onde": "dir", "em": "bloqueia"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "Seus *direitos*", "cenario": "escritorio", "fala": "A Lei Geral de Proteção de Dados deixa você perguntar à empresa quais dados seus ela trata e com quem compartilhou.",
+ "elementos": [
+  {"id": "lei51", "icone": "lei", "rotulo": "LGPD", "onde": "esq", "em": "Lei Geral"},
+  {"id": "rep51", "boneco": "apontando", "onde": "centro", "em": "perguntar", "balao": {"texto": "Quais dados meus?", "em": "perguntar", "tipo": "fala"}},
+  {"id": "emp51", "icone": "empresa", "rotulo": "empresa", "onde": "dir", "em": "empresa"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "Seus *direitos*", "cenario": "planta", "fala": "A lei também manda reparar danos causados por quem trata dados fora das regras. E a multa pode chegar a 2% do faturamento, até R$ 50 milhões por infração.",
+ "elementos": [
+  {"id": "bal52", "icone": "balanca", "rotulo": "reparar danos", "onde": "esq", "em": "reparar"},
+  {"id": "n2", "numero": "2%", "rotulo": "do faturamento", "onde": "centro", "em": "2%"},
+  {"id": "r50", "icone": "etiqueta", "texto_icone": "até R$ 50 mi", "rotulo": "por infração", "onde": "dir", "em": "50 milhões"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "Seus *direitos*", "cenario": "planta", "fala": "Essa multa não vai para o seu bolso. Para pedir indenização, é outro caminho: o da Justiça.",
+ "elementos": [
+  {"id": "pote53", "icone": "pote_dinheiro", "rotulo": "multa", "onde": "esq", "em": "multa"},
+  {"id": "pes53", "icone": "pessoa", "rotulo": "você", "onde": "centro", "em": "seu bolso"},
+  {"id": "for53", "foto": "Palácio da Justiça São Paulo fachada", "legenda": "Justiça", "reserva": "tribunal", "onde": "dir", "em": "Justiça"}],
+ "setas": [{"de": "pote53", "para": "pes53", "cor": "vermelho", "em": "não vai"}],
+ "marcas": [{"alvo": "pes53", "tipo": "x", "cor": "vermelho", "em": "não vai"}]},
+{"ato": "fim", "capitulo": "Seus *direitos*", "cenario": "tribunal", "fala": "E não é automático. No Superior Tribunal de Justiça há decisão que exige prova do prejuízo e decisão que presume o dano. Depende do caso.",
+ "elementos": [
+  {"id": "prova54", "icone": "documento", "rotulo": "exige prova", "onde": "esq", "em": "exige"},
+  {"id": "stj54", "foto": "STJ Brasília fachada", "legenda": "STJ", "reserva": "tribunal", "onde": "centro", "em": "Superior Tribunal"},
+  {"id": "mart54", "icone": "martelo", "rotulo": "presume o dano", "onde": "dir", "em": "presume"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "O que vem *agora*", "cenario": "planta", "fala": "Daqui para frente, vale acompanhar a apuração do Banco Central. Até aqui, não vimos prazo divulgado para ela terminar.",
+ "elementos": [
+  {"id": "amp55", "icone": "ampulheta", "onde": "centro", "tam": "g", "em": "apuração"},
+  {"id": "tx55", "texto": "SEM *PRAZO* divulgado", "onde": "baixo", "em": "prazo"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "O que vem *agora*", "cenario": "planta", "fala": "O Banco Central também mantém uma página pública onde qualquer pessoa acompanha os incidentes com dados do Pix.",
+ "elementos": [
+  {"id": "note56", "icone": "notebook", "rotulo": "incidentes", "onde": "centro", "em": "página pública"},
+  {"id": "gr56", "icone": "grupo", "onde": "dir", "em": "qualquer pessoa"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "*Resumindo*", "cenario": "planta", "fala": "Resumindo: dados de cadastro de 471 mil chaves Pix da Neon ficaram expostos. Senhas e saldos, não.",
+ "elementos": [
+  {"id": "n471r", "numero": "471 mil", "rotulo": "chaves expostas", "onde": "esq", "em": "471 mil"},
+  {"id": "cad57", "icone": "cadeado", "rotulo": "senhas e saldos", "onde": "dir", "em": "Senhas"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "*Resumindo*", "cenario": "sala", "fala": "Aviso de verdade sobre o caso só no aplicativo ou internet banking. O resto, desconfie.",
+ "elementos": [
+  {"id": "rep58", "boneco": "segurando", "item": "celular", "onde": "centro", "em": "Aviso"},
+  {"id": "al58", "icone": "alerta", "onde": "alto", "em": "desconfie"},
+  {"id": "app58", "icone": "carimbo", "texto_icone": "SÓ NO APP", "onde": "dir", "em": "aplicativo"}], "setas": [], "marcas": []},
+{"ato": "fim", "capitulo": "*Resumindo*", "cenario": "sala", "fala": "E quando o telefone tocar com alguém recitando seu CPF, você já sabe: desligue. Saber seu CPF não prova que é do banco.",
+ "elementos": [
+  {"id": "rep59", "boneco": "segurando", "item": "celular", "onde": "centro", "tam": "g", "em": "desligue", "balao": {"texto": "Tchau!", "em": "desligue", "tipo": "fala"}},
+  {"id": "nao59", "icone": "carimbo", "texto_icone": "NÃO PROVA NADA", "onde": "dir", "em": "não prova"}], "setas": [], "marcas": []}
+]
+}
