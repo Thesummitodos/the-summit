@@ -1,0 +1,1653 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 29
+data: 23/12/2026
+dia_coberto: terça-feira, 22 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6635 | -0,22% sobre 21/12/2026 | Banco Central, 22/12/2026 |
+| Dólar comercial | R$ 5,6594 | +0,30% | Yahoo Finanças (teste), 01h28 |
+| Ibovespa | 165.945 pontos | -0,86% | Yahoo Finanças (teste), 18h18 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: PF mira Willer Tomaz e escritório de Flávio Bolsonaro em operação contra lavagem de dinheiro
+Deram: G1, Folha, Estadão, JOTA, InfoMoney, BBC Brasil, Valor (7 veículos)
+Polêmica: 🔥🔥 (jatinho, lavagem de dinheiro, critica)
+Resumo: Operação da PF mira Flávio Bolsonaro e Willer Tomaz A Polícia Federal deflagrou, nesta terça-feira (22), uma operação para investigar um esquema suspeito de esconder dinheiro de origem ilegal por meio de empresas, contas de terceiros e plataformas de apostas esportivas, as chamadas bets. Segundo informações obtidas pela TV Globo, o escritório de advocacia do senador Flávio Bolsonaro (PL), em Brasília, empresas ligadas ao advogado e empresário Willer Tomaz, assim como familiares dele, estão entre os alvos da operação, além da Loteria do Estado do Rio de Janeiro (Loterj). Willer Tomaz afirmou...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/22/pf-faz-operacao-contra-esquema-de-lavagem-de-dinheiro-que-envolve-empresas-e-plataformas-de-apostas.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/pf-faz-buscas-em-operacao-contra-flavio-bolsonaro-e-willer-tomaz.shtml | Estadão: https://www.estadao.com.br/politica/blog-do-fausto-macedo/pf-faz-buscas-em-enderecos-de-flavio-bolsonaro-e-willer-tomaz-em-operacao-sobre-lavagem-de-dinheiro/ | JOTA: https://www.jota.info/stf/do-supremo/moraes-autoriza-operacao-da-pf-em-que-flavio-bolsonaro-e-willer-tomaz-sao-alvos
+
+--- Texto da reportagem (G1) ---
+Por Afonso Ferreira , Ana Flávia Castro , Vladimir Netto , TV Globo e g1 — Brasília
+
+A Polícia Federal deflagrou, nesta terça-feira (22), uma operação para investigar um esquema suspeito de esconder dinheiro de origem ilegal por meio de empresas, contas de terceiros e plataformas de apostas esportivas, as chamadas bets.
+
+Segundo informações obtidas pela TV Globo, o escritório de advocacia do senador Flávio Bolsonaro (PL), em Brasília, empresas ligadas ao advogado e empresário Willer Tomaz , assim como familiares dele, estão entre os alvos da operação, além da Loteria do Estado do Rio de Janeiro (Loterj).
+
+Willer Tomaz afirmou que "todas as operações dele e de suas empresas são lícitas, foram documentadas e declaradas às autoridades competentes" (leia na íntegra abaixo).
+
+Em um vídeo publicado em suas redes sociais no fim da tarde desta terça-feira (22), Flávio Bolsonaro disse que a investigação é "vergonhosa". Segundo ele, a operação é uma "perseguição" e a caracterizou como uma "pescaria probatória". Flávio defendeu ainda que o caso deveria estar sob responsabilidade do ministro André Mendonça, relator do caso Master.
+
+A Loterj afirmou que "está à disposição das autoridades para colaborar com as investigações, fornecendo todas as informações e os documentos necessários" (veja na íntegra abaixo) .
+
+Willer Tomaz e Flávio Bolsonaro — Foto: Edilson Rodrigues/Geraldo Magela/Agência Senado
+
+🔎Flávio Bolsonaro se mudou para os Estados Unidos em outubro, logo após perder as eleições presidenciais. Assim como Willer Tomaz, que viajou para Miami em 21 de agosto de 2026 (após uma fase da Operação Sem Desconto), sem registro de retorno ao Brasil.
+
+A investigação apura se Willer Tomaz organizou e operou um esquema profissional de lavagem de dinheiro para movimentar e esconder recursos de origem ilegal, tanto dele próprio quanto de outras pessoas.
+
+➡️Willer Tomaz não está na lista de alvos da operação desta terça (22), mas é investigado no caso. Mandados miram empresas ligadas ao advogado e familiares dele.
+
+Durante o cumprimento dos mandados, a PF encontrou cerca de R$ 110 mil em dinheiro em espécie dentro de um cofre em um hangar de uma empresa de Willer Tomaz.
+
+Cofre encontrado em hangar ligado a advogado Willer Tomaz — Foto: Reprodução/PF
+
+Dinheiro encontrado em operação que mirou Flávio Bolsonaro e Willer Tomaz — Foto: Reprodução/PF
+
+PF apura se Willer Tomaz usou rede de empresas para ocultar valores em negócios de loterias no RJ Imóveis de Willer Tomaz em ilha que disputa com Richarlison têm registros suspensos pela União Quem é Willer Tomaz, advogado investigado pela PF que viajou com Flávio em jatinho ligado a Vorcaro
+
+De acordo com a apuração, o esquema envolveria diferentes empresas, contas bancárias de Willer Tomaz e de familiares, instituições de pagamento, plataformas de apostas e uma holding com sede em Portugal.
+
+Os investigadores identificaram movimentações de grandes quantias de dinheiro entre empresas e contas bancárias de pessoas físicas. A PF também apura possíveis irregularidades na contratação de serviços e na autorização de empresas para atuar no setor de loterias estadual.
+
+Ao todo, os policiai s cumprem 21 mandados judiciais autorizados pelo Supremo Tribunal Federal (STF). São 16 mandados de busca e apreensão e cinco de busca pessoal.
+
+As medidas são cumpridas em Brasília (12), Curitiba (6), Foz do Iguaçu (1), São Paulo (1) e Rio de Janeiro (1).
+
+Os investigados poderão responder por lavagem de dinheiro e outros crimes que forem identificados durante a investigação.
+
+"Willer Tomaz confia no Poder Judiciário e nas instituições do país. Ser investigado não significa ser culpado. A investigação é o meio adequado para esclarecer os fatos, e ele tem certeza de que tudo será esclarecido.
+
+Não houve lavagem de dinheiro nem qualquer outra irregularidade. Todas as operações dele e de suas empresas são lícitas, foram documentadas e declaradas às autoridades competentes."
+
+"A Loteria do Estado do Rio de Janeiro (LOTERJ) acompanha com atenção a operação realizada nesta terça-feira (22/12) pela Polícia Federal e manifesta seu total apoio no esclarecimento dos fatos. A Autarquia está à disposição das autoridades para colaborar com as investigações, fornecendo todas as informações e os documentos necessários.
+
+A atual gestão, iniciada em março de 2026, adotou providências concretas diante de problemas identificados na relação contratual com a empresa responsável pelo processamento de pagamentos das operações lotéricas.
+
+Entre as medidas, estão a cobrança de recursos que permaneciam sob custódia da prestadora de serviços e o acionamento da Justiça para assegurar sua recuperação. Em julho, foram determinadas judicialmente medidas de bloqueio de aproximadamente R$ 20,9 milhões nas contas da empresa. Entretanto, os valores devidos à LOTERJ não foram integralmente localizados. Posteriormente, R$ 16,5 milhões foram transferidos à Autarquia.
+
+A LOTERJ também solicitou esclarecimentos sobre a origem dos valores transferidos e a comprovação dos rendimentos financeiros relativos ao período em que os recursos permaneceram sob custódia da empresa.
+
+Paralelamente, a Autarquia instaurou procedimentos administrativos que culminaram na rescisão unilateral do contrato, publicada em setembro de 2026. Todavia, a empresa acionou o judiciário e, liminarmente, conseguiu manter o contrato. Em dezembro, a Justiça revogou a liminar e restabeleceu os efeitos da rescisão e das penalidades administrativas aplicadas.
+
+Cabe destacar que o sigilo judicial que incidia sobre ambos os processos foi posteriormente retirado, permitindo a consulta pública aos autos e às decisões judiciais: Ação de Cobrança nº 3132952-73.2026.8.19.0001 e Mandado de Segurança nº 3196073-75.2026.8.19.0001. Os atos e as providências adotados pela LOTERJ podem, portanto, ser verificados diretamente nos registros processuais.
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Brasília A Polícia Federal cumpriu mandados de busca e apreensão nesta terça-feira (22) em operação que tem como principais alvos o senador Flávio Bolsonaro (PL-RJ) e o advogado Willer Tomaz , seu amigo.
+
+Foram feitas buscas no escritório de advocacia de Flávio e também em endereço da mãe de Willer. Em um hangar de aviação do advogado, foram apreendidos R$ 110 mil em espécie.
+
+Os mandados foram expedidos pelo ministro Alexandre de Moraes , do STF (Supremo Tribunal Federal).
+
+Em nota, a assessoria de Willer diz que ele confia no Poder Judiciário e nas instituições do país.
+
+"Ser investigado não significa ser culpado. A investigação é o meio adequado para esclarecer os fatos, e ele tem certeza de que tudo será esclarecido", diz a nota.
+
+"Não houve lavagem de dinheiro nem qualquer outra irregularidade. Todas as operações dele e de suas empresas são lícitas, foram documentadas e declaradas às autoridades competentes."
+
+A reportagem procurou a defesa de Flávio às 8h, que ainda não se manifestou. Em entrevista à Folha após fugir para os EUA, Flávio disse que nunca foi sócio de Willer e que o advogado foi perseguido por ser seu amigo
+
+Foi no inquérito que motivou a operação desta terça, que apura lavagem de dinheiro relacionada a Willer e Flávio, que Moraes determinou a entrega dos passaportes do senador , após ele ser derrotado por Lula (PT) na disputa à Presidência da República. Os passaportes não foram entregues, e Flávio fugiu para os Estados Unidos .
+
+A investigação da PF apura se Willer Tomaz estruturou e operou um mecanismo de lavagem de dinheiro para ocultar recursos ilícitos, por meio de uma rede que incluía contas pessoais e de familiares, instituições de pagamentos, plataformas de aposta e uma holding sediada em Portugal.
+
+A Alcazar Holding, que fica na Ilha da Madeira , é uma das empresas de Willer sob suspeita de participação no esquema.
+
+Os investigadores identificaram R$ 64 milhões em entrada e valor similar de saída na conta pessoal de Willer no Magnum Bank entre março e maio de 2025.
+
+A apuração analisa repasses a Willer da Embrasis, empresa de sistemas de computação que tem o advogado como sócio, além de repasses de R$ 24 milhões à atual RioPag. Também são investigados o uso de contas e de dados da esposa e da mãe de Willer.
+
+Como a Folha mostrou, a PF indica possíveis irregularidades em uma licitação de 2022 da Loterj (Loteria do Estado do Rio de Janeiro) vencida pela Pixs Cobrança, atual RioPag.
+
+A disputa ocorreu sob uma Loterj comandada por Hazenclever Lopes. A investigação diz que Willer seria o dono de fato da empresa.
+
+A operação desta terça apura eventual favorecimento de Hazenclever , durante sua gestão na Loterj, à RioPag. Hazenclever não foi localizado pela reportagem.
+
+A representação da PF que fundamentou a operação também descreve vínculo bancário entre Flávio e Willer em uma conta do Santander, além do custeio de deslocamento de políticos por meio de aeronaves com recursos da Alcazar.
+
+Segundo a PF, a operação tem "o objetivo de apurar a atuação de uma estrutura voltada à ocultação e à dissimulação de recursos de origem potencialmente ilícita, por meio de empresas, instituições de pagamento, contas de terceiros e plataformas de apostas esportivas".
+
+"As investigações identificaram movimentações financeiras de elevado valor, envolvendo a circulação de recursos entre diferentes empresas, contas pessoais e plataformas de apostas", diz a PF.
+
+"Também são apuradas possíveis irregularidades na contratação de serviços e no credenciamento de operadoras no setor lotérico estadual." A principal suspeita relacionada à operação é de lavagem de dinheiro.
+
+A operação foi intitulada Aposta Fugaz, e as buscas foram feitas em Brasília, Curitiba, Foz do Iguaçu (PR), São Paulo e Rio de Janeiro.
+
+Entre os alvos, além de Flávio e de Willer, estiveram endereços de empresas de aposta e de táxi aéreo ligadas ao advogado. A PF também fez buscas em endereço de uma ex-funcionária de Willer e na administradora do escritório de advocacia de Flávio.
+
+O ministro Alexandre de Moraes também determinou que fossem feitas buscas em Hazenclever Lopes e em seu escritório.
+
+A aproximação entre Flávio e Willer iniciou em 2019, quando o advogado defendeu o ex-ministro do Turismo de Jair Bolsonaro , Marcelo Álvaro Antônio, em uma denúncia por uso de candidaturas laranjas. Na CPI da Covid em 2021, aparece a primeira gravação em que Flávio chama o advogado de amigo. Nos últimos meses, a PF vem apontando que ligação mais direta entre os dois é a de que Flávio tinha acesso à conta bancária da Alcazar, com poder de gerenciamento.
+
+O amigo de Flávio também é investigado na Operação Sem Desconto, que apura fraudes contra o INSS (Instituto Nacional do Seguro Social) . A apreensão do celular de Willer pela operação revelou movimentações financeiras suspeitas envolvendo plataformas de apostas, holdings no exterior e outras empresas ligadas a ele, diretamente ou por meio de sócios de fachada.
+
+No celular e no armazenamento em nuvem do advogado, os investigadores encontraram fotos, documentos pessoais de Flávio Bolsonaro e referências a festas, encontros e reuniões entre os dois. Além disso, os dois se comunicavam pelo aplicativo Confide, que permite enviar mensagens que desaparecem após serem visualizadas. Flávio aparecia entre os contatos favoritos de Willer.
+
+Flávio Bolsonaro realizou ao menos cinco viagens internacionais em 2025 acompanhado de Toma z. Entre os destinos estão EUA, um safári para a África do Sul, Portugal e França. Em janeiro, eles voltaram dos EUA em jato do qual Tomaz era cotista junto ao ex-banqueiro Daniel Vorcaro .
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Senado amplia instrumentos de combate à violência contra a mulher em 2026
+Deram: Agência Senado (1 veículo)
+Polêmica: 🔥🔥🔥 (discriminação, preconceito, misoginia, feminicídio, violência contra a mulher, assédio, ataque)
+Resumo: A Pesquisa Nacional de Violência contra a Mulher de 2025, conduzida pelo DataSenado, aponta que 3,7 milhões de brasileiras sofreram violência doméstica ou familiar nos 12 meses anteriores ao levantamento. Em 71% dos casos, havia outras pessoas presentes durante as agressões. Entre as testemunhas, 70% eram crianças, em geral filhos das vítimas. Os dados evidenciam o alcance da violência doméstica para além das mulheres diretamente agredidas e reforçam a necessidade de medidas de prevenção e proteção que considerem crianças e adolescentes. Em 2026, o Senado aprovou propostas para monitorar...
+Links: Agência Senado: https://www12.senado.leg.br/noticias/materias/2026/12/22/senado-amplia-instrumentos-de-combate-a-violencia-contra-a-mulher-em-2026
+
+--- Texto da reportagem (Agência Senado) ---
+Compartilhe este conteúdo no Whatsapp Compartilhe este conteúdo no Facebook Compartilhe este conteúdo no X Compartilhe este conteúdo no Telegram Compartilhe este conteúdo no Linkedin
+
+A Pesquisa Nacional de Violência contra a Mulher de 2025 , conduzida pelo DataSenado, aponta que 3,7 milhões de brasileiras sofreram violência doméstica ou familiar nos 12 meses anteriores ao levantamento. Em 71% dos casos, havia outras pessoas presentes durante as agressões. Entre as testemunhas, 70% eram crianças, em geral filhos das vítimas.
+
+Os dados evidenciam o alcance da violência doméstica para além das mulheres diretamente agredidas e reforçam a necessidade de medidas de prevenção e proteção que considerem crianças e adolescentes. Em 2026, o Senado aprovou propostas para monitorar agressores, proteger os dependentes das vítimas, melhorar o atendimento às mulheres e combater novas formas de violência, inclusive no ambiente digital.
+
+As iniciativas fazem parte de um esforço mais amplo de enfrentamento ao feminicídio. Em fevereiro, os Poderes Executivo, Legislativo e Judiciário firmaram o Pacto Nacional Brasil Contra o Feminicídio , com o compromisso de articular ações de prevenção, proteção às mulheres e responsabilização dos agressores.
+
+Na avaliação da consultora legislativa Maria da Conceição Lima Alves, as medidas aprovadas em 2026 aprofundam a abordagem da Lei Maria da Penha , que desde 2006 prevê ações de prevenção, assistência às mulheres e intervenção sobre a conduta dos agressores. Segundo ela, o desafio é criar mecanismos para efetivar essas diretrizes.
+
+A líder da Bancada Feminina, senadora Professora Dorinha Seabra (União-TO), afirma que o Senado avançou na legislação, mas ressalta que ainda é preciso garantir orçamento e estrutura para que as leis sejam cumpridas, especialmente nos pequenos municípios. Ela chama a atenção para a situação das crianças que perdem as mães em casos de feminicídio e para a disseminação de discursos de ódio entre os jovens.
+
+— Precisamos agir antes que a violência chegue ao feminicídio. A perseguição, as ameaças pelas redes sociais e o uso dos filhos como instrumento de chantagem já são formas de violência que exigem uma resposta do Estado — disse à Agência Senado .
+
+Entre as iniciativas estão leis já sancionadas e projetos aprovados pelo Senado que ainda dependem de análise da Câmara.
+
+Uma das mudanças foi a Lei 15.383, de 2026 , que estabelece a monitoração eletrônica como medida protetiva autônoma nos casos de violência doméstica e familiar. A norma permite que a Justiça determine o uso de tornozeleira pelo agressor e prevê o fornecimento de dispositivo de alerta à vítima para avisá-la sobre a aproximação dele. A monitoração deve ser priorizada quando houver risco iminente à integridade física ou psicológica da mulher ou descumprimento de medida protetiva anterior.
+
+O levantamento do Observatório da Mulher contra a Violência (OMV) , feito pelo Senado e divulgado em dezembro, evidencia a importância do acompanhamento das medidas protetivas. Em 18 unidades da Federação, os programas informaram não ter registrado casos de feminicídio entre as mulheres acompanhadas por pelo menos um mecanismo de proteção, como tornozeleiras eletrônicas, dispositivos de alerta ou patrulhas especializadas.
+
+Para a consultora Maria da Conceição, o acompanhamento é fundamental para que o Estado não se limite a determinar o afastamento do agressor, mas também fiscalize o cumprimento da decisão e possa agir para evitar novas agressões.
+
+— Não basta determinar que o agressor mantenha distância da mulher. É preciso fiscalizar o cumprimento dessa determinação e permitir uma intervenção que não dependa exclusivamente de uma nova denúncia da vítima — explicou à Agência Senado .
+
+A Lei 15.409, de 2026 , criou o Cadastro Nacional de Pessoas Condenadas por Violência contra a Mulher , destinado a centralizar informações sobre condenações que antes ficavam dispersas entre órgãos de segurança pública. A norma prevê o compartilhamento de dados sobre pessoas condenadas definitivamente por crimes como feminicídio, estupro, lesão corporal, perseguição e violência psicológica.
+
+A violência vicária passou a integrar as formas de violência doméstica e familiar previstas na Lei Maria da Penha . A Lei 15.384, de 2026 , originada do PL 3.880/2024, aprovado no Senado em março , reconhece como violência doméstica e familiar a prática de agressões contra filhos, familiares ou pessoas próximas com o objetivo de causar sofrimento à mulher. A norma tipificou o vicaricídio, caracterizado pelo assassinato de descendente, ascendente, dependente, enteado ou pessoa sob guarda ou responsabilidade direta da mulher, com a finalidade específica de causar a ela sofrimento, punição ou controle. O crime é considerado hediondo e tem pena de 20 a 40 anos de reclusão.
+
+Ouvida pela Agência Senado , a presidente da Comissão de Direitos Humanos (CDH), senadora Damares Alves (Republicanos-DF), cita a monitoração eletrônica e o reconhecimento da violência vicária como avanços na proteção das mulheres. Ela lembra que a violência não começa necessariamente com agressões físicas. Humilhações, ameaças, chantagens pela internet e o uso dos filhos para atingir a vítima precisam ser reconhecidos e enfrentados. Para a senadora, a proteção deve alcançar ainda as crianças que vivem em ambientes violentos e aquelas que ficam órfãs após o feminicídio.
+
+A Lei 15.438, de 2026 , ampliou de seis para 12 meses o prazo para que a vítima apresente queixa ou representação contra o agressor nos casos de violência doméstica e familiar em que a legislação exige essa iniciativa. A contagem começa quando a mulher toma conhecimento de quem praticou o crime.
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Brasil aceita embaixador dos EUA e países fecham acordo
+Deram: CNN Brasil, Valor, Agência Brasil (3 veículos)
+Resumo: O governo brasileiro divulgou, nesta terça (22), que vai conceder o aval (agrément ) para que o embaixador Daniel Perez, indicado pelos Estados Unidos, atue em Brasília. Com a decisão, os países entraram em acordo para que o visto diplomático da embaixadora Maria Luiza Viotti fosse restaurado para trabalhar em Washington. Acordo por telefone Notícias relacionadas: Jazida de ouro na Venezuela é objeto de disputa no governo Trump. China adverte EUA para que não prejudiquem relações com América Latina. Projéteis israelenses atingem depósito da ONU em Gaza e matam três. O acordo foi selado em uma...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/brasil-aceita-embaixador-dos-eua-e-paises-fecham-acordo | CNN Brasil: https://www.cnnbrasil.com.br/internacional/rubio-anuncia-acordo-com-governo-brasileiro-sobre-agrement-para-embaixador-americano/ | Valor: https://valor.globo.com/mundo/noticia/2026/12/22/trump-se-rene-com-eisenkot-e-acusa-netanyahu-de-sabotar-novo-governo.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O governo brasileiro divulgou, nesta terça (22), que vai conceder o aval (agrément ) para que o embaixador Daniel Perez, indicado pelos Estados Unidos, atue em Brasília.
+
+Com a decisão, os países entraram em acordo para que o visto diplomático da embaixadora Maria Luiza Viotti fosse restaurado para trabalhar em Washington.
+
+O acordo foi selado em uma conversa por telefone entre o ministro das Relações Exteriores, Mauro Vieira, e o secretário de Estado dos Estados Unidos, Marco Rubio , conforme foi divulgado pelos governos dos dois países em notas à imprensa.
+
+O Itamaraty divulgou que, com a chegada do novo embaixador ao Brasil, serão “iniciadas tratativas para regularizar a situação de vistos de outras autoridades brasileiras”.
+
+Os documentos divulgados pelos governos têm teor semelhante e informam que serão retomadas negociações em áreas de interesse mútuo, como comércio e cooperação para o combate ao crime organizado transnacional.
+
+A decisão desta terça entre os governos ocorre mais de quatro meses depois que o governo americano revogou o visto da embaixadora Maria Luiza Viotti.
+
+No dia 5 de agosto, o presidente Lula classificou a decisão como impensável para países com 203 anos de relação diplomática.
+
+Na ocasião, o Brasil rejeitou as justificativas apresentadas pelo governo americano e afirmou que a decisão foi motivada por razões ideológicas, incompatíveis com a relação entre dois países parceiros, e também acusou os Estados Unidos de tentarem interferir no processo eleitoral brasileiro.
+
+Os Estados Unidos justificaram, naquele momento, que o governo brasileiro ainda não havia dado o aval diplomático necessário para que Daniel Perez assumisse a embaixada americana em Brasília. A indicação de Perez foi feita pelo presidente Donald Trump em junho deste ano.
+
+--- Texto da reportagem (CNN Brasil) ---
+O secretário de Estado americano, Marco Rubio, e o chanceler brasileiro Mauro Vieira anunciaram um acordo para a concessão de agrément a Daniel Perez, nomeado pelo governo Donald Trump para a embaixada americana no Brasil. Em troca, a embaixadora brasileira em Washington Maria Luiza Ribeiro Viotti deve ter o visto reestabelecido.
+
+O acordo foi anunciado após uma conversa entre Rubio e Vieira. Em nota, o Departamento de Estado afirmou ainda que eles "concordaram em trabalhar para aprofundar os laços comerciais, cooperar no combate a criminosos transnacionais e tratar de outras questões diplomáticas relacionadas a vistos".
+
+O Itamaraty também confirmou o acordo em nota. "Com a chegada do embaixador Perez ao Brasil, serão iniciadas tratativas para regularizar a situação de vistos de outras autoridades brasileiras, bem como retomadas negociações em áreas de interesse mútuo, como comércio e cooperação para o combate ao crime organizado transnacional", diz o texto.
+
+Daniel Perez assumirá a embaixada americana no momento em que as relações estão tensionadas em razão do tarifaço e dos questionamentos do presidente Donald Trump sobre a eleição em que Lula foi reeleito para o quarto mandato. Na semana passada, o Brasil foi o único país presente na Cúpula do G20 em Miami a não endossar a declaração publicada pela Casa Branca.
+
+Indicado pelo governo Donald Trump para a embaixada americana em Brasília, Perez esperava há seis meses pelo aval do governo brasileiro para assumir o cargo. O impasse foi citado pelos Estados Unidos como justificativa para revogar o visto da representante brasileira Maria Luiza Ribeiro Viotti, em agosto.
+
+O governo brasileiro vinha defendendo a reciprocidade e condicionado o agrément para Daniel Perez à restauração do visto de Viotti . Havia uma expectativa que o impasse fosse solucionado em meio ao G20, o que não aconteceu.
+
+Daniel Perez é descrito como um forte aliado do governo Trump, sem experiência em relações internacionais.
+
+Filho de Cubanos, ele nasceu em Nova York, mas ainda na infância se mudou com a família para a Flórida. Ele atuava como presidente da Câmara dos Representantes do estado quando foi indicado pela Casa Branca em junho para chefiar a embaixada dos EUA em Brasília. Ele foi aprovado em sabatina pelo Senado americano em setembro, mas ainda precisava do aval do Brasil para assumir o cargo.
+
+O processo de agrément costuma ser sigiloso — o nome é informado ao país que irá receber o embaixador antes de ser anunciado publicamente. A casa Branca, no entanto divulgou o nome de Perez antes do aceite do Brasil. Como mostrou a CNN Brasil, a divulgação gerou críticas internas na diplomacia brasileira.
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Celina envia à Câmara projeto para executar reestruturação do BRB
+Deram: Folha, Agência Brasil, Poder360 (3 veículos)
+Resumo: A governadora do Distrito Federal, Celina Leão, encaminhou à Câmara Legislativa do Distrito Federal (CLDF) um projeto de lei que estabelece mecanismos para executar o acordo firmado entre o Governo do DF e a União para enfrentar a crise financeira do Banco de Brasília (BRB). A proposta foi enviada em regime de urgência e deve ser votada pelos deputados distritais nesta quarta-feira (23). O acordo foi homologado pelo ministro Luiz Fux , do Supremo Tribunal Federal (STF), em 18 de dezembro. Entre as medidas previstas, está a criação de uma empresa pública não financeira, que ficará responsável...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/celina-envia-camara-projeto-para-executar-reestruturacao-do-brb | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/governo-do-df-envia-a-camara-local-projeto-para-executar-acordo-firmado-no-stf-para-salvar-brb.shtml | Poder360: https://www.poder360.com.br/poder-economia/celina-envia-a-camara-projeto-para-executar-reestruturacao-do-brb/
+
+--- Texto da reportagem (Agência Brasil) ---
+A governadora do Distrito Federal, Celina Leão, encaminhou à Câmara Legislativa do Distrito Federal (CLDF) um projeto de lei que estabelece mecanismos para executar o acordo firmado entre o Governo do DF e a União para enfrentar a crise financeira do Banco de Brasília (BRB). A proposta foi enviada em regime de urgência e deve ser votada pelos deputados distritais nesta quarta-feira (23).
+
+O acordo foi homologado pelo ministro Luiz Fux , do Supremo Tribunal Federal (STF), em 18 de dezembro. Entre as medidas previstas, está a criação de uma empresa pública não financeira, que ficará responsável por administrar e quitar obrigações atualmente mantidas pelo BRB, principalmente depósitos judiciais, depósitos administrativos e precatórios.
+
+Na prática, a operação pretende retirar parte dessas obrigações e os ativos problemáticos relacionados ao Banco Master do balanço do BRB, criando uma estrutura separada para administrar os recursos e realizar os pagamentos.
+
+A nova companhia poderá cobrar, renegociar, administrar e vender os ativos recebidos, inclusive em negociações com o responsável pela liquidação do conglomerado Master.
+
+A estatal não poderá captar depósitos, conceder operações financeiras privativas de bancos ou atuar como instituição financeira. Sua existência será temporária, com encerramento previsto após a quitação das obrigações e a liquidação dos ativos.
+
+Os valores pertencentes a processos judiciais não poderão ser reduzidos nem ter a destinação alterada por causa da transferência.
+
+Além disso, ordens de saque já expedidas pela Justiça continuarão válidas. Até que o dinheiro seja liberado, os saldos terão rendimento correspondente ao maior valor entre a remuneração da poupança e a prevista no respectivo processo judicial, conforme as regras do projeto.
+
+O projeto prevê a criação de um Fundo de Reserva Extraordinário, que ficará responsável por garantir o pagamento das obrigações transferidas à estatal.
+
+O patrimônio da nova empresa também poderá incluir imóveis públicos e 50% dos dividendos obrigatórios distribuídos pelo BRB ao governo distrital.
+
+Caso o fundo não tenha dinheiro suficiente para cumprir os pagamentos, o governo distrital poderá contratar uma operação de crédito com a Caixa Econômica Federal.
+
+Como garantia, poderão ser utilizadas receitas do FPE e do FPM destinadas ao Distrito Federal. O projeto não estabelece um limite financeiro para essa operação.
+
+A contratação terá dispensa de análise prévia do Tesouro Nacional, conforme autorização do STF. A União, entretanto, não será garantidora nem assumirá a dívida.
+
+A proposta também prevê um comitê gestor com representantes do Conselho Nacional de Justiça (CNJ), da Caixa e do governo distrital. O grupo será responsável por acompanhar a execução do acordo e estabelecer as regras de funcionamento do fundo.
+
+Em paralelo à tramitação do projeto, Celina Leão informou que adiou a reunião com os servidores do BRB, inicialmente prevista para quarta-feira (23). Segundo a governadora, o encontro ocorrerá após a conclusão do plano de compliance (regras de governança) e reestruturação pedido pelo presidente do banco, Nelson Antônio de Souza.
+
+O acordo busca preservar o BRB como instituição pública, enquanto estabelece mecanismos para enfrentar os impactos financeiros das operações envolvendo o Banco Master.
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Brasília O governo do Distrito Federal encaminhou na segunda-feira (21) à Câmara Legislativa local um projeto de lei para viabilizar o acordo firmado com a União no STF (Supremo Tribunal Federal) para salvar o BRB (Banco de Brasília).
+
+A proposta prevê a criação de uma empresa pública não financeira, que terá como missão gerenciar, processar e liquidar o estoque de depósitos judiciais, administrativos e precatórios mantidos na instituição financeira estatal.
+
+Em contrapartida, o BRB vai transferir para a nova companhia os ativos problemáticos ligados ao Banco Master , para que saiam do balanço do banco. O projeto estabelece ainda a formação de um fundo de reserva extraordinário na Caixa Econômica Federal, que vai atuar como agente financeiro e pode conceder operações de crédito com garantia de receitas públicas.
+
+Em mensagem à Câmara, a governadora do DF, Celina Leão (PP), pede que a proposta tramite com urgência. A votação vai ocorrer nesta quarta-feira (23) à tarde.
+
+O ministro Luiz Fux validou na última sexta-feira (18) o acordo, após o rombo provocado por operações fraudulentas com Master. A gestão de Celina manterá o controle do BRB, que continuará sendo um banco público , e assumirá as dívidas da instituição, inclusive os cerca de R$ 24 bilhões em depósitos judiciais.
+
+Hoje, o BRB mantém contratos com tribunais para administrar depósitos judiciais —valores mantidos em contas vinculadas a processos— e cabe ao banco liberar o dinheiro conforme determinação da Justiça.
+
+O arranjo prevê a chamada "segregação patrimonial", que consiste em retirar do balanço do BRB parte das dívidas que comprometem sua capacidade de funcionamento, além de uma linha de liquidez de R$ 3 bilhões da Caixa Econômica Federal para a instituição do DF.
+
+"Na data da transferência dos ativos, deverão ser promovidas a baixa do respectivo saldo contábil bruto do balanço do BRB e a reversão integral das provisões para perdas a eles vinculadas, de modo que não remanesçam naquela instituição financeira o saldo da carteira nem os efeitos das provisões", diz trecho do documento.
+
+O governo do Distrito Federal deve usar parte dos recursos que recebe de fundos constitucionais , como o FPE (Fundo de Participação dos Estados), o FPM (Fundo de Participação dos Municípios) e o FCDF (Fundo Constitucional do Distrito Federal), para garantir os pagamentos.
+
+Também entrarão nesse fundo recursos provenientes da recuperação e liquidação dos ativos transferidos pelo BRB; de, no mínimo, 25% da remuneração sobre os saldos dos depósitos judiciais previstos nos novos contratos; além da integralidade da parcela de 70% do valor atualizado dos novos depósitos judiciais do Tribunal de Justiça do Distrito Federal, relativos a processos em que o DF seja parte.
+
+Se houver insuficiência de recursos nesse fundo, a gestão de Celina deverá adotar providências para contratar uma operação de crédito junto à Caixa, oferecendo como garantia recursos do FPM e do FPE.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Indústria calçadista deve terminar 2026 com produção em queda de mais de 6% no país
+
+Única estreante na B3 nos últimos quatro anos foi a Compass, do grupo Cosan
+
+Magnata afirma que nenhuma criança morreu com o fim do Usaid; convidei-o para minha viagem na África, e ele recusou
+
+Reforma disciplinou a transição dos créditos de PIS e Cofins, mas não do IPI
+
+Carros de origem chinesa são os principais responsáveis pela alta nos emplacamentos
+
+O C-Level é o canal de notícias de negócios, finanças, infraestrutura, agronegócios, inteligência artificial e economia sustentável da Folha de S.Paulo .
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: BC comunica exposição de dados de 471 mil chaves Pix
+Deram: G1, Valor, InfoMoney, Agência Brasil, Poder360, Folha (6 veículos)
+Polêmica: 🔥 (fraude)
+Resumo: Um total de 471.843 chaves Pix de clientes da Neon Pagamentos S.A. tiveram dados expostos, informou nesta terça-feira (22) o Banco Central (BC). Esse foi o sétimo incidente com o Pix em 2026 e o 27º desde o lançamento do sistema instantâneo de pagamentos, em novembro de 2020. Segundo o BC, a exposição ocorreu de 1º de agosto a 27 de novembro e abrangeu as seguintes informações: nome do usuário; CPF; instituição de relacionamento; número da agência; número e tipo da conta; estatísticas de fraude do usuário; chave Pix. Notícias relacionadas: Celina envia à Câmara projeto para executar...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bc-comunica-exposicao-de-dados-de-471-mil-chaves-pix | G1: https://g1.globo.com/economia/noticia/2026/12/22/bc-comunica-vazamento-de-dados-de-mais-de-400-mil-chaves-pix-de-clientes-da-neon-pagamentos.ghtml | Valor: https://valor.globo.com/financas/noticia/2026/12/22/neon-pagamentos-teve-dados-vazados-de-471843-chaves-pix.ghtml | InfoMoney: https://www.infomoney.com.br/brasil/banco-central-comunica-ocorrencia-de-incidente-de-seguranca-na-neon-pagamentos/
+
+--- Texto da reportagem (Agência Brasil) ---
+Um total de 471.843 chaves Pix de clientes da Neon Pagamentos S.A. tiveram dados expostos, informou nesta terça-feira (22) o Banco Central (BC). Esse foi o sétimo incidente com o Pix em 2026 e o 27º desde o lançamento do sistema instantâneo de pagamentos, em novembro de 2020.
+
+Segundo o BC, a exposição ocorreu de 1º de agosto a 27 de novembro e abrangeu as seguintes informações:
+
+O incidente, apontou o BC, ocorreu por causa de falhas pontuais em sistemas da instituição de pagamento. A exposição ocorreu em dados cadastrais, que não afetam a movimentação de dinheiro. Dados protegidos pelo sigilo bancário, como saldos, senhas e extratos, não foram expostos.
+
+Embora o caso não precisasse ser comunicado por causa do baixo impacto potencial para os clientes, a autarquia esclareceu que decidiu divulgar o incidente em nome do “compromisso com a transparência”.
+
+Todas as pessoas que tiveram informações expostas serão avisadas por meio do aplicativo ou do internet banking da instituição. O Banco Central ressaltou que esses serão os únicos meios de aviso para a exposição das chaves Pix e pediu para os clientes desconsiderarem comunicações como chamadas telefônicas, SMS e avisos por aplicativos de mensagens e por e-mail.
+
+A exposição de dados não significa necessariamente que todas as informações tenham vazado, mas que ficaram visíveis para terceiros durante algum tempo e podem ter sido capturadas. O BC informou que o caso será investigado e que sanções poderão ser aplicadas. A legislação prevê multa, suspensão ou até exclusão do sistema do Pix, dependendo da gravidade do caso.
+
+Em todos os 27 incidentes com chaves Pix registrados até agora, foram expostas informações cadastrais, sem a exposição de senhas e de saldos bancários. Por determinação da Lei Geral de Proteção de Dados, a autoridade monetária mantém uma página em que os cidadãos podem acompanhar incidentes relacionados com a chave Pix ou demais dados pessoais em poder do BC.
+
+Com 27 milhões de clientes em novembro, a Neon Pagamentos S.A. atua como banco digital e é classificada pelo BC como instituição de pagamento. A fintech oferece serviços como conta digital, cartões de pagamento, transferências e Pix.
+
+Em nota, a Neon informou ter identificado um padrão incomum de consultas a dados cadastrais do Pix, mas descartou vazamento e uso de dados por terceiro. Segundo a instituição, a proteção dos dados dos clientes é uma prioridade, com revisão contínua dos protocolos de segurança e de monitoramento.
+
+"Não identificamos vazamento de dados ou exposição de dados sensíveis ou protegidos por sigilo bancário, como senhas, saldos, extratos ou informações de movimentações financeiras. A instituição está adotando as medidas corretivas necessárias e atua em conformidade com a regulação do Banco Central e da Agência Nacional de Proteção de Dados", informou a Neon.
+
+--- Texto da reportagem (G1) ---
+O Banco Central (BC) informou nesta terça-feira (22) que ocorreu um incidente de segurança com dados pessoais vinculados a 471.843 chaves Pix sob a responsabilidade da Neon Pagamentos S.A. - Instituição de Pagamento em razão de "falhas pontuais em sistemas dessa instituição".
+
+Segundo informações do BC, os dados expostos são referentes a nome do usuário, CPF, instituição de relacionamento, número da agência, número e tipo da conta, estatísticas de fraude do usuário e chave Pix.
+
+Em nota, o BC informou que as informações vazadas são de natureza cadastral, que não permitem movimentação de recursos, nem acesso às contas ou a outras informações financeiras.
+
+Segundo o Banco Central, os usuários que tiveram seus dados expostos serão notificados exclusivamente por meio do aplicativo ou do internet banking da instituição financeira com a qual mantêm relacionamento.
+
+O BC alerta que não serão enviadas comunicações por WhatsApp, SMS ou e-mail, nem serão feitas ligações telefônicas.
+
+O BC informou ainda que foram adotadas as ações necessárias para a apuração detalhada do caso e serão aplicadas as medidas sancionadoras previstas na regulação vigente.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Vídeo mostra briga entre corretores de imóveis durante confraternização de empresa em SP; um deles morreu após as agressões
+
+Mozart, técnico do Mirassol, sofre acidente de carro em rodovia do Paraná
+
+Tini Stoessel e Rodrigo De Paul mostram fotos do casamento e vestido transparente chama atenção
+
+Entre desafios ambientais, Lula é pressionado a reconduzir Marina Silva
+
+Trump recebe novo premiê de Israel nos EUA e diz que 'não há plano imediato em relação ao Irã'
+
+Com calor recorde, Grande SP tem alagamentos e falta de luz em 480 mil imóveis
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: Trabuco levará a Lula nomes de Santoro e Pessôa para equipe na Fazenda
+Deram: Folha, Valor, G1, CNN Brasil (4 veículos)
+Resumo: O futuro ministro da Fazenda, Luiz Carlos Trabuco , levará ao presidente Lula (PT) os nomes que deverão compor sua equipe a partir de janeiro. A expectativa é que os principais auxiliares da pasta sejam anunciados nos próximos dias.
+Links: Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trabuco-levara-a-lula-nomes-de-santoro-e-pessoa-para-equipe-na-fazenda.shtml | Valor: https://valor.globo.com/brasil/noticia/2026/12/22/samuel-pessa-deve-fazer-parte-da-equipe-do-ministrio-da-fazenda-diz-fonte.ghtml | G1: https://g1.globo.com/economia/blog/ana-flor/post/2026/12/22/trabuco-deve-anunciar-equipe-do-ministerio-da-fazenda-na-quarta.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/trabuco-aguarda-aval-de-lula-para-anunciar-equipe-da-fazenda/
+
+--- Texto da reportagem (Folha) ---
+Na Folha desde janeiro de 2024, já trabalhou na cobertura econômica da Agência O Globo, Agência Estado e do jornal O Estado de S. Paulo. Começou a profissão na cobertura de ciência e tecnologia e meio ambiente. Especializou-se em assuntos macroeconômicos. Revelou as investigações sobre as manobras fiscais do governo Dilma Rousseff e o caso das joias dadas pelo governo da Arábia Saudita ao ex-presidente Jair Bolsonaro e à ex-primeira-dama Michelle. \r\n", "image": "https://f.i.uol.com.br/fotografia/2024/01/22/170594055065ae9646b44a1_1705940550_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/adriana-fernandes.shtml","https://twitter.com/AFernandes"], "workLocation": { "@type": "Place", "name": "Brasília" } },{ "@type": "Person", "name": "Catia Seabra", "description": " Repórter especial da Folha, ganhou os prêmios Esso de jornalismo (2011), CNH e os internacionais IPYS (2012) e SIP (2014) \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/08/31/17881949936a95b0b1dc971_1788194993_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/catia-seabra.shtml","https://www.linkedin.com/in/catia-seabra-catilces-522548ab/","https://www.facebook.com/catia.seabra.7?locale=pt_BR","https://x.com/Catia_Seabra","https://www.instagram.com/catiaseabra/"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/18/17976231786b258d8a83120_1797623178_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Pedro Ladeira" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885302963489583", "articlePublishTime": "2026-12-22T16:02:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-22T18:52:00Z", "author": "Adriana Fernandes,Catia Seabra", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O futuro ministro da Fazenda, Luiz Carlos Trabuco , levará ao presidente Lula (PT) os nomes que deverão compor sua equipe a partir de janeiro. A expectativa é que os principais auxiliares da pasta sejam anunciados nos próximos dias.
+
+Trabuco vai discutir com o presidente a escolha de George Santoro , atual ministro dos Transportes, como secretário-executivo, segundo posto mais importante do ministério, além dos economistas Felipe Salto e Samuel Pessôa , para o Tesouro Nacional e para a Secretaria de Política Econômica, respectivamente.
+
+A composição indica a intenção de Trabuco de montar uma equipe com integrantes que tenham experiência na administração pública e conhecimento técnico das contas governamentais. Também reúne nomes identificados com a defesa do equilíbrio fiscal, embora com diferentes trajetórias e visões sobre a condução da política econômica.
+
+--- Texto da reportagem (Valor) ---
+Samuel Pessôa deverá integrar a equipe econômica do futuro ministro da Fazenda, Luiz Carlos Trabuco, e poderá assumir a Secretaria de Política Econômica (SPE), segundo fontes a par do assunto. A expectativa é que o anúncio seja feito amanhã (22) ou, no máximo, até segunda-feira (28). Já o ministro dos Transportes, George Santoro , deve assumir a secretaria-executiva, que é o segundo posto na hierarquia do Ministério da Fazenda e tem entre suas atribuições a coordenação das atividades das demais secretarias da pasta.
+
+Ainda segundo fontes, a economista Laura Carvalho deve assumir a Secretaria de Reformas Econômicas (SRE) e o economista Bráulio Borges deve ocupar o cargo de secretário-adjunto de Política Econômica (SPE) .
+
+O economista Felipe Salto será o secretário do Tesouro Nacional. Especialista em contas públicas, Salto foi o primeiro nome anunciado oficialmente para integrar a equipe de transição. Trabuco também confirmou a permanência de Robinson Barreirinhas no comando da Receita Federal e de Anelize Lenzi na Procuradoria-Geral da Fazenda Nacional (PGFN).
+
+Já o economista Rodrigo Toneto será o chefe de gabinete de Trabuco. Ele é o atual subsecretário de Política Fiscal da Secretaria de Política Econômica (SPE).
+
+Pessôa é pesquisador do BTG Pactual e do Instituto Brasileiro de Economia da Fundação Getulio Vargas (FGV Ibre) e doutor em Economia pela Universidade de São Paulo (USP). Tem atuação nas áreas de macroeconomia e crescimento econômico.
+
+Em artigo publicado em novembro no blog do FGV Ibre, intitulado “Propostas para um ajuste fiscal socialmente justo”, Pessôa defendeu medidas para desacelerar o crescimento das despesas primárias, de modo que avancem ao mesmo ritmo da economia, como condição para a redução dos juros reais no país.
+
+Entre as propostas estão a redução do teto de crescimento real dos gastos do arcabouço fiscal de 2,5% para 1,5%, a limitação do ganho real anual do salário mínimo a 0,5% e a revisão dos critérios de elegibilidade do Benefício de Prestação Continuada (BPC).
+
+O economista também propôs vincular o piso constitucional da saúde e os repasses do Tesouro ao Fundo Constitucional do Distrito Federal (FCDF) às regras de correção do arcabouço fiscal e corrigir os gastos com educação pela inflação.
+
+Defendeu ainda o endurecimento dos critérios de concessão da aposentadoria rural, com possível elevação da idade mínima, a redução das emendas parlamentares e sua posterior correção pela inflação e a reforma da Previdência dos militares.
+
+Para acelerar o crescimento do superávit primário, Pessôa defendeu a tributação de títulos isentos e redução dos benefícios tributários, ambas aprovadas pelo Congresso, além da tributação de dividendos, com foco nas empresas do Simples Nacional e do lucro presumido.
+
+A Secretaria de Política Econômica é responsável, entre outras atribuições, pela elaboração das projeções macroeconômicas que servem de base para a formulação do Orçamento da União.
+
+George Santoro assumiu o comando do Ministério dos Transportes em abril deste ano, após a saída de Renan Filho (MDB-AL). Antes disso, ocupava a secretaria-executiva da pasta.
+
+Ele foi secretário de Fazenda de Alagoas por oito anos e também atuou como subsecretário de Política Fiscal e de Receita do Estado do Rio de Janeiro.
+
+Santoro é auditor de controle externo de carreira do Tribunal de Contas do Município do Rio de Janeiro. É advogado, contador e mestre em Contabilidade e Administração pela Fucape Business School. Possui especializações em Economia Empresarial e em Direito do Trabalho e Previdenciário, ambas pela Universidade Candido Mendes, e em Administração Pública pela Fundação Getulio Vargas (FGV).
+
+Salto foi diretor-executivo da Instituição Fiscal Independente (IFI) e secretário de Fazenda e Planejamento do Estado de São Paulo. Antes de ingressar na equipe de transição, era sócio e economista-chefe da Warren Investimentos.
+
+A legislação sobre exportações aprovada no dia 21 ameaça reacender as tensões comerciais entre Washington e Pequim
+
+Ele também acusou o ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), de autorizar a operação para intimidar a oposição ao presidente do Senado, Davi Alcolumbre
+
+Representantes do BC terão acesso a documentos recebidos e produzidos pelas áreas técnicas da CVM envolvidas no programa
+
+Mauro Vieira e Marco Rubio conversaram e informaram que deverão ser "retomadas negociações em áreas de interesse mútuo, como comércio e cooperação para o combate ao crime organizado transnacional
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: Casas Bahia apresenta plano de recuperação judicial para renegociar R$ 17,3 bilhões em dívidas
+Deram: G1, Folha, Valor (3 veículos)
+Resumo: a Recuperação judicial: entenda o instrumento usado pelo Grupo Casas Bahia O Grupo Casas Bahia informou, em comunicado ao mercado nesta segunda-feira (21), que apresentou à Justiça seu plano de recuperação judicial. A proposta prevê descontos sobre dívidas, ampliação dos prazos de pagamento, conversão de débitos em ações e possibilidade de venda de ativos. A varejista também espera captar R$ 2 bilhões em 2027. Segundo o estudo financeiro que acompanha o documento, a entrada desses recursos é fundamental para garantir a recuperação da empresa. 📱Favorite o g1 no Google e acompanhe as principais...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/22/casas-bahia-apresenta-plano-de-recuperacao-judicial-para-renegociar-r-173-bilhoes-em-dividas.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/casas-bahia-divulga-plano-de-recuperacao-judicial-e-propoe-renegociar-divida.shtml | Valor: https://valor.globo.com/empresas/noticia/2026/12/22/exclusivo-credores-questionam-plano-da-casas-bahia-e-veem-pegadinha.ghtml
+
+--- Texto da reportagem (G1) ---
+O Grupo Casas Bahia apresentou nesta segunda-feira (21) seu plano de recuperação judicial. A proposta visa renegociar R$ 17,3 bilhões em dívidas.
+
+A varejista projeta captar R$ 2 bilhões em 2027. Segundo o grupo, esse montante é fundamental para viabilizar sua reestruturação financeira.
+
+O plano foi aprovado pelo Conselho de Administração e protocolado em São Paulo. O processo de recuperação foi autorizado em 21 de outubro.
+
+A receita líquida estimada é de R$ 12,4 bilhões para 2027. Os bens e ativos foram avaliados em R$ 6,98 bilhões em cenário de liquidação.
+
+A crise financeira foi agravada por juros altos e concorrência no comércio eletrônico. Em agosto, o grupo demitiu 3.000 funcionários e fechou 300 lojas.
+
+Recuperação judicial: entenda o instrumento usado pelo Grupo Casas Bahia
+
+O Grupo Casas Bahia informou, em comunicado ao mercado nesta segunda-feira (21), que apresentou à Justiça seu plano de recuperação judicial. A proposta prevê descontos sobre dívidas, ampliação dos prazos de pagamento, conversão de débitos em ações e possibilidade de venda de ativos.
+
+A varejista também espera captar R$ 2 bilhões em 2027. Segundo o estudo financeiro que acompanha o documento, a entrada desses recursos é fundamental para garantir a recuperação da empresa.
+
+Também nesta segunda-feira, a Casas Bahia divulgou um prejuízo líquido de R$ 4,48 bilhões no terceiro trimestre de 2026 , cerca de nove vezes maior que o registrado no mesmo período do ano passado . A receita líquida caiu quase 38%, para R$ 4,28 bilhões.
+
+A empresa atribuiu o resultado à redução das operações e a despesas extraordinárias associadas à recuperação judicial. Apenas no terceiro trimestre, a varejista fechou 299 lojas, encerrando setembro com 735 unidades.
+
+O plano foi aprovado pelo Conselho de Administração da companhia e protocolado na 2ª Vara de Falências e Recuperações Judiciais de São Paulo.
+
+O Grupo Casas Bahia solicitou a recuperação judicial em agosto deste ano, com cerca de R$ 17,3 bilhões em dívidas sujeitas ao processo. O andamento do pedido foi autorizado pela Justiça em 21 de outubro.
+
+Segundo a companhia, a proposta ainda poderá sofrer alterações e depende da aprovação dos credores e da homologação judicial. A assembleia para a votação do plano ainda não tem data marcada.
+
+O documento estabelece diferentes condições de pagamento, conforme a categoria dos credores:
+
+Trabalhadores: pagamento de até R$ 70 mil por credor, sem descontos, com parcela inicial de até R$ 8 mil e o restante em 11 parcelas mensais. Credores sem garantia real: pagamento de até R$ 6 mil em parcela única, com renúncia ao restante da dívida, ou desconto de 80%, carência de 131 meses e pagamento em cinco parcelas anuais. Micro e pequenas empresas: pagamento de até R$ 80 mil em parcela única, com renúncia ao saldo excedente, ou desconto de 80%, carência de 23 meses e pagamento em quatro parcelas anuais. Bancos e fornecedores parceiros: possibilidade de receber títulos conversíveis em ações, com ou sem descontos, dependendo das contrapartidas oferecidas à varejista. Transportadoras parceiras: pagamento sem descontos em até 60 parcelas mensais, respeitado o limite total de R$ 200 milhões destinado à modalidade.
+
+O plano também prevê a possibilidade de contratação de novos empréstimos e financiamentos, além de mudanças na estrutura das empresas do grupo, como fusões e incorporações.
+
+Companhia entrou com o pedido de recuperação judicial em agosto deste ano, com cerca de R$ 17,3 bilhões em dívidas sujeitas ao processo — Foto: Varejo/Divulgação
+
+O estudo financeiro estima que a receita líquida da varejista será de R$ 12,4 bilhões em 2027, chegando a R$ 32,5 bilhões em 2043. Esse cenário considera a entrada de R$ 2 bilhões em novos recursos no próximo ano.
+
+O estudo também estima que a receita líquida da varejista será de R$ 12,4 bilhões em 2027, chegando a R$ 32,5 bilhões em 2043.
+
+A companhia ressalta que as projeções não representam metas oficiais de desempenho e estão sujeitas a fatores como juros, inflação, renda das famílias e condições de crédito.
+
+Outro estudo apresentado à Justiça estima que os bens e direitos do grupo poderiam render R$ 6,98 bilhões em um eventual processo organizado de liquidação. Em outubro, esses mesmos ativos estavam registrados no balanço da empresa por R$ 22,1 bilhões.
+
+🔎 O estudo considera apenas quanto a empresa poderia obter com a venda de seus bens e não significa que a varejista tenha decidido encerrar suas atividades ou se desfazer desses ativos.
+
+Segundo a Casas Bahia, a crise financeira foi agravada pelos elevados investimentos em tecnologia, pelos impactos da pandemia de Covid-19, pela alta dos juros, pelo aumento da inadimplência e pela concorrência no comércio eletrônico. ( saiba mais aqui )
+
+Em 2023, a companhia iniciou um plano de reestruturação. No ano seguinte, recorreu à recuperação extrajudicial para renegociar parte de suas dívidas financeiras.
+
+As medidas, no entanto, não foram suficientes para resolver as dificuldades da varejista.
+
+Em agosto deste ano, o grupo demitiu cerca de 3 mil funcionários, fechou quase 300 lojas e entrou com o pedido de recuperação judicial.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Vídeo mostra briga entre corretores de imóveis durante confraternização de empresa em SP; um deles morreu após as agressões
+
+Mozart, técnico do Mirassol, sofre acidente de carro em rodovia do Paraná
+
+Tini Stoessel e Rodrigo De Paul mostram fotos do casamento e vestido transparente chama atenção
+
+Entre desafios ambientais, Lula é pressionado a reconduzir Marina Silva
+
+Trump recebe novo premiê de Israel nos EUA e diz que 'não há plano imediato em relação ao Irã'
+
+Com calor recorde, Grande SP tem alagamentos e falta de luz em 480 mil imóveis
+
+--- Texto da reportagem (Folha) ---
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+São Paulo A Casas Bahia divulgou nesta segunda-feira (21) o plano de recuperação judicial do grupo. Segundo fato relevante publicado pela companhia no site da CVM (Comissão de Valores Mobiliários), o objetivo da proposta é mudar o perfil da dívida, gerar fluxo de caixa para pagá-la e garantir a continuidade das atividades empresariais.
+
+Para reestruturar a dívida, a varejista pretende, dentre outras coisas, converter créditos em debêntures e ações, vender algumas unidades de produção e captar novos recursos.
+
+No plano está prevista uma categoria especial de credores, classificados pela Casas Bahia como "credores parceiros". São empresas ou instituições financeiras que se comprometerem a não processar ou suspender processos contra a varejista, além de aportar recursos no valor correspondente aos créditos que tiverem.
+
+Esse grupo receberá 100% do valor devido, por meio de debêntures que a Casas Bahia emitirá, em até 90 dias contados da disponibilização. Quem tiver interesse em figurar neste grupo deverá enviar à companhia um termo de adesão em até 30 dias da homologação do plano.
+
+Credores trabalhistas receberão as dívidas sem deságio até um teto de R$ 70 mil, com início do pagamento 30 dias após a homologação do plano de recuperação. O que passar desse limite terá redução de 80% e será pago após um prazo de carência de 131 meses, contados da homologação.
+
+O deságio de 80% e o prazo de carência serão aplicados para os chamados credores quirografários (não possuem qualquer garantia real ou direito sobre bens da devedora) que optarem pela segunda modalidade de pagamento prevista no plano da Casas Bahia.
+
+Quirografários que escolherem a primeira opção receberão até R$ 6.000, sem qualquer valor adicional. O pagamento será feito 30 dias após a escolha.
+
+"O plano continuará a ser objeto de negociação entre as recuperandas e seus credores e poderá sofrer alterações até o momento de sua votação em assembleia geral de credores, ainda não designada", afirma a Casas Bahia no comunicado.
+
+A aplicação do plano só será aplicada após a votação e aprovação pelos credores.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Indústria calçadista deve terminar 2026 com produção em queda de mais de 6% no país
+
+Única estreante na B3 nos últimos quatro anos foi a Compass, do grupo Cosan
+
+Magnata afirma que nenhuma criança morreu com o fim do Usaid; convidei-o para minha viagem na África, e ele recusou
+
+Reforma disciplinou a transição dos créditos de PIS e Cofins, mas não do IPI
+
+Carros de origem chinesa são os principais responsáveis pela alta nos emplacamentos
+
+O C-Level é o canal de notícias de negócios, finanças, infraestrutura, agronegócios, inteligência artificial e economia sustentável da Folha de S.Paulo .
+
+=== NOTÍCIA 8 · editoria sugerida: Direito ===
+Título: TSE admite ação contra chapa de Lula por suposta exploração de programas sociais na campanha
+Deram: Valor, Poder360, Estadão (3 veículos)
+Polêmica: 🔥🔥 (conta de luz, abuso)
+Resumo: O corregedor-geral eleitoral, ministro Ricardo Villas Bôas Cueva, recebeu uma Ação de Investigação Judicial Eleitoral (Aije) contra o presidente reeleito Luiz Inácio Lula da Silva (PT), e o vice-presidente, Geraldo Alckmin (PSB), por suposta exploração de programas sociais em benefício da campanha, como a gratuidade do Gás do Povo em 2026, o perdão das dívidas dos microempreendedores individuais (MEIs) e o desconto na conta de luz. A ação foi protocolada pelo senador e candidato à Presidência da República derrotado Flávio Bolsonaro (PL-RJ), que alega que houve suposto abuso de poder político e...
+Links: Valor: https://valor.globo.com/politica/noticia/2026/12/22/tse-admite-acao-contra-chapa-de-lula-por-suposta-exploracao-de-programas-sociais-na-campanha.ghtml | Poder360: https://www.poder360.com.br/poder-eleicoes-2026/tse-admite-acao-de-flavio-contra-lula-e-alckmin-por-abuso-de-poder/ | Estadão: https://www.estadao.com.br/politica/lula-alckmin-pedem-fim-acao-de-flavio-uso-predios-publicos-campanha-presidencial-nprp/
+
+--- Texto da reportagem (Valor) ---
+O corregedor-geral eleitoral, ministro Ricardo Villas Bôas Cueva, recebeu uma Ação de Investigação Judicial Eleitoral (Aije) contra o presidente reeleito Luiz Inácio Lula da Silva (PT), e o vice-presidente, Geraldo Alckmin (PSB), por suposta exploração de programas sociais em benefício da campanha, como a gratuidade do Gás do Povo em 2026, o perdão das dívidas dos microempreendedores individuais (MEIs) e o desconto na conta de luz.
+
+A ação foi protocolada pelo senador e candidato à Presidência da República derrotado Flávio Bolsonaro (PL-RJ), que alega que houve suposto abuso de poder político e econômico, além da prática de conduta vedada nas eleições. A campanha de Flávio pede a cassação dos diplomas, a declaração de inelegibilidade por oito anos e aplicação de multa.
+
+Ao receber a ação, Cueva determinou que a chapa de Lula e Alckmin apresente sua defesa e indique testemunhas em até cinco dias. Segundo o ministro, o recebimento da ação não significa reconhecer a veracidade das alegações ou a responsabilidade dos investigados, o que ainda dependerá da instrução das provas.
+
+Segundo os advogados de Flávio, entre 12 de março e 16 de outubro, Lula editou 35 medidas provisórias e decretos de "benefício direto ou de forte apelo popular", com custo estimado de R$ 73 bilhões no primeiro ano, além de 13 créditos extraordinários de cerca de R$ 99,7 bilhões. De acordo com a defesa, o número é maior do que a soma dos anos anteriores do seu mandato.
+
+A ação argumentou que a concessão dos benefícios, incluindo o pagamento de muitos deles, coincidiu com a virada de votos do primeiro para o segundo turno, o que, segundo os advogados, pode ter influenciado o resultado, configurando abuso de poder político e econômico.
+
+"O investigante venceu o primeiro turno, com 47,03%, contra 45,16% do primeiro investigado, e o resultado se inverteu no segundo turno, com 51,79% para os investigados e diferença de 4.430.191 votos, após acréscimo de cerca de 10,4 milhões de votos no intervalo em que se concentraram a remissão, a desoneração da gasolina e o pagamento antecipado do Bolsa Família, com crescimento da intenção de voto no primeiro investigado entre beneficiários do programa, segundo pesquisas registradas nesta Corte", escreveram os advogados.
+
+Para Cueva, no entanto, parte das 35 medidas apontadas por Flávio já são alvo de uma outra ação do partido Novo contra a chapa de Lula, que questiona, por exemplo, o reajuste de 15% do Bolsa Família às vésperas do segundo turno. Essa AIJE já foi recebida em novembro.
+
+Diante disso, o ministro separou as ações para evitar decisões conflitantes e determinou que a nova ação investigue apenas as medidas relativas ao gás de cozinha, às dívidas dos MEIs e aos descontos na conta de luz. As duas ações, no entanto, serão julgadas em conjunto.
+
+O Valor entrou em contato com a defesa de Lula no TSE para perguntar se gostaria de se manifestar, mas ainda não obteve resposta.
+
+A legislação sobre exportações aprovada no dia 21 ameaça reacender as tensões comerciais entre Washington e Pequim
+
+Ele também acusou o ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), de autorizar a operação para intimidar a oposição ao presidente do Senado, Davi Alcolumbre
+
+Representantes do BC terão acesso a documentos recebidos e produzidos pelas áreas técnicas da CVM envolvidas no programa
+
+Mauro Vieira e Marco Rubio conversaram e informaram que deverão ser "retomadas negociações em áreas de interesse mútuo, como comércio e cooperação para o combate ao crime organizado transnacional
+
+--- Texto da reportagem (Poder360) ---
+Senador questiona perdão de dívidas de MEIs, gratuidade do gás e descontos na conta de luz; presidente e vice têm 5 dias para apresentar defesa
+
+O corregedor-geral da Justiça Eleitoral, ministro Ricardo Villas Bôas Cueva, admitiu no Tribunal Superior Eleitoral uma ação do senador Flávio Bolsonaro (PL-RJ) contra o presidente Luiz Inácio Lula da Silva (PT) e o vice-presidente Geraldo Alckmin (PSB). A investigação apura suspeitas de abuso de poder político e econômico na campanha de 2026. A decisão foi publicada na 5ª feira (17.dez.2026). Eis a íntegra (PDF – 103 KB).
+
+Cueva mandou apurar o perdão de dívidas de MEIs (microempreendedores individuais), a gratuidade do gás de cozinha, o Desconto Social na conta de luz e o possível uso desses benefícios e de atos oficiais na propaganda da chapa.
+
+Cueva determinou a notificação de Lula e Alckmin para que apresentem defesa em 5 dias. “O recebimento da ação não importa reconhecimento da veracidade das alegações, da ilicitude das condutas ou da responsabilidade dos investigados” , escreveu o ministro.
+
+Flávio afirma que Lula editou 35 medidas provisórias e decretos de março a outubro de 2026 para favorecer sua candidatura à reeleição. Segundo o senador, cerimônias oficiais transmitidas pelo canal de Lula no YouTube foram aproveitadas em peças de campanha. Ele também afirma que a campanha pagou para veicular anúncios sobre benefícios do governo.
+
+O senador citou ainda a divulgação do reajuste do Bolsa Família e do perdão de dívidas dos MEIs no canal de WhatsApp “Exército do Lula” . O deputado André Janones (Rede-MG) está entre os investigados em outra ação sobre a atuação do canal.
+
+Representado pela ex-ministra substituta do TSE Maria Claudia Bucchianeri, Flávio pede a cassação dos diplomas de Lula e Alckmin, a inelegibilidade de ambos por 8 anos e a aplicação de multas.
+
+O perdão das dívidas faz parte do Prospera MEI . A Lei Complementar 238 de 2026 perdoa, a partir de 1º de janeiro de 2027, dívidas previdenciárias dos MEIs com a União constituídas até 13 de outubro de 2026. Em outubro, o Ministério da Fazenda informou que o estoque de dívidas dos MEIs somava R$ 12,57 bilhões.
+
+O Gás do Povo oferece recargas gratuitas de botijões de 13 kg em revendas credenciadas. O Desconto Social integra o Luz do Povo e reduz a conta de luz de famílias inscritas no Cadastro Único com renda mensal por pessoa de mais de meio e até 1 salário mínimo.
+
+As 35 medidas mencionadas por Flávio, entre elas o reajuste de 15,04% do Bolsa Família, serão examinadas na ação do partido Novo , admitida em novembro. Cueva autorizou o senador a atuar ao lado da sigla nesse processo em relação aos fatos comuns às duas ações e determinou o julgamento conjunto.
+
+Na decisão, Cueva registrou que a defesa de Lula e Alckmin se opôs à inclusão dos fatos novos na ação do Novo. O ministro manteve esses pontos no processo de Flávio.
+
+Em decisão publicada na 6ª feira (18.dez.2026), Cueva também admitiu uma ação para apurar se a redução da frota de ônibus em Salvador (BA), no 2º turno, favoreceu a chapa de Flávio Bolsonaro. São investigados o senador, o candidato a vice na chapa, Alfredo Gaspar (PL), o prefeito Bruno Reis (União Brasil) e o secretário municipal de Mobilidade, Pablo Souza.
+
+No dia da votação, o TRE-BA (Tribunal Regional Eleitoral da Bahia) determinou a prisão em flagrante de Souza. O tribunal revogou a ordem no dia seguinte.
+
+Disponível em: https://www.poder360.com.br/poder-eleicoes-2026/tse-admite-acao-de-flavio-contra-lula-e-alckmin-por-abuso-de-poder/
+
+Este conteúdo pode ter sido atualizado após a impressão. Consulte a versão online para a mais recente.
+
+a) Para receber as informações solicitadas, você nos autoriza a usar o seu nome, endereço de e-mail e/ou telefone e assuntos de interesse (a depender da opção assinalada e do interesse indicado). Independentemente da sua escolha, note que o Poder360 poderá lhe contatar para assuntos regulares.
+
+b) Caso não deseje oferecer o seu consentimento para as divulgações do Poder360, é possível seguir sem receber as informações assinaladas acima. Você poderá, a qualquer momento, se descadastrar de nossos contatos ou revogar o consentimento dado abaixo pelos nossos canais de atendimento.
+
+c) O Poder360 garantirá o exercício de quaisquer direitos e prerrogativas de proteção de dados pessoais em conformidade com a Lei 13.709/2018.
+
+O Poder360 enviou um e-mail para você confirmar a inscrição. Clique no link enviado para o seu e-mail para concluir o cadastro.
+
+Não chegou ainda? Dê uma olhada na caixa de spam se a mensagem não tiver aparecido em alguns minutos.
+
+=== NOTÍCIA 9 · editoria sugerida: Direito ===
+Título: 'Guerra de liminares': apesar de vista de Mendonça, ministros podem votar em julgamento até 8 de janeiro
+Deram: G1, Estadão (2 veículos)
+Polêmica: 🔥🔥 (critica, derruba)
+Resumo: Fachin diz que julgamento sobre 'guerra de liminares' segue até janeiro O presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin, publicou uma nota nesta terça-feira (22) em que afirma que, apesar do pedido de vista do ministro André Mendonça no julgamento que discute a proibição de decisões individuais que suspendam determinações de colegas, a sessão continua até 8 de janeiro. Fachin também prometeu debater o tema com os demais integrantes da Corte nos próximos dias para "colher opiniões, intercambiar ideias e construir consensos mínimos indispensáveis". "Iniciado o julgamento,...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/22/fachin-diz-que-julgamento-de-decisoes-individuais-continua-apesar-de-pedido-de-vista-de-mendonca.ghtml | Estadão: https://www.estadao.com.br/politica/guerra-de-liminares-no-stf-por-que-ministros-podem-votar-apos-o-pedido-de-vista-nprp/
+
+--- Texto da reportagem (G1) ---
+Fachin diz que julgamento sobre 'guerra de liminares' segue até janeiro
+
+O presidente do Supremo Tribunal Federal ( STF ), ministro Edson Fachin, publicou uma nota nesta terça-feira (22) em que afirma que, apesar do pedido de vista do ministro André Mendonça no julgamento que discute a proibição de decisões individuais que suspendam determinações de colegas, a sessão continua até 8 de janeiro.
+
+Fachin também prometeu debater o tema com os demais integrantes da Corte nos próximos dias para "colher opiniões, intercambiar ideias e construir consensos mínimos indispensáveis".
+
+"Iniciado o julgamento, sobreveio pedido de vista, cujo exercício encontra fundamento regimental, sem obstar, contudo, a continuidade da sessão virtual até 8 de janeiro vindouro", diz a nota.
+
+Na prática, os demais ministros que não se manifestaram ainda podem incluir seus votos no sistema eletrônico da Corte até o fim do prazo estabelecido . No entanto, o resultado não pode ser proclamado até que Mendonça devolva o processo, o que pode ocorrer depois de janeiro.
+
+Fachin convocou o julgamento na segunda (21) para definir regras que evitem as chamadas "guerras de liminares" na Corte.
+
+Segundo ele, a medida foi tomada por conta da "necessidade de oferecer uma resposta colegiada (do plenário)" ao contexto institucional mencionado. O pedido de vista "não suspende as responsabilidades institucionais da Presidência", cujo exercício não pode ficar condicionado aos detalhes da tramitação do processo.
+
+Mendonça fez o pedido no fim da noite dessa segunda-feira (21). O placar do julgamento está 2x1 para fixar regras contra esse tipo de decisões no Supremo. Gilmar Mendes , autor do requerimento, apresentou um voto favorável, enquanto Luiz Fux divergiu. Zanin acompanhou o relator
+
+André Mendonça em sessão plenária do STF - 15/10/2026 — Foto: Gustavo Moreno/STF
+
+Autor do pedido, o ministro Gilmar Mendes votou para proibir decisões individuais de integrantes da Corte que cassem ou suspendam decisões de colegas.
+
+No voto, o ministro Gilmar citou especificamente a decisão de Fux sobre o caso Dallagnol. Disse que a manifestação do colega para suspender a decisão de outro integrante da Corte causou "perplexidade", porque não cabe a ele o papel de "instância revisora" de determinações.
+
+“Ainda que o ministro Luiz Fux considere equivocadas as decisões proferidas pelo ministro Flávio Dino na Reclamação 95.295, não lhe é permitido utilizar um processo sob sua relatoria, sem qualquer vinculação processual ou correlação temática com o caso, para atuar como instância revisora das decisões de outro ministro.”
+
+O magistrado também reforçou que uma decisão de um ministro não deve se sobrepor sobre outra.
+
+"Não há – nem nunca houve – hierarquia entre membros do Supremo. Procedimentos dessa natureza desagregam a Corte e esvaziam a previsibilidade que se espera na aplicação de suas normas regimentais", prosseguiu.
+
+Nesse contexto, o ministro defendeu a aprovação da seguintes determinações:
+
+Decisões monocráticas : um ministro do STF não pode, individualmente, suspender, cassar ou neutralizar decisões tomadas por outro ministro ou pelo colegiado da Corte em processos diferentes; Ausência de hierarquia : não existe hierarquia entre os ministros do STF. A regra também busca preservar o princípio do juiz natural; Revisão de decisões : uma decisão de outro ministro ou do colegiado só pode ser revista por meio de recurso no próprio processo, ou em situações excepcionais reconhecidas pela jurisprudência do STF; Exceções em casos urgentes: nas situações excepcionais, o relator só pode tomar uma decisão individual se houver risco concreto e iminente de perda do direito. A decisão precisa ser fundamentada, inclusive quanto à impossibilidade de aguardar a análise do colegiado; Referendo do plenário : qualquer medida urgente tomada individualmente deve ser submetida imediatamente à análise do plenário da Corte; Autoridades e ministros do STF : medidas cautelares que suspendam ou esvaziem os efeitos de atos do presidente da República, das Mesas da Câmara e do Senado ou de ministros do STF devem ser submetidas imediatamente ao referendo do plenário.
+
+Em um voto de 55 páginas, Fux vota para que a questão de ordem de Gilmar Mendes não seja conhecida, por considerar inadequado o instrumento utilizado. Segundo ele, a discussão deveria ocorrer em sessão presencial, seguindo os procedimentos previstos no regimento.
+
+O ministro também defende regras contra "guerra de liminares", mas critica proposta de Gilmar Mendes. Fux aponta supostas contradições na atuação do colega e cita decisões anteriores em que Gilmar teria adotado procedimentos semelhantes aos que agora pretende restringir.
+
+"Este voto não se opõe, portanto, a que o Tribunal discipline as decisões monocráticas. Reivindica que o faça por inteiro, para todos e daqui para a frente, sob pena de configurar-se inaceitável instrumentalização da jurisdição da Suprema Corte", escreveu Fux em seu voto.
+
+O ministro argumenta que existem situações excepcionais em que essa intervenção é necessária para preservar a competência dos colegiados.
+
+Seja abrangente: discipline todas as situações envolvendo decisões individuais dos ministros; Valha para todos: sem estabelecer tratamentos diferentes entre integrantes do STF; Tenha efeitos futuros: sem interferir em decisões já tomadas; Siga os procedimentos regimentais: por meio de uma alteração formal das regras da Corte.
+
+Gilmar Mendes é o autor da questão de ordem que motivou o julgamento na Corte. Na última quinta-feira (17), ele pediu a convocação de uma sessão para discutir o tema.
+
+O pedido ocorreu após o ministro Luiz Fux derrubar a ordem do colega Flávio Dino que suspendeu a diplomação do senador eleito Deltan Dallagnol (Novo-PR) provocando mais um atrito interno.
+
+Em seu voto, o ministro Luiz Fux fez críticas ao ministro Gilmar Mendes , especialmente em razão de sua posição como decano da Corte, título dado ao integrante mais antigo do Supremo.
+
+--- Texto da reportagem (Estadão) ---
+O ministro do Supremo Tribunal Federal (STF) Cristiano Zanin acompanhou o voto do ministro Gilmar Mendes no julgamento da proposta apresentada pelo decano para impedir que ministros da Corte suspendam ou anulem, por decisão individual, ordens de outros magistrados do Tribunal. A manifestação ocorreu após pedido de vista do ministro André Mendonça no caso.
+
+Mesmo com a solicitação de Mendonça, o julgamento no plenário virtual segue aberto até a data original para sua finalização, no dia 8 de janeiro.
+
+Os pedidos de vista são feitos por ministros que desejam de mais tempo para analisar o tema de um julgamento antes do voto. Após a solicitação, os ministros têm até 90 dias para devolver o caso ao plenário ou à Turma em que estava sendo votado, conforme define o artigo 134 do Regimento Interno da Corte. Depois do prazo, “os autos estarão automaticamente liberados para a continuação do julgamento”.
+
+O artigo seguinte, o 135, estabelece que os demais ministros podem apresentar suas escolhas no período, caso o presidente da Corte assim autorize, em casos de julgamentos presenciais. Dessa forma, o pedido de vista trava a conclusão do julgamento, mas não o registro da posição dos magistrados.
+
+O caso da “guerra de decisões” é, porém, avaliado de forma virtual pelos ministros. As votações colocadas em pauta nos julgamentos on-line funcionam da seguinte forma: existe prazo para a finalização, e os ministros se manifestam com ou sem voto por escrito.
+
+Os ministros podem acompanhar integralmente ou com ressalvas, divergir do voto do relator ou acompanhar a divergência, e cada uma das posições é registrada no site do STF, ficando visível o “placar” aos cidadãos. O relator, por sua vez, apresenta relatório e voto escrito.
+
+Em 2022, o STF fez atualizações no formato dos julgamentos virtuais. Uma das principais mudanças foi a de permitir que os ministros apresentem seus votos quando há pedido de vista.
+
+Além disso, nos dois formatos de julgamento, os magistrados podem mudar de posição até a conclusão do veredicto da Corte.
+
+Um exemplo de voto após pedido de vista de maneira presencial ocorreu no dia 15 de setembro deste ano. Na ocasião, o Supremo se reuniu em sessão plenária extraordinária para julgar o pedido do ministro André Mendonça de abrir uma investigação a respeito das relações de seu colega na Corte, Alexandre de Moraes , com Daniel Vorcaro , dono do Banco Master . Cármen Lúcia e o Luiz Fux votaram após Flávio Dino pedir vista no caso .
+
+Lula fortalece MDB no quarto mandato e aliados históricos ficam fora do governo
+
+Exército do Brasil assina compra de obuseiros de Israel quatro dias após posse do governo Eisenkot
+
+Operação contra o tráfico e lavagem de dinheiro do PCC prende dono de loja de blindados em SP
+
+Após afastamento determinado pelo STF, bancada do PT prega nulidade dos atos de Cunha
+
+=== NOTÍCIA 10 · editoria sugerida: Direito ===
+Título: 'Não devemos ter medo de reconhecer nossos problemas e ouvir críticas', diz Fachin
+Deram: G1, Valor (2 veículos)
+Polêmica: 🔥 (critica)
+Resumo: Presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin. Antonio Augusto/STF O presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin, afirmou que a Corte não deve ter medo de reconhecer seus problemas, ouvir críticas e enfrentar dificuldades. A declaração foi feita em uma mensagem de Natal enviada à imprensa. No texto, Fachin disse ter confiança no futuro do Supremo e afirmou que a Corte seguirá "serena e firme". Segundo o presidente, a partir de fevereiro, o tribunal terá questões importantes a enfrentar, tanto internamente quanto fora da instituição. "Nenhum tema...
+Links: G1: https://g1.globo.com/politica/blog/valdo-cruz/post/2026/12/22/nao-devemos-ter-medo-de-reconhecer-nossos-problemas-e-ouvir-criticas-diz-fachin.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/22/fachin-diz-que-stf-enfrentara-dias-dificeis-em-2027-nao-devemos-ter-medo-de-reconhecer-nossos-problemas.ghtml
+
+--- Texto da reportagem (G1) ---
+Presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin. — Foto: Antonio Augusto/STF
+
+O presidente do Supremo Tribunal Federal ( STF ), ministro Edson Fachin , afirmou que a Corte não deve ter medo de reconhecer seus problemas, ouvir críticas e enfrentar dificuldades. A declaração foi feita em uma mensagem de Natal enviada à imprensa.
+
+No texto, Fachin disse ter confiança no futuro do Supremo e afirmou que a Corte seguirá "serena e firme". Segundo o presidente, a partir de fevereiro, o tribunal terá questões importantes a enfrentar, tanto internamente quanto fora da instituição.
+
+"Nenhum tema relevante estará fora da pauta. A Presidência exercerá plenamente sua autoridade, ouvindo os colegas, conduzindo os trabalhos e promovendo as mudanças necessárias", escreveu.
+
+A mensagem é divulgada em meio a um período de tensão interna no Supremo, marcado por divergências públicas entre ministros e disputas envolvendo decisões individuais.
+
+Mendonça pede vista e suspende julgamento para restringir decisões individuais
+
+Um dos principais pontos de atrito é o uso de decisões monocráticas — tomadas por apenas um magistrado — para suspender ou modificar determinações de outros integrantes da Corte.
+
+A prática ficou conhecida como "guerra de liminares" e tem provocado questionamentos sobre a segurança jurídica e o funcionamento do tribunal.
+
+O episódio mais recente envolve os ministros Flávio Dino e Luiz Fux, que deram decisões em sentidos opostos sobre a diplomação do ex-procurador Deltan Dallagnol como senador.
+
+Diante do impasse, Fachin convocou uma sessão extraordinária para discutir os limites das decisões individuais.
+
+O julgamento começou nesta segunda-feira (21), mas foi suspenso após pedido de vista do ministro André Mendonça, com placar de 1 a 1, depois de votos divergentes de Gilmar Mendes e Fux.
+
+"Desejo que este Natal seja um tempo de acolhimento e de reencontro. Que esses dias nos acalmem a alma e renovem nossa esperança.
+
+Ao fim de um ano intenso, quero compartilhar minha confiança no futuro.
+
+O Supremo Tribunal Federal seguirá sereno e firme. A partir de fevereiro, teremos questões importantes a enfrentar, dentro e fora do Tribunal. Nenhum tema relevante estará fora da pauta. A Presidência exercerá plenamente sua autoridade, ouvindo os colegas, conduzindo os trabalhos e promovendo as mudanças necessárias.
+
+Tenho orgulho de presidir um Tribunal que vive na democracia e atua nos limites da Constituição e das leis, sem atalhos nem autoritarismos. Não devemos ter medo de reconhecer nossos problemas, de ouvir críticas e de enfrentar nossas dificuldades.
+
+Sei que teremos dias exigentes. De minha parte, não faltarão disposição para trabalhar, vontade de ouvir e coragem para decidir.
+
+Acredito que podemos construir um futuro melhor. Podemos discordar sem deixar de nos respeitar e, mesmo diante dos problemas, não esquecer o que nos une.
+
+Com abraço fraterno, extensivo à sua família, e meus votos de um feliz Natal e de um 2027 com saúde, alegrias e boas notícias.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Com Robinho na lista de beneficiados, saidinha de presos começa nesta quarta-feira
+
+Real barra investidas por Endrick e Militão e fecha as portas para saídas de brasileiros
+
+Georgina mostra decoração de Natal de sua casa com CR7 e impressiona por 'simplicidade'
+
+Entre desafios ambientais, Lula é pressionado a reconduzir Marina Silva
+
+Trump recebe novo premiê de Israel nos EUA e diz que 'não há plano imediato em relação ao Irã'
+
+Com calor recorde, Grande SP tem alagamentos e falta de luz em 480 mil imóveis
+
+--- Texto da reportagem (Valor) ---
+O presidente do Supremo Tribunal Federal ( STF ), Edson Fachin , enviou nesta terça-feira (22) uma mensagem de Natal aos demais ministros da Corte, em que reconheceu que o próximo ano terá "dias exigentes", mas que, da sua parte, não faltará "disposição para trabalhar, vontade de ouvir e coragem para decidir".
+
+Segundo Fachin, "podemos discordar sem deixar de nos respeitar e, mesmo diante dos problemas, não esquecer o que nos une".
+
+Na mensagem, o ministro ainda disse que o STF enfrentará "questões importantes, dentro e fora do Tribunal", mas que nenhum tema relevante ficará fora da pauta e que tem confiança de que a Corte seguirá "serena e firme".
+
+Fachin afirmou ainda que "não devemos ter medo de reconhecer nossos problemas, de ouvir críticas e de enfrentar nossas dificuldades".
+
+A mensagem foi enviada após mais um dia de tensão entre os ministros desencadeada por decisões conflitantes sobre o caso de Deltan Dallagnol (Novo-PR). O episódio destacou ainda mais as divergências entre as alas na Corte, mesmo com tentativas da presidência da Corte de encaminhar soluções.
+
+Há também a perspectiva de que, no próximo ano, os ministros comecem a discutir uma proposta de Código de Ética, uma das principais medidas da gestão de Fachin. Na última sessão do Supremo, realizada na sexta-feira (18), o ministro anunciou que a relatora do texto, ministra Cármen Lúcia, entregou a ele um estudo preparatório para formular o texto, que foi encaminhado aos demais ministros.
+
+Como mostrou o Valor , os ministros terão 90 dias, ou seja, até 19 de março, para analisar o material e enviar sugestões ao presidente.
+
+Há também uma tensão em relação aos desdobramentos do caso Master na Corte, uma vez que a Procuradoria-Geral da República (PGR) deverá entregar a partir de fevereiro o seu parecer sobre os relatórios feitos pela Polícia Federal (PF) que narram as supostas relações entre ministros e o ex-banqueiro Daniel Vorcaro, mais especificamente Alexandre de Moraes, Kassio Nunes Marques, Dias Toffoli e André Mendonça.
+
+A depender da manifestação da Corte, os ministros poderão ter que decidir se abrem uma investigação e qual será o encaminhamento para a apuração.
+
+Desejo que este Natal seja um tempo de acolhimento e de reencontro. Que esses dias nos acalmem a alma e renovem nossa esperança.
+
+Ao fim de um ano intenso, quero compartilhar minha confiança no futuro.
+
+O Supremo Tribunal Federal seguirá sereno e firme. A partir de fevereiro, teremos questões importantes a enfrentar, dentro e fora do Tribunal. Nenhum tema relevante estará fora da pauta. A Presidência exercerá plenamente sua autoridade, ouvindo os colegas, conduzindo os trabalhos e promovendo as mudanças necessárias.
+
+Tenho orgulho de presidir um Tribunal que vive na democracia e atua nos limites da Constituição e das leis, sem atalhos nem autoritarismos. Não devemos ter medo de reconhecer nossos problemas, de ouvir críticas e de enfrentar nossas dificuldades.
+
+Sei que teremos dias exigentes. De minha parte, não faltarão disposição para trabalhar, vontade de ouvir e coragem para decidir.
+
+Acredito que podemos construir um futuro melhor. Podemos discordar sem deixar de nos respeitar e, mesmo diante dos problemas, não esquecer o que nos une.
+
+Com abraço fraterno, extensivo à sua família, e meus votos de um feliz Natal e de um 2027 com saúde, alegrias e boas notícias.
+
+A legislação sobre exportações aprovada no dia 21 ameaça reacender as tensões comerciais entre Washington e Pequim
+
+Ele também acusou o ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), de autorizar a operação para intimidar a oposição ao presidente do Senado, Davi Alcolumbre
+
+Representantes do BC terão acesso a documentos recebidos e produzidos pelas áreas técnicas da CVM envolvidas no programa
+
+Mauro Vieira e Marco Rubio conversaram e informaram que deverão ser "retomadas negociações em áreas de interesse mútuo, como comércio e cooperação para o combate ao crime organizado transnacional
+
+=== NOTÍCIA 11 · editoria sugerida: Rio de Janeiro ===
+Título: Policiais são denunciados por obstruir câmeras na Operação Contenção
+Deram: G1 Rio, Agência Brasil (2 veículos)
+Polêmica: 🔥 (desvio)
+Resumo: Quatro policiais militares do Batalhão de Operações Policiais Especiais (Bope) do Rio de Janeiro foram denunciados por impedirem as câmeras corporais de registrarem a incursão na área de mata do Complexo da Penha, durante a Operação Contenção. Dezenas de corpos foram retirados do local por moradores no dia seguinte à ação . O Ministério Público do Estado do Rio de Janeiro (MP-RJ) pediu que a Justiça torne os militares réus por desobediência a ordens superiores, por retirarem ou obstruírem deliberadamente as câmeras durante a operação, que foi realizada no dia 28 de outubro de 2025 e resultou...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/policiais-sao-denunciados-por-obstruir-cameras-na-operacao-contencao | G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/22/pms-do-bope-viram-reus-operacao-contencao.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+Quatro policiais militares do Batalhão de Operações Policiais Especiais (Bope) do Rio de Janeiro foram denunciados por impedirem as câmeras corporais de registrarem a incursão na área de mata do Complexo da Penha, durante a Operação Contenção. Dezenas de corpos foram retirados do local por moradores no dia seguinte à ação .
+
+O Ministério Público do Estado do Rio de Janeiro (MP-RJ) pediu que a Justiça torne os militares réus por desobediência a ordens superiores, por retirarem ou obstruírem deliberadamente as câmeras durante a operação, que foi realizada no dia 28 de outubro de 2025 e resultou na morte de 122 pessoas ─ entre elas, cinco policiais.
+
+Segundo as investigações, o segundo-sargento Marcos Pontes Dutra removeu a câmera corporal da farda e a guardou em uma bolsa, onde ficou inclusive em períodos em que foi gravado o som de diversos disparos de arma de fogo. Depois, ao manusear novamente o equipamento, teria obstruído a lente e desligado o dispositivo.
+
+Já o segundo-sargento Michel Alves Cabral retirou a câmera corporal da farda e deixou o equipamento em uma árvore, impedindo o registro de sua atuação.
+
+O subtenente Jeferson Ferreira Braga, por sua vez, foi acusado de direcionar a câmera para baixo e, em seguida, guardá-la no interior de uma mochila, após serem ouvidos disparos de arma de fogo. As gravações posteriores passaram a apresentar imagens completamente escuras.
+
+No caso do cabo Daniel Andrelino Inacio, a lente da câmera foi obstruída com um tecido, impedindo a captação de imagens. De acordo com a investigação, o policial retirou momentaneamente o material que encobria o equipamento e, após limpar a lente, voltou a obstruí-la.
+
+A denúncia destaca que “as condutas dos quatro militares do Bope contrariam a Instrução Normativa nº 168, de 30 de setembro de 2022, da Polícia Militar, que regulamenta as obrigações relativas à utilização das câmeras operacionais portáteis, em cumprimento à Lei Estadual nº 9.298/202”.
+
+A Agência Brasil não conseguiu contato com as defesas dos policiais militares e está aberta a acrescentar suas manifestações.
+
+A Assessoria de Imprensa da Secretaria de Estado de Polícia Militar respondeu à reportagem que a Corregedoria Geral da Corporação tem colaborado sistematicamente com o Ministério Público e disponibilizado imagens de câmeras portáteis.
+
+A secretaria afirma que não compactua com qualquer desvio de conduta ou cometimento de crime por parte de seus integrantes, e que pune com o devido rigor os envolvidos quando constatados os fatos.
+
+O Grupo de Atuação em Segurança Pública (Gaesp) já apresentou ao menos 16 denúncias relacionadas à atuação de agentes de segurança durante a Operação Contenção, considerada a mais letal da história do Rio de Janeiro.
+
+O grupo especializado denunciou 37 policiais militares por crimes como tortura, roubo, furto, peculato, violação de domicílio, constrangimento ilegal e recusa de obediência a ordens superiores, incluindo irregularidades no uso de câmeras corporais.
+
+Na segunda-feira (21), o MP-RJ pediu a condenação de cinco policiais militares do Batalhão de Choque por tortura contra um homem durante a operação . Entre as condutas relatadas na denúncia, estão golpes com um bastão de madeira, pontapés, ameaças de morte e a colocação de um pano coberto de sangue sobre a cabeça da vítima, apesar de suas queixas de sufocamento.
+
+O órgão afirma ter realizado investigações independentes para esclarecer as circunstâncias das mortes na Operação Contenção e apurar eventuais responsabilidades criminais. O trabalho reúne mais de 4 mil horas de gravações de câmeras corporais, 122 laudos periciais médico-legais e 262 depoimentos de agentes públicos.
+
+*reportagem atualizada às 18h50 para acrescentar o posicionamento da Polícia Militar do Rio de Janeiro.
+
+--- Texto da reportagem (G1 Rio) ---
+4 policiais militares do Bope viraram réus por impedir gravações de câmeras corporais na Operação Contenção, em outubro de 2025. A Justiça aceitou a denúncia de desobediência.
+
+Promotores apontam que os agentes agiram intencionalmente para evitar a produção de provas. Gravações analisadas mostram equipamentos sendo desligados, guardados em bolsas ou deixados em árvores.
+
+Nesta segunda-feira (21) outros 5 policiais militares viraram réus por torturar um homem desarmado. A Operação Contenção resultou em 122 mortos e 113 presos.
+
+Quatro PMs do Bope viram réus por impedir gravações de câmeras corporais durante a Operação Contenção
+
+Quatro policiais militares do Batalhão de Operações Policiais Especiais (Bope) viraram réus na Justiça por irregularidades no uso de câmeras corporais durante a Operação Contenção, realizada em outubro de 2025 nos complexos da Penha e do Alemão, na Zona Norte do Rio.
+
+Segundo o Ministério Público do Rio de Janeiro (MPRJ), os agentes impediram deliberadamente o registro de imagens que poderiam ajudar a esclarecer o que aconteceu durante a operação, que terminou com 122 mortos. Os quatro foram denunciados por desobediência, e a Justiça aceitou a denúncia.
+
+Em um dos vídeos analisados pelos investigadores, um policial aponta para a câmera de um colega. Os dois parecem mexer no equipamento, e a imagem desaparece. Em outra gravação, um agente aparentemente deixa a câmera presa a uma árvore.
+
+O Ministério Público também identificou um policial que guardou o equipamento dentro de uma bolsa, impedindo o registro de imagens.
+
+Para os promotores, os agentes agiram intencionalmente para dificultar as gravações e evitar a produção de provas contra eles próprios. A análise das câmeras revelou lacunas importantes nos registros da operação, especialmente na região de mata.
+
+Segundo Fábio Corrêa, coordenador do Grupo de Atuação Especializada em Segurança Pública (Gaesp) do MPRJ, a conduta dos militares compromete o esclarecimento do que aconteceu durante a ação.
+
+Marcos Pontes Dutra — segundo-sargento; Michel Alves Cabral — segundo-sargento; Jeferson Ferreira Braga — subtenente; Daniel Andrelino Inácio — cabo.
+
+Os quatro são acusados do crime de desobediência, previsto no artigo 163 do Código Penal Militar.
+
+Quatro PMs do Bope viram réus por impedir gravações de câmeras corporais durante a Operação Contenção — Foto: Reprodução
+
+Nesta segunda-feira (21), o RJ1 mostrou que outros cinco policiais militares viraram réus por torturar um homem desarmado e algemado durante a mesma operação. Segundo o MPRJ, os agentes agrediram e ameaçaram o morador para obrigá-lo a confessar um crime.
+
+A Operação Contenção deixou 122 mortos, entre eles cinco policiais, e terminou com 113 presos.
+
+Até o momento, o Ministério Público apresentou denúncias contra 34 integrantes do Comando Vermelho e 38 policiais militares, estes últimos acusados de crimes e irregularidades cometidos durante a operação.
+
+A Polícia Militar disse, em nota, que não compactua com qualquer crime ou desvio de conduta por parte de seus integrantes e que a ação do Ministério Público é fruto de uma iniciativa da corregedoria da corporação, que instaurou um inquérito para analisar a conduta dos policiais. A PM disse ainda que acompanha e colabora com o trabalho do MP.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Vídeo mostra briga entre corretores de imóveis durante confraternização de empresa em SP; um deles morreu após as agressões
+
+Mozart, técnico do Mirassol, sofre acidente de carro em rodovia do Paraná
+
+Tini Stoessel e Rodrigo De Paul mostram fotos do casamento e vestido transparente chama atenção
+
+Entre desafios ambientais, Lula é pressionado a reconduzir Marina Silva
+
+Trump recebe novo premiê de Israel nos EUA e diz que 'não há plano imediato em relação ao Irã'
+
+Com calor recorde, Grande SP tem alagamentos e falta de luz em 480 mil imóveis
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Rio encerra 2026 com superávit de R$ 6 bilhões, diz governador em exercício
+Deram: G1 Rio, Folha (2 veículos)
+Polêmica: 🔥 (cortes)
+Resumo: Ricardo Couto faz balanço de seu período no governo do RJ O governador em exercício do Rio de Janeiro, o desembargador Ricardo Couto, anunciou, nesta terça-feira (22) que o estado deve encerrar 2026 com um superávit de R$ 6 bilhões, o que levará à reversão de uma previsão inicial de déficit da ordem de R$ 19 bilhões. O anúncio foi feito em uma reunião com a imprensa no Palácio Guanabara, sede do governo do RJ, em que Couto e outros secretários estaduais fizeram um balanço da gestão. Na ocasião, foi apresentado um aumento na arrecadação e cortes de despesas da gestão estadual. Com a melhora nas...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/22/rio-encerra-2026-com-superavit-diz-governador-em-exercicio.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/governador-interino-do-rj-preve-superavit-de-r-6-bi-neste-ano-e-defende-gestao-sem-amarras-politicas.shtml
+
+--- Texto da reportagem (G1 Rio) ---
+De acordo com o governador em exercício, o desembargador Ricardo Couto, o estado terá cerca de R$ 13 bilhões em caixa, que representa mais do que o obtido com a privatização da Cedae.
+
+O governador em exercício do Rio de Janeiro, o desembargador Ricardo Couto, anunciou, nesta terça-feira (22) que o estado deve encerrar 2026 com um superávit de R$ 6 bilhões, o que levará à reversão de uma previsão inicial de déficit da ordem de R$ 19 bilhões.
+
+O anúncio foi feito em uma reunião com a imprensa no Palácio Guanabara, sede do governo do RJ, em que Couto e outros secretários estaduais fizeram um balanço da gestão. Na ocasião, foi apresentado um aumento na arrecadação e cortes de despesas da gestão estadual.
+
+Com a melhora nas contas e a previsão de recebimento dos recursos, Couto afirmou que o Rio poderá começar 2027 com R$ 13 bilhões em caixa, valor superior ao obtido com a privatização da Cedae.
+
+"Essa gestão de transição está permitindo que o Estado do Rio de Janeiro, neste início de ano, possa ter R$ 13 bilhões, o que representa iniciar o ano com mais recursos do que quando foi feita a privatização da Cedae", afirmou Couto.
+
+Além de anunciar o superávit, Ricardo Couto firmou um acordo com a Petrobras para o pagamento de quase R$ 7 bilhões em royalties retidos referentes aos campos de Tupi e Cernambi, no pré-sal. Os valores eram objeto de uma disputa judicial vencida pelo estado.
+
+Ricardo Couto assumiu o comando do Palácio Guanabara por ser o último na linha sucessória do governo estadual. O então governador Cláudio Castro (PL) renunciou ao cargo em 23 de março, na véspera de ser julgado e condenado pelo Tribunal Superior Eleitoral (TSE) no processo que investigou irregularidades envolvendo a Fundação Ceperj.
+
+Após assumir o governo, Couto chegou a afirmar que permaneceria no cargo por apenas um mês, enquanto aguardava a realização de uma eleição indireta pela Alerj para escolher o novo governador.
+
+O governador interino do Rio de Janeiro, Ricardo Couto, discursa durante uma cerimônia para anunciar investimentos em segurança na sede da Polícia Rodoviária Federal, no Rio de Janeiro, Brasil, em 18 de setembro de 2026 — Foto: MAURO PIMENTEL / AFP
+
+A definição sobre a sucessão, porém, acabou sendo levada ao Supremo Tribunal Federal (STF), diante da controvérsia sobre o modelo de votação: se a escolha do novo governador caberia exclusivamente aos deputados estaduais ou se deveria ser feita por meio de uma eleição direta, com participação da população.
+
+A disputa jurídica prolongou a permanência de Couto à frente do Executivo estadual. Por decisão do STF, o desembargador foi mantido no comando do estado até este fim de ano.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Vídeo mostra briga entre corretores de imóveis durante confraternização de empresa em SP; um deles morreu após as agressões
+
+Mozart, técnico do Mirassol, sofre acidente de carro em rodovia do Paraná
+
+Tini Stoessel e Rodrigo De Paul mostram fotos do casamento e vestido transparente chama atenção
+
+Entre desafios ambientais, Lula é pressionado a reconduzir Marina Silva
+
+Trump recebe novo premiê de Israel nos EUA e diz que 'não há plano imediato em relação ao Irã'
+
+Com calor recorde, Grande SP tem alagamentos e falta de luz em 480 mil imóveis
+
+--- Texto da reportagem (Folha) ---
+Repórter da Folha no Rio de Janeiro desde 2022. Participou de coberturas de eleições, operações policiais, desastres climáticos e grandes eventos. Trabalha há mais de dez anos em comunicação, com passagens por GloboNews e Rádio CBN. \r\n", "image": "", "sameAs": ["https://www1.folha.uol.com.br/autores/alexia-sousa.shtml","https://www.twitter.com/aalexiasousa/","https://www.instagram.com/aalexiasousa/"], "workLocation": { "@type": "Place", "name": "Rio de Janeiro" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/22/17979869986b2b1ab68b8f8_1797986998_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Eduardo Anizelli" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885326153011569", "articlePublishTime": "2026-12-22T22:46:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Aléxia Sousa", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O governador interino do Rio de Janeiro , Ricardo Couto , afirmou nesta terça-feira (22) que o estado deve encerrar 2026 com superávit financeiro de R$ 6 bilhões no Tesouro estadual, ante uma previsão de déficit de R$ 19 bilhões no Orçamento deste ano, e defendeu os resultados de uma gestão que, segundo ele, não teve "amarras políticas".
+
+Ao apresentar o balanço de sua administração, no Palácio Guanabara, o desembargador disse que seu sucessor, Douglas Ruas ( PL ), poderá iniciar 2027 com R$ 13 bilhões em caixa.
+
+A estimativa considera o ingresso de cerca de R$ 7 bilhões decorrentes de um acordo envolvendo royalties dos campos petrolíferos de Tupi e Cernambi, no pré-sal, ainda pendente de homologação.
+
+Couto afirmou que o estado tinha R$ 760 milhões em caixa em abril, pouco após ele assumir o governo, e que os recursos que serão deixados para a próxima administração superam os disponíveis no encerramento do ano da venda da Cedae (Companhia Estadual de Águas e Esgotos).
+
+"Uma gestão séria, uma gestão marcada sem compromissos políticos, sem amarras políticas, mas com compromisso de nos colocarmos com a população, ao lado da população, independente da bandeira política que cada um viesse a ter", afirmou.
+
+Presidente do TJ-RJ (Tribunal de Justiça do Rio de Janeiro), Couto assumiu o Executivo estadual em março, após a renúncia de Cláudio Castro (PL), em meio a um impasse na linha sucessória.
+
+O estado estava sem vice-governador desde a saída de Thiago Pampolha para assumir uma vaga no TCE (Tribunal de Contas do Estado), em maio de 2025. O então presidente da Alerj (Assembleia Legislativa do Rio de Janeiro), Rodrigo Bacellar ( União Brasil ), havia sido afastado do cargo em dezembro e teve o mandato cassado pelo TSE (Tribunal Superior Eleitoral) em março.
+
+=== NOTÍCIA 13 · editoria sugerida: Mundo ===
+Título: Trump anuncia venda de sede da Cruz Vermelha a fundação que criou, por preço inferior à avaliação de mercado
+Deram: Valor, CNN Brasil, Poder360 (3 veículos)
+Polêmica: 🔥 (critica)
+Resumo: O presidente dos Estados Unidos, Donald Trump, anunciou, nesta terça-feira (22), que seu governo concordou em vender a sede histórica da Cruz Vermelha em Washington por US$ 25 milhões à fundação sem fins lucrativos que ele criou para construir uma biblioteca pós-presidencial — uma fração do valor avaliado do imóvel. Em uma proposta que pareceu ter poucos precedentes, Trump afirmou que pretendia transformar o imóvel em uma extensão do complexo da Casa Branca, nas proximidades, levantando a perspectiva de se tornar o proprietário dos escritórios do Poder Executivo utilizados por seus sucessores...
+Links: Valor: https://valor.globo.com/mundo/noticia/2026/12/22/trump-anuncia-venda-de-sede-da-cruz-vermelha-a-fundacao-que-criou-por-preco-inferior-a-avaliacao-de-mercado.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/internacional/trump-quer-transformar-sede-da-cruz-vermelha-em-extensao-da-casa-branca/ | Poder360: https://www.poder360.com.br/poder-internacional/governo-trump-acerta-venda-da-sede-da-cruz-vermelha-por-us-25-mi/
+
+--- Texto da reportagem (Valor) ---
+O presidente dos Estados Unidos, Donald Trump , anunciou, nesta terça-feira (22), que seu governo concordou em vender a sede histórica da Cruz Vermelha em Washington por US$ 25 milhões à fundação sem fins lucrativos que ele criou para construir uma biblioteca pós-presidencial — uma fração do valor avaliado do imóvel.
+
+Em uma proposta que pareceu ter poucos precedentes, Trump afirmou que pretendia transformar o imóvel em uma extensão do complexo da Casa Branca, nas proximidades, levantando a perspectiva de se tornar o proprietário dos escritórios do Poder Executivo utilizados por seus sucessores após o término de seu mandato, em 2029.
+
+A Cruz Vermelha norte-americana disse que não foi consultada e estava buscando urgentemente uma reunião com o governo Trump, enquanto parlamentares democratas — que vão assumir o controle de ambas as câmaras do Congresso em janeiro — afirmaram que a venda seria ilegal segundo a legislação federal. O Congresso concedeu à Cruz Vermelha uma sede permanente em 1913, afirmando que ela seria um monumento nacional às mulheres que cuidaram de soldados feridos na Guerra Civil dos EUA.
+
+O contrato de venda de US$25 milhões foi confirmado pela primeira vez na segunda-feira pela Administração de Serviços Gerais (GSA), que administra bens federais, e abrange um quarteirão inteiro próximo à Casa Branca, incluindo a imponente sede da Cruz Vermelha, em mármore branco, com suas colunas clássicas. O preço de venda é inferior a um quarto do valor avaliado do imóvel, de acordo com registros do imposto predial.
+
+“O Edifício da Cruz Vermelha precisa de muitas reformas e é muito caro para a GSA administrar, especialmente porque não gera NENHUMA renda com aluguel”, afirmou Trump, que ganhou fama como incorporador imobiliário em Nova York antes de se tornar presidente, em um comunicado nas redes sociais. “Nesse sentido, é considerado um fardo muito grande para o nosso governo e para os contribuintes norte-americanos.”
+
+A Fundação da Biblioteca Presidencial Donald J. Trump é uma organização sem fins lucrativos registrada na Flórida e liderada pelo filho de Trump , Eric Trump . A fundação não respondeu a uma ligação telefônica nem a um email solicitando comentários.
+
+O porta-voz da GSA, Michael Tammero, afirmou em comunicado que a agência havia recebido uma “oferta não solicitada” e firmado um contrato de compra e venda do prédio. O Washington Post, que noticiou o negócio pela primeira vez na segunda-feira, informou que o acordo deve ser concluído em 90 dias.
+
+“Isso é ilegal e ultrajante”, afirmou em comunicado o senador democrata Chuck Schumer, que se tornará líder da maioria no Senado em janeiro . “Trata-se de um ato de favorecimento próprio flagrantemente corrupto, à vista de todos”, disse ele, prometendo investigar o negócio.
+
+O Distrito de Columbia avalia o imóvel em US$111,8 milhões para 2027, segundo registros do imposto predial, sendo o terreno avaliado em US$78,5 milhões e os edifícios em US$33,3 milhões.
+
+A Casa Branca de Trump tem enfrentado constantes alegações de negócios em benefício próprio, acusações que o governo nega, mas que, mesmo assim, prejudicaram os índices de aprovação do presidente e geraram críticas tanto de democratas quanto de republicanos.
+
+A família Trump, por exemplo, investiu em ativos de criptomoedas, enquanto o governo desmantelou amplamente a infraestrutura de fiscalização responsável por supervisionar esse setor.
+
+Os filhos do presidente têm participações em projetos no exterior que solicitaram financiamento do governo dos EUA. Durante a cúpula do G7 no sul da Flórida neste mês, as delegações pagaram por hospedagem em propriedades do próprio Trump.
+
+Cliff Holtz, presidente e presidente-executivo da Cruz Vermelha norte-americana, classificou a notícia como “terrivelmente decepcionante, pois ainda não conseguimos conversar com ninguém da GSA ou da Casa Branca sobre o assunto, nem fomos consultados sobre como isso afetaria nossa missão”.
+
+“Como já dissemos anteriormente, não vemos base legal para que os prédios possam ser vendidos pela GSA”, afirmou Holtz em comunicado. Tanto a GSA quanto a Casa Branca concordaram na noite de segunda-feira em se reunir com a Cruz Vermelha, e o agendamento já estava em andamento, segundo Holtz.
+
+A legislação sobre exportações aprovada no dia 21 ameaça reacender as tensões comerciais entre Washington e Pequim
+
+Ele também acusou o ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), de autorizar a operação para intimidar a oposição ao presidente do Senado, Davi Alcolumbre
+
+Representantes do BC terão acesso a documentos recebidos e produzidos pelas áreas técnicas da CVM envolvidas no programa
+
+Mauro Vieira e Marco Rubio conversaram e informaram que deverão ser "retomadas negociações em áreas de interesse mútuo, como comércio e cooperação para o combate ao crime organizado transnacional
+
+--- Texto da reportagem (CNN Brasil) ---
+O que não está claro é por que, para que isso aconteça, o imóvel precisaria deixar de pertencer ao governo.
+
+Trump anunciou os planos para o local depois que parlamentares democratas prometeram, na noite de segunda-feira (21), impedir o acordo.
+
+A negociação prevê que o governo federal venda edifícios históricos localizados do outro lado da rua em relação à Casa Branca à fundação da biblioteca presidencial de Trump por US$ 25 milhões. O valor é inferior a um quarto do preço de avaliação do imóvel, segundo registros locais, e provocou críticas imediatas de que Trump estaria usando recursos públicos para benefício próprio.
+
+“O principal objetivo da compra seria tornar o imóvel parte do complexo e das instalações adjacentes da Casa Branca, uma vez que a Casa Branca, especialmente a Ala Oeste, é extremamente pequena e precisa desesperadamente de uma grande quantidade de espaço adicional”, escreveu Trump em uma publicação na rede Truth Social, na qual confirmou o acordo. Ele acrescentou que a medida permitiria obter o espaço necessário sem alterar “a estrutura física da Casa Branca de nenhuma maneira, forma ou aspecto”.
+
+Os planos de Trump para o imóvel provavelmente não serão suficientes para diminuir a controvérsia. O deputado Jamie Raskin, futuro presidente da Comissão de Justiça da Câmara dos Representantes, afirmou à CNN , durante o programa The Source , apresentado por Kaitlan Collins, que os democratas farão tudo o que estiver ao seu alcance para encerrar o acordo quando assumirem o controle do Congresso, em janeiro. Entre as medidas estão o uso dos poderes orçamentários e de fiscalização do Legislativo.
+
+“Se ele pode vendê-lo à própria família e à sua fundação por US$ 25 milhões, também pode vendê-lo à própria família e à sua fundação por US$ 25”, disse Raskin. “Isso está fora da lei. Mas temos uma Lei de Procedimentos Administrativos que será aplicada neste caso, porque eles estão claramente saqueando o governo e os contribuintes.”
+
+Antes da publicação de Donald Trump , a GSA ( Administração de Serviços Gerais), agência responsável pela gestão dos imóveis do governo federal, havia defendido a venda. Paul Ingrassia, ex-integrante do governo Trump e aliado de longa data do presidente, que ocupa interinamente o cargo de assessor jurídico-geral da GSA, afirmou à CNN , em uma breve conversa por telefone: “Seguimos todos os procedimentos legais e as normas aplicáveis e habituais que regem esse tipo de alienação de patrimônio”.
+
+O porta-voz da GSA, Michael Tammero, também afirmou à CNN, em comunicado, que o acordo “seguiu todas as leis aplicáveis à alienação de propriedades federais, manteve a legislação de 1913 já existente, que preserva o imóvel como sede permanente da Cruz Vermelha Americana, e mantém em vigor todas as proteções históricas associadas à propriedade”.
+
+“Depois de mais de 100 anos sem gerar nenhuma receita para os contribuintes — e sem perspectiva de retorno futuro caso continue sob propriedade federal —, essa oferta espontânea permite que a GSA transforme o imóvel em US$ 25 milhões para o povo americano”, afirmou.
+
+O Congresso estabeleceu o local como sede permanente da Cruz Vermelha Americana em 1913. No entanto, o governo continua sendo o proprietário do complexo, cujos edifícios são administrados pela GSA. O conjunto inclui um edifício histórico de mármore, construído no início do século 20 como memorial às mulheres que cuidaram de soldados feridos durante a Guerra Civil Americana.
+
+Os planos para vender a sede da Cruz Vermelha aparentemente estavam em andamento havia meses, embora o presidente e diretor-executivo da organização tenha afirmado que só tomou conhecimento da negociação por meio de notícias divulgadas na noite de segunda-feira.
+
+“Se for verdadeira a informação de que a GSA firmou um acordo para vender a sede da Cruz Vermelha Americana, isso será extremamente decepcionante, pois ainda não tivemos a oportunidade de conversar com ninguém da GSA ou da Casa Branca sobre o assunto”, afirmou Cliff Holtz, presidente e diretor-executivo da Cruz Vermelha Americana, em comunicado enviado à CNN .
+
+Ele disse que, desde então, a GSA e a Casa Branca “responderam aos nossos pedidos de reunião, e estamos trabalhando para agendar essas conversas”. No entanto, acrescentou que a organização não vê “nenhuma base legal que permita à GSA vender os edifícios”.
+
+Um integrante do governo afirmou que a fundação responsável pela biblioteca presidencial de Trump — administrada por um conselho de cinco membros que inclui o filho do presidente, Eric Trump, e seu genro, Michael Boulos — enviou uma “carta espontânea” a um funcionário de carreira da GSA em 8 de julho, manifestando interesse em adquirir o complexo Red Cross Square.
+
+Ainda segundo o integrante do governo, no fim daquele mês, a GSA contratou uma empresa especializada em avaliações imobiliárias para determinar o valor da propriedade.
+
+O valor é muito inferior à avaliação para fins tributários, que ultrapassa US$ 100 milhões.
+
+A CNN solicitou à Casa Branca e à GSA o nome da empresa responsável pela avaliação do imóvel.
+
+=== NOTÍCIA 14 · editoria sugerida: Mundo ===
+Título: Restrições dos EUA a chips colocam à prova trégua comercial com China
+Deram: Valor (1 veículo)
+Polêmica: 🔥🔥 (desvio, escândalo)
+Resumo: Uma ampla legislação dos Estados Unidos destinada a endurecer as restrições à exportação de chips avançados para inteligência artificial à China ameaça complicar os esforços para estender uma frágil trégua comercial entre as duas maiores economias do mundo, antes que ela expire em 10 de janeiro. A lei bipartidária Alinhamento Multilateral dos Controles Tecnológicos sobre Hardware (Match, na sigla em inglês) foi aprovada pela Câmara dos Representantes na segunda-feira e agora aguarda a assinatura do presidente dos Estados Unidos, Donald Trump. A medida surge em um momento em que Washington e...
+Links: Valor: https://valor.globo.com/mundo/noticia/2026/12/23/restries-dos-eua-a-chips-colocam-prova-trgua-comercial-com-china.ghtml
+
+--- Texto da reportagem (Valor) ---
+Uma ampla legislação dos Estados Unidos destinada a endurecer as restrições à exportação de chips avançados para inteligência artificial à China ameaça complicar os esforços para estender uma frágil trégua comercial entre as duas maiores economias do mundo, antes que ela expire em 10 de janeiro.
+
+A lei bipartidária Alinhamento Multilateral dos Controles Tecnológicos sobre Hardware (Match, na sigla em inglês) foi aprovada pela Câmara dos Representantes na segunda-feira e agora aguarda a assinatura do presidente dos Estados Unidos, Donald Trump. A medida surge em um momento em que Washington e Pequim avaliam a extensão de um acordo que ajudou a aliviar tensões relacionadas a tarifas, minerais críticos e exportações de tecnologia.
+
+Nos termos da trégua, a China concordou em flexibilizar as restrições à exportação de terras raras, em troca de um alívio nas tarifas impostas pelos Estados Unidos e de uma pausa na implementação de novos controles sobre a exportação de tecnologia. Ambos os lados sinalizaram interesse em prorrogar o acordo, mas analistas alertam que as medidas mais recentes dos Estados Unidos podem colocar esses esforços em risco.
+
+Juntamente com outras iniciativas legislativas recentes para limitar o acesso da China a chips avançados norte-americanos, o projeto de lei "será visto por Pequim como uma anulação da trégua", afirmou o ex-diplomata norte-americano Kurt Tong.
+
+Tong, sócio-gerente do The Asia Group, observou que Pequim poderia reagir de três maneiras: limitando sua resposta ao campo retórico, retaliando de forma agressiva (por meio de restrições à exportação de minerais críticos para os Estados Unidos) ou adotando uma via intermediária.
+
+Essa terceira opção seria uma "solução equilibrada": uma retaliação significativa, mas que não chegue a comprometer a relação com o presidente Trump, algo que a China considera valioso para os próximos anos, disse ele.
+
+A legislação reúne três medidas de controle de exportação voltadas, principalmente, para a China. Elas formalizam restrições já existentes, exigem que Washington negasse licenças para a exportação dos chips mais avançados a empresas que operam na China e a entidades supostamente ligadas às forças armadas chinesas, além de intensificar a fiscalização sobre o acesso a esses chips por meio de centros de dados nos Estados Unidos e em terceiros países.
+
+O pacote também exige que as empresas adotem tecnologias de rastreamento de chips para combater o contrabando, uma preocupação que se intensificou após o escândalo envolvendo o CEO da Nvidia, Jensen Huang. As disposições que regem as licenças de exportação para chips avançados entram em vigor imediatamente, enquanto as restrições a equipamentos estrangeiros de fabricação de semicondutores passarão a valer dentro de 150 dias. Estas últimas visam alinhar os controles de exportação dos Estados Unidos aos de países aliados que fornecem tais equipamentos, notadamente o Japão e os Países Baixos.
+
+Restrições mais rigorosas sobre equipamentos de fabricação de chips poderiam prejudicar os esforços da China para reduzir sua dependência de tecnologia estrangeira, afetando fabricantes nacionais de semicondutores, como a SMIC e a CXMT.
+
+"Se Pequim decidir adiar retaliações até compreender melhor como os novos controles de exportação dos Estados Unidos serão implementados, poderá surgir uma oportunidade importante para uma breve extensão da trégua comercial, postergando um confronto para o próximo ano", afirmou Wendy Cutler, vice-presidente sênior do Asia Society Policy Institute e ex-vice-representante comercial interina dos Estados Unidos.
+
+Um porta-voz do Ministério do Comércio da China declarou, na terça-feira, que "caso os Estados Unidos persistam em sua postura unilateral, a China adotará contramedidas firmes", conforme consta em um documento de perguntas e respostas publicado no site do ministério.
+
+O porta-voz acusou Washington de expandir excessivamente o conceito de segurança nacional, ameaçando a estabilidade das cadeias de suprimentos globais e violando a soberania de outras nações. O representante afirmou que os Estados Unidos estão "fechando os ouvidos à razão" e buscando um "monopólio tecnológico passageiro", ao mesmo tempo em que instou o lado americano a "trabalhar na mesma direção que a China, para implementar conjuntamente o importante consenso alcançado pelos dois chefes de Estado" — uma referência aos sucessivos encontros entre Trump e o presidente chinês, Xi Jinping.
+
+Washington já intensificou a fiscalização sobre o envio de chips avançados por meio de terceiros países. Em novembro, o Bureau de Indústria e Segurança do Departamento de Comércio dos Estados Unidos classificou Indonésia, Malásia, Cingapura, Tailândia e Brasil como países que apresentam um "risco inaceitável de desvio", exigindo novas licenças de exportação para remessas destinadas a esses locais.
+
+As medidas mais recentes ocorrem após um ano de diplomacia de cúpula sem precedentes entre Trump e Xi, que se reuniram quatro vezes, enquanto ambos os governos buscavam preservar seu frágil acordo comercial.
+
+Segundo um comunicado divulgado pela agência de notícias estatal chinesa Xinhua após o último encontro, Trump afirmou que os Estados Unidos estariam dispostos a exportar mais semicondutores para a China e a cooperar no setor de chips. Um funcionário do governo dos Estados Unidos, no entanto, afirmou à mídia americana que a política de Washington para a exportação de semicondutores não sofreu alterações.
+
+Os sinais contraditórios evidenciam a dificuldade de manter a trégua, à medida que cresce, em Washington, a pressão por restrições mais severas ao acesso da China a tecnologias avançadas.
+
+Essa pressão poderá se intensificar no próximo ano, com a posse de um novo Congresso. Democratas, juntamente com republicanos dispostos a desafiar Trump, poderão pressionar por uma legislação adicional voltada à China, o que tornaria as relações bilaterais ainda mais complexas.
+
+=== NOTÍCIA 15 · editoria sugerida: Mundo ===
+Título: Rússia ataca Kyiv e Zaporizhzhia, na Ucrânia, antes do cessar-fogo de Natal
+Deram: Al Jazeera, Reuters, BBC (3 veículos)
+Resumo: Autoridades dizem que uma pessoa foi morta em um ataque com mísseis balísticos em Kiev e outras seis em ataques em Zaporizhzhia.
+Links: Al Jazeera: https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire?traffic_source=rss | Reuters: https://news.google.com/rss/articles/CBMingFBVV95cUxQQTFMd0ZNcUFPMXcwVDExeEx3VVdBV3l4amVBU09ndFFsZEhNZVhFdUF4SmxLeEhxbWx2NTVvWW5pNTBENVI0NEJJTTBzbEZwNWFCLVp4WFlZV2g1dnRFT25lUzk2ZVA1cE1tcEV4NFlSMnByVXNaM3VIaEpYVGxaNHBIZUFCbHhCbF9kWmNIMFlJWnNIRXJRTWZUbVR3QQ?oc=5 | BBC: https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss
+
+--- Texto da reportagem (Al Jazeera) ---
+Officials say one person was killed in a ballistic missile attack on Kyiv and six others in strikes on Zaporizhzhia.
+
+Russian forces have fired ballistic missiles at Ukraine’s capital, Kyiv, killing at least one person and disrupting the city’s power and heating supply as winter sets in, according to officials.
+
+The attack on Tuesday evening came as Russian forces also pounded the southeastern city of Zaporizhzhia, killing at least six people, emergency services said.
+
+The deadly strikes come less than two days before Russia and Ukraine are due to begin the first of three ceasefires to coincide with Christmas and New Year. Both sides have pledged to observe the ceasefires.
+
+In Kyiv, Mayor Vitali Klitschko said the body of one person was found in the courtyard of a badly damaged apartment block. Fourteen people were wounded, with at least eight of them being treated in hospital.
+
+Klitschko said emergency crews were trying to rescue at least one family trapped in their apartment. A school was also hit in the attack.
+
+“Several of the city’s infrastructure facilities have been damaged,” Klitschko wrote on social media. “There are disruptions to electricity, heating and water supply on the left bank and in some other districts.”
+
+In Zaporizhzhia, Ukraine’s State Emergency Service said at least six people were killed and “nine wounded, including a child, in enemy strikes”.
+
+Russia “had been attacking Zaporizhzhia for nearly three hours” on Tuesday evening, it said. “Two residential buildings, a Red Cross building, five cars and a store were damaged.”
+
+Ukrainian President Volodymyr Zelenskyy condemned the strikes, saying Russia “wants to split Zaporizhzhia in two”.
+
+“That is, of course, Russia’s goal: to take out all the bridges,” Zelenskyy said during a meeting with Ukrainian ambassadors.
+
+He called the situation there “very difficult” and said that Zaporizhzhia “is the most important issue today”.
+
+Strikes on Zaporizhzhia, which had a pre-war population of 700,000, have intensified this month. Strikes on two buses on December 11 killed at least 25 people.
+
+The first of Ukraine and Russia’s three-day ceasefires will begin at 12:01am Moscow time on Thursday (21:01 GMT on Wednesday). Truces will also be observed for New Year and on January 6-8 for Orthodox Christmas.
+
+The pauses were agreed after United States President Donald Trump discussed holiday ceasefires with Zelenskyy and Russian President Vladimir Putin in separate calls.
+
+Zelenskyy said that Kyiv was counting on 700 more Ukrainians returning from Russian captivity “in the near future”.
+
+More than 2,000 prisoners of war were returned earlier this month in a two-phase exchange.
+
+The swap is one of the few concrete results of US-led peace efforts, which have otherwise faltered.
+
+--- Texto da reportagem (BBC) ---
+Police officers arrive at the scene of a second Russian drone strike that set a vehicle ablaze between residential buildings, following an earlier strike that killed two people outside a nearby supermarket
+
+At least 10 people have been killed and two dozen injured in Russian air attacks on Kyiv, Zaporizhzhia and Dnipro, according to Ukrainian authorities, ahead of the first of three 48-hour ceasefires set to begin on Wednesday night.
+
+The barrage, one of the most sustained attacks on Kyiv in recent weeks, began with a wave of jet-powered drones, before at least a dozen ballistic missiles hit the city.
+
+Ukraine has also stepped up attacks before the ceasefires, with Ukrainian drone strikes on Monday shutting down a bridge between Russian-occupied mainland Ukraine and Crimea, said Vladimir Saldo, the Moscow-installed governor.
+
+Both Ukraine and Russia deny targeting civilians in their military actions.
+
+On Tuesday night, Russian ballistic missiles hit residential buildings, a school, and infrastructure sites in the capital, according to Kyiv Mayor Vitali Klitschko.
+
+Two people were killed and 18 injured, Ukrainian state rescue service DSNS said.
+
+The attack caused disruptions to electricity, heating, and water supplies, according to the authorities, and unofficial reports said that two major power plants had been struck.
+
+Klitschko said eight of the injured residents were hospitalised, and one person killed was found in the courtyard of a five-story building damaged by a strike.
+
+He said two apartment buildings had been hit in a western Kyiv suburb, and emergency crews were trying to rescue at least one family from rubble.
+
+The attack on Kyiv came just hours after Ukrainian authorities said a Russian air attack hit the southern city of Zaporizhzhia, killing seven people and injuring at least five.
+
+According to DSNS, the attack on Zaporizhzhia lasted for almost three hours. Two of the fatalities occurred after a supermarket was hit, local authorities said.
+
+Following the attacks, almost 60,000 households were left without electricity, the acting head of Zaporizhzhia's Military Administration, Mykhailo Semikin, said.
+
+Zaporizhzhia is the closest major Ukrainian city to the war's front line, with Russian forces less than 20 miles (32km) to the south.
+
+It has been repeatedly attacked in recent weeks, including its bridges over the Dnipro river. Russian attacks on two buses in the city earlier this month killed 25 people in a single day.
+
+Slightly further north in Dnipro, a 58-year-old woman died and a 79-year-old man was injured in an overnight strike, the regional head said on Wednesday.
+
+Attacks on the city of Zaporizhzhia have increased, and the city's Christmas tree has been covered in anti-drone netting
+
+Tuesday night's attacks followed a warning from Ukraine's president Volodymyr Zelensky on Monday, of intelligence indicating "that the Russians are preparing new missile strikes against Ukraine".
+
+The first of three short US-brokered ceasefires is due to come into force at 23:00 (21:00 GMT) on 24 December and last for 48 hours. Another two will follow over New Year and the Orthodox Christmas in early January.
+
+In the hours before the first ceasefire was due to begin, the two sides also stepped up attacks on bridges.
+
+Traffic was suspended across a bridge connecting Russian-occupied mainland Ukraine to Crimea after 10 drones struck it, said Vladimir Saldo, the local Moscow-installed governor.
+
+Links to the Crimean peninsula have already been partly cut off by repeated missile strikes on the much larger Kerch bridge, which connects the occupied peninsula to the Russian mainland.
+
+Since Russia launched its full-scale invasion of Ukraine in 2022, several temporary ceasefires have been announced, but few have held without violations being reported from either side.
+
+After the ceasefires were announced Zelensky said Ukraine's position was "that we should not return to war after this ceasefire".
+
+"These are precisely the decisions that make it possible to stop this war once and for all and negotiate peace," he said.
+
+Less than a week prior, Putin had told Russians that the pace of the war in Ukraine was "accelerating" and the conquest of the eastern Donbas was "inevitable".
+
+As it approaches its fifth year, the war on Ukraine is putting increased pressure on the country's economy. On Tuesday the International Monetary Fund warned Ukraine's debt was "unsustainable" without further restructuring, however it also approved a further $1.6bn in new funding.
+
+Clint Eastwood dies aged 96 as Hollywood remembers 'legendary' and 'effortless' director
+
+Dirty Harry to Million Dollar Baby: Watch the highlights of Clint Eastwood's Hollywood career
+
+Russian air strikes kill at least 10 in Ukraine on eve of Christmas ceasefire
+
+'He was Hollywood': Showbiz mourns Clint Eastwood after his death at 96
+
+Clint Eastwood: The Man With No Name who became a giant of American cinema
+
+An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?
+
+Meteor showers and a double rainbow - your most stunning weather photos of 2026
+
+How to enjoy playing family games at Christmas (no arguments necessary)
+
+The night of football violence outside Villa Park that took three years to unpick
+
+An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?
+
+Trump confirms deal to sell historic property near White House to his library foundation
+
+No immediate plan for further military action in Iran, says Trump after Eisenkot meeting
+
+Russian air strikes kill at least 10 in Ukraine on eve of Christmas ceasefire
+
+Copyright © 2026 BBC. The BBC is not responsible for the content of external sites. Read about our approach to external linking.
+
+=== NOTÍCIA 16 · editoria sugerida: Religião ===
+Título: Rio espera receber 1,1 milhão de turistas nas próximas duas semanas
+Deram: Agência Brasil (1 veículo)
+Polêmica: 🔥🔥 (assédio, critica)
+Resumo: A cidade do Rio de Janeiro deve receber 1,1 milhão de turistas nas próximas duas semanas, quando ocorrem as festividades de Natal e Ano Novo. A estimativa foi divulgada nesta terça-feira (22) pela prefeitura, que apresentou o plano operacional para o período. A previsão para o período de 23 de dezembro a 3 de janeiro representa um aumento de 7,4% de visitantes nacionais e de 8,2% de internacionais . Notícias relacionadas: Mostra com 80 obras de Picasso circula pelo país e chega ao Rio. Turistas estrangeiros gastaram recorde de R$ 55,5 bi no Brasil em 2026. Operação Verão no Rio: críticas de...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/rio-espera-receber-11-milhao-de-turistas-nas-proximas-duas-semanas
+
+--- Texto da reportagem (Agência Brasil) ---
+A cidade do Rio de Janeiro deve receber 1,1 milhão de turistas nas próximas duas semanas, quando ocorrem as festividades de Natal e Ano Novo. A estimativa foi divulgada nesta terça-feira (22) pela prefeitura, que apresentou o plano operacional para o período.
+
+A previsão para o período de 23 de dezembro a 3 de janeiro representa um aumento de 7,4% de visitantes nacionais e de 8,2% de internacionais .
+
+A projeção da administração municipal é que o impacto econômico na cidade chegue a R$ 4 bilhões.
+
+O principal evento do período é a virada de ano na Praia de Copacabana, que pode receber até 2,5 milhões de pessoas e terá atrações musicais no Palco Rio.
+
+Ao todo, 13 palcos vão comemorar o Réveillon em diversos pontos da cidade, reunindo um total de 5,5 milhões de pessoas.
+
+Em Copacabana, a queima de fogos vai ser feita a partir de 19 balsas posicionadas no mar e terá a duração de 12 minutos. Também na zona sul do Rio, a Praia do Flamengo contará com mais três balsas para o seu próprio espetáculo.
+
+Na Barra e no Recreio, na zona sudoeste, o show de fogos vai ter apoio de hotéis da região em 12 locais.
+
+Segundo a Capitania dos Portos do Rio de Janeiro, já foram feitas pré-inspeções de segurança em 250 embarcações que devem ser posicionadas no mar durante a queima de fogos, e uma inspeção final será realizada no próprio dia 31 de dezembro.
+
+A programação gratuita na cidade começará já no próximo sábado (26), com o Encontro de Natal.
+
+Os sambistas Jorge Aragão, Alcione e Zeca Pagodinho vão estrear o Palco Rio, na Praia de Copacabana, com o espetáculo da turnê O Maior Encontro do Samba . A abertura será com Pretinho da Serrinha.
+
+Para a preparação de toda a estrutura da festa, as proibições de estacionamento estão valendo desde o domingo passado (20). Foram instaladas sinalizações específicas com dia e horário e também mantidas as proibições que já existem.
+
+Para o show dos sambistas, os bloqueios de trânsito na Avenida Atlântica vão começar na passagem da sexta-feira (25) para o sábado (26).
+
+Será proibido também o acesso de ônibus de fretamento ao local. Os bloqueios nos acessos a Copacabana serão feitos para reduzir a sobrecarga no trânsito, e o término está previsto para as 4h de domingo (27).
+
+A prefeitura afirmou que haverá ampliação da frota das linhas de ônibus que atendem a Copacabana. No metrô, o funcionamento na madrugada incluirá as linhas 1 e 2, com chegada e partida nas estações Cardeal Arcoverde, Siqueira Campos e Cantagalo.
+
+Nos trens, a programação é regular entre a Central do Brasil e os ramais de Santa Cruz, Japeri, Saracuruna e Belford Roxo.
+
+O monitoramento da movimentação será feito durante 24 horas, por meio de 425 câmeras e quatro drones, que vão acompanhar também os bloqueios de trânsito e dar apoio às ações de vigilância.
+
+Segundo o secretário especial de Segurança Urbana, Brenno Carnevale, o policiamento preventivo não ficará restrito à região de Copacabana e se estenderá às áreas de acesso ao evento, como a Central do Brasil.
+
+O público passará por revista em postos e barreiras espalhados por ruas de Copacabana, e o policiamento do bairro no Encontro de Natal contará com 1.564 agentes municipais, incluindo a Secretaria Municipal de Ordem Pública, a Força Municipal e a Guarda Municipal. Já para o Réveillon, o número de agentes vai subir para 2.624.
+
+“A gente destaca essa integração com as câmeras, o Centro de Operações [e Resiliência] o tempo inteiro conectado, passando informação para a operação da ponta. Uma operação absolutamente integrada, para garantir que o planejamento estabelecido seja efetivamente cumprido”, apontou Carnevale, durante a entrevista coletiva de apresentação do plano operacional.
+
+O secretário municipal de Ordem Pública, Marcus Belchior, pediu para quem não for curtir as festas em Copacabana que evite a região. Ele afirmou que as revistas que já vêm sendo feitas nas praias nos fins de semana serão intensificadas.
+
+“Somente o Rio de Janeiro consegue botar mais de 2 milhões de pessoas em um ambiente público, com muita segurança e muita coordenação. A gente precisa de todas as atitudes comportamentais do cidadão para facilitar todo esse processo”, disse.
+
+Ele também destacou a importância de identificar as crianças. No ano passado, houve o registro de 35 desaparecimentos . Em um caso como esse, a recomendação é buscar a ajuda de agentes públicos.
+
+A partir da sexta-feira (25), agentes públicos vão buscar e apreender objetos enterrados na areia para comercialização irregular.
+
+Haverá ainda a fiscalização de ambulantes e estacionamentos ilegais e de ocupações irregulares da área pública.
+
+“A fiscalização de ambulantes ilegais é um procedimento nosso que está sendo replicado. Todos os ambulantes que vão trabalhar neste evento estão cadastrados”, completou o secretário Marcus Belchior.
+
+A limpeza nas operações do Réveillon vai mobilizar 6 mil garis. A coleta de reciclados vai continuar com a cooperação de 200 catadoras e catadores. A previsão é coletar 50 toneladas de resíduos em 12 pontos distribuídos pela praia.
+
+O atendimento médico será feito em quatro postos, com a utilização de 30 ambulâncias para o transporte de pacientes que precisarem de maiores cuidados.
+
+Haverá ainda vacinação em adultos com a vacina da gripe, difteria e tétano (dT), hepatites A e B, tríplice viral e febre amarela, além da realização de testes rápidos de HIV, sífilis, hepatites B e C e distribuição de preservativos, gel lubrificante e autotestes.
+
+As ações de proteção às mulheres incluem equipe de apoio especializada, com profissionais identificadas e preparadas para assegurar suporte imediato em casos de assédio.
+
+Haverá também a adesivação dos banheiros femininos com a campanha do Rio+Seguro para Mulheres. Por meio de um QR code , será possível acessar o site do Mulher.Rio , que fornece orientação diante de situações de violência.
+
+=== NOTÍCIA 17 · editoria sugerida: Religião ===
+Título: Leão XIV unifica a Pontifícia Academia das Ciências e a das Ciências Sociais
+Deram: Vatican News (1 veículo)
+Resumo: Foram publicados hoje, 22 de dezembro, os novos Estatutos das duas Academias, aprovados por Leão XIV e acompanhados de um quirógrafo, no qual o Papa determina que sejam reunidas na nova “Pontifícia Academia das Ciências e das Ciências Sociais”, estruturada em duas seções: Ciências e Ciências Sociais. Está prevista uma única Chancelaria e Secretaria, mas cada seção terá seu próprio presidente, a fim de valorizar sua identidade científica e o patrimônio de suas tradições. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/papa/news/2026-12/leao-xiv-unifica-a-pontificia-academia-das-ciencias-vaticano.html
+
+--- Texto da reportagem (Vatican News) ---
+Por ocasião do 90º aniversário da fundação da Pontifícia Academia das Ciências, por Pio XI, em 1936, à qual São João Paulo II acrescentou, em 1994, a Pontifícia Academia das Ciências Sociais, Leão XIV aprovou, no último dia 9 de dezembro, os novos Estatutos dessas instituições pontifícias, acompanhados de um significativo quirógrafo que inspira suas finalidades, publicado hoje, 22 de dezembro, juntamente com os Estatutos. No documento, o Papa determina que as duas Academias sejam reunidas na nova “Pontifícia Academia das Ciências e das Ciências Sociais”, estruturada em duas seções: Ciências e Ciências Sociais. A nova instituição terá um único chanceler e uma única Secretaria, mas cada seção terá seu próprio presidente, a fim de valorizar “a respectiva identidade científica e o patrimônio de suas próprias tradições”.
+
+A Pontifícia Academia das Ciências tem suas origens na Academia dos Linceus, fundada em Roma, em 1603, sob os auspícios de Clemente VIII, pelo erudito príncipe romano Federico Cesi, e que teve entre seus mais conhecidos dirigentes o célebre Galileu Galilei. Após os acontecimentos do século XIX, foi refundada pelo Papa Ratti, em 1936, e, em 1976, Paulo VI confirmou seus Estatutos. A Comissão, constituída por Leão XIV para elaborar os novos Estatutos, trabalhou durante vários meses, segundo um percurso metodológico destinado a revisitar a história das Pontifícias Academias, sua experiência científica e cultural adquirida nos últimos anos, seus aspectos organizacionais e administrativos, bem como a delinear uma visão de futuro que permita identificar os desafios do contexto atual, marcado por profundas transformações.
+
+Nesse trabalho, mostraram-se particularmente úteis as audiências com os presidentes das duas Pontifícias Academias, a análise das atividades científicas promovidas sob sua liderança, assim como o estudo da evolução histórica das Academias científicas desde o século XVII até os dias atuais e o conhecimento da realidade das principais Academias europeias. Também as audiências com alguns especialistas de centros de pesquisa avançada vinculados a organismos europeus permitiram conhecer as estratégias atualmente em estudo e ofereceram valiosas sugestões. Desse amplo diálogo resultaram as novidades incorporadas aos Estatutos. Entre elas, a unificação das duas Academias em uma única instituição, estruturada em duas seções distintas: Ciências e Ciências Sociais. Os elementos de unidade são a figura do chanceler, que é o representante legal, e a Secretaria única da Academia, cuja função é garantir a governança, sobretudo nos aspectos administrativos, gerenciais e operacionais. Os dois presidentes, com seus respectivos Conselhos, têm a responsabilidade acadêmico-científica de cada seção.
+
+A encíclica Magnifica humanitas , publicada durante os trabalhos da Comissão, como se pode perceber no quirógrafo do Papa Leão XIV, ofereceu múltiplos estímulos para a definição das finalidades da Academia, sobretudo no que diz respeito à sua missão de responder às transformações culturais e sociais em curso, e continuará a inspirar as decisões das duas seções científicas. O Pontífice, em seu documento, esclarece que deseja, com sua decisão, imprimir “um novo impulso à missão das duas Academias, reunindo em unidade sua contribuição científica a serviço da Igreja e de toda a família humana”.
+
+à nova instituição, que define como “senado científico do Romano Pontífice”, o Papa confia a tarefa “de promover o diálogo entre os saberes, orientando sua contribuição para a busca da verdade, a promoção do bem comum e a construção da paz, na perspectiva de um renovado humanismo integral”. Nesse sentido, os novos Estatutos consideram a Pontifícia Academia um “centro especializado do conhecimento”, que oferece espaços qualificados e abertos de diálogo entre as instituições científicas, acadêmicas e culturais da comunidade internacional, com particular atenção ao investimento no potencial das jovens gerações de cientistas e pesquisadores.
+
+=== NOTÍCIA 18 · editoria sugerida: Economia e Mercados ===
+Título: Por que Brasil entrou na mira dos EUA por importação de chips de IA da Nvidia
+Deram: G1 (1 veículo)
+Polêmica: 🔥🔥 (desvio, escândalo)
+Resumo: Por que Brasil entrou na mira dos EUA por importação de chips de IA da Nvidia Ann Wang/Reuters Indonésia, Singapura, Tailândia, Malásia e… Brasil. A presença do país na lista de destinos que passaram a enfrentar restrições para importar chips de inteligência artificial (IA) de empresas americanas a partir de novembro chamou atenção. 🗒️ Tem alguma sugestão de reportagem? Mande para o g1 É o único país fora da Ásia, a uma enorme distância, sem casos documentados de contrabando de chips de IA para a China — uma das preocupações que levaram o governo Trump a dificultar a exportação de...
+Links: G1: https://g1.globo.com/tecnologia/noticia/2026/12/22/por-que-brasil-entrou-na-mira-dos-eua-por-importacao-de-chips-de-ia-da-nvidia.ghtml
+
+--- Texto da reportagem (G1) ---
+Por que Brasil entrou na mira dos EUA por importação de chips de IA da Nvidia — Foto: Ann Wang/Reuters
+
+Indonésia, Singapura, Tailândia, Malásia e… Brasil. A presença do país na lista de destinos que passaram a enfrentar restrições para importar chips de inteligência artificial (IA) de empresas americanas a partir de novembro chamou atenção.
+
+É o único país fora da Ásia, a uma enorme distância, sem casos documentados de contrabando de chips de IA para a China — uma das preocupações que levaram o governo Trump a dificultar a exportação de semicondutores avançados.
+
+Empresas desses cinco países que queiram adquirir aceleradores de IA de ponta, como as linhas H100, H200 e Blackwell da Nvidia , vão precisar de uma licença prévia dos EUA, que vai analisar caso a caso antes de permitir ou não o envio dos produtos.
+
+A medida foi tomada depois do escândalo em torno do envolvimento do CEO da Nvidia , Jensen Huang, com uma possível espiã chinesa. Alice Huang representava nos EUA uma empresa de Singapura, a Megaspeed, suspeita de revender processadores avançados da Nvidia de forma clandestina à China.
+
+A Nvidia é líder no mercado de chips de alto desempenho para inteligência artificial, apontados como essenciais para o desenvolvimento dos grandes modelos de linguagem (LLM, na sigla em inglês) que estão por trás de produtos como ChatGPT e Claude, respectivamente da OpenAI e Anthropic.
+
+O objetivo das novas restrições é evitar que a China contorne os bloqueios hoje impostos pelos EUA e tenha acesso a chips de inteligência artificial de alto desempenho.
+
+Essa mesma preocupação levou o Congresso americano a aprovar de forma unânime na segunda-feira (21/12) uma legislação que impõe controles sobre países que fabricam equipamentos com chips americanos de inteligência artificial e exige que empresas rastreiem os semicondutores para impedir seu contrabando para nações sujeitas a restrições.
+
+Também determina que aliados dos EUA ampliem as restrições à venda de equipamentos de fabricação de chips para a China, que prometeu adotar "medidas firmes" em resposta.
+
+No caso das medidas anunciadas em novembro contra o Brasil e mais quatro países, a norma divulgada pelo Escritório de Indústria e Segurança (BIS, na sigla em inglês), ligado ao Departamento de Comércio, afirma que o principal temor, na versão oficial, é com a segurança nacional.
+
+"O acesso a tal capacidade computacional pode ser utilizado para treinar e executar modelos avançados de IA capazes de subsidiar atividades ligadas a setores militares e de inteligência, as quais poderiam representar uma ameaça à segurança nacional ou aos interesses de política externa dos Estados Unidos", afirma o texto da norma.
+
+"Por exemplo, por meio do uso de IA avançada para o desenvolvimento de armas de destruição em massa mais eficazes e de armamentos convencionais sofisticados, bem como para a realização de ciberespionagem coordenada, ciberataques direcionados, roubo algorítmico e o uso de desinformação como arma", completa.
+
+O BIS descreve os cinco países da lista como "destinos com risco inaceitável de desvio". Isso vale tanto para os chips físicos quanto para a exploração remota da capacidade computacional deles, ou seja, o uso, por empresas chinesas, de data centers em outros países para treinar e executar modelos avançados de IA.
+
+Em resposta a estas restrições, a China acusa Washington de ampliar indevidamente o conceito de segurança nacional para justificar controles comerciais.
+
+A BBC News Brasil questionou duas consultorias de inteligência de mercado sobre o assunto, a Arizton Advisory & Intelligence, baseada nos EUA, e a Mordor Intelligence, sediada na Índia. Ambas afirmaram que empresas chinesas de fato usam infraestrutura computacional no exterior, colocando seus próprios servidores em data centers, por exemplo, ou usando serviços em nuvem oferecidos por outras empresas.
+
+Mas pontuaram que o Brasil não é considerado "um destino relevante para a demanda chinesa por computação voltada à inteligência artificial", como ressaltou Abhishek Goyal, consultor da Arizton Advisory & Intelligence.
+
+"Não encontrei nenhum relato de empresas chinesas alugando capacidade de treinamento de IA de operadoras brasileiras", escreveu à reportagem o time que produz relatórios sobre data centers na Mordor Intelligence.
+
+O Departamento de Comércio americano não respondeu ao questionamento da reportagem. As hipóteses levantadas por pesquisadores e executivos do setor vão desde uma ação profilática, com motivações econômicas, até uma ofensiva geopolítica.
+
+Data center que dona do TikTok constrói no país pode ser impactado — Foto: Reuters
+
+A Mordor Intelligence contabiliza 153 data centers em operação hoje no Brasil, mais 60 em construção, 31 anunciados e 4 em planejamento.
+
+Entre os que estão em funcionamento, a maioria não usa os chips avançados da IA que viraram alvo de restrições e, portanto, não seriam impactados pela medida.
+
+São data centers voltados para a operação de bancos e instituições financeiras (cerca de 25% da capacidade instalada no país, em megawatts, na estimativa da consultoria), para o armazenamento de bancos de dados de empresas ou voltados à recomendação (como o algoritmo de um feed), por exemplo.
+
+Entre as instalações que podem demandar esse tipo de semicondutor, há um grande projeto tocado por uma empresa chinesa que poderia ter motivado a decisão americana: o data center que a ByteDance, dona do TikTok, está construindo no Pecém, no litoral do Ceará.
+
+A primeira fase do projeto, prevista para 2027, deve ter 200 MW de capacidade instalada, conforme noticiado pela empresa. Para a segunda fase, a Mordor estima (a partir do investimento de cerca de R$ 200 bilhões anunciado pelo TikTok) outros 833 MW, ou 11% de toda a capacidade prevista para o país em 2030, de 9.288 MW.
+
+=== NOTÍCIA 19 · editoria sugerida: Rio de Janeiro ===
+Título: Ceia de Natal fica quase 11% mais cara em 2026, maior alta desde 2022, aponta FGV
+Deram: G1 Rio (1 veículo)
+Polêmica: 🔥🔥 (mais caro, encarece)
+Resumo: Ceia de Natal está quase 11% mais cara, segundo FGV A 2026, segundo um levantamento do Instituto Brasileiro de Economia da Fundação Getulio Vargas (FGV Ibre). É a maior alta desde 2022, quando os alimentos típicos da data registraram aumento de 15%. O aumento é mais que o dobro da inflação geral, que ficou abaixo de 5% no mesmo período. Entre os alimentos que mais encareceram, a cebola lidera a lista, com alta de 146% em um ano. A batata aparece em seguida, com aumento de quase 60%. ✅Clique aqui para seguir o canal do g1 RJ no WhatsApp Outros produtos tradicionais da ceia também pesaram no...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/22/ceia-de-natal-fica-quase-11percent-mais-cara-em-2026-maior-alta-desde-2022-aponta-fgv.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+A ceia de Natal ficou quase 11% mais cara em 2026, segundo levantamento da FGV Ibre. Essa é a maior alta registrada desde 2022.
+
+Condições climáticas prejudicaram safras nacionais e elevaram os preços de cebola e batata. Já o bacalhau encareceu devido à redução das cotas de pesca na Noruega.
+
+Por outro lado, azeite, pernil, lombo, ovos e farinha de trigo registraram queda. Para economizar, os consumidores tentam adaptar o orçamento para manter a tradição.
+
+A 2026, segundo um levantamento do Instituto Brasileiro de Economia da Fundação Getulio Vargas (FGV Ibre). É a maior alta desde 2022, quando os alimentos típicos da data registraram aumento de 15%.
+
+O aumento é mais que o dobro da inflação geral, que ficou abaixo de 5% no mesmo período.
+
+Entre os alimentos que mais encareceram, a cebola lidera a lista, com alta de 146% em um ano. A batata aparece em seguida, com aumento de quase 60%.
+
+Outros produtos tradicionais da ceia também pesaram no bolso dos consumidores:
+
+Bacalhau: alta de quase 25%; Carne bovina: aumento de 14%; Leite longa vida: alta de quase 13%; Arroz: aumento de pouco mais de 4%.
+
+O encarecimento já é percebido pelos consumidores que fazem as últimas compras para o Natal.
+
+“Percebi o aumento de preço em todos os produtos, a ceia ficou muito mais cara”, afirmou a psicóloga Rosimeri Antonioli.
+
+Segundo a FGV Ibre, as condições climáticas foram as principais responsáveis pela alt a dos alimentos. No início do ano, o excesso de chuvas nas regiões produtoras prejudicou as plantações.
+
+Além disso, o intervalo entre o fim de uma safra e a chegada da seguinte ao mercado reduziu a oferta de produtos, pressionando os preços.
+
+No caso do bacalhau, o aumento está relacionado à redução das cotas de pesca na Noruega, que diminuiu a oferta mundial do produto.
+
+Como o Brasil depende da importação, a redução da oferta internacional afeta diretamente os preços pagos pelos consumidores brasileiros.
+
+Este é o segundo ano consecutivo de forte aumento do bacalhau. Em 2025, o produto já havia registrado alta de quase 19%.
+
+Apesar dos aumentos, alguns produtos tradicionais da ceia tiveram queda de preço neste ano.
+
+Azeite, pernil, lombo, ovos e farinha de trigo ficaram mais baratos, enquanto o frango e as frutas apresentaram preços praticamente estáveis.
+
+Diante dos aumentos, consumidores tentam adaptar as compras para manter a tradição sem comprometer o orçamento.
+
+“Não pretendo fazer muita coisa, mas eu acho que esse ano as coisas estão um pouquinho mais caras e que vou gastar um pouco mais”, contou a pedagoga Andréia Pereira da Silva.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Vídeo mostra briga entre corretores de imóveis durante confraternização de empresa em SP; um deles morreu após as agressões
+
+Mozart, técnico do Mirassol, sofre acidente de carro em rodovia do Paraná
+
+Tini Stoessel e Rodrigo De Paul mostram fotos do casamento e vestido transparente chama atenção
+
+Entre desafios ambientais, Lula é pressionado a reconduzir Marina Silva
+
+Trump recebe novo premiê de Israel nos EUA e diz que 'não há plano imediato em relação ao Irã'
+
+Com calor recorde, Grande SP tem alagamentos e falta de luz em 480 mil imóveis
+
+=== NOTÍCIA 20 · editoria sugerida: Rio de Janeiro ===
+Título: Professor espancado no Rio relata ofensas: 'A homofobia é naturalizada'
+Deram: G1 Rio (1 veículo)
+Polêmica: 🔥🔥 (homofobia, ataca, ataque)
+Resumo: Fantástico conversa com o professor André Aires, depois de 32 dias internado Antes de ser espancado na Praça da Cruz Vermelha, no Rio de Janeiro, o professor André Aires foi alvo de ofensas homofóbicas da namorada de um dos suspeitos de agredi-lo, quando a viatura da PM que ele havia chamado ainda se afastava. O caso ocorreu em 15 de novembro. A área é conhecida por concentrar pessoas em situação de rua, usuários e tráfico de drogas à luz do dia. Segundo o namorado do professor, Adriano Bondim, ela gritava que "viadinho tem que morrer de facada". "Ela sai gritando, chamando de viadinho, de X9,...
+Links: G1 Rio: https://g1.globo.com/fantastico/noticia/2026/12/22/professor-espancado-no-rio-relata-ofensas-antes-do-linchamento-a-homofobia-e-naturalizada.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+O professor André Aires foi espancado na Praça da Cruz Vermelha, no Rio de Janeiro. Antes do ataque, ele sofreu ofensas homofóbicas da namorada de um suspeito.
+
+O caso ocorreu em 15 de novembro. André tentou intervir em uma confusão com uma mulher ameaçada por criminosos.
+
+Após os policiais irem embora, o professor foi cercado e agredido com socos, chutes e cadeiradas. O ataque causou fraturas e contusão cerebral.
+
+Os suspeitos Victor Hugo e Kaylane foram presos por PMs. Com ela, havia 37 porções de crack.
+
+Fantástico conversa com o professor André Aires, depois de 32 dias internado
+
+Antes de ser espancado na Praça da Cruz Vermelha, no Rio de Janeiro, o professor André Aires foi alvo de ofensas homofóbicas da namorada de um dos suspeitos de agredi-lo, quando a viatura da PM que ele havia chamado ainda se afastava.
+
+O caso ocorreu em 15 de novembro. A área é conhecida por concentrar pessoas em situação de rua, usuários e tráfico de drogas à luz do dia. Segundo o namorado do professor, Adriano Bondim, ela gritava que "viadinho tem que morrer de facada".
+
+"Ela sai gritando, chamando de viadinho, de X9, de que viadinho tem que morrer de facada", relata Adriano ao Fantástico.
+
+André havia tentado intervir em uma confusão com uma mulher, que estava sendo ameaçada por criminosos. Onze segundos depois de os policiais irem embora, Victor Hugo, companheiro de Kaylane, que fez as ofensas, chamou o grupo novamente.
+
+André foi cercado com socos e chutes em frente a um bar e, dentro dele, atacado com cadeiradas, socos e puxões de cabelo. Os golpes causaram fraturas na costela e no rosto, além de contusão cerebral.
+
+Dezenas de pessoas testemunharam o ataque, mas, segundo apurou o Fantástico , somente três pessoas denunciaram à polícia pelo 190.
+
+André afirmou em entrevista que a reação à abordagem na praça revela como a homofobia é tratada. Para ele, a própria polícia pode ter encarado as ofensas como algo sem importância.
+
+"A homofobia é uma coisa extremamente naturalizada, sabe? Qualquer confronto de palavra é o primeiro passo para você depois tomar uma atitude mais brusca", avalia o professor.
+
+Victor Hugo e Kaylane foram presos por PMs de uma segunda viatura, que dispersou o grupo. Com ela, segundo o Fantástico , havia 37 porções de crack.
+
+O professor André Aires, agredido na Praça da Cruz Vermelha, no Rio, durante entrevista ao Fantástico — Foto: Reprodução/TV Globo
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Vídeo mostra briga entre corretores de imóveis durante confraternização de empresa em SP; um deles morreu após as agressões
+
+Mozart, técnico do Mirassol, sofre acidente de carro em rodovia do Paraná
+
+Tini Stoessel e Rodrigo De Paul mostram fotos do casamento e vestido transparente chama atenção
+
+Entre desafios ambientais, Lula é pressionado a reconduzir Marina Silva
+
+Trump recebe novo premiê de Israel nos EUA e diz que 'não há plano imediato em relação ao Irã'
+
+Com calor recorde, Grande SP tem alagamentos e falta de luz em 480 mil imóveis
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Sem sessão marcada.
+Câmara:
+- Sem evento principal.

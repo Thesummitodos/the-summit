@@ -1,0 +1,105 @@
+PEDIDO DA COLUNA DE ECONOMIA · quarta-feira, 23/12/2026
+Dados para a coluna de economia de Henrique Neves na edição do dia. Siga coluna/INSTRUCOES-EDITAL.md.
+
+=== MERCADO (por volta das 04h28) ===
+Dólar: R$ 5,659 ▲ +0,34%
+Euro: R$ 6,043 ▲ +0,19%
+Ibovespa: 165.945 pts ▲ +0,54%
+S&P 500: 7.318 pts ▲ +0,23%
+Petróleo Brent: US$ 89,84 ▼ -4,32%
+Selic: 13,75% ao ano
+IPCA 12 meses: 4,82% (até 11/2026)
+Juro real (Selic descontada a inflação de 12 meses): 8,5%
+
+=== BOLETIM FOCUS (18/12/2026; seta = mudança em 1 semana) ===
+IPCA 2026: 5,20% · 2027: 5,38% ↑
+Selic 2027: 12,75% ↓
+PIB 2026: 1,69% · 2027: 0,60% ↓
+Dólar 2026: R$ 5,68 ↑ · 2027: R$ 5,55 ↑
+Mudanças relevantes: o mercado subiu a previsão de IPCA para 2027 de 5,32% para 5,38% em uma semana (Focus); o mercado baixou a previsão de Selic para 2027 de 13,00% para 12,75% em uma semana (Focus); o mercado baixou a previsão de PIB para 2027 de 0,70% para 0,60% em uma semana (Focus)
+
+=== MOVIMENTOS FORTES HOJE ===
+- Petróleo Brent caiu 4,32% hoje
+
+=== NOTÍCIAS MAIS REPERCUTIDAS (da mais para a menos repercutida) ===
+
+1. Dólar tem ligeira queda e fecha a R$ 5,65 à espera de inflação e definições na equipe de Trabuco  [5 veículos: Money Times, Poder360, InfoMoney, Folha, G1]
+   - Money Times: "Ibovespa cede à pressão de NY e fecha em queda na véspera de IPCA-15; dólar cai a R$ 5,65" — Com a liquidez limitada, o Ibovespa (IBOV) acompanhou o mau humor externo e fechou em queda, devolvendo os ganhos da sessão anterior. Nesta terça-feira (22), o principal índice da bolsa brasileira terminou as negociações com queda de 0,86%, aos 165.944,87 pontos. Já o dólar à vista encerrou o dia a R$ 5,6534, em leve queda […]
+     https://www.moneytimes.com.br/ibovespa-22-12-26-lils/
+   - Poder360: "Dólar fecha estável; Bolsa cai com risco fiscal e pressão exterior"
+     https://news.google.com/rss/articles/CBMirAFBVV95cUxQOU4wVW8yRzZ3VXVJLWZHVGhMUXA0UHNUeE05NU1UTmszbnZpa0xHYld6UUdwS0RFZE9uZkd4RGFTcmJSQmhvdF81bnNfN29Ic3QtcVZfX2YtV0ROSFZRVFE4U2pTdWRsYlFaVDdJbXdpOUxiRXZBak14S0NDRHBpeGtGUmpzRWg3YjZDOXNfNlY1VTVkdFFsTFM3dVhPMkdrc0hic2NqZVdoUk9y?oc=5
+   - InfoMoney: "Dólar fecha estável, a R$ 5,65, com exterior e inflação nos EUA e no Brasil em foco"
+     https://news.google.com/rss/articles/CBMinAFBVV95cUxNQ2VhTUY5R3VILXIzbENtZEFPa0dOOVpadG14TEE3RTg3cHFaMGI0elY1bXNZamdXU2FubVdTb3hEZEpwWnVsbWpJbXl6WV9mV0hXSmlHREZKazhldEE1MFM5Z19sSWJiRHJ4cFBTYkNYTjhNb1dEQms0NnZodk93TFlFWmVkTDk2OTc5Qzl3TXVGN3l3QjNkdEVnblnSAaIBQVVfeXFMTnJBcXZXcFFmZnE5cmVDNGZCdjdkQzdyMEp4clEzd0hPQS1ROGFlcGh3YWtrcDdBWGxuRVpucFFZckNNbkVZRk9CRWFLR1VDLU1YbDl4ZHBYQXdiSFNNRXBZQUctSXQwWnpxRDF6cjAybHo4amRlcHl1LTRMbzYySnlWajdxcE9rQXVkbF8yU3lvQWU2YkM0b0k3MEFIUXpEN0xn?oc=5
+   - Folha: "Bolsa recua quase 1% com pressão da Vale e incertezas fiscais; dólar fecha a R$ 5,65" — A Bolsa fechou em queda de quase 1% nesta terça-feira (22), pressionada pelas persistentes incertezas fiscais e pelo desempenho negativo das ações da Vale e dos bancos. Leia mais (12/22/2026 - 09h27)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/dolar-abre-em-alta-com-exterior-e-expectativa-por-dados-de-inflacao.shtml
+   - G1: "Dólar fecha em leve queda, a R$ 5,655, com reforma tributária no radar; Ibovespa recua 0,98%" — Dólar sobe com adiamento da reforma tributária O dólar fechou o pregão desta terça-feira com um leve recuo de 0,02%, cotado a R$ 5,6547. O Ibovespa, principal índice da bolsa brasileira, fechou em queda de 0,98%, aos 165.731 pontos, nesta terça-feira (22). Em uma semana mais curta por conta do Natal, os investidores acompanham os desdobramentos do adiamento da reforma tributária, a divulgação de u
+     https://g1.globo.com/economia/noticia/2026/12/22/dolar-ibovespa.ghtml
+
+2. BC comunica vazamento de dados de mais de 471 mil chaves Pix de clientes da Neon Pagamentos  [5 veículos: Folha, Poder360, Agência Brasil, Valor, G1]
+   - Folha: "Neon tem dados cadastrais de 471 mil chaves Pix expostos em incidente" — Clientes da Neon tiveram dados cadastrais vinculados a 471.843 chaves Pix expostos após falhas nos sistemas da instituição do dia 1º de agosto a 27 de novembro deste ano, informou o Banco Central nesta terça-feira (22). Leia mais (12/22/2026 - 21h31)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/neon-tem-dados-cadastrais-de-471-mil-chaves-pix-expostos-em-incidente.shtml
+   - Poder360: "Falhas expõem dados de 471 mil chaves Pix, diz Banco Central" — Autoridade monetária comunicou que exposição atingiu informações de clientes da Neon Pagamentos S.A.
+     https://www.poder360.com.br/poder-economia/falhas-expoem-dados-de-471-mil-chaves-pix-diz-banco-central/
+   - Agência Brasil: "BC comunica exposição de dados de 471 mil chaves Pix" — Um total de 471.843 chaves Pix de clientes da Neon Pagamentos S.A. tiveram dados expostos, informou nesta terça-feira (22) o Banco Central (BC). Esse foi o sétimo incidente com o Pix em 2026 e o 27º desde o lançamento do sistema instantâneo de pagamentos, em novembro de 2020. Segundo o BC, a exposição ocorreu de 1º de agosto a 27 de novembro e abrangeu as seguintes informações: nome do usuário; CP
+     https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/bc-comunica-exposicao-de-dados-de-471-mil-chaves-pix
+   - Valor: "Neon Pagamentos teve dados vazados de 471.843 chaves Pix" — O Banco Central (BC) informou nesta terça-feira (22) o vazamento de dados pessoais vinculados a 471.843 chaves Pix da Neon Pagamentos S.A. O incidente foi causado por falhas pontuais nos sistemas da instituição de pagamento, segundo a autoridade monetária. É o sétimo caso do tipo comunicado pelo BC neste ano. Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e f
+     https://valor.globo.com/financas/noticia/2026/12/22/neon-pagamentos-teve-dados-vazados-de-471843-chaves-pix.ghtml
+   - G1: "BC comunica vazamento de dados de mais de 471 mil chaves Pix de clientes da Neon Pagamentos" — O Banco Central (BC) informou nesta terça-feira (22) que ocorreu um incidente de segurança com dados pessoais vinculados a 471.843 chaves Pix sob a responsabilidade da Neon Pagamentos S.A. - Instituição de Pagamento em razão de "falhas pontuais em sistemas dessa instituição". Segundo informações do BC, os dados expostos são referentes a nome do usuário, CPF, instituição de relacionamento, número d
+     https://g1.globo.com/economia/noticia/2026/12/22/bc-comunica-vazamento-de-dados-de-mais-de-400-mil-chaves-pix-de-clientes-da-neon-pagamentos.ghtml
+
+3. Petrobras descumpre política de preços e estende prazo de ajuste até junho de 2027  [5 veículos: Estadão, Poder360, Folha, Valor, InfoMoney]
+   - Estadão: "Petrobras estende prazo para avaliar defasagem de preços do diesel e da gasolina"
+     https://www.estadao.com.br/economia/petrobras-estende-prazo-avaliar-defasagem-precos-diesel-gasolina/
+   - Poder360: "Petrobras estende prazo de comparação de preços ao mercado internacional"
+     https://news.google.com/rss/articles/CBMitwFBVV95cUxOdV9qdW1EUTdjQ2dZTUpmUkFCSHE5OUxoaVM3TG5mX0xyLTFoOFBEbzZseFhsVGZvYmxKZzJCRU5ydnc3VGU3SUVXWVJkZFRjYkNnZG8zVTB3UThSemxpT1JSZnlQZUVENkRUVWt1VU5kTkRYYmVHMmd0TU8tS2ZQWV9DS1BIY095UHp1cGI0bU4tV3dBcHBqV1RWQnNCSWRoRlNMclpMQllDdHFwSnlTYWFWaktFWWc?oc=5
+   - Folha: "Petrobras descumpre política de preços e estende prazo de ajuste até junho de 2027" — A diretoria da Petrobras aprovou nesta terça-feira (22) uma extensão do prazo para cumprimento da política de preços dos combustíveis, prejudicada este ano pela escalada do preço do petróleo após o início da guerra no Irã . Leia mais (12/22/2026 - 19h49)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/petrobras-descumpre-politica-de-precos-e-estende-prazo-de-ajuste-ate-junho-de-2027.shtml
+   - Valor: "Petrobras estende período de apuração da execução de sua estratégia comercial para diesel e gasolina" — A Petrobras comunicou nesta terça-feira (22) a aprovação pela diretoria executiva, em caráter excepcional e temporário, da extensão do período de apuração da execução de sua estratégia comercial para diesel e gasolina. O período de apuração de 2026 será estendido por até seis meses, com limite em 30 de junho de 2027, considerando os valores acumulados desde 1º de janeiro de 2026. Há, ainda, “verif
+     https://valor.globo.com/empresas/noticia/2026/12/22/petrobras-estende-perodo-de-apurao-da-execuo-de-sua-estratgia-comercial-para-diesel-e-gasolina.ghtml
+   - InfoMoney: "Petrobras estende prazo de avaliação de política de preços de combustíveis" — Com a decisão, o período de apuração referente a 2026 poderá ser estendido até 30 de junho de 2027, considerando os valores acumulados desde 1º de janeiro deste ano The post Petrobras estende prazo de avaliação de política de preços de combustíveis appeared first on InfoMoney .
+     https://www.infomoney.com.br/mercados/petrobras-petr4-estende-periodo-para-apuracao-de-politica-de-precos-de-combustiveis/
+
+4. TSE abre investigação contra chapa Lula-Alckmin por suposto abuso de poder político e econômico  [4 veículos: Poder360, InfoMoney, Valor, Exame]
+   - Poder360: "TSE admite ação de Flávio contra Lula e Alckmin por abuso de poder" — Senador questiona perdão de dívidas de MEIs, gratuidade do gás e descontos na conta de luz; presidente e vice têm 5 dias para apresentar defesa
+     https://www.poder360.com.br/poder-eleicoes-2026/tse-admite-acao-de-flavio-contra-lula-e-alckmin-por-abuso-de-poder/
+   - InfoMoney: "TSE aceita ação de Flávio contra Lula e Alckmin por suposto abuso de poder" — Corregedor da Justiça Eleitoral determina apuração de benefícios concedidos pelo governo em ano eleitoral The post TSE aceita ação de Flávio contra Lula e Alckmin por suposto abuso de poder appeared first on InfoMoney .
+     https://www.infomoney.com.br/politica/tse-aceita-acao-de-flavio-contra-lula-e-alckmin-por-suposto-abuso-de-poder/
+   - Valor: "TSE admite ação contra chapa de Lula por suposta exploração de programas sociais na campanha" — O corregedor-geral eleitoral, ministro Ricardo Villas Bôas Cueva, recebeu uma Ação de Investigação Judicial Eleitoral (Aije) contra o presidente reeleito Luiz Inácio Lula da Silva (PT), e o vice-presidente, Geraldo Alckmin (PSB), por suposta exploração de programas sociais em benefício da campanha, como a gratuidade do Gás do Povo em 2026, o perdão das dívidas dos microempreendedores individuais (
+     https://valor.globo.com/politica/noticia/2026/12/22/tse-admite-acao-contra-chapa-de-lula-por-suposta-exploracao-de-programas-sociais-na-campanha.ghtml
+   - Exame: "TSE abre investigação contra chapa Lula-Alckmin por suposto abuso de poder político e econômico" — Ação apresentada por Flávio Bolsonaro questiona a concessão de benefícios sociais durante o ano eleitoral e pede a inelegibilidade do presidente e do vice por oito anos
+     https://exame.com/brasil/tse-abre-investigacao-contra-chapa-lula-alckmin-por-suposto-abuso-de-poder-politico-e-economico/
+
+5. Escolha de Trabuco para Fazenda é vista como ótima ou boa por 34%, diz Datafolha  [3 veículos: Folha, G1, Exame]
+   - Folha: "Escolha de Trabuco para Fazenda é vista como ótima ou boa por 34%, diz Datafolha" — Enquanto o chamado mercado financeiro comemorou a indicação de Luiz Carlos Trabuco para o Ministério da Fazenda do governo Lula 4, os brasileiros se mostram mais contidos. Leia mais (12/23/2026 - 04h00)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/escolha-de-trabuco-para-fazenda-e-vista-como-otima-ou-boa-por-34-diz-datafolha.shtml
+   - G1: "Trabuco pode anunciar equipe do Ministério da Fazenda na quarta" — O futuro ministro da Fazenda, Luiz Carlos Trabuco, pode anunciar nesta quarta-feira (23) ou nos próximos dias os principais integrantes de sua equipe econômica, com a escolha de nomes com experiência em gestão de governo e contas públicas. Trabuco deve desembarcar em Brasília na quarta para as conversas sobre o assunto. Segundo pessoas que acompanham a montagem da equipe, Trabuco deve anunciar Geo
+     https://g1.globo.com/economia/blog/ana-flor/post/2026/12/22/trabuco-deve-anunciar-equipe-do-ministerio-da-fazenda-na-quarta.ghtml
+   - Exame: "Governo deve anunciar equipe de Trabuco na Fazenda nesta semana; veja nomes cotados" — Atual ministro dos Transportes, George Santoro é cotado para assumir a Secretaria-Executiva da pasta
+     https://exame.com/brasil/lula-deve-anunciar-equipe-de-trabuco-na-fazenda-nesta-quarta-veja-nomes-cotados/
+
+6. Governo do DF envia à Câmara local projeto para executar acordo firmado no STF para salvar BRB  [3 veículos: Poder360, Agência Brasil, Folha]
+   - Poder360: "Celina envia à Câmara do DF projeto para executar reestruturação do BRB" — Operação pretende retirar parte dessas obrigações e os ativos problemáticos relacionados ao Banco Master do balanço do BRB
+     https://www.poder360.com.br/poder-economia/celina-envia-a-camara-projeto-para-executar-reestruturacao-do-brb/
+   - Agência Brasil: "Celina envia à Câmara projeto para executar reestruturação do BRB" — A governadora do Distrito Federal, Celina Leão, encaminhou à Câmara Legislativa do Distrito Federal (CLDF) um projeto de lei que estabelece mecanismos para executar o acordo firmado entre o Governo do DF e a União para enfrentar a crise financeira do Banco de Brasília (BRB). A proposta foi enviada em regime de urgência e deve ser votada pelos deputados distritais nesta quarta-feira (23). O acordo
+     https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/celina-envia-camara-projeto-para-executar-reestruturacao-do-brb
+   - Folha: "Governo do DF envia à Câmara local projeto para executar acordo firmado no STF para salvar BRB" — O governo do Distrito Federal encaminhou na segunda-feira (21) à Câmara Legislativa local um projeto de lei para viabilizar o acordo firmado com a União no STF (Supremo Tribunal Federal) para salvar o BRB (Banco de Brasília). Leia mais (12/22/2026 - 09h22)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/financas/2026/12/governo-do-df-envia-a-camara-local-projeto-para-executar-acordo-firmado-no-stf-para-salvar-brb.shtml
+
+7. Trabuco escolhe Samuel Pessôa para a Secretaria de Política Econômica e Santoro para nº 2 da pasta  [3 veículos: InfoMoney, Valor, Estadão]
+   - InfoMoney: "Trabuco define George Santoro como secretário executivo" — Ministro já havia anunciado o economista Samuel Pessôa para Secretaria de Política Econômica (SPE) The post Trabuco define George Santoro como secretário executivo appeared first on InfoMoney .
+     https://www.infomoney.com.br/politica/trabuco-define-george-santoro-como-secretario-executivo/
+   - Valor: "Samuel Pessôa e George Santoro devem fazer parte da equipe de Trabuco, dizem fontes" — Samuel Pessôa deverá integrar a equipe econômica do futuro ministro da Fazenda, Luiz Carlos Trabuco, e poderá assumir a Secretaria de Política Econômica (SPE), segundo fontes a par do assunto. A expectativa é que o anúncio seja feito amanhã (22) ou, no máximo, até segunda-feira (28). Já o ministro dos Transportes, George Santoro, deve assumir a secretaria-executiva, que é o segundo posto na hierar
+     https://valor.globo.com/brasil/noticia/2026/12/22/samuel-pessa-deve-fazer-parte-da-equipe-do-ministrio-da-fazenda-diz-fonte.ghtml
+   - Estadão: "Trabuco escolhe Samuel Pessôa para a Secretaria de Política Econômica e Santoro para nº 2 da pasta"
+     https://www.estadao.com.br/economia/trabuco-samuel-pessoa-secretaria-politica-economica-fazenda/
+
+8. MME abre consulta pública sobre exportação de energia eólica e solar para reduzir cortes de geração  [3 veículos: Folha, Valor, Poder360]
+   - Folha: "Governo avalia exportação de energia eólica e solar para reduzir cortes de geração" — O Ministério de Minas e Energia iniciou a avaliação de um mecanismo para permitir a exportação de energia gerada por usinas eólicas e solares para países vizinhos, em medida que ajudaria a reduzir os volumes de energia renovável que não conseguem ser absorvidos pelo sistema brasileiro e acabam sendo desperdiçados. Leia mais (12/22/2026 - 17h30)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/governo-avalia-exportacao-de-energia-eolica-e-solar-para-reduzir-cortes-de-geracao.shtml
+   - Valor: "MME abre consulta pública sobre exportação de energia eólica e solar para reduzir cortes de geração" — O Ministério de Minas e Energia (MME) abriu consulta pública para receber propostas para viabilizar a exportação de excedentes de energia de fontes renováveis não hidrelétricas, como a eólica e a solar. A iniciativa busca reduzir os cortes de geração de energia elétrica, conhecidos como curtailment, e gerar receitas para o setor. A portaria foi publicada em edição extra do Diário Oficial da União
+     https://valor.globo.com/brasil/noticia/2026/12/22/mme-abre-consulta-pblica-sobre-exportao-de-energia-elica-e-solar-para-reduzir-cortes-de-gerao.ghtml
+   - Poder360: "Governo lança medidas para ampliar exportação de energia renovável"
+     https://news.google.com/rss/articles/CBMirwFBVV95cUxQTEhWczA4Y1dnaXhrdlZwbjJod2RsdmhKMVJfWUdUM015YUV4TGQ1VjFPdE9Lc0NBR3JCdnRnRUV4MU5nZ2FHOUE4TTJybVlTSnR2cFVaUmtVWXVicUdkRHUzcGRPeUNKby1jQkZNQ3R4eXRCY1dRN3lLNThTYjF4NXZsbXJHNkxKcWlpaHcyYW5oUE13ai1ENml4OXdyaUhTVkNwUkVDa0ozbXpMcFRR?oc=5
+
+=== AGENDA (próximos 7 dias) ===
+- segunda-feira 28/12/2026 8h30: Banco Central divulga o Boletim Focus
