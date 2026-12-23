@@ -59,6 +59,7 @@ const linkDe = (b) => limpar(campo(b, 'link')) || (b.match(/<link[^>]*href="([^"
 
 // editoria "natural" de cada feed (pelo endereço)
 function editoriaDoFeed(url, tipo) {
+  if (tipo === 'regional') return 'rio'; // fontes do Rio (23/12): bairro, município, via, órgão daqui
   if (/vaticannews/.test(url)) return 'religiao';
   if (/camara\.leg|senado\.leg|\/politica|\/poder\/|sections\/politica/.test(url)) return 'politica';
   if (/\/economia|\/mercado\//.test(url)) return 'economia'; // Valor e InfoMoney falam de tudo: editoria pelo assunto
@@ -68,8 +69,14 @@ function editoriaDoFeed(url, tipo) {
   return 'geral';
 }
 
-async function baixar(url) {
+const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+async function baixar(url, tentativa = 1) {
   const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
+  // o Google Notícias recusa (429) quando várias buscas saem no mesmo segundo: espera e tenta de novo
+  if ((r.status === 429 || r.status === 503) && tentativa <= 3) {
+    await espera(tentativa * 4000);
+    return baixar(url, tentativa + 1);
+  }
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   const bytes = new Uint8Array(await r.arrayBuffer());
   const inicio = new TextDecoder('latin1').decode(bytes.slice(0, 200));
@@ -91,6 +98,7 @@ const montarRegex = (lista) =>
       .join('|'),
     'iu',
   );
+const JANELA_SERVICO_H = 72; // horas a mais de janela para as fontes de serviço/nicho, que publicam pouco (23/12)
 const RE_PAUTA = montarRegex(CONFIG.pauta);
 const RE_FORA = montarRegex([
   ...CONFIG.fora,
@@ -104,11 +112,88 @@ const POLEMICA = [...itensPolemica(CONFIG.polemica_forte, 4), ...itensPolemica(C
 export function polemicaDe(texto) {
   return POLEMICA.filter((x) => x.re.test(texto));
 }
+// termômetro de pauta própria (fontes.json, pedido do Henrique em 23/12): mede o "cunho UERJ" — injustiça concreta,
+// com gente de verdade, numa comunidade com nome, e com serviço ao leitor. É o que o post de 15/12 tinha e os outros 70 não.
+// data em português (o feed do STJ manda "Qua, dez 23 2026 10:11:00", que o Date.parse não entende e descartava o item)
+const MES_PT = { jan: 'Jan', fev: 'Feb', mar: 'Mar', abr: 'Apr', mai: 'May', jun: 'Jun', jul: 'Jul', ago: 'Aug', set: 'Sep', out: 'Oct', nov: 'Nov', dez: 'Dec' };
+export function dataDe(texto = '') {
+  const t = Date.parse(texto);
+  if (Number.isFinite(t)) return t;
+  const m = texto.match(/(\d{1,2})\s+de\s+([a-zç]{3,})|([a-zç]{3,})\.?\s+(\d{1,2})\s+(\d{4})/i);
+  if (!m) return null;
+  const traduzido = texto
+    .replace(/^\s*[a-zç]{3}[a-zç]*,\s*/i, '') // tira o dia da semana (Qua, Seg...)
+    .replace(/\b([a-zç]{3})[a-zç]*\.?\b/i, (s, abrev) => MES_PT[abrev.toLowerCase()] || s);
+  const t2 = Date.parse(/[+-]\d{2}:?\d{2}|z$/i.test(traduzido) ? traduzido : `${traduzido} -0300`);
+  return Number.isFinite(t2) ? t2 : null;
+}
+const itensServico = (lista = [], cat) => itensPolemica(lista, 0).map((x) => ({ ...x, cat }));
+const SERVICO = [
+  ...itensServico(CONFIG.servico_direito, 'direito'),
+  ...itensServico(CONFIG.servico_vitima, 'vitima'),
+  ...itensServico(CONFIG.servico_comunidade, 'comunidade'),
+];
+export function servicoDe(texto) {
+  return SERVICO.filter((x) => x.re.test(texto));
+}
 const RE_DIREITO = montarRegex(['stf', 'supremo', 'stj', 'tse', 'tst', 'pgr', 'moraes', 'zanin', 'dino', 'fachin', 'barroso', 'gilmar', 'mendonça', 'fux', 'cármen', 'liminar', 'julgament*', 'ministro relator', 'habeas', 'adi', 'adpf', 'inquérito', 'denúncia', 'condena*', 'absolv*']);
 const RE_RELIGIAO = montarRegex(['papa', 'leão xiv', 'vaticano', 'igreja', 'cnbb', 'bispo*', 'cardeal', 'pope', 'vatican']);
 const RE_RIO = montarRegex(['rio de janeiro', 'alerj', 'prefeitura do rio', 'governo do rio', 'baixada fluminense', 'niterói', 'maré', 'cavaliere', 'eduardo paes', 'douglas ruas', 'cláudio castro']);
+// RADAR DO RIO (pedido do Henrique, 23/12): "alguém assaltou essa loja no Rio", "operação em tal lugar", "ruas fechadas",
+// "tumulto". Notícia de bairro com nome viraliza mais que notícia nacional, porque não disputa com a Folha e o G1.
+const expandir = (lista = []) => lista.flatMap((p) => p.split('/'));
+const RE_RIO_LUGAR = montarRegex(expandir(CONFIG.rio_lugar)); // lugar com nome: bairro, município, via, órgão, hospital
+const RE_RIO_GERAL = montarRegex(expandir(CONFIG.rio_geral)); // o Rio inteiro: menos específico, vale menos
+const RE_RIO_FATO = montarRegex(expandir(CONFIG.rio_fato)); // o que aconteceu de concreto
+const RE_FORA_ESTADO = montarRegex(expandir(CONFIG.fora_estado)); // Avenida Brasil em Anápolis, São Gonçalo do Amarante...
+// a lista "fora" das fontes do Rio não pode usar nome de time: Flamengo, Botafogo e Fluminense também são bairros daqui
+const RE_FORA_REGIONAL = montarRegex(expandir(CONFIG.fora_regional));
+const doRio = (i) => {
+  const t = `${i.titulo} ${i.resumo}`;
+  return (RE_RIO_LUGAR.test(t) || RE_RIO_GERAL.test(t)) && !RE_FORA_ESTADO.test(i.titulo) && !RE_FORA_REGIONAL.test(i.titulo);
+};
+// países e gentílicos: usado só pela nota de pauta própria, para não escolher notícia de fora como serviço ao leitor
+const RE_ESTRANGEIRO = montarRegex(['alemã*', 'alemanha', 'americano*', 'americana*', 'argentin*', 'britânic*', 'chines*', 'china', 'coreano*', 'espanhol*', 'eua', 'estados unidos', 'europeu*', 'europeia*', 'francês', 'francesa*', 'holandês', 'indiano*', 'israelense*', 'italian*', 'japonês', 'japonesa*', 'mexican*', 'nigerian*', 'norte-americano*', 'palestin*', 'português', 'portuguesa*', 'russo*', 'russa*', 'rússia', 'sírio*', 'síria', 'ucranian*', 'ucrânia', 'venezuelan*', 'bruxelas', 'londres', 'nova york', 'paris', 'pequim', 'washington']);
 const RE_MUNDO = montarRegex(['trump', 'eua', 'estados unidos', 'casa branca', 'ucrânia', 'rússia', 'putin', 'china', 'xi', 'israel', 'gaza', 'irã', 'hamas', 'fed', 'europa', 'europeu', 'otan', 'onu', 'chile', 'argentina', 'milei', 'venezuela', 'taiwan', 'japão', 'alemanha', 'frança', 'reino unido']);
 const RE_ECONOMIA = montarRegex(['dólar', 'ibovespa', 'bolsa*', 'selic', 'copom', 'juros', 'inflação', 'ipca', 'pib', 'balanço', 'lucro', 'petrobras', 'banco central', 'fazenda', 'haddad', 'orçamento', 'fiscal', 'imposto*', 'tribut*', 'mercado', 'ações', 'empresa*']);
+
+// TEMAS DO RIO (pedido do Henrique, 23/12): as notícias do Rio não podem ser quatro tiroteios. Uma de crime, uma de
+// saneamento, uma de dinheiro público, uma de consumidor: assuntos diferentes, porque são poucas matérias por edição.
+// O tema sai do TÍTULO (o resumo de alguns veículos traz as outras manchetes do dia e bagunçava a conta).
+const TEMAS_RIO = [
+  ['crime', /tiro|balead|assalt|roub|furt|facç|tráfic|operaç[ãa]o|apreend|pres[oa]s?|prisão|homicíd|milíci|violência|agress|feminic|execu|sequestr|invas|crime/i],
+  ['saneamento', /água|esgoto|lixo|coleta|resíduo|sem luz|energia|apagão|alagament|enchente|cratera|buraco|vazament|infiltra|desabament|mau cheiro|poluiç/i],
+  ['transporte', /interdit|bloquei|trânsito|pista|rua fechada|via fechada|acidente|atropel|ônibus|trem|supervia|metrô|brt|barcas|voo|engarrafa|capot|tomb|passagem de nível/i],
+  ['dinheiro', /licitaç|contrato|repasse|verba|milhõe|bilhõe|orçament|dívida|desconto|folha|servidor|revog|superfatur|irregularidad|fraude|desvio|improbidad|imposto|taxa/i],
+  ['consumidor', /procon|indeniz|tem direito|golpe|multa|liminar|defensoria|cobrança|consumidor|conta de luz|plano de saúde|tarifa|reajuste/i],
+  ['saude', /hospital|upa|posto de saúde|médic|paciente|fila|escola|creche|aula|uerj|ufrj|uff|alun|professor|vacina|surto|dengue|remédi/i],
+];
+export const temaDoRio = (g) => {
+  const titulo = g.itens ? g.itens.map((i) => i.titulo).join(' ') : String(g);
+  return TEMAS_RIO.find(([, re]) => re.test(titulo))?.[0] || 'outros';
+};
+// devolve as melhores notícias do Rio com UM assunto de cada: a de maior nota em cada tema, por ordem de nota.
+// Se não houver temas suficientes num dia fraco, completa com as melhores que sobraram (nunca repete notícia).
+export function quatroDoRio(grupos, quantas = 4, notaMinima = 8) {
+  const fila = grupos
+    .filter((g) => (g.notaRio || 0) >= notaMinima)
+    .sort((a, b) => b.notaRio - a.notaRio || a.fontes.length - b.fontes.length);
+  const escolhidas = [];
+  const temasUsados = new Set();
+  for (const g of fila) {
+    const tema = temaDoRio(g);
+    if (temasUsados.has(tema)) continue;
+    temasUsados.add(tema);
+    escolhidas.push(g);
+    if (escolhidas.length === quantas) return escolhidas;
+  }
+  for (const g of fila) {
+    if (escolhidas.includes(g)) continue;
+    escolhidas.push(g);
+    if (escolhidas.length === quantas) break;
+  }
+  return escolhidas;
+}
 
 const VAZIAS = new Set(
   ('a o as os de da do das dos e em no na nos nas um uma uns umas por para pra com sem sob sobre que se ao aos diz dizem apos após mais menos entre como ja já nao não ser sao são foi vai tem ter seu sua seus suas ' +
@@ -151,14 +236,16 @@ function editoriaDoItem(i) {
 export async function noticias(janela = { desde, ate: agora.getTime() }) {
   const falhas = [];
   const listas = await Promise.all(
-    CONFIG.fontes.map(async (f) => {
+    CONFIG.fontes.map(async (f, n) => {
       try {
+        // uma busca do Google por vez (elas são o mesmo servidor): evita o 429
+        if (f.url.includes('news.google.com')) await espera(n * 1500);
         const xml = await baixar(f.url);
         const blocos = xml.match(/<item[\s>][\s\S]*?<\/item>|<entry[\s>][\s\S]*?<\/entry>/gi) || [];
         return blocos.map((b) => {
           let titulo = limpar(campo(b, 'title')).replace(/^(\s*(Vídeo|Áudio|Ao vivo|VÍDEOS?):\s*)+/i, '').trim();
           if (f.url.includes('news.google.com')) titulo = titulo.replace(/\s+-\s+[^-]+$/, '');
-          const t = Date.parse(limpar(campo(b, 'pubDate', 'published', 'updated', 'dc:date')));
+          const t = dataDe(limpar(campo(b, 'pubDate', 'published', 'updated', 'dc:date')));
           return {
             titulo,
             resumo: limpar(campo(b, 'description', 'summary')).replace(/\s*Leia mais.*$/i, ''),
@@ -179,10 +266,13 @@ export async function noticias(janela = { desde, ate: agora.getTime() }) {
   const vistos = new Set();
   const itens = listas
     .flat()
-    .filter((i) => i.titulo && i.link && i.t && i.t >= janela.desde && i.t <= janela.ate + 600e3)
+    // fonte de serviço (STJ, TST, Procon, investigativo) publica poucas vezes por dia, e a pauta dela não estraga em
+    // 14 horas: "quem tem direito ao adicional" vale a semana inteira. Por isso ela tem uma janela maior (23/12).
+    .filter((i) => i.titulo && i.link && i.t && i.t >= (i.tipo === 'servico' ? janela.desde - JANELA_SERVICO_H * 3600e3 : janela.desde) && i.t <= janela.ate + 600e3)
     .filter((i) => !vistos.has(i.link) && vistos.add(i.link))
     .filter((i) => !/patrocinado|publieditorial|conteudo-de-marca/i.test(i.link))
-    .filter((i) => !RE_FORA.test(i.titulo) && (!i.filtrar || RE_PAUTA.test(`${i.titulo} ${i.resumo}`)));
+    // fonte do Rio não passa pelo filtro político (ele barrava "assalto na loja"): passa pelo filtro de LUGAR
+    .filter((i) => (i.tipo === 'regional' ? doRio(i) : !RE_FORA.test(i.titulo) && (!i.filtrar || RE_PAUTA.test(`${i.titulo} ${i.resumo}`))));
   for (const i of itens) {
     i.tokens = tokens(i.titulo);
     i.editoria = editoriaDoItem(i);
@@ -211,10 +301,53 @@ export async function noticias(janela = { desde, ate: agora.getTime() }) {
       Math.min(3, (`${g.principal.titulo} ${g.principal.resumo}`.match(new RegExp(RE_PAUTA.source, 'giu')) || []).length);
     // polêmica: preconceito/privilégio vale 4, outro tema que indigna 3, verbo de briga 1 (teto +10). Uma notícia média que indigna passa
     // na frente de uma grande e morna (ata do Copom, boletim Focus...).
-    const pol = polemicaDe(`${g.itens.map((i) => i.titulo).join(' ')} ${g.principal.resumo}`);
+    const texto = `${g.itens.map((i) => i.titulo).join(' ')} ${g.principal.resumo}`;
+    const pol = polemicaDe(texto);
     g.polemica = pol.map((x) => x.p);
     g.notaPolemica = Math.min(10, pol.reduce((soma, x) => soma + x.peso, 0));
     g.pontos += g.notaPolemica;
+    // pauta própria (23/12): o contrário da conta acima. Ali, quanto mais veículos deram, mais pontos — ou seja, o radar
+    // escolhia justamente o que todo mundo já tinha dado. Aqui vale o inverso: pauta que ninguém deu, de fonte de nicho,
+    // com serviço ao leitor e gente concreta. Foi o que fez o post da UERJ (15/12) alcançar 97 mil contas.
+    const srv = servicoDe(texto);
+    g.servico = srv.map((x) => x.p);
+    const temFonteServico = g.itens.some((i) => i.tipo === 'servico');
+    // "direito" é o que pesa: são frases específicas (quem tem direito, prazo até, nova regra, condenada a indenizar).
+    // "vítima" e "comunidade" aparecem em quase todo resumo, então contam uma vez só, como tempero.
+    const direito = Math.min(6, srv.filter((x) => x.cat === 'direito').length * 3);
+    const vitima = srv.some((x) => x.cat === 'vitima') ? 2 : 0;
+    const comunidade = srv.some((x) => x.cat === 'comunidade') ? 2 : 0;
+    const exclusiva = g.fontes.length <= 2 ? 2 : g.fontes.length <= 3 ? 1 : 0; // pouca gente deu = pouca concorrência
+    // pauta própria serve ao leitor brasileiro: notícia de fora não entra, por mais "direito" que o texto tenha
+    // (ex.: "montadoras alemãs ampliam incentivo para demissão voluntária" casava com indenização e rescisão).
+    const soLaFora =
+      g.editoria === 'mundo' ||
+      g.itens.every((i) => i.tipo === 'internacional') ||
+      (RE_ESTRANGEIRO.test(g.principal.titulo) && !/\bbrasil|brasileir|lula\b/i.test(texto));
+    // sem serviço de verdade e sem fonte de nicho, não é pauta própria: nota zero (senão qualquer notícia grande entraria)
+    g.notaServico =
+      !soLaFora && (direito >= 3 || temFonteServico)
+        ? Math.min(10, direito + vitima + comunidade + (temFonteServico ? 3 : 0) + exclusiva)
+        : 0;
+    // nota do Rio (23/12): o mesmo raciocínio da pauta própria, só que no mapa. Lugar com nome (Pavuna, Leme, Linha
+    // Amarela) + fato concreto (assalto, operação, rua fechada, tumulto, falta d'água) = notícia que o vizinho
+    // reconhece e manda no grupo da família. "Rio de Janeiro" solto vale menos: é quase nacional.
+    const tituloRio = g.itens.map((i) => i.titulo).join(' ');
+    const lugares = [...new Set((tituloRio.toLowerCase().match(new RegExp(RE_RIO_LUGAR.source, 'giu')) || []).map((x) => x.trim()))];
+    // o fato vale pelo TÍTULO: o resumo de alguns veículos (O Globo) vem com as outras manchetes do dia e dava
+    // "tiroteio" para a notícia da superlua. No resumo o fato ainda conta, mas só como meio ponto de desempate.
+    const fatos = [...new Set((tituloRio.toLowerCase().match(new RegExp(RE_RIO_FATO.source, 'giu')) || []).map((x) => x.trim()))];
+    const fatoNoResumo = !fatos.length && RE_RIO_FATO.test(g.principal.resumo);
+    g.rio = [...lugares.slice(0, 3), ...fatos.slice(0, 3)];
+    const temLugar = lugares.length >= 2 ? 4 : lugares.length ? 3 : RE_RIO_GERAL.test(tituloRio) ? 1 : 0;
+    const temFato = fatos.length >= 2 ? 4 : fatos.length ? 3 : fatoNoResumo ? 1 : 0;
+    const fonteDaqui = g.itens.some((i) => i.tipo === 'regional') ? 2 : 0;
+    // só vale como notícia do Rio se tem lugar E (fato concreto ou serviço ao leitor); senão é notícia nacional que
+    // por acaso cita o Rio ("Lula vem ao Rio na sexta"), e essa já concorre no bloco das grandes
+    g.notaRio =
+      temLugar && (fatos.length || direito >= 3)
+        ? Math.min(14, temLugar + temFato + vitima + comunidade + fonteDaqui + exclusiva)
+        : 0;
     // links: um de cada veículo, priorizando fonte oficial
     const porFonte = new Map();
     for (const i of [...g.itens].sort((a, b) => (a.tipo === 'primaria' ? -1 : 0) - (b.tipo === 'primaria' ? -1 : 0)))

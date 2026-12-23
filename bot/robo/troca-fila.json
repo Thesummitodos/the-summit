@@ -1,0 +1,45 @@
+{
+ "_leia": "Troca dos posts do dia (23/12/2026): as notícias do Rio entram no lugar das que ainda não foram ao ar. Rodar pelo workflow Instagram (fila do dia) com trocar=sim.",
+ "dia": "2026-12-23",
+ "base": "https://thesummitbrasil.com.br/insta/20261223-rio",
+ "remover": [
+  "2026-12-23/noticia-3",
+  "2026-12-23/noticia-4",
+  "2026-12-23/noticia-5"
+ ],
+ "itens": [
+  {
+   "chave": "2026-12-23/rio-1",
+   "tipo": "noticia",
+   "titulo": "Quatro dias depois do temporal, bairros do Rio seguem sem luz no calor nível 4",
+   "imagens": [
+    "rio-1-1.jpg",
+    "rio-1-2.jpg",
+    "rio-1-3.jpg"
+   ],
+   "legenda": "Isso mexe nos seus direitos? Quarto dia sem luz no calor nível 4, e a Light diz que religou 95% em 24 horas.\n\nQuem ficou sem luz tem 90 dias para pedir à distribuidora o ressarcimento do aparelho queimado.\n\nQuantos dias você ficou sem luz nesta semana? Comenta aqui embaixo.\n\nO que fazer: pela Resolução 1.000/2021 da Aneel, você tem 90 dias corridos, contados da data provável do dano, para pedir à distribuidora o ressarcimento do aparelho queimado. A empresa tem 10 dias para verificar, 15 para responder e 20 para pagar. Alimento ou remédio estragado: verificação em 1 dia útil. Reclamação: Light 0800 021 0196, Aneel 167, Procon Carioca ou consumidor.gov.br.\n\nSalve e mande para quem precisa saber.\n\nViu algo errado na sua faculdade, no seu trabalho ou no seu bairro? Manda no direct. A gente apura.\n\n#TheSummit #RiodeJaneiro #Rio #SeuBolso #SeusDireitos #Notícias"
+  },
+  {
+   "chave": "2026-12-23/rio-2",
+   "tipo": "noticia",
+   "titulo": "Prefeitura do Rio suspende descontos do Banco Master na folha e manda devolver valores",
+   "imagens": [
+    "rio-2-1.jpg",
+    "rio-2-2.jpg",
+    "rio-2-3.jpg"
+   ],
+   "legenda": "Isso vai pesar no seu bolso? Desconto do Banco Master sai do contracheque do servidor do Rio a partir de janeiro.\n\nO desconto para de sair do contracheque em janeiro, mas a dívida continua; guarde os comprovantes.\n\nVocê teve desconto que não reconhece no contracheque? Comenta aqui embaixo.\n\nO que fazer: confira no contracheque de janeiro se o desconto ligado ao Banco Master ou à CredCesta saiu. Se continuar, guarde o contracheque e reclame na Secretaria Municipal de Administração, no Previ-Rio (aposentado e pensionista) e no Procon Carioca. A lei vale para empréstimos e cartões das controladoras, controladas e coligadas.\n\nSalve e mande para quem precisa saber.\n\nViu algo errado na sua faculdade, no seu trabalho ou no seu bairro? Manda no direct. A gente apura.\n\n#TheSummit #RiodeJaneiro #Rio #SeuBolso #SeusDireitos #Notícias"
+  },
+  {
+   "chave": "2026-12-23/rio-3",
+   "tipo": "noticia",
+   "titulo": "Facção tenta invadir o Chapéu Mangueira por trilha na Praia Vermelha e Leme tem dois dias de tiros",
+   "imagens": [
+    "rio-3-1.jpg",
+    "rio-3-2.jpg",
+    "rio-3-3.jpg"
+   ],
+   "legenda": "Isso mexe nos seus direitos? Bandidos subiram por trilha ao lado de área militar na Urca para invadir o Chapéu Mangueira.\n\nQuem mora no Leme entrou no segundo dia com tiros na parte alta e sem informação sobre quando acaba.\n\nSua rua já parou por causa de tiroteio neste mês? Comenta aqui embaixo.\n\nOnde denunciar: Disque Denúncia 2253-1177 (anônimo). Emergência: 190. Durante tiroteio, fique longe de janelas e portas e procure parede interna. A Defensoria Pública do Rio atende morador de comunidade atingida por operação pelo 129.\n\nSalve e mande para quem precisa saber.\n\nViu algo errado na sua faculdade, no seu trabalho ou no seu bairro? Manda no direct. A gente apura.\n\n#TheSummit #RiodeJaneiro #Rio #SeuBolso #SeusDireitos #Notícias"
+  }
+ ]
+}

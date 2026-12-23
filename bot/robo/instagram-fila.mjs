@@ -114,10 +114,11 @@ export async function gravarFilaDoDia(nova) {
 
 // mexe na fila com segurança (lê, muda, grava). Usado pelos vídeos (bot/video/videos.mjs): Reels, stories em vídeo e
 // o link do YouTube na legenda do post da notícia.
-export async function atualizarFila(fn) {
+export async function atualizarFila(fn, seco = false) {
   const fila = await lerFila();
   const r = await fn(fila);
-  await gravarFila(fila);
+  // seco: mostra o que faria e não grava (trocar-posts.mjs --seco, 23/12)
+  if (!seco) await gravarFila(fila);
   return r;
 }
 

@@ -18,6 +18,9 @@ on:
       consertar:
         description: 'Conserto da fila: "DIA_ERRADO DIA_CERTO" (tira o dia errado e devolve o que faltava do certo)'
         required: false
+      trocar:
+        description: 'Trocar posts da fila pelo pedido em bot/robo/troca-fila.json (sim = troca antes de postar)'
+        required: false
 
 permissions:
   contents: read
@@ -53,7 +56,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ANTECIPAR: ${{ inputs.antecipar }}
           CONSERTAR: ${{ inputs.consertar }}
+          TROCAR: ${{ inputs.trocar }}
         run: |
           [ -n "$CONSERTAR" ] && node bot/robo/instagram-fila.mjs --consertar $CONSERTAR
+          if [ "$TROCAR" = "sim" ]; then node bot/robo/trocar-posts.mjs; fi
           node bot/robo/instagram-fila.mjs --ver || true
           node bot/robo/instagram-fila.mjs

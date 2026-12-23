@@ -21,7 +21,7 @@ const JANELA_PRIMEIRA_VEZ_MIN = 6 * 60; // na primeira rodada, só o que saiu na
 const IDADE_MAX_H = 14; // nunca trata como novo algo publicado há mais de 14 horas (noite → manhã)
 const FOLGA_MIN = 30; // pega também o que saiu um pouco antes da rodada anterior (feeds atrasam)
 const HISTORICO_H = 36; // quanto tempo lembra do que já viu
-const PESO = { primaria: 3, nacional: 2, internacional: 2 };
+const PESO = { primaria: 3, nacional: 2, internacional: 2, servico: 3, regional: 3 };
 const FUSO = 'America/Sao_Paulo';
 
 // ---------- utilidades ----------
@@ -87,6 +87,22 @@ function montarRegex(lista) {
 }
 const RE_PAUTA = montarRegex(CONFIG.pauta);
 const RE_FORA = montarRegex(CONFIG.fora);
+// fontes do Rio (23/12): não passam pelo filtro político (ele barrava "assalto na loja"), e sim pelo filtro de LUGAR.
+// A lista "fora" delas é outra, porque Flamengo, Botafogo e Fluminense também são bairros daqui.
+const expandir = (lista = []) => lista.flatMap((p) => p.split('/'));
+const RE_RIO_LUGAR = montarRegex(expandir(CONFIG.rio_lugar));
+const RE_RIO_GERAL = montarRegex(expandir(CONFIG.rio_geral));
+const RE_RIO_FATO = montarRegex(expandir(CONFIG.rio_fato));
+const RE_FORA_ESTADO = montarRegex(expandir(CONFIG.fora_estado));
+const RE_FORA_REGIONAL = montarRegex(expandir(CONFIG.fora_regional));
+const bate = (re, texto) => re.test(texto.toLowerCase()) && !(re.lastIndex = 0);
+// no radar (que é alerta do dia, não a edição) a notícia do Rio só entra com lugar E fato: "assaltaram a loja em
+// Madureira" entra; "show de Natal em Copacabana" não.
+const noticiaDoRio = (titulo, resumo) =>
+  (bate(RE_RIO_LUGAR, `${titulo} ${resumo}`) || bate(RE_RIO_GERAL, `${titulo} ${resumo}`)) &&
+  bate(RE_RIO_FATO, titulo) &&
+  !bate(RE_FORA_ESTADO, titulo) &&
+  !bate(RE_FORA_REGIONAL, titulo);
 
 function palavrasDaPauta(texto) {
   const achadas = new Set((texto.toLowerCase().match(RE_PAUTA) || []).map((s) => s.trim()));
@@ -225,8 +241,12 @@ async function main() {
       vistos.push(registro(i)); // velho: só lembrar, para reconhecer o assunto depois
       continue;
     }
-    if (foraDaPauta(i.titulo)) continue;
-    if (i.filtrar && i.pauta === 0) continue;
+    if (i.tipo === 'regional') {
+      if (!noticiaDoRio(i.titulo, i.resumo)) continue;
+    } else {
+      if (foraDaPauta(i.titulo)) continue;
+      if (i.filtrar && i.pauta === 0) continue;
+    }
     novos.push(i);
   }
 
@@ -253,7 +273,8 @@ async function main() {
       (g.itens.some((i) => i.tipo === 'primaria') ? 2 : 0);
     // assunto que já circulava: só entra com fonte primária nova ou 2+ veículos novos
     g.atualizacao = g.desde !== null;
-    g.vale = !g.atualizacao || g.itens.some((i) => i.tipo === 'primaria') || g.fontes.length >= 2;
+    // fonte de serviço (STJ, TST, DPU, Procon, investigativo) vale como oficial: ela é a dona da pauta própria
+    g.vale = !g.atualizacao || g.itens.some((i) => i.tipo === 'primaria' || i.tipo === 'servico') || g.fontes.length >= 2;
     if (g.atualizacao) g.pontos -= 2;
   }
   const escolhidos = grupos

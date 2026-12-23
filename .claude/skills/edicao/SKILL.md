@@ -25,7 +25,14 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
   "Foto do dia", agenda, fontes, perguntas ao leitor, "até amanhã" e a arte da semana). Não há limite fixo de
   páginas, mas mantenha curta: **4 matérias** (5 se forem curtas), escolhidas entre as que **pesam no bolso**
   (imposto, juros, preços, emprego, consumidor) **ou nos direitos de quem lê** (leis, Justiça, saúde,
-  segurança). Sem Editorial, sem Briefing, sem Mundo/Rio/Religião só para preencher. Cada matéria com 220 a 350
+  segurança). Sem Editorial, sem Briefing, sem Mundo/Rio/Religião só para preencher.
+  **A PROPORÇÃO (pedido do Henrique, 23/12/2026):** dessas 4 ou 5 matérias, **no máximo 2** são as grandes do dia
+  (as marcadas com muitos veículos no pedido, que o leitor já viu em todo lugar) e **todas as outras são pauta
+  própria** (marcadas com `PAUTA PRÓPRIA: 🎯`). O motivo está medido: em dezembro, 70 posts tirados da manchete
+  grande somaram 5 mil de alcance no Instagram, e **um** post de pauta própria fez 97 mil. Disputar a manchete
+  nacional com a Folha e o G1 não funciona. Conta como pauta própria a **notícia do Rio** marcada com `📍` (bairro,
+  rua, operação, rua fechada, falta de água), e pelo menos uma matéria da edição deve ser dessas quando houver.
+  Se num dia faltar pauta própria boa, aí sim complete com as grandes. Cada matéria com 220 a 350
   palavras, etiqueta "Seu bolso · ..." ou "Seus direitos · ...", `numeros:` com 4 itens, `citacao:` (a 1ª vira
   as "Aspas do dia"), intertítulos `##` curtos (viram o começo do parágrafo em negrito), um quadro prático curto e
   "O que isso muda pra você" quando couber. Agenda com 3 itens que afetam o leitor.
@@ -39,6 +46,33 @@ O pedido tem duas partes: a **receita de redação** (PARTE 1) e o **material de
   e nunca como a primeira. **A primeira matéria é a de maior potencial de debate**, não só a "maior".
   A polêmica vem do FATO e do ângulo (quem ganha, quem paga, o que é justo), nunca de exagero: continua só com
   fatos do pedido, as duas fontes e os dois lados ouvidos quando houver. Sem xingamento, sem tomar partido no texto.
+- **PAUTA PRÓPRIA, marcada com `PAUTA PRÓPRIA: 🎯` no pedido (pedido do Henrique, 23/12/2026):** é a notícia que
+  os grandes veículos **não** deram, vinda de fonte de nicho (STJ, TST, Procon, Agência Pública, Repórter Brasil).
+  Por que ela importa: em dezembro, **um** post desse tipo (racismo no trote da UERJ, 15/12) alcançou 97 mil contas
+  e trouxe 89 seguidores; os outros 70 posts do mês somados alcançaram 5 mil. Disputar a manchete nacional com a
+  Folha e o G1 não funciona; o que funciona é a pauta que ninguém mais tem. **Dê a ela o mesmo peso de uma manchete**
+  e nunca a corte para "sobrar espaço". Ao escrever uma matéria marcada assim, siga o molde do post da UERJ:
+  1. **Quem sofre, com nome do grupo:** os alunos de tal faculdade, os moradores de tal bairro, quem recebe tal
+     benefício, os motoristas de tal app. Nunca "a população".
+  2. **O fato concreto**, com a frase ou o número que choca, logo no começo.
+  3. **Bloco "o que diz a lei":** a regra, a pena ou o direito, com o nome da lei ou do artigo. Sempre no `quadro`.
+  4. **Bloco "o que fazer agora":** o telefone, o prazo, o órgão ou o link para quem está naquela situação.
+     Esse bloco é **obrigatório** na pauta própria; é ele que faz a pessoa compartilhar.
+  5. **O que vem depois:** prazo, votação, audiência — algo com data.
+  Em `chamada_insta:`, use a frase concreta do caso, não o resumo abstrato. Continua valendo tudo: só fatos do
+  pedido, duas fontes, nada inventado, sem travessão.
+- **NOTÍCIA DO RIO, marcada com `NOTÍCIA DO RIO: 📍` no pedido (pedido do Henrique, 23/12/2026):** aconteceu aqui,
+  num lugar com nome (bairro, rua, via, município, hospital, escola): assalto a uma loja, operação policial, rua ou
+  pista fechada, tumulto, falta de água ou de luz, obra parada, fila em posto de saúde. É a irmã da pauta própria,
+  só que no mapa: ninguém disputa com a gente a notícia do bairro, e é a que o leitor daqui manda no grupo da
+  família. Pelo menos **uma** matéria da edição deve ser do Rio quando houver candidata marcada assim. Como escrever:
+  1. **O lugar exato no título e na primeira linha** (Pavuna, Leme, Linha Amarela, Duque de Caxias), nunca só "no Rio".
+  2. **O que mudou para quem mora ali**: a rua que não dá para passar, a loja que fechou, a água que não chegou,
+     há quantos dias, quantas pessoas.
+  3. **Quem é o responsável, com nome**: prefeitura, concessionária (Light, Águas do Rio, SuperVia), batalhão, secretaria.
+  4. **Onde reclamar ou denunciar**: 1746, Disque Denúncia, Procon Carioca, ouvidoria, Defensoria — telefone ou link.
+  5. **O que vem depois**: prazo da obra, audiência na Alerj ou na Câmara do Rio, julgamento, nova operação.
+  Vale a mesma regra de sempre: duas fontes, nada inventado, sem dar endereço de vítima nem nome de menor de idade.
 - **Campos obrigatórios de cada matéria para o Instagram (os posts saem sozinhos deles, desde 13/12):**
   - `resumo:` **90 a 110 palavras numa linha só**, com ` // ` separando os 2 parágrafos. É o texto do slide de
     resumo no carrossel e no post da notícia: o fato, o número que importa e o que muda pra você. Frases curtas.

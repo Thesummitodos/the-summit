@@ -30,7 +30,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const MONTADOR = join(AQUI, '..', 'montador');
 const INSTA = join(AQUI, '..', '..', 'radar', 'insta'); // posts, vídeos, fotos e tradução (os mesmos do radar)
 const NUVEM = process.argv.includes('--nuvem');
-const { noticias, mercado, agendaSenado, agendaCamara, limpar, baixar, editoriaDoItem } = await import(
+const { noticias, mercado, agendaSenado, agendaCamara, limpar, baixar, editoriaDoItem, quatroDoRio, temaDoRio } = await import(
   pathToFileURL(join(AQUI, '..', 'pauta-do-dia', 'pauta.mjs')).href
 );
 // no PC, as fotos baixadas ficam no cache do montador e as rodadas em testes/robo/saida/radar
@@ -44,8 +44,18 @@ const SECO = process.argv.includes('--seco');
 const FUSO = 'America/Sao_Paulo';
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const NOME_ED = { politica: 'Brasil', economia: 'Economia e Mercados', direito: 'Direito', rio: 'Rio de Janeiro', mundo: 'Mundo', religiao: 'Religião' };
-const QUANTAS = { politica: 4, economia: 3, direito: 3, rio: 2, mundo: 3, religiao: 2 };
-const EXTRAS_POLEMICA = 3; // vagas a mais na seleção para as notícias que mais indignam, de qualquer editoria
+// EDIÇÃO INVERTIDA (23/12): acabou a cota por editoria. A edição é quase toda de pauta própria, com 1 ou 2
+// manchetes grandes para o leitor não ficar por fora. A coluna do Matheus e a do Henrique não passam por aqui.
+// Estes números são de CANDIDATAS que vão ao Telegram e ao pedido: a edição publicada tem 4 ou 5 matérias, e quem
+// escolhe é o Claude (ver .claude/skills/edicao/SKILL.md). A proporção das candidatas é que inclina a escolha.
+const GRANDES_DO_DIA = 3; // as mais comentadas do dia, de qualquer veículo
+const PROPRIAS_POR_EDICAO = 8; // o corpo da edição: pauta que os grandes não deram
+const NOTA_PROPRIA_MIN = 6; // nota mínima de pauta própria para entrar (ver notaServico)
+// RADAR DO RIO (pedido do Henrique, 23/12): notícia de bairro com nome ("assaltaram a loja em Madureira", "operação
+// no Leme", "rua fechada na Linha Amarela", "tumulto em tal lugar") viraliza mais, porque é daqui e porque o leitor
+// reconhece o lugar. Entram como candidatas junto com a pauta própria (ver notaRio em radar/insta/pauta.mjs).
+const RIO_POR_EDICAO = 4;
+const NOTA_RIO_MIN = 8;
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // ------------------------------------------------------------ configuração e estado
@@ -291,82 +301,119 @@ async function selecao(chat) {
   const { semRepetidas } = await import(pathToFileURL(join(INSTA, 'radar-insta.mjs')).href);
   const grupos = semRepetidas([...todosGrupos].sort((a, b) => b.pontos - a.pontos));
   let id = 0;
-  for (const e of Object.keys(QUANTAS)) {
-    // notícia só de veículo estrangeiro aparece traduzida (se a tradução falhar, fica de fora)
-    const { traduzirGrupos } = await import(pathToFileURL(join(INSTA, 'traduzir.mjs')).href);
-    const lista = (
-      await traduzirGrupos(
-        grupos
-          .filter((g) => g.editoria === e)
-          .sort((a, b) => b.pontos - a.pontos || b.primeiro.t - a.primeiro.t)
-          .slice(0, QUANTAS[e] + 2),
-      )
-    ).slice(0, QUANTAS[e]);
-    for (const g of lista)
-      estado.noticias.push({
-        id: ++id,
-        editoria: e,
-        titulo: g.principal.titulo,
-        resumo: g.principal.resumo,
-        fontes: g.fontes,
-        links: g.links.map((i) => ({ fonte: i.fonte, link: i.link })),
-        polemica: g.polemica || [],
-        entra: true,
-      });
-  }
-  // vagas extras de polêmica (pedido do Henrique, 18/12): a notícia que mais indigna não pode ficar de fora só porque
-  // a cota da editoria encheu (ex.: racismo na Uerj, 3ª do Rio). Até 3, com tema forte (nota 6 ou mais).
-  {
-    const { traduzirGrupos } = await import(pathToFileURL(join(INSTA, 'traduzir.mjs')).href);
-    const ja = new Set(estado.noticias.map((n) => n.titulo));
+  const { traduzirGrupos } = await import(pathToFileURL(join(INSTA, 'traduzir.mjs')).href);
+  const poe = (g, extra) =>
+    estado.noticias.push({
+      id: ++id,
+      editoria: g.editoria,
+      titulo: g.principal.titulo,
+      resumo: g.principal.resumo,
+      fontes: g.fontes,
+      links: g.links.map((i) => ({ fonte: i.fonte, link: i.link })),
+      polemica: g.polemica || [],
+      entra: true,
+      ...extra,
+    });
+
+  // EDIÇÃO INVERTIDA (pedido do Henrique, 23/12). Antes: cota fixa por editoria, e a conta premiava a notícia que
+  // MAIS veículos tinham dado — ou seja, a edição era um resumo do que a Folha e o G1 já publicaram. Medido no
+  // Instagram: 70 posts assim somaram 5 mil de alcance no mês, enquanto UM post de pauta própria (racismo no trote
+  // da UERJ) fez 97 mil. Agora a edição é quase toda de pauta própria, e só 1 ou 2 manchetes grandes entram para o
+  // leitor não ficar por fora do dia. Não há mais cota por editoria: entra o que for melhor.
+  const ja = new Set();
+  const inedito = (g) => !ja.has(g.principal.titulo) && (ja.add(g.principal.titulo), true);
+
+  // 1. as grandes do dia: as mais comentadas, de qualquer veículo (aqui a conta antiga é a certa)
+  const grandes = (await traduzirGrupos(grupos.slice(0, GRANDES_DO_DIA + 3))).filter(inedito).slice(0, GRANDES_DO_DIA);
+  for (const g of grandes) poe(g, { grande: true });
+
+  // 2. o corpo da edição: pauta própria, a que os grandes não deram (ver notaServico em radar/insta/pauta.mjs)
+  const porPropria = (a, b) =>
+    b.notaServico - a.notaServico ||
+    // empate: ganha quem veio de fonte de nicho (STJ, TST, Procon...) e, depois, quem menos veículos deram
+    (b.itens.some((i) => i.tipo === 'servico') ? 1 : 0) - (a.itens.some((i) => i.tipo === 'servico') ? 1 : 0) ||
+    a.fontes.length - b.fontes.length;
+  const proprias = (
+    await traduzirGrupos(grupos.filter((g) => (g.notaServico || 0) >= NOTA_PROPRIA_MIN && !ja.has(g.principal.titulo)).sort(porPropria).slice(0, PROPRIAS_POR_EDICAO + 4))
+  )
+    .filter(inedito)
+    .slice(0, PROPRIAS_POR_EDICAO);
+  for (const g of proprias) poe(g, { propria: true, servico: g.servico || [] });
+
+  // 3. o Rio de Janeiro: o que aconteceu aqui, com lugar e fato (ver notaRio)
+  // uma de cada assunto (pedido do Henrique, 23/12): não adianta mandar quatro tiroteios. Crime, saneamento,
+  // transporte, dinheiro público, consumidor, saúde: a melhor de cada tema (ver quatroDoRio em pauta.mjs).
+  const doRio = await traduzirGrupos(
+    quatroDoRio(grupos.filter((g) => !ja.has(g.principal.titulo)), RIO_POR_EDICAO, NOTA_RIO_MIN),
+  );
+  for (const g of doRio.filter(inedito)) poe(g, { local: true, lugares: g.rio || [], tema: temaDoRio(g) });
+
+  // 4. se faltou pauta própria no dia (fonte de nicho publica pouco), completa com a que mais indigna, que era a
+  // regra de 18/12. Nunca devolve a cota por editoria: a edição pode sair menor num dia fraco, e tudo bem.
+  const faltam = PROPRIAS_POR_EDICAO - proprias.length;
+  if (faltam > 0) {
     const extras = (
       await traduzirGrupos(
         grupos
           .filter((g) => (g.notaPolemica || 0) >= 6 && !ja.has(g.principal.titulo))
           .sort((a, b) => b.notaPolemica - a.notaPolemica || b.pontos - a.pontos)
-          .slice(0, 5),
+          .slice(0, faltam + 3),
       )
-    ).filter((g) => !ja.has(g.principal.titulo)).slice(0, EXTRAS_POLEMICA);
-    for (const g of extras)
-      estado.noticias.push({
-        id: ++id,
-        editoria: g.editoria,
-        titulo: g.principal.titulo,
-        resumo: g.principal.resumo,
-        fontes: g.fontes,
-        links: g.links.map((i) => ({ fonte: i.fonte, link: i.link })),
-        polemica: g.polemica || [],
-        extra: true,
-        entra: true,
-      });
+    )
+      .filter(inedito)
+      .slice(0, faltam);
+    for (const g of extras) poe(g, { extra: true });
   }
+
   // grava antes de mandar a lista: os toques ✅/❌ (feitos na Cloudflare) já acham as notícias guardadas
   await salvarNuvem();
   await enviar(
     chat,
     `📰 <b>Seleção do dia · Edição Nº ${ed.numero} (${ed.data})</b>\n\n` +
-      `Toque no número para tirar (❌) ou devolver (✅) uma notícia. Quanto mais veículos deram, mais importante.\n` +
+      `Toque no número para tirar (❌) ou devolver (✅) uma notícia.\n` +
       `Depois toque em <b>🤖 Fazer a revista sozinho</b> (eu escrevo e monto tudo) ou em <b>📨 Gerar pedido</b> (para o Claude escrever).`,
   );
-  for (const e of Object.keys(QUANTAS)) {
-    if (!estado.noticias.some((n) => n.editoria === e)) continue;
-    const m = await enviar(chat, textoEditoria(e), tecladoEditoria(e));
-    estado.mensagens[e] = m.message_id;
+  // desde 23/12 a lista vem por TIPO, não por editoria: a cota por editoria acabou
+  for (const bloco of BLOCOS) {
+    if (!estado.noticias.some((n) => tipoDaNoticia(n) === bloco.id)) continue;
+    const m = await enviar(chat, textoBloco(bloco.id), tecladoBloco(bloco.id));
+    estado.mensagens[bloco.id] = m.message_id;
   }
   await enviar(chat, resumoControle(), CONTROLE);
   salvar();
 }
-function textoEditoria(e) {
-  const lista = estado.noticias.filter((n) => n.editoria === e);
+// a lista do Telegram vem por tipo desde 23/12 (a cota por editoria acabou); a editoria vira etiqueta de cada notícia
+const BLOCOS = [
+  { id: 'grande', nome: '📰 AS GRANDES DO DIA', nota: 'as mais comentadas, para o leitor não ficar por fora' },
+  { id: 'propria', nome: '🎯 PAUTA PRÓPRIA', nota: 'o que os grandes não deram: é a que mais engaja' },
+  { id: 'local', nome: '📍 RIO DE JANEIRO', nota: 'o que aconteceu aqui, com lugar e fato: é o que o leitor daqui manda no grupo' },
+  { id: 'extra', nome: '🔥 O QUE MAIS INDIGNA', nota: 'entrou porque faltou pauta própria hoje' },
+];
+const tipoDaNoticia = (n) => (n.grande ? 'grande' : n.propria ? 'propria' : n.local ? 'local' : 'extra');
+function textoBloco(id) {
+  const bloco = BLOCOS.find((b) => b.id === id) || BLOCOS[2];
+  const lista = estado.noticias.filter((n) => tipoDaNoticia(n) === bloco.id);
   return (
-    `<b>${NOME_ED[e].toUpperCase()}</b>\n\n` +
+    `<b>${bloco.nome}</b>\n<i>${bloco.nota}</i>\n\n` +
     lista
-      .map((n) => `${n.entra ? '✅' : '❌'} <b>${n.id}.</b> ${n.entra ? '' : '<s>'}${esc(n.titulo)}${n.entra ? '' : '</s>'}\n<i>${n.fontes.length} ${n.fontes.length === 1 ? 'veículo' : 'veículos'}: ${esc(n.fontes.slice(0, 4).join(', '))}</i>${n.polemica?.length ? `\n🔥 <i>${esc(n.polemica.join(', '))}</i>` : ''}`)
+      .map((n) => `${n.entra ? '✅' : '❌'} <b>${n.id}.</b> ${n.entra ? '' : '<s>'}${esc(n.titulo)}${n.entra ? '' : '</s>'}\n<i>${NOME_ED[n.editoria] || ''} · ${n.fontes.length} ${n.fontes.length === 1 ? 'veículo' : 'veículos'}: ${esc(n.fontes.slice(0, 4).join(', '))}</i>${n.polemica?.length ? `\n🔥 <i>${esc(n.polemica.join(', '))}</i>` : ''}${n.propria ? `\n🎯 <i>serviço: ${esc((n.servico || []).slice(0, 4).join(', '))}</i>` : ''}${n.local ? `\n📍 <i>${esc(n.tema || 'rio')}: ${esc((n.lugares || []).slice(0, 5).join(', '))}</i>` : ''}`)
       .join('\n\n')
   );
 }
-function tecladoEditoria(e) {
-  const lista = estado.noticias.filter((n) => n.editoria === e);
+// envia o bloco, ou atualiza o que já está no Telegram
+async function mostrarBloco(chat, id) {
+  const texto = textoBloco(id);
+  const teclado = tecladoBloco(id);
+  if (estado.mensagens[id]) {
+    const r = await tg('editMessageText', { chat_id: chat, message_id: estado.mensagens[id], text: texto, parse_mode: 'HTML', reply_markup: teclado }).catch(() => null);
+    if (r) return;
+  }
+  const m = await enviar(chat, texto, teclado);
+  estado.mensagens[id] = m.message_id;
+  salvar();
+}
+function tecladoBloco(id) {
+  const lista = estado.noticias.filter((n) => tipoDaNoticia(n) === id);
   return { inline_keyboard: [lista.map((n) => ({ text: `${n.entra ? '✅' : '❌'} ${n.id}`, callback_data: `t:${n.id}` }))] };
 }
 function resumoControle() {
@@ -521,6 +568,12 @@ async function gerarPedido(chat, { claude = false, local = null } = {}) {
     p += `Deram: ${n.fontes.join(', ')} (${n.fontes.length} ${n.fontes.length === 1 ? 'veículo' : 'veículos'})\n`;
     // termômetro de polêmica do radar (pedido do Henrique, 18/12): o Claude usa para escolher e ordenar as matérias
     if (n.polemica?.length) p += `Polêmica: ${'🔥'.repeat(Math.min(3, Math.ceil(n.polemica.length / 1.5)))} (${n.polemica.join(', ')})\n`;
+    // pauta própria do radar (pedido do Henrique, 23/12): veio de fonte de nicho e quase ninguém deu. É a que mais
+    // viraliza, porque não disputa atenção com os grandes. Peça por serviço: o que diz a lei e o que o leitor faz agora.
+    // 23/12: o Claude precisa saber qual é qual para respeitar a proporção (no máximo 2 grandes na edição)
+    if (n.grande) p += `GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.\n`;
+    if (n.local) p += `NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: ${n.tema || 'rio'} · ${n.lugares?.join(', ') || 'Rio de Janeiro'}). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.\n`;
+    if (n.propria) p += `PAUTA PRÓPRIA: 🎯 poucos veículos deram (${n.servico?.join(', ') || 'serviço ao leitor'}). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).\n`;
     if (n.resumo) p += `Resumo: ${n.resumo.length > 600 ? n.resumo.slice(0, n.resumo.lastIndexOf(' ', 600)) + '...' : n.resumo}\n`; // o texto completo vem abaixo
     p += `Links: ${n.links.map((l) => `${l.fonte}: ${l.link}`).join(' | ')}\n`;
     for (const t of textos[k]) p += `\n--- Texto da reportagem (${t.fonte}) ---\n${t.texto}\n`;
@@ -1237,6 +1290,10 @@ async function aoTexto(msg) {
     estado.noticias.push(n);
     estado.aguardando = null;
     salvar();
+    // 23/12: a lista vem por tipo, e a notícia posta à mão cai no bloco "o que mais indigna". Esse bloco pode nem
+    // existir no dia (só aparece quando faltou pauta própria), então aqui ele é criado ou atualizado na hora,
+    // senão a notícia entraria na edição sem botão para tirar.
+    await mostrarBloco(chat, tipoDaNoticia(n));
     return enviar(chat, `✅ Adicionada em ${NOME_ED[n.editoria]}: <b>${esc(titulo)}</b>`, CONTROLE);
   }
   if (ag === 'obs') {
@@ -1277,7 +1334,7 @@ async function aoBotao(q) {
     if (!n) return;
     n.entra = !n.entra;
     salvar();
-    return tg('editMessageText', { chat_id: chat, message_id: q.message.message_id, text: textoEditoria(n.editoria), parse_mode: 'HTML', reply_markup: tecladoEditoria(n.editoria) }).catch(() => {});
+    return tg('editMessageText', { chat_id: chat, message_id: q.message.message_id, text: textoBloco(tipoDaNoticia(n)), parse_mode: 'HTML', reply_markup: tecladoBloco(tipoDaNoticia(n)) }).catch(() => {});
   }
   if (d === 'sel') return selecao(chat);
   if (d === 'addn') return (estado.aguardando = 'link'), salvar(), enviar(chat, 'Mande o <b>link</b> da notícia que você quer incluir.');
