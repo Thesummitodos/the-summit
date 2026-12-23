@@ -1,0 +1,473 @@
+{
+"formato": "plano",
+"noticia": 1,
+"titulo": "PF faz buscas no escritório de Flávio Bolsonaro",
+"editoria": "Brasil · Polícia Federal",
+"manchete": "PF faz buscas no escritório de Flávio Bolsonaro",
+"youtube": {
+ "titulo": "Flávio Bolsonaro e as bets: o que a PF foi procurar no escritório dele?",
+ "descricao": "A Polícia Federal fez buscas no escritório de advocacia do senador Flávio Bolsonaro e em endereços ligados ao advogado Willer Tomaz. A operação, chamada Aposta Fugaz, apura suspeita de lavagem de dinheiro com empresas, contas de terceiros e apostas on-line.\n\nFlávio chama a operação de perseguição. Willer diz que tudo é lícito e declarado. É uma investigação, não há condenação.\n\nNeste vídeo você entende como o caso começou, o que a PF procura, o que cada lado diz e o que isso tem a ver com o dinheiro público da loteria do Rio.\n\nLeia a matéria completa: https://thesummitbrasil.com.br\n\nFontes: Congresso em Foco, Migalhas, Jornal de Brasília, Metrópoles, Agência Pública, Agência Brasil, O Tempo, InfoMoney, Terra, Diário do Comércio, gov.br.",
+ "tags": ["Flávio Bolsonaro", "Polícia Federal", "bets", "lavagem de dinheiro", "Willer Tomaz", "STF", "Alexandre de Moraes", "Loterj", "Operação Aposta Fugaz"]
+},
+"miniatura": {"modelo": "veredito", "texto": "SÓ / *AMIGOS?*", "pessoa": "Flávio Bolsonaro 2025", "foto": "Viatura Polícia Federal operação"},
+"short": {"manchete": "PF faz buscas no escritório de Flávio Bolsonaro", "cenas": [0, 32, 38, 56]},
+"fontes": [
+ {"veiculo": "Congresso em Foco", "titulo": "PF faz buscas em escritórios de Flávio Bolsonaro e Willer Tomaz", "url": "https://www.congressoemfoco.com.br/noticia/132714/pf-faz-buscas-em-escritorios-de-flavio-bolsonaro-e-willer-tomaz"},
+ {"veiculo": "Migalhas", "titulo": "PF faz buscas em escritórios de Flávio Bolsonaro e Willer Tomaz", "url": "https://www.migalhas.com.br/quentes/471066/pf-faz-buscas-em-escritorios-de-flavio-bolsonaro-e-willer-tomaz"},
+ {"veiculo": "Jornal de Brasília", "titulo": "Entenda as conexões de Flávio Bolsonaro e Willer Tomaz", "url": "https://jornaldebrasilia.com.br/noticias/politica-e-poder/entenda-as-conexoes-de-flavio-bolsonaro-e-willer-tomaz-investigados-pela-pf/"},
+ {"veiculo": "Jornal de Brasília", "titulo": "Flávio é investigado em 2º inquérito no STF", "url": "https://jornaldebrasilia.com.br/noticias/politica-e-poder/flavio-e-investigado-em-2o-inquerito-no-stf-para-apurar-suspeitas-de-lavagem-com-advogado/"},
+ {"veiculo": "Agência Pública", "titulo": "Bet Blaze funcionou em endereço de empresas ligadas a Willer Tomaz", "url": "https://apublica.org/2026/10/bet-blaze-funcionou-em-endereco-de-empresas-ligadas-a-willer-tomaz-investigado-pela-pf/"},
+ {"veiculo": "InfoMoney", "titulo": "Moraes manda Flávio entregar passaportes e proíbe saída do Brasil", "url": "https://www.infomoney.com.br/politica/moraes-manda-flavio-entregar-passaportes-e-proibe-saida-do-brasil-apos-derrota/"},
+ {"veiculo": "Agência Brasil", "titulo": "Primeira Turma do STF mantém passaportes de Flávio cancelados", "url": "https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/primeira-turma-do-stf-mantem-passaportes-de-flavio-cancelados"},
+ {"veiculo": "Metrópoles", "titulo": "Loterj rescinde com empresa de Willer Tomaz após sumiço de R$ 20 milhões", "url": "https://www.metropoles.com/colunas/demetrio-vecchioli/loterj-rescinde-com-empresa-de-willer-tomaz-apos-sumico-de-r-20-milhoes"},
+ {"veiculo": "Metrópoles", "titulo": "Loterj acompanha investigação da PF e diz ter valores a receber da RioPag", "url": "https://www.metropoles.com/brasil/loterj-acompanha-investigacao-da-pf-e-diz-ter-valores-a-receber-da-riopag"},
+ {"veiculo": "Metrópoles", "titulo": "Cofre com R$ 110 mil é encontrado pela PF em hangar de Willer Tomaz", "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/cofre-com-r-110-mil-e-encontrado-pela-pf-em-hangar-de-willer-tomaz"},
+ {"veiculo": "O Tempo", "titulo": "Flávio Bolsonaro chama de perseguição operação da PF", "url": "https://www.otempo.com.br/politica/judiciario/2026/12/22/flavio-bolsonaro-chama-de-perseguicao-operacao-da-pf-contra-ele-por-lavagem-de-dinheiro"},
+ {"veiculo": "Regional Notícia (Poder360)", "titulo": "Flávio chama buscas de pescaria probatória", "url": "https://www.regionalnoticia.com/noticia/8113/campo-grande/politica/flavio-bolsonaro-chama-buscas-da-pf-de-ldquo-pescaria-probatoria-rdquo-atribui-ordem-a-moraes-e-diz-que-documento-do-santander-prova-que-ele-nao-e-socio-das-empresas-investigadas.html"},
+ {"veiculo": "Terra (BBC News Brasil)", "titulo": "Flávio deverá manter foro no STF mesmo após fim do mandato, dizem juristas", "url": "https://www.terra.com.br/noticias/brasil/flavio-devera-manter-foro-privilegiado-em-processos-no-stf-mesmo-apos-fim-do-mandato-dizem-juristas,a856fff11507a6d8d0b6a41596f21341jh0v1jk2.html"},
+ {"veiculo": "Diário do Comércio (Folhapress)", "titulo": "Brasileiros depositaram R$ 221 bi em bets no ano passado", "url": "https://diariodocomercio.com.br/economia/apostas-brasileiros-fazenda-2025/"},
+ {"veiculo": "gov.br", "titulo": "Consultar as empresas autorizadas a operar apostas de quota fixa", "url": "https://www.gov.br/pt-br/servicos/consultar-as-empresas-autorizadas-a-operar-apostas-de-quota-fixa"},
+ {"veiculo": "Câmara dos Deputados", "titulo": "Lei 9.613 de 1998", "url": "https://www2.camara.leg.br/legin/fed/lei/1998/lei-9613-3-marco-1998-372359-normaatualizada-pl.html"}
+],
+"cenas": [
+{"ato": "inicio", "capitulo": "Uma *aposta*.", "cenario": "sala",
+ "fala": "Você faz uma aposta pelo celular. O dinheiro sai da sua conta. Mas por onde ele passa depois?",
+ "elementos": [
+  {"id": "rep1", "boneco": "segurando", "item": "celular", "onde": "esq", "tam": "g", "em": "aposta"},
+  {"id": "cel1", "icone": "celular", "onde": "centro", "em": "celular"},
+  {"id": "duvida1", "icone": "caixa", "texto_icone": "?", "onde": "dir", "em": "passa"}
+ ],
+ "setas": [{"de": "cel1", "para": "duvida1", "fluxo": "moeda", "em": "sai"}]},
+{"ato": "inicio", "capitulo": "Uma *aposta*.", "cenario": "rua",
+ "fala": "Essa pergunta está no meio de uma operação da Polícia Federal que chegou até o escritório de um senador.",
+ "elementos": [
+  {"id": "viatura", "foto": "Viatura Polícia Federal operação", "legenda": "Polícia Federal", "reserva": "policia", "onde": "centro", "tam": "g", "em": "Polícia Federal"},
+  {"id": "predio1", "icone": "predio", "rotulo": "Escritório", "onde": "dir", "em": "escritório"}
+ ]},
+{"ato": "inicio", "capitulo": "Uma *aposta*.", "cenario": "planta",
+ "fala": "O senador é Flávio Bolsonaro, do PL do Rio, que disputou a Presidência em outubro e perdeu para Lula.",
+ "elementos": [
+  {"id": "flavio", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio Bolsonaro", "onde": "esq", "tam": "g", "em": "Flávio"},
+  {"id": "urna", "icone": "urna_voto", "rotulo": "Outubro", "onde": "centro", "em": "outubro"},
+  {"id": "lula", "rosto": "Luiz Inácio Lula da Silva", "rotulo": "Lula", "onde": "dir", "em": "Lula"}
+ ]},
+{"ato": "inicio", "capitulo": "Uma *aposta*.", "cenario": "rua",
+ "fala": "Para entender o que a polícia foi procurar lá, a gente precisa voltar alguns passos.",
+ "elementos": [
+  {"id": "rep4", "boneco": "andando", "onde": "esq", "tam": "g", "em": "entender"},
+  {"id": "lupa4", "icone": "lupa", "onde": "centro", "em": "procurar"},
+  {"id": "ano4", "icone": "folhinha", "texto_icone": "2019", "onde": "dir", "em": "voltar"}
+ ]},
+{"ato": "inicio", "capitulo": "Dois *amigos*.", "cenario": "planta",
+ "fala": "A aproximação começou em 2019. O outro personagem é Willer Tomaz, advogado e empresário.",
+ "elementos": [
+  {"id": "flavio5", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio Bolsonaro", "onde": "esq", "em": "aproximação"},
+  {"id": "ano5", "icone": "folhinha", "texto_icone": "2019", "onde": "alto", "em": "2019"},
+  {"id": "willer", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "dir", "em": "Willer"}
+ ]},
+{"ato": "inicio", "capitulo": "Dois *amigos*.", "cenario": "tribunal",
+ "fala": "Naquele ano, Willer defendia Marcelo Álvaro Antônio, então ministro do Turismo do governo de Jair Bolsonaro, pai de Flávio.",
+ "elementos": [
+  {"id": "willer6", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "esq", "em": "Willer"},
+  {"id": "doc6", "icone": "documento", "rotulo": "Defesa", "onde": "centro", "em": "defendia"},
+  {"id": "jair", "rosto": "Jair Bolsonaro", "rotulo": "Jair Bolsonaro", "onde": "dir", "em": "Jair Bolsonaro"}
+ ],
+ "setas": [{"de": "willer6", "para": "doc6", "em": "defendia"}]},
+{"ato": "inicio", "capitulo": "Dois *amigos*.", "cenario": "planta",
+ "fala": "A amizade cresceu. Segundo o Jornal de Brasília, em 2025 os dois fizeram ao menos cinco viagens internacionais juntos.",
+ "elementos": [
+  {"id": "cinco", "numero": "5", "rotulo": "viagens ao exterior", "onde": "esq", "tam": "g", "em": "cinco"},
+  {"id": "aviao7", "icone": "aviao", "rotulo": "2025", "onde": "dir", "em": "viagens"}
+ ]},
+{"ato": "inicio", "capitulo": "Dois *amigos*.", "cenario": "planta",
+ "fala": "Teve Estados Unidos, safári na África do Sul, Portugal e França.",
+ "elementos": [
+  {"id": "savana", "foto": "Kruger National Park savanna", "legenda": "África do Sul", "reserva": "mundo", "onde": "esq", "em": "África do Sul"},
+  {"id": "lisboa", "foto": "Lisboa Praça do Comércio", "legenda": "Portugal", "reserva": "mundo", "onde": "centro", "em": "Portugal"},
+  {"id": "eiffel", "foto": "Tour Eiffel Paris", "legenda": "França", "reserva": "mundo", "onde": "dir", "em": "França"}
+ ]},
+{"ato": "inicio", "capitulo": "Dois *amigos*.", "cenario": "sala",
+ "fala": "Os dois dizem que a relação é só de amizade, sem nenhuma sociedade em negócios.",
+ "elementos": [
+  {"id": "flavio9", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio", "onde": "esq", "em": "dois"},
+  {"id": "semsoc", "icone": "carimbo", "texto_icone": "SEM SOCIEDADE", "onde": "centro", "em": "sociedade"},
+  {"id": "willer9", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "dir", "em": "amizade"}
+ ]},
+{"ato": "inicio", "capitulo": "O mundo das *bets*.", "cenario": "comercio",
+ "fala": "Agora, o outro pedaço da história: as bets, as apostas on-line que viraram febre no Brasil.",
+ "elementos": [
+  {"id": "rep10", "boneco": "apontando", "onde": "esq", "em": "apostas"},
+  {"id": "estadio", "foto": "Estádio do Maracanã Rio de Janeiro jogo", "legenda": "Futebol", "reserva": "celular", "onde": "centro", "tam": "g", "em": "bets"}
+ ]},
+{"ato": "inicio", "capitulo": "O mundo das *bets*.", "cenario": "planta",
+ "fala": "No fim de 2023, a lei 14.790 criou as regras para essas apostas. Só pode operar quem tem autorização.",
+ "elementos": [
+  {"id": "lei", "icone": "lei", "rotulo": "Lei 14.790", "onde": "esq", "tam": "g", "em": "14.790"},
+  {"id": "autoriz", "icone": "carimbo", "texto_icone": "AUTORIZADO", "onde": "dir", "em": "autorização"}
+ ]},
+{"ato": "inicio", "capitulo": "O mundo das *bets*.", "cenario": "planta",
+ "fala": "Os estados também têm as suas loterias. No Rio de Janeiro, quem cuida disso é a Loterj, a loteria do estado.",
+ "elementos": [
+  {"id": "mapa12", "icone": "mapa_brasil", "rotulo": "Rio", "onde": "esq", "em": "Rio de Janeiro"},
+  {"id": "guanabara", "foto": "Palácio Guanabara Rio de Janeiro", "legenda": "Governo do Rio", "reserva": "governo", "onde": "dir", "tam": "g", "em": "Loterj"}
+ ]},
+{"ato": "inicio", "capitulo": "O mundo das *bets*.", "cenario": "planta",
+ "fala": "Entre o apostador e a casa de apostas, existe uma empresa que processa o pagamento, e ela fica com uma fatia.",
+ "elementos": [
+  {"id": "apostador", "icone": "pessoa", "rotulo": "Apostador", "onde": "esq", "em": "apostador"},
+  {"id": "meio13", "icone": "empresa", "rotulo": "Pagamento", "onde": "centro", "em": "empresa"},
+  {"id": "bet13", "icone": "dinheiro", "rotulo": "Bet", "onde": "dir", "em": "casa de apostas"}
+ ],
+ "setas": [
+  {"de": "apostador", "para": "meio13", "fluxo": "moeda", "em": "empresa"},
+  {"de": "meio13", "para": "bet13", "fluxo": "moeda", "em": "pagamento"}
+ ],
+ "marcas": [{"alvo": "meio13", "tipo": "circulo", "em": "fatia"}]},
+{"ato": "inicio", "capitulo": "O mundo das *bets*.", "cenario": "escritorio",
+ "fala": "No Rio, uma empresa chamada RioPag venceu um edital da Loterj para fazer esse serviço, com exclusividade.",
+ "elementos": [
+  {"id": "edital", "icone": "carimbo", "texto_icone": "EDITAL", "onde": "esq", "em": "edital"},
+  {"id": "riopag", "icone": "placa", "texto_icone": "RIOPAG", "onde": "centro", "tam": "g", "em": "RioPag"},
+  {"id": "cadeado14", "icone": "cadeado", "rotulo": "Exclusividade", "onde": "dir", "em": "exclusividade"}
+ ]},
+{"ato": "inicio", "capitulo": "O mundo das *bets*.", "cenario": "planta",
+ "fala": "A polícia liga a RioPag a Willer. Ele nega ser sócio e diz que é apenas o advogado da empresa.",
+ "elementos": [
+  {"id": "willer15", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "esq", "em": "Willer", "balao": {"texto": "Sou só advogado", "em": "advogado", "tipo": "fala"}},
+  {"id": "riopag15", "icone": "placa", "texto_icone": "RIOPAG", "onde": "dir", "em": "RioPag"}
+ ],
+ "setas": [{"de": "willer15", "para": "riopag15", "rotulo": "ligação?", "em": "liga"}]},
+{"ato": "inicio", "capitulo": "O mundo das *bets*.", "cenario": "planta",
+ "fala": "Outra ligação investigada é com a Rede Loto, a primeira bet com autorização do estado do Rio para apostas esportivas.",
+ "elementos": [
+  {"id": "redeloto", "icone": "celular", "rotulo": "Rede Loto", "onde": "centro", "tam": "g", "em": "Rede Loto"},
+  {"id": "primeira", "icone": "carimbo", "texto_icone": "1ª DO RJ", "onde": "dir", "em": "primeira"}
+ ]},
+{"ato": "inicio", "capitulo": "O *fio* puxado.", "cenario": "planta",
+ "fala": "O fio começou a ser puxado longe dali: uma investigação sobre apostas na Justiça Federal do Rio Grande do Sul.",
+ "elementos": [
+  {"id": "poa", "foto": "Porto Alegre skyline Guaíba", "legenda": "Porto Alegre", "reserva": "pin", "onde": "centro", "tam": "g", "em": "Rio Grande do Sul"},
+  {"id": "lupa17", "icone": "lupa", "onde": "dir", "em": "investigação"}
+ ]},
+{"ato": "inicio", "capitulo": "O *fio* puxado.", "cenario": "tribunal",
+ "fala": "Em agosto deste ano, Willer entrou na Justiça contra a bet Blaze, pedindo de volta R$ 163 milhões que teria perdido apostando.",
+ "elementos": [
+  {"id": "willer18", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "esq", "em": "Willer"},
+  {"id": "doc18", "icone": "documento", "rotulo": "Ação", "onde": "centro", "em": "Justiça"},
+  {"id": "n163", "numero": "R$ 163 mi", "rotulo": "perdidos, segundo ele", "onde": "dir", "em": "163 milhões"}
+ ]},
+{"ato": "inicio", "capitulo": "O *fio* puxado.", "cenario": "planta",
+ "fala": "Segundo a Agência Pública, o caso chamou a atenção da Polícia Federal e do Ministério da Fazenda, que suspeitaram de lavagem de dinheiro.",
+ "elementos": [
+  {"id": "pf19", "icone": "policia", "rotulo": "PF", "onde": "esq", "em": "Polícia Federal"},
+  {"id": "alerta19", "icone": "alerta", "rotulo": "Lavagem?", "onde": "centro", "em": "lavagem"},
+  {"id": "fazenda", "foto": "Esplanada dos Ministérios Brasília", "legenda": "Fazenda", "reserva": "governo", "onde": "dir", "em": "Fazenda"}
+ ]},
+{"ato": "inicio", "capitulo": "O *fio* puxado.", "cenario": "planta",
+ "fala": "Lavagem é esconder que um dinheiro veio de crime, para ele parecer limpo. A pena vai de 3 a 10 anos de prisão, além de multa.",
+ "elementos": [
+  {"id": "sujo", "icone": "pilha_dinheiro", "rotulo": "Sujo", "onde": "esq", "em": "dinheiro"},
+  {"id": "fachada", "icone": "empresa", "rotulo": "Fachada", "onde": "centro", "em": "esconder"},
+  {"id": "limpo", "icone": "moedas", "rotulo": "Limpo?", "onde": "dir", "em": "limpo"},
+  {"id": "pena", "numero": "3 a 10", "rotulo": "anos de prisão", "onde": "baixo", "em": "pena"}
+ ],
+ "setas": [
+  {"de": "sujo", "para": "fachada", "fluxo": "nota", "em": "esconder"},
+  {"de": "fachada", "para": "limpo", "fluxo": "moeda", "em": "limpo"}
+ ]},
+{"ato": "inicio", "capitulo": "O *fio* puxado.", "cenario": "escritorio",
+ "fala": "No mesmo mês, Willer já era alvo de outra operação, a que apura fraudes no INSS. Aí a polícia examinou o que ele guardava na nuvem.",
+ "elementos": [
+  {"id": "inss", "foto": "Agência da Previdência Social", "legenda": "INSS", "reserva": "predio", "onde": "esq", "em": "INSS"},
+  {"id": "cel21", "icone": "celular", "onde": "centro", "em": "examinou"},
+  {"id": "nuvem21", "icone": "nuvem", "rotulo": "Nuvem", "onde": "dir", "em": "nuvem"}
+ ],
+ "setas": [{"de": "cel21", "para": "nuvem21", "fluxo": "documento", "em": "nuvem"}]},
+{"ato": "inicio", "capitulo": "O senador *aparece*.", "cenario": "planta",
+ "fala": "E ali, segundo a PF, apareceram fotos, documentos pessoais de Flávio, festas, reuniões e viagens pagas para o senador.",
+ "elementos": [
+  {"id": "nuvem22", "icone": "nuvem", "onde": "esq", "tam": "g", "em": "ali"},
+  {"id": "doc22", "icone": "documento", "rotulo": "Documentos", "onde": "centro", "em": "documentos"},
+  {"id": "flavio22", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio", "onde": "centro", "em": "Flávio"},
+  {"id": "aviao22", "icone": "aviao", "rotulo": "Viagens", "onde": "dir", "em": "viagens"}
+ ]},
+{"ato": "inicio", "capitulo": "O senador *aparece*.", "cenario": "planta",
+ "fala": "E tem a parte mais delicada: uma conta bancária da Alcazar, holding de Willer registrada na Ilha da Madeira, em Portugal.",
+ "elementos": [
+  {"id": "banco23", "icone": "banco", "rotulo": "Alcazar", "onde": "esq", "em": "Alcazar"},
+  {"id": "madeira", "foto": "Funchal Madeira island Portugal", "legenda": "Ilha da Madeira", "reserva": "mundo", "onde": "dir", "tam": "g", "em": "Ilha da Madeira"}
+ ]},
+{"ato": "inicio", "capitulo": "O senador *aparece*.", "cenario": "planta",
+ "fala": "A polícia diz que Flávio era \"usuário master\" dessa conta, um perfil com amplo controle. Para ela, isso sugere que ele teria participação na empresa.",
+ "elementos": [
+  {"id": "flavio24", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio", "onde": "esq", "em": "Flávio"},
+  {"id": "master", "citacao": {"texto": "usuário master", "autor": "Polícia Federal"}, "onde": "centro", "em": "usuário master"},
+  {"id": "banco24", "icone": "banco", "rotulo": "Conta", "onde": "dir", "em": "conta"}
+ ],
+ "setas": [{"de": "flavio24", "para": "banco24", "rotulo": "controle?", "em": "controle"}]},
+{"ato": "inicio", "capitulo": "O senador *aparece*.", "cenario": "tribunal",
+ "fala": "Como senador tem foro no Supremo, o caso saiu do Sul e foi para o STF em outubro. O relator é o ministro Alexandre de Moraes.",
+ "elementos": [
+  {"id": "stf", "foto": "Supremo Tribunal Federal Brasília fachada", "legenda": "STF", "reserva": "tribunal", "onde": "centro", "tam": "g", "em": "STF"},
+  {"id": "moraes", "rosto": "Alexandre de Moraes", "rotulo": "Alexandre de Moraes", "onde": "dir", "em": "Moraes"}
+ ]},
+{"ato": "meio", "capitulo": "A *operação*.", "cenario": "planta",
+ "fala": "Até aqui, a história. Agora, o que aconteceu nesta terça, 22 de dezembro.",
+ "elementos": [
+  {"id": "rep26", "boneco": "apontando", "onde": "esq", "tam": "g", "em": "Agora"},
+  {"id": "dez22", "icone": "folhinha", "texto_icone": "DEZ|22", "onde": "centro", "tam": "g", "em": "22 de dezembro"}
+ ]},
+{"ato": "meio", "capitulo": "A *operação*.", "cenario": "rua",
+ "fala": "A Polícia Federal foi cumprir 21 mandados autorizados por Moraes. O nome da operação é Aposta Fugaz.",
+ "elementos": [
+  {"id": "sedepf", "foto": "Polícia Federal sede Brasília", "legenda": "PF em Brasília", "reserva": "policia", "onde": "esq", "em": "Polícia Federal"},
+  {"id": "n21", "numero": "21", "rotulo": "mandados", "onde": "centro", "em": "21"},
+  {"id": "fugaz", "icone": "placa", "texto_icone": "APOSTA FUGAZ", "onde": "dir", "em": "Aposta Fugaz"}
+ ]},
+{"ato": "meio", "capitulo": "A *operação*.", "cenario": "planta",
+ "fala": "Foram 16 buscas em endereços e 5 buscas pessoais, sem nenhum pedido de prisão.",
+ "elementos": [
+  {"id": "gbuscas", "grafico": {"tipo": "barras", "pontos": [{"rotulo": "Endereços", "valor": 16, "texto": "16"}, {"rotulo": "Pessoais", "valor": 5, "texto": "5"}], "destaque": 0}, "onde": "esq", "tam": "g", "em": "16"},
+  {"id": "semprisao", "icone": "carimbo", "texto_icone": "SEM PRISÃO", "onde": "dir", "em": "prisão"}
+ ]},
+{"ato": "meio", "capitulo": "A *operação*.", "cenario": "planta",
+ "fala": "As equipes estiveram em cinco cidades: Brasília, Curitiba, Foz do Iguaçu, São Paulo e Rio de Janeiro.",
+ "elementos": [
+  {"id": "cbsb", "foto": "Congresso Nacional Brasília", "legenda": "Brasília", "reserva": "pin", "onde": "esq_alto", "em": "Brasília"},
+  {"id": "cwb", "foto": "Curitiba Jardim Botânico estufa", "legenda": "Curitiba", "reserva": "pin", "onde": "alto", "em": "Curitiba"},
+  {"id": "foz", "foto": "Cataratas do Iguaçu", "legenda": "Foz do Iguaçu", "reserva": "pin", "onde": "dir_alto", "em": "Foz"},
+  {"id": "sp", "foto": "Avenida Paulista aerial view", "legenda": "São Paulo", "reserva": "pin", "onde": "esq_baixo", "em": "São Paulo"},
+  {"id": "rio", "foto": "Cristo Redentor Corcovado", "legenda": "Rio", "reserva": "pin", "onde": "dir_baixo", "em": "Rio de Janeiro"}
+ ]},
+{"ato": "meio", "capitulo": "Quem são os *alvos*.", "cenario": "escritorio",
+ "fala": "Entre os alvos estão o escritório de advocacia de Flávio, em Brasília, e empresas e familiares de Willer.",
+ "elementos": [
+  {"id": "advoc", "icone": "placa", "texto_icone": "ADVOCACIA", "onde": "esq", "em": "advocacia"},
+  {"id": "flavio30", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio", "onde": "esq", "em": "Flávio"},
+  {"id": "emp30", "icone": "empresa", "rotulo": "Empresas", "onde": "dir", "em": "empresas"},
+  {"id": "fam30", "icone": "grupo", "rotulo": "Familiares", "onde": "dir", "em": "familiares"}
+ ]},
+{"ato": "meio", "capitulo": "Quem são os *alvos*.", "cenario": "planta",
+ "fala": "Também entraram na mira a Loterj e o ex-presidente dela, Hazenclever Cançado.",
+ "elementos": [
+  {"id": "loterj31", "icone": "placa", "texto_icone": "LOTERJ", "onde": "esq", "em": "Loterj"},
+  {"id": "lupa31", "icone": "lupa", "onde": "centro", "em": "mira"},
+  {"id": "hazen", "personagem": {"oculos": true, "mulher": false}, "rotulo": "Hazenclever Cançado", "onde": "dir", "em": "Hazenclever"}
+ ]},
+{"ato": "meio", "capitulo": "Quem são os *alvos*.", "cenario": "planta",
+ "fala": "Flávio e Willer estão fora do país. Sobre o advogado, os veículos divergem: uns dizem que ele não foi alvo direto, outros o tratam como alvo principal.",
+ "elementos": [
+  {"id": "mundo32", "icone": "mundo", "rotulo": "Fora do país", "onde": "esq", "em": "fora do país"},
+  {"id": "willer32", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "centro", "em": "advogado"},
+  {"id": "duvida32", "icone": "caixa", "texto_icone": "?", "onde": "dir", "em": "divergem"}
+ ]},
+{"ato": "meio", "capitulo": "Os *números*.", "cenario": "escritorio",
+ "fala": "Num cofre em um hangar de empresa de Willer, a polícia achou cerca de R$ 110 mil em dinheiro vivo.",
+ "elementos": [
+  {"id": "rep33", "boneco": "mao_na_cabeca", "onde": "esq", "em": "polícia"},
+  {"id": "cofre", "icone": "caixa_forte", "rotulo": "Cofre", "onde": "centro", "tam": "g", "em": "cofre"},
+  {"id": "n110", "numero": "R$ 110 mil", "rotulo": "em espécie", "onde": "dir", "em": "110 mil"}
+ ]},
+{"ato": "meio", "capitulo": "Os *números*.", "cenario": "planta",
+ "fala": "Também havia euros, dinares do Barém e riais de Omã. Até agora, não se sabe de quem é o dinheiro.",
+ "elementos": [
+  {"id": "euro", "icone": "nota", "rotulo": "Euro", "onde": "esq", "em": "euros"},
+  {"id": "barem", "icone": "nota", "rotulo": "Barém", "onde": "centro", "em": "Barém"},
+  {"id": "oma", "icone": "nota", "rotulo": "Omã", "onde": "dir", "em": "Omã"},
+  {"id": "dono", "icone": "caixa", "texto_icone": "DE QUEM?", "onde": "baixo", "em": "não se sabe"}
+ ]},
+{"ato": "meio", "capitulo": "Os *números*.", "cenario": "planta",
+ "fala": "Na conta pessoal de Willer num banco, entraram R$ 64 milhões entre março e maio de 2025. E um valor parecido saiu.",
+ "elementos": [
+  {"id": "entra", "icone": "pilha_dinheiro", "rotulo": "R$ 64 mi", "onde": "esq", "em": "entraram"},
+  {"id": "banco35", "icone": "banco", "rotulo": "Conta de Willer", "onde": "centro", "tam": "g", "em": "conta"},
+  {"id": "sai35", "icone": "moedas", "rotulo": "Saída", "onde": "dir", "em": "saiu"}
+ ],
+ "setas": [
+  {"de": "entra", "para": "banco35", "fluxo": "nota", "em": "entraram"},
+  {"de": "banco35", "para": "sai35", "fluxo": "nota", "em": "saiu"}
+ ]},
+{"ato": "meio", "capitulo": "Os *números*.", "cenario": "escritorio",
+ "fala": "Outra frente mira cerca de R$ 1,4 bilhão em transações ligadas a Willer e à Blaze. A dúvida: eram apostas de verdade ou uma forma de disfarçar o dinheiro?",
+ "elementos": [
+  {"id": "n14", "numero": "R$ 1,4 bi", "onde": "alto", "tam": "g", "em": "1,4 bilhão"},
+  {"id": "pes36", "icone": "pessoa", "rotulo": "Willer", "onde": "esq", "em": "Willer"},
+  {"id": "blaze36", "icone": "celular", "rotulo": "Blaze", "onde": "dir", "em": "Blaze"},
+  {"id": "lupa36", "icone": "lupa", "onde": "baixo", "em": "disfarçar"}
+ ],
+ "setas": [
+  {"de": "pes36", "para": "blaze36", "fluxo": "moeda", "em": "apostas"}
+ ]},
+{"ato": "meio", "capitulo": "Os *números*.", "cenario": "planta",
+ "fala": "Willer contesta esse valor, nega ser sócio da Blaze e diz que apostou o próprio dinheiro. A empresa também diz que ele era só cliente.",
+ "elementos": [
+  {"id": "willer37", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "esq", "em": "Willer", "balao": {"texto": "Era meu dinheiro", "em": "próprio", "tipo": "fala"}},
+  {"id": "emp37", "icone": "empresa", "rotulo": "Blaze", "onde": "centro", "em": "empresa"},
+  {"id": "cliente", "icone": "carimbo", "texto_icone": "CLIENTE", "onde": "dir", "em": "cliente"}
+ ]},
+{"ato": "meio", "capitulo": "Os dois *lados*.", "cenario": "planta",
+ "fala": "Em um vídeo gravado nos Estados Unidos, Flávio chamou a investigação de \"vergonhosa\" e falou em perseguição.",
+ "elementos": [
+  {"id": "flavio38", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio", "onde": "esq", "tam": "g", "em": "Flávio"},
+  {"id": "perseg", "texto": "*PERSEGUIÇÃO*", "onde": "baixo", "em": "perseguição"},
+  {"id": "capitolio", "foto": "United States Capitol building Washington", "legenda": "Estados Unidos", "reserva": "mundo", "onde": "dir", "em": "Estados Unidos"}
+ ]},
+{"ato": "meio", "capitulo": "Os dois *lados*.", "cenario": "sala",
+ "fala": "Ele chamou as buscas de \"pescaria probatória\", que é sair revirando tudo atrás de qualquer prova.",
+ "elementos": [
+  {"id": "rep39", "boneco": "segurando", "item": "documento", "onde": "esq", "tam": "g", "em": "pescaria"},
+  {"id": "pescaria", "citacao": {"texto": "pescaria probatória", "autor": "Flávio Bolsonaro"}, "onde": "dir", "em": "probatória"}
+ ]},
+{"ato": "meio", "capitulo": "Os dois *lados*.", "cenario": "planta",
+ "fala": "O senador diz que um documento do banco Santander mostra que ele não foi identificado como sócio nem usuário das contas das empresas investigadas.",
+ "elementos": [
+  {"id": "doc40", "icone": "documento", "rotulo": "Documento", "onde": "esq", "tam": "g", "em": "documento"},
+  {"id": "santander", "icone": "carimbo", "texto_icone": "SANTANDER", "onde": "centro", "em": "Santander"},
+  {"id": "usuario", "icone": "etiqueta", "texto_icone": "USUÁRIO", "onde": "dir", "em": "usuário"}
+ ],
+ "marcas": [{"alvo": "usuario", "tipo": "x", "em": "usuário", "cor": "vermelho"}]},
+{"ato": "meio", "capitulo": "Os dois *lados*.", "cenario": "tribunal",
+ "fala": "E afirma que o caso deveria estar com o ministro André Mendonça, que já cuida de outro inquérito sobre ele.",
+ "elementos": [
+  {"id": "moraes41", "rosto": "Alexandre de Moraes", "rotulo": "Moraes", "onde": "esq", "em": "caso"},
+  {"id": "mendonca", "rosto": "André Mendonça", "rotulo": "André Mendonça", "onde": "dir", "em": "André Mendonça"}
+ ],
+ "setas": [{"de": "moraes41", "para": "mendonca", "rotulo": "deveria", "em": "deveria"}]},
+{"ato": "meio", "capitulo": "Os dois *lados*.", "cenario": "planta",
+ "fala": "Já Willer diz que não houve lavagem. Na nota: \"Todas as operações dele e de suas empresas são lícitas\".",
+ "elementos": [
+  {"id": "willer42", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "esq", "em": "Willer"},
+  {"id": "nota42", "citacao": {"texto": "Todas as operações dele e de suas empresas são lícitas", "autor": "Nota de Willer Tomaz"}, "onde": "dir", "em": "Na nota"}
+ ]},
+{"ato": "meio", "capitulo": "O *passaporte*.", "cenario": "planta",
+ "fala": "Essa não é a primeira medida. Em 26 de outubro, um dia depois do segundo turno, Moraes mandou Flávio entregar os passaportes.",
+ "elementos": [
+  {"id": "out26", "icone": "folhinha", "texto_icone": "OUT|26", "onde": "esq", "em": "26 de outubro"},
+  {"id": "pass43", "icone": "documento", "rotulo": "Passaporte", "onde": "centro", "em": "passaportes"},
+  {"id": "entregar", "icone": "carimbo", "texto_icone": "ENTREGAR", "onde": "dir", "em": "entregar"}
+ ]},
+{"ato": "meio", "capitulo": "O *passaporte*.", "cenario": "rua",
+ "fala": "Naquele dia, Flávio disse: \"Nunca pensei em sair do país\". Ele prometeu entregar os documentos.",
+ "elementos": [
+  {"id": "flavio44", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio", "onde": "esq", "em": "Flávio"},
+  {"id": "nunca", "citacao": {"texto": "Nunca pensei em sair do país", "autor": "Flávio Bolsonaro, 26/10"}, "onde": "dir", "em": "Nunca"}
+ ]},
+{"ato": "meio", "capitulo": "O *passaporte*.", "cenario": "planta",
+ "fala": "Segundo a PF, ele saiu pela fronteira com a Argentina e voou para os Estados Unidos. Os passaportes não foram entregues.",
+ "elementos": [
+  {"id": "mapa45", "icone": "mapa_brasil", "rotulo": "Brasil", "onde": "esq", "em": "fronteira"},
+  {"id": "baires", "foto": "Obelisco Buenos Aires Argentina", "legenda": "Argentina", "reserva": "pin", "onde": "centro", "em": "Argentina"},
+  {"id": "miami", "foto": "Miami Brickell skyline", "legenda": "Estados Unidos", "reserva": "pin", "onde": "dir", "em": "Estados Unidos"},
+  {"id": "pass45", "icone": "documento", "rotulo": "Passaporte", "onde": "baixo", "em": "passaportes"}
+ ],
+ "setas": [
+  {"de": "mapa45", "para": "baires", "fluxo": "aviao", "em": "Argentina"},
+  {"de": "baires", "para": "miami", "fluxo": "aviao", "em": "voou"}
+ ],
+ "marcas": [{"alvo": "pass45", "tipo": "x", "em": "não foram", "cor": "vermelho"}]},
+{"ato": "meio", "capitulo": "O *passaporte*.", "cenario": "tribunal",
+ "fala": "Moraes também proibiu contato entre Flávio e Willer. Depois, a Primeira Turma do Supremo manteve por unanimidade o cancelamento dos passaportes.",
+ "elementos": [
+  {"id": "flavio46", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio", "onde": "esq", "em": "Flávio"},
+  {"id": "contato", "icone": "carimbo", "texto_icone": "SEM CONTATO", "onde": "centro", "em": "proibiu"},
+  {"id": "willer46", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "dir", "em": "Willer"},
+  {"id": "n40", "numero": "4 a 0", "rotulo": "passaportes cancelados", "onde": "baixo", "em": "unanimidade"}
+ ]},
+{"ato": "meio", "capitulo": "O *passaporte*.", "cenario": "planta",
+ "fala": "Contra Willer, em outubro, veio ainda o bloqueio de até R$ 6 bilhões em bens.",
+ "elementos": [
+  {"id": "cadeado47", "icone": "cadeado", "rotulo": "Bloqueio", "onde": "esq", "tam": "g", "em": "bloqueio"},
+  {"id": "bens47", "icone": "pilha_dinheiro", "rotulo": "Bens", "onde": "centro", "em": "bens"},
+  {"id": "n6bi", "numero": "R$ 6 bi", "rotulo": "até", "onde": "dir", "em": "6 bilhões"}
+ ]},
+{"ato": "fim", "capitulo": "E o *dinheiro público*?", "cenario": "sala",
+ "fala": "E o que isso tem a ver com você? Um pedaço dessa história envolve dinheiro que deveria ir para o estado do Rio.",
+ "elementos": [
+  {"id": "rep48", "boneco": "pensando", "onde": "esq", "tam": "g", "em": "você"},
+  {"id": "moedas48", "icone": "moedas", "onde": "centro", "em": "dinheiro"},
+  {"id": "gov48", "icone": "governo", "rotulo": "Rio", "onde": "dir", "em": "estado"}
+ ],
+ "setas": [{"de": "moedas48", "para": "gov48", "fluxo": "moeda", "em": "deveria"}]},
+{"ato": "fim", "capitulo": "E o *dinheiro público*?", "cenario": "planta",
+ "fala": "Segundo o Metrópoles, a RioPag segurou cerca de R$ 20 milhões da Loterj, a pedido do antigo presidente. Cobrada este ano, não pagou de imediato.",
+ "elementos": [
+  {"id": "riopag49", "icone": "placa", "texto_icone": "RIOPAG", "onde": "esq", "em": "RioPag"},
+  {"id": "pote49", "icone": "pote_dinheiro", "rotulo": "R$ 20 mi", "onde": "dir", "tam": "g", "em": "20 milhões"}
+ ]},
+{"ato": "fim", "capitulo": "E o *dinheiro público*?", "cenario": "planta",
+ "fala": "Willer disse que o dinheiro estava aplicado. A Justiça mandou bloquear. A Loterj diz que recebeu R$ 16,5 milhões, ainda cobra diferenças e rompeu o contrato.",
+ "elementos": [
+  {"id": "gloterj", "grafico": {"tipo": "barras", "pontos": [{"rotulo": "Bloqueio", "valor": 20, "texto": "R$ 20 mi"}, {"rotulo": "Recebido", "valor": 16.5, "texto": "R$ 16,5 mi"}], "destaque": 1}, "onde": "esq", "tam": "g", "em": "bloquear"},
+  {"id": "contrato", "icone": "documento", "rotulo": "Contrato", "onde": "dir", "em": "contrato"}
+ ],
+ "marcas": [{"alvo": "contrato", "tipo": "x", "em": "rompeu", "cor": "vermelho"}]},
+{"ato": "fim", "capitulo": "No seu *bolso*.", "cenario": "rua",
+ "fala": "E o mercado é enorme: em 2025, 25 milhões de brasileiros apostaram pelo menos uma vez nas bets autorizadas.",
+ "elementos": [
+  {"id": "n25", "numero": "25 milhões", "rotulo": "apostadores em 2025", "onde": "alto", "tam": "g", "em": "25 milhões"},
+  {"id": "povo", "icone": "grupo", "onde": "baixo", "em": "brasileiros"}
+ ]},
+{"ato": "fim", "capitulo": "No seu *bolso*.", "cenario": "sala",
+ "fala": "Somando tudo, eles deixaram R$ 36,9 bilhões com as casas, segundo dados preliminares do Ministério da Fazenda.",
+ "elementos": [
+  {"id": "rep52", "boneco": "mao_na_cabeca", "onde": "esq", "tam": "g", "em": "deixaram"},
+  {"id": "pote52", "icone": "pote_dinheiro", "onde": "centro", "em": "tudo"},
+  {"id": "n369", "numero": "R$ 36,9 bi", "rotulo": "com as bets", "onde": "dir", "em": "36,9 bilhões"}
+ ]},
+{"ato": "fim", "capitulo": "No seu *bolso*.", "cenario": "planta",
+ "fala": "Até aqui, o que veio a público não aponta dinheiro tirado da conta de apostadores comuns. O alerta é sobre quem está do outro lado do aplicativo.",
+ "elementos": [
+  {"id": "cel53", "icone": "celular", "rotulo": "Aplicativo", "onde": "esq", "tam": "g", "em": "conta"},
+  {"id": "lupa53", "icone": "lupa", "onde": "centro", "em": "alerta"},
+  {"id": "quem53", "icone": "caixa", "texto_icone": "?", "onde": "dir", "em": "outro lado"}
+ ]},
+{"ato": "fim", "capitulo": "No seu *bolso*.", "cenario": "sala",
+ "fala": "Antes de apostar, consulte no gov.br a lista de empresas autorizadas pela Fazenda. Os sites liberados por ela terminam em bet.br.",
+ "elementos": [
+  {"id": "rep54", "boneco": "segurando", "item": "celular", "onde": "esq", "tam": "g", "em": "consulte"},
+  {"id": "govbr", "icone": "placa", "texto_icone": "gov.br", "onde": "centro", "em": "gov.br"},
+  {"id": "betbr", "icone": "etiqueta", "texto_icone": ".bet.br", "onde": "dir", "tam": "g", "em": "bet.br"}
+ ]},
+{"ato": "fim", "capitulo": "O que *vem*.", "cenario": "escritorio",
+ "fala": "Agora a polícia vai analisar o que apreendeu. Os investigados podem responder por lavagem e por outros crimes que apareçam.",
+ "elementos": [
+  {"id": "perito", "personagem": {"oculos": true, "mulher": true}, "rotulo": "Perícia", "onde": "esq", "em": "polícia"},
+  {"id": "lupa55", "icone": "lupa", "rotulo": "Análise", "onde": "centro", "em": "analisar"},
+  {"id": "balanca55", "icone": "balanca", "rotulo": "Justiça", "onde": "dir", "em": "responder"}
+ ]},
+{"ato": "fim", "capitulo": "O que *vem*.", "cenario": "planta",
+ "fala": "O mandato de Flávio termina em 31 de janeiro. Juristas ouvidos pela BBC avaliam que o caso deve continuar no Supremo mesmo assim.",
+ "elementos": [
+  {"id": "jan31", "icone": "folhinha", "texto_icone": "JAN|31", "onde": "esq", "em": "31 de janeiro"},
+  {"id": "stf56", "foto": "Supreme Federal Court Brazil building Praça dos Três Poderes", "legenda": "Supremo", "reserva": "tribunal", "onde": "dir", "tam": "g", "em": "Supremo"}
+ ],
+ "setas": [{"de": "jan31", "para": "stf56", "rotulo": "continua", "em": "continuar"}]},
+{"ato": "fim", "capitulo": "*Resumindo*.", "cenario": "planta",
+ "fala": "Resumindo: a PF apura se uma rede de empresas e bets escondeu dinheiro, e um senador está entre os investigados.",
+ "elementos": [
+  {"id": "emp57", "icone": "empresa", "rotulo": "Empresas", "onde": "esq", "em": "empresas"},
+  {"id": "bets57", "icone": "celular", "rotulo": "Bets", "onde": "centro", "em": "bets"},
+  {"id": "flavio57", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio", "onde": "dir", "em": "senador"}
+ ],
+ "setas": [
+  {"de": "emp57", "para": "bets57", "fluxo": "moeda", "em": "bets"},
+  {"de": "bets57", "para": "flavio57", "rotulo": "apuração", "em": "senador"}
+ ]},
+{"ato": "fim", "capitulo": "*Resumindo*.", "cenario": "planta",
+ "fala": "Flávio fala em perseguição, Willer diz que tudo é lícito. É investigação, ninguém foi condenado.",
+ "elementos": [
+  {"id": "flavio58", "rosto": "Flávio Bolsonaro 2025", "rotulo": "Flávio", "onde": "esq", "em": "Flávio"},
+  {"id": "balanca58", "icone": "balanca", "onde": "centro", "em": "investigação"},
+  {"id": "willer58", "personagem": {"oculos": false, "mulher": false}, "rotulo": "Willer Tomaz", "onde": "dir", "em": "Willer"},
+  {"id": "semcond", "icone": "carimbo", "texto_icone": "SEM CONDENAÇÃO", "onde": "baixo", "em": "condenado"}
+ ]},
+{"ato": "fim", "capitulo": "*Resumindo*.", "cenario": "sala",
+ "fala": "E da próxima vez que você apertar \"apostar\", vale a pergunta: para onde vai esse dinheiro?",
+ "elementos": [
+  {"id": "rep59", "boneco": "segurando", "item": "celular", "onde": "esq", "tam": "g", "em": "apostar"},
+  {"id": "cel59", "icone": "celular", "onde": "centro", "em": "apertar"},
+  {"id": "duvida59", "icone": "caixa", "texto_icone": "?", "onde": "dir", "em": "para onde"}
+ ],
+ "setas": [{"de": "cel59", "para": "duvida59", "fluxo": "moeda", "em": "para onde"}]}
+]
+}
