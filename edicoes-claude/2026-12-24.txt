@@ -1,0 +1,234 @@
+=== EDIÇÃO ===
+numero: 30
+data: 24/12/2026
+dia_coberto: quarta-feira, 23 de dezembro
+capa_manchete: Cai a norma sobre atendimento a crianças vítimas de violência sexual
+capa_foto: Plenário do Senado Federal | Imagem: a definir
+abertura_titulo: antes da ceia
+abertura: bom dia. caiu a norma sobre o atendimento a crianças vítimas de violência sexual, e o abono do pis/pasep só espera por você até dia 30.
+chamadas:
+- Direito | Congresso derruba norma sobre vítimas de violência sexual
+- Seu bolso | Abono do PIS/Pasep tem saque até dia 30
+- Rio | Na UFRJ, alunos denunciam mofo e fiação exposta
+- Seu bolso | Bombas de combustível vão mudar até 2031
+---
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Infância
+titulo: Cai a norma sobre atendimento a meninas vítimas de estupro
+linha_fina: Congresso susta resolução do Conanda que orientava o atendimento, inclusive nos casos de aborto previstos em lei
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: a definir
+busca_foto: Senado Federal plenário | Federal Senate of Brazil | Davi Alcolumbre
+numeros:
+- 232 mil | Partos de mães até 14 (2013-2023)
+- 154 | Meninas com aborto legal em 2023
+- 1min42 | Duração da votação no Senado
+- 258 | Resolução do Conanda derrubada
+citacao: A necessidade dessas diretrizes é uma resposta a um cenário alarmante. | Ministério das Mulheres, em nota
+em_uma_linha: A lei não mudou, mas caiu o roteiro de como atender uma criança vítima de violência sexual.
+chamada_insta: Caiu a regra de como atender menina vítima de estupro. A votação no Senado durou 1min42
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: A decisão sobre como atender essas vítimas deve ser do Congresso ou do Conanda?
+resumo: O Congresso suspendeu a resolução do Conselho Nacional dos Direitos da Criança e do Adolescente (Conanda) sobre o atendimento a vítimas de violência sexual. O decreto foi publicado nesta quarta (23). A norma orientava profissionais, inclusive nos casos de aborto previstos em lei. // Quem apoia a derrubada diz que o conselho passou dos seus poderes e dispensava autorização dos pais. O Ministério das Mulheres se disse preocupado: foram mais de 232 mil partos de mães com até 14 anos entre 2013 e 2023. Entidades pretendem ir ao Supremo Tribunal Federal.
+fontes:
+- Agência Senado: "Decreto suspende resolução sobre aborto de criança vítima de violência sexual"
+- G1: promulgação, votação e nota do Ministério das Mulheres
+- Valor e Poder360: derrubada da norma
+---
+O Congresso suspendeu por inteiro a regra que orientava o atendimento de crianças e adolescentes vítimas de violência sexual. O Decreto Legislativo 105, promulgado pelo presidente do Senado, Davi Alcolumbre (União-AP), saiu no Diário Oficial nesta quarta-feira (23). Ele derruba a Resolução 258, de 2024, do Conanda, o conselho nacional que cuida dos direitos de crianças e adolescentes.
+
+## O que caiu
+A norma previa capacitação de profissionais para identificar a violência, atendimento rápido, sigiloso e sem preconceito, escuta especializada e assistência jurídica gratuita. Também orientava o aborto nas situações já previstas em lei. O decreto derruba a resolução, não a lei.
+
+## Os argumentos a favor
+A relatora na Comissão de Direitos Humanos, Damares Alves (Republicanos-DF), afirma que o Conanda não pode criar direitos nem mudar regras do Congresso. A autora do projeto, deputada Chris Tonietto (PL-RJ), sustenta que a norma dispensava autorização dos pais e levava a uma "submissão quase compulsória" ao aborto.
+
+## O outro lado
+O Ministério das Mulheres lembra que gestação antes da idade de consentimento decorre de estupro de vulnerável e que, em 2023, só 154 meninas conseguiram o aborto legal. Nota técnica do Ministério da Justiça diz que a resolução não criava novas hipóteses de aborto, apenas evitava barreiras sem amparo legal.
+
+:::quadro O que diz a lei
+- **Situações citadas na norma:** gravidez decorrente de estupro, risco à vida da gestante e anencefalia do feto.
+- **Idade:** abaixo de 14 anos é estupro de vulnerável.
+- **O que mudou:** caíram as diretrizes de atendimento do Conanda.
+:::
+
+## O que muda agora
+O decreto já foi publicado. Entidades da sociedade civil que integram o Conanda pretendem questionar a medida no Supremo, segundo o G1. Se isso acontecer, caberá ao tribunal dizer se o Congresso podia derrubar a norma.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Trabalho
+titulo: Abono do PIS/Pasep: R$ 263 milhões esperam saque até dia 30
+linha_fina: Quase 240 mil trabalhadores ainda não retiraram o dinheiro, segundo o Ministério do Trabalho
+autor: Redação The Summit
+foto: Aplicativo Carteira de Trabalho Digital no celular | Imagem: a definir
+busca_foto: Carteira de Trabalho Digital abono PIS | Caixa Econômica Federal agência | Banco do Brasil agência
+numeros:
+- R$ 263 mi | Ainda disponíveis para saque
+- 30/12 | Último dia para sacar
+- R$ 2.766 | Média mensal máxima em 2024
+- 158 | Telefone do Alô Trabalho
+citacao: Depois de 30 de dezembro, os valores que não forem sacados serão devolvidos ao Fundo de Amparo ao Trabalhador. | Regra do programa, segundo o G1
+em_uma_linha: Se você trabalhou de carteira assinada ou como servidor em 2024, consulte antes do dia 30.
+chamada_insta: Tem R$ 263 milhões de abono parados. O prazo para sacar acaba dia 30
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você já conferiu se tem abono para receber?
+resumo: Cerca de R$ 263,3 milhões do abono salarial PIS/Pasep ainda não foram sacados. São quase 240 mil trabalhadores até 22 de dezembro, segundo o Ministério do Trabalho. Só no Estado do Rio são 19.965. O prazo termina em 30 de dezembro. // Para ter direito, é preciso estar no programa há cinco anos, ter trabalhado ao menos 30 dias em 2024 e ter recebido em média até R$ 2.766 por mês. Consulte no aplicativo Carteira de Trabalho Digital ou no portal gov.br. Dúvidas: telefone 158.
+fontes:
+- G1: "Abono PIS/Pasep 2026: veja como retirar"
+- Folha: trabalhadores podem sacar R$ 263 mi até dia 30
+---
+Tem dinheiro esperando dono, e o prazo é curto. Cerca de R$ 263,3 milhões do abono salarial PIS/Pasep de 2026 ainda não foram sacados. Segundo o Ministério do Trabalho e Emprego, eram quase 240 mil trabalhadores até 22 de dezembro. O G1 também cita, em outro trecho, mais de 265 mil. O último dia é quarta-feira, 30.
+
+## Quem tem direito
+O abono pago em 2026 se refere a 2024. Você precisa estar cadastrado no PIS/Pasep há pelo menos cinco anos, ter trabalhado no mínimo 30 dias naquele ano, seguidos ou não, e ter recebido em média até R$ 2.766 por mês. O empregador também precisa ter informado seus dados corretamente no eSocial.
+
+## Onde está o dinheiro esquecido
+São Paulo lidera, com 33.344 abonos, seguido de Minas Gerais, com 31.940, e Rio de Janeiro, com 19.965, segundo a Folha.
+
+## Como receber
+O PIS, de quem trabalha na iniciativa privada, é pago pela Caixa. Correntistas recebem direto na conta. Os demais podem usar o Caixa Tem ou sacar em agências, lotéricas, caixas eletrônicos e correspondentes. O Pasep, dos servidores, sai pelo Banco do Brasil: na conta, por Pix, TED ou na agência, com documento com foto.
+
+:::quadro O que fazer agora
+1. Abra o app Carteira de Trabalho Digital e entre com sua senha do gov.br.
+2. Toque em "Benefícios" e depois em "Abono Salarial".
+3. Procure o exercício de 2026 para ver valor, data e banco.
+4. Dúvidas: Alô Trabalho, **158**, de segunda a sábado, das 7h às 22h.
+:::
+
+## O que muda agora
+Depois do dia 30, o que sobrar volta para o Fundo de Amparo ao Trabalhador (FAT). Ainda dá para recuperar, mas aí você terá de pedir o pagamento pelos canais do Ministério do Trabalho.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Universidade
+titulo: Na UFRJ, alunos da Saúde estudam entre mofo e fios soltos
+linha_fina: Estudantes do Centro de Ciências da Saúde cobram obras antes da volta às aulas; universidade promete começar em janeiro
+autor: Redação The Summit
+foto: Centro de Ciências da Saúde da UFRJ | Imagem: a definir
+busca_foto: Centro de Ciências da Saúde UFRJ | Universidade Federal do Rio de Janeiro | UFRJ
+numeros:
+- 10 | Salas de aula com reforma prevista
+- jan/2027 | Início previsto das obras
+- 2023 | Desde quando o MEC cita esforços
+- 2026 | Ano letivo com os problemas
+citacao: A gente tem aula em salas que têm fungo, o que é contraditório porque estamos no Centro de Ciências da Saúde. | Carlos André, estudante da UFRJ
+em_uma_linha: A universidade promete obra em janeiro; os alunos querem sala segura na volta das aulas.
+chamada_insta: Na UFRJ, aluno de Saúde tem aula em sala com fungo e fio pendurado
+pergunta_insta: Quem paga essa conta?
+pergunta_leitor: A falta de manutenção na UFRJ é culpa de quem: universidade ou governo?
+resumo: Alunos do Centro de Ciências da Saúde da UFRJ passaram 2026 com infiltrações, mofo, rachaduras e fiação exposta em salas e laboratórios. Eles relatam falta de água, internet e climatização, além de mal-estar pelo mofo e pelo calor. Há quem tenha desmaiado em aula, segundo um estudante. // A universidade diz que as obras estão programadas para janeiro de 2027, que o dinheiro do telhado já saiu, que dez salas serão reformadas e que áreas de risco estão interditadas. O MEC afirma que a manutenção cabe à própria UFRJ. Os alunos cobram melhorias antes da volta.
+fontes:
+- G1 Rio: "Alunos da UFRJ denunciam mofo, rachaduras e fiação exposta em salas de aula e laboratórios"
+---
+No Centro de Ciências da Saúde (CCS) da UFRJ, a Universidade Federal do Rio de Janeiro, o ano letivo de 2026 foi de infiltração, mofo, rachadura e fio pendurado. Os problemas atingem salas de aula, laboratórios e banheiros. Agora, nas férias, os estudantes cobram obras antes da volta em 2027.
+
+## O que se vê por lá
+O RJ1 encontrou no Departamento de Terapia Ocupacional paredes esverdeadas pelo mofo, partes do teto destruídas e caixas nos corredores para conter goteiras. Há ferragens corroídas e buracos no chão. Alunos relatam ainda falta de água, papel higiênico, portas nos banheiros, cadeiras e internet.
+
+## O efeito na saúde
+"Eu nunca pensei que, estando na UFRJ, eu teria tantos problemas de saúde", diz a estudante Dora Mesquita, que teme passar mal na sala do subsolo. Segundo o colega Carlos André, o calor já fez estudantes desmaiarem e deixarem provas no meio.
+
+## Quem responde
+A UFRJ informa que as obras no CCS estão programadas para janeiro, que os recursos para concluir a reforma do telhado já foram liberados e que dez salas serão reformadas. Diz também que os locais com risco estão interditados. O MEC afirma que desde 2023 tenta recuperar o orçamento das federais e que cabe à universidade executar a manutenção.
+
+:::quadro Para quem estuda no CCS
+- **Responsável pela manutenção:** a própria UFRJ, segundo o MEC.
+- **Área de risco:** a universidade diz que está interditada. Não entre.
+- **Para cobrar:** registre em foto e vídeo o problema da sua sala e leve à direção do curso.
+:::
+
+## O que muda agora
+O prazo para acompanhar é janeiro de 2027, quando as obras devem começar. A volta às aulas vai mostrar o que saiu do papel.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Consumidor
+titulo: Bombas de combustível vão ganhar trava contra fraude
+linha_fina: Postos terão até 2031 para trocar ou modernizar equipamentos; quem fraudar pode pagar até R$ 1,5 milhão
+autor: Redação The Summit
+foto: Bomba de combustível em posto | Imagem: a definir
+busca_foto: Bomba de combustível posto | Fuel dispenser Brazil | Posto de combustível Brasil
+numeros:
+- 2031 | Prazo final para todas as bombas
+- R$ 1,5 mi | Multa máxima por fraude
+- 5% | Erro que já interdita a bomba
+- 180 dias | Para postos novos se adequarem
+citacao: Quem abastece tem o direito de receber cada litro pelo qual pagou. | Renato Dutra, secretário de Petróleo, Gás Natural e Biocombustíveis
+em_uma_linha: A ideia é simples: o litro que aparece no visor tem de ser o litro que entra no tanque.
+chamada_insta: Pagou e levou menos combustível? As bombas vão ganhar trava contra essa fraude
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você confia na quantidade que a bomba do posto mostra?
+resumo: As bombas de combustível do país terão de ser trocadas ou modernizadas até 31 de dezembro de 2031. Elas ganharão segurança criptográfica, uma proteção do software contra alterações. O objetivo é que o motorista receba a quantidade que aparece no visor. // Quem fraudar fica sujeito a multa de R$ 1 milhão a R$ 1,5 milhão e à troca de todas as bombas. Indício de fraude ou erro acima de 5% leva à interdição na hora. As bombas protegidas terão um aviso perto do visor, e o Inmetro vai criar um jeito de conferir.
+fontes:
+- G1: "Novas bombas de combustível do Brasil prometem dificultar fraudes"
+- G1: "Postos terão bombas de combustível com proteção contra fraude; veja o que muda para o motorista"
+---
+Bomba que marca mais do que entrega é dinheiro saindo do seu bolso sem você ver. Para dificultar o golpe, o Conmetro, conselho que define regras de metrologia e qualidade, aprovou a troca ou modernização de todas as bombas do país até 31 de dezembro de 2031.
+
+## O que vem de novo
+Os equipamentos terão segurança criptográfica, que protege o software e os dados de medição. Postos inaugurados 180 dias depois da publicação das regras, ou mais tarde, já precisam usar o modelo novo. Nos demais, a troca é gradual, e as bombas mais antigas saem primeiro.
+
+## A punição
+A multa por fraude vai de R$ 1 milhão a R$ 1,5 milhão, com troca imediata de todas as bombas. Fraude passa a ser infração gravíssima, e a empresa de manutenção que participar pode perder a autorização.
+
+:::quadro O que diz a regra
+- **Interdição na hora:** indício de fraude ou erro de medição acima de 5%.
+- **Bomba fraudada:** não pode ser reformada nem reaproveitada.
+- **Prazo por ano de fabricação:** até 2007, vai até 2028; de 2008 a 2011, até 2029; de 2012 a 2015, até 2030; de 2016 a 2027, até 2031.
+:::
+
+## O que fazer agora
+Procure perto do visor a etiqueta "BOMBA COM PROTEÇÃO DE SOFTWARE". Ela só vai aparecer nos equipamentos que já cumprem a regra. O Inmetro terá 180 dias para criar uma identificação que permita checar se a bomba está regular, e o Ministério do Desenvolvimento, Indústria, Comércio e Serviços vai publicar dados sobre elas no Portal Único da Infraestrutura da Qualidade.
+
+## O que muda agora
+O Inmetro tem 60 dias para se articular com a Agência Nacional do Petróleo (ANP) e compartilhar informações. Postos com bombas sem criptografia terão prioridade na fiscalização.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: A prévia da inflação estourou o teto. E o seu mês?
+linha_fina: Comida, passagem aérea e energia puxaram dezembro, e o juro alto ainda não dá folga para quem precisa de crédito.
+chamada_insta: A prévia da inflação estourou o teto. E o seu mês?
+numeros:
+- 0,67% | Prévia da inflação em dezembro
+- 5,08% | IPCA-15 acumulado em 2026
+- 13,75% | Selic, ao ano
+- 5,38% | Inflação esperada para 2027
+em_uma_linha: Preço subindo e juro alto pedem cautela: neste fim de ano, não parcele o que você pode adiar.
+resumo: O IPCA-15, a prévia da inflação oficial, subiu 0,67% em dezembro, depois de 0,22% em novembro. O ano fechou em 5,08%, acima do teto da meta e na maior alta desde 2022. Comida, passagem aérea e energia elétrica puxaram o mês. // Com a Selic em 13,75%, o crédito segue caro. O mercado ainda espera inflação de 5,38% em 2027. A bandeira verde livra a conta de luz de taxa extra em janeiro, mas não resolve o resto. Se der, adie a compra parcelada.
+fontes:
+- IBGE: IPCA-15 de dezembro
+- Folha e G1: prévia da inflação em 2026
+- Banco Central: Selic e Boletim Focus
+- Agência Brasil: bandeira verde em janeiro
+---
+Vamos direto ao ponto. A prévia da inflação, o IPCA-15, subiu 0,67% em dezembro, segundo os dados que o IBGE divulgou ontem (23). Em novembro, a alta tinha sido de 0,22%. Ou seja, o ritmo acelerou justo no mês em que você mais gasta.
+
+## O ano fechou apertado
+No acumulado de 2026, a alta é de 5,08%, acima do teto da meta e a maior desde 2022, segundo a Folha e o G1. Faça a conta: o que custava R$ 100 no começo do ano agora sai, em média, por R$ 105,08. Comida, passagem aérea e energia elétrica puxaram dezembro, três coisas difíceis de cortar nesta época.
+
+## O juro continua pesado
+A Selic, a taxa básica de juros, está em 13,75% ao ano. Tirando a inflação de 12 meses até novembro, de 4,82%, sobra um juro real de 8,5%. Traduzindo: dinheiro emprestado segue caro. Cartão parcelado e financiamento sentem esse peso, e uma prestação pequena pode esconder uma conta bem maior no fim.
+
+## O ano que vem
+O Boletim Focus, a pesquisa do Banco Central com o mercado, mostra uma expectativa de inflação de 5,38% em 2027, um pouco maior que na semana anterior. A previsão para a Selic caiu para 12,75%, mas a de crescimento da economia também recuou, para 0,60%. Não é um cenário de folga.
+
+## O que isso muda pra você
+Em janeiro, a conta de luz não terá taxa extra, porque a bandeira segue verde. Ajuda, mas não resolve. Antes de parcelar presente ou viagem, some o valor total com juros. Se a compra puder esperar, espere. Se já existe dívida cara no cartão, comece o ano por ela.
+
+:::quadro Para acompanhar
+- **Segunda (28), 8h30:** o Banco Central divulga o Boletim Focus.
+:::
+
+Minha leitura: preço subindo e juro alto pedem cautela: neste fim de ano, não parcele o que você pode adiar.
+
+=== AGENDA ===
+---
+- **Quarta (30):** último dia para sacar o abono do PIS/Pasep
+- **Sexta, 1º de janeiro:** licença-paternidade passa de 5 para 10 dias
+- **Janeiro:** conta de luz segue com bandeira verde, sem taxa extra
