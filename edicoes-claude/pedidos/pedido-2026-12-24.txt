@@ -1,0 +1,1084 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 30
+data: 24/12/2026
+dia_coberto: quarta-feira, 23 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6568 | -0,12% sobre 22/12/2026 | Banco Central, 23/12/2026 |
+| Dólar comercial | R$ 5,6367 | -0,17% | Yahoo Finanças (teste), 04h30 |
+| Ibovespa | 166.987 pontos | +0,63% | Yahoo Finanças (teste), 18h17 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Decreto suspende resolução sobre aborto de criança vítima de violência sexual
+Deram: G1, Agência Senado, Valor, Poder360 (4 veículos)
+Polêmica: 🔥🔥 (preconceito, violência contra a mulher, derruba)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O atendimento de crianças e adolescentes vítimas de violência sexual deixa de seguir as regras estabelecidas em resolução do Conselho Nacional dos Direitos da Criança e do Adolescente (Conanda). A suspensão integral da norma foi determinada pelo Decreto Legislativo 105, de 2026, promulgado pelo presidente do Senado, Davi Alcolumbre (União-AP), e publicado nesta quarta-feira (23) no Diário Oficial da União. O decreto susta a Resolução 258, de 2024, que estabelece diretrizes para o atendimento de crianças e adolescentes vítimas de violência sexual. A norma trata de procedimentos para situações...
+Links: Agência Senado: https://www12.senado.leg.br/noticias/materias/2026/12/23/decreto-suspende-resolucao-sobre-aborto-de-crianca-vitima-de-violencia-sexual | G1: https://g1.globo.com/politica/noticia/2026/12/23/congresso-promulga-norma-que-dificulta-aborto-legal-em-criancas-vitima-de-violencia-sexual.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/23/congresso-derruba-norma-para-atendimento-a-crianas-vtimas-de-violncia-sexual-e-dificulta-aborto-legal.ghtml | Poder360: https://www.poder360.com.br/poder-congresso/congresso-promulga-norma-que-dificulta-aborto-a-vitimas-de-estupro/
+
+--- Texto da reportagem (Agência Senado) ---
+Compartilhe este conteúdo no Whatsapp Compartilhe este conteúdo no Facebook Compartilhe este conteúdo no X Compartilhe este conteúdo no Telegram Compartilhe este conteúdo no Linkedin
+
+O atendimento de crianças e adolescentes vítimas de violência sexual deixa de seguir as regras estabelecidas em resolução do Conselho Nacional dos Direitos da Criança e do Adolescente (Conanda). A suspensão integral da norma foi determinada pelo Decreto Legislativo 105, de 2026, promulgado pelo presidente do Senado, Davi Alcolumbre (União-AP), e publicado nesta quarta-feira (23) no Diário Oficial da União .
+
+O decreto susta a Resolução 258, de 2024, que estabelece diretrizes para o atendimento de crianças e adolescentes vítimas de violência sexual. A norma trata de procedimentos para situações previstas em lei, como a interrupção da gravidez decorrente de estupro, o risco à vida da pessoa gestante e a anencefalia fetal.
+
+Entre as medidas previstas na resolução estavam a capacitação de profissionais para identificar casos de violência sexual e a garantia de atendimento rápido, sigiloso e sem preconceito. A resolução também estabelecia protocolos para a escuta especializada e a notificação dos casos, com o objetivo de evitar que as vítimas sofressem novas violências durante o atendimento. O texto previa ainda assistência jurídica gratuita e o respeito à autonomia de crianças e adolescentes.
+
+O decreto tem origem no PDL 3/2025 , da deputada Chris Tonietto (PL-RJ). O projeto foi aprovado pelo Plenário do Senado em junho, após receber parecer favorável da senadora Damares Alves (Republicanos-DF), relatora da proposta na Comissão de Direitos Humanos (CDH).
+
+Para Damares, a resolução ultrapassa as atribuições do Conanda ao tratar de temas que, na avaliação dela, deveriam ser definidos em lei. A senadora argumenta que o conselho tem a função de formular diretrizes e acompanhar políticas públicas para a infância e a adolescência, mas não pode criar direitos, restringir prerrogativas previstas em lei ou alterar regras estabelecidas pelo Congresso Nacional.
+
+O relatório também aponta que a resolução modifica a atuação dos serviços de saúde, assistência social e órgãos de proteção à infância. Na avaliação da relatora, a norma flexibiliza procedimentos adotados no atendimento de crianças e adolescentes vítimas de violência sexual.
+
+Agência Senado (Reprodução autorizada mediante citação da Agência Senado)
+
+MAIS NOTÍCIAS SOBRE: Senadora Damares Alves Adolescentes Crianças Violência sexual
+
+--- Texto da reportagem (G1) ---
+O Congresso Nacional promulgou nesta quarta-feira (23) a suspensão de uma resolução do Conselho Nacional dos Direitos da Criança e do Adolescente. A norma orientava o atendimento a vítimas de violência sexual.
+
+O projeto de decreto legislativo foi aprovado de forma simbólica pelo Senado. Entidades da sociedade civil pretendem questionar a medida no Supremo Tribunal Federal.
+
+A resolução suspensa estabelecia os procedimentos a serem adotados na identificação da gravidez em menores, e trazia orientações sobre o aborto nas situações já previstas em lei.
+
+Parlamentares favoráveis alegam que a norma do Conanda dispensa autorização dos pais. O Ministério das Mulheres manifestou preocupação, apontando o alto número de gestações infantis.
+
+O Congresso Nacional promulgou, nesta quarta-feira (23), a suspensão de uma resolução do Conselho Nacional dos Direitos da Criança e do Adolescente (Conanda), vinculado ao Ministério dos Direitos Humanos, que orientava o atendimento humanizado de crianças e adolescentes vítimas de violência sexual.
+
+A resolução suspensa estabelecia os procedimentos a serem adotados na identificação da gravidez em menores, e trazia orientações sobre o aborto nas situações já previstas em lei.
+
+Senado aprova projeto que dificulta aborto legal em crianças vítimas de estupro
+
+feto anencéfalo; risco de vida para a gestante; e gravidez decorrente de violência sexual.
+
+A resolução suspensa, que entrou em vigor em janeiro de 2025, destaca que a gestação em crianças e adolescentes é um processo que “representa risco à saúde física, psicológica e mental que pode resultar em impactos sociais no seu pleno desenvolvimento, aumento de adoecimento, incapacidade e mortes”.
+
+“A interrupção legal da gestação é um direito humano de crianças e adolescentes vítimas de violência sexual, estando diretamente relacionado à proteção de seus direitos à saúde, à vida e à integridade física e psicológica, bem como ao pleno exercício de sua cidadania”, diz o texto.
+
+“A interrupção legal da gestação para crianças e adolescentes constitui parte das ações de prevenção a morbidade e mortalidade”, prossegue.
+
+Na época da aprovação do projeto, o g1 publicou que entidades e organizações da sociedade civil que integram o Conselho Nacional dos Direitos da Criança e do Adolescente (Conanda) pretendem questionar o decreto de suspensão no Supremo Tribunal Federal (STF).
+
+Pais podem orientar crianças para que consigam verbalizar quando são vítimas de violência — Foto: Reprodução g1
+
+O projeto de decreto legislativo (PDL) foi aprovado em junho no Congresso.
+
+Diferentemente de quando passou pela Câmara dos Deputados e motivou discussões acaloradas, em novembro de 2025, a votação no Senado Federal foi aprovada em 1 minuto e 42 segundos, sem falas ou intervenções de parlamentares.
+
+O formato foi votação simbólica — modalidade em que não fica registrado quais senadores votaram a favor ou contra.
+
+O relator do projeto foi o deputado Luiz Gastão (PSD-CE), coordenador da Frente Parlamentar Católica.
+
+O PDL foi colocado em pauta após ter sua tramitação em regime de urgência sido aprovada minutos antes, com amplo apoio dos partidos de centro e de direita. A base governista se manifestou contra a urgência.
+
+Os parlamentares a favor do projeto, maioria de oposição, argumentam que o texto do Conanda permite o aborto sem o consentimento dos pais.
+
+Segundo eles, a norma “institui uma autonomia decisória completa, que dispensa qualquer tipo de autorização dos pais ou dos responsáveis pela criança”.
+
+“Sendo assim, prevê, na prática, uma submissão quase compulsória ao procedimento de aborto, que, por sua vez, pode implicar em graves risco à vida da gestante que, por força da legislação vigente, não é capaz de autodeterminar-se”, afirmou a deputada Chris Tonietto (PL-RJ).
+
+Após aprovação do projeto, o Ministério das Mulheres emitiu nota para dizer que o texto preocupa. Afirmou ainda que a resolução do Conanda visa proteger os jovens.
+
+"A necessidade dessas diretrizes é uma resposta a um cenário alarmante. Entre 2013 e 2023, o Brasil registrou mais de 232 mil nascimentos de mães com até 14 anos, idade inferior à do consentimento, ou seja, são gestações infantis decorrente de estupro de vulnerável. Embora a lei garanta o aborto legal em casos de estupro, milhares de meninas são forçadas à maternidade anualmente. Em 2023, apenas 154 meninas em todo o país conseguiram acessar esse direito", afirmou a pasta.
+
+A aprovação do projeto que susta a resolução do Conanda ocorreu a despeito de uma intensa atuação do governo para derrubá-lo.
+
+Notas técnicas elaboradas pelas pastas vinham respaldando a atuação do governo na tentativa de convencer deputados a se posicionarem contra a pauta.
+
+Um desses documentos, feito pelo Ministério da Justiça, rebatia ponto a ponto o Projeto de Decreto Legislativo.
+
+Segundo a nota, a resolução do Conanda não cria novas hipóteses para a realização do aborto, mas assegura que os serviços de saúde não imponham barreiras sem amparo legal para os casos já previstos em lei.
+
+A norma do Conanda diz que toda criança e adolescente tem direito a acessar informações sobre seu próprio corpo que permitam a identificação e denúncia de situações de violência sexual.
+
+A resolução garante à criança e ao adolescente vítima de estupro o direito de acesso à informação sobre o aborto "assegurando-lhe a autonomia" para escolher interromper a gravidez de maneira "segura e protegida".
+
+"A ausência dos pais ou responsáveis legais não impede o pleno exercício do direito à informação de crianças e adolescentes, sendo obrigatório que todas as informações e esclarecimentos sobre a interrupção da gestação sejam fornecidas de forma clara e acessível", destaca a norma.
+
+O texto afirma que a criança ou adolescente tem o direito de ser acompanhado em todos os procedimentos necessários do aborto por um integrante do órgão do Sistema de Garantia de Direitos da Criança e do Adolescente.
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Com bandeira tarifária verde, energia não terá custo extra em janeiro
+Deram: G1, Poder360, Folha, Agência Brasil, Valor (5 veículos)
+Polêmica: 🔥🔥 (conta de luz, mais caro)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O mês de janeiro continuará sem cobrança de taxa extra nas contas de energia elétrica dos brasileiros. A Agência Nacional de Energia Elétrica (Aneel) manteve a bandeira tarifária verde pelo quarto mês seguido. Segundo a Aneel, a manutenção da bandeira verde reflete as condições favoráveis de geração de energia no país, que torna menos necessário a geração de energia termelétrica, mais cara. Notícias relacionadas: Dólar cai para R$ 5,64 após confirmação de equipe econômica. Receita apreende produtos com indícios de irregularidades no Rio. MTE: 240 mil pessoas ainda não sacaram o abono salarial...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/com-bandeira-tarifaria-verde-energia-nao-tera-custo-extra-em-janeiro | G1: https://g1.globo.com/economia/noticia/2026/12/23/conta-de-luz-aneel-mantem-bandeira-tarifaria-verde-em-janeiro.ghtml | Poder360: https://www.poder360.com.br/poder-energia/conta-de-luz-tera-bandeira-verde-pelo-4o-mes-seguido-em-janeiro/ | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/aneel-mantem-bandeira-verde-para-contas-de-luz-em-janeiro.shtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O mês de janeiro continuará sem cobrança de taxa extra nas contas de energia elétrica dos brasileiros. A Agência Nacional de Energia Elétrica (Aneel) manteve a bandeira tarifária verde pelo quarto mês seguido.
+
+Segundo a Aneel, a manutenção da bandeira verde reflete as condições favoráveis de geração de energia no país, que torna menos necessário a geração de energia termelétrica, mais cara.
+
+"O volume atual de chuvas e os níveis dos reservatórios das usinas hidrelétricas do país permitem que a bandeira verde, que está em vigor desde outubro, permaneça acionada no mês de janeiro. ", explica a agência.
+
+Criado em 2015 pela Aneel, o sistema de bandeiras tarifárias reflete os custos variáveis da geração de energia elétrica. Divididas em cores, as bandeiras indicam quanto está custando para o SIN gerar a energia usada nas residências, em estabelecimentos comerciais e nas indústrias.
+
+As cores das bandeiras tarifárias são definidas a partir da previsão de variação do custo da energia em cada mês.
+
+Quando a conta de luz é calculada pela bandeira verde, não há nenhum acréscimo. Quando são aplicadas as bandeiras vermelha ou amarela, a conta sofre acréscimos de acordo com o consumo de cada cliente.
+
+--- Texto da reportagem (G1) ---
+A Agência Nacional de Energia Elétrica ( Aneel ) anunciou nesta quarta-feira (23) que a bandeira tarifaria para janeiro de 2027 será verde. Isso quer dizer que a conta de luz não terá valor adicional.
+
+"O volume atual de chuvas e os níveis dos reservatórios das usinas hidrelétricas do País permitem que a bandeira verde, que está em vigor desde outubro, permaneça acionada no mês de janeiro", disse a agência em nota.
+
+A bandeira tarifária sinaliza ao consumidor os custos reais da geração de energia no país. Quando a geração fica mais cara, a cobrança extra é aplicada automaticamente nas contas.
+
+A ANEEL reforçou que, mesmo com condições favoráveis de geração de energia, é crucial manter bons hábitos de consumo para evitar desperdícios e contribuir para a sustentabilidade do setor elétrico.
+
+💡 O sistema de cores da Aneel sinaliza as condições de geração de energia. Se chove pouco e as hidrelétricas geram menos, é preciso acionar usinas termelétricas, que são mais caras.
+
+💡 Para pagar por essas usinas, a Aneel aciona as bandeiras amarela, vermelha 1 ou vermelha 2, com taxas extras na conta de luz.
+
+Cada bandeira tarifária acionada pela Aneel pode gerar um custo extra ao consumidor:
+
+•🟩bandeira verde (condições favoráveis de geração de energia) – sem custo extra;
+
+•🟨bandeira amarela (condições menos favoráveis) – R$ 18,85 por MWh (megawatt-hora) utilizado (ou R$ 1,88 a cada 100kWh);
+
+•🟥bandeira vermelha patamar 1 (condições desfavoráveis) – R$ 44,63 por MWh utilizado (ou R$ 4,46 a cada 100 kWh);
+
+•🟥bandeira vermelha patamar 2 (condições muito desfavoráveis) – R$ 78,77 por MWh utilizado (ou R$ 7,87 a cada 100 kWh).
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Lula anuncia Camilo Santana como novo chefe da Casa Civil e outros oito ministros do governo
+
+Tadeu Schmidt reage a rumores sobre elenco do BBB 27: 'Gente que morreu em Avenida Brasil?'
+
+Presidente já anunciou 18 ministros do próximo governo; veja os confirmados
+
+Enchentes atingem 82% das cidades de Mato Grosso do Sul e deixam 2 mortos
+
+Além de RJ, outros 5 estados também aumentaram salários de governadores
+
+Câmara do DF aprova criação de empresa pública para assumir dívidas do BRB
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Wellington Dias deixará ministério para ser líder do governo no Senado
+Deram: Valor, G1, Folha, CNN Brasil, Agência Brasil, Estadão (6 veículos)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O senador Wellington Dias (PT-PI) deixará o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) para assumir a liderança do governo no Senado. Dias ocupou a pasta ao longo dos quatro anos do atual mandato do presidente Luiz Inácio Lula da Silva. Em nota divulgada nesta quarta-feira (23), a assessoria do parlamentar confirmou o convite do presidente e destacou a disposição do senador em aprovar os projetos prioritários do governo na próxima legislatura. Notícias relacionadas: BNDES seleciona instituições para o Restaura Rio Doce. Camilo Santana assume Casa Civil;...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/wellington-dias-deixara-ministerio-para-ser-lider-do-governo-no-senado | Valor: https://valor.globo.com/politica/noticia/2026/12/23/wellington-dias-ser-lder-do-governo-no-senado.ghtml | G1: https://g1.globo.com/pi/piaui/noticia/2026/12/23/wellington-dias-lideranca-governo-senado-convite-lula.ghtml | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/blogs/brasilia-hoje/2026/12/wellington-dias-deixara-ministerio-do-desenvolvimento-social-e-assumira-lideranca-do-governo-no-senado.shtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O senador Wellington Dias (PT-PI) deixará o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) para assumir a liderança do governo no Senado.
+
+Dias ocupou a pasta ao longo dos quatro anos do atual mandato do presidente Luiz Inácio Lula da Silva. Em nota divulgada nesta quarta-feira (23), a assessoria do parlamentar confirmou o convite do presidente e destacou a disposição do senador em aprovar os projetos prioritários do governo na próxima legislatura.
+
+"Wellington Dias recebe a nova missão com entusiasmo e senso de responsabilidade. Com muito diálogo e articulação política, trabalhará para fortalecer a base do governo, construir consensos e garantir a aprovação das propostas e dos projetos prioritários do presidente Lula ", informou.
+
+Em breve balanço à frente do MDS, Wellington Dias destacou o fato de o Brasil ter saído novamente do Mapa da Fome da ONU e ter alcançado o menor índice de pobreza da série histórica medida pelo Instituto Brasileiro de Geografia e Estatística (IBGE).
+
+A pasta que cuida da área social, incluindo programas como o Bolsa Família, será comandada a partir do ano que vem pela deputada federal Gleisi Hoffmann (PT-PR), cuja indicação por Lula também foi oficializada nesta quarta-feira pelo Palácio do Planalto, juntamente com outros nove nomes de integrantes da Esplanada dos Ministérios do próximo governo.
+
+--- Texto da reportagem (Valor) ---
+O ministro do Desenvolvimento Social, Wellington Dias , retomará seu mandato de senador pelo PT do Piauí e assumirá a liderança do governo no Senado, segundo confirmou sua assessoria. Dias irá substituir a senadora Teresa Leitão (PT-PE), que ocupou a função por poucos meses, depois do afastamento de Jaques Wagner (PT-BA), envolvido no escândalo do Banco Master .
+
+É a primeira vez, nos 81 anos da história da ONU, que uma mulher assume a Secretária-Geral da entidade
+
+A nova etapa estará em vigor até 29 de dezembro, com limites de até R$ 50 milhões para a Samsung, R$ 60 milhões para a Electrolux e R$ 90 milhões para a Whirlpool
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: 2026: um ano de avanços trabalhistas e novas oportunidades para os brasileiros
+Deram: Agência Senado (1 veículo)
+Polêmica: 🔥 (abuso)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, nova regra, moradora, trabalhadora, mãe, família, condomínio). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Mudanças importantes no cenário trabalhista brasileiro marcaram 2026. Medidas que durante décadas estiveram no centro das reivindicações de diferentes categorias profissionais foram aprovadas pelo Congresso Nacional e começaram a se transformar em direitos. Entre os principais destaques estão o fim da escala 6x1, a ampliação gradual da licença-paternidade e a criação de novas oportunidades para os microempreendedores individuais (MEIs). As mudanças não se limitam aos trabalhadores com carteira assinada. As medidas ampliam direitos relacionados à convivência familiar, à proteção social e às...
+Links: Agência Senado: https://www12.senado.leg.br/noticias/materias/2026/12/23/2026-um-ano-de-avancos-trabalhistas-e-novas-oportunidades-para-os-brasileiros
+
+--- Texto da reportagem (Agência Senado) ---
+Compartilhe este conteúdo no Whatsapp Compartilhe este conteúdo no Facebook Compartilhe este conteúdo no X Compartilhe este conteúdo no Telegram Compartilhe este conteúdo no Linkedin
+
+Mudanças importantes no cenário trabalhista brasileiro marcaram 2026. Medidas que durante décadas estiveram no centro das reivindicações de diferentes categorias profissionais foram aprovadas pelo Congresso Nacional e começaram a se transformar em direitos. Entre os principais destaques estão o fim da escala 6x1, a ampliação gradual da licença-paternidade e a criação de novas oportunidades para os microempreendedores individuais (MEIs).
+
+As mudanças não se limitam aos trabalhadores com carteira assinada. As medidas ampliam direitos relacionados à convivência familiar, à proteção social e às condições para o exercício de atividades por conta própria e a manutenção de pequenos negócios. Parte das novas regras, no entanto, terá efeitos somente a partir de 2027 ou 2028.
+
+A senadora Zenaide Maia (PSD-RN) celebrou as conquistas dos trabalhadores. Entre os avanços, ela citou a Emenda Constitucional 141, de 2026 , que estabeleceu dois dias de repouso semanal remunerado, e a Lei Complementar 238, de 2026 , que alterou as regras para os microempreendedores individuais. Entre as novidades para os MEIs estão o aumento gradual do limite de faturamento anual, a possibilidade de contratação de até dois empregados e a remissão de débitos com a União, observadas as condições legais.
+
+— A gente caminhou bem. Acabar com essa escala, na qual o trabalhador cumpria uma jornada de seis dias com apenas um para descansar, era uma obrigação porque sempre foi algo desumano. Estamos falando de uma conquista de homens e mulheres, mas principalmente das mães solo, que precisam e merecem mais tempo com seus filhos. Outra vitória, claro, a aprovação da lei complementar que vai estimular o micro e o pequeno empresário. É ele quem gera emprego e renda e tem um olhar diferenciado para o trabalhador do nosso país — salientou Zenaide em entrevista à Agência Senado .
+
+Outro avanço na área trabalhista foi a aprovação da Lei 15.371, de 2026 , que ampliou a licença-paternidade e instituiu o salário-paternidade no âmbito da Previdência Social. A legislação estabelece o aumento gradual do afastamento: serão 10 dias a partir de janeiro de 2027, 15 dias em 2028 e até 20 dias em 2029. A última etapa está condicionada ao cumprimento de metas fiscais. A mudança também contempla situações de adoção e guarda judicial para fins de adoção.
+
+Em entrevista à Agência Senado , o senador Izalci Lucas (PL-DF) considerou importantes as medidas aprovadas pelo Congresso em prol dos trabalhadores em 2026. Ele afirmou que as novas leis aumentam custos para as empresas, mas ressaltou a importância de cuidar da qualidade de vida dos trabalhadores.
+
+— Assim como as mães têm direito ao salário-maternidade e ao descanso, os pais também têm. Afinal, nós também participamos. Então, essa aprovação é totalmente justa para eles poderem acompanhar os primeiros dias de seus filhos. Mas o que o governo precisa agora é cuidar do transporte público. Se agimos com justiça por um lado, precisamos de justiça por outro. Não é justo um trabalhador gastar duas horas de trânsito para chegar ao serviço e outras duas horas para retornar à sua casa — avaliou o senador.
+
+A agenda de proteção social também incluiu a Lei 15.455, de 2026 , que estabeleceu medidas de proteção e acolhimento para trabalhadores resgatados de condições análogas à escravidão. A norma prevê, entre outras medidas, seis parcelas de seguro-desemprego especial, no valor de um salário mínimo cada, e prioridade no acesso ao Bolsa Família, desde que atendidos os critérios de elegibilidade. A legislação também reforça a proteção de trabalhadores domésticos contra abusos, violência e exploração.
+
+Uma das principais mudanças trabalhistas de 2026 foi a promulgação da Emenda Constitucional 141 , que alterou a Constituição para garantir dois dias de repouso semanal remunerado, um deles preferencialmente aos domingos, e reduzir progressivamente a jornada máxima de trabalho. A mudança ficou conhecida como fim da escala 6x1, na qual o trabalhador cumpre seis dias de serviço para um de descanso.
+
+A nova regra estabelece que a jornada normal não poderá ultrapassar oito horas diárias e 40 horas semanais. A redução será implementada gradualmente, começando com o limite intermediário de 42 horas semanais. A diminuição da carga horária não poderá provocar redução salarial, inclusive dos pisos das categorias profissionais.
+
+A mudança alcança especialmente os trabalhadores que cumprem jornadas organizadas em seis dias de trabalho e um de descanso. Entre os setores que deverão sentir os efeitos da nova regra estão:
+
+Comércio: vendedores, operadores de caixa, atendentes e funcionários de supermercados e lojas.
+
+Serviços: trabalhadores de restaurantes, hotéis, bares, salões de beleza e estabelecimentos de atendimento ao público.
+
+Indústria: profissionais submetidos a escalas de produção e turnos de trabalho.
+
+Logística e transporte: trabalhadores de centros de distribuição, armazéns e operações que funcionam continuamente.
+
+Limpeza e conservação: profissionais que atuam em empresas, condomínios e serviços terceirizados.
+
+A emenda também permite que acordos e convenções coletivas estabeleçam regimes compensatórios para determinadas atividades, desde que assegurem, em média, dois dias de repouso remunerado no mês e pelo menos um dia de descanso a cada período máximo de uma semana de trabalho. A legislação poderá ainda disciplinar regimes diferenciados, respeitados os limites constitucionais.
+
+A implementação das mudanças na jornada foi dividida em duas etapas, contadas a partir da publicação da emenda, em 16 de outubro de 2026.
+
+=== NOTÍCIA 5 · editoria sugerida: Economia e Mercados ===
+Título: Novas bombas de combustível do Brasil prometem dificultar fraudes
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (fraude)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, multa de, consumidor, motorista, bairro). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Posto de combustível no bairro Vila Caiçara, em Praia Grande (SP) foi alvo da operação. Leandro Guedes As bombas de combustível dos postos brasileiros terão de ser trocadas ou modernizadas até 31 de dezembro de 2031. As novas regras foram aprovadas pelo Conselho Nacional de Metrologia, Normalização e Qualidade Industrial (Conmetro). O objetivo é garantir que o motorista receba a quantidade de combustível que aparece no visor. Para isso, as bombas terão segurança criptográfica, uma tecnologia que protege o software e os dados de medição contra alterações. A medida também reduz o risco de...
+Links: G1: https://g1.globo.com/carros/noticia/2026/12/23/novas-bombas-de-combustivel.ghtml
+
+--- Texto da reportagem (G1) ---
+Posto de combustível no bairro Vila Caiçara, em Praia Grande (SP) foi alvo da operação. — Foto: Leandro Guedes
+
+As bombas de combustível dos postos brasileiros terão de ser trocadas ou modernizadas até 31 de dezembro de 2031. As novas regras foram aprovadas pelo Conselho Nacional de Metrologia, Normalização e Qualidade Industrial (Conmetro).
+
+O objetivo é garantir que o motorista receba a quantidade de combustível que aparece no visor . Para isso, as bombas terão segurança criptográfica, uma tecnologia que protege o software e os dados de medição contra alterações. A medida também reduz o risco de fraudes eletrônicas.
+
+A troca será gradual, e as bombas mais antigas terão os prazos mais curtos. Os postos inaugurados a partir de 180 dias após a publicação das regras já terão de usar equipamentos com a nova proteção.
+
+As regras também definem punições para quem fraudar a medição. Em caso de fraude, o responsável pela bomba fica sujeito a multa de R$ 1 milhão a R$ 1,5 milhão e à troca imediata de todas as bombas por modelos que seguem as novas exigências.
+
+As novas regras querem impedir que alguém mexa no equipamento sem autorização, seja nas peças, seja nos sistemas eletrônicos. Na prática, as mudanças são estas:
+
+Proteção do software : os sistemas que registram o volume abastecido terão segurança criptográfica, que dificulta a manipulação dos dados. Etiqueta no visor : as bombas que cumprirem os requisitos de proteção vão exibir a frase "BOMBA COM PROTEÇÃO DE SOFTWARE" . O aviso ficará perto do visor, em local fácil de ler, e não poderá cobrir as informações obrigatórias. Consulta eletrônica : o Inmetro tem 180 dias para criar uma identificação visual padronizada para as bombas regularizadas. Ela terá um código ou outra ferramenta que permita ao consumidor checar se o equipamento é autêntico e se está em situação regular. Dados públicos : o Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) vai divulgar informações sobre as bombas instaladas no país no Portal Único da Infraestrutura da Qualidade.
+
+Um dos tipos de fraude é a bomba marcar mais combustível do que coloca no tanque. O motorista paga por litros que não recebe.
+
+"Quem abastece tem o direito de receber cada litro pelo qual pagou. Quando a bomba registra mais combustível do que entrega, o consumidor perde dinheiro", disse em nota o secretário nacional de Petróleo, Gás Natural e Biocombustíveis, Renato Dutra.
+
+Com a criptografia, ficará mais difícil alterar a medição . Além disso, as regras endurecem o controle sobre as bombas usadas e reformadas, para que equipamentos irregulares não voltem a funcionar:
+
+Interdição imediata : se houver indício de fraude ou erro de medição acima de 5% do volume, a bomba será interditada na hora e não poderá passar por conserto ou reforma. A interdição dura até o fim do processo administrativo. Fim da bomba fraudada : se a irregularidade for confirmada, o equipamento terá de ser substituído por um modelo com proteção criptográfica. A bomba antiga não poderá ser reinstalada nem ter as peças reaproveitadas. Proibição de reforma : uma bomba flagrada com fraude não poderá ser reformada, mesmo que tenha sido vendida ou levada para outro posto. Infração gravíssima : a fraude na medição passa a ser considerada infração gravíssima. O mesmo vale para o uso de bomba com erro de medição acima de 10% da carga nominal, em prejuízo do consumidor. Punição para quem faz a manutenção : a empresa autorizada a consertar bombas que participar da fraude poderá ter a autorização suspensa ou cancelada.
+
+As regras também preveem fiscalização integrada entre diferentes órgãos e mais troca de informações entre eles.
+
+O Inmetro tem 60 dias para se articular com a Agência Nacional do Petróleo ( ANP ) e compartilhar dados sobre as bombas. Os postos que ainda usam bombas sem criptografia terão prioridade na fiscalização.
+
+Para Pedro Ivo, secretário de Competitividade e Política Regulatória do MDIC, a proteção criptográfica deve ajudar a garantir a concorrência leal, combater a sonegação e defender os consumidores.
+
+Os postos ainda poderão reformar bombas antigas, mas só seguindo uma série de exigências:
+
+O serviço só poderá ser feito por empresa autorizada pelo Inmetro. Será obrigatório usar peças originais ou que sigam as especificações do fabricante. Se faltar alguma peça original no mercado, a bomba terá de ser retirada de uso. Ficará proibido alterar o projeto , a configuração ou o software do equipamento. A bomba precisa ter o número de série legível e a placa original preservada. Cada reforma terá de ser registrada em uma ordem de serviço , com fotos, notas fiscais das peças trocadas e o histórico de transferências do equipamento. Depois da reforma, a bomba vai receber uma placa com a inscrição "INSTRUMENTO REFORMADO" e só poderá voltar a funcionar depois de ser aprovada em uma nova verificação.
+
+A reforma não muda a data de fabricação da bomba nem adia o prazo para a troca . Ela também não dá ao posto o direito de usar a etiqueta de proteção de software.
+
+Nos postos, o cronograma das bombas que ainda não foram adaptadas depende do ano de fabricação. O ano indicado é o último em que o equipamento poderá passar pela verificação:
+
+Bombas fabricadas até 2007 : 2028. Bombas fabricadas de 2008 a 2011 : 2029. Bombas fabricadas de 2012 a 2015 : 2030. B ombas fabricadas de 2016 a 2027 : 2031.
+
+Os prazos foram definidos por uma portaria do Inmetro, que alterou uma norma de 2022 sobre bombas de combustível.
+
+A iniciativa foi coordenada pelo MDIC em parceria com o Inmetro e está alinhada às diretrizes do Conselho Nacional de Política Energética (CNPE) para combater fraudes e adulteração no mercado de combustíveis.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Lula anuncia Camilo Santana como novo chefe da Casa Civil e outros oito ministros do governo
+
+Tadeu Schmidt reage a rumores sobre elenco do BBB 27: 'Gente que morreu em Avenida Brasil?'
+
+=== NOTÍCIA 6 · editoria sugerida: Economia e Mercados ===
+Título: Postos terão bombas de combustível com proteção contra fraude; veja o que muda para o motorista
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (fraude)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, multa de, consumidor, motorista, bairro). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Bombas de combustível com novas tecnologias devem dificultar fraudes no Brasil. Divulgação / GM Quem abastece o carro vai passar a encontrar nos postos bombas de combustível com proteção contra fraudes. Pelas novas regras aprovadas pelo Conselho Nacional de Metrologia, Normalização e Qualidade Industrial (Conmetro), todas as bombas do país terão de ser trocadas ou modernizadas até 31 de dezembro de 2031. O objetivo é garantir que o motorista receba a quantidade de combustível que aparece no visor. Para isso, as bombas terão segurança criptográfica, uma tecnologia que protege o software e os...
+Links: G1: https://g1.globo.com/carros/noticia/2026/12/24/postos-terao-bombas-de-combustivel-com-protecao-contra-fraude-veja-o-que-muda-para-o-motorista.ghtml
+
+--- Texto da reportagem (G1) ---
+Bombas de combustível com novas tecnologias devem dificultar fraudes no Brasil. — Foto: Divulgação / GM
+
+Quem abastece o carro vai passar a encontrar nos postos bombas de combustível com proteção contra fraudes . Pelas novas regras aprovadas pelo Conselho Nacional de Metrologia, Normalização e Qualidade Industrial (Conmetro), todas as bombas do país terão de ser trocadas ou modernizadas até 31 de dezembro de 2031.
+
+O objetivo é garantir que o motorista receba a quantidade de combustível que aparece no visor. Para isso, as bombas terão segurança criptográfica, uma tecnologia que protege o software e os dados de medição contra alterações. A medida também reduz o risco de fraudes eletrônicas.
+
+A troca será gradual, e as bombas mais antigas terão os prazos mais curtos. Os postos inaugurados a partir de 180 dias após a publicação das regras já terão de usar equipamentos com a nova proteção. Os motoristas terão identificação visível das bombas e poderão consultar se o equipamento está regularizado.
+
+As regras também definem punições para quem fraudar a medição . Em caso de fraude, o responsável pela bomba fica sujeito a multa de R$ 1 milhão a R$ 1,5 milhão e à troca imediata de todas as bombas por modelos que seguem as novas exigências.
+
+Um dos tipos de fraude é a bomba marcar mais combustível do que coloca no tanque . Nesse caso, o motorista paga por litros que não recebe.
+
+"Quem abastece tem o direito de receber cada litro pelo qual pagou. Quando a bomba registra mais combustível do que entrega, o consumidor perde dinheiro", disse em nota o secretário nacional de Petróleo, Gás Natural e Biocombustíveis, Renato Dutra.
+
+As novas regras querem impedir que alguém mexa no equipamento sem autorização, seja nas peças, seja nos sistemas eletrônicos. Com a criptografia, ficará mais difícil alterar a medição.
+
+O consumidor vai ganhar formas de identificar se a bomba em que está abastecendo segue as novas exigências:
+
+Etiqueta no visor : as bombas que cumprirem os requisitos de proteção vão exibir a frase "BOMBA COM PROTEÇÃO DE SOFTWARE" . O aviso ficará perto do visor, em local fácil de ler, e não poderá cobrir as informações obrigatórias. Consulta eletrônica : o Inmetro tem 180 dias para criar uma identificação visual padronizada para as bombas regularizadas . Ela terá um código ou outra ferramenta que permita ao consumidor checar se o equipamento é autêntico e se está em situação regular. Dados públicos : o Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) vai divulgar informações sobre as bombas instaladas no país no Portal Único da Infraestrutura da Qualidade.
+
+Os postos ainda poderão reformar bombas antigas, mas só seguindo uma série de exigências:
+
+O serviço só poderá ser feito por empresa autorizada pelo Inmetro. Será obrigatório usar peças originais ou que sigam as especificações do fabricante. Se faltar alguma peça original no mercado, a bomba terá de ser retirada de uso. Ficará proibido alterar o projeto , a configuração ou o software do equipamento. A bomba precisa ter o número de série legível e a placa original preservada. Cada reforma terá de ser registrada em uma ordem de serviço , com fotos, notas fiscais das peças trocadas e o histórico de transferências do equipamento. Depois da reforma, a bomba vai receber uma placa com a inscrição "INSTRUMENTO REFORMADO" e só poderá voltar a funcionar depois de ser aprovada em uma nova verificação.
+
+A reforma não muda a data de fabricação da bomba nem adia o prazo para a troca . Ela também não dá ao posto o direito de usar a etiqueta de proteção de software.
+
+Posto de combustível no bairro Vila Caiçara, em Praia Grande (SP) foi alvo da operação. — Foto: Leandro Guedes
+
+Além da multa, as regras endurecem o controle sobre as bombas usadas e reformadas, para que equipamentos irregulares não voltem a funcionar:
+
+Interdição imediata : se houver indício de fraude ou erro de medição acima de 5% do volume, a bomba será interditada na hora e não poderá passar por conserto ou reforma. A interdição dura até o fim do processo administrativo. Fim da bomba fraudada : se a irregularidade for confirmada, o equipamento terá de ser substituído por um modelo com proteção criptográfica. A bomba antiga não poderá ser reinstalada nem ter as peças reaproveitadas. Proibição de reforma : uma bomba flagrada com fraude não poderá ser reformada, mesmo que tenha sido vendida ou levada para outro posto. Infração gravíssima : a fraude na medição passa a ser considerada infração gravíssima. O mesmo vale para o uso de bomba com erro de medição acima de 10% da carga nominal, em prejuízo do consumidor. Punição para quem faz a manutenção : a empresa autorizada a consertar bombas que participar da fraude poderá ter a autorização suspensa ou cancelada.
+
+As regras também preveem fiscalização integrada entre diferentes órgãos e mais troca de informações entre eles.
+
+O Inmetro tem 60 dias para se articular com a Agência Nacional do Petróleo ( ANP ) e compartilhar dados sobre as bombas. Os postos que ainda usam bombas sem criptografia terão prioridade na fiscalização.
+
+"O uso de segurança criptográfica nesses equipamentos promoverá a concorrência leal, o combate à sonegação e a defesa dos consumidores de forma efetiva”, afirma em nota Pedro Ivo, secretário de Competitividade e Política Regulatória (SCPR) do Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC).
+
+Nos postos, o cronograma das bombas que ainda não foram adaptadas depende do ano de fabricação. O ano indicado é o último em que o equipamento poderá passar pela verificação:
+
+Bombas fabricadas até 2007 : até 2028. Bombas fabricadas de 2008 a 2011 : até 2029. Bombas fabricadas de 2012 a 2015 : até 2030. B ombas fabricadas de 2016 a 2027 : até 2031.
+
+Os prazos foram definidos por uma portaria do Inmetro, que alterou uma norma de 2022 sobre bombas de combustível.
+
+=== NOTÍCIA 7 · editoria sugerida: Rio de Janeiro ===
+Título: Espetáculos natalinos, colônias de férias e mais: o que fazer com as crianças no Rio
+Deram: O Globo Rio (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, o que fazer, aluna, moradora, criança, família, escola). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Com a chegada do Natal e festas de fim de ano, a programação está enxuta, mas ainda tem boas dicas para curtir o fim de semana em clima natalino com as crianças, além de colônia de férias, atividades, peças temáticas e mais. Confira o que fazer com as crianças nesta semana no Rio, de 24 a 30 de dezembro Percy Jackson no teatro: musical protagonizado por João Lucas estreia no Rio em janeiro; veja como comprar Teatro ‘Fantástico Natal do Mickey’. Mickey e Minnie organizam uma festa e convidam príncipes e princesas do Reino dos Contos de Fadas. Mas um personagem acaba ficando de fora, dando...
+Links: O Globo Rio: https://oglobo.globo.com/rioshow/infantil/guia/espetaculos-natalinos-colonias-de-ferias-e-mais-o-que-fazer-com-as-criancas-no-rio.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+Com a chegada do Natal e festas de fim de ano, a programação está enxuta, mas ainda tem boas dicas para curtir o fim de semana em clima natalino com as crianças, além de colônia de férias, atividades, peças temáticas e mais. Confira o que fazer com as crianças nesta semana no Rio, de 24 a 30 de dezembro
+
+Percy Jackson no teatro: musical protagonizado por João Lucas estreia no Rio em janeiro; veja como comprar
+
+‘Fantástico Natal do Mickey’. Mickey e Minnie organizam uma festa e convidam príncipes e princesas do Reino dos Contos de Fadas. Mas um personagem acaba ficando de fora, dando início a uma confusão natalina. Teatro Vannucci, Shopping da Gávea. Sáb e dom, às 16h. R$ 60 (meia). ‘O Grinch: uma história de Natal’. A história de uma criatura verde que odeia o Natal. Teatro Vannucci, Shopping da Gávea. Sáb e dom, às 17h. R$ 60 (meia). Únicas apresentações. ‘Os Saltimbancos’. Montagem de Maria Lucia Priolli do musical de Chico Buarque ganha versão natalina. Teatro Brigitte Blair, Copacabana. Sáb e dom, às 17h. R$ 50 (meia). Únicas apresentações.
+
+CCBB Educativo – Lugar de Encontros. Programação com oficinas inspiradas nas exposições em cartaz, contação de histórias e experiências para bebês e crianças. CCBB, Centro. Horário especial até 3 de janeiro: sáb e dom, das 9h às 20h.
+
+=== NOTÍCIA 8 · editoria sugerida: Economia e Mercados ===
+Título: Abono PIS/Pasep 2026: R$ 263 milhões ainda estão disponíveis para saque; veja como retirar
+Deram: G1, Folha (2 veículos)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, quem tem direito, trabalhadora, servidora). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Mais de 276 mil trabalhadores ainda não sacaram o abono salarial; veja como receber Mais de 239 mil trabalhadores ainda não tinham sacado o abono salarial PIS/Pasep de 2026 até 22 de dezembro, segundo os dados mais recentes disponíveis. Ao todo, R$ 263,3 milhões ainda estão disponíveis para saque, segundo levantamento do Ministério do Trabalho e Emprego (MTE). 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 O prazo para sacar o benefício termina em 30 de dezembro. O abono é pago a trabalhadores da iniciativa privada e servidores públicos que cumprem os requisitos do programa. 💵 O...
+Links: G1: https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/24/abono-pispasep-2026-veja-como-retirar.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trabalhadores-podem-sacar-r-263-mi-do-abono-do-pispasep-ate-dia-30-veja-quem-tem-direito.shtml
+
+--- Texto da reportagem (G1) ---
+R$ 263,3 milhões do abono PIS/Pasep de 2026 estão disponíveis para mais de 265 mil trabalhadores. O prazo final para o saque termina em 30 de dezembro.
+
+O benefício é pago pela Caixa e Banco do Brasil. Têm direito trabalhadores ativos por 30 dias em 2024 com média salarial de até 2 salários mínimos.
+
+Após o prazo de 30 de dezembro, os valores serão devolvidos ao FAT. A recuperação posterior exigirá solicitação de pagamento ao Ministério do Trabalho.
+
+Em novembro, o governo liberou lote extra de R$ 156,54 milhões. Até o mês passado, foram pagos 26,5 milhões de benefícios, atingindo 98,97% do previsto.
+
+Mais de 276 mil trabalhadores ainda não sacaram o abono salarial; veja como receber
+
+Mais de 239 mil trabalhadores ainda não tinham sacado o abono salarial PIS / Pasep de 2026 até 22 de dezembro, segundo os dados mais recentes disponíveis.
+
+Ao todo, R$ 263,3 milhões ainda estão disponíveis para saque, segundo levantamento do Ministério do Trabalho e Emprego (MTE).
+
+O prazo para sacar o benefício termina em 30 de dezembro. O abono é pago a trabalhadores da iniciativa privada e servidores públicos que cumprem os requisitos do programa.
+
+💵 O pagamento é feito pela Caixa Econômica Federal , no caso do Programa de Integração Social (PIS), e pelo Banco do Brasil , para quem tem direito ao Programa de Formação do Patrimônio do Servidor Público (Pasep).
+
+Em geral, têm direito ao abono os trabalhadores que trabalharam por pelo menos 30 dias no ano-base e receberam, em média, até dois salários mínimos por mês. (veja os requisitos abaixo)
+
+Os trabalhadores podem consultar o banco responsável pelo pagamento, a data de liberação e os valores disponíveis, inclusive de anos anteriores, pelo aplicativo Carteira de Trabalho Digital ou pelo portal gov.br . (veja como consultar abaixo)
+
+Depois de 30 de dezembro, os valores que não forem sacados serão devolvidos ao Fundo de Amparo ao Trabalhador (FAT), conforme as regras do programa.
+
+Ainda será possível receber o dinheiro, mas o trabalhador precisará solicitar o pagamento pelos canais do Ministério do Trabalho.
+
+Até o mês passado, foram pagos 26,5 milhões de benefícios, que somaram R$ 33,1 bilhões . O volume corresponde a 98,97% do total de pagamentos previstos para o calendário deste ano.
+
+O abono salarial de 2026 é referente ao ano-base 2024. Para receber o benefício, o trabalhador precisa cumprir os seguintes requisitos:
+
+Estar cadastrado no PIS/Pasep há pelo menos cinco anos , contados a partir do primeiro vínculo com empregador contribuinte; Ter recebido remuneração média mensal de até R$ 2.766 em 2024 ; Ter trabalhado por pelo menos 30 dias , consecutivos ou não, durante 2024; Ter os dados informados corretamente pelo empregador no e-Social.
+
+O trabalhador pode verificar se tem direito ao benefício, consultar o valor disponível e conferir a situação do pagamento por dois canais:
+
+Quem pediu revisão do benefício por meio de recurso administrativo terá os pagamentos emitidos no dia 15 de cada mês ou no primeiro dia útil seguinte.
+
+As informações sobre os recursos podem ser consultadas a partir do dia 5 nos canais digitais do governo federal.
+
+O pagamento é feito pela Caixa Econômica Federal ou pelo Banco do Brasil , dependendo do vínculo do trabalhador.
+
+O dinheiro é depositado prioritariamente em conta-corrente, poupança ou conta digital do trabalhador, caso ele tenha uma dessas modalidades no banco.
+
+Outra possibilidade é o recebimento pelo aplicativo Caixa TEM, por meio de uma Conta Poupança Social Digital aberta automaticamente pela instituição.
+
+Agências da Caixa; Casas lotéricas; Terminais de autoatendimento; Correspondentes Caixa Aqui; Outros canais disponibilizados pelo banco. Pasep (Banco do Brasil)
+
+Quem não é correntista do Banco do Brasil pode receber por transferência bancária (TED), PIX ou atendimento presencial nas agências. A opção presencial está disponível para trabalhadores que não têm chave PIX.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Lula anuncia Camilo Santana como novo chefe da Casa Civil e outros oito ministros do governo
+
+Tadeu Schmidt reage a rumores sobre elenco do BBB 27: 'Gente que morreu em Avenida Brasil?'
+
+Presidente já anunciou 18 ministros do próximo governo; veja os confirmados
+
+Enchentes atingem 82% das cidades de Mato Grosso do Sul e deixam 2 mortos
+
+Além de RJ, outros 5 estados também aumentaram salários de governadores
+
+Câmara do DF aprova criação de empresa pública para assumir dívidas do BRB
+
+--- Texto da reportagem (Folha) ---
+Estudante de jornalismo na Faap, é estagiário em Economia desde dezembro de 2026 \r\n", "image": "", "sameAs": ["https://www1.folha.uol.com.br/autores/marcelo-carcelen.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2023/11/21/1700588960655ceda02789c_1700588960_3x2_md.jpg", "creator": { "@type": "Person", "name": "Gabriel Cabral" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885395624609596", "articlePublishTime": "2026-12-24T04:00:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Marcelo Carcelen", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Quase 240 mil abonos salariais do PIS/Pasep ainda não foram sacados, segundo o MTE (Ministério do Trabalho e Emprego). O valor disponível soma cerca de R$ 263,3 milhões, e o prazo para retirar o dinheiro termina na quarta-feira (30).
+
+São Paulo concentra o maior número de abonos esquecidos (33.344), à frente de Minas Gerais (31.940) e Rio de Janeiro (19.965). Até segunda-feira (21), 99,11% dos pagamentos previstos para 2026 haviam sido feitos, em um total de R$ 33,16 bilhões.
+
+trabalharam formalmente por pelo menos 30 dias em 2024, o ano-base de pagamento
+
+Acesse https://servicos.mte.gov.br/spme-v2/#/login e clique em "Entrar com gov.br"
+
+Informe o CPF e a senha do Gov.br. Quem não tem cadastro pode criar a conta na hora
+
+Baixe o aplicativo Carteira de Trabalho Digital e entre com CPF e senha do Gov.br;
+
+Toque em "Benefícios", no menu na parte de baixo da tela, e depois em "Abono Salarial";
+
+Procure o exercício de 2026 para saber o valor, a data de pagamento e o banco responsável.
+
+É possível tirar dúvidas na Central Alô Trabalho, pelo telefone 158, de segunda a sábado, das 7h às 22h.
+
+O PIS, destinado a trabalhadores da iniciativa privada, é pago pela Caixa Econômica Federal . Quem tem conta no banco recebe o crédito automaticamente. Quem não tem pode sacar em agências, lotéricas, caixas eletrônicos e correspondentes Caixa Aqui.
+
+O Pasep, destinado a servidores públicos, é pago pelo Banco do Brasil . Clientes recebem o valor diretamente na conta. Os que não têm conta podem receber por Pix ou TED, ou sacar em uma agência, com documento oficial com foto.
+
+Desde o início de 2026, o PIS/Pasep passou a contar com novas regras para de acesso ao abono . O principal ponto é a mudança no limite de renda que dá direito ao benefício, que deixa de ser vinculado a dois salários mínimos e passa a ser corrigido pela inflação medida pelo INPC (Índice Nacional de Preços ao Consumidor), conforme emenda constitucional aprovada em 2024.
+
+=== NOTÍCIA 9 · editoria sugerida: Brasil ===
+Título: ‘Dizem que atrapalhamos o progresso’: a pressão sobre o quilombo que denunciou mina de lítio em Minas Gerais
+Deram: Repórter Brasil (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (moradora, comunidade). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Mineradora Sigma Lithium é alvo de ação de comunidade quilombola por operar megamina de lítio sem consulta a moradores; empresa também é investigada pelo Ministério Público de Minas Gerais por impactos socioambientais The post ‘Dizem que atrapalhamos o progresso’: a pressão sobre o quilombo que denunciou mina de lítio em Minas Gerais appeared first on Repórter Brasil .
+Links: Repórter Brasil: https://reporterbrasil.org.br/2026/12/dizem-que-atrapalhamos-o-progresso-a-pressao-sobre-o-quilombo-que-denunciou-mina-de-litio/
+
+--- Texto da reportagem (Repórter Brasil) ---
+QUILOMBOLAS do Baú, em Araçuaí (MG), afirmam sofrer pressão de moradores da região após questionarem na Justiça as licenças da mineradora Sigma Lithium — a empresa canadense explora a maior mina de lítio a céu aberto do Brasil, no Vale do Jequitinhonha.
+
+Neste ano, a Federação Quilombola de Minas Gerais (N’Golo) entrou com ação contra a mineradora alegando que o Quilombo Baú estaria dentro da zona de impacto do empreendimento.
+
+A entidade argumenta que a proximidade tornaria obrigatória a consulta prévia à comunidade e a realização de estudos de impacto antes da implementação da mina, o que não aconteceu.
+
+A Justiça atendeu o pedido em setembro, reconheceu que o território está a menos de 3 km do complexo minerário e suspendeu as licenças da Sigma. Após recurso da mineradora, as autorizações foram restabelecidas provisoriamente. O licenciamento para ampliação da unidade de processamento, no entanto, continua suspenso.
+
+Um morador da comunidade do Baú, ouvido pela reportagem sob condição de anonimato, afirma que os quilombolas são acusados de “atrapalhar o progresso da região”.
+
+“Estamos nessa terra aqui desde 1753, mas falam que somos invasores de terra, que estamos impedindo o progresso e a chegada das mineradoras”, lamenta o morador.
+
+A Sigma foi procurada pela Repórter Brasil por e-mail e WhatsApp para comentar a disputa envolvendo o Quilombo Baú, mas não respondeu até a publicação da reportagem.
+
+A canadense Sigma Lithium opera no Brasil uma das maiores minas de lítio do mundo, mineral essencial para baterias de veículos elétricos e sistemas de armazenamento de usinas solares e eólicas.
+
+A Sigma anuncia seu produto como “verde” e “quíntuplo zero”, atraindo investidores do mundo todo , como grandes bancos e fundos de investimento interessados em negócios de baixo impacto ambiental.
+
+Em três anos de operação, a Sigma forneceu milhares de toneladas de concentrado de óxido de lítio a empresas como a suíça Glencore e a chinesa Yahua . A empresa asiática atende fabricantes de baterias e montadoras como CATL, Tesla, BYD, BMW e Volkswagen.
+
+Representantes da Sigma já foram convidados por duas vezes para a cerimônia do sino na Nasdaq, em Nova York (EUA), quando foi apresentada como símbolo da economia verde.
+
+O reconhecimento internacional, porém, contrasta com as polêmicas envolvendo suas operações no Vale do Jequitinhonha.
+
+Além da ação envolvendo a comunidade quilombola, a mineradora enfrenta investigações do Ministério Público do Estado de Minas Gerais e denúncias de moradores vizinhos à mina , por problemas como excesso de poeira, ruídos de madrugada, rachaduras em casas e suspeita de contaminação de rios.
+
+O advogado Matheus Mendonça Leite, defensor da N’Golo e autor da ação em nome do Quilombo Baú, diz que a decisão contra a mineradora aumentou a pressão sobre a comunidade tradicional. Um dos motivos que deixa os moradores vulneráveis é a falta de titulação do território, em um processo que se arrasta há 17 anos.
+
+Formado por cerca de 130 famílias, o Quilombo Baú tem 15,4 mil hectares (154 km²). O processo de delimitação começou em 2009, mas os limites só foram publicados pelo Incra (Instituto Nacional de Colonização e Reforma Agrária) em 2023. O levantamento identificou vários ocupantes não quilombolas na área.
+
+O morador ouvido pela reportagem relata que a comunidade enfrenta ameaças desde o início do processo de identificação. A situação teria se agravado com a chegada da Sigma, pois a mineração levou a um processo de valorização de terras na região.
+
+Ocupantes que anteriormente discutiam com o Incra a venda de propriedades ao governo federal, para que fossem destinadas ao quilombo, agora estariam mostrando resistência na negociação.
+
+“Eles não querem mais vender por causa do lítio. Tem terra que valia R$ 60 mil e que a Sigma comprou por muito mais”, afirma o morador.
+
+Existem ao menos 53 requerimentos de minerais críticos sobrepostos ou localizados a até 8 km do Quilombo Baú, segundo levantamento do Observatório da Transição Energética , plataforma que monitora os impactos de empreendimentos ligados à energia renovável. A maior parte dos pedidos (45) é para explorar lítio.
+
+“Em Minas Gerais inteiro não tem um território tão ameaçado como o nosso, porque as mineradoras estão todas em volta”, afirma o morador ouvido pela Repórter Brasil .
+
+Ao todo, 27 pessoas físicas ou jurídicas respondem pelos pedidos. Entre os projetos mais avançados estão os de empresas como CBL, Lithium Ionic (antiga MGLIT) e Sigma.
+
+Apesar de terem sido ignorados pela Sigma, os quilombolas foram consultados pela CBL e pela Lithium Ionic. As conversas resultaram em acordos para a implantação de horta coletiva, torre de internet e cozinha industrial, além da concessão de bolsas escolares, entre outros benefícios. As iniciativas estão em fase de implantação.
+
+A Convenção 169 da OIT (Organização Internacional do Trabalho), ratificada pelo Brasil em 2002, garante a comunidades tradicionais o direito de serem consultadas sobre empreendimentos que possam afetá-las.
+
+Para o advogado Matheus Leite, os estudos de impacto são fundamentais para que os quilombolas possam tomar decisões sobre os projetos. “A questão da água é central nesta região, mas a comunidade não tem informações [sobre os possíveis impactos da Sigma nos cursos d’água]”, afirma.
+
+Além da ação envolvendo o Quilombo Baú, a Sigma é alvo de denúncias de comunidades vizinhas ao complexo minerário.
+
+“Um lugar tão gostoso de morar, perto de um ribeirão. Mas não dá mais para morar aqui depois da chegada da mineradora”, conta um morador de Piauí Poço Dantas, comunidade rural no município de Itinga (MG). Ele pede para não ser identificado por receio de represálias.
+
+Formada por 30 famílias, a comunidade está localizada a 200 metros da pilha de rejeitos e a 500 metros de uma das cavas.
+
+=== NOTÍCIA 10 · editoria sugerida: Economia e Mercados ===
+Título: IA pode facilitar ataques a bancos e colocar dinheiro de clientes em risco? Entenda
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (ataque)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, cliente, professora, universidade). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Especialista em cibersegurança fala sobre os principais riscos dos apps de monitoramento À medida que a inteligência artificial (IA) avança em ritmo vertiginoso, novas ameaças cibernéticas levantam preocupações sobre a segurança da infraestrutura digital que sustenta os serviços bancários online, as criptomoedas e o sistema financeiro em geral. No início deste mês, a Agência de Segurança Nacional dos Estados Unidos (NSA) e oito grandes empresas de tecnologia, incluindo Google, Microsoft e OpenAI, pediram às organizações que acelerassem sua transição para sistemas de criptografia projetados...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/23/ia-risco-bancos.ghtml
+
+--- Texto da reportagem (G1) ---
+Especialista em cibersegurança fala sobre os principais riscos dos apps de monitoramento
+
+À medida que a inteligência artificial (IA) avança em ritmo vertiginoso, novas ameaças cibernéticas levantam preocupações sobre a segurança da infraestrutura digital que sustenta os serviços bancários online, as criptomoedas e o sistema financeiro em geral.
+
+No início deste mês, a Agência de Segurança Nacional dos Estados Unidos (NSA) e oito grandes empresas de tecnologia, incluindo Google , Microsoft e OpenAI , pediram às organizações que acelerassem sua transição para sistemas de criptografia projetados para resistir às ameaças emergentes da IA e da computação quântica.
+
+Empresas de IA, como a Anthropic, revelaram ter identificado vulnerabilidades teóricas em determinados métodos de criptografia utilizados para proteger dados online e transações financeiras.
+
+Autoridades e companhias americanas disseram que as descobertas não representam uma ameaça imediata e generalizada aos sistemas existentes. Os detalhes técnicos não foram divulgados publicamente devido à preocupação de que invasores possam explorar essas vulnerabilidades.
+
+Segundo Nicolas Christin, professor de ciência da computação da Universidade Carnegie Mellon, em Pittsburgh, nos EUA, os recentes avanços obtidos com o auxílio da IA na teoria dos números, um ramo da matemática intimamente ligado à criptografia, sugerem que "antigas premissas sobre quais métodos criptográficos são 'seguros' precisam ser reavaliadas".
+
+Mas ele ressalta que se trata de um alerta para a necessidade de preparação, e não de motivo para pânico, argumentando que esses avanços levariam um tempo considerável para se concretizar, quanto mais para serem explorados.
+
+"Em outras palavras, há cheiro de incêndio, e é hora de começar a se preparar para evacuar o prédio de maneira ordenada, mas não há motivo para pânico", disse à DW.
+
+Mas os riscos emergentes vão muito além da criptografia. Embora vulnerabilidades em sistemas de software existam há muito tempo, modelos avançados de IA vêm tornando mais rápida e fácil a sua descoberta, abrindo o caminho para potencialmente explorá-las em grande escala.
+
+Mas esses modelos também poderiam fortalecer a segurança cibernética, implementando medidas de defesa e respondendo a ataques cibernéticos.
+
+De acordo com Frank Elderson, membro da Comissão Executiva do Banco Central Europeu, a facilidade oferecida pela IA permite que agentes mal-intencionados menos sofisticados realizem ataques altamente avançados. O que antes exigia especialistas em software agora pode ser feito por pessoas com conhecimentos técnicos limitados ou pouquíssima experiência em programação.
+
+Durante a Cúpula Grand Continent, realizada no início deste mês, ele alertou que os modelos avançados de IA estão ampliando a assimetria entre defensores e invasores.
+
+"Os bancos precisam proteger continuamente sistemas complexos, enquanto agentes de IA cada vez mais autônomos podem procurar, identificar e explorar vulnerabilidades na velocidade das máquinas, potencialmente agindo sem orientação humana."
+
+Steven Murdoch, professor de engenharia de segurança no Departamento de Ciência da Computação da University College London, expressa preocupações semelhantes. Segundo ele, as vulnerabilidades descobertas atualmente "poderiam ter sido descobertas por seres humanos, mas não foram. E isso simplesmente porque ninguém chegou a procurá-las", disse ele à DW em entrevista recente.
+
+Enfrentar o problema exige "tornar-se muito mais rápido na correção de vulnerabilidades" e adotar "uma segurança mais proativa", afirmou Murdoch.
+
+Para se antecipar às ameaças, autoridades financeiras se concentram cada vez mais no fortalecimento das estruturas existentes de segurança cibernética e resiliência operacional, em vez de criar novas regras específicas para a IA, segundo um estudo publicado em setembro pelo Banco de Compensações Internacionais (BIS), instituição financeira internacional sediada na Suíça.
+
+A ênfase está na tomada de decisões mais rápida, em atualizações de segurança mais ágeis e no fortalecimento das capacidades de resposta e recuperação.
+
+O estudo também defendeu uma abordagem regulatória proporcional, com regras mais rigorosas para instituições financeiras que dependem fortemente de modelos avançados de IA e padrões de "resiliência operacional básica sólida" para todas as entidades do setor.
+
+"Precisamos auditar e corrigir em grande escala tudo o que pudermos, de forma rotineira, e implementar proativamente sistemas de detecção de intrusões para impedir tentativas de ataque," acrescenta Christin.
+
+O especialista também prevê que os riscos crescentes impulsionados pela IA levem a "uma explosão do interesse por modelos formais que provam matematicamente que um sistema não pode ser invadido." Até agora, esses modelos têm sido amplamente reservados a sistemas críticos para a segurança.
+
+Cybercrime; hacker; crimes digitais; crimes virtuais — Foto: Kevin Horvart/Unplash
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Lula anuncia Camilo Santana como novo chefe da Casa Civil e outros oito ministros do governo
+
+Tadeu Schmidt reage a rumores sobre elenco do BBB 27: 'Gente que morreu em Avenida Brasil?'
+
+Presidente já anunciou 18 ministros do próximo governo; veja os confirmados
+
+Enchentes atingem 82% das cidades de Mato Grosso do Sul e deixam 2 mortos
+
+Além de RJ, outros 5 estados também aumentaram salários de governadores
+
+Câmara do DF aprova criação de empresa pública para assumir dívidas do BRB
+
+=== NOTÍCIA 11 · editoria sugerida: Brasil ===
+Título: Licença-paternidade aumenta pela 1ª vez em 40 anos, mas Brasil está longe de países com igualdade entre homens e mulheres
+Deram: G1, Folha (2 veículos)
+Polêmica: 🔥🔥 (discriminação, machismo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, trabalhadora, criança, mãe, família, segurado, professora, universidade, ufrj, escola, creche, servidora). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Célio, engenheiro de software, e Karina, empresária, combinaram os períodos de licença no trabalho para cuidar do filho. Arquivo pessoal (via BBC) Quando Liam nasceu, Karina e Célio Latorraca passaram os primeiros 40 dias juntos em casa cuidando do bebê. Rio de JaneiroDepois, Célio voltou ao seu trabalho como engenheiro de software, enquanto Karina ficou por mais sete meses em casa com Liam. 🗒️ Tem alguma sugestão de reportagem? Mande para o g1 Assim que a empresária retomou seu negócio, foi a vez de o marido se afastar por mais três meses do escritório para assumir sozinho os cuidados com o...
+Links: G1: https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/23/licenca-paternidade-aumenta-pela-1a-vez-em-40-anos-mas-brasil-esta-longe-de-paises-com-igualdade-entre-homens-e-mulheres.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/licenca-paternidade-aumenta-pela-1a-vez-em-40-anos-mas-brasil-esta-longe-de-paises-com-igualdade-entre-homens-e-mulheres.shtml
+
+--- Texto da reportagem (G1) ---
+Célio, engenheiro de software, e Karina, empresária, combinaram os períodos de licença no trabalho para cuidar do filho. — Foto: Arquivo pessoal (via BBC)
+
+Quando Liam nasceu, Karina e Célio Latorraca passaram os primeiros 40 dias juntos em casa cuidando do bebê.
+
+Rio de JaneiroDepois, Célio voltou ao seu trabalho como engenheiro de software, enquanto Karina ficou por mais sete meses em casa com Liam.
+
+Assim que a empresária retomou seu negócio, foi a vez de o marido se afastar por mais três meses do escritório para assumir sozinho os cuidados com o filho na maior parte do tempo.
+
+E, no mês antes de Liam completar um ano e começar na creche, o casal preferiu alternar os dias de trabalho e de cuidado com a criança — e os dois ainda têm dias de licença disponíveis.
+
+Essa é uma realidade muito distante da maioria dos brasileiros, e só é possível porque o casal vive em Estocolmo, na Suécia, para onde se mudou há oito anos.
+
+No país europeu, as famílias têm direito a 480 dias de licença parental remunerada, que podem ser compartilhados entre o casal e usados até a criança completar 12 anos ou concluir o quinto ano escolar.
+
+O benefício também é pago pelo governo a quem trabalha por conta própria, como Karina.
+
+Hoje, com Liam aos 2 anos e 8 meses, esse tipo de licença moldou como Karina e Célio dividem as tarefas domésticas e os cuidados com o filho.
+
+"Eu simplesmente saio para trabalhar de manhã e, quando meu marido fica com o Liam, aquele dia é dele", diz Karina, de 37 anos, que tem um negócio de venda de comida e cosméticos brasileiros.
+
+"Eu não recebo uma mensagem durante o dia perguntando ou me questionando o que deveria ser feito."
+
+Célio diz que ter passado meses em casa com Liam permitiu não só acompanhar de perto seu desenvolvimento como também abriu espaço na rotina para que Karina tivesse um tempo só para ela. Segundo ele, isso foi determinante para a relação que têm com seu filho.
+
+"A gente nunca teve nenhum problema, por exemplo, de ele só preferir ou só querer a mãe. A Karina podia sair, fazer algumas coisas e deixar o Liam comigo sozinho, porque ele ficava tranquilo", conta o engenheiro, de 38 anos.
+
+No Brasil, o próximo dia 1º de janeiro marcará a primeira mudança na licença paternidade desde que ela foi criada, há quase 40 anos, com a promulgação da Constituição de 1988.
+
+Primeiro, o período de afastamento dos pais do trabalho passará de cinco para dez dias, inclusive para casos de adoção e guarda judicial para fins de adoção.
+
+A ampliação será gradual. Em 2028, subirá para 15 dias. Em 2029, poderá chegar a 20, mas só se o governo cumprir a meta fiscal prevista na Lei de Diretrizes Orçamentárias.
+
+Se a meta não for atingida, a última etapa fica para depois: os 20 dias passarão a valer dois anos após o ano em que o governo cumprir a meta.
+
+Mesmo que alcance os 20 dias previstos, o período concedido aos pais no Brasil corresponderá a apenas um sexto da licença-maternidade atual.
+
+E esse avanço ainda está distante das políticas de licença parental compartilhada ou igualitária que vêm sendo adotadas em outros países, em particular na Europa.
+
+Casal que vive na Suécia divide tarefas como buscar o filho na creche, colocá-lo para dormir ou levantar durante a madrugada de forma equânime. — Foto: Arquivo pessoal via BBC
+
+Pesquisas internacionais apontam que períodos mais longos de licença-paternidade contribuem para uma divisão menos desigual das tarefas domésticas, aponta a advogada Maísa Nodari, professora da Pontifícia Universidade Católica do Paraná (PUCPR), e isso se mantém mesmo após o retorno dos pais ao trabalho.
+
+"Pais com licenças mais longas cuidam dos filhos e das filhas com mais frequência e relatam relações mais próximas", afirma.
+
+Karina e Célio continuam a dividir responsabilidades como buscar o filho na creche, colocá-lo para dormir ou levantar durante a madrugada, mesmo depois da licença.
+
+A empresária diz que essa experiência aumentou a confiança entre os dois, por entenderem que ambos são capazes de cuidar de Liam sem depender do outro.
+
+"O homem entende o quão difícil e o quão pesado alguns momentos são. Ele também está tão cansado quanto a mulher dele, porque faz exatamente as mesmas tarefas. Existe uma empatia muito maior quando você também passa na pele aquilo que o outro passa", afirma Karina.
+
+Célio acredita que a diferença entre as licenças concedidas no Brasil reforça que o homem tem um papel de provedor financeiro da família e que à mulher cabe a responsabilidade de criar os filhos.
+
+Ele percebe que, na Suécia, o afastamento dos pais é encarado com naturalidade pelas empresas e que isso contribui para reduzir a discriminação de gênero no trabalho.
+
+Karina ressalta que a licença igualitária não elimina o machismo, mas reduz as desigualdades associadas à maternidade.
+
+"No Brasil hoje, a mulher, na grande maioria das vezes, é quem mais leva essa carga e é quem é mais prejudicada quando toma a decisão de ser mãe."
+
+À espera da primeira filha, o professor Marco Lourenço, de 41 anos, vive a expectativa de duas datas: o nascimento de Leonora, previsto para 8 de janeiro, e a entrada em vigor da nova licença-paternidade.
+
+Caso a menina nasça em dezembro, ele contará com os cinco dias previstos na legislação atual. Se nascer a partir de janeiro, terá direito a dez.
+
+Como dá aula, Marco poderá aproveitar o recesso escolar para passar um pouco mais de tempo em casa com a família. Em outras frentes de trabalho, também consegue negociar seus horários. Mas ele reconhece que essa flexibilidade não é uma realidade de muitos trabalhadores.
+
+"A licença-paternidade de 20 dias ainda é muito pouco. E essa 'escadinha' até chegar nisso é muito lenta", diz o professor.
+
+Marco diz que a resistência em ampliar esse benefício reflete uma sociedade que ainda entende a participação masculina nos cuidados como ajuda, e não como uma responsabilidade compartilhada.
+
+--- Texto da reportagem (Folha) ---
+é repórter colaboradora da Folha no Rio de Janeiro. Cobre temas de comportamento, saúde, mudanças climáticas e cotidiano. Formada em jornalismo pela Universidade Metodista de São Paulo. \r\n", "image": "", "sameAs": ["https://www1.folha.uol.com.br/autores/priscila-carvalho.shtml"], "workLocation": { "@type": "Place", "name": "Rio de Janeiro" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885355595478646", "articlePublishTime": "2026-12-23T12:42:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Agências de notícias,Priscila Carvalho", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Quando Liam nasceu, Karina e Célio Latorraca passaram os primeiros 40 dias juntos em casa cuidando do bebê.
+
+Depois, Célio voltou ao seu trabalho como engenheiro de software, enquanto Karina ficou por mais sete meses em casa com Liam.
+
+Assim que a empresária retomou seu negócio, foi a vez de o marido se afastar por mais três meses do escritório para assumir sozinho os cuidados com o filho na maior parte do tempo.
+
+E, no mês antes de Liam completar um ano e começar na creche, o casal preferiu alternar os dias de trabalho e de cuidado com a criança —e os dois ainda têm dias de licença disponíveis.
+
+Essa é uma realidade muito distante da maioria dos brasileiros, e só é possível porque o casal vive em Estocolmo, na Suécia, para onde se mudou há oito anos.
+
+No país europeu, as famílias têm direito a 480 dias de licença parental remunerada, que podem ser compartilhados entre o casal e usados até a criança completar 12 anos ou concluir o quinto ano escolar.
+
+O benefício também é pago pelo governo a quem trabalha por conta própria, como Karina.
+
+Hoje, com Liam aos 2 anos e 8 meses, esse tipo de licença moldou como Karina e Célio dividem as tarefas domésticas e os cuidados com o filho.
+
+"Eu simplesmente saio para trabalhar de manhã e, quando meu marido fica com o Liam, aquele dia é dele", diz Karina, de 37 anos, que tem um negócio de venda de comida e cosméticos brasileiros.
+
+"Eu não recebo uma mensagem durante o dia perguntando ou me questionando o que deveria ser feito."
+
+Célio diz que ter passado meses em casa com Liam permitiu não só acompanhar de perto seu desenvolvimento como também abriu espaço na rotina para que Karina tivesse um tempo só para ela. Segundo ele, isso foi determinante para a relação que têm com seu filho.
+
+"A gente nunca teve nenhum problema, por exemplo, de ele só preferir ou só querer a mãe. A Karina podia sair, fazer algumas coisas e deixar o Liam comigo sozinho, porque ele ficava tranquilo", conta o engenheiro, de 38 anos.
+
+No Brasil, o próximo dia 1º de janeiro marcará a primeira mudança na licença paternidade desde que ela foi criada, há quase 40 anos, com a promulgação da Constituição de 1988.
+
+Primeiro, o período de afastamento dos pais do trabalho passará de cinco para dez dias , inclusive para casos de adoção e guarda judicial para fins de adoção.
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Homem com histórico de violência doméstica é preso em Volta Redonda
+Deram: G1 Sul do Rio e Costa Verde (1 veículo)
+Polêmica: 🔥 (violência contra a mulher)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: crime · volta redonda, violência doméstica, preso, furt). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Homem com histórico de violência doméstica é preso em Volta Redonda Divulgação/Polícia Civil Um homem de 53 anos foi preso na terça-feira (22), no bairro São Sebastião, em Volta Redonda (RJ), após a Justiça expedir mandado de prisão preventiva por lesão corporal baseada na Lei Maria da Penha. A ordem judicial foi determinada pelo 1º Juizado de Violência Doméstica e Especial Criminal da cidade. Segundo a Polícia Civil, a equipe chegou ao endereço após ações em imóveis ligados ao suspeito. Ainda segundo a polícia, o investigado é alvo de investigações desde 2022 e acumula inquéritos e anotações...
+Links: G1 Sul do Rio e Costa Verde: https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/23/homem-com-historico-de-violencia-domestica-e-preso-em-volta-redonda.ghtml
+
+--- Texto da reportagem (G1 Sul do Rio e Costa Verde) ---
+Um homem de 53 anos foi preso nesta terça-feira (22) em Volta Redonda. A prisão preventiva ocorreu por lesão corporal sob a Lei Maria da Penha.
+
+A ordem de prisão foi determinada pelo 1º Juizado de Violência Doméstica. Policiais chegaram ao endereço após ações em imóveis ligados ao suspeito.
+
+O investigado é alvo de investigações desde 2022. Ele acumula anotações anteriores por ameaça, agressão doméstica, injúria, difamação, vias de fato e lascívia na presença de menor.
+
+Após a detenção, o homem foi levado à delegacia policial. Ele permaneceu à disposição da Justiça e sua identidade não foi divulgada.
+
+Homem com histórico de violência doméstica é preso em Volta Redonda — Foto: Divulgação/Polícia Civil
+
+Um homem de 53 anos foi preso na terça-feira (22), no bairro São Sebastião, em Volta Redonda (RJ), após a Justiça expedir mandado de prisão preventiva por lesão corporal baseada na Lei Maria da Penha.
+
+A ordem judicial foi determinada pelo 1º Juizado de Violência Doméstica e Especial Criminal da cidade. Segundo a Polícia Civil , a equipe chegou ao endereço após ações em imóveis ligados ao suspeito.
+
+Ainda segundo a polícia, o investigado é alvo de investigações desde 2022 e acumula inquéritos e anotações anteriores por ameaça, agressão em contexto doméstico, injúria, difamação, vias de fato e satisfação de lascívia (ato para satisfazer desejo sexual) na presença de criança ou adolescente.
+
+Após ser detido, ele foi levado à delegacia, permanecendo à disposição da Justiça. A identidade do homem não foi divulgada.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Lula anuncia Camilo Santana como novo chefe da Casa Civil e outros oito ministros do governo
+
+Tadeu Schmidt reage a rumores sobre elenco do BBB 27: 'Gente que morreu em Avenida Brasil?'
+
+Presidente já anunciou 18 ministros do próximo governo; veja os confirmados
+
+Enchentes atingem 82% das cidades de Mato Grosso do Sul e deixam 2 mortos
+
+Além de RJ, outros 5 estados também aumentaram salários de governadores
+
+Câmara do DF aprova criação de empresa pública para assumir dívidas do BRB
+
+=== NOTÍCIA 13 · editoria sugerida: Rio de Janeiro ===
+Título: Prefeitura do Rio suspende descontos de Banco Master e CredCesta na folha dos servidores a partir de janeiro e determina devolução de valores
+Deram: Busca: órgãos do Rio (1 veículo)
+Polêmica: 🔥🔥 (veta, derruba)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: dinheiro · prefeitura do rio, alerj, suspende, descontos na folha). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Prefeitura do Rio suspende descontos de Banco Master e CredCesta na folha dos servidores a partir de janeiro e determina devolução de valores &nbsp;&nbsp; Tempo Real
+Links: Busca: órgãos do Rio: https://news.google.com/rss/articles/CBMifkFVX3lxTFBwUmkzbDNvQW1KVEhFVEJJS0JRUnNPa3AxOHdCZXZlRThGX2M1cXN2Q0JRckJIQ0kyYmdDVWF5UjlJRDlVM0JpejFwWlJBQ0ZmQ25PaEJ2ZzlHRWg4bTRqOGRFY0M4ZGxJSm5DQjAwZklueDItSGhfcmg1YjJiZw?oc=5
+(Não consegui ler o texto completo; use o resumo e, se puder, abra os links.)
+
+=== NOTÍCIA 14 · editoria sugerida: Rio de Janeiro ===
+Título: Alunos da UFRJ denunciam mofo, rachaduras e fiação exposta em salas de aula e laboratórios
+Deram: G1 Rio (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: saude · ufrj, denunciam). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Alunos da UFRJ denunciam mofo, rachaduras e fiação exposta em salas de aula e laboratórios Alunos do Centro de Ciências da Saúde (CCS) da Universidade Federal do Rio de Janeiro (UFRJ) passaram o ano letivo de 2026 convivendo com infiltrações, mofo, rachaduras e fiação exposta em salas de aula e laboratórios. Em meio às férias, os estudantes cobram melhorias na infraestrutura do prédio para o retorno às aulas em 2027. Nos corredores que conectam os blocos, há ferragens corroídas no teto, rachaduras e buracos no chão. Em algumas salas de aula, a água das infiltrações fica acumulada no piso. O...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/23/alunos-da-ufrj-denunciam-mofo-rachaduras-e-fiacao-exposta-em-salas-de-aula-e-laboratorios.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Alunos da UFRJ denunciam infiltrações, mofo e fiação exposta no Centro de Ciências da Saúde. Eles cobram melhorias na infraestrutura antes do retorno às aulas em 2027.
+
+Os problemas atingem salas de aula, laboratórios e banheiros. Estudantes relatam falta de água, internet, climatização e até episódios de mal-estar causados pelo mofo e calor.
+
+Nas redes sociais, alunos publicaram vídeo ironizando a situação. Eles apresentam os estragos estruturais como se fossem recursos pedagógicos do curso de Terapia Ocupacional.
+
+A UFRJ planeja iniciar obras de recuperação em janeiro de 2027. O MEC declarou que trabalha para recuperar o orçamento, mas a manutenção cabe à própria instituição.
+
+Alunos da UFRJ denunciam mofo, rachaduras e fiação exposta em salas de aula e laboratórios
+
+Alunos do Centro de Ciências da Saúde (CCS) da Universidade Federal do Rio de Janeiro (UFRJ) passaram o ano letivo de 2026 convivendo com infiltrações, mofo, rachaduras e fiação exposta em salas de aula e laboratórios. Em meio às férias, os estudantes cobram melhorias na infraestrutura do prédio para o retorno às aulas em 2027.
+
+Nos corredores que conectam os blocos, há ferragens corroídas no teto, rachaduras e buracos no chão. Em algumas salas de aula, a água das infiltrações fica acumulada no piso.
+
+O RJ1 esteve no Departamento de Terapia Ocupacional da universidade e encontrou paredes esverdeadas pelo mofo, partes do teto destruídas e fios pendurados. Nos corredores, caixas são usadas para conter a água das goteiras.
+
+Segundo os estudantes, a falta de manutenção se agravou depois da pandemia, e vários espaços deixaram de ser utilizados.
+
+Alunos da UFRJ denunciam mofo, rachaduras e fiação exposta em salas de aula e laboratórios — Foto: Reprodução/TV Globo
+
+A estudante Dora Mesquita conta que a realidade encontrada na universidade contrasta com as expectativas que tinha ao ingressar na instituição.
+
+“Era um sonho estar aqui na UFRJ, e é muito frustrante ter os melhores professores, estar na melhor do Brasil”, afirma.
+
+Até os laboratórios utilizados para atividades práticas apresentam problemas de infiltração e mofo. Os estudantes relatam episódios de mal-estar durante as aulas e dificuldades para permanecer nos ambientes.
+
+“Eu nunca pensei que, estando na UFRJ, eu teria tantos problemas de saúde, de ter que pensar que vou passar mal porque estarei no subsolo e a sala está toda mofada e não consigo respirar direito”, conta Dora.
+
+A estudante também denuncia a falta de água, papel higiênico e até portas nos banheiros.
+
+Alunos da UFRJ denunciam mofo, rachaduras e fiação exposta em salas de aula e laboratórios — Foto: Reprodução/TV Globo
+
+Para o estudante Carlos André, as condições do prédio são contraditórias com a formação oferecida pela universidade.
+
+“A gente tem aula em salas que têm fungo, o que é contraditório porque estamos no Centro de Ciências da Saúde”, afirma.
+
+Além dos problemas estruturais, os universitários denunciam a falta de materiais, cadeiras, internet e climatização nas salas de aula.
+
+“Não existe internet nesse bloco aqui, então é uma dificuldade que os professores têm para projetar slides na hora das aulas”, explica o estudante Lucas Maia.
+
+Segundo Carlos André, o calor excessivo também compromete o desempenho acadêmico. Ele relata que estudantes já desmaiaram durante as aulas e precisaram deixar salas no meio de provas por causa das altas temperaturas.
+
+Em um vídeo publicado nas redes sociais, os universitários ironizam as condições do prédio. Na gravação, eles apresentam os problemas estruturais como se fossem recursos pedagógicos do curso de Terapia Ocupacional.
+
+“Logo no caminho do bloco N, a gente encontra várias caixas para treinar obstáculos e equilíbrio”, diz uma estudante, ao mostrar os recipientes utilizados para conter as goteiras.
+
+Em outro trecho, uma parte danificada do teto é apresentada como um recurso para estimular a atenção visual.
+
+Apesar do tom bem-humorado, os estudantes afirmam que a precariedade da infraestrutura compromete a permanência de alunos na universidade.
+
+“A gente já trata quase com humor isso de: ‘Nossa, passou na UFRJ e agora tem que sobreviver a ela’. É uma forma de a gente lidar, mas a verdade é que é desesperador”, desabafa Dora.
+
+A UFRJ informou que as obras de recuperação do Centro de Ciências da Saúde estão programadas para janeiro de 2027, durante as férias acadêmicas.
+
+Segundo a universidade, os recursos para a conclusão da reforma do telhado já foram liberados, com o objetivo de solucionar os problemas de infiltração. Também está prevista a reforma de 10 salas de aula.
+
+A instituição afirmou ainda que os locais que oferecem risco estão interditados.
+
+O Ministério da Educação (MEC) informou que, desde 2023, tem feito esforços para recuperar o orçamento das universidades federais e que cabe à própria universidade definir e executar as ações de manutenção de suas instalações.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Lula anuncia Camilo Santana como novo chefe da Casa Civil e outros oito ministros do governo
+
+Tadeu Schmidt reage a rumores sobre elenco do BBB 27: 'Gente que morreu em Avenida Brasil?'
+
+Presidente já anunciou 18 ministros do próximo governo; veja os confirmados
+
+Enchentes atingem 82% das cidades de Mato Grosso do Sul e deixam 2 mortos
+
+Além de RJ, outros 5 estados também aumentaram salários de governadores
+
+Câmara do DF aprova criação de empresa pública para assumir dívidas do BRB
+
+=== NOTÍCIA 15 · editoria sugerida: Direito ===
+Título: Disque Denúncia divulga cartaz de procurado por morte de prefeito de Rio Bonito
+Deram: O São Gonçalo (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: outros · rio bonito, denúncia, morte). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: O Disque Denúncia divulgou, nesta quarta-feira (23), um cartaz com a foto de Leonardo Costa da Silva, conhecido como “Léo Burunga”, de 43 anos. Ele é procurado pela Justiça e apontado pela investigação como o segundo suspeito de participação no assassinato do prefeito de Rio Bonito, Marcos Abraão.O político foi morto a tiros na manhã de 9 de dezembro de 2026, enquanto caminhava pela ciclovia da Avenida Manuel Duarte, no bairro Bela Vista, próximo de sua residência.A identificação de Leonardo ocorreu após a análise de imagens de câmeras de segurança. Segundo a investigação, ele foi visto...
+Links: O São Gonçalo: https://www.osaogoncalo.com.br/seguranca-publica/181257/disque-denuncia-divulga-cartaz-de-procurado-por-morte-de-prefeito-de-rio-bonito
+
+--- Texto da reportagem (O São Gonçalo) ---
+O Disque Denúncia divulgou, nesta quarta-feira (23), um cartaz com a foto de Leonardo Costa da Silva, conhecido como “ Léo Burunga ”, de 43 anos. Ele é procurado pela Justiça e apontado pela investigação como o segundo suspeito de participação no assassinato do prefeito de Rio Bonito, Marcos Abraão .
+
+O político foi morto a tiros na manhã de 9 de dezembro de 2026, enquanto caminhava pela ciclovia da Avenida Manuel Duarte, no bairro Bela Vista, próximo de sua residência.
+
+A identificação de Leonardo ocorreu após a análise de imagens de câmeras de segurança . Segundo a investigação, ele foi visto entrando no Fiat Siena utilizado no crime, que circulava com placas adulteradas. As gravações também indicam que os suspeitos acompanharam a rotina do prefeito nos dias anteriores ao assassinato.
+
+Outro detalhe que chamou a atenção dos investigadores foi o uso de uma máscara de silicone pelo homem que conduzia o veículo e que teria participado diretamente da execução. O disfarce teria sido utilizado para dificultar sua identificação.
+
+O primeiro suspeito, Valdemir Macedo, de 60 anos, conhecido como “ Bigaia ” ou “ Bigalha ”, foi preso dois dias após o crime, nas proximidades de Acari, na Zona Norte do Rio . Em depoimento, ele confessou ter efetuado os disparos e atribuiu o assassinato a uma vingança motivada por desentendimentos antigos com o prefeito.
+
+Contra Leonardo Costa da Silva foi expedido um mandado de prisão pela 2ª Vara Criminal de Rio Bonito, em 18 de dezembro. Desde então, ele não foi localizado e é considerado foragido.
+
+Natural de São Gonçalo, Leonardo também é conhecido pelos apelidos “ Careca ” e “ Orelha ”. Ele possui antecedentes criminais por roubo e porte ilegal de arma de fogo e já cumpriu penas no sistema prisional. Desde maio de 2024, estava em regime de Prisão Albergue Domiciliar (PAD).
+
+As investigações continuam para esclarecer a participação de cada envolvido e identificar possíveis outros participantes do assassinato.
+
+Quem tiver informações que possam ajudar a localizar Leonardo pode entrar em contato com o Disque Denúncia pelo telefone 2253-1177. O atendimento funciona 24 horas, e a identidade do denunciante é mantida sob sigilo.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Sem sessão marcada.
+Câmara:
+- Agenda da Câmara indisponível
