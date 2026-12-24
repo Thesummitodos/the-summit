@@ -1,0 +1,43 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Trabalho
+titulo: Abono do PIS/Pasep: R$ 263 milhões esperam saque até dia 30
+linha_fina: Quase 240 mil trabalhadores ainda não retiraram o dinheiro, segundo o Ministério do Trabalho
+autor: Redação The Summit
+foto: Aplicativo Carteira de Trabalho Digital no celular | Imagem: a definir
+busca_foto: Carteira de Trabalho Digital abono PIS | Caixa Econômica Federal agência | Banco do Brasil agência
+numeros:
+- R$ 263 mi | Ainda disponíveis para saque
+- 30/12 | Último dia para sacar
+- R$ 2.766 | Média mensal máxima em 2024
+- 158 | Telefone do Alô Trabalho
+citacao: Depois de 30 de dezembro, os valores que não forem sacados serão devolvidos ao Fundo de Amparo ao Trabalhador. | Regra do programa, segundo o G1
+em_uma_linha: Se você trabalhou de carteira assinada ou como servidor em 2024, consulte antes do dia 30.
+chamada_insta: Tem R$ 263 milhões de abono parados. O prazo para sacar acaba dia 30
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você já conferiu se tem abono para receber?
+resumo: Cerca de R$ 263,3 milhões do abono salarial PIS/Pasep ainda não foram sacados. São quase 240 mil trabalhadores até 22 de dezembro, segundo o Ministério do Trabalho. Só no Estado do Rio são 19.965. O prazo termina em 30 de dezembro. // Para ter direito, é preciso estar no programa há cinco anos, ter trabalhado ao menos 30 dias em 2024 e ter recebido em média até R$ 2.766 por mês. Consulte no aplicativo Carteira de Trabalho Digital ou no portal gov.br. Dúvidas: telefone 158.
+fontes:
+- G1: "Abono PIS/Pasep 2026: veja como retirar"
+- Folha: trabalhadores podem sacar R$ 263 mi até dia 30
+---
+Tem dinheiro esperando dono, e o prazo é curto. Cerca de R$ 263,3 milhões do abono salarial PIS/Pasep de 2026 ainda não foram sacados. Segundo o Ministério do Trabalho e Emprego, eram quase 240 mil trabalhadores até 22 de dezembro. O G1 também cita, em outro trecho, mais de 265 mil. O último dia é quarta-feira, 30.
+
+## Quem tem direito
+O abono pago em 2026 se refere a 2024. Você precisa estar cadastrado no PIS/Pasep há pelo menos cinco anos, ter trabalhado no mínimo 30 dias naquele ano, seguidos ou não, e ter recebido em média até R$ 2.766 por mês. O empregador também precisa ter informado seus dados corretamente no eSocial.
+
+## Onde está o dinheiro esquecido
+São Paulo lidera, com 33.344 abonos, seguido de Minas Gerais, com 31.940, e Rio de Janeiro, com 19.965, segundo a Folha.
+
+## Como receber
+O PIS, de quem trabalha na iniciativa privada, é pago pela Caixa. Correntistas recebem direto na conta. Os demais podem usar o Caixa Tem ou sacar em agências, lotéricas, caixas eletrônicos e correspondentes. O Pasep, dos servidores, sai pelo Banco do Brasil: na conta, por Pix, TED ou na agência, com documento com foto.
+
+:::quadro O que fazer agora
+1. Abra o app Carteira de Trabalho Digital e entre com sua senha do gov.br.
+2. Toque em "Benefícios" e depois em "Abono Salarial".
+3. Procure o exercício de 2026 para ver valor, data e banco.
+4. Dúvidas: Alô Trabalho, **158**, de segunda a sábado, das 7h às 22h.
+:::
+
+## O que muda agora
+Depois do dia 30, o que sobrar volta para o Fundo de Amparo ao Trabalhador (FAT). Ainda dá para recuperar, mas aí você terá de pedir o pagamento pelos canais do Ministério do Trabalho.

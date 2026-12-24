@@ -1,0 +1,42 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Consumidor
+titulo: Bombas de combustível vão ganhar trava contra fraude
+linha_fina: Postos terão até 2031 para trocar ou modernizar equipamentos; quem fraudar pode pagar até R$ 1,5 milhão
+autor: Redação The Summit
+foto: Bomba de combustível em posto | Imagem: a definir
+busca_foto: Bomba de combustível posto | Fuel dispenser Brazil | Posto de combustível Brasil
+numeros:
+- 2031 | Prazo final para todas as bombas
+- R$ 1,5 mi | Multa máxima por fraude
+- 5% | Erro que já interdita a bomba
+- 180 dias | Para postos novos se adequarem
+citacao: Quem abastece tem o direito de receber cada litro pelo qual pagou. | Renato Dutra, secretário de Petróleo, Gás Natural e Biocombustíveis
+em_uma_linha: A ideia é simples: o litro que aparece no visor tem de ser o litro que entra no tanque.
+chamada_insta: Pagou e levou menos combustível? As bombas vão ganhar trava contra essa fraude
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você confia na quantidade que a bomba do posto mostra?
+resumo: As bombas de combustível do país terão de ser trocadas ou modernizadas até 31 de dezembro de 2031. Elas ganharão segurança criptográfica, uma proteção do software contra alterações. O objetivo é que o motorista receba a quantidade que aparece no visor. // Quem fraudar fica sujeito a multa de R$ 1 milhão a R$ 1,5 milhão e à troca de todas as bombas. Indício de fraude ou erro acima de 5% leva à interdição na hora. As bombas protegidas terão um aviso perto do visor, e o Inmetro vai criar um jeito de conferir.
+fontes:
+- G1: "Novas bombas de combustível do Brasil prometem dificultar fraudes"
+- G1: "Postos terão bombas de combustível com proteção contra fraude; veja o que muda para o motorista"
+---
+Bomba que marca mais do que entrega é dinheiro saindo do seu bolso sem você ver. Para dificultar o golpe, o Conmetro, conselho que define regras de metrologia e qualidade, aprovou a troca ou modernização de todas as bombas do país até 31 de dezembro de 2031.
+
+## O que vem de novo
+Os equipamentos terão segurança criptográfica, que protege o software e os dados de medição. Postos inaugurados 180 dias depois da publicação das regras, ou mais tarde, já precisam usar o modelo novo. Nos demais, a troca é gradual, e as bombas mais antigas saem primeiro.
+
+## A punição
+A multa por fraude vai de R$ 1 milhão a R$ 1,5 milhão, com troca imediata de todas as bombas. Fraude passa a ser infração gravíssima, e a empresa de manutenção que participar pode perder a autorização.
+
+:::quadro O que diz a regra
+- **Interdição na hora:** indício de fraude ou erro de medição acima de 5%.
+- **Bomba fraudada:** não pode ser reformada nem reaproveitada.
+- **Prazo por ano de fabricação:** até 2007, vai até 2028; de 2008 a 2011, até 2029; de 2012 a 2015, até 2030; de 2016 a 2027, até 2031.
+:::
+
+## O que fazer agora
+Procure perto do visor a etiqueta "BOMBA COM PROTEÇÃO DE SOFTWARE". Ela só vai aparecer nos equipamentos que já cumprem a regra. O Inmetro terá 180 dias para criar uma identificação que permita checar se a bomba está regular, e o Ministério do Desenvolvimento, Indústria, Comércio e Serviços vai publicar dados sobre elas no Portal Único da Infraestrutura da Qualidade.
+
+## O que muda agora
+O Inmetro tem 60 dias para se articular com a Agência Nacional do Petróleo (ANP) e compartilhar informações. Postos com bombas sem criptografia terão prioridade na fiscalização.

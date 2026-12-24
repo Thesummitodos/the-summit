@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "titulo": "Cai a norma sobre atendimento a meninas vítimas de estupro",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · Infância",
+  "hype": 1.5,
+  "veiculos": 33,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 29 em \"norma atendimento meninas vítimas\", radar 2), bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "Abono do PIS/Pasep: R$ 263 milhões esperam saque até dia 30",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Trabalho",
+  "hype": 2,
+  "veiculos": 36,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 30 em \"Abono PIS Pasep 263\", radar 3), bolso 1, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "Na UFRJ, alunos da Saúde estudam entre mofo e fios soltos",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Universidade",
+  "hype": 1.5,
+  "veiculos": 4,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 1 (google 2 em \"UFRJ alunos\", radar 1), bolso 0, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "Bombas de combustível vão ganhar trava contra fraude",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Consumidor",
+  "hype": 1,
+  "veiculos": 38,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 36 em \"Bombas combustível ganhar\", radar 1), bolso 1, ordem 0"
+ }
+]
