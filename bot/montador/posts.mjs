@@ -461,7 +461,10 @@ export function montarPosts({ txt, resumo, pasta }) {
     return arq ? { arq, cred } : null;
   };
   const ms = ed.materias.filter((m) => !ehOpiniao(m)).map((m) => ({ ...m, ...(info.get(m.titulo)?.resumo ? { resumo: info.get(m.titulo).resumo } : {}) }));
-  const doCarrossel = ms.slice(0, NOTICIAS_CARROSSEL);
+  // NUNCA SEM FOTO (regra do Henrique, 24/12: o post das bombas de combustível saiu com a capa preta). Notícia sem foto
+  // do assunto não vira post nem entra no carrossel e nos stories: melhor faltar um post do que sair vazio.
+  const comFoto = ms.filter((m) => fotoDe(m));
+  const doCarrossel = comFoto.slice(0, NOTICIAS_CARROSSEL);
   const total = doCarrossel.length;
   // 1. carrossel do edital
   // capa (o "bom dia" já traz as manchetes), 2 slides por notícia e o gancho para seguir no fim (10 slides,
@@ -474,7 +477,7 @@ export function montarPosts({ txt, resumo, pasta }) {
   doCarrossel.forEach((m, k) => car.imagens[1 + 2 * k] && st.push(story(e, car.imagens[1 + 2 * k], m.etiqueta || m.secao || 'Notícia', tituloCurto(m.titulo), 'Leia o resumo no post de hoje')));
   const sto = imprimir(st, 1920, pasta, 'story');
   // 3. um post (3 slides) por notícia
-  const noticias = ms.map((m, k) => ({ titulo: m.titulo, ...imprimir(postNoticia(e, m, fotoDe(m)), 1350, pasta, `noticia-${k + 1}`) }));
+  const noticias = ms.map((m, k) => (fotoDe(m) ? { titulo: m.titulo, ...imprimir(postNoticia(e, m, fotoDe(m)), 1350, pasta, `noticia-${k + 1}`) } : { titulo: m.titulo, semFoto: true, imagens: [], cortes: 0 }));
   // 4. post da coluna (só as colunas de economia escritas para o edital, com o retrato do autor no site)
   const cols = ed.materias.filter((m) => /coluna/i.test(m.secao || '') && retratoDe(m.autor || 'Matheus Senra'));
   const colunas = cols.map((m, k) => ({ titulo: m.titulo, ...imprimir(postColuna(e, m), 1350, pasta, `coluna-${k + 1}`) }));

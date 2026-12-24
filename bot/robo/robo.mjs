@@ -930,7 +930,9 @@ async function autoPublicar(u) {
   const pastaPosts = join(pasta, 'posts');
   const posts = montarPosts({ txt, resumo, pasta: pastaPosts });
   console.log(`Posts: carrossel ${posts.carrossel.length}, stories ${posts.stories.length}, notícias ${posts.noticias.length}, coluna ${(posts.colunas || []).length}, cortes ${posts.cortes}`);
-  if (posts.carrossel.length < 4 || posts.stories.length < 2 || !posts.noticias.length || posts.noticias.some((n) => n.imagens.length !== 3))
+  for (const l of out.match(/^.*(foto|Commons).*$/gim) || []) console.log(`[fotos] ${l.slice(0, 200)}`);
+  const semFoto = posts.noticias.filter((n) => n.semFoto).map((n) => n.titulo);
+  if (posts.carrossel.length < 4 || posts.stories.length < 2 || !posts.noticias.some((n) => !n.semFoto) || posts.noticias.some((n) => !n.semFoto && n.imagens.length !== 3))
     throw new Error(`os posts do Instagram saíram incompletos (carrossel ${posts.carrossel.length}, stories ${posts.stories.length}, notícias ${posts.noticias.length})`);
   const arqLeg = arqEd.replace(/\.txt$/, '-legenda.txt');
   const legClaude = existsSync(arqLeg) ? readFileSync(arqLeg, 'utf8').replace(/[—–]/g, ',').trim() : '';
@@ -1003,7 +1005,7 @@ async function autoPublicar(u) {
           base,
           carrossel: posts.carrossel.map(nome),
           stories: posts.stories.map(nome),
-          noticias: posts.noticias.map((n) => ({ titulo: n.titulo, imagens: n.imagens.map(nome) })),
+          noticias: posts.noticias.map((n) => ({ titulo: n.titulo, semFoto: n.semFoto, imagens: n.imagens.map(nome) })),
           colunas: (posts.colunas || []).map((n) => ({ titulo: n.titulo, imagens: n.imagens.map(nome) })),
           legendas: posts.legendas,
         }),
@@ -1032,6 +1034,7 @@ async function autoPublicar(u) {
     `✅ <b>Edição Nº ${esc(pub.numero)} no ar</b> (${pub.qtd} matérias)\n🌐 ${site}` +
     (pub.slugManchete ? `\n📰 ${site}/materia/${pub.slugManchete}` : '') +
     `\n📧 Newsletter: ${newsAgora === 'agora' ? 'saindo agora' : newsAgora === 'agendada' ? 'agendada para 6h10' : 'sai às 6h10'} (a mesma edição, em rolagem)` +
+    (semFoto.length ? `\n🖼️ Sem foto do assunto, então NÃO vai para o Instagram: ${semFoto.map((t) => esc(t)).join('; ')}` : '') +
     linhaIg;
   const enviado = await enviarArquivo(chat, pdf, legenda, DEPOIS_PDF).catch(async (e) => (console.log('Telegram:', e.message), enviar(chat, legenda, VOLTAR).catch(() => null)));
   estado.ultimoPdfId = enviado?.document?.file_id || estado.ultimoPdfId;

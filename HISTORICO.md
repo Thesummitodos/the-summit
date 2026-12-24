@@ -8,6 +8,11 @@ Quem fala com você é o **Henrique** (cuida da parte técnica). O dono da revis
 
 ## Estado atual (atualizado em 14/12/2026)
 
+### Nunca postar sem foto (24/12, regra do Henrique)
+- O post das bombas de combustível saiu com a capa preta: a busca não trouxe foto (o Wikimedia recusa pedidos quando está sobrecarregado) e o robô postou assim mesmo. Foi trocado por um novo com foto de posto.
+- Agora: notícia sem foto espera e busca de novo até 2 vezes (1 e 2 min), depois tenta pelo tema do título (nunca mais foto genérica da seção). Se ainda faltar, ela **não vira post nem entra no carrossel e nos stories**, e o aviso do Telegram diz qual ficou de fora. O log da edição mostra as linhas `[fotos]`.
+- Apagar post: conector Windsor, ação `delete_media` do Instagram (o robô não apaga nada sozinho).
+
 ### Horários (22/12)
 - 21/12: a rodada de reserva do GitHub (4h47) rodou às 12h11 e publicou a edição de 22/12 (Nº 28) no dia 21, apagando os posts das 15h, 18h e 21h de 21/12; a newsletter de 21/12 saiu às 15h51 (o agendamento do GitHub atrasou ~10 h). Consertos: rodada agendada usa sempre a data de hoje e não roda depois das 10h; fila nova não apaga pendentes da véspera nem as imagens deles; `instagram.yml` tem o campo `consertar` ("DIA_ERRADO DIA_CERTO") que devolve itens pelo histórico do Gist; a newsletter é chamada logo depois de publicar e, antes das 6h10, fica agendada no próprio Brevo para 6h10.
 

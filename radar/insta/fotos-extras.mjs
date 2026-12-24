@@ -164,6 +164,7 @@ const TEMAS = [
   [/ibovespa|bolsa de valores|\bbolsa (sobe|cai|fecha|recua|avanca)|\bacoes (da|do|de empresas|sobem|caem|dispar|recu|subi)|\bb3\b/i, ['Bolsa de Valores de São Paulo']],
   [/petr[óo]leo|petrobras/i, ['Petrobras headquarters', 'oil platform Petrobras']],
   [/ajuste fiscal|or[çc]amento|arcabou[çc]o|meta fiscal|haddad|fazenda/i, ['Ministério da Fazenda Brasília', 'Fernando Haddad']],
+  [/combust[íi]ve|gasolina|etanol|diesel|posto de gasolina/i, ['Posto de combustível Petrobras', 'Posto de gasolina', 'Posto Petrobras']],
   [/\boab\b|ordem dos advogados/i, ['Ordem dos Advogados do Brasil', 'Conselho Federal da OAB']],
   [/\binss\b|\bbpc\b|aposentadoria|previd[êe]ncia/i, ['Instituto Nacional do Seguro Social', 'INSS agência']],
   [/escala 5x2|escala 6x1|jornada de trabalho|carteira assinada|trabalhador/i, ['Carteira de Trabalho', 'Ministério do Trabalho e Emprego']],

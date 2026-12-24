@@ -95,8 +95,9 @@ export function filaDoDia({ dia, numero, base, carrossel, stories, noticias, col
   // horários das notícias: os padrões que ainda não passaram; faltando, 21h
   let slots = HORAS.noticias.map((h) => as(dia, h)).filter((q) => Date.parse(q) > Date.parse(quandoCar));
   while (slots.length < noticias.length) slots.push(as(dia, 21));
+  // notícia sem foto não entra na fila (regra do Henrique, 24/12: nunca postar sem foto do assunto)
   noticias.forEach((n, k) =>
-    itens.push({ chave: `${dia}/noticia-${k + 1}`, tipo: 'noticia', quando: slots[k], titulo: n.titulo, imagens: n.imagens.map((f) => `${base}/${f}`), legenda: legendas.noticias[k] }),
+    !n.semFoto && n.imagens.length && itens.push({ chave: `${dia}/noticia-${k + 1}`, tipo: 'noticia', quando: slots[k], titulo: n.titulo, imagens: n.imagens.map((f) => `${base}/${f}`), legenda: legendas.noticias[k] }),
   );
   return { dia, numero, base, itens };
 }

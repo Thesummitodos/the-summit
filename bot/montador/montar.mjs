@@ -1352,6 +1352,7 @@ function ajustar(estado, medida, ed) {
 
 // termos de busca de foto para matéria que não trouxe busca_foto: pelo assunto e pela seção
 const TEMAS = [
+  [/combust[íi]ve|gasolina|etanol|diesel/i, 'Posto de combustível Petrobras'],
   [/\bmpox\b|monkeypox|vari[óo]la dos macacos/i, 'Monkeypox virus'],
   [/dengue|chikungunya|\bzika\b/i, 'Aedes aegypti'],
   [/vacina|imuniza/i, 'Vaccination Brazil'],
@@ -1378,8 +1379,10 @@ const POR_SECAO = [
   [/direito/i, 'Supremo Tribunal Federal'],
   [/.*/, 'Congresso Nacional Brasília'],
 ];
-function termosDoAssunto(m) {
+function termosDoAssunto(m, soAssunto = false) {
   const texto = `${m.titulo} ${m.linha_fina || ''} ${(m.corpo || '').slice(0, 1500)}`;
+  // na reserva de quem ficou sem foto só vale o que está no título e na linha fina, e nunca a foto genérica da seção
+  if (soAssunto) return TEMAS.filter(([re]) => re.test(`${m.titulo} ${m.linha_fina || ''}`)).map(([, t]) => t).slice(0, 3);
   const achados = TEMAS.filter(([re]) => re.test(texto)).map(([, t]) => t).slice(0, 3);
   const secao = POR_SECAO.find(([re]) => re.test(m.secao || ''))[1];
   return [...new Set([...achados, secao])];
@@ -1473,11 +1476,21 @@ if (FOTOS_EXTRAS) {
   // TODA NOTÍCIA COM FOTO (pedido do Henrique, 14/12: o post da mpox saiu só com texto). Notícia que ficou sem
   // foto tenta de novo pelo tema (vírus, vacina, STF, Banco Central...) e, no fim, pela seção
   const opiniao = (m) => /coluna|editorial|convidado|briefing/i.test(m.secao || '');
-  const semFoto = ed.materias.map((m, i) => i).filter((i) => !opiniao(ed.materias[i]) && !resumida(ed.materias[i]) && !arquivoFoto(ed.materias[i]));
+  const faltando = () => ed.materias.map((m, i) => i).filter((i) => !opiniao(ed.materias[i]) && !resumida(ed.materias[i]) && !arquivoFoto(ed.materias[i]));
+  // o Wikimedia às vezes recusa pedidos por alguns minutos (24/12: a notícia das bombas ficou sem foto, e havia várias):
+  // espera e repete a busca do próprio assunto até 2 vezes antes da reserva
+  for (let volta = 1; volta <= 2 && faltando().length; volta++) {
+    const quais = faltando();
+    console.log(`Sem foto em ${quais.length} notícia(s): espero ${volta} min e busco de novo.`);
+    await new Promise((ok) => setTimeout(ok, volta * 60000));
+    const r = await buscarFotosExtras(quais.map((i) => ed.materias[i]), pastaFotos, { usadas, porMateria: 1 }).catch((e) => (console.log(`Aviso: nova busca de foto falhou (${e.message})`), {}));
+    quais.forEach((i, k) => r[k]?.[0] && PRINCIPAL.set(ed.materias[i], r[k][0]));
+  }
+  const semFoto = faltando();
   if (semFoto.length) {
     const copias = semFoto.map((i) => {
       // termos do tema + o da seção; postos também na "foto pedida" para não serem descartados por não estarem no texto
-      const t = termosDoAssunto(ed.materias[i]);
+      const t = termosDoAssunto(ed.materias[i], true);
       return { ...ed.materias[i], busca_foto: t.join(' | '), foto: t.join(' ') };
     });
     const achadas = await buscarFotosExtras(copias, pastaFotos, { usadas, porMateria: 1 }).catch((e) => (console.log(`Aviso: busca de reserva falhou (${e.message})`), {}));
