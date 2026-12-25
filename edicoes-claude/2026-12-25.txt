@@ -1,0 +1,240 @@
+=== EDIÇÃO ===
+numero: 31
+data: 25/12/2026
+dia_coberto: quinta-feira, 24 de dezembro
+capa_destaque: 39.737
+capa_manchete: Véspera de Natal sem luz no Rio, em pleno calor extremo
+capa_foto: Rua do Rio de Janeiro sem energia à noite | Imagem: a definir
+abertura_titulo: natal no escuro
+abertura: bom dia. o rio passou a véspera de natal com calor extremo e milhares de imóveis sem luz. e tem dinheiro do abono esperando saque só até quarta.
+chamadas:
+- Rio | Sem luz na Pavuna e sem água em Pádua na véspera de Natal
+- Direito | Moraes reduz a pena de mais 57 condenados do 8 de Janeiro
+- Seu bolso | Abono PIS/Pasep: R$ 263 milhões esperam saque até dia 30
+- Consumidor | Voo atrasado ou cancelado: o que a companhia deve a você
+---
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Rio
+titulo: Sem luz na Pavuna e sem água em Pádua na véspera de Natal
+linha_fina: Com o Rio no nível máximo de calor, quase 40 mil imóveis da capital estavam sem energia na noite de quinta
+autor: Redação The Summit
+foto: Rua sem energia na Pavuna durante a noite | Imagem: a definir
+busca_foto: Pavuna Rio de Janeiro | Poste de energia Rio de Janeiro | Light energia Rio
+numeros:
+- 39.737 | imóveis sem luz na capital, 20h37
+- 7.172 | sem luz em outras cidades
+- 40,5°C | máxima na capital na quinta
+- 36h | prazo para a água em Miracema
+citacao: Vai estragar toda minha ceia e quero ver quem vai pagar. | Moradora do Rio, em rede social
+resumo: A véspera de Natal teve calor extremo e falta de luz no Rio. Às 20h37 de quinta, 39.737 imóveis da capital estavam sem energia, com Zonas Norte, Oeste e Sudoeste entre as mais atingidas. Baixada, Niterói e São Gonçalo somavam outros 7.172. // No Noroeste Fluminense, o problema era a água. Moradores de Miracema e Santo Antônio de Pádua relataram torneiras secas. Em Miracema, a Águas do Rio prevê normalização em até 36 horas. Se faltou luz ou água aí, anote o protocolo e guarde fotos do que estragou. Você vai precisar para cobrar.
+em_uma_linha: Falta de luz e de água no calor estraga comida, mexe com a saúde e gera prejuízo que pode ser cobrado.
+chamada_insta: Ceia estragando na geladeira: quase 40 mil imóveis do Rio sem luz na véspera de Natal
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: A concessionária deveria pagar a ceia que estragou por falta de luz?
+fontes:
+- O Globo Rio: falta de luz na Região Metropolitana, respostas da Light e calor na capital
+- G1 Norte Fluminense: falta de água em Miracema e Santo Antônio de Pádua
+---
+Pavuna, Cosmos, Recreio e boa parte da Baixada entraram na noite de Natal com problema de energia. Às 20h37 de quinta (24), 39.737 imóveis da capital estavam sem luz. Só em Cosmos eram 4.280. Na Barra, 2.610.
+
+Fora da capital, cidades como Duque de Caxias, Nova Iguaçu, Belford Roxo, Niterói e São Gonçalo somavam 7.172 imóveis no escuro, segundo os painéis da Light e da Enel. Em alguns casos, fazia mais de 24 horas.
+
+## O calor piorou tudo
+O Rio está no nível 5 de calor, o mais alto da escala da prefeitura. A máxima de quinta chegou a 40,5°C, e a previsão é passar dos 40°C até sábado (26), sem chuva.
+
+## O que diz a Light
+A empresa admitiu uma ocorrência rápida em São João de Meriti e disse que ela já foi normalizada. Afirma ter mil profissionais nas ruas e que 99% dos clientes estavam com energia. A deputada Talíria Petrone (Psol) informou que acionou o Ministério Público Federal para cobrar a Light e a Enel.
+
+## Sem água no Noroeste
+Em Miracema, moradores do Morro do Operário, em Paraíso do Tobias, buscam água em minas, com fila. A Águas do Rio diz que fez um reparo e prevê normalização em até 36 horas.
+
+Em Santo Antônio de Pádua, bairros como Cidade Nova, Meia Laranja e Ibitinema sofrem. A Águas de Pádua culpa o alto consumo, investiga um vazamento e manda caminhões-pipa.
+
+:::quadro O que fazer agora
+- **Registre** a queixa na concessionária e anote o protocolo, com dia e hora.
+- **Fotografe** comida e aparelhos estragados e guarde as notas.
+- **Sem resposta:** procure o Procon ou a Defensoria Pública do Estado.
+:::
+
+## O que muda agora
+O calor deve continuar até sábado. Em Ibitinema, a ampliação da estação de água, de 10 para 30 litros por segundo, está prevista para meados de janeiro.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Justiça
+titulo: Moraes reduz a pena de mais 57 condenados do 8 de Janeiro
+linha_fina: Revisões passam de 330 e alcançam até condenados que estão foragidos
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes no Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Alexandre de Moraes | Supremo Tribunal Federal | 8 de janeiro Brasília
+numeros:
+- 57 | penas revistas na quinta
+- 337 | total revisto, pela Agência Brasil
+- 9a 6m | pena final em três casos citados
+- 14 anos | pena anterior de Aildo Lima
+resumo: Alexandre de Moraes, do Supremo, reduziu na quinta a pena de mais 57 condenados pelo 8 de Janeiro. O total chega a 337, segundo a Agência Brasil (a Folha fala em 336). A base é a Lei da Dosimetria, que mudou o cálculo das penas. // Um dos beneficiados fez uma live sentado na cadeira do próprio Moraes: a pena caiu de 14 anos para 9 anos e 6 meses. Ele está foragido. O STF prioriza quem está preso e tem pena menor. A soma continua quando os crimes vêm de atos diferentes, para que a revisão não vire anistia.
+em_uma_linha: A nova regra de cálculo encurta penas de quem atacou os Três Poderes, inclusive de foragidos.
+chamada_insta: Fez live na cadeira de Moraes, está foragido e teve a pena reduzida de 14 para 9 anos e meio
+pergunta_insta: Isso é justo?
+pergunta_leitor: A redução de pena para os condenados do 8 de Janeiro é justa?
+fontes:
+- Agência Brasil: número de revisões, critérios e nota do STF
+- Folha: casos de Aildo Lima, Vitório Campos e Vilmar Fortuna
+- InfoMoney: total de beneficiados pelas revisões
+---
+Mais 57 condenados pelos atos golpistas de 8 de janeiro de 2023 tiveram a pena reduzida na quinta (24). Quem assina é o ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), relator da execução das penas. Com a nova leva, são 337 revisões, segundo a Agência Brasil. A Folha fala em 336 beneficiados.
+
+## Quem está na lista
+Aildo Francisco Lima, que fez uma live na cadeira de Moraes durante a invasão do STF, saiu de 14 anos para 9 anos e 6 meses. Também entraram Vitório Campos da Silva, acusado de depredar o gabinete da primeira-dama no Planalto, e o capitão de mar e guerra reformado Vilmar José Fortuna.
+
+Os três são considerados foragidos e ficam com a mesma pena final. No caso de Aildo, que descumpriu medidas cautelares, Moraes intimou a defesa a explicar a infração.
+
+## Por que a pena caiu
+O cálculo segue o julgamento que validou a Lei da Dosimetria. Prevaleceu o voto de Moraes, que aceitou em parte uma tese: quando crimes diferentes nascem do mesmo ato, eles se juntam na punição do crime mais grave.
+
+## O limite
+A soma das penas continua quando os crimes vêm de atos diferentes. O objetivo é impedir que a revisão vire anistia, que a Constituição proíbe em atos contra o Estado Democrático de Direito.
+
+:::quadro Como funciona o novo cálculo
+- **Mesmo ato:** vale a punição do crime mais grave.
+- **Atos diferentes:** as penas continuam somadas.
+- **Prioridade:** quem está preso e tem pena menor, segundo o STF.
+:::
+
+## O que muda agora
+As novas decisões estão no site do Supremo. Segundo o tribunal, as revisões priorizam os presos com penas menores, e a defesa de Aildo precisa responder à intimação.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Trabalho
+titulo: Abono PIS/Pasep: R$ 263 milhões esperam saque até dia 30
+linha_fina: Cerca de 240 mil trabalhadores ainda não pegaram o dinheiro, e o prazo acaba na quarta-feira
+autor: Redação The Summit
+foto: Trabalhador consulta o abono na Carteira de Trabalho Digital | Imagem: a definir
+busca_foto: Caixa Econômica Federal agência | Carteira de Trabalho | Abono PIS Caixa
+numeros:
+- R$ 263 mi | ainda disponíveis para saque
+- 30/12 | último dia para sacar
+- R$ 2.766 | média salarial máxima em 2024
+- 19.965 | abonos parados no Rio de Janeiro
+resumo: Tem R$ 263,3 milhões do abono PIS/Pasep parados, e o prazo para sacar acaba na quarta, 30 de dezembro. Cerca de 240 mil trabalhadores ainda não pegaram o dinheiro, quase 20 mil deles no Rio de Janeiro. // Pode ter direito quem trabalhou pelo menos 30 dias em 2024, ganhou em média até R$ 2.766 por mês e está no PIS/Pasep há cinco anos ou mais. Confira no aplicativo Carteira de Trabalho Digital ou ligue 158. Depois do prazo, o dinheiro volta para o fundo e você terá de pedir ao Ministério do Trabalho.
+em_uma_linha: Quem tem direito e não sacar até dia 30 vai ter de pedir o dinheiro depois ao Ministério do Trabalho.
+chamada_insta: Tem R$ 263 milhões de abono parados, e o prazo para sacar acaba na quarta
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você já conferiu se tem abono para receber?
+fontes:
+- G1: valores, prazo, requisitos e canais de consulta
+- Folha: balanço do Ministério do Trabalho, estados e passo a passo da consulta
+---
+Se você trabalhou com carteira ou como servidor em 2024, vale gastar cinco minutos conferindo. Há R$ 263,3 milhões do abono salarial PIS/Pasep sem saque, e o prazo termina na quarta-feira (30).
+
+Cerca de 240 mil pessoas ainda não tinham retirado o benefício, segundo o Ministério do Trabalho e Emprego. O G1 também cita um número maior, de mais de 265 mil. São Paulo lidera (33.344), seguido de Minas Gerais (31.940) e Rio de Janeiro (19.965).
+
+## Quem paga
+O PIS, de quem trabalha na iniciativa privada, sai pela Caixa. O Pasep, de servidores públicos, pelo Banco do Brasil. Quem tem conta recebe o crédito nela. Quem não tem conta na Caixa pode sacar em agências, lotéricas e caixas eletrônicos.
+
+:::quadro O que diz a regra
+- **Cadastro:** no PIS/Pasep há pelo menos cinco anos.
+- **Renda:** média de até R$ 2.766 por mês em 2024.
+- **Trabalho:** pelo menos 30 dias em 2024, seguidos ou não.
+- **Dados:** informados corretamente pelo empregador no eSocial.
+- **Limite de renda:** passou a ser corrigido pela inflação (INPC), por emenda constitucional de 2024.
+:::
+
+## O que isso muda pra você
+É dinheiro que já está separado. Abra o aplicativo Carteira de Trabalho Digital, toque em "Benefícios" e depois em "Abono Salarial". Ali aparecem o valor, a data e o banco. Também dá para consultar pelo portal gov.br.
+
+Dúvidas vão para o Alô Trabalho, no telefone 158, de segunda a sábado, das 7h às 22h.
+
+## O que muda agora
+Depois do dia 30, o que sobrar volta para o Fundo de Amparo ao Trabalhador (FAT). Você ainda pode receber, mas terá de pedir pelos canais do Ministério do Trabalho.
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seus direitos · Consumidor
+titulo: Voo atrasado ou cancelado: o que a companhia deve a você
+linha_fina: Regras da Anac que entraram em vigor este ano mudam a assistência ao passageiro e punem quem causa confusão a bordo
+autor: Redação The Summit
+foto: Passageiros diante do painel de voos em um aeroporto | Imagem: a definir
+busca_foto: Aeroporto Santos Dumont | Aeroporto passageiros voo | Avião aeroporto Brasil
+numeros:
+- 4 horas | de atraso para escolher reembolso
+- 7 dias | para pagar o reembolso integral
+- R$ 17,5 mil | multa-base a passageiro em caso grave
+- 320 | ocorrências de 17/9 a 29/11
+citacao: O Código de Defesa do Consumidor não permite que a empresa mude o contrato sozinha depois da compra. | Leonardo Amarante, advogado
+resumo: Vai voar no fim de ano? Com atraso de mais de 4 horas, você escolhe entre outro voo, inclusive de outra companhia, reembolso integral ou outro transporte. Se precisar passar a noite, a empresa paga hotel e traslado. Vale mesmo com mau tempo. // Voo cancelado dá o mesmo direito de escolha na hora, sem esperar. Peça o motivo por escrito e guarde as provas. As regras da Anac também punem o passageiro indisciplinado: multa de R$ 17.500 em casos graves e, nos gravíssimos, até 12 meses sem voar dentro do Brasil.
+em_uma_linha: Saber o que a companhia é obrigada a fazer evita que você pague do bolso por um atraso dela.
+chamada_insta: Voo atrasou mais de 4 horas? Você pode trocar até de companhia sem pagar nada
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Passageiro que causa confusão no avião deve ficar proibido de voar?
+fontes:
+- Valor: regras da Anac explicadas pelo advogado Leonardo Amarante
+- Anac: dados de ocorrências divulgados pela Abear, citados pelo Valor
+---
+Natal e Ano Novo enchem os aeroportos, e os problemas crescem junto. Neste ano entraram em vigor novas regras da Anac, a Agência Nacional de Aviação Civil. A companhia deve avisar assim que souber do problema, inclusive por aplicativo e mensagem, com as opções de reacomodação ou reembolso.
+
+## Atraso longo
+Passou de 4 horas, você escolhe: próximo voo disponível, mesmo de outra empresa, reembolso integral ou outro transporte. Se precisar de pernoite, há hotel e traslado. Isso vale até quando a culpa é do mau tempo. Atenção: quem pede reembolso ou remarca para outra data que prefira pode perder alimentação e hospedagem.
+
+## Cancelamento e mala
+No voo cancelado, a escolha é imediata. Mala extraviada em voo nacional deve voltar em até 7 dias; em internacional, até 21. Mala danificada deve ser consertada ou trocada em até 7 dias. Uma obrigação caiu: a de oferecer telefone e internet depois de uma hora de espera.
+
+## O outro lado da regra
+O passageiro indisciplinado agora pode pagar multa e, em caso gravíssimo, ficar 6 ou 12 meses sem voar no país. Amarante faz uma ressalva: a suspensão é aplicada pela própria companhia, e a norma não detalha como se defender antes.
+
+:::quadro O que fazer agora
+- **Peça** o motivo do atraso ou cancelamento por escrito.
+- **Guarde** cartão de embarque, mensagens e recibos.
+- **Mala sumiu:** registre na hora, no balcão da companhia. Avaria, em até 7 dias.
+- **Sem solução:** procure a Anac ou o Procon.
+:::
+
+## O que muda agora
+As regras já valem para as viagens deste fim de ano. Se disserem que o voo foi cancelado, mas o avião decolou, é embarque negado: a compensação em dinheiro é imediata e não impede pedir indenização.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: O mínimo sobe R$ 122. A inflação está de olho
+linha_fina: O piso de 2027 ganha da inflação na largada, mas o ganho precisa sobreviver a um ano inteiro de preços subindo.
+chamada_insta: O mínimo sobe R$ 122. A inflação está de olho
+numeros:
+- R$ 1.743 | salário mínimo em 2027
+- 7,53% | reajuste sobre os R$ 1.621
+- 4,82% | inflação em 12 meses, IPCA
+- 5,38% | inflação prevista para 2027
+em_uma_linha: O aumento é real e bem-vindo, mas só vira folga no mês se você não gastar antes de receber.
+resumo: O governo publicou na quarta (23) o decreto que fixa o salário mínimo em R$ 1.743 a partir de 1º de janeiro de 2027. São R$ 122 a mais que os R$ 1.621 de hoje, uma alta de 7,53%. // O reajuste passa a inflação de 4,82% em 12 meses, então há ganho real na largada. Só que o mercado espera inflação de 5,38% em 2027 e a Selic está em 13,75%. Não comprometa o aumento com parcela nova antes de ele cair na conta.
+fontes:
+- Agência Brasil: decreto do salário mínimo de 2027
+- Valor: valores do novo mínimo por dia e por hora
+- Banco Central: Selic e Boletim Focus de 18/12
+---
+Vamos direto ao ponto. O salário mínimo vai a R$ 1.743 em 1º de janeiro, segundo decreto publicado na quarta (23). São R$ 122 a mais que os R$ 1.621 de hoje. Segundo o Valor, o dia de trabalho passa a valer R$ 58,10 e a hora, R$ 8,30.
+
+## O ganho existe
+Faça a conta: o reajuste é de 7,53%, e a inflação em 12 meses está em 4,82%. Ou seja, o piso sobe acima dos preços. É o chamado ganho real, o que sobra do aumento depois de descontar a inflação. Para quem recebe o piso, é a diferença entre só repor o que perdeu e conseguir comprar um pouco mais. Em pronunciamento na quinta (24), o presidente Lula disse que o mínimo voltou a subir acima da inflação, com ganho real também para aposentadorias, pensões e BPC.
+
+## A corrida de 2027
+O aumento vem de uma vez, mas os preços sobem o ano inteiro. No Boletim Focus de 18/12, o mercado espera inflação de 5,38% em 2027, acima dos 5,32% de uma semana antes. Para 2026, a previsão é de 5,20%. Traduzindo: a folga de janeiro tende a encolher mês a mês. Previsão não é certeza, mas serve de aviso para quem vai montar o orçamento do ano.
+
+## O que isso muda pra você
+Com a Selic em 13,75% ao ano, crédito continua caro. O juro real, o que sobra da Selic depois da inflação, está em 8,5%. Parcelar contando com os R$ 122 é entregar o aumento ao juro. Primeiro, veja quais contas atrasadas cobram mais. Se sobrar, guarde um pouco para os meses em que o mercado aperta. Antes de janeiro, faça a lista: aluguel, luz, comida e parcelas. Assim você decide para onde vão os R$ 122 antes que eles sumam no meio das contas.
+
+:::quadro Para acompanhar
+- **Segunda (28), 8h30:** o Banco Central divulga o Boletim Focus.
+- **1º de janeiro:** começa a valer o novo salário mínimo.
+:::
+
+Minha leitura: o aumento é real e bem-vindo, mas só vira folga no mês se você não gastar antes de receber.
+
+=== AGENDA ===
+---
+- **Sábado, 26/12:** último dia da previsão de calor acima de 40°C no Rio, sem chuva.
+- **Quarta-feira, 30/12:** prazo final para sacar o abono PIS/Pasep de 2026.
+- **1º de janeiro de 2027:** salário mínimo passa a R$ 1.743.
