@@ -1,0 +1,43 @@
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seus direitos · Consumidor
+titulo: Voo atrasado ou cancelado: o que a companhia deve a você
+linha_fina: Regras da Anac que entraram em vigor este ano mudam a assistência ao passageiro e punem quem causa confusão a bordo
+autor: Redação The Summit
+foto: Passageiros diante do painel de voos em um aeroporto | Imagem: a definir
+busca_foto: Aeroporto Santos Dumont | Aeroporto passageiros voo | Avião aeroporto Brasil
+numeros:
+- 4 horas | de atraso para escolher reembolso
+- 7 dias | para pagar o reembolso integral
+- R$ 17,5 mil | multa-base a passageiro em caso grave
+- 320 | ocorrências de 17/9 a 29/11
+citacao: O Código de Defesa do Consumidor não permite que a empresa mude o contrato sozinha depois da compra. | Leonardo Amarante, advogado
+resumo: Vai voar no fim de ano? Com atraso de mais de 4 horas, você escolhe entre outro voo, inclusive de outra companhia, reembolso integral ou outro transporte. Se precisar passar a noite, a empresa paga hotel e traslado. Vale mesmo com mau tempo. // Voo cancelado dá o mesmo direito de escolha na hora, sem esperar. Peça o motivo por escrito e guarde as provas. As regras da Anac também punem o passageiro indisciplinado: multa de R$ 17.500 em casos graves e, nos gravíssimos, até 12 meses sem voar dentro do Brasil.
+em_uma_linha: Saber o que a companhia é obrigada a fazer evita que você pague do bolso por um atraso dela.
+chamada_insta: Voo atrasou mais de 4 horas? Você pode trocar até de companhia sem pagar nada
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Passageiro que causa confusão no avião deve ficar proibido de voar?
+fontes:
+- Valor: regras da Anac explicadas pelo advogado Leonardo Amarante
+- Anac: dados de ocorrências divulgados pela Abear, citados pelo Valor
+---
+Natal e Ano Novo enchem os aeroportos, e os problemas crescem junto. Neste ano entraram em vigor novas regras da Anac, a Agência Nacional de Aviação Civil. A companhia deve avisar assim que souber do problema, inclusive por aplicativo e mensagem, com as opções de reacomodação ou reembolso.
+
+## Atraso longo
+Passou de 4 horas, você escolhe: próximo voo disponível, mesmo de outra empresa, reembolso integral ou outro transporte. Se precisar de pernoite, há hotel e traslado. Isso vale até quando a culpa é do mau tempo. Atenção: quem pede reembolso ou remarca para outra data que prefira pode perder alimentação e hospedagem.
+
+## Cancelamento e mala
+No voo cancelado, a escolha é imediata. Mala extraviada em voo nacional deve voltar em até 7 dias; em internacional, até 21. Mala danificada deve ser consertada ou trocada em até 7 dias. Uma obrigação caiu: a de oferecer telefone e internet depois de uma hora de espera.
+
+## O outro lado da regra
+O passageiro indisciplinado agora pode pagar multa e, em caso gravíssimo, ficar 6 ou 12 meses sem voar no país. Amarante faz uma ressalva: a suspensão é aplicada pela própria companhia, e a norma não detalha como se defender antes.
+
+:::quadro O que fazer agora
+- **Peça** o motivo do atraso ou cancelamento por escrito.
+- **Guarde** cartão de embarque, mensagens e recibos.
+- **Mala sumiu:** registre na hora, no balcão da companhia. Avaria, em até 7 dias.
+- **Sem solução:** procure a Anac ou o Procon.
+:::
+
+## O que muda agora
+As regras já valem para as viagens deste fim de ano. Se disserem que o voo foi cancelado, mas o avião decolou, é embarque negado: a compensação em dinheiro é imediata e não impede pedir indenização.

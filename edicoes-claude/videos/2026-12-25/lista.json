@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "titulo": "Sem luz na Pavuna e sem água em Pádua na véspera de Natal",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Rio",
+  "hype": 6.5,
+  "veiculos": 4,
+  "hypeInfo": "rio 4, serviço 0, exclusiva 1 (google 0 em \"(falhou)\", radar 2), bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "Moraes reduz a pena de mais 57 condenados do 8 de Janeiro",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · Justiça",
+  "hype": 3,
+  "veiculos": 77,
+  "hypeInfo": "rio 0, serviço 2, exclusiva 0 (google 65 em \"Moraes reduz pena 57\", radar 6), bolso 0, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "Abono PIS/Pasep: R$ 263 milhões esperam saque até dia 30",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Trabalho",
+  "hype": 1.5,
+  "veiculos": 30,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 24 em \"Abono PIS Pasep 263\", radar 3), bolso 1, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "Voo atrasado ou cancelado: o que a companhia deve a você",
+  "secao": "Brasil",
+  "etiqueta": "Seus direitos · Consumidor",
+  "hype": 0,
+  "veiculos": 21,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 21 em \"atrasado cancelado companhia deve\", radar 0), bolso 0, ordem 0"
+ }
+]

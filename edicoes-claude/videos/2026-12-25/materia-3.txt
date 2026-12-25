@@ -1,0 +1,44 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Trabalho
+titulo: Abono PIS/Pasep: R$ 263 milhões esperam saque até dia 30
+linha_fina: Cerca de 240 mil trabalhadores ainda não pegaram o dinheiro, e o prazo acaba na quarta-feira
+autor: Redação The Summit
+foto: Trabalhador consulta o abono na Carteira de Trabalho Digital | Imagem: a definir
+busca_foto: Caixa Econômica Federal agência | Carteira de Trabalho | Abono PIS Caixa
+numeros:
+- R$ 263 mi | ainda disponíveis para saque
+- 30/12 | último dia para sacar
+- R$ 2.766 | média salarial máxima em 2024
+- 19.965 | abonos parados no Rio de Janeiro
+resumo: Tem R$ 263,3 milhões do abono PIS/Pasep parados, e o prazo para sacar acaba na quarta, 30 de dezembro. Cerca de 240 mil trabalhadores ainda não pegaram o dinheiro, quase 20 mil deles no Rio de Janeiro. // Pode ter direito quem trabalhou pelo menos 30 dias em 2024, ganhou em média até R$ 2.766 por mês e está no PIS/Pasep há cinco anos ou mais. Confira no aplicativo Carteira de Trabalho Digital ou ligue 158. Depois do prazo, o dinheiro volta para o fundo e você terá de pedir ao Ministério do Trabalho.
+em_uma_linha: Quem tem direito e não sacar até dia 30 vai ter de pedir o dinheiro depois ao Ministério do Trabalho.
+chamada_insta: Tem R$ 263 milhões de abono parados, e o prazo para sacar acaba na quarta
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você já conferiu se tem abono para receber?
+fontes:
+- G1: valores, prazo, requisitos e canais de consulta
+- Folha: balanço do Ministério do Trabalho, estados e passo a passo da consulta
+---
+Se você trabalhou com carteira ou como servidor em 2024, vale gastar cinco minutos conferindo. Há R$ 263,3 milhões do abono salarial PIS/Pasep sem saque, e o prazo termina na quarta-feira (30).
+
+Cerca de 240 mil pessoas ainda não tinham retirado o benefício, segundo o Ministério do Trabalho e Emprego. O G1 também cita um número maior, de mais de 265 mil. São Paulo lidera (33.344), seguido de Minas Gerais (31.940) e Rio de Janeiro (19.965).
+
+## Quem paga
+O PIS, de quem trabalha na iniciativa privada, sai pela Caixa. O Pasep, de servidores públicos, pelo Banco do Brasil. Quem tem conta recebe o crédito nela. Quem não tem conta na Caixa pode sacar em agências, lotéricas e caixas eletrônicos.
+
+:::quadro O que diz a regra
+- **Cadastro:** no PIS/Pasep há pelo menos cinco anos.
+- **Renda:** média de até R$ 2.766 por mês em 2024.
+- **Trabalho:** pelo menos 30 dias em 2024, seguidos ou não.
+- **Dados:** informados corretamente pelo empregador no eSocial.
+- **Limite de renda:** passou a ser corrigido pela inflação (INPC), por emenda constitucional de 2024.
+:::
+
+## O que isso muda pra você
+É dinheiro que já está separado. Abra o aplicativo Carteira de Trabalho Digital, toque em "Benefícios" e depois em "Abono Salarial". Ali aparecem o valor, a data e o banco. Também dá para consultar pelo portal gov.br.
+
+Dúvidas vão para o Alô Trabalho, no telefone 158, de segunda a sábado, das 7h às 22h.
+
+## O que muda agora
+Depois do dia 30, o que sobrar volta para o Fundo de Amparo ao Trabalhador (FAT). Você ainda pode receber, mas terá de pedir pelos canais do Ministério do Trabalho.
