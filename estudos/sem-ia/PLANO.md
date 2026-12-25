@@ -1,15 +1,15 @@
 # Plano: o fluxo do The Summit sem IA
 
-Atualizado em: 2026-12-24 (dias estudados: 7, 16/12, 17/12, 18/12, 21/12, 22/12, 23/12 e 24/12)
+Atualizado em: 2026-12-25 (dias estudados: 8, 16/12, 17/12, 18/12, 21/12, 22/12, 23/12, 24/12 e 25/12)
 
 ## Etapas
 | Etapa | Hoje | Dá para programar? | O que falta | Próxima ação |
 |---|---|---|---|---|
-| Seleção das notícias | IA (Claude escolhe o que entra; o robô já ranqueia por veículos e palavras da pauta) | parcial: ranking por número de veículos e palavras da pauta; a ordem da capa segue o campo `ordem` (17/12), não o `hype` total. Os vídeos saem pelos 2 maiores `hype`: bateu em 18, 21, 22, 23 e 24/12 (5 de 5). 24/12: empate em 1,5 entre n1 e n3 (o n3 saiu; desempate não escrito) | critério de editoria e de "bolso" escrito em regra; pilar de `secao` "Brasil" e "Rio de Janeiro" (24/12: Rio virou Seus direitos sem regra); desempate do `hype`; coluna fora da `lista.json` (21, 22, 23 e 24/12) | escrever o dicionário de pilar com palavras-chave por tema (ver próxima ação) |
+| Seleção das notícias | IA (Claude escolhe o que entra; o robô já ranqueia por veículos e palavras da pauta) | parcial: `hype` = soma de bônus (rio, serviço, exclusiva, bolso, ordem); veículos não entram na soma (25/12: n2 com 77 veículos ficou em 2º); a ordem da capa segue o campo `ordem` (17/12), não o `hype` total. Os vídeos saem pelos 2 maiores `hype`: bateu em 18, 21, 22, 23 e 24/12 (5 de 5). 24/12: empate em 1,5 entre n1 e n3 (o n3 saiu; desempate não escrito) | critério de editoria e de "bolso" escrito em regra; pilar de `secao` "Brasil" e "Rio de Janeiro" (24/12: Rio virou Seus direitos sem regra); desempate do `hype`; coluna fora da `lista.json` (21 a 25/12); tabela de bônus do `hype` (25/12: a soma bate em 4 de 4, mas o HISTORICO descreve outra fórmula) | escrever o dicionário de pilar com palavras-chave por tema e a tabela de bônus do `hype` (ver próxima ação) |
 | Escrita da edição | IA (skill /edicao) | parcial: estrutura e números. 24/12: 4 números em 5 de 5 (a coluna conta); `resumo` com ` // ` em 5 de 5; "Para você" em 0 de 5. `etiqueta` segue a `secao` em 4 de 5 (24/12: a matéria de Rio virou Seus direitos) | resumo de 2 parágrafos (o "Para você" caiu); escolha de manchete e de ângulo; chamadas de capa sem campo fixo (24/12: "Direito", "Rio", "Seu bolso") | criar o modelo de edição com lacunas (`chamada`, `numeros`, `etiqueta`) a partir da matéria 1 de 23/12 |
-| Roteiro do vídeo | IA (agente roteirista) | parcial: cabeçalho, miniatura, título do YouTube, descrição, `TAGS`, `SHORT`, fontes. Cenas (FALA e TELA) ainda pedem IA. 24/12: título com `:` ou `?` em 2 de 2 (acumulado 15 de 15); descrição com todos os `fontes` em 0 de 2 (acumulado 2 de 6); linha em branco entre parágrafos em 1 de 2 | cenas (FALA e TELA), abertura, escolha da palavra destacada e fatos de origem (fora da edição também em 24/12: 1808, 1937, 1965, 1969, PIS 1970, EC 135...); leis com números diferentes no mesmo roteiro (22/12: 14.197 e 15.402) | programar cabeçalho, título e descrição a partir da matéria; fatos de origem numa tabela por tema |
-| Animação | IA (agente animador, `noticia-N.json`) | parcial: estrutura de cena completa (`ato`, `capitulo`, `cenario`, `elementos`, `setas`, `marcas`). SHORT = índice do JSON + 1 em 8 pontos conferidos (24/12). 24/12: `numero` com `rotulo` em 21 de 24 (faltam "50 anos", "R$ 263,3 mi" e "30 dias"); `reserva` em 21 de 24 fotos (21/12 dizia o contrário) | escolha de ícone e de metáfora; `em` (presente em todos os elementos lidos em 24/12); campo `quadro` ausente nos 2 JSON de 24/12 (0 de 2); quando o `quadro` é `novo` (18/12: 1 a cada 2 cenas; 22/12: cerca de 25 de 58 cenas no roteiro 1) | catalogar os ícones, bonecos e `rosto` usados de 16/12 a 24/12 e ver quais se repetem; conferir o SHORT pelo script (ver próxima ação) |
-| Fotos | busca + IA olha | sim, em parte: a `busca_foto` já tem 3 termos fixos. 24/12: a foto da miniatura NÃO é a `foto` da matéria (0 de 2; acumulado 0 de 6). Busca em inglês em 5 de 12 fotos do n3 e em 0 do n2 | pessoa na busca (21/12: a pessoa da miniatura veio da pesquisa e não estava na busca); escolha da melhor entre as candidatas; língua da busca (ver `idioma_busca`) | fazer o script de conferência (ver próxima ação) e marcar as matérias em que a pessoa da miniatura não está na busca |
+| Roteiro do vídeo | IA (agente roteirista) | parcial: cabeçalho, miniatura, título do YouTube, descrição, `TAGS`, `SHORT`, fontes. Cenas (FALA e TELA) ainda pedem IA. 24/12: título com `:` ou `?` em 2 de 2 (acumulado 15 de 15); descrição com todos os `fontes` em 0 de 2 (25/12: 1 de 2; acumulado 3 de 8); linha em branco entre parágrafos em 1 de 2 | cenas (FALA e TELA), abertura, escolha da palavra destacada e fatos de origem (fora da edição também em 24/12: 1808, 1937, 1965, 1969, PIS 1970, EC 135...); leis com números diferentes no mesmo roteiro (22/12: 14.197 e 15.402) | programar cabeçalho, título e descrição a partir da matéria; fatos de origem numa tabela por tema |
+| Animação | IA (agente animador, `noticia-N.json`) | parcial: estrutura de cena completa (`ato`, `capitulo`, `cenario`, `elementos`, `setas`, `marcas`). SHORT = índice do JSON + 1 em 8 pontos conferidos (24/12). 24/12: `numero` com `rotulo` em 21 de 24 (faltam "50 anos", "R$ 263,3 mi" e "30 dias"); `reserva` em 21 de 24 fotos em 24/12 e 38 de 38 em 25/12 (21/12 dizia o contrário) | escolha de ícone e de metáfora; `em` (presente em todos os elementos lidos em 24/12); campo `quadro` ausente nos 2 JSON de 24/12 (0 de 2); quando o `quadro` é `novo` (18/12: 1 a cada 2 cenas; 22/12: cerca de 25 de 58 cenas no roteiro 1) | catalogar os ícones, bonecos e `rosto` usados de 16/12 a 24/12 e ver quais se repetem; conferir o SHORT pelo script (ver próxima ação) |
+| Fotos | busca + IA olha | sim, em parte: a `busca_foto` já tem 3 termos fixos. 24/12: a foto da miniatura NÃO é a `foto` da matéria (0 de 2; acumulado 0 de 6; 25/12: 0 de 2, acumulado 0 de 8). Busca em inglês em 5 de 12 fotos do n3 e em 0 do n2 (24/12); em 6 de 25 do n1 e 0 de 13 do n2 (25/12) | pessoa na busca (21/12: a pessoa da miniatura veio da pesquisa e não estava na busca); escolha da melhor entre as candidatas; língua da busca (ver `idioma_busca`) | fazer o script de conferência (ver próxima ação) e marcar as matérias em que a pessoa da miniatura não está na busca |
 
 ## Variáveis (catálogo)
 - `editoria` e `etiqueta`: categoria e subcategoria da matéria (ex.: "Seu bolso · Trabalho"). Sem IA viria de dicionário de palavras-chave.
@@ -41,12 +41,19 @@ Atualizado em: 2026-12-24 (dias estudados: 7, 16/12, 17/12, 18/12, 21/12, 22/12,
 - `pergunta_insta` e `pergunta_leitor` (23/12): pergunta de engajamento, em 6 de 6 matérias. Entram no catálogo. 24/12: em 5 de 5 (a coluna conta).
 - `chamada_insta` (23/12): frase curta do Instagram, com número ou nome, em 6 de 6.
 
+- `url_materia` (25/12): o link de "Leia a matéria completa" é sempre a home (2 de 2). O site já grava cada matéria em `content/materias/AAAA-MM-DD-slug.md`, então o programa pode montar o link.
+- `onde` (25/12): grade de 9 posições (esq, centro, dir, mais alto, meio e baixo, combinadas).
+- `cenario` (25/12): 8 valores vistos (sala, rua, planta, campo, escritorio, congresso, hospital, tribunal).
+- `capa_destaque` (25/12): igual ao `numeros[0]` da matéria 1 (39.737). Hipótese, 1 dia.
+- `quadro` (25/12): ausente nos 2 JSON (0 de 2). Com 24/12, são 0 de 4 em 2 dias.
+
 ## Regras já confirmadas (vistas em 3 dias ou mais)
-- SE o título do YouTube é diferente do título da matéria ENTÃO ele tem `:` (dois-pontos) ou é pergunta (16/12: 3 de 3; 17/12: 2 de 2; 18/12: 2 de 2; 21/12: 2 de 2; 22/12: 2 de 2; 23/12: 2 de 2; 24/12: 2 de 2; acumulado 15 de 15, em 7 dias).
-- SE o vídeo sai para os 2 maiores `hype` ENTÃO é esse critério, não a posição (18/12: itens 1 e 2; 21/12: itens 2 e 3, com 36 e 38,5; 22/12: itens 4 (47) e 1 (46,5); 23/12: itens 1 (56,5) e 5 (20); 24/12: itens 2 (2) e 3 (1,5, empatado com o 1). Bate em 5 de 5 dias, com um empate em 24/12 cujo desempate não está escrito). 17/12 não conferido.
+- SE o título do YouTube é diferente do título da matéria ENTÃO ele tem `:` (dois-pontos) ou é pergunta (16/12: 3 de 3; 17/12: 2 de 2; 18/12: 2 de 2; 21/12: 2 de 2; 22/12: 2 de 2; 23/12: 2 de 2; 24/12: 2 de 2; 25/12: 2 de 2; acumulado 17 de 17, em 8 dias).
+- SE o vídeo sai para os 2 maiores `hype` ENTÃO é esse critério, não a posição (18/12: itens 1 e 2; 21/12: itens 2 e 3, com 36 e 38,5; 22/12: itens 4 (47) e 1 (46,5); 23/12: itens 1 (56,5) e 5 (20); 24/12: itens 2 (2) e 3 (1,5, empatado com o 1). Bate em 6 de 6 dias, com um empate em 24/12 cujo desempate não está escrito; 25/12: itens 1 (6,5) e 2 (3)). 17/12 não conferido.
+- SE a cena fala "Até aqui, a história. Agora, ..." ENTÃO começa o ato meio (23, 24 e 25/12: 6 de 6 em 3 dias; confirmada em 25/12).
 - SE a matéria tem 2 ou mais `numeros` ENTÃO a cena de número usa `numero` + `rotulo` (acumulado 33 de 37 até 22/12; 23/12: 23 de 23; 24/12: 21 de 24, faltam 3 no n2). Continua quase sempre, não é 100%.
-- SE o `SHORT` diz `cenas: a, b, c, d` ENTÃO o JSON traz `a-1, b-1, c-1, d-1` (21/12: 4 de 4; 22/12: confirmado na cena 1 das 2 notícias; 23/12: 8 de 8 pontos conferidos pelo conteúdo da FALA; 24/12: 8 de 8). Conflita com 18/12 (numeração igual em 4 de 4 cenas): rever o 18/12.
-- SE o vídeo tem 3 atos ENTÃO o último capítulo é "*Resumindo*" (21/12, 22/12, 23/12 e 24/12: 8 de 8 vídeos; 18/12 também tinha 3 atos).
+- SE o `SHORT` diz `cenas: a, b, c, d` ENTÃO o JSON traz `a-1, b-1, c-1, d-1` (21/12: 4 de 4; 22/12: confirmado na cena 1 das 2 notícias; 23/12: 8 de 8 pontos conferidos pelo conteúdo da FALA; 24/12: 8 de 8; 25/12: 8 de 8). Conflita com 18/12 (numeração igual em 4 de 4 cenas): rever o 18/12.
+- SE o vídeo tem 3 atos ENTÃO o último capítulo é "*Resumindo*" (21/12 a 25/12: 10 de 10 vídeos; 18/12 também tinha 3 atos).
 - SE a FALA de uma cena tem um elemento ENTÃO a TELA diz em qual palavra da FALA ele aparece, no formato `em "palavra"` (18/12, 21/12, 22/12, 23/12 e 24/12: cinco dias, roteiros lidos).
 - SE a matéria tem foto ENTÃO a foto da miniatura NÃO é a foto da matéria (22/12, 23/12 e 24/12: 0 de 6 iguais).
 
@@ -54,11 +61,16 @@ Atualizado em: 2026-12-24 (dias estudados: 7, 16/12, 17/12, 18/12, 21/12, 22/12,
 - SE a matéria tem pessoa citada com cargo ENTÃO `miniatura.pessoa` e `busca_foto` recebem o nome dela. Em dúvida: 16/12: 3 de 3; 17/12: 1 de 2; 18/12: 0 de 2; 21/12: 0 de 1 (a citação era "Corretor", sem nome). 22/12: sem caso decisivo. Reformular.
 - SE a pessoa da miniatura não está no corpo da matéria ENTÃO ela veio da pesquisa do roteirista (21/12: Ricardo Nunes, 1 de 1). Acumulado: "pessoa no corpo" = 1 de 3. Hipótese, 2 dias.
 - SE a cena fala "Até aqui, a história. Agora, o que aconteceu..." ENTÃO começa o ato meio (23/12: 2 de 2; 24/12: 2 de 2). Hipótese, 2 dias.
-- SE a cena começa com pergunta "E ...?" ENTÃO começa o ato fim (23/12: 2 de 2; 24/12: 0 de 2; acumulado 2 de 4). Enfraqueceu.
+- SE a cena começa com pergunta "E ...?" ENTÃO começa o ato fim (23/12: 2 de 2; 24/12: 0 de 2; 25/12: 2 de 2, com "E daqui para frente?"; acumulado 4 de 6). Oscila: não confirmar ainda.
 - SE a matéria trata de polícia, justiça, Pix ou dados pessoais ENTÃO a etiqueta é "Seus direitos"; SE trata de preço, ceia, BRB ou dinheiro público ENTÃO "Seu bolso" (23/12: 5 de 5 com essas palavras). 24/12: só 1 de 3 matérias tem palavra do dicionário ("Justiça", no corpo da matéria 1). Enfraqueceu: o dicionário precisa de mais palavras.
-- SE a `secao` é Direito ENTÃO "Seus direitos"; SE é Economia ou Coluna ENTÃO "Seu bolso" (24/12: 4 de 4; 21/12 a 23/12 também batem, exceto um caso de Economia que virou Seus direitos em 23/12). Não cobre `secao` "Rio de Janeiro" nem "Brasil".
+- SE a `secao` é Direito ENTÃO "Seus direitos"; SE é Economia ou Coluna ENTÃO "Seu bolso" (24/12: 4 de 4; 25/12: 3 de 3; 21/12 a 23/12 também batem, exceto um caso de Economia que virou Seus direitos em 23/12). Não cobre `secao` "Rio de Janeiro" nem "Brasil".
 - SE a descrição tem "Fontes:" ENTÃO lista todos os veículos de `fontes` (22/12: 1 de 2; 23/12: 1 de 2; 24/12: 0 de 2; acumulado 2 de 6). Não chega à metade: não confirmar.
-- SE a descrição tem parágrafos ENTÃO há linha em branco entre eles (24/12: n2 sim, n3 não). Hipótese, 1 dia.
+- SE a descrição tem parágrafos ENTÃO há linha em branco entre eles (24/12: n2 sim, n3 não; 25/12: 2 de 2). Acumulado 3 de 4.
+
+- SE o 1º capítulo é "A *X*." ENTÃO X aparece na fala da cena 1 (25/12: 2 de 2). Hipótese, 1 dia.
+- SE a cena mostra pessoa real com nome ENTÃO usa `rosto` (25/12: 19 cenas). Exceções: Davi Alcolumbre é `personagem` e Aildo é `boneco` em 4 cenas. Decidir se Aildo é escolha de estilo.
+- SE a matéria é a 1ª da capa e tem `numeros` ENTÃO `capa_destaque` = `numeros[0]` e o SHORT tem a cena desse número (25/12: 1 de 1 na capa; o SHORT bate em 2 de 2).
+- SE há dois números para o mesmo dado ENTÃO a cena diz de qual veículo vem cada um (25/12: 337 e 336, com a Folha citada). Hipótese, 1 caso.
 
 ## Regras caídas
 - ~~SE a cena 1 começa com "Imagine que você" ENTÃO os roteiros usam esse início~~ (22/12: 2 de 2; 23/12: 0 de 2; 24/12: 0 de 2; acumulado 2 de 6). Caiu.
@@ -69,14 +81,16 @@ Atualizado em: 2026-12-24 (dias estudados: 7, 16/12, 17/12, 18/12, 21/12, 22/12,
 - ~~SE o `hype` manda, a capa segue o `hype`~~ não se aplica: a capa segue `ordem` (ver Seleção).
 
 ## Perguntas para o Henrique ou o Matheus
-- A coluna do Henrique Neves fica fora da `lista.json` pelo 4º dia (21, 22, 23 e 24/12). É regra?
+- A coluna do Henrique Neves fica fora da `lista.json` pelo 5º dia (21 a 25/12). É regra?
+- `hype` (25/12): o `hypeInfo` soma rio, serviço, exclusiva, bolso e ordem, e os veículos não entram. O HISTORICO descreve "veículos no Google + 2 × radar". Qual vale? Conferir `bot/video/hype.mjs`.
+- Descrição do vídeo (25/12): o link "Leia a matéria completa" vai para a home. Deve ir para a matéria?
 - `videosPorDia`: o `bot/video/config.json` diz 2 (conferido em 22, 23 e 24/12: saíram 2 vídeos em cada dia), mas o `HISTORICO.md` diz 3 desde 15/12. Qual vale?
 - Empate de `hype` (24/12: n1 e n3, ambos em 1,5): qual o critério de desempate? Hoje o n3 saiu com 4 veículos, e o n1 tinha 33.
 
 ## Modelos (templates) prontos para programar
 - **Chamada de capa:** `[ETIQUETA] | [MANCHETE]` (22/12 e 23/12: 4 de 4). 24/12: o primeiro campo veio da `secao` em 2 de 4 ("Direito", "Rio") e do pilar em 2 de 4 ("Seu bolso"). Ainda não é fixo.
 - **Linha de número:** `[NÚMERO] [UNIDADE] | [O QUE MEDE]`
-- **Miniatura:** `modelo: [veredito|alerta|absurdo] | texto: [PARTE 1] / *[PALAVRA?]* | pessoa: [NOME ou vazio] | foto: [LOCAL OU OBJETO] | foto2: [opcional] | selo: [opcional]` (23/12: 2 de 2; 24/12: 2 de 2, com " / " no texto e "?" dentro do asterisco).
+- **Miniatura:** `modelo: [veredito|alerta|absurdo] | texto: [PARTE 1] / *[PALAVRA?]* | pessoa: [NOME ou vazio] | foto: [LOCAL OU OBJETO] | foto2: [opcional] | selo: [opcional]` (23/12: 2 de 2; 24/12: 2 de 2, com " / " no texto e "?" dentro do asterisco). 25/12: 2 de 2 com "?" no asterisco, mas 0 de 2 com " / " no texto. A parte "[PARTE 1] / " é opcional até nova conferência.
 - **Título do YouTube:** três formas já apareceram, todas com `:` ou `?`.
   - `[ASSUNTO]: [PERGUNTA]?` (22/12: 2 de 2; 23/12: 1 de 2; 24/12: 1 de 2).
   - `[PERGUNTA CURTA]? [FATO OU CONSEQUÊNCIA]` (23/12: 1 de 2, n5; 21/12: 2 de 2 com a forma "O que [ÓRGÃO OU FONTE] [VERBO]...").
@@ -102,3 +116,4 @@ Atualizado em: 2026-12-24 (dias estudados: 7, 16/12, 17/12, 18/12, 21/12, 22/12,
 - Incluir no mesmo script checagens de texto: (a) a palavra em `*asterisco*` da miniatura está no título da matéria; (b) o título do YouTube tem `:` ou `?`; (c) o `SHORT` aponta para cenas que existem no roteiro; (d) a numeração do `SHORT` é o índice do JSON + 1 (24/12 confirma em 8 pontos); (e) a descrição lista todos os `fontes` da matéria (24/12: n2 deixa 1 de fora, n3 não bate); (f) a 1ª cena do meio e a 1ª do fim começam com os marcadores de ato (24/12: meio 2 de 2; fim 0 de 2); (g) a descrição tem linha em branco entre parágrafos (24/12: 1 de 2); (h) a miniatura `foto` está na mesma língua que a `busca_foto` do roteiro (24/12: n3 usa "mofo na parede" no roteiro e "mouldy wall" no JSON). Tudo por string, sem IA.
 - Incluir também (i): o dicionário de pilar com palavras-chave por tema, porque a `secao` não basta (22/12, 23/12 e 24/12 mostram a `secao` apontando para o lado errado).
 - Serve para resolver o conflito de numeração (18/12 contra 21, 22, 23 e 24/12), para conferir a regra "pessoa na busca" e para medir a regra de título com `:` ou `?` com o script.
+- Incluir também (j) (25/12): a `descricao` cita todos os `fontes` e nenhum veículo de fora deles (25/12: n1 cita G1, que não está em `fontes`); (k): o link da descrição é o da matéria, não a home (25/12: 2 de 2 com a home); (l): a soma dos bônus do `hypeInfo` bate com `hype` (25/12: 4 de 4). O passo (l) é o próximo, porque é o menor e não depende de outro.
