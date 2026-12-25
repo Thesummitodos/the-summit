@@ -1,0 +1,1154 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 31
+data: 25/12/2026
+dia_coberto: quinta-feira, 24 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6779 | +0,37% sobre 23/12/2026 | Banco Central, 24/12/2026 |
+| Dólar comercial | R$ 5,6420 | +0,00% | Yahoo Finanças (teste), 21h35 |
+| Ibovespa | 166.987 pontos | +0,63% | Yahoo Finanças (teste), 18h17 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Direito ===
+Título: Mais 57 condenados pelos atos golpistas têm pena reduzida
+Deram: Folha, Valor, InfoMoney, Estadão, CNN Brasil, Agência Brasil (6 veículos)
+Polêmica: 🔥🔥 (anistia, ataque)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), revisou, nesta quinta-feira (24), as penas de mais 57 condenados pelos atos golpistas de 8 de janeiro de 2023. Como relator das execuções penais, Moraes já revisou um total de 337 penas dos condenados pela invasão e depredação das sedes dos Três Poderes, em Brasília. Notícias relacionadas: Moraes inicia revisão de penas de condenados pelo 8 de janeiro. Fachin: ameaças a membros do STF afrontam independência do Judiciário. Moraes reduz pena de mais 50 condenados por tentativa de golpe . De acordo com nota divulgada pelo STF, as...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/mais-57-condenados-pelos-atos-golpistas-tem-pena-reduzida | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/moraes-reduz-pena-de-condenado-que-fez-live-da-sua-cadeira-no-stf-nos-ataqus-de-8-de-janeiro.shtml | Valor: https://valor.globo.com/politica/noticia/2026/12/24/moraes-reduz-pena-de-condenado-que-fez-live-da-sua-cadeira-no-stf-no-8-de-janeiro.ghtml | InfoMoney: https://www.infomoney.com.br/brasil/moraes-reduz-pena-de-mais-57-condenados-em-atos-de-8-de-janeiro-336-se-beneficiaram/
+
+--- Texto da reportagem (Agência Brasil) ---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), revisou, nesta quinta-feira (24), as penas de mais 57 condenados pelos atos golpistas de 8 de janeiro de 2023.
+
+Como relator das execuções penais, Moraes já revisou um total de 337 penas dos condenados pela invasão e depredação das sedes dos Três Poderes, em Brasília.
+
+De acordo com nota divulgada pelo STF, as revisões priorizam as pessoas que estão presas e condenadas a penas menores. As novas publicações foram disponibilizadas no site da Corte .
+
+O novo cálculo tem por base os critérios definidos no julgamento que validou a Lei da Dosimetria , no qual prevaleceu o voto do relator, o ministro Alexandre de Moraes. Ele aprovou parcialmente a tese de reunir as penas de diferentes crimes, derivados do mesmo ato, na punição do crime mais grave.
+
+A soma da pena permanece apenas nos casos de crimes derivados de atos diferentes, garantindo assim que não haja a configuração de uma anistia, proibida pela Constituição Federal, em atos contra o Estado Democrático de Direito.
+
+--- Texto da reportagem (Folha) ---
+Foi editora-assistente do Poder360. Antes, passou pelo Correio Braziliense. é formada em jornalismo pela UnB (Universidade de Brasília) \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/04/16/177636304069e126205b945_1776363040_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/isadora-albernaz.shtml"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2026/12/24/17981322836b2d523b65b16_1798132283_3x2_md.jpg", "creditText": "Reprodução", "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885476042164244", "articlePublishTime": "2026-12-24T14:01:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Isadora Albernaz", "categories": "Poder", "hierarchy": "/poder/", "section": "Poder", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Relator da trama golpista, o ministro do STF (Supremo Tribunal Federal) Alexandre de Moraes reduziu nesta quinta-feira (24) a pena de outros 57 condenados por envolvimento no 8 de Janeiro de 2023, chegando a 336 beneficiados pela Lei da Dosimetria .
+
+Na nova leva de decisões, Aildo Francisco Lima, que fez uma live durante a invasão da sede do Supremo, em Brasília, na cadeira do próprio Moraes teve sua condenação recalculada para 9 anos e 6 meses de prisão, após ter sido condenado a 14 anos.
+
+Ele foi preso em São Paulo pela Polícia Federal em setembro de 2023 , mas descumpriu medidas cautelares depois de ter a prisão domiciliar concedida e atualmente encontra-se foragido da Justiça brasileira. Também nesta quinta (24), Moraes intimou sua defesa a explicar a infração.
+
+O homem acusado de depredar o gabinete da primeira-dama Janja da Silva no Palácio do Planalto durante o 8 de Janeiro também entrou no rol de impactados pela dosimetria.
+
+Segundo reportagem do UOL, o dentista Vitório Campos da Silva foi flagrado por câmeras de segurança no local ocupado por Janja durante os ataques. Vídeos da data mostram cadeiras e mesas de pé para o ar, vários documentos jogados e rasgados, além de outros danos na área de trabalho da primeira-dama.
+
+O capitão de mar e guerra reformado Vilmar José Fortuna, que tirou fotos no gramado do Congresso Nacional após os bolsonaristas romperem a barreira de segurança no local, também teve sua pena reduzida.
+
+Os três são considerados foragidos e terão a mesma condenação final –de 9 anos e 6 meses de prisão, patamar que tem sido adotado pelo ministro do STF.
+
+No caso do capitão reformado, o ministro da Defesa, José Múcio, chegou a enviar um ofício ao Comando da Marinha para solicitar a demissão de Vilmar José Fortuna.
+
+Receba no seu email o que de mais importante acontece na capital federal
+
+=== NOTÍCIA 2 · editoria sugerida: Direito ===
+Título: PGR pede que Fachin reassuma relatoria do caso Master
+Deram: G1, Estadão, Folha, Valor, Agência Brasil, CNN Brasil (6 veículos)
+Polêmica: 🔥 (fraude)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O procurador-geral da República, Paulo Gonet, pediu ao presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin, que reassuma a supervisão de todas as investigações relacionadas ao caso Master. Gonet apresentou a solicitação a Fachin nesta quinta-feira (24), em caráter cautelar, por receio de que eventuais decisões individuais (monocráticas) expedidas durante o recesso do Poder Judiciário (que só retornará aos trabalhos regulares em fevereiro de 2027) comprometam a validade de toda a investigação. Notícias relacionadas: Caso Master: Mendonça determina o bloqueio de bens de Ibaneis e...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/pgr-pede-que-fachin-reassuma-relatoria-do-caso-master | G1: https://g1.globo.com/politica/noticia/2026/12/24/gonet-pede-que-caso-master-volte-para-comando-de-fachin.ghtml | Estadão: https://www.estadao.com.br/politica/blog-do-fausto-macedo/gonet-ve-risco-de-anulacao-das-investigacoes-cita-lava-jato-e-pede-saida-de-mendonca-do-caso-master/ | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/pgr-pede-que-fachin-assuma-caso-master-ou-que-novo-sorteio-seja-feito.shtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O procurador-geral da República, Paulo Gonet, pediu ao presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin, que reassuma a supervisão de todas as investigações relacionadas ao caso Master.
+
+Gonet apresentou a solicitação a Fachin nesta quinta-feira (24), em caráter cautelar, por receio de que eventuais decisões individuais (monocráticas) expedidas durante o recesso do Poder Judiciário (que só retornará aos trabalhos regulares em fevereiro de 2027) comprometam a validade de toda a investigação.
+
+“Sabidamente, mesmo durante as férias forenses do tribunal, decisões monocráticas podem ser expedidas. O procedimento de investigação do caso Master pode, desse modo, ter curso, com novas decisões, durante o período de recesso”, afirma Gonet na petição.
+
+Em seu pedido, o chefe do Ministério Público Federal argumenta que a medida urgente é necessária para eliminar riscos à validade jurídica da apuração — que investiga suspeita de fraudes na casa das dezenas de bilhões de reais — e garantir o livre andamento dos trabalhos policiais até que o plenário da Corte julgue a questão de ordem sobre quem conduzirá o processo.
+
+Atualmente, a relatoria dos procedimentos investigatórios relacionados à Operação Compliance Zero – também conhecido como caso Master – está a cargo do ministro André Mendonça, do STF . No entanto, na avaliação do procurador-geral, a forma como Mendonça vem conduzindo o inquérito pode suscitar questionamentos sobre a imparcialidade do processo, sendo um fator de risco jurídico.
+
+“[Daí porque] manter a relatoria de todo o caso com Vossa Excelência [Fachin], a partir de aval a ser obtido do plenário, previne que decisões tomadas pelo atual relator [Mendonça] sejam contestadas com argumentos que podem ser desde logo evitados", sustenta Gonet após elencar algumas decisões de Mendonça “com impacto direto sobre a condução dos trabalhos”, como a determinação de afastamento do diretor-geral da Polícia Federal, Andrei Rodrigues.
+
+Para Gonet, a solução para a controvérsia sobre a relatoria do caso é Fachin, na condição de presidente da Corte, assumir permanentemente a condução do inquérito. Ou que, caso os demais ministros rejeitem a proposta, seja sorteado um novo relator, excluindo do sorteio Alexandre de Moraes, André Mendonça, Dias Toffoli e Kassio Nunes Marques – cujos nomes Gonet não cita na petição.
+
+O procurador afirma ainda que seria prejudicial para o Poder Judiciário e para os próprios investigados, que têm direito à presunção de inocência, se um processo longo e complexo acabasse anulado por vício formal diante de suspeitas de parcialidade do julgador.
+
+“A Corte tem diante de si um muito rumoroso procedimento, com investigados presos, e que tem por objeto indícios de fraudes na casa das dezenas de bilhões de reais. Não se há de correr risco quanto ao modo como deve ser conduzido”, finaliza o procurador-geral.
+
+--- Texto da reportagem (G1) ---
+O Procurador-Geral da República Paulo Gonet — Foto: Victor Piemonte/STF
+
+O procurador-geral da República, Paulo Gonet, pediu que o presidente do Supremo Tribunal Federal ( STF ), ministro Edson Fachin, reassuma a relatoria e a supervisão de todos os processos relacionados ao Banco Master na Corte .
+
+Caso isso não ocorra, Gonet pede que seja feito um novo sorteio de relator , excluindo os ministros Nunes Marques, André Mendonça, Alexandre de Moraes e Dias Toffoli, que foram alvos de relatórios da Polícia Federal que apontam ligações deles com o banqueiro Daniel Vorcaro.
+
+O pedido da PGR foi apresentado em caráter cautelar, ou seja, com solicitação de decisão imediata , antes da conclusão do julgamento de uma questão de ordem que discute a condução dos processos relacionados ao caso.
+
+Desde 10 de dezembro, o caso voltou para a relatoria de André Mendonça. O pedido de Gonet é para que Mendonça deixe de ser relator dos processos, sob o argumento de que suas decisões podem causar alegações de nulidade no futuro.
+
+🔎Em 12 de setembro, Fachin havia assumido duas investigações que estavam sob a relatoria do ministro: o caso Master e a investigação de um esquema de fraudes em descontos do INSS.
+
+🔎Os casos foram para a Presidência do STF após a PF identificar citações a integrantes da própria Corte no celular de Vorcaro, e o ministro Alexandre de Moraes alegar supostas irregularidades na conduta de Mendonça como relator.
+
+Na manifestação, a PGR argumenta que a medida é necessária para evitar riscos à investigação durante o período em que a discussão sobre a relatoria ainda estiver pendente no Supremo.
+
+"Em conclusão, a Procuradoria-Geral da República pede, em caráter cautelar e imediato, que Vossa Excelência reassuma, ainda que ad referendum do Plenário, a supervisão de todos os feitos relacionados ao caso Master", afirma Gonet.
+
+Segundo o procurador-geral, a medida permitiria preservar a regularidade da investigação e garantir o andamento da apuração criminal até que o plenário do STF conclua a análise da questão de ordem .
+
+Segundo Gonet, será "detrimentoso" (prejudicial) para a imagem da Justiça e para o Ministério Público se o processo for anulado por causa de suspeita de atuação de julgador com "mira enviesada".
+
+"Sob essa chave de entendimento, o Ministério Público tem por certo que a deliberação em torno da questão de ordem em apreço não pode prescindir de uma definição sobre o destino da relatoria do caso Master. O tema é crucial e, por isso, a Procuradoria-Geral não pode deixar de a ele se referir", diz a manifestação.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO mostra nuvem prateleira que espanta banhistas de praia do RS: 'Parece que o mundo vai acabar hoje'
+
+Reforço do Grêmio, Bruno Rodrigues posta foto de vermelho, se desculpa e muda cor para azul
+
+Onda de calor leva Virginia, Ana Castela e mais famosos para praias e piscinas; tem até banho de mangueira
+
+Sensores e drones monitoram riscos de enchentes e deslizamentos no Rio Grande do Sul
+
+Bancada cristã na Câmara pode ameaçar Estado laico, dizem especialistas
+
+Natal terá calor extremo em várias capitais e risco de temporais no Sul e Norte
+
+Bolsa Família 2027 muda calendário para pagamento em 4 dias úteis; entenda
+
+Família encomenda preparo da ceia, mas recebe carnes queimadas na véspera de Natal
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Em pronunciamento, Lula celebra fim da escala 6x1 e das bets
+Deram: Estadão, Folha, CNN Brasil, Agência Brasil (4 veículos)
+Polêmica: 🔥 (violência contra a mulher)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: Em pronunciamento em rede nacional de rádio e televisão nesta noite de Natal (24), o presidente Luiz Inácio Lula da Silva fez um balanço do seu mandato e apresentou os desafios e as prioridades para os próximos anos, após agradecer ao povo brasileiro pela honra de presidir o país pela quarta vez. No discurso, o presidente destacou que o governo enfrentou crises internacionais, guerras e tarifaços, mas conseguiu manter o país de pé. Entre as conquistas históricas de 2026, Lula ressaltou o fim da jornada de 6 dias de trabalho e 1 de descanso e a proibição das apostas on-line (bets), afirmando...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/em-pronunciamento-lula-celebra-fim-da-escala-6x1-e-fim-das-bets | Estadão: https://www.estadao.com.br/politica/lula-celebra-fim-das-bets-e-da-escala-6x1-e-promete-comida-mais-barata-em-pronunciamento-de-natal/ | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/lula-promete-tarifa-zero-em-2027-diz-que-nao-deixara-bets-voltarem-e-admite-alta-do-custo-de-vida.shtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/em-pronunciamento-lula-admite-custo-de-vida-alto-e-comemora-fim-das-bets-e-da-escala-6x1/
+
+--- Texto da reportagem (Agência Brasil) ---
+Em pronunciamento em rede nacional de rádio e televisão nesta noite de Natal (24), o presidente Luiz Inácio Lula da Silva fez um balanço do seu mandato e apresentou os desafios e as prioridades para os próximos anos, após agradecer ao povo brasileiro pela honra de presidir o país pela quarta vez.
+
+No discurso, o presidente destacou que o governo enfrentou crises internacionais, guerras e tarifaços, mas conseguiu manter o país de pé. Entre as conquistas históricas de 2026, Lula ressaltou o fim da jornada de 6 dias de trabalho e 1 de descanso e a proibição das apostas on-line (bets), afirmando que o Brasil foi o primeiro país do mundo a adotar a medida.
+
+"Este ano que chega ao fim será lembrado por uma conquista histórica: o fim da desumana jornada seis por um. Impossível não se emocionar ao ver as imagens de trabalhadoras e trabalhadores nas ruas comemorando a aprovação da escala cinco por dois."
+
+No campo econômico e trabalhista, o presidente apontou a menor taxa de desemprego da história, a geração de mais de 10 milhões de vagas de trabalho e a saída de 4,3 milhões de beneficiários do Bolsa Família por conta da melhora de renda. Ele também mencionou o reajuste do salário mínimo acima da inflação.
+
+"O salário mínimo voltou a ser reajustado acima da inflação, garantindo ganho real também para as aposentadorias, pensões e BPC. Enquanto eu for presidente, nenhum trabalhador na ativa ou aposentado perderá um único direito que seja. Eu sei o quanto custou cada direito conquistado e sei o que significa viver sem esse direito."
+
+Ao abordar os desafios para o próximo mandato, Lula reconheceu que o custo de vida ainda é alto, mas lembrou medidas adotadas para aliviar o orçamento das famílias, como o imposto de renda zero para quem ganha até R$ 5 mil, luz elétrica e gás de cozinha gratuitos para quem mais precisa e medicamentos de graça no programa Farmácia Popular. Para o próximo ano, ele anunciou que os alimentos ficarão mais baratos com o fim do imposto sobre a cesta básica.
+
+Na área da saúde, o presidente admitiu que o tempo de espera no Sistema Único de Saúde (SUS) ainda é maior do que deveria, mas destacou que o programa Agora Tem Especialistas bateu recordes em exames, consultas e cirurgias.
+
+"Em breve, teremos a consolidação da Rede Brasil contra o Câncer, garantindo centros de tratamento oncológico em todas as cidades com mais de 150 mil habitantes", afirmou o presidente.
+
+Lula afirmou que a insegurança ainda é uma realidade que preocupa muitas famílias e que não há soluções imediatas.
+
+"Mas com a criação do Ministério da Segurança Pública e o esforço contínuo de integração entre o governo do Brasil, estados e municípios, vamos dar passos concretos para enfrentar o tráfico, os roubos, a violência contra a mulher, as facções, as milícias e o crime organizado", afirmou.
+
+O presidente anunciou a implantação, no próximo ano, da tarifa zero nos finais de semana em todo o transporte público do país, incluindo o metrô, com o objetivo de garantir o direito ao lazer e ao convívio familiar.
+
+Lula classificou como um "feito extraordinário" a geração de mais de 10 milhões de vagas de trabalho nos últimos quatro anos. O desafio agora, segundo ele, é melhorar a qualidade do emprego por meio da educação.
+
+"Reduzimos a evasão escolar com o Pé-de-Meia, que nos próximos anos vamos estender para toda a rede pública de ensino médio, além de universalizar o ensino em tempo integral", afirmou.
+
+"E vem aí o Pé-de-Meia Universitário, para estudantes de baixa renda matriculados em universidades públicas. O futuro começa pela formação da nossa juventude e pela geração de oportunidades para que esses jovens permaneçam no Brasil, desenvolvendo tecnologia e conhecimento para o nosso país", completou.
+
+Lula afirmou ainda que o Brasil é referência mundial em transição energética e tem condições para liderar uma revolução industrial, digital e ambiental.
+
+"Temos enormes jazidas de minerais estratégicos e terras raras. Em vez de vender pedra bruta a preço de banana, vamos transformar essa riqueza em produtos de alto valor agregado, a exemplo de celulares, computadores e baterias de automóveis elétricos, fortalecendo a indústria nacional."
+
+O presidente destacou que o país tem a maior biodiversidade do planeta e que conseguiu reduzir pela metade o desmatamento na Amazônia. "Nosso desafio é trabalhar para chegar a zero até 2030. Cada árvore em pé se transforma em remédios, cosméticos, alimentos, oportunidades e renda. Isso faz toda a diferença", disse.
+
+--- Texto da reportagem (Estadão) ---
+BRASÍLIA – O presidente Luiz Inácio Lula da Silva aproveitou o pronunciamento de Natal nesta quinta-feira, 24, para celebrar a proibição das Bets pelo seu governo e o fim da escala 6x1, temas que já tinha explorado na campanha eleitoral. No discurso, o petista admitiu que o custo de vida está alto, mas prometeu que o preço dos alimentos vai cair no próximo ano com redução de impostos.
+
+“Sei que o custo de vida ainda está alto, mas já adotamos medidas importantes para aliviar o orçamento das famílias: Imposto de Renda zero para quem ganha até R$ 5 mil; luz elétrica e gás de cozinha sem custos para quem mais precisa; medicamentos novamente de graça na Farmácia Popular. E a partir do ano que vem, os alimentos vão ficar mais baratos, com o fim do imposto sobre a cesta básica”, discursou.
+
+O presidente reafirmou que não reduzirá o orçamento e alcance de projetos sociais em seu quarto mandato e que pretende implantar, a partir de 2027, tarifa zero nos finais de semana em todo o transporte público do País, incluindo metrôs.
+
+“Enquanto eu for presidente, nenhum trabalhador, na ativa ou aposentado, perderá um único direito que seja [...] Vamos continuar investindo na mobilidade urbana. E, para garantir direito ao lazer e ao convívio familiar, vamos implantar no próximo ano a tarifa zero nos finais de semana em todo o transporte público do país, incluindo o metrô“, disse Lula.
+
+Lula afirmou ainda que durante seu terceiro governo a taxa de desemprego caiu e o salário mínimo foi reajustado acima da taxa da inflação. Ele prometeu ainda que não pretende reduzir direitos trabalhistas na próxima gestão.
+
+O petista voltou a defender a indústria nacional e afirmou que o Brasil não deve vender minerais estratégicos e terras raras sem agregar valor à produção. Segundo ele, o objetivo é transformar essas riquezas em produtos de maior valor agregado, como celulares, computadores e baterias para automóveis elétricos, fortalecendo a indústria brasileira.
+
+“Temos enormes jazidas de minerais estratégicos e terras raras. Em vez de vender pedra bruta a preço de banana, vamos transformar essa riqueza em produtos de alto valor agregado, a exemplo de celulares, computadores e baterias de automóveis elétricos, fortalecendo a indústria nacional”, disse.
+
+Ao falar das bets, o presidente garantiu que não permitiram que as apostas on line voltem a ser operadas legalmente no País.
+
+Lula também prometeu que a nova gestão vai atuar na área de segurança a partir da criação de um novo ministério que estará sob o comando do vice-presidente Geraldo Alckmin.
+
+“A insegurança ainda é uma realidade que ainda preocupa muitas famílias, e sabemos que não existem soluções imediatas. Mas, com a criação do Ministério da Segurança Pública, e um esforço contínuo de integração entre o Governo do Brasil, estados e municípios, vamos dar passos concretos para enfrentar o tráfico, os roubos, a violência contra a mulher, as facções, as milícias e o crime organizado”, afirmou.
+
+Ainda sem definir o nome para comandar do Ministério do Meio Ambiente, o presidente disse que até o final do próximo mandato pretende zerar o desmatamento na Amazônia. “Cada árvore em pé se transforma em remédios, cosméticos, alimentos, oportunidades e renda. Isso faz toda diferença”.
+
+Envolvido com Vorcaro, Gonet pede saída de Mendonça da relatoria do caso Master
+
+Moraes reduz pena de mais 57 condenados em atos do 8 de Janeiro; 336 já foram beneficiados
+
+Empresário que apresentou Ibaneis a Vorcaro lucrou 2.000% em venda de área pública do DF
+
+Cunha ironiza novo ministro da Saúde e diz que ele quer 'dobrar a meta' com a CPMF
+
+Lula: governo tucano na economia, petista no social e centrão no resto (fora tentar salvar Moraes)
+
+=== NOTÍCIA 4 · editoria sugerida: Economia e Mercados ===
+Título: Postos terão bombas de combustível com proteção contra fraude; veja o que muda para o motorista
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (fraude)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, multa de, consumidor, motorista, bairro). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Bombas de combustível com novas tecnologias devem dificultar fraudes no Brasil. Divulgação / GM Quem abastece o carro vai passar a encontrar nos postos bombas de combustível com proteção contra fraudes. Pelas novas regras aprovadas pelo Conselho Nacional de Metrologia, Normalização e Qualidade Industrial (Conmetro), todas as bombas do país terão de ser trocadas ou modernizadas até 31 de dezembro de 2031. O objetivo é garantir que o motorista receba a quantidade de combustível que aparece no visor. Para isso, as bombas terão segurança criptográfica, uma tecnologia que protege o software e os...
+Links: G1: https://g1.globo.com/carros/noticia/2026/12/24/postos-terao-bombas-de-combustivel-com-protecao-contra-fraude-veja-o-que-muda-para-o-motorista.ghtml
+
+--- Texto da reportagem (G1) ---
+Bombas de combustível com novas tecnologias devem dificultar fraudes no Brasil. — Foto: Divulgação / GM
+
+Quem abastece o carro vai passar a encontrar nos postos bombas de combustível com proteção contra fraudes . Pelas novas regras aprovadas pelo Conselho Nacional de Metrologia, Normalização e Qualidade Industrial (Conmetro), todas as bombas do país terão de ser trocadas ou modernizadas até 31 de dezembro de 2031.
+
+O objetivo é garantir que o motorista receba a quantidade de combustível que aparece no visor. Para isso, as bombas terão segurança criptográfica, uma tecnologia que protege o software e os dados de medição contra alterações. A medida também reduz o risco de fraudes eletrônicas.
+
+A troca será gradual, e as bombas mais antigas terão os prazos mais curtos. Os postos inaugurados a partir de 180 dias após a publicação das regras já terão de usar equipamentos com a nova proteção. Os motoristas terão identificação visível das bombas e poderão consultar se o equipamento está regularizado.
+
+As regras também definem punições para quem fraudar a medição . Em caso de fraude, o responsável pela bomba fica sujeito a multa de R$ 1 milhão a R$ 1,5 milhão e à troca imediata de todas as bombas por modelos que seguem as novas exigências.
+
+Um dos tipos de fraude é a bomba marcar mais combustível do que coloca no tanque . Nesse caso, o motorista paga por litros que não recebe.
+
+"Quem abastece tem o direito de receber cada litro pelo qual pagou. Quando a bomba registra mais combustível do que entrega, o consumidor perde dinheiro", disse em nota o secretário nacional de Petróleo, Gás Natural e Biocombustíveis, Renato Dutra.
+
+As novas regras querem impedir que alguém mexa no equipamento sem autorização, seja nas peças, seja nos sistemas eletrônicos. Com a criptografia, ficará mais difícil alterar a medição.
+
+O consumidor vai ganhar formas de identificar se a bomba em que está abastecendo segue as novas exigências:
+
+Etiqueta no visor : as bombas que cumprirem os requisitos de proteção vão exibir a frase "BOMBA COM PROTEÇÃO DE SOFTWARE" . O aviso ficará perto do visor, em local fácil de ler, e não poderá cobrir as informações obrigatórias. Consulta eletrônica : o Inmetro tem 180 dias para criar uma identificação visual padronizada para as bombas regularizadas . Ela terá um código ou outra ferramenta que permita ao consumidor checar se o equipamento é autêntico e se está em situação regular. Dados públicos : o Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) vai divulgar informações sobre as bombas instaladas no país no Portal Único da Infraestrutura da Qualidade.
+
+Os postos ainda poderão reformar bombas antigas, mas só seguindo uma série de exigências:
+
+O serviço só poderá ser feito por empresa autorizada pelo Inmetro. Será obrigatório usar peças originais ou que sigam as especificações do fabricante. Se faltar alguma peça original no mercado, a bomba terá de ser retirada de uso. Ficará proibido alterar o projeto , a configuração ou o software do equipamento. A bomba precisa ter o número de série legível e a placa original preservada. Cada reforma terá de ser registrada em uma ordem de serviço , com fotos, notas fiscais das peças trocadas e o histórico de transferências do equipamento. Depois da reforma, a bomba vai receber uma placa com a inscrição "INSTRUMENTO REFORMADO" e só poderá voltar a funcionar depois de ser aprovada em uma nova verificação.
+
+A reforma não muda a data de fabricação da bomba nem adia o prazo para a troca . Ela também não dá ao posto o direito de usar a etiqueta de proteção de software.
+
+Posto de combustível no bairro Vila Caiçara, em Praia Grande (SP) foi alvo da operação. — Foto: Leandro Guedes
+
+Além da multa, as regras endurecem o controle sobre as bombas usadas e reformadas, para que equipamentos irregulares não voltem a funcionar:
+
+Interdição imediata : se houver indício de fraude ou erro de medição acima de 5% do volume, a bomba será interditada na hora e não poderá passar por conserto ou reforma. A interdição dura até o fim do processo administrativo. Fim da bomba fraudada : se a irregularidade for confirmada, o equipamento terá de ser substituído por um modelo com proteção criptográfica. A bomba antiga não poderá ser reinstalada nem ter as peças reaproveitadas. Proibição de reforma : uma bomba flagrada com fraude não poderá ser reformada, mesmo que tenha sido vendida ou levada para outro posto. Infração gravíssima : a fraude na medição passa a ser considerada infração gravíssima. O mesmo vale para o uso de bomba com erro de medição acima de 10% da carga nominal, em prejuízo do consumidor. Punição para quem faz a manutenção : a empresa autorizada a consertar bombas que participar da fraude poderá ter a autorização suspensa ou cancelada.
+
+As regras também preveem fiscalização integrada entre diferentes órgãos e mais troca de informações entre eles.
+
+O Inmetro tem 60 dias para se articular com a Agência Nacional do Petróleo ( ANP ) e compartilhar dados sobre as bombas. Os postos que ainda usam bombas sem criptografia terão prioridade na fiscalização.
+
+"O uso de segurança criptográfica nesses equipamentos promoverá a concorrência leal, o combate à sonegação e a defesa dos consumidores de forma efetiva”, afirma em nota Pedro Ivo, secretário de Competitividade e Política Regulatória (SCPR) do Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC).
+
+Nos postos, o cronograma das bombas que ainda não foram adaptadas depende do ano de fabricação. O ano indicado é o último em que o equipamento poderá passar pela verificação:
+
+Bombas fabricadas até 2007 : até 2028. Bombas fabricadas de 2008 a 2011 : até 2029. Bombas fabricadas de 2012 a 2015 : até 2030. B ombas fabricadas de 2016 a 2027 : até 2031.
+
+Os prazos foram definidos por uma portaria do Inmetro, que alterou uma norma de 2022 sobre bombas de combustível.
+
+=== NOTÍCIA 5 · editoria sugerida: Brasil ===
+Título: Alívio nos DTAs: O que muda com a nova regra de ativos diferidos dos bancos
+Deram: Valor (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (entra em vigor, nova regra, cliente). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Os bancos, que há meses vinham discutindo mudanças nas regras de aproveitamento dos ativos fiscais diferidos (DTAs, na sigla em inglês), poderão aderir até o dia 31 deste mês ao novo regime, que permite utilizar perdas com créditos inadimplidos para compensar um conjunto amplo de tributos federais. Incluída de forma surpreendente no pacote de ajuste fiscal do governo e já transformada em lei, a proposta dividiu as instituições financeiras ao longo de sua tramitação - expondo um racha nos bastidores do setor. A mudança veio pela lei nº 15.588, publicada pelo governo federal no último dia 16,...
+Links: Valor: https://valor.globo.com/financas/noticia/2026/12/24/o-que-muda-com-a-nova-regra-de-ativos-diferidos-dos-bancos.ghtml
+
+--- Texto da reportagem (Valor) ---
+Os bancos, que há meses vinham discutindo mudanças nas regras de aproveitamento dos ativos fiscais diferidos (DTAs, na sigla em inglês), poderão aderir até o dia 31 deste mês ao novo regime, que permite utilizar perdas com créditos inadimplidos para compensar um conjunto amplo de tributos federais. Incluída de forma surpreendente no pacote de ajuste fiscal do governo e já transformada em lei, a proposta dividiu as instituições financeiras ao longo de sua tramitação - expondo um racha nos bastidores do setor.
+
+A mudança veio pela lei nº 15.588, publicada pelo governo federal no último dia 16, que altera o tratamento dos chamados ativos fiscais diferidos. Antes, esses créditos só podiam ser utilizados para abater tributos incidentes sobre o lucro dos bancos. A nova regra, que é de adesão voluntária e entra em vigor em 1º de janeiro de 2027, muda as condições e altera o prazo de aproveitamento de 2032 para até 2040.
+
+Como vem mostrando o Valor , a proposta gerava divergências nos bastidores da indústria bancária muito antes da inclusão do tema no PL. De um lado, instituições que seriam mais beneficiadas defenderam que a medida poderia reduzir a pressão dos créditos tributários sobre o capital dos bancos e ampliar a capacidade de concessão de crédito. De outro, bancos que teriam ganhos menores levantaram preocupações regulatórias e concorrenciais.
+
+Quando um banco concede um empréstimo, a operação gera uma receita sobre a qual incidem tributos. Se o cliente deixa de pagar a dívida, porém, a instituição precisa reconhecer contabilmente uma perda, por meio das provisões para devedores duvidosos (PDD).
+
+Essa perda pode ser deduzida da base de cálculo dos tributos, mas o reconhecimento contábil e o aproveitamento fiscal nem sempre acontecem no mesmo momento. Esse descasamento gera uma diferença temporária, que dá origem a um ativo fiscal diferido (DTA). Na prática, o banco registra um benefício tributário que poderá ser aproveitado futuramente. “O DTA é uma representação do tributo que foi pago a maior no passado”, resume Paula Zugaib Destruti, advogada associada do Pinheiro Neto.
+
+Antes da Lei nº 15.588/2026, os bancos podiam aproveitar os DTAs relacionados a perdas com créditos inadimplidos para reduzir o pagamento de IRPJ e CSLL, conforme os critérios e prazos estabelecidos pela Lei nº 14.467/2022. O aproveitamento dependia, porém, da existência de lucro tributável.
+
+Quando a instituição não conseguia gerar lucro suficiente para utilizar esses créditos, parte dos ativos poderia se transformar em créditos tributários decorrentes de prejuízo fiscal, com impacto negativo sobre o capital regulatório. Havia ainda a possibilidade de conversão em crédito presumido, em situações específicas.
+
+Com a nova lei, as instituições ganham uma alternativa. Poderão optar por transformar o saldo elegível de perdas acumuladas até 31 de dezembro de 2026 em um crédito compensável, que poderá ser utilizado para quitar não apenas IRPJ e CSLL, mas também outros tributos federais. Dessa forma, o aproveitamento deixa de depender exclusivamente da geração de lucro tributável.
+
+“Agora, com essa nova regra, atingindo especificamente o mercado financeiro, a área bancária, o governo tomou uma decisão e falou o seguinte: ‘os bancos não precisam esperar o lucro acontecer para poder aproveitar essas deduções do imposto a pagar’. Ao invés de aplicar isso somente no caso de lucro, nos impostos que incidem sobre o lucro, essa nova lei permite que os bancos deduzam de qualquer imposto federal”, explica Carlos Akira Sato, advogado e vice-presidente de relações institucionais da Pagos.
+
+A utilização, porém, será gradual. Entre 2027 e 2030, as instituições poderão compensar até 5% do crédito por ano. De 2031 a 2040, o limite anual será de 8%. Não haverá atualização monetária nem acréscimo de juros.
+
+A adesão será facultativa, mas deverá ser comunicada à Receita Federal até 31 de dezembro de 2026. “Para instituições que são lucrativas, que têm previsão de lucro, pode ser que para elas faça mais sentido não converter e aproveitar esse DTA contra o próprio imposto devido”, avalia Destruti, considerando os prazos de compensação.
+
+Caso a instituição que aderiu à nova lei não utilize todo o crédito até 31 de dezembro de 2040, poderá solicitar o ressarcimento do saldo remanescente à União, mas com desconto de 50%. O pedido poderá ser apresentado nos cinco anos seguintes, e o governo terá até 180 dias para efetuar o pagamento.
+
+Em caso de falência ou liquidação extrajudicial da instituição optante, o saldo receberá tratamento de crédito presumido.
+
+Falta ainda regulamentação da Receita Federal, do Conselho Monetário Nacional (CMN) e do Banco Central (BC). Caberá aos órgãos definir detalhes da nova regra.
+
+“A forma do cálculo do crédito, do aproveitamento e da compensação não está fechada na legislação. Ela tá muito vaga. Os bancos estão com dias para decidir [se vão aderir à nova regra]. [...] É uma decisão muito grande dos bancos em pouquíssimo tempo, sem regulamentação suficiente”, diz Destruti.
+
+Do ponto de vista prudencial, o DTA gera um peso para o capital principal do banco e acaba sendo um redutor do patrimônio de referência. “Na medida em que a instituição financeira carregava esse ativo, isso exigia capital próprio que limitava a instituição financeira de fazer novas operações de crédito”, explica Leonardo Baptista Cruz, sócio do Pinheiro Neto. Com a flexibilização do uso do DTA, pode abrir espaço para novas operações de crédito.
+
+“A depender da decisão da empresa, se ela seguir, optar por essa alternativa até o dia 31, o efeito que o Banco Central divulgou foi aproximadamente uma liberação de 1,5 a 2% do patrimônio de referência, considerando o conjunto de DTAs que tem no mercado”, acrescentou Cruz.
+
+=== NOTÍCIA 6 · editoria sugerida: Rio de Janeiro ===
+Título: Espetáculos natalinos, colônias de férias e mais: o que fazer com as crianças no Rio
+Deram: O Globo Rio (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, o que fazer, aluna, moradora, criança, família, escola). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Com a chegada do Natal e festas de fim de ano, a programação está enxuta, mas ainda tem boas dicas para curtir o fim de semana em clima natalino com as crianças, além de colônia de férias, atividades, peças temáticas e mais. Confira o que fazer com as crianças nesta semana no Rio, de 24 a 30 de dezembro Percy Jackson no teatro: musical protagonizado por João Lucas estreia no Rio em janeiro; veja como comprar Teatro ‘Fantástico Natal do Mickey’. Mickey e Minnie organizam uma festa e convidam príncipes e princesas do Reino dos Contos de Fadas. Mas um personagem acaba ficando de fora, dando...
+Links: O Globo Rio: https://oglobo.globo.com/rioshow/infantil/guia/espetaculos-natalinos-colonias-de-ferias-e-mais-o-que-fazer-com-as-criancas-no-rio.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+Com a chegada do Natal e festas de fim de ano, a programação está enxuta, mas ainda tem boas dicas para curtir o fim de semana em clima natalino com as crianças, além de colônia de férias, atividades, peças temáticas e mais. Confira o que fazer com as crianças nesta semana no Rio, de 24 a 30 de dezembro
+
+Percy Jackson no teatro: musical protagonizado por João Lucas estreia no Rio em janeiro; veja como comprar
+
+‘Fantástico Natal do Mickey’. Mickey e Minnie organizam uma festa e convidam príncipes e princesas do Reino dos Contos de Fadas. Mas um personagem acaba ficando de fora, dando início a uma confusão natalina. Teatro Vannucci, Shopping da Gávea. Sáb e dom, às 16h. R$ 60 (meia). ‘O Grinch: uma história de Natal’. A história de uma criatura verde que odeia o Natal. Teatro Vannucci, Shopping da Gávea. Sáb e dom, às 17h. R$ 60 (meia). Únicas apresentações. ‘Os Saltimbancos’. Montagem de Maria Lucia Priolli do musical de Chico Buarque ganha versão natalina. Teatro Brigitte Blair, Copacabana. Sáb e dom, às 17h. R$ 50 (meia). Únicas apresentações.
+
+CCBB Educativo – Lugar de Encontros. Programação com oficinas inspiradas nas exposições em cartaz, contação de histórias e experiências para bebês e crianças. CCBB, Centro. Horário especial até 3 de janeiro: sáb e dom, das 9h às 20h.
+
+=== NOTÍCIA 7 · editoria sugerida: Brasil ===
+Título: Problemas na hora de viajar de avião no fim de ano? Entenda seus direitos e deveres
+Deram: Valor (1 veículo)
+Polêmica: 🔥 (polêmica)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, nova regra, indenização, procon, consumidor, cliente, passageira, categoria). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: No fim do ano, com Natal e Ano Novo, o número de viagens aumentam e os problemas dos consumidores que viajam costumam crescer também. Para tentar reduzir litígios, entraram em vigor este ano novas regras da Anac, a Agência Nacional de Aviação Civil. A mais polêmica impõe sanções aplicáveis ao “passageiro indisciplinado”. Abaixo, em seis perguntas e respostas, Leonardo Amarante, especializado em responsabilidade civil e Direito do Consumidor, além de sócio-fundador do Leonardo Amarante Advogados Associados, esclarece algumas dúvidas comuns: 1. Quais são as novas regras da Anac? Já estão...
+Links: Valor: https://valor.globo.com/legislacao/noticia/2026/12/24/problemas-na-hora-de-viajar-de-aviao-no-fim-de-ano-entenda-seus-direitos-e-deveres.ghtml
+
+--- Texto da reportagem (Valor) ---
+No fim do ano, com Natal e Ano Novo , o número de viagens aumentam e os problemas dos consumidores que viajam costumam crescer também. Para tentar reduzir litígios , entraram em vigor este ano novas regras da Anac , a Agência Nacional de Aviação Civil. A mais polêmica impõe sanções aplicáveis ao “passageiro indisciplinado” .
+
+Abaixo, em seis perguntas e respostas, Leonardo Amarante, especializado em responsabilidade civil e Direito do Consumidor, além de sócio-fundador do Leonardo Amarante Advogados Associados, esclarece algumas dúvidas comuns:
+
+O primeiro trata de atrasos e cancelamentos: mudaram as regras de assistência ao passageiro e mudou também a forma como a companhia deve avisá-lo sobre problemas no voo.
+
+O segundo cria as regras e sanções aplicáveis ao “passageiro indisciplinado”, de acordo com a gravidade do ato de indisciplina. Há possibilidade de impedimento de embarque e de retirada do passageiro da aeronave. Nos casos graves, a multa-base é de R$ 17.500. Nos atos classificados como “gravíssimos”, além da multa, o passageiro é incluído na chamada “no-fly list”: fica suspenso de voar em voos domésticos por 6 ou 12 meses, em todas as companhias aéreas que operam voos domésticos.
+
+Principalmente informação rápida e completa. A companhia deve avisar assim que souber do problema, inclusive por canais digitais, como aplicativo e mensagem. O aviso deve informar: a situação do voo e, se já houver, a nova previsão de partida; as opções de reacomodação ou reembolso; como obter alimentação e hospedagem.
+
+Outra novidade: em situações excepcionais, como a falta comprovada de vaga em hotel para acomodação direta pela companhia, o passageiro tem direito ao reembolso dos gastos com alimentação, transporte e hospedagem, em até sete dias após apresentar os comprovantes.
+
+Por outro lado, acabou a obrigação das companhias aéreas de oferecerem acesso a telefone e internet após uma hora de espera.
+
+- A partir de 4 horas: hospedagem e transporte até o hotel, se necessário o pernoite. Quem mora na cidade de origem, sendo o atraso no trecho de ida, tem direito ao transporte para casa e de volta para o aeroporto.
+
+- Atraso de mais de 4 horas: o passageiro escolhe entre ser reacomodado no próximo voo disponível, inclusive de outra companhia, receber o reembolso integral ou seguir por outro meio de transporte.
+
+Esses direitos valem mesmo quando a causa do atraso é mau tempo ou algum motivo que a companhia não controle. Um cuidado: quem escolhe o reembolso integral, ou remarca para uma data de sua conveniência que não a próxima disponível, pode perder o direito à alimentação e à hospedagem.
+
+Voo cancelado para todos: o passageiro não precisa esperar quatro horas. Pode escolher na hora entre reacomodação, reembolso ou outro meio de transporte. A reacomodação é gratuita, tem prioridade sobre a venda de novas passagens e pode ser em voo para o mesmo destino de outra companhia. O reembolso, pedido no aeroporto de origem do voo cancelado, é integral e deve ser pago em até sete dias. Enquanto espera, o passageiro mantém o direito à alimentação e hospedagem.
+
+Nos dois casos, é muito importante pedir o motivo por escrito e guardar todas as provas da situação. Se a empresa falar em cancelamento, mas o avião tiver decolado, trata-se de embarque negado ou “preterição de embarque”, e a compensação financeira imediata é devida. Essa compensação não exclui o direito do passageiro à indenização por eventuais danos materiais e morais.
+
+5. No caso de extravio e/ou dano na bagagem, quais são os deveres das companhias aéreas?
+
+Mala extraviada: devolver em até 7 dias nos voos domésticos e em até 21 nos internacionais, no endereço indicado pelo passageiro. Se não a encontrar, indenizar em até 7 dias.
+
+Despesas de emergência: quem está fora de casa deve ser ressarcido de gastos como roupas e itens de higiene, em até 7 dias após apresentar os comprovantes dos gastos, dentro dos limites do contrato.
+
+Mala danificada: consertar ou substituir por outra equivalente em até 7 dias.
+
+O passageiro também tem que observar alguns prazos. O extravio deve ser registrado na hora, no balcão da companhia. Avaria e violação, em até 7 dias após receber a mala.
+
+Sim. A primeira suspensão, de seis meses, foi aplicada ainda em setembro. Segundo dados da Anac divulgados pela Abear, foram 320 ocorrências de 17 de setembro a 29 de novembro. Dessas, 48 foram graves e três gravíssimas, cerca de 16%. É minoria, mas está longe de ser algo residual.
+
+Nos casos graves, a multa-base é de R$ 17,5 mil. Nos gravíssimos, há também suspensão de voos domésticos por 6 ou 12 meses. Ainda faltam dados públicos sobre quantas multas foram efetivamente aplicadas.
+
+Minha ressalva é quanto à defesa. A suspensão é aplicada pela própria companhia, na hora ou em até cinco dias, e a norma não detalha como o passageiro se defende antes da punição: apenas determina que precisam existir “canais disponíveis para atendimento e reclamação” de forma genérica.
+
+7. Se o consumidor tiver a categoria rebaixada pela companhia aérea no meio de uma viagem, pode perder os benefícios imediatamente?
+
+Pode, se o regulamento do programa de fidelidade assim determinar. Isso porque a própria Anac informa que não regula esses programas: categorias, status e benefícios são definidos pela empresa.
+
+No meio da viagem: há regulamentos que vinculam o benefício à categoria do cliente no momento do check-in, e não na data da compra. Na prática, quem embarca na ida com sala VIP, prioridade e bagagem extra pode voltar sem nada disso, se a categoria vencer ou a conta for suspensa nesse intervalo.
+
+Entendo que essa regra é discutível. O passageiro comprou a passagem contando com aqueles benefícios, e o Código de Defesa do Consumidor não permite que a empresa mude o contrato sozinha depois da compra. Para a viagem já iniciada, o que foi oferecido deve ser cumprido até o fim.
+
+=== NOTÍCIA 8 · editoria sugerida: Rio de Janeiro ===
+Título: Balão sobrevoa rota de aviões e atrasa decolagem no Santos Dumont; imagens mostram balões em várias regiões do Rio
+Deram: G1 Rio, O São Gonçalo (2 veículos)
+Polêmica: 🔥 (soltura)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (é crime, pena de, moradora, criança, condomínio). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Balões são flagrados no céu do Rio na véspera de Natal Balões foram flagrados sobrevoando o Rio de Janeiro na manhã desta quinta-feira (24), véspera de Natal. Imagens feitas pelo Globocop mostraram um deles sobre a Baía de Guanabara, em uma das rotas de pouso e decolagem de aeronaves do Aeroporto Santos Dumont. De acordo com o Departamento de Controle Aéreo do aeroporto, uma avião da GOL com destino a São Paulo precisou aguardar 7 minutos até que o balão saísse da rota para decolar em segurança. ✅Clique aqui para seguir o canal do g1 RJ no WhatsApp O balão caiu na área de um condomínio dentro...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/24/baloes-sao-flagrados-no-ceu-do-rio.ghtml | O São Gonçalo: https://www.osaogoncalo.com.br/geral/181267/balao-sobrevoa-rota-de-decolagem-e-atrasa-voo-no-aeroporto-santos-dumont
+
+--- Texto da reportagem (G1 Rio) ---
+Um balão sobrevoou a Baía de Guanabara nesta quinta-feira (24) e atrasou a decolagem de um voo por 7 minutos no Aeroporto Santos Dumont.
+
+O balão caiu em condomínio da Marinha em Niterói, e criminosos de barco tentaram recuperá-lo. Outro balão com mensagem natalina foi visto na Zona Sudoeste.
+
+Soltar balão é crime ambiental com pena de 1 a 3 anos de detenção e multa. As autoridades pedem denúncias anônimas pelo Linha Verde.
+
+Balões foram flagrados sobrevoando o Rio de Janeiro na manhã desta quinta-feira (24), véspera de Natal. Imagens feitas pelo Globocop mostraram um deles sobre a Baía de Guanabara, em uma das rotas de pouso e decolagem de aeronaves do Aeroporto Santos Dumont.
+
+De acordo com o Departamento de Controle Aéreo do aeroporto, uma avião da GOL com destino a São Paulo precisou aguardar 7 minutos até que o balão saísse da rota para decolar em segurança.
+
+O balão caiu na área de um condomínio dentro de área da Marinha, em Niterói, nas imediações de onde uma criança andava de bicicleta. Um grupo de criminosos chegou a atravessar a Baía de Guanabara de barco na tentativa de recuperar o balão.
+
+Balão cai em Niterói e baloeiros usam barco para atravessar a Baía de Guanabara
+
+Na Zona Sul, moradores fizeram imagens de outro balão sobrevoando a caindo em direção à Praia de Copacabana.
+
+No início da manhã, o Globocop também flagrou outro balão, que carregava uma faixa com a mensagem “Feliz Natal”, sobrevoando a Taquara, em Jacarepaguá, na Zona Sudoeste do Rio.
+
+Em nota, a Polícia Civil informou que realiza ações para combater a fabricação, a comercialização e a soltura de balões no estado, com monitoramento das redes sociais para identificar os envolvidos. Segundo a corporação, operações realizadas nos últimos meses resultaram em prisões e apreensões de balões de grande porte e materiais utilizados na fabricação dos artefatos.
+
+A polícia reforçou que a prática é crime ambiental, com pena de um a três anos de prisão, além de multa, e representa riscos à aviação, ao meio ambiente e à população. Denúncias podem ser feitas de forma anônima.
+
+Balão sobrevoava a região de Jacarepaguá, na Zona Sudoeste do Rio — Foto: Reprodução / TV Globo
+
+Soltar balões é crime ambiental. A prática pode causar danos à vegetação, colocar vidas em risco e provocar prejuízos materiais.
+
+A pena prevista é de 1 a 3 anos de detenção, além de multa. Autoridades reforçam o alerta para que a população não solte balões e denuncie a prática.
+
+Depois que são soltos, não há controle sobre o destino dos balões — o que amplia o risco de acidentes. Eles podem cair em áreas residenciais, unidades de saúde, redes elétricas, florestas ou até mesmo em rotas aéreas.
+
+Autoridades pedem que a população denuncie baloeiros, o que pode ser feito anonimamente ligando ou mandando mensagem de WhatsApp pelo Linha Verde do Disque Denúncia:
+
+Disque em seu telefone o número 2253-1177 e denuncie anonimamente; Salve o número 21-2253-1177 em sua agenda e envie uma mensagem de WhatsApp para este número.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO mostra nuvem prateleira que espanta banhistas de praia do RS: 'Parece que o mundo vai acabar hoje'
+
+Reforço do Grêmio, Bruno Rodrigues posta foto de vermelho, se desculpa e muda cor para azul
+
+Onda de calor leva Virginia, Ana Castela e mais famosos para praias e piscinas; tem até banho de mangueira
+
+Sensores e drones monitoram riscos de enchentes e deslizamentos no Rio Grande do Sul
+
+Bancada cristã na Câmara pode ameaçar Estado laico, dizem especialistas
+
+Natal terá calor extremo em várias capitais e risco de temporais no Sul e Norte
+
+Bolsa Família 2027 muda calendário para pagamento em 4 dias úteis; entenda
+
+Família encomenda preparo da ceia, mas recebe carnes queimadas na véspera de Natal
+
+--- Texto da reportagem (O São Gonçalo) ---
+Balões sobrevoando uma das rotas de pouso e decolagem de aeronaves do Aeroporto Santos Dumont atrasaram voos na manhã desta quinta-feira (24), véspera de Natal. Imagens registradas pelo Globocop revelam um dos balões sobrevoando a Baía de Guanabara.
+
+O Departamento de Controle Aéreo do Santos Dumont informou que uma aeronave da GOL com destino a São Paulo precisou aguardar sete minutos até que o balão deixasse a rota de decolagem, para seguir viagem em segurança.
+
+Polícia prende segundo suspeito da morte de prefeito de Rio Bonito; Vídeo!
+
+Natal além da religião: como judeus e Testemunhas de Jeová vivem o dia 25 de dezembro
+
+O balão caiu em um condomínio localizado em uma área da Marinha, em Niterói. Alguns homens chegaram a atravessar a Baía de Guanabara de barco para tentar recuperar o objeto.
+
+Na Zona Sul do Rio de Janeiro, moradores registraram imagens de um segundo balão caindo perto da Praia de Copacabana.
+
+Também houve o registro de um balão com uma faixa escrita "Feliz Natal" sobrevoando a Taquara, em Jacarepaguá, na Zona Sudoeste do Rio. As imagens foram feitas pelo Globocop.
+
+A prática de soltar balões é crime ambiental e pode gerar pena de um a três anos de prisão, além de multa. A atividade pode resultar em danos à vegetação, além de oferecer riscos à vida e provocar prejuízos materiais.
+
+=== NOTÍCIA 9 · editoria sugerida: Economia e Mercados ===
+Título: Abono PIS/Pasep 2026: R$ 263 milhões ainda estão disponíveis para saque; veja como retirar
+Deram: G1, Folha (2 veículos)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, quem tem direito, trabalhadora, servidora). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Mais de 276 mil trabalhadores ainda não sacaram o abono salarial; veja como receber Mais de 239 mil trabalhadores ainda não tinham sacado o abono salarial PIS/Pasep de 2026 até 22 de dezembro, segundo os dados mais recentes disponíveis. Ao todo, R$ 263,3 milhões ainda estão disponíveis para saque, segundo levantamento do Ministério do Trabalho e Emprego (MTE). 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 O prazo para sacar o benefício termina em 30 de dezembro. O abono é pago a trabalhadores da iniciativa privada e servidores públicos que cumprem os requisitos do programa. 💵 O...
+Links: G1: https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/24/abono-pispasep-2026-veja-como-retirar.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/trabalhadores-podem-sacar-r-263-mi-do-abono-do-pispasep-ate-dia-30-veja-quem-tem-direito.shtml
+
+--- Texto da reportagem (G1) ---
+R$ 263,3 milhões do abono PIS/Pasep de 2026 estão disponíveis para mais de 265 mil trabalhadores. O prazo final para o saque termina em 30 de dezembro.
+
+O benefício é pago pela Caixa e Banco do Brasil. Têm direito trabalhadores ativos por 30 dias em 2024 com média salarial de até 2 salários mínimos.
+
+Após o prazo de 30 de dezembro, os valores serão devolvidos ao FAT. A recuperação posterior exigirá solicitação de pagamento ao Ministério do Trabalho.
+
+Em novembro, o governo liberou lote extra de R$ 156,54 milhões. Até o mês passado, foram pagos 26,5 milhões de benefícios, atingindo 98,97% do previsto.
+
+Mais de 276 mil trabalhadores ainda não sacaram o abono salarial; veja como receber
+
+Mais de 239 mil trabalhadores ainda não tinham sacado o abono salarial PIS / Pasep de 2026 até 22 de dezembro, segundo os dados mais recentes disponíveis.
+
+Ao todo, R$ 263,3 milhões ainda estão disponíveis para saque, segundo levantamento do Ministério do Trabalho e Emprego (MTE).
+
+O prazo para sacar o benefício termina em 30 de dezembro. O abono é pago a trabalhadores da iniciativa privada e servidores públicos que cumprem os requisitos do programa.
+
+💵 O pagamento é feito pela Caixa Econômica Federal , no caso do Programa de Integração Social (PIS), e pelo Banco do Brasil , para quem tem direito ao Programa de Formação do Patrimônio do Servidor Público (Pasep).
+
+Em geral, têm direito ao abono os trabalhadores que trabalharam por pelo menos 30 dias no ano-base e receberam, em média, até dois salários mínimos por mês. (veja os requisitos abaixo)
+
+Os trabalhadores podem consultar o banco responsável pelo pagamento, a data de liberação e os valores disponíveis, inclusive de anos anteriores, pelo aplicativo Carteira de Trabalho Digital ou pelo portal gov.br . (veja como consultar abaixo)
+
+Depois de 30 de dezembro, os valores que não forem sacados serão devolvidos ao Fundo de Amparo ao Trabalhador (FAT), conforme as regras do programa.
+
+Ainda será possível receber o dinheiro, mas o trabalhador precisará solicitar o pagamento pelos canais do Ministério do Trabalho.
+
+Até o mês passado, foram pagos 26,5 milhões de benefícios, que somaram R$ 33,1 bilhões . O volume corresponde a 98,97% do total de pagamentos previstos para o calendário deste ano.
+
+O abono salarial de 2026 é referente ao ano-base 2024. Para receber o benefício, o trabalhador precisa cumprir os seguintes requisitos:
+
+Estar cadastrado no PIS/Pasep há pelo menos cinco anos , contados a partir do primeiro vínculo com empregador contribuinte; Ter recebido remuneração média mensal de até R$ 2.766 em 2024 ; Ter trabalhado por pelo menos 30 dias , consecutivos ou não, durante 2024; Ter os dados informados corretamente pelo empregador no e-Social.
+
+O trabalhador pode verificar se tem direito ao benefício, consultar o valor disponível e conferir a situação do pagamento por dois canais:
+
+Quem pediu revisão do benefício por meio de recurso administrativo terá os pagamentos emitidos no dia 15 de cada mês ou no primeiro dia útil seguinte.
+
+As informações sobre os recursos podem ser consultadas a partir do dia 5 nos canais digitais do governo federal.
+
+O pagamento é feito pela Caixa Econômica Federal ou pelo Banco do Brasil , dependendo do vínculo do trabalhador.
+
+O dinheiro é depositado prioritariamente em conta-corrente, poupança ou conta digital do trabalhador, caso ele tenha uma dessas modalidades no banco.
+
+Outra possibilidade é o recebimento pelo aplicativo Caixa TEM, por meio de uma Conta Poupança Social Digital aberta automaticamente pela instituição.
+
+Agências da Caixa; Casas lotéricas; Terminais de autoatendimento; Correspondentes Caixa Aqui; Outros canais disponibilizados pelo banco. Pasep (Banco do Brasil)
+
+Quem não é correntista do Banco do Brasil pode receber por transferência bancária (TED), PIX ou atendimento presencial nas agências. A opção presencial está disponível para trabalhadores que não têm chave PIX.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO mostra nuvem prateleira que espanta banhistas de praia do RS: 'Parece que o mundo vai acabar hoje'
+
+Reforço do Grêmio, Bruno Rodrigues posta foto de vermelho, se desculpa e muda cor para azul
+
+Onda de calor leva Virginia, Ana Castela e mais famosos para praias e piscinas; tem até banho de mangueira
+
+Sensores e drones monitoram riscos de enchentes e deslizamentos no Rio Grande do Sul
+
+Bancada cristã na Câmara pode ameaçar Estado laico, dizem especialistas
+
+Natal terá calor extremo em várias capitais e risco de temporais no Sul e Norte
+
+Bolsa Família 2027 muda calendário para pagamento em 4 dias úteis; entenda
+
+Família encomenda preparo da ceia, mas recebe carnes queimadas na véspera de Natal
+
+--- Texto da reportagem (Folha) ---
+Estudante de jornalismo na Faap, é estagiário em Economia desde dezembro de 2026 \r\n", "image": "", "sameAs": ["https://www1.folha.uol.com.br/autores/marcelo-carcelen.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2023/11/21/1700588960655ceda02789c_1700588960_3x2_md.jpg", "creator": { "@type": "Person", "name": "Gabriel Cabral" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885395624609596", "articlePublishTime": "2026-12-24T04:00:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Marcelo Carcelen", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Quase 240 mil abonos salariais do PIS/Pasep ainda não foram sacados, segundo o MTE (Ministério do Trabalho e Emprego). O valor disponível soma cerca de R$ 263,3 milhões, e o prazo para retirar o dinheiro termina na quarta-feira (30).
+
+São Paulo concentra o maior número de abonos esquecidos (33.344), à frente de Minas Gerais (31.940) e Rio de Janeiro (19.965). Até segunda-feira (21), 99,11% dos pagamentos previstos para 2026 haviam sido feitos, em um total de R$ 33,16 bilhões.
+
+trabalharam formalmente por pelo menos 30 dias em 2024, o ano-base de pagamento
+
+Acesse https://servicos.mte.gov.br/spme-v2/#/login e clique em "Entrar com gov.br"
+
+Informe o CPF e a senha do Gov.br. Quem não tem cadastro pode criar a conta na hora
+
+Baixe o aplicativo Carteira de Trabalho Digital e entre com CPF e senha do Gov.br;
+
+Toque em "Benefícios", no menu na parte de baixo da tela, e depois em "Abono Salarial";
+
+Procure o exercício de 2026 para saber o valor, a data de pagamento e o banco responsável.
+
+É possível tirar dúvidas na Central Alô Trabalho, pelo telefone 158, de segunda a sábado, das 7h às 22h.
+
+O PIS, destinado a trabalhadores da iniciativa privada, é pago pela Caixa Econômica Federal . Quem tem conta no banco recebe o crédito automaticamente. Quem não tem pode sacar em agências, lotéricas, caixas eletrônicos e correspondentes Caixa Aqui.
+
+O Pasep, destinado a servidores públicos, é pago pelo Banco do Brasil . Clientes recebem o valor diretamente na conta. Os que não têm conta podem receber por Pix ou TED, ou sacar em uma agência, com documento oficial com foto.
+
+Desde o início de 2026, o PIS/Pasep passou a contar com novas regras para de acesso ao abono . O principal ponto é a mudança no limite de renda que dá direito ao benefício, que deixa de ser vinculado a dois salários mínimos e passa a ser corrigido pela inflação medida pelo INPC (Índice Nacional de Preços ao Consumidor), conforme emenda constitucional aprovada em 2024.
+
+=== NOTÍCIA 10 · editoria sugerida: Brasil ===
+Título: ‘Dizem que atrapalhamos o progresso’: a pressão sobre o quilombo que denunciou mina de lítio em Minas Gerais
+Deram: Repórter Brasil (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (moradora, comunidade). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Mineradora Sigma Lithium é alvo de ação de comunidade quilombola por operar megamina de lítio sem consulta a moradores; empresa também é investigada pelo Ministério Público de Minas Gerais por impactos socioambientais The post ‘Dizem que atrapalhamos o progresso’: a pressão sobre o quilombo que denunciou mina de lítio em Minas Gerais appeared first on Repórter Brasil .
+Links: Repórter Brasil: https://reporterbrasil.org.br/2026/12/dizem-que-atrapalhamos-o-progresso-a-pressao-sobre-o-quilombo-que-denunciou-mina-de-litio/
+
+--- Texto da reportagem (Repórter Brasil) ---
+QUILOMBOLAS do Baú, em Araçuaí (MG), afirmam sofrer pressão de moradores da região após questionarem na Justiça as licenças da mineradora Sigma Lithium — a empresa canadense explora a maior mina de lítio a céu aberto do Brasil, no Vale do Jequitinhonha.
+
+Neste ano, a Federação Quilombola de Minas Gerais (N’Golo) entrou com ação contra a mineradora alegando que o Quilombo Baú estaria dentro da zona de impacto do empreendimento.
+
+A entidade argumenta que a proximidade tornaria obrigatória a consulta prévia à comunidade e a realização de estudos de impacto antes da implementação da mina, o que não aconteceu.
+
+A Justiça atendeu o pedido em setembro, reconheceu que o território está a menos de 3 km do complexo minerário e suspendeu as licenças da Sigma. Após recurso da mineradora, as autorizações foram restabelecidas provisoriamente. O licenciamento para ampliação da unidade de processamento, no entanto, continua suspenso.
+
+Um morador da comunidade do Baú, ouvido pela reportagem sob condição de anonimato, afirma que os quilombolas são acusados de “atrapalhar o progresso da região”.
+
+“Estamos nessa terra aqui desde 1753, mas falam que somos invasores de terra, que estamos impedindo o progresso e a chegada das mineradoras”, lamenta o morador.
+
+A Sigma foi procurada pela Repórter Brasil por e-mail e WhatsApp para comentar a disputa envolvendo o Quilombo Baú, mas não respondeu até a publicação da reportagem.
+
+A canadense Sigma Lithium opera no Brasil uma das maiores minas de lítio do mundo, mineral essencial para baterias de veículos elétricos e sistemas de armazenamento de usinas solares e eólicas.
+
+A Sigma anuncia seu produto como “verde” e “quíntuplo zero”, atraindo investidores do mundo todo , como grandes bancos e fundos de investimento interessados em negócios de baixo impacto ambiental.
+
+Em três anos de operação, a Sigma forneceu milhares de toneladas de concentrado de óxido de lítio a empresas como a suíça Glencore e a chinesa Yahua . A empresa asiática atende fabricantes de baterias e montadoras como CATL, Tesla, BYD, BMW e Volkswagen.
+
+Representantes da Sigma já foram convidados por duas vezes para a cerimônia do sino na Nasdaq, em Nova York (EUA), quando foi apresentada como símbolo da economia verde.
+
+O reconhecimento internacional, porém, contrasta com as polêmicas envolvendo suas operações no Vale do Jequitinhonha.
+
+Além da ação envolvendo a comunidade quilombola, a mineradora enfrenta investigações do Ministério Público do Estado de Minas Gerais e denúncias de moradores vizinhos à mina , por problemas como excesso de poeira, ruídos de madrugada, rachaduras em casas e suspeita de contaminação de rios.
+
+O advogado Matheus Mendonça Leite, defensor da N’Golo e autor da ação em nome do Quilombo Baú, diz que a decisão contra a mineradora aumentou a pressão sobre a comunidade tradicional. Um dos motivos que deixa os moradores vulneráveis é a falta de titulação do território, em um processo que se arrasta há 17 anos.
+
+Formado por cerca de 130 famílias, o Quilombo Baú tem 15,4 mil hectares (154 km²). O processo de delimitação começou em 2009, mas os limites só foram publicados pelo Incra (Instituto Nacional de Colonização e Reforma Agrária) em 2023. O levantamento identificou vários ocupantes não quilombolas na área.
+
+O morador ouvido pela reportagem relata que a comunidade enfrenta ameaças desde o início do processo de identificação. A situação teria se agravado com a chegada da Sigma, pois a mineração levou a um processo de valorização de terras na região.
+
+Ocupantes que anteriormente discutiam com o Incra a venda de propriedades ao governo federal, para que fossem destinadas ao quilombo, agora estariam mostrando resistência na negociação.
+
+“Eles não querem mais vender por causa do lítio. Tem terra que valia R$ 60 mil e que a Sigma comprou por muito mais”, afirma o morador.
+
+Existem ao menos 53 requerimentos de minerais críticos sobrepostos ou localizados a até 8 km do Quilombo Baú, segundo levantamento do Observatório da Transição Energética , plataforma que monitora os impactos de empreendimentos ligados à energia renovável. A maior parte dos pedidos (45) é para explorar lítio.
+
+“Em Minas Gerais inteiro não tem um território tão ameaçado como o nosso, porque as mineradoras estão todas em volta”, afirma o morador ouvido pela Repórter Brasil .
+
+Ao todo, 27 pessoas físicas ou jurídicas respondem pelos pedidos. Entre os projetos mais avançados estão os de empresas como CBL, Lithium Ionic (antiga MGLIT) e Sigma.
+
+Apesar de terem sido ignorados pela Sigma, os quilombolas foram consultados pela CBL e pela Lithium Ionic. As conversas resultaram em acordos para a implantação de horta coletiva, torre de internet e cozinha industrial, além da concessão de bolsas escolares, entre outros benefícios. As iniciativas estão em fase de implantação.
+
+A Convenção 169 da OIT (Organização Internacional do Trabalho), ratificada pelo Brasil em 2002, garante a comunidades tradicionais o direito de serem consultadas sobre empreendimentos que possam afetá-las.
+
+Para o advogado Matheus Leite, os estudos de impacto são fundamentais para que os quilombolas possam tomar decisões sobre os projetos. “A questão da água é central nesta região, mas a comunidade não tem informações [sobre os possíveis impactos da Sigma nos cursos d’água]”, afirma.
+
+Além da ação envolvendo o Quilombo Baú, a Sigma é alvo de denúncias de comunidades vizinhas ao complexo minerário.
+
+“Um lugar tão gostoso de morar, perto de um ribeirão. Mas não dá mais para morar aqui depois da chegada da mineradora”, conta um morador de Piauí Poço Dantas, comunidade rural no município de Itinga (MG). Ele pede para não ser identificado por receio de represálias.
+
+Formada por 30 famílias, a comunidade está localizada a 200 metros da pilha de rejeitos e a 500 metros de uma das cavas.
+
+=== NOTÍCIA 11 · editoria sugerida: Religião ===
+Título: Criação de bancada cristã na Câmara pode mudar propósito de instrumento criado para ampliar representação de minorias
+Deram: G1 (1 veículo)
+Polêmica: 🔥🔥 (liberdade de expressão, ataque)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, família, escola). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: A criação de uma bancada cristã na Câmara dos Deputados, que terá direito a voz e voto no Colégio de Líderes, espaço em que são discutidas as propostas que serão votadas, é questionada por especialistas ouvidos pelo g1, que apontam diferenças com as demais bancadas temáticas. Até então, apenas duas bancadas temáticas tinham reconhecimento oficial na Câmara: a feminina e a negra. Ambas foram criadas para ampliar a participação de grupos historicamente sub-representados nos espaços de decisão política. A criação da bancada cristã, feita por meio de um projeto de resolução promulgado pelo...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/25/criacao-de-bancada-crista-na-camara-pode-mudar-proposito-de-instrumento-criado-para-ampliar-representacao-de-minorias.ghtml
+
+--- Texto da reportagem (G1) ---
+A criação de uma bancada cristã na Câmara dos Deputados , que terá direito a voz e voto no Colégio de Líderes, espaço em que são discutidas as propostas que serão votadas, é questionada por especialistas ouvidos pelo g1 , que apontam diferenças com as demais bancadas temáticas.
+
+Até então, apenas duas bancadas temáticas tinham reconhecimento oficial na Câmara: a feminina e a negra. Ambas foram criadas para ampliar a participação de grupos historicamente sub-representados nos espaços de decisão política.
+
+A criação da bancada cristã, feita por meio de um projeto de resolução promulgado pelo presidente da Câmara, Hugo Motta (Republicanos-PB), amplia esse instrumento de representação para um grupo religioso.
+
+Os especialistas também alertam para possíveis impactos sobre a laicidade do Estado e o equilíbrio de forças dentro da Câmara.
+
+O novo grupo deverá reunir deputados católicos, evangélicos e outros parlamentares que professam a fé cristã. Como a medida foi aprovada no encerramento do ano legislativo de 2026, o funcionamento depende da adesão formal dos integrantes e da escolha dos dirigentes, prevista para 2027.
+
+Para o advogado especialista em Direito Político e Parlamentar Roberto Bertholdo, a principal diferença entre a bancada cristã e as bancadas feminina e negra está na justificativa para sua criação.
+
+Segundo ele, as duas últimas surgiram da necessidade de ampliar direitos e garantir representação a grupos historicamente sub-representados na política.
+
+"São pessoas que tiveram menos direitos e que têm que necessariamente ser olhadas com cuidado diferenciado e ser representadas por seus indivíduos, de maneira que os direitos delas estejam reparados e garantidos", afirma.
+
+Bertholdo questiona a necessidade de conceder representação institucional específica a um grupo religioso que já tem presença expressiva na sociedade e no Parlamento. O advogado também aponta que a criação de uma bancada exclusiva para parlamentares cristãos deixa outras religiões sem representação equivalente na estrutura da Câmara.
+
+"Seria muito mais justo a gente dar oportunidade para as religiões que não são cristãs terem uma representação", afirma.
+
+O doutor em Ciências Jurídicas e Sociais Artur Ratc também questiona se a criação de uma nova bancada é a melhor resposta para demandas de representação política.
+
+Para ele, a Câmara recorreu a uma fórmula que concede espaço no Colégio de Líderes a grupos que reivindicam maior participação nas decisões, sem necessariamente enfrentar a questão do papel das convicções religiosas no poder público.
+
+"Se um grupo se sente pouco ouvido, ganha uma cadeira à mesa de líderes. Não nos parece razoável que essa seja a melhor resposta", avalia.
+
+Plenário da Câmara dos Deputados — Foto: Divulgação / Câmara dos Deputados
+
+Outro ponto levantado pelos especialistas é a relação entre religião e política em um Estado constitucionalmente laico. Bertholdo considera que a concessão de poder institucional a uma representação religiosa exige atenção aos limites entre a atuação política e as crenças individuais.
+
+"Uma democracia forte e saudável não deve misturar a igreja com política, sob o risco de a gente partir para um regime de teocracia", diz.
+
+Ratc também destaca a diferença entre garantir a liberdade religiosa dos cidadãos e permitir que convicções particulares orientem decisões institucionais do Estado.
+
+"A ironia é que o parlamento se ocupa em organizar grupos enquanto a sociedade ainda tem dificuldade de distinguir convicção pessoal de decisão pública [...] O Estado protege a fé de cada um justamente por não adotar nenhuma", afirma.
+
+Para o especialista, a criação de bancadas não substitui a necessidade de políticas permanentes de formação cívica, nas escolas e em programas institucionais, que ajudem a população a compreender os limites entre crenças individuais e decisões públicas.
+
+O advogado e ativista de direitos humanos Elianildo da Silva Nascimento, especialista em liberdade religiosa, laicidade do Estado e diálogo inter-religioso, avalia que a medida representa mais um movimento no "avanço da interferência religiosa nos espaços estatais".
+
+Segundo ele, a criação da bancada ameaça o princípio constitucional da laicidade, que estabelece a separação entre Estado e religião.
+
+"A instituição desta bancada cristã representa, concretamente, um agravamento das tentativas de imposição de conceitos, concepções, perspectivas de segmentos do cristianismo [...] O que representa o desrespeito à toda sociedade, um desrespeito à democracia, desrespeito aos direitos civis e humanos, através do ataque a laicidade, numa perspectiva de submeter, invisibilizar, todas as diversidades, não só religiosas", afirma.
+
+Elianildo defende que grupos de outras matrizes religiosas que já atuam na Câmara busquem tratamento semelhante, como forma de ampliar a equidade religiosa. Ele também propõe a criação de uma bancada voltada à defesa da laicidade do Estado.
+
+"Uma possível melhor solução, seria constituir uma 'bancada da laicidade', que pudesse ter os mesmos espaços para a defesa da democracia, da constituição e da laicidade, impedindo o avanço de uma teocracia cristã", conclui.
+
+A principal mudança provocada pela criação da bancada cristã é a concessão de prerrogativas institucionais que as frentes parlamentares não possuem.
+
+Embora sejam popularmente conhecidas como bancadas, organizações como a bancada evangélica e a bancada do agronegócio atuam formalmente como frentes parlamentares.
+
+🔎 Qual é a diferença? As frentes parlamentares são associações suprapartidárias formadas por deputados e senadores em torno de temas ou interesses comuns. Podem articular projetos, defender propostas e pressionar por votações, mas não têm direito a voto no Colégio de Líderes. Para serem registradas na Câmara, precisam do apoio de pelo menos um terço dos integrantes do Congresso, atualmente 198 parlamentares. A regra existe desde 2005, e há mais de 300 frentes parlamentares em atuação na Casa.
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Polícia investiga morte de cachorro após tosa em pet shop de São Gonçalo
+Deram: G1 Rio (1 veículo)
+Polêmica: 🔥 (indigna)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: outros · são gonçalo, morte). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Polícia investiga morte de cachorro após atendimento em pet shop de São Gonçalo Um cachorro da raça chow-chow, de quatro anos, morreu na quarta-feira (16) depois de passar por uma tosa higiênica em um pet shop no bairro Rio do Ouro, em São Gonçalo, na Região Metropolitana do Rio. A Polícia Civil investiga o caso como suspeita de maus-tratos contra animais. A família denuncia que Castiel foi submetido a procedimentos inadequados durante o atendimento. O estabelecimento afirma que o cão passou mal e nega ter provocado sofrimento ao animal. O caso aconteceu no Club Pet Rio do Ouro, na Rodovia...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/24/policia-investiga-morte-de-cachorro.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+A Polícia Civil investiga a morte de um cão após tosa em São Gonçalo na quarta-feira (16). O caso é apurado sob suspeita de maus-tratos a animais.
+
+Segundo os tutores, câmeras mostram o cão com o focinho amordaçado e sofrendo escovação brusca. O animal ficou imóvel e parou de reagir após imobilização.
+
+O estabelecimento Club Pet Rio do Ouro negou maus-tratos ao animal e ofereceu suporte à família. Os tutores buscam realizar necropsia para esclarecer as circunstâncias.
+
+Polícia investiga morte de cachorro após atendimento em pet shop de São Gonçalo
+
+Um cachorro da raça chow-chow, de quatro anos, morreu na quarta-feira (16) depois de passar por uma tosa higiênica em um pet shop no bairro Rio do Ouro, em São Gonçalo, na Região Metropolitana do Rio. A Polícia Civil investiga o caso como suspeita de maus-tratos contra animais.
+
+A família denuncia que Castiel foi submetido a procedimentos inadequados durante o atendimento. O estabelecimento afirma que o cão passou mal e nega ter provocado sofrimento ao animal.
+
+O caso aconteceu no Club Pet Rio do Ouro, na Rodovia Prefeito João Sampaio. Segundo o registro de ocorrência, a tutora do cachorro, Evia Alves de Souza, deixou o animal no estabelecimento por volta das 15h30 para realizar o procedimento.
+
+Cerca de duas horas depois, às 17h40, um responsável pelo pet shop, entrou em contato com a tutora e pediu que ela fosse até o local. Ao chegar, Evia foi informada de que Castiel havia passado mal durante a tosa e sido levado para uma clínica veterinária na Rua Pedro Antônio Quintanilha, também no bairro Rio do Ouro.
+
+De acordo com o relato feito à polícia, o responsável pelo estabelecimento disse que foram realizadas todas as tentativas possíveis para salvar o cachorro, mas ele não resistiu. A família foi informada de que a morte teria sido provocada por um infarto decorrente de estresse. A tutora relatou ainda que o veterinário confirmou a hipótese.
+
+Thayssa Rocha, que acompanha a família de Castiel, denuncia suspeita de maus-tratos — Foto: Reprodução: TV Globo
+
+Depois da morte de Castiel, os tutores solicitaram as imagens das câmeras de segurança do estabelecimento. Segundo o depoimento registrado na delegacia, a família afirma que os vídeos mostram o cachorro com o focinho amordaçado por um material semelhante a uma abraçadeira.
+
+Ainda de acordo com o relato da tutora, as gravações mostram um funcionário escovando o animal de maneira brusca. Castiel fica agitado e tem o corpo pressionado pelo tronco do funcionário, aparentemente em uma tentativa de imobilização.
+
+Na sequência, o cachorro para de se movimentar. Ao perceber que o animal não reagia, o funcionário começa a gritar. A família afirma que não era a primeira vez que Castiel passava por um procedimento de tosa e que ele estava acostumado com esse tipo de atendimento.
+
+A estudante Thayssa Rocha disse que os tutores tiveram dificuldades para conseguir acesso às gravações e que ficaram indignados com o que viram.
+
+“A gente só queria entender o que aconteceu. Eles demoraram mais de um dia para disponibilizar as câmeras de segurança. E, quando disponibilizaram, a gente viu que foi totalmente maus-tratos. Eles trataram o cachorro igual qualquer coisa”, afirmou.
+
+O Club Pet Rio do Ouro lamentou a morte de Castiel e afirmou que o cachorro apresentou resistência e sinais de estresse durante o atendimento. Segundo o estabelecimento, foi utilizada uma técnica de contenção com atadura.
+
+A empresa declarou que encaminhou o animal para atendimento veterinário assim que percebeu que ele estava passando mal. Também afirmou ter oferecido suporte à família, incluindo a possibilidade de custear uma necropsia e a cremação.
+
+O pet shop negou qualquer intenção de causar sofrimento ao cachorro, disse estar recebendo ameaças e afirmou que está à disposição das autoridades para prestar esclarecimentos.
+
+Um representante do estabelecimento também afirmou que a empresa pretende esclarecer o ocorrido e responder às dúvidas dos tutores e clientes.
+
+Quase uma semana depois da morte, a família afirma que ainda não conseguiu enterrar ou cremar Castiel. Os tutores buscam uma necropsia para esclarecer as circunstâncias do óbito, mas relatam dificuldades para manter o corpo do animal na clínica veterinária enquanto tentam viabilizar o exame.
+
+A família considera o procedimento importante para entender o que provocou a morte do cachorro e esclarecer se houve relação com a forma como ele foi tratado durante a tosa.
+
+A ocorrência foi registrada na 78ª DP (Fonseca), em Niterói, como maus-tratos contra cães e gatos. O registro recebeu o número 078-06612/2026. O documento informa que o local do caso pertence à área de atuação da 75ª DP (Rio do Ouro).
+
+O autor do suposto crime consta como não identificado no registro de ocorrência. A Polícia Civil investiga as circunstâncias da morte.
+
+A clínica veterinária onde Castiel foi atendido também foi procurada para esclarecer as circunstâncias do atendimento e do óbito.
+
+Cachorro da raça chow-chow morreu após passar por uma tosa higiênica em pet shop — Foto: Reprodução: TV Globo
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO mostra nuvem prateleira que espanta banhistas de praia do RS: 'Parece que o mundo vai acabar hoje'
+
+Reforço do Grêmio, Bruno Rodrigues posta foto de vermelho, se desculpa e muda cor para azul
+
+Onda de calor leva Virginia, Ana Castela e mais famosos para praias e piscinas; tem até banho de mangueira
+
+Sensores e drones monitoram riscos de enchentes e deslizamentos no Rio Grande do Sul
+
+Bancada cristã na Câmara pode ameaçar Estado laico, dizem especialistas
+
+Natal terá calor extremo em várias capitais e risco de temporais no Sul e Norte
+
+Bolsa Família 2027 muda calendário para pagamento em 4 dias úteis; entenda
+
+Família encomenda preparo da ceia, mas recebe carnes queimadas na véspera de Natal
+
+=== NOTÍCIA 13 · editoria sugerida: Rio de Janeiro ===
+Título: Jovem é preso por tráfico de drogas em Barra do Piraí
+Deram: G1 Sul do Rio e Costa Verde (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: crime · barra do piraí, preso, tráfico). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Jovem é preso por tráfico de drogas em Barra do Piraí Divulgação/PMERJ. Um jovem, de 22 anos, foi preso por tráfico de drogas na quarta-feira (23) em Barra do Piraí (RJ). A ação aconteceu na localidade conhecida como Asa Branca, no bairro Oficinas Velhas. Segundo a Polícia Militar, agentes realizavam uma operação após informações levantadas pelo setor de inteligência quando flagraram o suspeito comercializando drogas. Ao perceberem a presença dos policiais, dois suspeitos fugiram e abandonaram parte dos entorpecentes. Um deles entrou em uma residência, onde foi localizado e preso pelos agentes...
+Links: G1 Sul do Rio e Costa Verde: https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/24/jovem-e-preso-por-trafico-de-drogas-em-barra-do-pirai.ghtml
+
+--- Texto da reportagem (G1 Sul do Rio e Costa Verde) ---
+Jovem é preso por tráfico de drogas em Barra do Piraí — Foto: Divulgação/PMERJ.
+
+Um jovem, de 22 anos, foi preso por tráfico de drogas na quarta-feira (23) em Barra do Piraí (RJ). A ação aconteceu na localidade conhecida como Asa Branca, no bairro Oficinas Velhas.
+
+Segundo a Polícia Militar, agentes realizavam uma operação após informações levantadas pelo setor de inteligência quando flagraram o suspeito comercializando drogas.
+
+Ao perceberem a presença dos policiais, dois suspeitos fugiram e abandonaram parte dos entorpecentes. Um deles entrou em uma residência, onde foi localizado e preso pelos agentes após autorização da moradora.
+
+O jovem ficou ferido durante a fuga e foi encaminhado à Santa Casa de Barra do Piraí para receber atendimento médico.
+
+Ao todo, foram apreendidos 693 gramas de maconha, 263 gramas de cocaína, 31,1 gramas de crack, um celular e R$ 73 em espécie.
+
+Após receber atendimento médico, o suspeito foi encaminhado à delegacia de Barra do Piraí, onde foi autuado por tráfico de drogas e permaneceu preso. O outro envolvido conseguiu fugir.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO mostra nuvem prateleira que espanta banhistas de praia do RS: 'Parece que o mundo vai acabar hoje'
+
+Reforço do Grêmio, Bruno Rodrigues posta foto de vermelho, se desculpa e muda cor para azul
+
+Onda de calor leva Virginia, Ana Castela e mais famosos para praias e piscinas; tem até banho de mangueira
+
+Sensores e drones monitoram riscos de enchentes e deslizamentos no Rio Grande do Sul
+
+Bancada cristã na Câmara pode ameaçar Estado laico, dizem especialistas
+
+Natal terá calor extremo em várias capitais e risco de temporais no Sul e Norte
+
+Bolsa Família 2027 muda calendário para pagamento em 4 dias úteis; entenda
+
+Família encomenda preparo da ceia, mas recebe carnes queimadas na véspera de Natal
+
+=== NOTÍCIA 14 · editoria sugerida: Rio de Janeiro ===
+Título: Na véspera de Natal, moradores enfrentam falta d'água em Miracema e Santo Antônio de Pádua
+Deram: G1 Norte Fluminense, O Globo Rio (2 veículos)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: saneamento · santo antônio de pádua, sem luz, falta de energia). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Moradores de Miracema e Pádua enfrentam falta de água na véspera de Natal Moradores de Miracema e Santo Antônio de Pádua, no Noroeste Fluminense, enfrentam problemas no abastecimento de água nesta quinta-feira (24), véspera de Natal. Famílias de diferentes bairros relatam torneiras secas e dificuldades para realizar tarefas básicas, situação agravada pelas altas temperaturas registradas na região. Em Miracema, moradores do Morro do Operário, no distrito de Paraíso do Tobias, relatam que estão sem água. Segundo eles, quando o abastecimento é restabelecido, a pressão é insuficiente para encher...
+Links: G1 Norte Fluminense: https://g1.globo.com/rj/norte-fluminense/noticia/2026/12/24/na-vespera-de-natal-moradores-enfrentam-falta-dagua-em-miracema-e-santo-antonio-de-padua.ghtml | O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/24/sem-luz-na-vespera-de-natal-moradores-da-regiao-metropolitana-do-rio-relatam-faltam-de-energia-eletrica-e-prejuizos-na-ceia.ghtml
+
+--- Texto da reportagem (G1 Norte Fluminense) ---
+Moradores de Miracema e Santo Antônio de Pádua enfrentam falta de água nesta quinta-feira (24). O problema afeta diversos bairros sob altas temperaturas.
+
+Em Miracema, famílias buscam água em minas. A concessionária Águas do Rio concluiu reparo emergencial e prevê normalização gradual em até 36 horas.
+
+Em Santo Antônio de Pádua, o alto consumo afeta o abastecimento. A concessionária local investiga vazamento e abastece bairros com caminhões-pipa.
+
+Moradores de Miracema e Pádua enfrentam falta de água na véspera de Natal
+
+Moradores de Miracema e Santo Antônio de Pádua , no Noroeste Fluminense, enfrentam problemas no abastecimento de água nesta quinta-feira (24), véspera de Natal.
+
+Famílias de diferentes bairros relatam torneiras secas e dificuldades para realizar tarefas básicas , situação agravada pelas altas temperaturas registradas na região.
+
+Em Miracema, moradores do Morro do Operário, no distrito de Paraíso do Tobias, relatam que estão sem água. Segundo eles, quando o abastecimento é restabelecido, a pressão é insuficiente para encher as caixas d'água.
+
+Diante da situação, famílias precisam sair de casa durante a noite ou de madrugada para buscar água em minas, onde chegam a enfrentar filas.
+
+Em Santo Antônio de Pádua, moradores de diversos bairros também relatam dificuldades no abastecimento, principalmente nas áreas mais altas da cidade. Entre os locais afetados estão Cidade Nova, Girador, Carvalho, Meia Laranja, Santa Luzia, Ibitinema, Chalé e São Pedro de Alcântara.
+
+A falta d'água compromete atividades como o preparo de alimentos, a limpeza das casas e a higiene pessoal, justamente em um período de confraternizações familiares.
+
+A situação é agravada pela onda de calor que atinge o Noroeste Fluminense , com previsão de sensação térmica de até 46°C em pontos da região.
+
+Em nota, a Águas do Rio informou que concluiu um reparo emergencial no sistema de abastecimento de Paraíso do Tobias, em Miracema. Segundo a concessionária, a normalização deve ocorrer de forma gradual, em até 36 horas, podendo levar mais tempo nas áreas elevadas.
+
+Já a Águas de Pádua informou que as altas temperaturas e o aumento expressivo do consumo de água têm afetado o abastecimento no município.
+
+A concessionária investiga um possível vazamento no bairro Meia Laranja e informou que está triplicando a produção de água em Cidade Nova.
+
+A empresa também realiza o abastecimento por caminhões-pipa nos bairros Meia Laranja e Ibitinema.
+
+Em Ibitinema, a ampliação da estação de tratamento de água deve aumentar a capacidade de produção de 10 para 30 litros por segundo. A inauguração está prevista para meados de janeiro de 2027.
+
+Diante da situação, famílias precisam sair de casa durante a noite ou de madrugada para buscar água em minas, onde chegam a enfrentar filas. — Foto: Carlos Cunha
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO mostra nuvem prateleira que espanta banhistas de praia do RS: 'Parece que o mundo vai acabar hoje'
+
+Reforço do Grêmio, Bruno Rodrigues posta foto de vermelho, se desculpa e muda cor para azul
+
+Onda de calor leva Virginia, Ana Castela e mais famosos para praias e piscinas; tem até banho de mangueira
+
+Sensores e drones monitoram riscos de enchentes e deslizamentos no Rio Grande do Sul
+
+Bancada cristã na Câmara pode ameaçar Estado laico, dizem especialistas
+
+Natal terá calor extremo em várias capitais e risco de temporais no Sul e Norte
+
+Bolsa Família 2027 muda calendário para pagamento em 4 dias úteis; entenda
+
+Família encomenda preparo da ceia, mas recebe carnes queimadas na véspera de Natal
+
+--- Texto da reportagem (O Globo Rio) ---
+Moradores de diversos localidades da Região Metropolitana do Rio de Janeiro relatam falta de energia na noite desta quinta-feira, véspera de Natal, e prejuízos após ingredientes da ceia estragarem. Um dos municípios afetados é São João de Meriti, na Baixada Fluminense, onde foi registrada uma queda de luz pouco antes das 20h. De acordo com o painel de ocorrências emergenciais da Light, concessionária que atende a cidade, às 19h38, havia 719 unidades consumidoras sem luz no município.
+
+Em meio a calor extremo , Rio chega a mais de 41 mil imóveis sem luz na véspera de Natal Nível 5 de calor: Rio atinge 36ºC às 21h, mais de dez graus acima normal
+
+O problema se repete em municípios como Belford Roxo, Nova Iguaçu, Queimados, Duque de Caxias, Seropédica, Nilópolis, Paracambi, Japeri, Niterói e São Gonçalo, sendo estes dois últimos atendidos pela Enel. Mais de sete mil imóveis (7.172) estão sem energia elétrica nessas localidades, segundo os painéis de ocorrências das duas concessionárias. Em alguns casos, moradores não têm luz há mais 24 horas.
+
+Da maternidade para a vida : mães de prematuros formam grupo de apoio, viram amigas e passam a comemorar datas especiais como o Natal
+
+"Em plena véspera de Natal, estou sem luz na Pavuna. E meus familiares todos em São João de Meriti também. Uma vergonha! Estou há semanas tendo mais de 20 piques de luz por noite", reclamou uma moradora nas redes sociais.
+
+"Tentativa de extermínio: sem água e sem luz em uma parte considerável de São João de Meriti", queixou-se outra.
+
+Na capital fluminense, às 20h37, havia 39.737 unidades consumidoras sem energia elétrica, estando as zonas Norte, Oeste e Sudoeste entre as regiões mais impactadas na cidade. Só o bairro de Cosmos, vizinho a Campo Grande, 4.280 imóveis não tinham luz. Na Barra, eram 2.610.
+
+Dinheiro em caixa: Estado do Rio terminará ano com R$ 6 bilhões de superávit, diz Ricardo Couto
+
+"Plena véspera de Natal, calor nível 5 no RJ e esse serviço da Light deixando a gente sem luz o dia inteiro. Vai estragar toda minha ceia e quero ver quem vai pagar", revoltou-se uma carioca.
+
+"Minha ceia está apodrecendo na geladeira. Estamos há quase dois dias sem luz aqui no Recreio dos Bandeirantes e em vários pontos do Rio em plena véspera de Natal", relatou outra.
+
+Procurada, a Light admitiu que houve uma ocorrência rápida em São João de Meriti, mas que a situação já foi normalizada no município. Diz que reforçou o número de equipes nas ruas, "com mil profissionais empenhados para atender todas as ocorrências neste momento de eventos climáticos extremos e atípicos" e que "99% do total de clientes (que totaliza cerca de 12 milhões de pessoas) estão com energia".
+
+Diante da situação enfrentada por milhares de cariocas e fluminenses, a deputada federal Talíria Petrone (Psol) informou que acionou o Ministério Público Federal para cobrar medidas urgentes da Light e da Enel.
+
+"A população do Rio de Janeiro está sofrendo com a falta de luz. É cruel deixar sem energia elétrica pessoas que estão em cidades que nos últimos dias têm ultrapassado os 40° graus. Vamos levar essa demanda, que é coletiva, para a Defensoria Pública do Estado do Rio e qualificar, com os relatos pessoais, as denúncias para os entes responsáveis", afirmou, em post nas redes sociais.
+
+A falta de energia ocorre no momento em que a capital fluminense enfrenta um cenário inédito de calor extremo. Às 17h35 de quarta-feira, o Rio entrou pela primeira vez no nível 5 de calor, o mais crítico da escala adotada pela prefeitura.
+
+O estágio é caracterizado pelo registro de índices de calor superiores a 44°C durante pelo menos duas horas por dia, associado à persistência de condições de calor intenso. De acordo com o Sistema Alerta Rio, as temperaturas máximas devem ultrapassar os 40°C até sábado (26), sem previsão de chuva.
+
+A cidade do Rio atingiu a temperatura máxima de 40,5ºC nesta quinta-feira, informa o Sistema Alerta Rio, serviço de meteorologia da prefeitura. A marca foi atingida às 12h40, na estação de Guaratiba, na Zona Oeste. Já o Índice de Calor bateu 44,8ºC, mantendo o município no nível de calor 5. A mínima, de 24,7ºC, foi alcançada às 3h45, na estação do Alto da Boa Vista, Zona Norte.
+
+Réveillon em Copacabana : veja o que será proibido levar para a festa da virada
+
+Antonia Pitanga já encenou peça e posta vídeos cantando em seu perfil em rede social
+
+Cantor e Edilene Silva vivem um namoro discreto há cerca de quatro anos
+
+Da coleta de material de um asteroide à exploração das luas de Marte, ano também foi marcado por avanços na pesquisa espacial e na observação do Universo
+
+O GLOBO selecionou dez assuntos que devem virar notícia no mundo da pesquisa e inovação no próximo ano; veja quais são
+
+Declaração foi lida pelo filho mais velho do ex-presidente em frente a um hospital de Brasília
+
+Massimo Bottura, proprietário da Osteria Francescana, restaurante com três estrelas Michelin em Modena, na Itália, ensina a como preparar um suflê de panetone
+
+Hábito de consumir mais álcool na manhã seguinte é associado a um alívio temporário dos sintomas
+
+Em busca do produto ideal e do menor preço, consumidores e varejistas apostam nos agentes pessoais, que já cobrem toda a jornada de compra
+
+No exílio, vive-se fatalmente, nos primeiros anos, a ilusão do retorno, algo que demora a se concretizar, de modo que, aos poucos, cada um vai percebendo que aquilo com que sonha todos os dias talvez nunca se torne realidade
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 15 · editoria sugerida: Rio de Janeiro ===
+Título: Viúva e filha de motociclista morto na Linha Vermelha receberão indenização de viação
+Deram: O Globo Rio (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: consumidor · linha vermelha, morto). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: O Superior Tribunal de Justiça manteve a condenação da Viação Normandy do Triângulo Ltda e da Nobre Seguradora fixada pela Justiça do Rio, que ampliou a condenação decorrente de um acidente de trânsito ocorrido em 2009, na Linha Vermelha, que provocou a morte de Michel Fernando de Alvez Lima, de 30 anos, na véspera da noite de natal. Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+Links: O Globo Rio: https://oglobo.globo.com/blogs/ancelmo-gois/post/2026/12/viuva-e-filha-de-motociclista-morto-na-linha-vermelha-receberao-indenizacao-de-viacao.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+O Superior Tribunal de Justiça manteve a condenação da Viação Normandy do Triângulo Ltda e da Nobre Seguradora fixada pela Justiça do Rio, que ampliou a condenação decorrente de um acidente de trânsito ocorrido em 2009, na Linha Vermelha, que provocou a morte de Michel Fernando de Alvez Lima, de 30 anos, na véspera da noite de natal.
+
+A vítima, que estava prestes a concluir a faculdade de Direito, conduzia uma motocicleta quando foi atingida em razão de manobra arriscada realizada pelo motorista da empresa. Aliás, Michel morreu poucas horas antes do nascimento de sua filha. A família foi representada pelo advogado João Tancredo.
+
+Em decisão relatada pelo desembargador Marcos Alcino de Azevedo Torres, o Tribunal manteve a condenação ao pagamento de R$ 500 mil por danos morais, sendo R$ 200 mil destinados à viúva e R$ 300 mil à filha, além de reconhecer que a vítima estava próxima de concluir o curso de Direito, faltando apenas três disciplinas para sua formação.
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Sem sessão marcada.
+Câmara:
+- Sem evento principal.
