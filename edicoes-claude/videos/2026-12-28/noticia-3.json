@@ -1,0 +1,244 @@
+{
+"formato": "plano",
+"noticia": 3,
+"titulo": "Calor no Rio e 25 mil imóveis da capital sem luz no 5º dia",
+"editoria": "Rio de Janeiro · Seus direitos",
+"manchete": "Sem luz há dias? Pode ter desconto na conta",
+"youtube": {
+ "titulo": "Sem luz no calor de 40°C: a Light pode ter que descontar da sua conta?",
+ "descricao": "No domingo, 27 de dezembro, 25.799 imóveis da capital do Rio estavam sem energia, no quinto dia de calor no nível máximo, segundo o painel da Light.\nDois dias antes, a Justiça tinha mandado a empresa religar a energia em até 24 horas, sob multa diária de R$ 500 mil. A Light diz que reforçou as equipes e atribui parte do problema a ligações clandestinas.\nEntenda como a Light chegou até aqui, o que a liminar determina e o que pode voltar para o seu bolso: desconto na conta, conserto de aparelho e reclamação.\nLeia a matéria completa: https://thesummitbrasil.com.br\nFontes: Agência Brasil, Metrópoles, Piranot, Agenda do Poder, TMC, TV Sim Brasil, Diário do Rio, O Tempo, Idec, NC News, Jornal do Comércio, Brazil Journal, Cenário Energia, Dicionário News, Brasil em Folhas",
+ "tags": ["Light", "falta de luz", "Rio de Janeiro", "calor extremo", "apagão", "conta de luz", "direitos do consumidor", "Aneel", "Defensoria Pública"]
+},
+"miniatura": {"modelo": "alerta", "texto": "DESCONTO NA / *CONTA?*", "foto": "poste de energia Rio de Janeiro"},
+"short": {"manchete": "Sem luz há dias? Pode ter desconto na conta", "cenas": [0, 28, 31, 50]},
+"fontes": [
+ {"veiculo": "Agência Brasil", "titulo": "Milhares de cariocas sofrem quinto dia de calor extremo sem energia", "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/milhares-de-cariocas-sofrem-quinto-dia-de-calor-extremo-sem-energia"},
+ {"veiculo": "Agência Brasil", "titulo": "Justiça manda restabelecer energia a consumidores no Rio", "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/acao-manda-restabelecer-fornecimento-de-energia-consumidores-no-rio"},
+ {"veiculo": "Agência Brasil", "titulo": "Com temperatura elevada, Rio entra no quarto dia com nível de Calor 5", "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/com-temperatura-elevada-rio-entra-no-quarto-dia-com-nivel-de-calor-5"},
+ {"veiculo": "Metrópoles", "titulo": "Calor extremo: juiz manda Light restabelecer energia elétrica no Rio", "url": "https://www.metropoles.com/colunas/grande-angular/juiz-cita-calor-extremo-e-manda-light-restabelecer-energia-eletrica-no-rio"},
+ {"veiculo": "Piranot", "titulo": "Falta de luz no Rio: Light tem 25.799 sem energia após liminar", "url": "https://www.piranot.com.br/2026/12/27/noticias/brasil/falta-luz-rio-light/"},
+ {"veiculo": "Agenda do Poder", "titulo": "Moradores bloqueiam avenida na Zona Norte em protesto contra falta de luz", "url": "https://agendadopoder.com.br/falta-luz-benfica-protesto/"},
+ {"veiculo": "TMC", "titulo": "Moradores do Rio e da Baixada passam o Natal sem luz e protestam", "url": "https://tmc.com.br/brasil/moradores-do-rio-e-da-baixada-passam-o-natal-sem-luz-e-protestam-contra-apagoes/"},
+ {"veiculo": "TV Sim Brasil", "titulo": "O que a liminar contra a Light garante a quem ficou sem energia", "url": "https://tvsimbrasil.com.br/rj/rio-de-janeiro/infra/noticia/2026/12/26/o-que-liminar-contra-light-garante-sem-energia-rio"},
+ {"veiculo": "Brasil em Folhas", "titulo": "Light atribui falta de energia no Rio a ligações clandestinas", "url": "https://brasilemfolhas.com.br/2026/12/light-atribui-falta-de-energia-no-rio-a-ligacoes-clandestinas/"},
+ {"veiculo": "Diário do Rio", "titulo": "Furtos de energia custam R$ 10,3 bi, e Light está entre as campeãs de perdas", "url": "https://diariodorio.com/furtos-de-energia-custam-r-103-bi-e-light-esta-entre-as-campeas-de-perdas/"},
+ {"veiculo": "Diário do Rio", "titulo": "Rio tem a maior temperatura de dezembro e pode voltar aos 40°C", "url": "https://diariodorio.com/rio-de-janeiro/2026/12/27/rio-tem-a-maior-temperatura-de-dezembro-nas-estacoes-municipais-e-pode-voltar-aos-40-c-neste-domingo.html"},
+ {"veiculo": "Dicionário News", "titulo": "A história da Light: da concessão canadense de 1904 à recuperação judicial", "url": "https://dicionarionews.com.br/light-sa-historia-privatizacao-recuperacao-judicial/"},
+ {"veiculo": "Cenário Energia", "titulo": "Complexo Hidrelétrico de Lajes", "url": "https://cenarioenergia.com.br/2024/11/08/complexo-hidreletrico-de-lajes-a-matriz-energetica-que-move-e-preserva-o-rio-de-janeiro/"},
+ {"veiculo": "Brazil Journal", "titulo": "A Light comeu o pão que o diabo amassou", "url": "https://braziljournal.com/a-light-comeu-o-pao-que-o-diabo-amassou-agora-um-contrato-novo-promete-vida-nova"},
+ {"veiculo": "Idec", "titulo": "Quedas de energia podem proporcionar desconto na conta de luz", "url": "https://idec.org.br/consultas/dicas-e-direitos/quedas-de-energia-interrupces-repentinas-do-servico-podem-proporcionar-desconto-na-conta-de-luz"},
+ {"veiculo": "Idec", "titulo": "Saiba quais são os seus direitos em caso de apagões elétricos", "url": "https://idec.org.br/consultas/dicas-e-direitos/saiba-quais-so-os-seus-direitos-em-caso-de-apages-eletricos"},
+ {"veiculo": "O Tempo", "titulo": "Apagão no calorão pode render desconto na conta de luz", "url": "https://www.otempo.com.br/tempo/2026/12/25/apagao-no-calorao-pode-render-desconto-na-conta-de-luz-mas-o-relogio-nao-e-o-mesmo-para"},
+ {"veiculo": "NC News", "titulo": "Enel deixa Ribeirão Pires no escuro (regra da Aneel de 2025)", "url": "https://ncnews.com.br/2026/12/07/enel-ribeirao-pires-apagao-descumpre-prazo-conta-luz/"},
+ {"veiculo": "Jornal do Comércio", "titulo": "Direitos do cliente são ampliados em casos de interrupções de energia", "url": "https://www.jornaldocomercio.com/economia/2025/10/1223315-direitos-do-cliente-sao-ampliados-em-casos-de-interrupcoes-de-energia.html"}
+],
+"cenas": [
+{"ato":"inicio","capitulo":"Sem *luz*.","cenario":"sala","fala":"Imagine: faz mais de 40 graus no Rio, você liga o ventilador e nada acontece.","elementos":[
+ {"id":"term1","icone":"termometro","onde":"esq","tam":"g","em":"40 graus"},
+ {"id":"rep1","boneco":"preocupado","onde":"centro","tam":"g","em":"Imagine"},
+ {"id":"en1","icone":"energia","onde":"dir","em":"nada"}],
+ "marcas":[{"alvo":"en1","tipo":"x","cor":"vermelho","em":"nada"}]},
+{"ato":"inicio","capitulo":"Sem *luz*.","cenario":"sala","fala":"A comida esquenta na geladeira, o celular está quase sem bateria e ninguém sabe dizer quando a energia volta.","elementos":[
+ {"id":"gel2","icone":"geladeira","onde":"esq","tam":"g","em":"geladeira"},
+ {"id":"rep2","boneco":"mao_na_cabeca","item":"celular","onde":"dir","tam":"g","em":"celular","balao":{"texto":"E agora?","em":"quando","tipo":"fala"}}]},
+{"ato":"inicio","capitulo":"Sem *luz*.","cenario":"rua","fala":"Foi assim para milhares de famílias nos últimos dias. E para entender o porquê, a gente precisa voltar mais de 100 anos.","elementos":[
+ {"id":"rua3","foto":"utility pole wires Brazil","legenda":"Fios na rua","reserva":"energia","onde":"esq","tam":"g","em":"famílias"},
+ {"id":"ano3","icone":"folhinha","texto_icone":"1904","onde":"dir","tam":"g","em":"100 anos"}]},
+{"ato":"inicio","capitulo":"Como tudo *começou*.","cenario":"planta","fala":"Em 1904, uma empresa de capital canadense nasceu para cuidar de bondes e energia no Rio. O nome era comprido e terminava em Light and Power.","elementos":[
+ {"id":"bonde4","foto":"bonde antigo Rio de Janeiro","legenda":"Bondes no Rio","reserva":"vagao","onde":"esq","tam":"g","em":"bondes"},
+ {"id":"lp4","texto":"*Light* and Power","onde":"dir","em":"Light and Power"}]},
+{"ato":"inicio","capitulo":"Como tudo *começou*.","cenario":"planta","fala":"Em português, algo como luz e força. No ano seguinte, ela recebeu autorização para funcionar no Brasil.","elementos":[
+ {"id":"en5","icone":"energia","onde":"esq","tam":"g","em":"luz e força"},
+ {"id":"ano5","icone":"folhinha","texto_icone":"1905","onde":"alto","em":"ano seguinte"},
+ {"id":"ap5","icone":"carimbo","texto_icone":"APROVADO","onde":"dir","tam":"g","em":"autorização"}]},
+{"ato":"inicio","capitulo":"Como tudo *começou*.","cenario":"rua","fala":"Em 1907, a Light começou a fornecer eletricidade à cidade, que ainda era a capital do país, e passou a comprar as companhias de bonde.","elementos":[
+ {"id":"en6","icone":"energia","onde":"esq","em":"eletricidade"},
+ {"id":"lapa6","foto":"Arcos da Lapa Rio de Janeiro","legenda":"Arcos da Lapa","reserva":"ponte","onde":"centro","em":"cidade"},
+ {"id":"bonde6","foto":"Bonde de Santa Teresa Rio de Janeiro","legenda":"Bonde","reserva":"vagao","onde":"dir","em":"bonde"}]},
+{"ato":"inicio","capitulo":"Como tudo *começou*.","cenario":"campo","fala":"Um ano depois, entrou em operação a Usina de Fontes, a primeira grande hidrelétrica do Brasil, que funciona até hoje.","elementos":[
+ {"id":"ano7","icone":"folhinha","texto_icone":"1908","onde":"esq","em":"Um ano depois"},
+ {"id":"usina7","icone":"fabrica","rotulo":"Usina de *Fontes*","onde":"dir","tam":"g","em":"Fontes"}]},
+{"ato":"inicio","capitulo":"Como tudo *começou*.","cenario":"planta","fala":"A água despenca cerca de 300 metros pela Serra das Araras e vira eletricidade.","elementos":[
+ {"id":"serra8","foto":"Serra das Araras Rio de Janeiro","legenda":"Serra das Araras","reserva":"mapa_brasil","onde":"esq","tam":"g","em":"Serra"},
+ {"id":"en8","icone":"energia","onde":"dir","em":"eletricidade"}],
+ "setas":[{"de":"serra8","para":"en8","rotulo":"300 metros","em":"300 metros"}]},
+{"ato":"inicio","capitulo":"Quem *manda* nela.","cenario":"planta","fala":"No fim dos anos 1970, o controle saiu das mãos estrangeiras e passou para a Eletrobras, a estatal federal de energia.","elementos":[
+ {"id":"mun9","icone":"mundo","rotulo":"Estrangeiros","onde":"esq","em":"estrangeiras"},
+ {"id":"gov9","icone":"governo","rotulo":"Eletrobras","onde":"dir","em":"Eletrobras"}],
+ "setas":[{"de":"mun9","para":"gov9","rotulo":"passa","fluxo":"documento","em":"passou"}]},
+{"ato":"inicio","capitulo":"Quem *manda* nela.","cenario":"escritorio","fala":"Em 1996, o governo vendeu a empresa em um leilão na Bolsa do Rio, e a Light voltou a ser privada.","elementos":[
+ {"id":"ano10","icone":"folhinha","texto_icone":"1996","onde":"esq","em":"1996"},
+ {"id":"mar10","icone":"martelo","onde":"centro","tam":"g","em":"leilão"},
+ {"id":"emp10","icone":"empresa","rotulo":"Privada","onde":"dir","em":"privada"}]},
+{"ato":"inicio","capitulo":"Quem *manda* nela.","cenario":"planta","fala":"Ela não é dona da rede para sempre. Trabalha com uma concessão: o poder público autoriza, cobra regras, e a empresa presta o serviço.","elementos":[
+ {"id":"gov11","icone":"governo","rotulo":"Poder público","onde":"esq","em":"poder público"},
+ {"id":"emp11","icone":"empresa","rotulo":"Light","onde":"centro","em":"empresa"},
+ {"id":"casa11","icone":"casa","rotulo":"Você","onde":"dir","em":"serviço"}],
+ "setas":[{"de":"gov11","para":"emp11","rotulo":"autoriza","em":"autoriza"},{"de":"emp11","para":"casa11","rotulo":"entrega","em":"serviço"}]},
+{"ato":"inicio","capitulo":"Quem *manda* nela.","cenario":"planta","fala":"Hoje a Light atende cerca de 12 milhões de pessoas em 31 municípios do estado do Rio.","elementos":[
+ {"id":"n12","numero":"12 milhões","rotulo":"pessoas atendidas","onde":"esq","tam":"g","em":"12 milhões"},
+ {"id":"pin12","icone":"pin","rotulo":"31 cidades","onde":"dir","em":"31"}]},
+{"ato":"inicio","capitulo":"Tempos *difíceis*.","cenario":"escritorio","fala":"Só que a vida da empresa ficou apertada. Em 2023, o grupo pediu recuperação judicial com dívida de cerca de R$ 11 bilhões.","elementos":[
+ {"id":"pote13","icone":"pote_dinheiro","onde":"esq","tam":"g","em":"apertada"},
+ {"id":"n13","numero":"R$ 11 bi","rotulo":"em dívidas","onde":"dir","tam":"g","em":"11 bilhões"}]},
+{"ato":"inicio","capitulo":"Tempos *difíceis*.","cenario":"planta","fala":"Recuperação judicial é quando a empresa renegocia o que deve, sob o olhar da Justiça, para não quebrar.","elementos":[
+ {"id":"doc14","icone":"documento","rotulo":"Dívidas","onde":"esq","em":"renegocia"},
+ {"id":"tri14","icone":"tribunal","rotulo":"Justiça","onde":"dir","em":"Justiça"}],
+ "setas":[{"de":"tri14","para":"doc14","rotulo":"acompanha","em":"olhar"}]},
+{"ato":"inicio","capitulo":"Tempos *difíceis*.","cenario":"tribunal","fala":"Em setembro deste ano, a Justiça encerrou o processo. A dívida tinha caído bastante.","elementos":[
+ {"id":"enc15","icone":"carimbo","texto_icone":"ENCERRADO","onde":"esq","tam":"g","em":"encerrou"},
+ {"id":"que15","icone":"queda","rotulo":"Dívida","onde":"dir","em":"caído"}]},
+{"ato":"inicio","capitulo":"Tempos *difíceis*.","cenario":"escritorio","fala":"E antes disso, em maio, veio uma notícia enorme: a concessão da Light foi renovada por mais 30 anos, até 2056.","elementos":[
+ {"id":"doc16","icone":"documento","rotulo":"Concessão","onde":"esq","em":"concessão"},
+ {"id":"ano16","icone":"folhinha","texto_icone":"2056","onde":"dir","tam":"g","em":"2056"}]},
+{"ato":"inicio","capitulo":"O problema dos *gatos*.","cenario":"rua","fala":"A Light tem uma velha queixa: os gatos, as ligações clandestinas que puxam energia sem pagar.","elementos":[
+ {"id":"fios17","foto":"utility pole Rio de Janeiro","legenda":"Fios no poste","reserva":"energia","onde":"esq","tam":"g","em":"gatos"},
+ {"id":"rep17","boneco":"apontando","onde":"dir","em":"clandestinas"}]},
+{"ato":"inicio","capitulo":"O problema dos *gatos*.","cenario":"planta","fala":"Segundo a agência reguladora do setor, a Aneel, em 2024 as perdas com furto, fraude e erro de medição chegaram a 34,1% da energia distribuída pela Light.","elementos":[
+ {"id":"n18","numero":"34,1%","rotulo":"energia perdida em 2024","onde":"esq","tam":"g","em":"34,1%"},
+ {"id":"en18","icone":"energia","onde":"dir","em":"perdas"},
+ {"id":"q18","icone":"seta_baixa","onde":"dir_baixo","tam":"p","em":"perdas"}]},
+{"ato":"inicio","capitulo":"O problema dos *gatos*.","cenario":"sala","fala":"E parte disso cai em quem paga direitinho: as perdas respondem por 9,1% da tarifa residencial.","elementos":[
+ {"id":"rep19","boneco":"preocupado","item":"nota","onde":"esq","tam":"g","em":"paga"},
+ {"id":"et19","icone":"etiqueta","texto_icone":"9,1%","onde":"dir","tam":"g","em":"9,1%"}]},
+{"ato":"inicio","capitulo":"O verão *ferve*.","cenario":"rua","fala":"Agora junte a isso o calor. Todo mundo liga ventilador e ar-condicionado ao mesmo tempo, e a rede trabalha no limite.","elementos":[
+ {"id":"term20","icone":"termometro","onde":"esq","tam":"g","em":"calor"},
+ {"id":"en20","icone":"energia","onde":"centro","em":"rede"},
+ {"id":"al20","icone":"alerta","onde":"alto","tam":"p","em":"limite"},
+ {"id":"fogo20","icone":"fogo","onde":"dir","em":"limite"}]},
+{"ato":"inicio","capitulo":"O verão *ferve*.","cenario":"rua","fala":"E teve temporal. No dia 19 de dezembro, a chuva derrubou árvores sobre os fios e exigiu a troca de cerca de 200 postes.","elementos":[
+ {"id":"arv21","icone":"alerta","rotulo":"Temporal","onde":"esq","tam":"g","em":"temporal"},
+ {"id":"n21","numero":"200","rotulo":"postes trocados","onde":"dir","em":"200"}]},
+{"ato":"inicio","capitulo":"O verão *ferve*.","cenario":"planta","fala":"No dia 23, o Rio entrou no Calor 5, o nível mais alto da escala da prefeitura, pela primeira vez desde que ela existe.","elementos":[
+ {"id":"d22","icone":"folhinha","texto_icone":"DEZ|23","onde":"esq","em":"dia 23"},
+ {"id":"cal22","icone":"placa","texto_icone":"CALOR 5","onde":"centro","tam":"g","em":"Calor 5"},
+ {"id":"term22","icone":"termometro","onde":"dir","em":"nível"}]},
+{"ato":"inicio","capitulo":"O verão *ferve*.","cenario":"sala","fala":"No dia de Natal, o índice de calor chegou a 44,8 graus. E muita casa estava no escuro.","elementos":[
+ {"id":"n23","numero":"44,8°","rotulo":"índice de calor no Natal","onde":"esq","tam":"g","em":"44,8"},
+ {"id":"rep23","boneco":"segurando","item":"alerta","onde":"dir","em":"escuro"}]},
+{"ato":"meio","capitulo":"O que *aconteceu*.","cenario":"planta","fala":"Até aqui, a história. Agora, o que aconteceu nesta última semana.","elementos":[
+ {"id":"rep24","boneco":"apontando","onde":"esq","em":"história"},
+ {"id":"f24","icone":"folhinha","texto_icone":"DEZ|2026","onde":"dir","tam":"g","em":"semana"}]},
+{"ato":"meio","capitulo":"O que *aconteceu*.","cenario":"planta","fala":"Na véspera de Natal, o número de imóveis sem luz passou de 44 mil, segundo dados da própria Light.","elementos":[
+ {"id":"n25","numero":"44 mil","rotulo":"sem luz na véspera","onde":"esq","tam":"g","em":"44 mil"},
+ {"id":"casa25","icone":"casa","onde":"dir","em":"imóveis"}]},
+{"ato":"meio","capitulo":"O que *aconteceu*.","cenario":"rua","fala":"Na Penha e em Ramos, na Zona Norte, havia cortes desde o dia 20. Em Guaratiba, teve interrupção de mais de 70 horas.","elementos":[
+ {"id":"penha26","foto":"Santuário da Penha escadaria Rio de Janeiro","legenda":"Penha","reserva":"igreja","onde":"esq","em":"Penha"},
+ {"id":"guar26","foto":"Barra de Guaratiba","legenda":"Guaratiba","reserva":"pin","onde":"centro","em":"Guaratiba"},
+ {"id":"n26","numero":"74h","rotulo":"sem energia","onde":"dir","em":"70 horas"}]},
+{"ato":"meio","capitulo":"O que *aconteceu*.","cenario":"rua","fala":"A paciência acabou. Na Zona Norte, moradores fecharam avenidas, como a Leopoldo Bulhões, em Benfica, para pedir a volta da energia.","elementos":[
+ {"id":"mor27","boneco":"acenando","rotulo":"Morador","onde":"esq","em":"moradores","balao":{"texto":"Cadê a luz?","em":"moradores","tipo":"fala"}},
+ {"id":"mora27","boneco":"acenando","rotulo":"Moradora","pele":"morena","onde":"centro","em":"moradores"},
+ {"id":"av27","icone":"placa","texto_icone":"AV. LEOPOLDO BULHÕES","onde":"dir","em":"Bulhões"}]},
+{"ato":"meio","capitulo":"O que *aconteceu*.","cenario":"planta","fala":"No Natal, pela manhã, ainda eram 22.074 imóveis sem energia só na capital. Alguns, há mais de quatro dias.","elementos":[
+ {"id":"n28","numero":"22.074","rotulo":"sem luz na capital","onde":"esq","tam":"g","em":"22.074"},
+ {"id":"cal28","icone":"folhinha","texto_icone":"4 dias+","onde":"dir","em":"quatro dias"}]},
+{"ato":"meio","capitulo":"A *Justiça* entra.","cenario":"tribunal","fala":"A Defensoria Pública, que defende quem não pode pagar advogado, levou o caso à Justiça, e um juiz mandou a Light religar tudo em até 24 horas.","elementos":[
+ {"id":"bal29","icone":"balanca","rotulo":"Defensoria","onde":"esq","em":"Defensoria"},
+ {"id":"h29","icone":"carimbo","texto_icone":"24 HORAS","onde":"centro","tam":"g","em":"24 horas"},
+ {"id":"juiz29","personagem":{"oculos":false,"mulher":false},"rotulo":"Juiz","onde":"dir","em":"juiz"}]},
+{"ato":"meio","capitulo":"A *Justiça* entra.","cenario":"planta","fala":"Se não cumprir, a multa é de R$ 500 mil por dia. A empresa também teve que informar a previsão de retorno.","elementos":[
+ {"id":"n30","numero":"R$ 500 mil","rotulo":"multa por dia","onde":"esq","tam":"g","em":"500 mil"},
+ {"id":"rel30","icone":"relogio","rotulo":"Previsão","onde":"dir","em":"previsão"}]},
+{"ato":"meio","capitulo":"A *Justiça* entra.","cenario":"tribunal","fala":"O juiz Luís André Bruzzi Ribeiro escreveu que a situação é ainda mais grave por causa do calor extremo que atinge a cidade.","elementos":[
+ {"id":"cit31","citacao":{"texto":"torna-se ainda mais grave considerando-se o atual evento climático de calor extremo que assola a cidade","autor":"Juiz Luís André Bruzzi Ribeiro"},"onde":"centro","tam":"g","em":"grave"}]},
+{"ato":"meio","capitulo":"A *Justiça* entra.","cenario":"rua","fala":"O prazo acabou no domingo. E às 11h37, o painel da Light ainda mostrava 25.799 imóveis sem luz na capital.","elementos":[
+ {"id":"n32","numero":"25.799","rotulo":"sem luz no domingo","onde":"esq","tam":"g","em":"25.799"},
+ {"id":"rel32","icone":"relogio","rotulo":"11h37","onde":"centro","em":"11h37"},
+ {"id":"rep32","boneco":"mao_na_cabeca","onde":"dir","em":"painel"}]},
+{"ato":"meio","capitulo":"A *Justiça* entra.","cenario":"planta","fala":"Somando o estado inteiro, eram 30.519 casas e empresas. A multa vale em caso de descumprimento, e cobrar isso é um próximo passo.","elementos":[
+ {"id":"n33","numero":"30.519","rotulo":"no estado","onde":"esq","tam":"g","em":"30.519"},
+ {"id":"din33","icone":"dinheiro","onde":"centro","em":"multa"},
+ {"id":"tri33","icone":"tribunal","onde":"dir","em":"cobrar"}],
+ "setas":[{"de":"din33","para":"tri33","rotulo":"cobrar","em":"cobrar"}]},
+{"ato":"meio","capitulo":"Os dois *lados*.","cenario":"hospital","fala":"Para a Defensoria, sem energia nesse calor, ficam em risco a comida, os remédios, a água e os aparelhos médicos.","elementos":[
+ {"id":"ces34","icone":"cesta","rotulo":"Comida","onde":"esq","em":"comida"},
+ {"id":"hos34","icone":"hospital","rotulo":"Remédios","onde":"centro","em":"remédios"},
+ {"id":"cx34","icone":"barril","rotulo":"Água","onde":"dir","em":"água"}]},
+{"ato":"meio","capitulo":"Os dois *lados*.","cenario":"rua","fala":"E o peso é maior para moradores de favelas e periferias, idosos, crianças, gestantes e pessoas com deficiência ou doenças crônicas.","elementos":[
+ {"id":"fav35","foto":"favela da Rocinha vista geral Rio de Janeiro","legenda":"Favelas","reserva":"casa","onde":"esq","tam":"g","em":"favelas"},
+ {"id":"ido35","boneco":"parado","rotulo":"Idosa","pele":"morena","onde":"centro","em":"idosos"},
+ {"id":"cri35","boneco":"acenando","rotulo":"Criança","tam":"p","onde":"dir","em":"crianças"}]},
+{"ato":"meio","capitulo":"Os dois *lados*.","cenario":"planta","fala":"Lucas Nunes, da Defensoria, resumiu: energia elétrica não é uma mercadoria qualquer, mas um serviço público essencial.","elementos":[
+ {"id":"cit36","citacao":{"texto":"a energia elétrica não é uma mercadoria qualquer, mas um serviço público essencial","autor":"Lucas Nunes, Defensoria Pública"},"onde":"centro","tam":"g","em":"mercadoria"}]},
+{"ato":"meio","capitulo":"Os dois *lados*.","cenario":"tribunal","fala":"A ação também pede que a Light pague os prejuízos de cada morador e mais R$ 10 milhões por dano coletivo. Essa parte ainda não foi julgada.","elementos":[
+ {"id":"n37","numero":"R$ 10 milhões","rotulo":"pedido por dano coletivo","onde":"esq","tam":"g","em":"10 milhões"},
+ {"id":"amp37","icone":"ampulheta","rotulo":"Sem decisão","onde":"dir","em":"julgada"}]},
+{"ato":"meio","capitulo":"Os dois *lados*.","cenario":"escritorio","fala":"Do outro lado, a Light fala em eventos climáticos extremos e atípicos. Diz ter 1,4 mil profissionais nas ruas e 200 geradores mobilizados.","elementos":[
+ {"id":"eq38","boneco":"carregando","rotulo":"Equipe","item":"pacote","onde":"esq","em":"profissionais"},
+ {"id":"n38","numero":"200","rotulo":"geradores","onde":"dir","tam":"g","em":"200"}]},
+{"ato":"meio","capitulo":"Os dois *lados*.","cenario":"planta","fala":"A empresa culpa também os gatos, que segundo ela sobrecarregam a rede e queimam transformadores. E pede consumo consciente.","elementos":[
+ {"id":"tra39","foto":"pole transformer Brazil","legenda":"Transformador","reserva":"energia","onde":"esq","tam":"g","em":"rede"},
+ {"id":"en39","icone":"energia","onde":"dir","em":"transformadores"},
+ {"id":"fg39","icone":"fogo","onde":"dir_baixo","tam":"p","em":"transformadores"}]},
+{"ato":"meio","capitulo":"Os dois *lados*.","cenario":"planta","fala":"Numa nota recente, a Light disse que 99,4% dos clientes estavam com energia. O restante, para quem está no escuro, é tudo.","elementos":[
+ {"id":"n40","numero":"99,4%","rotulo":"com energia, diz a Light","onde":"esq","tam":"g","em":"99,4%"},
+ {"id":"mor40","boneco":"preocupado","rotulo":"Morador","onde":"dir","em":"escuro"}]},
+{"ato":"fim","capitulo":"O que *vem*.","cenario":"rua","fala":"E o que vem agora? O calor deve voltar forte: a previsão é de máxima de 40 graus nos dias 30 e 31.","elementos":[
+ {"id":"d30","icone":"folhinha","texto_icone":"DEZ|30","onde":"esq","em":"30 e 31"},
+ {"id":"d31","icone":"folhinha","texto_icone":"DEZ|31","onde":"centro","em":"30 e 31"},
+ {"id":"term41","icone":"termometro","onde":"dir","tam":"g","em":"40 graus"}]},
+{"ato":"fim","capitulo":"O que *vem*.","cenario":"tribunal","fala":"Na Justiça, a ordem é uma liminar, ou seja, uma decisão provisória. O processo ainda vai continuar.","elementos":[
+ {"id":"pro42","icone":"carimbo","texto_icone":"PROVISÓRIA","onde":"esq","tam":"g","em":"provisória"},
+ {"id":"doc42","icone":"documento","onde":"centro","em":"processo"},
+ {"id":"adv42","personagem":{"oculos":true,"mulher":true},"rotulo":"Processo","onde":"dir","em":"continuar"}]},
+{"ato":"fim","capitulo":"O que *vem*.","cenario":"planta","fala":"No longo prazo, a empresa planeja investir R$ 10 bilhões em cinco anos, com o contrato renovado.","elementos":[
+ {"id":"n43","numero":"R$ 10 bi","rotulo":"investimentos em 5 anos","onde":"esq","tam":"g","em":"10 bilhões"},
+ {"id":"en43","icone":"energia","onde":"dir","em":"investir"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"sala","fala":"E no seu bolso? Primeiro: anote o dia e a hora em que a luz caiu e a hora em que voltou.","elementos":[
+ {"id":"rep44","boneco":"segurando","item":"documento","onde":"esq","tam":"g","em":"anote"},
+ {"id":"rel44","icone":"relogio","onde":"centro","em":"hora"},
+ {"id":"tx44","texto":"Anote a *hora*","onde":"dir","em":"hora em que voltou"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"sala","fala":"Guarde cada protocolo de atendimento e fotografe comida ou remédio que estragou.","elementos":[
+ {"id":"rec45","icone":"recibo","onde":"esq","tam":"g","em":"protocolo"},
+ {"id":"rep45","boneco":"segurando","item":"celular","onde":"centro","em":"fotografe"},
+ {"id":"gel45","icone":"geladeira","onde":"dir","em":"fotografe"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"planta","fala":"Existe desconto automático na conta quando a distribuidora passa dos limites de tempo e de número de cortes definidos pela Aneel.","elementos":[
+ {"id":"cta46","icone":"documento","rotulo":"Conta de luz","onde":"esq","em":"conta"},
+ {"id":"casa46","icone":"casa","rotulo":"Sua casa","onde":"dir","em":"distribuidora"}],
+ "setas":[{"de":"cta46","para":"casa46","rotulo":"desconto","fluxo":"moeda","cor":"verde","em":"desconto"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"planta","fala":"Esses limites mudam de imóvel para imóvel, e o crédito pode levar até dois meses para aparecer na fatura.","elementos":[
+ {"id":"c47a","icone":"casa","rotulo":"Um limite","onde":"esq","em":"imóvel"},
+ {"id":"c47b","icone":"predio","rotulo":"Outro limite","onde":"centro","em":"imóvel"},
+ {"id":"m47","icone":"folhinha","texto_icone":"2 meses","onde":"dir","em":"dois meses"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"planta","fala":"Desde 2026, há ainda uma regra da Aneel para emergências, como eventos climáticos: passou de 24 horas sem luz na cidade, cabe abatimento.","elementos":[
+ {"id":"a48","icone":"folhinha","texto_icone":"2026","onde":"esq","em":"2026"},
+ {"id":"p48","icone":"placa","texto_icone":"+24 HORAS","onde":"centro","tam":"g","em":"24 horas"},
+ {"id":"d48","icone":"documento","rotulo":"Conta","onde":"dir","em":"abatimento"}],
+ "setas":[{"de":"p48","para":"d48","rotulo":"abate","em":"abatimento"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"campo","fala":"Em área rural, o prazo dessa regra é de 48 horas. O valor depende da sua tarifa e das horas no escuro.","elementos":[
+ {"id":"rur49","foto":"área rural estado do Rio de Janeiro","legenda":"Área rural","reserva":"casa","onde":"esq","tam":"g","em":"rural"},
+ {"id":"n49","numero":"48h","rotulo":"prazo no campo","onde":"centro","em":"48 horas"},
+ {"id":"mo49","icone":"moedas","onde":"dir","em":"tarifa"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"sala","fala":"Queimou geladeira, TV ou computador? Você tem até 5 anos para pedir o conserto, a troca ou o dinheiro à Light.","elementos":[
+ {"id":"gel50","icone":"geladeira","onde":"esq","em":"geladeira"},
+ {"id":"note50","icone":"notebook","onde":"centro","em":"computador"},
+ {"id":"n50","numero":"5 anos","rotulo":"para pedir","onde":"dir","tam":"g","em":"5 anos"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"sala","fala":"Ficar sem luz pode virar desconto na sua conta. Mas confira a fatura, porque nem todo corte entra na regra.","elementos":[
+ {"id":"rep51","boneco":"comemorando","item":"nota","onde":"esq","tam":"g","em":"desconto"},
+ {"id":"rep51b","boneco":"pensando","onde":"centro","em":"confira"},
+ {"id":"lupa51","icone":"lupa","rotulo":"Confira","onde":"dir","em":"confira"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"planta","fala":"Se o aparelho guardava alimentos ou remédios, a distribuidora tem 1 dia útil para fazer a vistoria.","elementos":[
+ {"id":"ces52","icone":"cesta","onde":"esq","em":"alimentos"},
+ {"id":"hos52","icone":"hospital","onde":"centro","em":"remédios"},
+ {"id":"n52","numero":"1 dia útil","rotulo":"para a vistoria","onde":"dir","tam":"g","em":"1 dia"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"planta","fala":"Reclame primeiro na Light, depois na ouvidoria dela. Não resolveu? Ligue 167, da Aneel, ou use o Consumidor.gov.br.","elementos":[
+ {"id":"emp53","icone":"empresa","rotulo":"Light","onde":"esq","em":"Light"},
+ {"id":"mic53","icone":"microfone","rotulo":"Ouvidoria","onde":"centro","em":"ouvidoria"},
+ {"id":"cel53","icone":"celular","rotulo":"167 Aneel","onde":"dir","em":"167"}],
+ "setas":[{"de":"emp53","para":"mic53","em":"ouvidoria"},{"de":"mic53","para":"cel53","em":"167"}]},
+{"ato":"fim","capitulo":"No seu *bolso*.","cenario":"rua","fala":"E para orientação, a Defensoria Pública é um caminho, principalmente para quem não pode pagar advogado.","elementos":[
+ {"id":"def54","foto":"Defensoria Pública Rio de Janeiro","legenda":"Defensoria","reserva":"predio","onde":"esq","tam":"g","em":"Defensoria"},
+ {"id":"rep54","boneco":"apontando","onde":"dir","em":"caminho"}]},
+{"ato":"fim","capitulo":"*Resumindo*.","cenario":"planta","fala":"Resumindo: o Rio enfrenta calor extremo, e ainda no domingo eram 25.799 imóveis da capital sem luz.","elementos":[
+ {"id":"term55","icone":"termometro","onde":"esq","tam":"g","em":"calor"},
+ {"id":"n55","numero":"25.799","rotulo":"imóveis sem luz","onde":"centro","tam":"g","em":"25.799"}]},
+{"ato":"fim","capitulo":"*Resumindo*.","cenario":"tribunal","fala":"A Justiça mandou religar em 24 horas, com multa de R$ 500 mil por dia. A Light fala em clima extremo e em gatos.","elementos":[
+ {"id":"mar56","icone":"martelo","onde":"esq","em":"Justiça"},
+ {"id":"n56","numero":"R$ 500 mil","rotulo":"multa por dia","onde":"centro","em":"500 mil"},
+ {"id":"emp56","icone":"empresa","rotulo":"Light","onde":"dir","em":"Light"},
+ {"id":"cg56","icone":"botao_texto","texto_icone":"Clima e gatos","onde":"dir_alto","em":"gatos"}]},
+{"ato":"fim","capitulo":"*Resumindo*.","cenario":"sala","fala":"E você, anote tudo e cobre o que é seu. Quem fica dias sem luz deveria ser indenizado?","elementos":[
+ {"id":"rep57","boneco":"segurando","item":"documento","onde":"centro","tam":"g","em":"anote","balao":{"texto":"Indenização?","em":"indenizado","tipo":"pensa"}}]}
+]
+}
