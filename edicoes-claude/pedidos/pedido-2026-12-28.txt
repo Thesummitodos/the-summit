@@ -1,0 +1,1008 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 32
+data: 28/12/2026
+dia_coberto: domingo, 27 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6779 | +0,37% sobre 23/12/2026 | Banco Central, 24/12/2026 |
+| Dólar comercial | R$ 5,6436 | +0,00% | Yahoo Finanças (teste), 04h16 |
+| Ibovespa | 166.987 pontos | +0,63% | Yahoo Finanças (teste), 18h17 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Mundo ===
+Título: Trump recua e diz que não assinará lei que restringe chips à China
+Deram: G1, InfoMoney, Poder360, CNN Brasil (4 veículos)
+Polêmica: 🔥🔥 (escândalo, critica, veta)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: Donald Trump ao lado de Xi Jinping durante sua chegada para a cúpula da Cooperação Econômica da Ásia e do Pacífico (APEC) em Shenzhen: para especialistas, Brasil está no meio do fogo cruzado da disputa entre as potências Mark Schiefelbein/Pool via Reuters O presidente dos Estados Unidos, Donald Trump, anunciou neste domingo (27) que não assinará a Lei de Modernização dos Controles de Exportação de 2026, que trata das restrições à venda de tecnologias americanas para outros países, incluindo chips de inteligência artificial (IA). Apesar da decisão, o presidente afirmou que permitirá que a...
+Links: G1: https://g1.globo.com/mundo/noticia/2026/12/27/trump-anuncia-que-nao-assinara-lei-sobre-exportacao-de-chips-china.ghtml | InfoMoney: https://www.infomoney.com.br/mundo/trump-nao-assina-lei-de-controle-de-chips-para-preservar-relacao-com-china/ | Poder360: https://www.poder360.com.br/poder-internacional/trump-deixara-restricoes-a-exportacao-de-chips-a-china-virarem-lei/ | CNN Brasil: https://www.cnnbrasil.com.br/internacional/trump-lei-controles-eua-chips-china-xi-jinping/
+
+--- Texto da reportagem (G1) ---
+O presidente Donald Trump anunciou neste domingo (27) que não assinará a lei de controle de exportação de chips de inteligência artificial.
+
+Ele classificou a proposta como "desnecessária" e afirmou que ela prejudica as relações comerciais com a China, afetando vendas agrícolas.
+
+Trump afirmou que permitirá o avanço da legislação, mas não a assinará porque ela é "muito ruim e perigosa".
+
+Em outra declaração, o presidente criticou o Federal Reserve (Fed), o banco central americano, e defendeu que o país tenha "a menor taxa de juros do mundo".
+
+Donald Trump ao lado de Xi Jinping durante sua chegada para a cúpula da Cooperação Econômica da Ásia e do Pacífico (APEC) em Shenzhen: para especialistas, Brasil está no meio do fogo cruzado da disputa entre as potências — Foto: Mark Schiefelbein/Pool via Reuters
+
+O presidente dos Estados Unidos, Donald Trump , anunciou neste domingo (27) que não assinará a Lei de Modernização dos Controles de Exportação de 2026 , que trata das restrições à venda de tecnologias americanas para outros países, incluindo chips de inteligência artificial (IA). Apesar da decisão, o presidente afirmou que permitirá que a legislação entre em vigor sem sua assinatura.
+
+A decisão representa uma mudança de posição do presidente, que havia afirmado na quinta-feira (24) que assinaria o projeto . O texto foi enviado à Casa Branca na segunda-feira (21), após ser aprovado por unanimidade no Congresso americano.
+
+Pelas regras americanas, um projeto aprovado pelo Congresso pode se tornar lei mesmo sem a assinatura do presidente. Para isso, Trump precisa deixar transcorrer um prazo de dez dias, excluindo os domingos, sem sancionar nem vetar a proposta, desde que o Congresso permaneça em condições de receber um eventual veto presidencial.
+
+Em publicação na rede social Truth Social, Trump classificou a proposta como "desnecessária" e afirmou que a medida prejudica gravemente as relações comerciais entre os Estados Unidos e a China, além de ameaçar negócios bilionários envolvendo produtos agrícolas americanos.
+
+Segundo o presidente, Pequim se preparava para dobrar as compras de produtos agrícolas dos Estados Unidos, incluindo soja, trigo, milho e carne suína. Ele afirmou, porém, que as negociações foram comprometidas pela legislação.
+
+"A China estava se preparando para dobrar suas compras de produtos agrícolas, incluindo soja, trigo, milho, carne suína e tudo mais, com o maior pedido agrícola, de longe, da história americana. Agora, tudo isso está morto", declarou.
+
+Apesar das críticas, Trump afirmou que encontrará uma maneira de lidar com os efeitos da legislação.
+
+"É assim que as coisas são, mas, de alguma forma, encontrarei um jeito de fazer a América superar isso. Eu sempre encontro!", escreveu o presidente na Truth Social.
+
+Trump também criticou senadores favoráveis à proposta, acusando-os de colocar em risco os interesses econômicos americanos apenas para demonstrar uma postura mais dura em relação à China.
+
+O presidente argumentou que os Estados Unidos já possuem instrumentos legais suficientes para controlar a exportação de tecnologias consideradas estratégicas, incluindo semicondutores avançados.
+
+"Já temos legislação que nos dá os poderes necessários para fazer o que precisa ser feito para proteger os chips", afirmou.
+
+Na publicação, Trump também destacou os investimentos de fabricantes de semicondutores na construção de fábricas em território americano.
+
+Segundo ele, a política tarifária adotada por seu governo tem incentivado grandes empresas do setor a ampliar a produção nos Estados Unidos, reduzindo a dependência de fabricantes estrangeiros.
+
+O presidente afirmou que o país poderá concentrar mais de 50% da fabricação mundial de chips em um futuro próximo . A projeção, no entanto, não foi acompanhada de dados ou de um cronograma que permitam verificar sua viabilidade.
+
+Trump também argumentou que novas restrições comerciais poderiam acelerar os esforços da China para desenvolver sua própria indústria de semicondutores.
+
+"A China acabará fabricando seus próprios chips e não dependerá mais dos EUA como agora. Eles acelerarão muito o processo de fabricação de chips", declarou.
+
+Além dos agricultores, Trump afirmou que a legislação poderá prejudicar fabricantes de medicamentos, outras empresas americanas e os contribuintes do país.
+
+Na avaliação do presidente, a proposta representa uma ameaça à relação comercial com Pequim, que, segundo ele, atravessava um momento especialmente favorável.
+
+"Há uma semana, tínhamos o melhor relacionamento com a China em nossa história. Agora, por causa desta legislação hostil e insultuosa, tudo isso foi por água abaixo", afirmou.
+
+Trump também mencionou a possibilidade de consequências mais graves para a segurança nacional americana, mas não apresentou detalhes sobre quais seriam esses riscos.
+
+Ao encerrar a declaração, o presidente reiterou que permitirá o avanço da legislação, mas não colocará sua assinatura no texto.
+
+"Portanto, permitirei que esta legislação equivocada avance, mas não a assinarei, porque é muito ruim e perigosa para o nosso país e para a nossa segurança nacional", concluiu.
+
+Donald Trump, presidente dos EUA, em publicação no Truth Social. — Foto: Reprodução/Truth Social
+
+Nesta quinta (24), a China afirmou que "responderá com firmeza" caso a lei entre em vigor . Durante entrevista coletiva, o porta-voz do Ministério das Relações Exteriores chinês, Guo Jiakun, declarou que a proposta prejudica gravemente as relações bilaterais entre Pequim e Washington.
+
+"O projeto de lei em questão contraria gravemente os importantes consensos alcançados pelos dois chefes de Estado e os dispositivos acordados durante as negociações comerciais e econômicas bilaterais. Se por aplicado, perturbaria gravemente a ordem econômica e comercial internacional, prejudicaria consideravelmente o desenvolvimento positivo e benéfico da cooperação internacional em inteligência artificial", afirmou o porta-voz de Pequim.
+
+--- Texto da reportagem (InfoMoney) ---
+O presidente dos Estados Unidos, Donald Trump, afirmou neste domingo (27) que não vai assinar o Ato de Modernização dos Controles de Exportação de 2026 (Export Controls Modernization Act of 2026, em inglês), classificando a medida como desnecessária e prejudicial às relações com a China.
+
+“Não vou assinar o Ato de Modernização dos Controles de Exportação de 2026 porque não é necessário e causa sérios danos ao nosso relacionamento com a China”, declarou o republicano em post na Truth Social, argumentando que a legislação ameaça seriamente o agronegócio norte-americano.
+
+O ato de modernização de controles de exportação de 2026 é um projeto de lei pelo Congresso dos EUA em dezembro de 2026, que visa restringir a exportação, reexportação e transferência de semicondutores avançados, chips de inteligência artificial (IA) e equipamentos de fabricação para países considerados de risco, com foco na China.
+
+O presidente afirmou que o Fed destrói a riqueza nacional e impede que a economia atinja seu pleno potencial
+
+No entanto, Trump destacou que a iniciativa prejudica os agricultores dos Estados Unidos mais do que qualquer outra legislação anterior, ao inviabilizar o que seria o maior pedido de compras da história do país. “A China estava se preparando para dobrar sua compra de produtos agrícolas, incluindo soja, trigo, milho, carne suína e tudo mais, com o maior pedido agrícola, de longe, na história americana – Agora, tudo isso está MORTO”, afirmou.
+
+O presidente argumentou que os EUA já dispõem de ferramentas legais suficientes para proteger a indústria de chips e criticou o que chamou de “bravata falsa” de certos senadores.
+
+Para Trump, a nova legislação é hostil e coloca em risco não apenas o setor agrícola e de medicamentos, mas também os contribuintes e a segurança nacional, além de poder incentivar Pequim a acelerar a autossuficiência na fabricação de semicondutores.
+
+=== NOTÍCIA 2 · editoria sugerida: Rio de Janeiro ===
+Título: Incêndio em loja na zona norte do Rio deixa dois bombeiros mortos
+Deram: G1 Rio, CNN Brasil, O São Gonçalo, Agência Brasil, O Globo Rio (5 veículos)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: Dois militares do Corpo de Bombeiros morreram neste domingo (27) no combate a um incêndio de grandes proporções no bairro do Méier, na zona norte do Rio de Janeiro. Um dos militares, um soldado, chegou a ser levado com vida para o Hospital Municipal Salgado Filho, no mesmo bairro, mas não resistiu aos ferimentos. O outro, um aspirante a oficial, combatia as chamas no subsolo da loja, onde o fogo teria começado, e seu corpo ainda não havia sido resgatado até o fechamento dessa reportagem. Notícias relacionadas: Incêndio em lar de idosos deixa 14 mortos em Porto Belo (SC) . Milhares de cariocas...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/incendio-em-loja-na-zona-norte-do-rio-deixa-dois-bombeiros-mortos | G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/27/incendio-atinge-loja-no-meier.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/nacional/sudeste/rj/bombeiro-morre-em-combate-a-incendio-em-loja-na-zona-norte-do-rio-de-janeiro/ | O São Gonçalo: https://www.osaogoncalo.com.br/geral/181345/dois-bombeiros-morrem-em-incendio-em-loja-no-meier
+
+--- Texto da reportagem (Agência Brasil) ---
+Dois militares do Corpo de Bombeiros morreram neste domingo (27) no combate a um incêndio de grandes proporções no bairro do Méier, na zona norte do Rio de Janeiro.
+
+Um dos militares, um soldado, chegou a ser levado com vida para o Hospital Municipal Salgado Filho, no mesmo bairro, mas não resistiu aos ferimentos. O outro, um aspirante a oficial, combatia as chamas no subsolo da loja, onde o fogo teria começado, e seu corpo ainda não havia sido resgatado até o fechamento dessa reportagem.
+
+Um terceiro bombeiro foi socorrido e está sob cuidados médicos no Hospital Central Aristarcho Pessoa (HCAP), da corporação, no bairro do Rio Comprido, na zona norte da cidade.
+
+Outro ferido pelo incêndio seria uma pessoa em situação de rua que passava pelo local. Ela também foi levada para o Hospital Salgado Filho.
+
+O incêndio foi na loja Casa & Lazer, que vende produtos de fácil combustão, como vasilhas de plástico, material eletrodoméstico e descartáveis. O comércio tem cerca de 1 mil metros quadrados e fica na esquina das ruas Dias da Cruz e Ana Barbosa, no centro comercial do bairro.
+
+De acordo com os bombeiros, “o acesso ao subsolo é feito por uma escada caracol, em espaço reduzido, com temperatura elevada, muita fumaça e visibilidade zero".
+
+O incêndio começou por volta das 6h, e bombeiros de três quartéis trabalham para controlá-lo há mais de sete horas.
+
+O quartel do Méier foi acionado às 5h51 e chegou ao local às 6h02. Cerca de 30 viaturas, de 14 quartéis, foram mobilizadas, incluindo equipes especializadas, ambulâncias e plataforma mecânica.
+
+A Diretoria-Geral de Assistência Social do Corpo de Bombeiros afirma que está no local para dar suporte aos familiares. "A corporação se solidariza com as famílias, os amigos e os companheiros de farda. As circunstâncias da ocorrência serão apuradas."
+
+--- Texto da reportagem (G1 Rio) ---
+2 bombeiros morreram e outro ficou ferido em incêndio que atinge loja de produtos domésticos no Méier, neste domingo (27).
+
+O fogo atingiu o estabelecimento Casa & Lazer, na rua Dias da Cruz. Nenhum funcionário se feriu, pois o local estava fechado.
+
+1 soldado faleceu após receber socorro no hospital. O outro bombeiro morto é agente recém-formado e o ferido segue internado em estado grave.
+
+A Polícia Civil investiga vídeo sobre o caso. As imagens mostram homem provocando o incêndio após invadir a loja.
+
+O prefeito Eduardo Cavaliere lamentou as mortes dos agentes. Ele informou que o estabelecimento comercial estava regularizado e possui alvará desde 2024.
+
+Dois bombeiros morrem e dois ficam feridos em incêndio na Zona Norte do RJ
+
+Dois bombeiros morreram em um incêndio que atinge uma loja de produtos domésticos desde a manhã deste domingo (27), no bairro do Méier, na Zona Norte do Rio. Outros dois ficaram feridos, mas estão fora de perigo. Segundo a polícia, o incêndio foi criminoso.
+
+O incêndio de grandes proporções atingiu a loja Casa & Lazer, na Rua Dias da Cruz, uma das mais movimentadas do bairro. Nenhum funcionário se feriu. Quando começou o incêndio a loja estava fechada e não abriria neste domingo.
+
+O bombeiro que morreu no início da manhã chegou a ser socorrido e levado para o Hospital Municipal Salgado Filho, no Méier, mas já chegou lá sem vida. Um agente recém-formado chegou a ser considerado desaparecido, mas o corpo dele foi localizado no fim da tarde no subsolo da loja e retirado no início da noite.
+
+Os bombeiros mortos foram identificados como o aspirante a oficial Renato Rodrigues de Carvalho Junior, de 23 anos, e do soldado Guilherme Alexander de Castro Souza, de 25 anos.
+
+aspirante a oficial Renato Rodrigues de Carvalho Junior, de 23 anos, e o soldado Guilherme Alexander de Castro Souza, de 25 anos, são os dois bombeiros que morreram durante o combate ao incêndio que atingiu a loja Casa & Lazer — Foto: Reprodução
+
+O Corpo de Bombeiros informou que o soldado BM Thiago Augusto Dutra de Carvalho Junior de 27 anos, socorrido durante o combate ao incêndio na loja Casa & Lazer, está em observação no Centro de Terapia Intensiva (CTI) do Hospital Central Aristarcho Pessoa (HCAP), da corporação. Ainda segundo a corporação, ele passa bem.
+
+Já o 2º tenente Leonel Romulo de Oliveira Tranin, de 48 anos, sofreu um corte leve, recebeu atendimento médico e teve alta.
+
+O g1 apurou que havia muita fumaça e que a temperatura no local era muito alta. O único acesso ao subsolo é por uma escada caracol.
+
+A Polícia Civil investiga um vídeo que mostra um homem manuseando fogo no local depois de invadir a loja. Os bombeiros tinham entrado no estabelecimento justamente para resgatar um homem que estava no local - a informação era de que seria um morador de rua que tentou entrar e efetuar um roubo no local.
+
+Ao todo, 141 bombeiros de 26 quartéis participaram da operação. Muitos militares que estavam de folga se apresentaram voluntariamente para ajudar.
+
+Segundo testemunhas, o incêndio começou entre 5h e 6h da manhã. Desde então, uma fumaça densa tomou conta do bairro.
+
+O prefeito do Rio, Eduardo Cavaliere lamentou as mortes e informou que a loja estava regular e tem alvará desde 2024.
+
+Incêndio atinge loja de produtos domésticos no Méier, no Rio — Foto: Reprodução
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Atleta brasileira presa na Rússia retorna ao Brasil após acordo que extraditou cidadão russo
+
+Breno Bidon revela conversa e reage à saída de Yuri Alberto do Corinthians: "Respeito a decisão"
+
+Vizinho que salvou três idosos de incêndio em SC fala do resgate: 'faria de novo'
+
+Queimadas aumentam 12% no Brasil em 2026; país registra mais de 150 mil focos
+
+Jogadora presa na Rússia volta ao Brasil após acordo que extraditou cidadão russo
+
+Vídeo mostra invasor com fogo perto de árvores de Natal antes de incêndio no RJ
+
+'Impacto forte', diz Sandra Annenberg sobre descoberta de tumor cancerígeno
+
+=== NOTÍCIA 3 · editoria sugerida: Mundo ===
+Título: Ucrânia ataca Rússia usando apenas mísseis de fabricação própria pela 1ª vez, diz Zelensky
+Deram: Valor, Folha, G1, CNN Brasil (4 veículos)
+Polêmica: 🔥🔥 (ataca, ataque)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: As forças ucranianas atingiram uma fábrica russa de componentes para mísseis utilizando apenas tecnologia de mísseis de fabricação nacional. O presidente da Ucrânia, Volodymyr Zelensky, anunciou o feito neste domingo, destacando que esta foi a primeira operação do tipo em quase cinco anos de guerra. O ataque teve como alvo a fábrica Elektrodetal, na região de Bryansk, que produz componentes eletrônicos para os mísseis russos Kinzhal e Iskander — sendo este último frequentemente utilizado pela Rússia em seus ataques em larga escala contra a Ucrânia. "Pela primeira vez, combatentes ucranianos...
+Links: Valor: https://valor.globo.com/mundo/noticia/2026/12/27/ucrnia-ataca-rssia-usando-apenas-msseis-de-fabricao-prpria-pela-1-vez-diz-zelensky.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/ucrania-ataca-russia-usando-apenas-misseis-nacionais-pela-1a-vez-diz-zelenski.shtml | G1: https://g1.globo.com/mundo/noticia/2026/12/27/ucrania-anuncia-ataque-inedito-a-russia-usando-apenas-misseis-proprios.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/internacional/ucrania-faz-ataque-contra-russia-apenas-com-misseis-de-fabricacao-nacional-pela-1a-vez-diz-zelensky/
+
+--- Texto da reportagem (Valor) ---
+As forças ucranianas atingiram uma fábrica russa de componentes para mísseis utilizando apenas tecnologia de mísseis de fabricação nacional. O presidente da Ucrânia, Volodymyr Zelensky, anunciou o feito neste domingo, destacando que esta foi a primeira operação do tipo em quase cinco anos de guerra.
+
+O ataque teve como alvo a fábrica Elektrodetal, na região de Bryansk, que produz componentes eletrônicos para os mísseis russos Kinzhal e Iskander — sendo este último frequentemente utilizado pela Rússia em seus ataques em larga escala contra a Ucrânia.
+
+"Pela primeira vez, combatentes ucranianos atingiram com sucesso um alvo em território russo utilizando, exclusivamente, capacidades de mísseis e balísticas da própria Ucrânia", afirmou Zelensky na rede social X.
+
+Zelensky acrescentou que, na operação, a Ucrânia empregou mísseis de cruzeiro FP-5 e Neptune, além de mísseis balísticos Sapsan e o recém-desenvolvido FP-7. O presidente não especificou a quantidade de projéteis utilizados nem forneceu outros detalhes.
+
+Egor Kovalchuk, governador da região de Bryansk — que faz fronteira com a Ucrânia —, afirmou nas redes sociais que mísseis atingiram a cidade de Karachev, onde fica a Elektrodetal. Ele relatou danos a edifícios residenciais e infraestrutura civil, mas não mencionou a instalação industrial.
+
+A Ucrânia utiliza, em sua maioria, drones de longo alcance de fabricação própria para atacar alvos dentro da Rússia, incluindo refinarias de petróleo e infraestrutura militar.
+
+Emissora Al Masirah, controlada pelos houthis, afirmou que um ataque saudita foi responsável pela morte de pelo menos 18 pessoas, mas as forças do governo iemenita negam e acusam o grupo alinhado ao Irã
+
+Manifestação se deu após a Justiça intimar a emissora a prestar esclarecimentos em ação movida pela Associação Aviva 18, que mira a apresentação do músico George Roger Waters no festival cultural
+
+Professor de química de 65 anos é apoiado pelo movimento Lista Estudantil
+
+Presidente dos Estados Unidos declarou que a regra "causa sérios danos" ao relacionamento do país "com a China", mas anteriormente havia dito que assinaria a proposta
+
+Proposta do vice-presidente dos Estados Unidos, JD Vance, também teria sido assinada pelo secretário do Tesouro americano, Scott Bessent
+
+Dados preliminares do Crta apontam que professor sérvio aposentado de 65 anos, apoiado pelo movimento Lista Estudantil, obteve 83,7% dos votos
+
+Parlamentares afirmaram que um ataque sem a aprovação do Congresso seria ilegal em meio às tensões intensificadas pela presença de um navio de guerra dos Estados Unidos na costa da ilha
+
+Governo informou que brasileiros retornaram por causa da aplicação de medidas unilaterais de expulsão, depois de tratativas entre as diplomacias dos dois países; um cidadão russo que cumpria pena no Brasil retornou ao seu país
+
+Estatal começou a implementar gradualmente o mapeamento onde há excesso ou falta de mão de obra para avançar em seus ajustes estruturais
+
+Vazamentos sucessivos de solução contaminada com metais, desde o final de novembro, interromperam o tratamento de água potável, danificaram plantações e desencadearam protestos de rua
+
+--- Texto da reportagem (Folha) ---
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+As forças da Ucrânia atingiram durante a noite uma fábrica da Rússia usando exclusivamente tecnologia nacional de mísseis, disse neste domingo (27) o presidente Volodimir Zelenski , ao elogiar a primeira operação desse tipo em quase cinco anos de guerra.
+
+O ataque teve como alvo a fábrica Elektrodetal, na região de Bryansk, que produz componentes eletrônicos para os mísseis russos Kinzhal e Iskander, afirmou Zelenski. A Rússia usa com frequência os Iskanders em seus ataques de grande escala contra a Ucrânia .
+
+"Pela primeira vez, combatentes ucranianos atingiram com sucesso um alvo em território russo usando exclusivamente as capacidades próprias da Ucrânia em mísseis e armamentos balísticos", afirmou Zelenski no X.
+
+A Ucrânia empregou mísseis de cruzeiro FP-5 e Neptune, além de mísseis balísticos Sapsan e FP-7, estes recém-desenvolvidos, acrescentou. O presidente não especificou o número de projéteis usados nem forneceu outros detalhes.
+
+A Fire Point, empresa ucraniana de tecnologia de defesa que produz os mísseis FP-7, também divulgou neste domingo um vídeo que, segundo ela, mostra os lançamentos contra a fábrica russa. A agência de notícias Reuters não conseguiu verificar o vídeo de forma independente.
+
+Receba no seu email uma seleção semanal com o que de mais importante aconteceu no mundo
+
+Egor Kovalchuk, governador da região russa de Bryansk, que faz fronteira com a Ucrânia, afirmou nas redes sociais que mísseis atingiram a cidade de Karachev, onde fica a Elektrodetal. Segundo ele, edifícios residenciais e infraestrutura civil foram danificados, mas a fábrica não foi mencionada.
+
+A Ucrânia depende sobretudo de drones de longo alcance fabricados no país para atingir alvos dentro da Rússia , incluindo refinarias de petróleo e instalações militares.
+
+Ao longo da guerra, a Ucrânia também utilizou mísseis de cruzeiro franco-britânicos Storm Shadow e Sistemas de Mísseis Táticos do Exército (ATACMS) produzidos pelos Estados Unidos. Mas os estoques eram limitados e Kiev vem trabalhando para ampliar a produção nacional de mísseis.
+
+"Esta era nossa missão para 2026 —colocar mísseis balísticos ucranianos em uso operacional—, e nós a cumprimos", afirmou Zelenski em sua publicação.
+
+Na terça-feira passada (22), Zelenski disse que as Forças Armadas da Ucrânia haviam realizado seu primeiro ataque bem-sucedido contra um alvo militar russo com o novo míssil balístico FP-7.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Mais de 180 reportagens e análises publicadas a cada dia. Um time com mais de 200 colunistas e blogueiros. Um jornalismo profissional que fiscaliza o poder público, veicula notícias proveitosas e inspiradoras, faz contraponto à intolerância das redes sociais e traça uma linha clara entre verdade e mentira. Quanto custa ajudar a produzir esse conteúdo?
+
+Os comentários não representam a opinião do jornal; a responsabilidade é do autor da mensagem.
+
+Semanalmente, os principais fatos do globo, explicados de forma leve e interessante
+
+Semanalmente, os principais fatos do globo, explicados de forma leve e interessante
+
+Instituições veem expansão de 6,9% na carteira em 2027, ante 8% em 2026
+
+Integrantes da corte avaliam que a sessão de 15 setembro foi um erro e agravou atritos entre alas; ministros desviam uns dos outros na sala de lanches
+
+Futuro secretário de Política Econômica foi coautor de artigo na Folha em 2019 dizendo que irresponsabilidade do PT favoreceu extrema direita
+
+O jornal Folha de S.Paulo (1921 - 2026) é publicado pela Empresa Folha da Manhã S.A. CNPJ: 60.579.703/0001-48
+
+=== NOTÍCIA 4 · editoria sugerida: Rio de Janeiro ===
+Título: IPVA 2027 no RJ: governo divulga tabela de valores dos veículos; veja como calcular o imposto
+Deram: O Globo Rio (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, isenção, quem tem direito, idosa, motorista, categoria). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Os donos de carros e motos no estado do Rio já podem estimar quanto vão pagar de IPVA em 2027, antes mesmo da emissão das guias, prevista para o início de janeiro. A Secretaria de Estado de Fazenda (Sefaz-RJ) divulga nesta segunda-feira (28), no Diário Oficial, a tabela com os valores venais dos veículos usados. É sobre esses valores que o imposto é calculado. VÍDEO: Câmera de segurança registra homem ateando fogo em loja no Méier; incêndio matou dois bombeiros Da régua ao algoritmo: em 130 anos, identificação facial no Estado do Rio saiu das fichas de papel para o computador Segundo a...
+Links: O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/28/ipva-2027-no-rj-governo-divulga-tabela-de-valores-dos-veiculos-veja-como-calcular-o-imposto.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+Os donos de carros e motos no estado do Rio já podem estimar quanto vão pagar de IPVA em 2027, antes mesmo da emissão das guias, prevista para o início de janeiro. A Secretaria de Estado de Fazenda (Sefaz-RJ) divulga nesta segunda-feira (28), no Diário Oficial, a tabela com os valores venais dos veículos usados. É sobre esses valores que o imposto é calculado.
+
+VÍDEO: Câmera de segurança registra homem ateando fogo em loja no Méier; incêndio matou dois bombeiros Da régua ao algoritmo: em 130 anos, identificação facial no Estado do Rio saiu das fichas de papel para o computador
+
+Segundo a Fazenda, os preços de mercado foram apurados pela Fundação Instituto de Pesquisas Econômicas (Fipe). Na tabela, um Fiat Mobi Like fabricado em 2026, por exemplo, aparece com o valor de R$ 66.501. Sobre essa quantia incide a alíquota de 4% para um carro de passeio flex sem kit de gás. O IPVA, nesse caso, fica em R$ 2.660,04.
+
+Se pagar à vista até o vencimento, o dono do Mobi desembolsará R$ 2.580,24, uma economia de R$ 79,80. Se optar pelo parcelamento, pagará três prestações de R$ 886,68, sem desconto.
+
+Novas formas de morar: No Rio, onde um em cada cinco idosos vive sozinho, novas formas de moradia aliam economia, companhia e autonomia
+
+Na tabela de valores venais da Sefaz-RJ, procure a marca, o modelo e a versão do veículo. Confira o combustível e siga a linha até a coluna do ano de fabricação. Se o carro foi fabricado em 2025, mas é modelo 2026, por exemplo, a coluna a consultar é a de 2025.
+
+O valor indicado nessa coluna é a base de cálculo do IPVA. Para estimar o imposto, multiplique a quantia pela alíquota da categoria do veículo. Veja os percentuais para alguns dos casos mais comuns.
+
+Réveillon no Rio 2027: o que você precisa saber para se planejar para a virada do ano em Copacabana
+
+Quem pagar em cota única até o vencimento terá desconto de 3%. Também é possível dividir o imposto em três parcelas, sem desconto. A primeira vence na mesma data da cota única.
+
+Nos primeiros dias de janeiro, o motorista poderá emitir o Documento de Arrecadação do Estado do Rio de Janeiro (Darj). A Fazenda orienta a digitar ipva2027.fazenda.rj.gov.br no navegador, para evitar páginas falsas. No portal, basta escolher “Emissão DARJ IPVA” e informar o número do Registro Nacional de Veículos Automotores (Renavam).
+
+O pagamento pode ser feito por Pix em qualquer instituição financeira ou por código de barras no Bradesco, Itaú, Santander e Sicoob. Antes de confirmar o Pix, confira o CNPJ 42.498.675/0001-52 e o nome do favorecido, “SEFAZ RJ – SECRETARIA DE ESTADO DE FAZENDA DO RJ”.
+
+No Rio, veículos com mais de 15 anos de fabricação estão isentos do IPVA. Em 2027, a regra alcança os fabricados até 2011.
+
+A Lei estadual 11.419/2026 elevou para 25 mil Ufir-RJ o limite de valor venal dos veículos novos ou usados para a isenção de pessoas com deficiência, inclusive autistas. O pedido pode ser feito pelo Sistema Eletrônico de Informações (SEI-RJ).
+
+É a sétima edição da lista, que já teve Pedro Sampaio, Jovem Dionísio, Marina Sena, Nattan e mais apostas certeiras
+
+Viúvo de Rita Lee e a empresária Lilibeth Monteiro começaram a namorar em Paris, em julho
+
+Tem artistas com "energia de grávida", outras que precisarão de momentos mais introspectivos
+
+Pesquisa com 780 jovens encontrou pontuações mais baixas entre usuários de chatbots educacionais em testes de memória, vocabulário e raciocínio
+
+Ex-jogadora lembra episódio em que foi atingida por um chinelo arremessado pelo pai da rival
+
+Craque viveu episódios de cabeça quente, foi alvo de polêmicas e viveu retorno e despedida da seleção brasileira no mundial; hoje, vive bom momento dentro e fora de campo no Peixe
+
+Formação que lembra um paredão avançou por diferentes regiões gaúchas neste sábado (26), acompanhada de ventania e temporais
+
+Presidente aceitou exigências de partidos para escalar seu tipo de ministros do novo governo
+
+Empresas já exploram essa tecnologia fazendo parcerias com provedores internacionais
+
+Tecnologia já está disponível no Brasil, mas há limitações para envio de texto, áudio e consulta de mapas. Em lugares com paredes, conectividade é restrita
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 5 · editoria sugerida: Rio de Janeiro ===
+Título: Angra dos Reis prorroga inscrições para concurso público da Guarda Civil
+Deram: G1 Sul do Rio e Costa Verde (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, adicional de, categoria, plano de saúde). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Prefeitura de Angra dos Reis Divulgação/Prefeitura de Angra dos Reis Angra dos Reis (RJ) prorrogou as inscrições para o concurso público da Guarda Municipal Civil. Os interessados podem se inscrever até o dia 5 de janeiro (terça-feira). Segundo a prefeitura, o cargo exige ensino médio completo e Carteira Nacional de Habilitação na categoria AB. Os candidatos devem se inscrever no site. Ainda de acordo com a prefeitura, ao todo, são oferecidas 200 vagas imediatas, além de outras 250 para formação de cadastro de reserva. A taxa de inscrição é de R$ 133. Vídeos em alta no g1 ✅Clique aqui e entre...
+Links: G1 Sul do Rio e Costa Verde: https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/27/angra-dos-reis-prorroga-inscricoes-para-concurso-publico-da-guarda-civil.ghtml
+
+--- Texto da reportagem (G1 Sul do Rio e Costa Verde) ---
+Angra dos Reis prorrogou as inscrições para o concurso público da Guarda Municipal Civil. Os interessados podem se candidatar até terça-feira (5) de janeiro.
+
+Ao todo, o processo seletivo oferece 200 vagas imediatas. Há também 250 vagas destinadas para a formação de cadastro de reserva, com taxa de R$ 133.
+
+O cargo exige ensino médio completo, CNH categorias A e B e idade mínima de 18 anos. A altura mínima varia entre 1,55 e 1,60 metro.
+
+A remuneração total chega a R$ 5.033,95 por jornada de 35 horas semanais. Os profissionais aprovados receberão vale-alimentação de R$ 839,96 e plano de saúde.
+
+Prefeitura de Angra dos Reis — Foto: Divulgação/Prefeitura de Angra dos Reis
+
+Angra dos Reis (RJ) prorrogou as inscrições para o concurso público da Guarda Municipal Civil . Os interessados podem se inscrever até o dia 5 de janeiro (terça-feira).
+
+Segundo a prefeitura, o cargo exige ensino médio completo e Carteira Nacional de Habilitação na categoria AB. Os candidatos devem se inscrever no site .
+
+Ainda de acordo com a prefeitura, ao todo, são oferecidas 200 vagas imediatas, além de outras 250 para formação de cadastro de reserva. A taxa de inscrição é de R$ 133.
+
+Ainda segundo a administração municipal, para participar, é necessário ter ensino médio completo, Carteira Nacional de Habilitação (CNH) nas categorias A e B e idade mínima de 18 anos. O edital também estabelece altura mínima de 1,60 metro para homens e 1,55 metro para mulheres.
+
+A prefeitura informou ainda que a remuneração é composta pelo vencimento-base de R$ 3.872,27, acrescido de adicional de periculosidade de 30%, totalizando R$ 5.033,95. Os profissionais também terão direito a vale-alimentação de R$ 839,96 e plano de saúde. A jornada de trabalho prevista é de 35 horas semanais.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Atleta brasileira presa na Rússia retorna ao Brasil após acordo que extraditou cidadão russo
+
+Breno Bidon revela conversa e reage à saída de Yuri Alberto do Corinthians: "Respeito a decisão"
+
+Vizinho que salvou três idosos de incêndio em SC fala do resgate: 'faria de novo'
+
+Queimadas aumentam 12% no Brasil em 2026; país registra mais de 150 mil focos
+
+Jogadora presa na Rússia volta ao Brasil após acordo que extraditou cidadão russo
+
+Vídeo mostra invasor com fogo perto de árvores de Natal antes de incêndio no RJ
+
+'Impacto forte', diz Sandra Annenberg sobre descoberta de tumor cancerígeno
+
+=== NOTÍCIA 6 · editoria sugerida: Rio de Janeiro ===
+Título: No Rio, onde um em cada cinco idosos vive sozinho, novas formas de moradia aliam economia, companhia e autonomia
+Deram: O Globo Rio (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, paciente, moradora, idosa, criança, mãe, família, cliente, aposentada, professora, ufrj, condomínio, comunidade, escola). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: No apartamento que a pedagoga e psicanalista Márcia Stein, de 66 anos, e o empresário Léo Matheus, de 64, dono de uma produtora audiovisual, dividem em Botafogo há seis meses, cada um tem um quarto. Na geladeira, a partilha é bem menos democrática. — Minha parte é metade de uma prateleira. O resto é dela — conta Léo. Réveillon no Rio 2027: o que você precisa saber para se planejar para a virada do ano em Copacabana Vinho barato é bom? E qual o melhor custo-benefício do mercado? Na cidade do Rio, onde um em cada cinco moradores com 60 anos ou mais vive sozinho, dividir o teto com amigos é uma...
+Links: O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/27/no-rio-onde-um-em-cada-cinco-idosos-vive-sozinho-novas-formas-de-moradia-aliam-economia-companhia-e-autonomia.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+No apartamento que a pedagoga e psicanalista Márcia Stein, de 66 anos, e o empresário Léo Matheus, de 64, dono de uma produtora audiovisual, dividem em Botafogo há seis meses, cada um tem um quarto. Na geladeira, a partilha é bem menos democrática.
+
+Réveillon no Rio 2027: o que você precisa saber para se planejar para a virada do ano em Copacabana Vinho barato é bom? E qual o melhor custo-benefício do mercado?
+
+Na cidade do Rio, onde um em cada cinco moradores com 60 anos ou mais vive sozinho, dividir o teto com amigos é uma das formas de escolher com quem envelhecer. Há quem prefira, ainda, escolher a vizinhança. Em Petrópolis, na Região Serrana, um grupo de amigos idosos planejou uma vila inteira, a Vila Puri, para viver em comunidade, cada um na sua casa.
+
+Se os moradores da cidade do Rio com 60 anos ou mais formassem um município, ele seria o segundo mais populoso do estado, atrás apenas da própria capital. Eram 1.253.171 pessoas no Censo de 2022 do IBGE, quase 40% a mais que a população inteira de São Gonçalo. Na capital, 273.828 pessoas de 60 anos ou mais moravam sozinhas, ou 21,9% do total. Desse grupo, 190.658 eram mulheres, quase sete em cada dez.
+
+Réveillon em Copacabana: veja o que será proibido levar para a festa da virada
+
+Amigos há três décadas, os dois já trabalharam juntos, e Léo foi casado com uma amiga de Márcia. Agora, sob o mesmo teto, divergem sobre a quantidade de pães e laticínios que convém ter em casa. Léo, que gosta de tudo em ordem, conta que, quando reclama, Márcia dá um jeito:
+
+Léo já tinha dividido casa com outros amigos. Para o apartamento onde morou desde os 8 anos até sair de casa para se casar, porém, o plano era outro. Ele queria reformá-lo e alugá-lo por temporada. Gostou tanto do resultado da obra que resolveu ficar. Márcia perguntou se podia ficar também.
+
+Tem poucas horas no Rio? Veja o que fazem visitantes que desembarcam de cruzeiros na cidade
+
+Com a saída do caçula de casa, a mãe de três filhos se viu às voltas com o aluguel e o condomínio de um apartamento de mais de 200 metros quadrados em Copacabana. Ao trocar de endereço, levou em conta a economia e a perspectiva de ter, como diz, “alguém pra tomar um vinho”.
+
+De terça a quinta-feira, dias que Léo passa no apartamento, os dois trabalham no mesmo endereço, cada um no seu quarto. A agenda do consultório de Márcia acompanha a do amigo. Quando ele está em casa, a psicanalista atende pela internet. Para receber os pacientes, reserva os dias em que Léo fica na casa da mulher.
+
+Léo, que descreve a amiga como “companheira, amigona”, diz que Márcia é “muito na dela”. Passado o expediente, os dois às vezes combinam de se encontrar para uns queijos e vinhos.
+
+A antropóloga Mirian Goldenberg, autora de “A invenção de uma bela velhice” (Record), ouve com frequência, sobretudo das mulheres que entrevista, o desejo de morar com amigas. Para muitas delas, a vida em comum ainda é um sonho.
+
+— A questão é a autonomia de escolher quem você quer perto de você na velhice — diz.
+
+Noéis, Natalinos e Noélias: Mais de quatro mil fluminenses carregam o Natal no nome
+
+Há mais de 30 anos dedicada ao estudo do envelhecimento, Mirian vê nas amizades uma rede de apoio que vai do convite para sair à companhia na consulta médica. Sob o mesmo teto, porém, os amigos precisam negociar até o que antes se resolvia na hora da despedida, como o momento de ficar a sós.
+
+Para a especialista, quem divide a casa depois dos 60 tem uma vantagem sobre quem vai morar numa república aos 20. Com a idade, diz, aprende-se tanto a dizer não quanto a ouvir uma recusa. É o que ajuda, na definição da antropóloga, a conciliar “o que é meu e o que é nosso”.
+
+Em Madri, na Espanha, a Fundación 26 de Diciembre já administrava, em 2018, cinco apartamentos compartilhados destinados preferencialmente a pessoas LGBT mais velhas.
+
+Da maternidade para a vida: mães de prematuros formam grupo de apoio, viram amigas e passam a comemorar datas especiais
+
+Na Vila Puri, no Brejal, em Petrópolis, os futuros vizinhos poderão decidir, a cada refeição, se querem comer em casa ou se juntar à turma. Cada moradia tem uma cozinha integrada à sala. Outra, na casa de uso comum, será equipada para os dias em que o grupo quiser cozinhar junto. A psicóloga e psicanalista Ana Cristina Figueiredo já sabe que tarefa pode assumir.
+
+— Eu, por exemplo, não cozinho nada. Vou descascar cebola, aprender a cozinhar — diz Ana, que faz questão de frisar que as refeições coletivas serão ocasionais. — Não temos nenhuma obrigação de alimentar o vizinho.
+
+Antes de se casar, a professora aposentada da UFRJ dividiu pelo menos três apartamentos com amigos. Chegou a viver, nas palavras dela, “meio acampada” com a turma. Só depois da separação e da saída do filho de casa experimentou morar sozinha, no Cosme Velho, na Zona Sul do Rio. Desta vez, prefere ter os amigos como vizinhos. Como diz Ana, “a mania de um não vai bater com a mania do outro”.
+
+Na família, a ideia de escolher a vizinhança já passou de uma geração à outra. Segundo Ana, o filho também faz planos de reunir os amigos para morar perto, mas trocaria a vila na Serra por um prédio na cidade. Assim, ficaria mais fácil conciliar o trabalho fora de casa com a ida das crianças à escola.
+
+O número de pessoas de 60 anos ou mais que vivem sós na capital cresceu 70% entre os dois últimos censos. Considerando apenas os domicílios particulares permanentes, para permitir a comparação, o contingente passou de 160.969 em 2010 para 273.592 em 2022. No mesmo período, a população da cidade nessa faixa etária aumentou 33,2%.
+
+'Terror dos gringos': homem é preso em Copacabana após cobrar quase R$ 80 mil de turista por pacote de amendoim
+
+— A solidão, claro. Mas não é só solidão, é uma certa inércia. Você vai se fechando.
+
+=== NOTÍCIA 7 · editoria sugerida: Rio de Janeiro ===
+Título: Juiz nega indenização à professora torturada na ditadura por 'falta de provas da tortura'
+Deram: O Globo Rio (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (indenização, professora, uerj). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: A Justiça Federal do Rio julgou improcedente uma ação de reparação de danos ajuizada por Lúcia Velloso Maurício, 71 anos, professora da Uerj, que, nas décadas de 1960 e 1970, militou na Vanguarda Popular Revolucionária (VPR). Ela foi presa em agosto de 1971 e torturada no DOI-Codi, com choques e pau de arara. Em sua decisão, o juiz Togo Paulo Penna Ricci considerou também a “falta de provas da tortura” — o que, convenhamos, não é fácil para um torturador confessar seus crimes. Com todo respeito. Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu...
+Links: O Globo Rio: https://oglobo.globo.com/blogs/ancelmo-gois/post/2026/12/juiz-nega-indenizacao-a-professora-torturada-na-ditadura-por-falta-de-provas-da-tortura.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+A Justiça Federal do Rio julgou improcedente uma ação de reparação de danos ajuizada por Lúcia Velloso Maurício, 71 anos, professora da Uerj, que, nas décadas de 1960 e 1970, militou na Vanguarda Popular Revolucionária (VPR). Ela foi presa em agosto de 1971 e torturada no DOI-Codi, com choques e pau de arara. Em sua decisão, o juiz Togo Paulo Penna Ricci considerou também a “falta de provas da tortura” — o que, convenhamos, não é fácil para um torturador confessar seus crimes. Com todo respeito.
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 8 · editoria sugerida: Rio de Janeiro ===
+Título: Prefeitura de São Gonçalo fecha três ferros-velhos e reciclagem irregulares
+Deram: O São Gonçalo (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (ouvidoria, moradora, bairro). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: A Prefeitura de São Gonçalo fechou três ferros-velhos e centros de reciclagem que funcionavam sem autorização na última semana. As ações aconteceram nos bairros Itaúna, Rocha e Porto Novo, com apoio da Polícia Militar.Em Itaúna e no Rocha, os locais foram fechados por não terem alvará de funcionamento. Já no Porto Novo, o espaço já havia sido interditado antes, mas reabriu por conta própria.A Prefeitura pede ajuda dos moradores para denunciar comércios irregulares ou que tenham rompido o lacre.As denúncias podem ser feitas pela internet, no portal Colabore São Gonçalo, ou pelos telefones (21)...
+Links: O São Gonçalo: https://www.osaogoncalo.com.br/sao-goncalo/181352/prefeitura-de-sao-goncalo-fecha-tres-ferros-velhos-e-reciclagem-irregulares
+
+--- Texto da reportagem (O São Gonçalo) ---
+A Prefeitura de São Gonçalo fechou três ferros-velhos e centros de reciclagem que funcionavam sem autorização na última semana. As ações aconteceram nos bairros Itaúna, Rocha e Porto Novo, com apoio da Polícia Militar.
+
+Em Itaúna e no Rocha, os locais foram fechados por não terem alvará de funcionamento. Já no Porto Novo, o espaço já havia sido interditado antes, mas reabriu por conta própria.
+
+A Prefeitura pede ajuda dos moradores para denunciar comércios irregulares ou que tenham rompido o lacre.
+
+As denúncias podem ser feitas pela internet, no portal Colabore São Gonçalo, ou pelos telefones (21) 2199-6374 e (21) 2199-6420 da Ouvidoria Geral. Também pode enviar um e-mail para ouvidoriageral@saogoncalo.rj.gov.br ou ir direto à sede da Prefeitura, na Avenida Presidente Kennedy, 765, no bairro Estrela do Norte.
+
+=== NOTÍCIA 9 · editoria sugerida: Brasil ===
+Título: Divulgação não autorizada de imagem íntima é crime mesmo sem nudez total, decide Quinta Turma
+Deram: STJ (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (é crime). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Para o colegiado, o conceito de nudez previsto pelo artigo 218-C permite diferentes graus e abrange a divulgação parcial do corpo sem o consentimento da vítima, ainda que não haja a exposição de órgãos genitais.
+Links: STJ: https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/24122026-Divulgacao-nao-autorizada-de-imagem-intima-e-crime-mesmo-sem-nudez-total--decide-Quinta-Turma-.aspx
+
+--- Texto da reportagem (STJ) ---
+A divulgação não consentida de fotografia em que a vítima aparece parcialmente nua, usando roupas íntimas e em pose de conotação sexual é suficiente para a configuração do crime previsto pelo artigo 218-C do Código Penal . A tese foi fixada pela Quinta Turma do Superior Tribunal de Justiça (STJ).
+
+Para o colegiado, a expressão "cena de sexo, nudez ou pornografia" descrita no dispositivo legal abrange a nudez parcial, sendo desnecessária para o delito a ausência completa de roupa ou a exposição de órgãos genitais.
+
+"A humilhação suportada por quem tem imagem íntima divulgada contra a sua vontade permanece a mesma, esteja ela inteiramente despida ou parcialmente coberta", afirmou o relator do recurso especial, ministro Ribeiro Dantas.
+
+Com base nesse entendimento, a turma restabeleceu, por unanimidade, a condenação de um acusado pelo delito de divulgação não autorizada de registro íntimo.
+
+A pena foi fixada em primeira instância em dois anos e nove meses de reclusão, porém, em segundo grau, o Tribunal de Justiça do Paraná (TJPR) o absolveu do crime por considerar que as imagens compartilhadas pelo réu não retratavam cena de nudez, pois mostravam a vítima enrolada em uma toalha e usando uma camisola.
+
+O ministro Ribeiro Dantas explicou que o conceito de "nudez" comporta graus e abrange partes do corpo socialmente reservadas à intimidade. "Restringi-la à completa ausência de vestes introduz requisito não previsto pelo legislador e reduz indevidamente o alcance do tipo penal", observou. ​​​​​​​​​
+
+Ministro Ribeiro Dantas explicou a abrangência do conceito de "nudez" ao analisar o recurso especial. ​
+
+O ministro destacou que o artigo 218-C do CP protege a intimidade, a vida privada, a honra e a imagem da pessoa retratada. Segundo ele, esses direitos foram atingidos pela divulgação não consentida de registro obtido em contexto de intimidade.
+
+Ribeiro Dantas ressaltou, ainda, que o conceito de "pornografia" também não pressupõe nudez integral, pois o caráter pornográfico pode decorrer do apelo sexual da imagem e da intimidade da situação retratada, inclusive quando há exposição parcial do corpo em pose sexual.
+
+Na visão do relator, adotar interpretação diferente produziria resultado incompatível com a finalidade da Lei 13.718/2018 , que atualizou os crimes de natureza sexual previstos pelo Código Penal. "O agente que expõe a companheira ou ex-companheira em fotografias de nudez parcial, com o propósito de humilhá-la perante terceiros, atinge os mesmos bens jurídicos protegidos pela norma, e a impunidade dessa conduta esvaziaria a tutela pretendida pelo legislador", concluiu.
+
+=== NOTÍCIA 10 · editoria sugerida: Economia e Mercados ===
+Título: PEC do ajuste fiscal é maior avanço no marco das PPPs nos últimos 20 anos, afirma Rogério Ceron
+Deram: Valor (1 veículo)
+Polêmica: 🔥🔥 (encarece, fraude, critica)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, professora). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: As medidas aprovadas na Proposta de Emenda à Constituição (PEC) do ajuste fiscal para reduzir o risco de inadimplência do poder público em contratos de concessões e Parcerias Público-Privadas (PPPs) representam o maior avanço no marco do setor nos últimos 20 anos, afirmou o secretário-executivo do Ministério da Fazenda, Rogério Ceron, em entrevista ao Valor. Na avaliação dele, as mudanças deverão destravar investimentos em infraestrutura e viabilizar as PPPs federais. Ceron defendeu ainda a necessidade de uma solução para o estoque de precatórios de Estados e municípios, que supera R$ 300...
+Links: Valor: https://valor.globo.com/brasil/noticia/2026/12/27/pec-do-ajuste-fiscal-maior-avano-no-marco-das-ppps-nos-ltimos-20-anos-afirma-rogrio-ceron.ghtml
+
+--- Texto da reportagem (Valor) ---
+As medidas aprovadas na Proposta de Emenda à Constituição (PEC) do ajuste fiscal para reduzir o risco de inadimplência do poder público em contratos de concessões e Parcerias Público-Privadas (PPPs) representam o maior avanço no marco do setor nos últimos 20 anos, afirmou o secretário-executivo do Ministério da Fazenda, Rogério Ceron, em entrevista ao Valor .
+
+Na avaliação dele, as mudanças deverão destravar investimentos em infraestrutura e viabilizar as PPPs federais. Ceron defendeu ainda a necessidade de uma solução para o estoque de precatórios de Estados e municípios, que supera R$ 300 bilhões.
+
+“O grande motivo de PPPs não decolarem no Brasil há muito tempo é isso”, disse Ceron, em referência à incerteza quanto ao recebimento dos pagamentos devidos pelo poder público. “Não tem nenhuma PPP federal porque a gente não tinha conseguido uma forma de dar garantia para o privado de que ele iria receber”.
+
+A Emenda Constitucional n•º 143, aprovada em dezembro, retira do regime de precatórios as dívidas do poder público reconhecidas judicialmente decorrentes de obrigações financeiras em contratos de concessões e PPPs. A nova regra alcança também reequilíbrios e indenizações por extinção do contrato, em todos os níveis de governo.
+
+Antes, em caso de inadimplência, os valores reconhecidos pela Justiça entravam, em regra, na fila de precatórios, o que poderia postergar o pagamento por anos.
+
+A EC também exige que os pagamentos devidos pelo poder público às concessionárias sejam previstos no Orçamento de cada exercício, impede seu contingenciamento e determina que as dívidas em atraso sejam integralmente incorporadas à programação orçamentária do ano seguinte. Na ausência de previsão orçamentária ou de pagamento, poderá haver sequestro de recursos caso a irregularidade não seja sanada no prazo dado pela Justiça.
+
+O professor do Instituto Brasileiro de Ensino, Desenvolvimento e Pesquisa (IDP) Fernando Soares avalia que os efeitos serão limitados sobre as concessões comuns, mas decisivos para as PPPs, que dependem total ou parcialmente de pagamentos públicos. A maior segurança jurídica em contratos de 30 a 35 anos deverá, segundo ele, estimular novos projetos e reduzir seus custos. “Mas não é pouco, não. É muito efeito”, afirmou.
+
+Na avaliação de João Pedro Cortez, sócio-diretor da Vallya, consultoria especializada no setor, o Brasil migra para uma nova fase da infraestrutura e modelos financiados exclusivamente por tarifas ou receitas vinculadas aos projetos tendem a perder espaço. “A expansão da infraestrutura, essencial ao país, exigirá uma participação orçamentária cada vez maior do Estado, especialmente em segmentos como ferrovias, saúde, educação e até rodovias de menor fluxo”.
+
+A maior segurança contratual, contudo, vem acompanhada de maior rigidez orçamentária — já que as despesas ficam blindadas de contingenciamento — e não é suficiente para destravar, sozinha, investimentos, pondera José Ronaldo Souza Junior, CEO da Quantivis. Como o setor privado responde por cerca de 84% dos investimentos em infraestrutura, o economista considera fundamental reduzir o risco fiscal e os juros de longo prazo. “Sem isso, muitos projetos continuarão inviáveis, mesmo com garantias melhores.”
+
+Outro ponto de discussão é a prioridade concedida às concessionárias em relação aos demais credores do poder público. Souza Junior considera que a crítica de que as empresas poderão “furar a fila” de precatórios tem fundamento do ponto de vista da isonomia, embora reconheça que o risco de inadimplência encarece os serviços para usuários e contribuintes. “A questão é se esse benefício compensa a prioridade concedida”, afirmou.
+
+Soares justifica a prioridade ao alcance coletivo dos serviços prestados pelas concessionárias, em contraposição ao caráter individual dos precatórios. “Aqui nós estamos falando da prestação de um serviço público que vai atender toda ou parte da população de uma cidade ou de um Estado”, afirmou.
+
+Ceron vê nas críticas sobre "fura fila" uma oportunidade para ampliar o debate sobre os demais credores do poder público. O represamento dessas dívidas, argumenta, prejudica o investimento produtivo e eleva o custo Brasil. “O problema não é eles saírem da fila de precatórios, não deveria ter fila de precatórios”, afirmou. Ele considera a regularização dos precatórios da União um dos principais legados da gestão.
+
+Para equacionar o estoque de precatórios de Estados e municípios, Ceron diz que uma alternativa seria destinar parte dos recursos de empréstimos com garantia da União à quitação dessas dívidas. Hoje, diz, os entes represam o pagamento de precatórios ao mesmo tempo que contraem novas dívidas para financiar investimentos.
+
+Apesar da defesa da regularização destas dívidas, outro dispositivo da PEC do ajuste fiscal tem sido alvo de críticas por permitir à União suspender o pagamento de precatórios submetidos à revisão. Há temor de que o mecanismo seja utilizado para postergar despesas. Ceron afirma que o objetivo é combater fraudes, e não represar pagamentos.
+
+Emissora Al Masirah, controlada pelos houthis, afirmou que um ataque saudita foi responsável pela morte de pelo menos 18 pessoas, mas as forças do governo iemenita negam e acusam o grupo alinhado ao Irã
+
+Manifestação se deu após a Justiça intimar a emissora a prestar esclarecimentos em ação movida pela Associação Aviva 18, que mira a apresentação do músico George Roger Waters no festival cultural
+
+Professor de química de 65 anos é apoiado pelo movimento Lista Estudantil
+
+Presidente dos Estados Unidos declarou que a regra "causa sérios danos" ao relacionamento do país "com a China", mas anteriormente havia dito que assinaria a proposta
+
+Proposta do vice-presidente dos Estados Unidos, JD Vance, também teria sido assinada pelo secretário do Tesouro americano, Scott Bessent
+
+Dados preliminares do Crta apontam que professor sérvio aposentado de 65 anos, apoiado pelo movimento Lista Estudantil, obteve 83,7% dos votos
+
+=== NOTÍCIA 11 · editoria sugerida: Brasil ===
+Título: Direito a acompanhante para pessoas com deficiência em exames vai ao Plenário
+Deram: Agência Senado (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, paciente). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: O Plenário do Senado deve votar em regime de urgência o projeto que muda o Estatuto da Pessoa com Deficiência para garantir o direito a acompanhante à pessoa com deficiência em atendimentos, procedimentos e exames médicos. A relatora do PL 2.383/2023 na Comissão de Assuntos Sociais (CAS), senadora Mara Gabrilli (PSD-SP), citou pesquisas que apontam dificuldades de comunicação entre profissionais de saúde e pacientes com deficiência e disse que a medida proporciona mais segurança aos pacientes.
+Links: Agência Senado: https://www12.senado.leg.br/noticias/audios/2026/12/direito-a-acompanhante-para-pessoas-com-deficiencia-em-exames-vai-ao-plenario
+
+--- Texto da reportagem (Agência Senado) ---
+Compartilhe este conteúdo no Whatsapp Compartilhe este conteúdo no Facebook Compartilhe este conteúdo no X Compartilhe este conteúdo no Telegram Compartilhe este conteúdo no Linkedin
+
+O Plenário do Senado deve votar em regime de urgência o projeto que muda o Estatuto da Pessoa com Deficiência para garantir o direito a acompanhante à pessoa com deficiência em atendimentos, procedimentos e exames médicos. A relatora do PL 2.383/2023 na Comissão de Assuntos Sociais (CAS), senadora Mara Gabrilli (PSD-SP), citou pesquisas que apontam dificuldades de comunicação entre profissionais de saúde e pacientes com deficiência e disse que a medida proporciona mais segurança aos pacientes.
+
+MAIS NOTÍCIAS SOBRE: Comissão de Assuntos Sociais (CAS) Senadora Mara Gabrilli Pessoa com deficiência
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Acidente entre carro e bicicleta deixa mulher ferida em Resende
+Deram: G1 Sul do Rio e Costa Verde (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: transporte · resende, acidente, ferid). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Hospital de Emergência de Resende Divulgação/TV Rio Sul Um acidente envolvendo um carro e uma bicicleta deixou uma mulher ferida na manhã deste domingo (27) em Resende(RJ). O caso aconteceu na Avenida Coronel Professor Antônio Esteves, no bairro Morada da Colina, por volta de 9h. Segundo o Corpo de Bombeiros, a vítima, de 43 anos, foi socorrida com ferimentos leves e encaminhada para o Hospital de Emergência de Resende. O g1 entrou em contato com a unidade médica para atualizar o estado de saúde da vítima e aguarda retorno. Vídeos em alta no g1 ✅Clique aqui e entre no canal do g1 no WhatsApp...
+Links: G1 Sul do Rio e Costa Verde: https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/27/acidente-deixa-mulher-ferida-em-resende.ghtml
+
+--- Texto da reportagem (G1 Sul do Rio e Costa Verde) ---
+Um acidente entre um carro e uma bicicleta deixou uma mulher ferida na manhã deste domingo (27) em Resende.
+
+O acidente ocorreu por volta de 9h na Avenida Coronel Professor Antônio Esteves, localizada no bairro Morada da Colina.
+
+A vítima, de 43 anos, foi socorrida com ferimentos leves. Os bombeiros a encaminharam ao Hospital de Emergência de Resende.
+
+A dinâmica do acidente e a identidade dos envolvidos são desconhecidas. O portal aguarda retorno do hospital para atualizar o estado de saúde.
+
+Um acidente envolvendo um carro e uma bicicleta deixou uma mulher ferida na manhã deste domingo (27) em Resende (RJ). O caso aconteceu na Avenida Coronel Professor Antônio Esteves, no bairro Morada da Colina, por volta de 9h.
+
+Segundo o Corpo de Bombeiros, a vítima, de 43 anos, foi socorrida com ferimentos leves e encaminhada para o Hospital de Emergência de Resende.
+
+O g1 entrou em contato com a unidade médica para atualizar o estado de saúde da vítima e aguarda retorno.
+
+Até a publicação desta reportagem, a dinâmica do ocorrido e a identidade dos envolvidos eram desconhecidas.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Atleta brasileira presa na Rússia retorna ao Brasil após acordo que extraditou cidadão russo
+
+Breno Bidon revela conversa e reage à saída de Yuri Alberto do Corinthians: "Respeito a decisão"
+
+Vizinho que salvou três idosos de incêndio em SC fala do resgate: 'faria de novo'
+
+Queimadas aumentam 12% no Brasil em 2026; país registra mais de 150 mil focos
+
+Jogadora presa na Rússia volta ao Brasil após acordo que extraditou cidadão russo
+
+Vídeo mostra invasor com fogo perto de árvores de Natal antes de incêndio no RJ
+
+'Impacto forte', diz Sandra Annenberg sobre descoberta de tumor cancerígeno
+
+=== NOTÍCIA 13 · editoria sugerida: Rio de Janeiro ===
+Título: Incêndio no Méier: corpo de aspirante é retirado sob salva de palmas após 13 horas de tentativas
+Deram: O Globo Rio (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: outros · méier, incêndio). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Foi retirado sob aplausos o segundo corpo encontrado no incêndio que atingiu a loja Casa & Lazer, na Rua Dias da Cruz, no Méier, Zona Norte do Rio. A remoção aconteceu por volta das 19h deste domingo, treze horas após o início das chamas. O Corpo de Bombeiros foi acionado entre 5h e 6h para combater o incêndio no comércio e resgatar uma possível vítima. À tarde, imagens de câmeras de segurança mostraram um homem que invadindo a loja durante a madrugada para roubar itens e alimentos. Em seguida, ele deixa o estabelecimento pela janela (veja vídeo). Crack no Rio: veja os bairros com mais...
+Links: O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/27/incendio-no-meier-corpo-de-aspirante-e-retirado-apos-13-horas-de-tentativas.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+Foi retirado sob aplausos o segundo corpo encontrado no incêndio que atingiu a loja Casa & Lazer , na Rua Dias da Cruz, no Méier, Zona Norte do Rio. A remoção aconteceu por volta das 19h deste domingo, treze horas após o início das chamas. O Corpo de Bombeiros foi acionado entre 5h e 6h para combater o incêndio no comércio e resgatar uma possível vítima. À tarde, imagens de câmeras de segurança mostraram um homem que invadindo a loja durante a madrugada para roubar itens e alimentos. Em seguida, ele deixa o estabelecimento pela janela ( veja vídeo ).
+
+Crack no Rio: veja os bairros com mais denúncias de usuários nas ruas e os relatos de quem convive com esse drama E mais: Denúncias apontam a existência de pontos com usuários de crack em pelo menos 40 bairros
+
+A ocorrência terminou com duas mortes e um ferido. As vítimas fatais foram identificadas como Renato Rodrigues de Carvalho Junior, de 23 anos, e Guilherme Alexander de Castro Souza, de 25. O soldado Thiago Augusto Dutra de Carvalho Junior, de 27 anos, está em observação no Hospital Central Aristarcho Pessoa (HCAP), da corporação e, segundo assessoria de imprensa do Corpo de Bombeiros, passa bem. O 2º tenente Leonel Romulo de Oliveira Tranin, de 48 anos, sofreu um corte, recebeu atendimento e foi liberado.
+
+No momento em que o corpo de Renato Junior foi retirado, os agentes fizeram um cordão de isolamento até a ambulância da corporação. Segundo o comandante Luciano Sarmento, que concedeu entrevista na tarde deste domingo, o local onde o aspirante e o soldado estavam era acessível apenas por uma escada caracol. O confinamento, o calor intenso e a dificuldade no acesso prejudicaram o resfriamento e o salvamento.
+
+— Hoje é um dia muito triste para o Corpo de Bombeiros. Nós perdemos um bombeiro, um herói, na tentativa de resgatar um cidadão que entrou e tudo indica que provocou esse incêndio. Nossos bravos guerreiros entraram para resgatar uma possível vítima. Estamos ainda tentando fazer a extração do aspirante — disse o coronel Luciano Sarmento, em entrevista no fim da tarde deste domingo.
+
+A loja armazenava grande quantidade de materiais plásticos e madeira, entre outros produtos inflamáveis, o que pode ter contribuído para a intensidade das chamas.
+
+De madrugada, por volta das 5h20, um homem entrou no comércio por um basculante, pegou objetos e alimentos de uma geladeira e fugiu. A ação durou cerca de seis minutos. Por volta das 5h26, ele é visto deixando o local pela janela, enquanto a fumaça toma conta do estabelecimento. Os bombeiros chegaram pela manhã para salvar uma possível vítima, o homem que invadiu o estabelecimento. Mais tarde, câmeras mostraram o invasor deixando o local.
+
+60 anos ou mais: No Rio, onde um em cada cinco idosos vive sozinho, novas formas de moradia aliam economia, companhia e autonomia
+
+O prefeito Eduardo Cavaliere manifestou solidariedade às famílias dos bombeiros mortos e à corporação em uma publicação nas redes sociais. Ele afirmou que as primeiras informações apontam indícios de incêndio criminoso e disse que a prefeitura colocará à disposição da Polícia Civil imagens e recursos tecnológicos do sistema CIVITAS para auxiliar nas investigações e na identificação dos possíveis responsáveis.
+
+Equipes da Secretaria Municipal de Ordem Pública também atuam no local. A Rua Dias da Cruz foi interditada no trecho entre os números 95 e 59.
+
+É a sétima edição da lista, que já teve Pedro Sampaio, Jovem Dionísio, Marina Sena, Nattan e mais apostas certeiras
+
+Viúvo de Rita Lee e a empresária Lilibeth Monteiro começaram a namorar em Paris, em julho
+
+Tem artistas com "energia de grávida", outras que precisarão de momentos mais introspectivos
+
+Pesquisa com 780 jovens encontrou pontuações mais baixas entre usuários de chatbots educacionais em testes de memória, vocabulário e raciocínio
+
+Ex-jogadora lembra episódio em que foi atingida por um chinelo arremessado pelo pai da rival
+
+Craque viveu episódios de cabeça quente, foi alvo de polêmicas e viveu retorno e despedida da seleção brasileira no mundial; hoje, vive bom momento dentro e fora de campo no Peixe
+
+Formação que lembra um paredão avançou por diferentes regiões gaúchas neste sábado (26), acompanhada de ventania e temporais
+
+Presidente aceitou exigências de partidos para escalar seu tipo de ministros do novo governo
+
+Empresas já exploram essa tecnologia fazendo parcerias com provedores internacionais
+
+Tecnologia já está disponível no Brasil, mas há limitações para envio de texto, áudio e consulta de mapas. Em lugares com paredes, conectividade é restrita
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 14 · editoria sugerida: Rio de Janeiro ===
+Título: 'Acabaram com a minha família', desabafa pai de adolescente morto a tiros na Cidade de Deus
+Deram: G1 Rio, O Globo Rio (2 veículos)
+Polêmica: 🔥 (protesto)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: crime · cidade de deus, morto, tiros). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Polícia investiga a morte de adolescente na Cidade de Deus "Não houve tentativa de invasão. Não houve operação na Cidade de Deus. Meu filho tava brincando. Meu filho tinha 16 anos. Acabaram com a minha família." O desabafo é de Jorge Luiz dos Santos Gama, pai de Daniel dos Santos, de 16 anos, morto após ser baleado na Cidade de Deus, na Zona Sudoeste do Rio, na madrugada deste sábado (26). O pai e as irmãs do adolescente estiveram na tarde deste sábado (26) no Instituto Médico-Legal (IML) para liberar o corpo de Daniel. Abalado, Jorge contou que o filho havia acabado de concluir o ensino...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/27/acabaram-com-a-minha-familia-desabafa-pai-de-adolescente-morto-a-tiros-na-cidade-de-deus.ghtml | O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/27/matar-uma-crianca-negra-na-favela-e-facil-demais-lamenta-tia-de-adolescente-de-16-anos-morto-na-cidade-de-deus.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Por Dayane Zimmermann , Betinho Casas Novas, Carla Santanna, Leandro Oliveira, Mariana Queiroz , TV Globo
+
+O jovem Daniel dos Santos, de 16 anos, morreu baleado neste sábado (26) na Cidade de Deus. Testemunhas apontam que o disparo partiu de um policial.
+
+A família cobra a liberação das imagens das câmeras da base da UPP. Após a morte, moradores realizaram protestos e bloquearam vias na região.
+
+A Polícia Civil e o Ministério Público investigam o caso. A arma de um policial militar envolvido foi apreendida para a realização de perícia.
+
+"Não houve tentativa de invasão. Não houve operação na Cidade de Deus. Meu filho tava brincando. Meu filho tinha 16 anos. Acabaram com a minha família."
+
+O desabafo é de Jorge Luiz dos Santos Gama, pai de Daniel dos Santos, de 16 anos , morto após ser baleado na Cidade de Deus, na Zona Sudoeste do Rio, na madrugada deste sábado (26).
+
+O pai e as irmãs do adolescente estiveram na tarde deste sábado (26) no Instituto Médico-Legal (IML) para liberar o corpo de Daniel. Abalado, Jorge contou que o filho havia acabado de concluir o ensino fundamental e estava brincando perto de casa quando foi atingido.
+
+“Terminou o ensino fundamental agora. Apenas tava brincando, cara, próximo de casa, e eu deitado no meu quarto. Me chega a notícia que o Daniel tava sangrando. Depois fui saber... meu filho em pouco tempo veio à óbito.”
+
+Daniel dos Santos, de 16 anos, foi morto na Cidade de Deus — Foto: Reprodução/TV Globo
+
+Segundo moradores, por volta da meia-noite, Daniel estava com um grupo de jovens na mesma rua onde fica a base da Unidade de Polícia Pacificadora (UPP) da Cidade de Deus. Testemunhas e familiares afirmam que o disparo que atingiu o adolescente foi feito por um policial militar.
+
+O pastor Renato Alves, amigo da família, contou que os jovens estavam soltando bombinhas, uma brincadeira comum nas festas de fim de ano, quando Daniel foi baleado.
+
+“Eles tavam brincando ali, jogando bombinha... devido ser final de ano, as crianças na comunidade, é bombinha. E na verdade um policial atirou de dentro da base da UPP na Cidade de Deus, e atingiu o Daniel.”
+
+Daniel chegou a ser socorrido e levado à Unidade de Pronto Atendimento (UPA) da Cidade de Deus, mas não resistiu. Segundo a direção da unidade, ele já chegou sem vida.
+
+Em nota, a Polícia Militar informou que o adolescente foi atingido por um disparo de arma de fogo e que as circunstâncias da morte estão sendo apuradas. A corporação afirmou ainda que colabora com as investigações da Polícia Civil.
+
+Familiares de Daniel cobram a divulgação das imagens das câmeras de segurança instaladas na base da UPP, que podem ajudar a esclarecer as circunstâncias da morte.
+
+Em um vídeo, o cunhado do adolescente mostrou câmeras instaladas na região e pediu que as gravações sejam disponibilizadas.
+
+“Tem três câmeras aqui. Tem essa câmera aqui em cima. Tem essa, tudo câmera funcionando, dá pra ver pelo infravermelho. Outra câmera aqui, outra câmera aqui. E outra câmera aqui ao lado do DPO funcionando. Tudo com infravermelho. Se possível for, nós queremos solicitar essa câmera, porque essas imagens têm que aparecer."
+
+O RJ2 perguntou à Polícia Militar se os agentes que estavam na base utilizavam câmeras corporais e se as imagens das câmeras fixas já haviam sido entregues à Delegacia de Homicídios da Capital (DHC), mas não obteve resposta.
+
+Moradores do bairro Cidade de Deus, no Rio de Janeiro, protestam após morte de adolescente
+
+Após Daniel ser baleado, moradores cercaram a base da UPP da Cidade de Deus. Um vídeo mostra um dos policiais deixando o local.
+
+Durante a madrugada, novos protestos foram registrados na comunidade. Um ônibus foi atravessado na Estrada Miguel Salazar Mendes de Moraes, uma das principais vias da região.
+
+Segundo a coordenação da unidade de saúde para onde Daniel foi levado, um homem que se apresentou como parente do adolescente quebrou a porta da recepção e diversos equipamentos.
+
+A Polícia Militar informou que a situação foi controlada após os protestos e que o policiamento permanece reforçado na região.
+
+A Delegacia de Homicídios da Capital (DHC) investiga a morte de Daniel. Um dos policiais militares envolvidos no caso foi ouvido na manhã deste sábado, mas o conteúdo do depoimento não foi divulgado.
+
+Segundo a Polícia Civil, a arma de um PM envolvido foi recolhida e será submetida à perícia. Testemunhas também estão sendo ouvidas, e outras diligências são realizadas para esclarecer as circunstâncias da morte.
+
+O Ministério Público do Rio de Janeiro (MPRJ) também abriu uma investigação para acompanhar o caso.
+
+O Grupo de Atuação Especializada em Segurança Pública (Gaesp), responsável pelo controle da atividade policial, acionou a perícia técnica do Ministério Público, que acompanhou o exame de necropsia do adolescente e esteve no local onde ele foi atingido.
+
+A família cobra esclarecimentos sobre a morte de Daniel e a divulgação das imagens que possam ajudar a identificar o responsável pelo disparo.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Atleta brasileira presa na Rússia retorna ao Brasil após acordo que extraditou cidadão russo
+
+Breno Bidon revela conversa e reage à saída de Yuri Alberto do Corinthians: "Respeito a decisão"
+
+Vizinho que salvou três idosos de incêndio em SC fala do resgate: 'faria de novo'
+
+Queimadas aumentam 12% no Brasil em 2026; país registra mais de 150 mil focos
+
+Jogadora presa na Rússia volta ao Brasil após acordo que extraditou cidadão russo
+
+Vídeo mostra invasor com fogo perto de árvores de Natal antes de incêndio no RJ
+
+'Impacto forte', diz Sandra Annenberg sobre descoberta de tumor cancerígeno
+
+--- Texto da reportagem (O Globo Rio) ---
+Um adolescente de 16 anos foi morto na Cidade de Deus, na Zona Sudoeste, na madrugada de ontem, durante as festividades de Natal da família. Daniel dos Santos, o menino, segundo relatos, soltava bombinhas na rua junto com amigos, quando foi atingido por um tiro de fuzil no tórax. Em vídeos que circulam nas redes sociais, parentes e amigos acusam um policial militar de ter disparado, afirmando que ele teria confundido o som das explosões com tiros.
+
+Por nota, a PM apenas respondeu que a Corregedoria-Geral investiga o crime. Daniel, apesar do socorro, chegou sem vida à Unidade de Pronto Atendimento (UPA) da região. A morte do adolescente gerou protestos imediatos dos moradores. Ainda durante a madrugada, diversas pessoas foram à base da UPP local para se manifestar, enfatizando que o ‘‘erro’’ de um agente destruiu a família do adolescente. Entre os vídeos publicados na internet, há o de um pastor afirmando que a morte do jovem foi causada por ‘‘despreparo’’ do policial. No registro, ele aparece segurando a camisa do rapaz, coberta de sangue.
+
+— Acabamos de perder um jovem de 16 anos por um despreparo de um policial militar aqui da UPP da Cidade de Deus, porque uma criança jogou uma bombinha. Porque o cenário é de bombinha, é Natal. E, por infelicidade, por um despreparo dele, ele tirou a vida de uma criança — afirmou Renato Alves, pastor da Igreja Pentecostal Rocha Inabalável, localizada na CDD.
+
+Jorge Luiz dos Santos Gama, pai do adolescente, contou que o menino estava brincando quando foi baleado:
+
+— Ele está no ensino fundamental agora, apenas estava brincando próximo de casa. Estava deitado no meu quarto, e chega a notícia que o Daniel estava sangrando. Depois eu fui saber, meu filho em poucos tempos veio a óbito. Não houve tentativa de invasão. Não houve operação na Cidade de Deus. Meu filho estava brincando. Meu filho tinha 16 anos. Acabou com a minha família, acabou com a minha família — afirmou ao RJTV.
+
+A mãe de Daniel, muito abalada, reforçou em entrevistas que a morte do filho foi uma injustiça.
+
+— Meu filho morreu porque tava soltando bombinha com os colegas, e o ‘‘polícia’’ deu tiro. Meu filho é uma criança, ele só estava brincando. Época de Natal. Como que pode não saber diferenciar um barulho de bombinha do barulho de tiro? Meu filho não estava armado. Ele era uma bênção de Deus na minha vida, uma criança que todo mundo gostava. Saía com o pai para trabalhar na obra. Minha vida nunca mais vai ser a mesma. Eu só peço que a Justiça faça o papel dela — afirmou a mãe, em entrevista à TV Record.
+
+Também nas redes sociais, Ingrid Siss, tia de Daniel e chefe de gabinete da subprefeitura de Jacarepaguá, fez uma publicação em homenagem ao menino. Na mensagem, ressaltou a dor da perda em família e o descuido dos policiais com as crianças na favela.
+
+‘‘Já repeti mil vezes que nunca perdi uma criança minha pro tráfico, mas, essa madrugada, a Polícia Militar me tirou a vida de uma! Danielzinho, Daniel Pretinho… meu amor, como a tia tá sofrendo aqui! Não há justificativa, não há razão! Não houve confronto! Não houve tiroteio! Houve um homem despreparado com um fuzil, irritado com crianças soltando bombinhas e que entende que um corpo preto na favela pode ser um alvo, mesmo de uma criança. Ele poderia dar um se liga, falar que não queria eles soltando bombinha ali, dar até um tiro pro alto… ele tinha muitas formas de reação! Mas matar uma criança negra na favela é fácil demais!’’, escreveu Ingrid.
+
+Show de Natal em Copacabana: confira os horários, como chegar e as interdições
+
+Em nota, a Polícia Militar confirmou que o adolescente foi baleado na comunidade, mas não esclareceu se o disparo partiu da arma de um agente da corporação. A secretaria informou que colabora com as investigações da Delegacia de Homicídios da Capital (DHC), da Polícia Civil.
+
+Em protesto pela morte de Daniel, moradores atravessaram um ônibus na Estrada Miguel Salazar Mendes de Moraes, uma das principais vias da região, e, aos gritos de “assassino”, se concentraram em frente à UPP da Cidade de Deus.
+
+Segundo a PM, equipes do batalhão de Rondas Especiais e Controle de Multidão (Recom) e do 18º BPM (Jacarepaguá) foram mobilizadas para conter a manifestação. A corporação informou que a situação foi controlada e que o policiamento permanece reforçado na área.
+
+É a sétima edição da lista, que já teve Pedro Sampaio, Jovem Dionísio, Marina Sena, Nattan e mais apostas certeiras
+
+Viúvo de Rita Lee e a empresária Lilibeth Monteiro começaram a namorar em Paris, em julho
+
+Tem artistas com "energia de grávida", outras que precisarão de momentos mais introspectivos
+
+Pesquisa com 780 jovens encontrou pontuações mais baixas entre usuários de chatbots educacionais em testes de memória, vocabulário e raciocínio
+
+Ex-jogadora lembra episódio em que foi atingida por um chinelo arremessado pelo pai da rival
+
+Craque viveu episódios de cabeça quente, foi alvo de polêmicas e viveu retorno e despedida da seleção brasileira no mundial; hoje, vive bom momento dentro e fora de campo no Peixe
+
+Formação que lembra um paredão avançou por diferentes regiões gaúchas neste sábado (26), acompanhada de ventania e temporais
+
+Presidente aceitou exigências de partidos para escalar seu tipo de ministros do novo governo
+
+Empresas já exploram essa tecnologia fazendo parcerias com provedores internacionais
+
+Tecnologia já está disponível no Brasil, mas há limitações para envio de texto, áudio e consulta de mapas. Em lugares com paredes, conectividade é restrita
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 15 · editoria sugerida: Rio de Janeiro ===
+Título: Milhares de cariocas sofrem quinto dia de calor extremo sem energia
+Deram: O São Gonçalo, Busca: consumidor e direito no Rio, Busca: luz, água e obras no Rio (3 veículos)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: saneamento · sem luz, falta de energia). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Milhares de pessoas atravessam os dias de calor extremo no Rio de Janeiro sem energia elétrica em suas casas. Segundo o painel de ocorrências da concessionária Light, 25.799 unidades consumidoras de energia estavam sem o fornecimento às 11h37 deste domingo (27) na capital, que está em nível máximo de alerta para as altas temperaturas desde quarta-feira (23).Considerados os dados de todo o estado, onde a Light atende a cerca de 12 milhões de pessoas, o número de residências ou empresas sem luz chegava a 30.519.Na última sexta-feira (25), o Núcleo de Defesa dos Direitos Humanos (Nudedh) da...
+Links: O São Gonçalo: https://www.osaogoncalo.com.br/geral/181348/milhares-de-cariocas-sofrem-quinto-dia-de-calor-extremo-sem-energia | Busca: consumidor e direito no Rio: https://news.google.com/rss/articles/CBMisAFBVV95cUxOSnplN1RUc0R6VUtzZVR3Smk3MGF4Si1nMkJUeEFGSFhsYkNwZndRVW9rakl3d3UtLXFKUUF3RndDSDVpNjZBakcyUjBuYXpmRm1nenVMaTRXNnUtZVlMTmRrYWZkQnZudXppN1NBajRRcG5YV2QwUDdhNTUwYmZBMXBfTDU2YjNvWTI1OElPNXphRVdITFZPSHV5ZzdWNWdFY1NwUEkzUmo0WXdacU9YbQ?oc=5 | Busca: luz, água e obras no Rio: https://news.google.com/rss/articles/CBMirgFBVV95cUxPS2tDYWFwVFBlb2NXVGVDUVNSdzRKdnRMQ1hNNGd6VGNUUm5rdjJVUHVMdHVGUWtUNm9TVldmSEtKSGRQYXFnejhoUnhJdG1QZm12WXZZUTRqWnJ0N1pFN1hHdGItQkhSYms4eVIxRmJzZTZMTW5ZMTE5TDJVeE5zeFZUdXNuV0ZGcmtwWXJaRk9fZzNaeXhVUWFvNUhmY1ZhTGFCeVpPT2NOMGhJZFE?oc=5
+
+--- Texto da reportagem (O São Gonçalo) ---
+Milhares de pessoas atravessam os dias de calor extremo no Rio de Janeiro sem energia elétrica em suas casas. Segundo o painel de ocorrências da concessionária Light, 25.799 unidades consumidoras de energia estavam sem o fornecimento às 11h37 deste domingo (27) na capital, que está em nível máximo de alerta para as altas temperaturas desde quarta-feira (23).
+
+Considerados os dados de todo o estado, onde a Light atende a cerca de 12 milhões de pessoas, o número de residências ou empresas sem luz chegava a 30.519.
+
+Na última sexta-feira (25), o Núcleo de Defesa dos Direitos Humanos (Nudedh) da Defensoria Pública do Rio de Janeiro (DPRJ) obteve na Justiça uma liminar que determina à empresa privada o restabelecimento do fornecimento de energia elétrica em até 24 horas. Em caso de descumprimento, foi fixada multa diária de R$ 500 mil.
+
+Na ação, a defensoria apresentou dados da concessionária que contabilizavam mais de 44 mil unidades consumidoras sem energia elétrica no dia 24 de dezembro.
+
+Na manhã do feriado de Natal (25), 22.074 ainda estavam sem o serviço na capital, e havia registros de interrupções que ultrapassaram quatro dias.
+
+Com temperaturas acima dos 40 graus Celsius (°C) e a cidade no nível máximo de alerta para o calor, a defensoria destaca que a falta de energia elétrica compromete a refrigeração dos ambientes, a conservação de alimentos e medicamentos, o abastecimento de água e o funcionamento de equipamentos médicos essenciais à manutenção da vida.
+
+A Light afirma que reforçou o número de equipes nas ruas, com 1,4 mil profissionais empenhados para atender todas as ocorrências em um momento de eventos climáticos extremos e atípicos. Para auxiliar no alívio de carga, 200 geradores foram mobilizados para uso em contingência.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Sem sessão marcada.
+Câmara:
+- Sem evento principal.
