@@ -1,0 +1,303 @@
+=== EDIÇÃO ===
+numero: 32
+data: 28/12/2026
+dia_coberto: domingo, 27 de dezembro
+capa_destaque: 16 anos
+capa_manchete: Adolescente é morto na Cidade de Deus e família aponta tiro da PM
+capa_foto: Moradores em protesto na Cidade de Deus | Imagem: a definir
+abertura_titulo: perguntas sem resposta
+abertura: bom dia. uma família na cidade de deus quer ver as imagens da base da upp. e o dono de carro já pode fazer a conta do ipva.
+chamadas:
+- Rio | Cidade de Deus: família de adolescente morto aponta tiro da PM
+- Seu bolso | IPVA 2027 no Rio: já dá para calcular o seu
+- Rio | Quinto dia de calor e milhares de imóveis sem luz
+- Direitos | STJ: foto íntima vazada é crime mesmo sem nudez total
+---
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Rio
+titulo: Cidade de Deus: família de adolescente morto aponta tiro da PM
+linha_fina: Jovem de 16 anos foi baleado perto da base da UPP. Parentes pedem as imagens das câmeras, e a polícia ainda apura de onde partiu o disparo
+autor: Redação The Summit
+foto: Protesto de moradores na Cidade de Deus | Imagem: a definir
+busca_foto: Cidade de Deus Rio de Janeiro | UPP Cidade de Deus | Polícia Militar do Rio de Janeiro
+numeros:
+- 16 anos | Idade do adolescente morto
+- 3 | Câmeras que a família aponta
+- 1 | Arma de PM recolhida para perícia
+- 2 | Frentes: Polícia Civil e MPRJ
+citacao: Meu filho tinha 16 anos. Acabaram com a minha família. | Pai do adolescente
+resumo: Um adolescente de 16 anos morreu baleado na Cidade de Deus, na madrugada de sábado (26). Família e testemunhas afirmam que o tiro partiu de um policial militar, e que o jovem brincava com bombinhas perto da base da UPP. A PM confirma que ele foi atingido, mas não diz se o disparo saiu da arma de um agente. // A Delegacia de Homicídios investiga, a arma de um PM foi recolhida para perícia e o Ministério Público abriu apuração própria. A família cobra as imagens das câmeras da base, que podem esclarecer o que aconteceu naquela rua.
+em_uma_linha: As imagens das câmeras da base da UPP podem mostrar de onde partiu o tiro que matou o adolescente.
+chamada_insta: Ele tinha 16 anos. A família diz que o tiro veio da PM e quer ver as câmeras
+pergunta_insta: Isso é justo?
+pergunta_leitor: Imagem de câmera em base policial deveria ser liberada para a família?
+urgente: não
+fontes:
+- G1 Rio: relato da família, das testemunhas, nota da PM e investigação
+- O Globo Rio: depoimentos da família, protestos e posição da PM
+---
+Um adolescente de 16 anos morreu baleado na Cidade de Deus, na Zona Sudoeste do Rio, na madrugada de sábado (26). Segundo moradores, por volta da meia-noite ele estava com um grupo de jovens na mesma rua da base da Unidade de Polícia Pacificadora (UPP). Testemunhas e familiares afirmam que o disparo foi feito por um policial militar. Ele chegou sem vida à Unidade de Pronto Atendimento (UPA) da região.
+
+## O que dizem a família e a PM
+
+O pastor Renato Alves, amigo da família, contou que os jovens soltavam bombinhas, brincadeira comum no fim de ano. O pai afirma que não houve operação nem tentativa de invasão. Segundo O Globo, parentes dizem que o policial teria confundido o estouro com tiros.
+
+A Polícia Militar confirmou que o adolescente foi baleado, informou que apura as circunstâncias e que colabora com a Polícia Civil. A corporação não esclareceu se o tiro saiu da arma de um agente.
+
+## Protesto na rua
+
+Depois da morte, moradores cercaram a base da UPP e atravessaram um ônibus na Estrada Miguel Salazar Mendes de Moraes, uma das principais vias da região. A direção da UPA relatou que um homem que se apresentou como parente quebrou a porta da recepção e equipamentos. A PM diz que a situação foi controlada e que o policiamento segue reforçado.
+
+## O que muda agora
+
+A Delegacia de Homicídios da Capital investiga o caso, ouve testemunhas e vai periciar a arma recolhida. Um dos policiais envolvidos já prestou depoimento, com conteúdo não divulgado. A emissora perguntou à PM se os agentes usavam câmeras corporais e se as imagens da base foram entregues, e não teve resposta.
+
+:::quadro Quem está apurando
+- **Delegacia de Homicídios da Capital:** investiga a morte.
+- **Ministério Público do Rio:** abriu investigação própria.
+- **Gaesp:** grupo do MP que controla a atividade policial, acionou a perícia.
+:::
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Impostos
+titulo: IPVA 2027 no Rio: já dá para calcular quanto você vai pagar
+linha_fina: A tabela com o valor dos usados sai nesta segunda no Diário Oficial. Quem paga à vista tem 3% de desconto
+autor: Redação The Summit
+foto: Carros no trânsito do Rio de Janeiro | Imagem: a definir
+busca_foto: Trânsito no Rio de Janeiro | Carros Rio de Janeiro | Avenida Brasil Rio de Janeiro
+numeros:
+- 4% | Alíquota de carro flex sem gás
+- 3% | Desconto na cota única
+- 3x | Parcelamento sem desconto
+- 2011 | Fabricados até aqui não pagam
+resumo: O dono de carro ou moto no Rio já pode estimar o IPVA 2027. A tabela com os valores venais dos usados, apurados pela Fipe, sai nesta segunda no Diário Oficial. Para um carro flex sem kit gás, a alíquota é de 4%. Um Fiat Mobi Like 2026 paga R$ 2.660,04. // À vista, o mesmo carro sai por R$ 2.580,24, com 3% de desconto. Dá para dividir em três vezes, sem desconto. As guias saem no começo de janeiro. Veículos fabricados até 2011 estão isentos, e há isenção para pessoas com deficiência.
+em_uma_linha: Ache o valor do seu carro na tabela, multiplique pela alíquota e separe o dinheiro antes de janeiro.
+chamada_insta: IPVA 2027 no Rio: um carro de R$ 66 mil vai pagar R$ 2.660
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você vai pagar o IPVA à vista ou parcelado?
+fontes:
+- O Globo Rio: tabela da Sefaz-RJ, exemplo de cálculo, formas de pagamento e isenções
+---
+Se você tem carro ou moto no estado do Rio, já pode fazer a conta do IPVA de 2027. A Secretaria de Estado de Fazenda (Sefaz-RJ) divulga nesta segunda-feira (28), no Diário Oficial, a tabela com o valor venal dos usados, que é a base do imposto. Os preços foram apurados pela Fipe, a fundação de pesquisas econômicas.
+
+## Como fazer a conta
+
+Procure marca, modelo e versão na tabela, confira o combustível e vá até a coluna do ano de **fabricação**, não do modelo. Depois multiplique o valor pela alíquota da sua categoria. Um Fiat Mobi Like fabricado em 2026 aparece por R$ 66.501. Com 4%, a alíquota de um carro flex sem kit gás, o IPVA fica em R$ 2.660,04.
+
+## À vista ou em três
+
+Na cota única até o vencimento há desconto de 3%: o Mobi sai por R$ 2.580,24, economia de R$ 79,80. Em três parcelas de R$ 886,68 não há desconto. A primeira vence na mesma data da cota única.
+
+## O que isso muda pra você
+
+Nos primeiros dias de janeiro, a guia poderá ser emitida em ipva2027.fazenda.rj.gov.br, na opção "Emissão DARJ IPVA", com o número do Renavam. O pagamento é por Pix em qualquer banco ou por código de barras no Bradesco, Itaú, Santander e Sicoob.
+
+:::quadro O que diz a regra e como não cair em golpe
+- **Mais de 15 anos:** fabricados até 2011 não pagam em 2027.
+- **Pessoa com deficiência, inclusive autista:** a Lei estadual 11.419/2026 elevou o teto do veículo isento para 25 mil Ufir-RJ. Peça pelo sistema SEI-RJ.
+- **No Pix:** confira o CNPJ 42.498.675/0001-52 e se o favorecido é a SEFAZ RJ, Secretaria de Estado de Fazenda do RJ.
+:::
+
+## O que muda agora
+
+A tabela sai hoje e as guias, no começo de janeiro. Digite o endereço da Fazenda direto no navegador para fugir de páginas falsas.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Rio
+titulo: Calor no Rio e 25 mil imóveis da capital sem luz no 5º dia
+linha_fina: A Justiça mandou a Light religar a energia em até 24 horas, com multa diária de R$ 500 mil. No domingo, ainda havia gente no escuro
+autor: Redação The Summit
+foto: Rua do Rio de Janeiro sem energia | Imagem: a definir
+busca_foto: Light energia Rio de Janeiro | Poste de energia Rio de Janeiro | Calor no Rio de Janeiro
+numeros:
+- 25.799 | Sem luz na capital no domingo
+- 30.519 | Sem luz em todo o estado
+- 500 mil | Multa diária em reais na liminar
+- 24h | Prazo para religar a energia
+resumo: O Rio chegou ao quinto dia de calor extremo com gente sem energia. Às 11h37 de domingo (27), eram 25.799 unidades sem luz na capital, segundo o painel da Light. No estado, 30.519. A cidade está no nível máximo de alerta para o calor desde quarta (23). // Na sexta (25), a Defensoria Pública conseguiu uma liminar que manda a empresa religar a energia em até 24 horas, sob multa diária de R$ 500 mil. A Light diz que pôs 1,4 mil profissionais nas ruas e mobilizou 200 geradores.
+em_uma_linha: Há uma ordem judicial com prazo de 24 horas, e ainda havia milhares de imóveis sem luz no domingo.
+chamada_insta: Mais de 40 graus, cinco dias de calor e 25 mil imóveis do Rio sem luz
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Quem fica dias sem luz deveria ser indenizado?
+fontes:
+- O São Gonçalo: painel de ocorrências, liminar da Defensoria e posição da Light
+---
+Milhares de moradores do Rio atravessam o calor extremo sem energia em casa. Segundo o painel de ocorrências da Light, 25.799 unidades consumidoras estavam sem fornecimento na capital às 11h37 de domingo (27). Somando todo o estado, eram 30.519 residências ou empresas. A cidade está no nível máximo de alerta para o calor desde quarta-feira (23), com temperaturas acima de 40°C.
+
+## Como chegamos aqui
+
+A Defensoria Pública, por meio do Núcleo de Defesa dos Direitos Humanos, levou o caso à Justiça com números da própria concessionária: mais de 44 mil unidades sem luz no dia 24. Na manhã de Natal, ainda eram 22.074 na capital, com interrupções que passavam de quatro dias. Na sexta (25) saiu a liminar, uma decisão provisória.
+
+Para a Defensoria, ficar sem energia nesse calor compromete a refrigeração, a conservação de comida e remédios, o abastecimento de água e aparelhos médicos essenciais à vida.
+
+## O outro lado
+
+A Light afirma que reforçou as equipes, com 1,4 mil profissionais nas ruas para atender um momento de eventos climáticos extremos e atípicos. Também diz ter mobilizado 200 geradores para uso em contingência.
+
+## O que isso muda pra você
+
+Se a sua casa está sem luz, a liminar trata do restabelecimento em até 24 horas. Anote a data e a hora em que a energia caiu, guarde os protocolos de atendimento e registre fotos de alimentos ou remédios perdidos. A Defensoria Pública é o caminho para quem precisa de orientação.
+
+:::quadro O que a liminar determina
+- **Prazo:** religar a energia em até 24 horas.
+- **Multa:** R$ 500 mil por dia de descumprimento.
+- **Autor do pedido:** Defensoria Pública do Rio.
+:::
+
+## O que muda agora
+
+A multa vale em caso de descumprimento. O próximo passo é ver se o número de imóveis sem luz cai e se a Justiça será acionada para cobrar a penalidade.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STJ
+titulo: Foto íntima vazada é crime mesmo sem nudez total, decide STJ
+linha_fina: Quinta Turma restabeleceu a condenação de um homem que o tribunal do Paraná havia absolvido porque a vítima usava toalha e camisola
+autor: Redação The Summit
+foto: Fachada do Superior Tribunal de Justiça | Imagem: a definir
+busca_foto: Superior Tribunal de Justiça | STJ Brasília fachada
+numeros:
+- 218-C | Artigo do Código Penal
+- 2a 9m | Pena fixada em primeira instância
+- 13.718 | Lei de 2018 sobre crimes sexuais
+- 5ª | Turma do STJ que decidiu
+citacao: A humilhação suportada por quem tem imagem íntima divulgada contra a sua vontade permanece a mesma, esteja ela inteiramente despida ou parcialmente coberta. | Ministro Ribeiro Dantas
+resumo: Compartilhar foto íntima de alguém sem permissão pode ser crime mesmo que a pessoa não esteja totalmente nua. Foi o que decidiu a Quinta Turma do STJ. A vítima aparecia com roupas íntimas, toalha ou camisola, em pose de conotação sexual, e o Tribunal de Justiça do Paraná tinha absolvido o acusado. // Por unanimidade, os ministros restabeleceram a condenação. Para o relator, Ribeiro Dantas, a humilhação é a mesma com o corpo inteiro ou parcialmente coberto. A regra está no artigo 218-C do Código Penal. Se aconteceu com você, guarde as provas.
+em_uma_linha: Para o STJ, nudez parcial divulgada sem consentimento também entra no crime do artigo 218-C.
+chamada_insta: Vazar foto íntima é crime mesmo se a vítima não estiver nua, decide o STJ
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Quem repassa foto íntima de outra pessoa deveria ser punido?
+fontes:
+- STJ: notícia oficial sobre o julgamento da Quinta Turma
+---
+Quem divulga sem consentimento a foto de uma pessoa parcialmente nua, de roupa íntima e em pose sexual, comete crime. A tese é da Quinta Turma do Superior Tribunal de Justiça (STJ), que restabeleceu, por unanimidade, a condenação de um acusado.
+
+## O caso
+
+Em primeira instância, a pena foi de dois anos e nove meses de reclusão. Depois, o Tribunal de Justiça do Paraná absolveu o réu desse crime: as imagens mostravam a vítima enrolada em uma toalha e usando uma camisola, e os desembargadores entenderam que isso não era cena de nudez.
+
+O STJ discordou. Para o relator, ministro Ribeiro Dantas, nudez tem graus e inclui partes do corpo reservadas à intimidade. Exigir a ausência completa de roupa cria uma condição que a lei não escreveu. O ministro também disse que pornografia não depende de nudez integral.
+
+## Por que isso importa
+
+Segundo o relator, a interpretação contrária esvaziaria a proteção em casos como o de quem expõe a companheira ou ex para humilhá-la. O que se protege é a intimidade, a vida privada, a honra e a imagem de quem aparece.
+
+:::quadro O que diz a lei
+- **Artigo 218-C do Código Penal:** trata da divulgação sem consentimento de cena de sexo, nudez ou pornografia.
+- **Lei 13.718/2018:** atualizou os crimes de natureza sexual.
+- **Entendimento da Quinta Turma:** nudez parcial também conta.
+:::
+
+## O que fazer agora
+
+Se uma imagem sua circulou, guarde prints com data, nome do perfil e link antes que apaguem. Não repasse o arquivo. Leve o material a uma delegacia e, se precisar de orientação jurídica, procure a Defensoria Pública ou um advogado.
+
+## O que muda agora
+
+A decisão vale para o caso julgado e mostra como a Quinta Turma lê o artigo. Vítimas em situação parecida ganham um precedente para apresentar.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Segurança
+titulo: Incêndio em loja do Méier mata dois bombeiros
+linha_fina: Fogo na Casa & Lazer, na Rua Dias da Cruz, começou no domingo cedo. A polícia investiga imagens de um homem que invadiu o local
+autor: Redação The Summit
+foto: Fumaça sobre o bairro do Méier | Imagem: a definir
+busca_foto: Méier Rua Dias da Cruz | Corpo de Bombeiros do Rio de Janeiro
+numeros:
+- 2 | Bombeiros mortos no combate
+- 141 | Bombeiros na operação
+- 26 | Quartéis mobilizados
+- 13h | Até retirarem o segundo corpo
+citacao: Nós perdemos um bombeiro, um herói, na tentativa de resgatar um cidadão que entrou e tudo indica que provocou esse incêndio. | Coronel Luciano Sarmento
+resumo: Dois bombeiros morreram no domingo (27) combatendo um incêndio na loja Casa & Lazer, na Rua Dias da Cruz, no Méier. Eram o aspirante Renato Rodrigues de Carvalho Junior, de 23 anos, e o soldado Guilherme Alexander de Castro Souza, de 25. Eles entraram para resgatar um homem que estaria lá dentro. // Imagens mostram que o invasor saiu pela janela. A Polícia Civil investiga um vídeo em que um homem manuseia fogo na loja. A prefeitura fala em indícios de incêndio criminoso e diz que o comércio estava regular, com alvará desde 2024.
+em_uma_linha: A polícia agora precisa identificar o invasor e esclarecer como o fogo que matou dois bombeiros começou.
+chamada_insta: Dois bombeiros morreram no Méier tentando salvar um homem que já tinha saído
+pergunta_insta: Isso é justo?
+pergunta_leitor: Bombeiro no Brasil tem a proteção que deveria ter?
+urgente: sim
+fontes:
+- G1 Rio: vítimas, feridos, operação e investigação
+- Agência Brasil: início do combate e condições no subsolo
+- O Globo Rio: imagens das câmeras, interdição e declarações
+---
+Dois militares do Corpo de Bombeiros morreram no domingo (27) no incêndio da loja Casa & Lazer, na Rua Dias da Cruz, esquina com a Rua Ana Barbosa, no Méier, Zona Norte do Rio. A loja estava fechada e nenhum funcionário se feriu.
+
+## Quem eram
+
+O aspirante a oficial Renato Rodrigues de Carvalho Junior tinha 23 anos. O soldado Guilherme Alexander de Castro Souza, 25. O soldado Thiago Augusto Dutra de Carvalho Junior, de 27, ficou em observação no CTI do hospital da corporação e passa bem. O 2º tenente Leonel Romulo de Oliveira Tranin sofreu um corte leve e teve alta.
+
+## O subsolo
+
+Os bombeiros entraram atrás de uma possível vítima. O acesso ao subsolo era só por uma escada caracol, com calor intenso, muita fumaça e visibilidade zero. A loja guardava muito plástico e madeira, o que pode ter alimentado as chamas.
+
+Imagens de câmeras mostram que, por volta das 5h20, um homem entrou por um basculante, pegou objetos e comida e saiu pela janela enquanto a fumaça tomava o lugar. A Polícia Civil investiga um vídeo em que ele aparece manuseando fogo.
+
+## O que isso muda pra quem mora ali
+
+A Rua Dias da Cruz foi interditada no trecho entre os números 59 e 95. Antes de sair, confira se a passagem já foi liberada.
+
+## O que muda agora
+
+A investigação é da Polícia Civil. A prefeitura vai oferecer imagens e recursos do sistema Civitas para identificar os responsáveis. O Corpo de Bombeiros informou que as circunstâncias serão apuradas.
+
+:::quadro O que já se sabe
+- **Chamado:** o quartel do Méier foi acionado às 5h51.
+- **Alvará:** a loja estava regular desde 2024, segundo o prefeito Eduardo Cavaliere.
+- **Suspeita:** há indícios de incêndio criminoso, ainda sob investigação.
+:::
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: O mercado vê um 2027 mais caro e mais parado
+linha_fina: A previsão de inflação subiu, a de crescimento caiu, e o juro que hoje aperta o seu crédito não some na virada do ano.
+chamada_insta: O mercado vê um 2027 mais caro e mais parado
+numeros:
+- 5,38% | Inflação prevista para 2027
+- 0,60% | Crescimento previsto para 2027
+- 12,75% | Selic prevista para 2027
+- 8,5% | Juro real hoje
+em_uma_linha: Entre no ano novo devendo pouco: o mercado não está prometendo folga para o seu bolso.
+resumo: O Boletim Focus de 18 de dezembro, que reúne as previsões do mercado, subiu a inflação esperada para 2027 de 5,32% para 5,38%. No mesmo intervalo, a previsão de crescimento da economia caiu de 0,70% para 0,60%. A conta do ano que vem piorou. // Hoje a Selic está em 13,75% e a inflação em 4,82%, um juro real perto de 8,5%. Para você, cartão, cheque especial e financiamento seguem caros. Antes de assumir parcela longa em janeiro, faça a conta com folga.
+fontes:
+- Banco Central: Selic e Boletim Focus de 18/12
+- IBGE: IPCA em 12 meses até novembro
+- Money Times: agenda da última semana de 2026
+---
+Vamos direto ao ponto. Antes de fazer plano para o ano novo, vale olhar o que o mercado espera dele. O Boletim Focus, pesquisa semanal do Banco Central com economistas, mostrou em 18 de dezembro um 2027 um pouco pior do que na semana anterior. Não é previsão de desastre, mas é um aviso para quem já está no limite do orçamento.
+
+## Preço sobe, economia anda pouco
+
+A previsão de inflação para 2027 foi de 5,32% para 5,38%. A de crescimento do PIB, tudo o que o país produz, caiu de 0,70% para 0,60%. Para 2026, a aposta é de 1,69%. Traduzindo: o mercado vê preço subindo mais e emprego e renda com menos combustível.
+
+## O juro cai, mas devagar
+
+A Selic está em 13,75% ao ano, e a previsão para 2027 é de 12,75%. É uma baixa, só que pequena. Tirando a inflação de 12 meses, de 4,82%, o juro real hoje fica em 8,5%. Faça a conta: empurrar dívida para a frente nesse ambiente sai caro, e rápido.
+
+## O dólar no meio disso
+
+O dólar estava em R$ 5,64 no último fechamento. O Focus projeta R$ 5,68 para 2026 e R$ 5,55 para 2027, e as duas apostas subiram na semana. Traduzindo: não conte com um dólar muito mais barato para aliviar o preço do que vem de fora.
+
+## O que isso muda pra você
+
+Janeiro costuma juntar conta. Some as parcelas que já vêm e o IPVA, se você tem carro, antes de abrir outra. Se der para adiar a compra grande financiada, adie. Se já deve no cartão ou no cheque especial, tente trocar por um crédito mais barato.
+
+:::quadro Para acompanhar
+- **Esta semana:** saem dados de emprego e contas públicas, segundo o Money Times.
+- **4 de janeiro, 8h30:** novo Boletim Focus.
+:::
+
+Minha leitura: entre no ano novo devendo pouco: o mercado não está prometendo folga para o seu bolso.
+
+=== AGENDA ===
+---
+- **Hoje (28):** sai no Diário Oficial a tabela de valores do IPVA 2027 no Rio.
+- **Começo de janeiro:** guias do IPVA em ipva2027.fazenda.rj.gov.br.
+- **Até 5 de janeiro:** inscrições para a Guarda Municipal de Angra dos Reis, com 200 vagas imediatas e taxa de R$ 133.
