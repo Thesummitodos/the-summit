@@ -1,0 +1,50 @@
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Segurança
+titulo: Incêndio em loja do Méier mata dois bombeiros
+linha_fina: Fogo na Casa & Lazer, na Rua Dias da Cruz, começou no domingo cedo. A polícia investiga imagens de um homem que invadiu o local
+autor: Redação The Summit
+foto: Fumaça sobre o bairro do Méier | Imagem: a definir
+busca_foto: Méier Rua Dias da Cruz | Corpo de Bombeiros do Rio de Janeiro
+numeros:
+- 2 | Bombeiros mortos no combate
+- 141 | Bombeiros na operação
+- 26 | Quartéis mobilizados
+- 13h | Até retirarem o segundo corpo
+citacao: Nós perdemos um bombeiro, um herói, na tentativa de resgatar um cidadão que entrou e tudo indica que provocou esse incêndio. | Coronel Luciano Sarmento
+resumo: Dois bombeiros morreram no domingo (27) combatendo um incêndio na loja Casa & Lazer, na Rua Dias da Cruz, no Méier. Eram o aspirante Renato Rodrigues de Carvalho Junior, de 23 anos, e o soldado Guilherme Alexander de Castro Souza, de 25. Eles entraram para resgatar um homem que estaria lá dentro. // Imagens mostram que o invasor saiu pela janela. A Polícia Civil investiga um vídeo em que um homem manuseia fogo na loja. A prefeitura fala em indícios de incêndio criminoso e diz que o comércio estava regular, com alvará desde 2024.
+em_uma_linha: A polícia agora precisa identificar o invasor e esclarecer como o fogo que matou dois bombeiros começou.
+chamada_insta: Dois bombeiros morreram no Méier tentando salvar um homem que já tinha saído
+pergunta_insta: Isso é justo?
+pergunta_leitor: Bombeiro no Brasil tem a proteção que deveria ter?
+urgente: sim
+fontes:
+- G1 Rio: vítimas, feridos, operação e investigação
+- Agência Brasil: início do combate e condições no subsolo
+- O Globo Rio: imagens das câmeras, interdição e declarações
+---
+Dois militares do Corpo de Bombeiros morreram no domingo (27) no incêndio da loja Casa & Lazer, na Rua Dias da Cruz, esquina com a Rua Ana Barbosa, no Méier, Zona Norte do Rio. A loja estava fechada e nenhum funcionário se feriu.
+
+## Quem eram
+
+O aspirante a oficial Renato Rodrigues de Carvalho Junior tinha 23 anos. O soldado Guilherme Alexander de Castro Souza, 25. O soldado Thiago Augusto Dutra de Carvalho Junior, de 27, ficou em observação no CTI do hospital da corporação e passa bem. O 2º tenente Leonel Romulo de Oliveira Tranin sofreu um corte leve e teve alta.
+
+## O subsolo
+
+Os bombeiros entraram atrás de uma possível vítima. O acesso ao subsolo era só por uma escada caracol, com calor intenso, muita fumaça e visibilidade zero. A loja guardava muito plástico e madeira, o que pode ter alimentado as chamas.
+
+Imagens de câmeras mostram que, por volta das 5h20, um homem entrou por um basculante, pegou objetos e comida e saiu pela janela enquanto a fumaça tomava o lugar. A Polícia Civil investiga um vídeo em que ele aparece manuseando fogo.
+
+## O que isso muda pra quem mora ali
+
+A Rua Dias da Cruz foi interditada no trecho entre os números 59 e 95. Antes de sair, confira se a passagem já foi liberada.
+
+## O que muda agora
+
+A investigação é da Polícia Civil. A prefeitura vai oferecer imagens e recursos do sistema Civitas para identificar os responsáveis. O Corpo de Bombeiros informou que as circunstâncias serão apuradas.
+
+:::quadro O que já se sabe
+- **Chamado:** o quartel do Méier foi acionado às 5h51.
+- **Alvará:** a loja estava regular desde 2024, segundo o prefeito Eduardo Cavaliere.
+- **Suspeita:** há indícios de incêndio criminoso, ainda sob investigação.
+:::

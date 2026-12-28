@@ -1,0 +1,47 @@
+[
+ {
+  "n": 1,
+  "titulo": "Cidade de Deus: família de adolescente morto aponta tiro da PM",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Rio",
+  "hype": 5.5,
+  "veiculos": 20,
+  "hypeInfo": "rio 4, serviço 0, exclusiva 0 (google 16 em \"Cidade Deus família adolescente\", radar 2), bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "IPVA 2027 no Rio: já dá para calcular quanto você vai pagar",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Impostos",
+  "hype": 2,
+  "veiculos": 7,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 5 em \"IPVA 2027 calcular quanto\", radar 1), bolso 1, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "Calor no Rio e 25 mil imóveis da capital sem luz no 5º dia",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Rio",
+  "hype": 6.5,
+  "veiculos": 2,
+  "hypeInfo": "rio 4, serviço 0, exclusiva 2 (google 0 em \"(falhou)\", radar 1), bolso 0, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "Foto íntima vazada é crime mesmo sem nudez total, decide STJ",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · STJ",
+  "hype": 2,
+  "veiculos": 9,
+  "hypeInfo": "rio 0, serviço 2, exclusiva 0 (google 7 em \"Foto íntima\", radar 1), bolso 0, ordem 0"
+ },
+ {
+  "n": 5,
+  "titulo": "Incêndio em loja do Méier mata dois bombeiros",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Segurança",
+  "hype": 4,
+  "veiculos": 46,
+  "hypeInfo": "rio 4, serviço 0, exclusiva 0 (google 36 em \"Incêndio loja Méier mata\", radar 5), bolso 0, ordem 0"
+ }
+]

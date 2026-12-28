@@ -1,0 +1,44 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Impostos
+titulo: IPVA 2027 no Rio: já dá para calcular quanto você vai pagar
+linha_fina: A tabela com o valor dos usados sai nesta segunda no Diário Oficial. Quem paga à vista tem 3% de desconto
+autor: Redação The Summit
+foto: Carros no trânsito do Rio de Janeiro | Imagem: a definir
+busca_foto: Trânsito no Rio de Janeiro | Carros Rio de Janeiro | Avenida Brasil Rio de Janeiro
+numeros:
+- 4% | Alíquota de carro flex sem gás
+- 3% | Desconto na cota única
+- 3x | Parcelamento sem desconto
+- 2011 | Fabricados até aqui não pagam
+resumo: O dono de carro ou moto no Rio já pode estimar o IPVA 2027. A tabela com os valores venais dos usados, apurados pela Fipe, sai nesta segunda no Diário Oficial. Para um carro flex sem kit gás, a alíquota é de 4%. Um Fiat Mobi Like 2026 paga R$ 2.660,04. // À vista, o mesmo carro sai por R$ 2.580,24, com 3% de desconto. Dá para dividir em três vezes, sem desconto. As guias saem no começo de janeiro. Veículos fabricados até 2011 estão isentos, e há isenção para pessoas com deficiência.
+em_uma_linha: Ache o valor do seu carro na tabela, multiplique pela alíquota e separe o dinheiro antes de janeiro.
+chamada_insta: IPVA 2027 no Rio: um carro de R$ 66 mil vai pagar R$ 2.660
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você vai pagar o IPVA à vista ou parcelado?
+fontes:
+- O Globo Rio: tabela da Sefaz-RJ, exemplo de cálculo, formas de pagamento e isenções
+---
+Se você tem carro ou moto no estado do Rio, já pode fazer a conta do IPVA de 2027. A Secretaria de Estado de Fazenda (Sefaz-RJ) divulga nesta segunda-feira (28), no Diário Oficial, a tabela com o valor venal dos usados, que é a base do imposto. Os preços foram apurados pela Fipe, a fundação de pesquisas econômicas.
+
+## Como fazer a conta
+
+Procure marca, modelo e versão na tabela, confira o combustível e vá até a coluna do ano de **fabricação**, não do modelo. Depois multiplique o valor pela alíquota da sua categoria. Um Fiat Mobi Like fabricado em 2026 aparece por R$ 66.501. Com 4%, a alíquota de um carro flex sem kit gás, o IPVA fica em R$ 2.660,04.
+
+## À vista ou em três
+
+Na cota única até o vencimento há desconto de 3%: o Mobi sai por R$ 2.580,24, economia de R$ 79,80. Em três parcelas de R$ 886,68 não há desconto. A primeira vence na mesma data da cota única.
+
+## O que isso muda pra você
+
+Nos primeiros dias de janeiro, a guia poderá ser emitida em ipva2027.fazenda.rj.gov.br, na opção "Emissão DARJ IPVA", com o número do Renavam. O pagamento é por Pix em qualquer banco ou por código de barras no Bradesco, Itaú, Santander e Sicoob.
+
+:::quadro O que diz a regra e como não cair em golpe
+- **Mais de 15 anos:** fabricados até 2011 não pagam em 2027.
+- **Pessoa com deficiência, inclusive autista:** a Lei estadual 11.419/2026 elevou o teto do veículo isento para 25 mil Ufir-RJ. Peça pelo sistema SEI-RJ.
+- **No Pix:** confira o CNPJ 42.498.675/0001-52 e se o favorecido é a SEFAZ RJ, Secretaria de Estado de Fazenda do RJ.
+:::
+
+## O que muda agora
+
+A tabela sai hoje e as guias, no começo de janeiro. Digite o endereço da Fazenda direto no navegador para fugir de páginas falsas.

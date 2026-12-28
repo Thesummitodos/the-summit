@@ -1,0 +1,45 @@
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Rio
+titulo: Cidade de Deus: família de adolescente morto aponta tiro da PM
+linha_fina: Jovem de 16 anos foi baleado perto da base da UPP. Parentes pedem as imagens das câmeras, e a polícia ainda apura de onde partiu o disparo
+autor: Redação The Summit
+foto: Protesto de moradores na Cidade de Deus | Imagem: a definir
+busca_foto: Cidade de Deus Rio de Janeiro | UPP Cidade de Deus | Polícia Militar do Rio de Janeiro
+numeros:
+- 16 anos | Idade do adolescente morto
+- 3 | Câmeras que a família aponta
+- 1 | Arma de PM recolhida para perícia
+- 2 | Frentes: Polícia Civil e MPRJ
+citacao: Meu filho tinha 16 anos. Acabaram com a minha família. | Pai do adolescente
+resumo: Um adolescente de 16 anos morreu baleado na Cidade de Deus, na madrugada de sábado (26). Família e testemunhas afirmam que o tiro partiu de um policial militar, e que o jovem brincava com bombinhas perto da base da UPP. A PM confirma que ele foi atingido, mas não diz se o disparo saiu da arma de um agente. // A Delegacia de Homicídios investiga, a arma de um PM foi recolhida para perícia e o Ministério Público abriu apuração própria. A família cobra as imagens das câmeras da base, que podem esclarecer o que aconteceu naquela rua.
+em_uma_linha: As imagens das câmeras da base da UPP podem mostrar de onde partiu o tiro que matou o adolescente.
+chamada_insta: Ele tinha 16 anos. A família diz que o tiro veio da PM e quer ver as câmeras
+pergunta_insta: Isso é justo?
+pergunta_leitor: Imagem de câmera em base policial deveria ser liberada para a família?
+urgente: não
+fontes:
+- G1 Rio: relato da família, das testemunhas, nota da PM e investigação
+- O Globo Rio: depoimentos da família, protestos e posição da PM
+---
+Um adolescente de 16 anos morreu baleado na Cidade de Deus, na Zona Sudoeste do Rio, na madrugada de sábado (26). Segundo moradores, por volta da meia-noite ele estava com um grupo de jovens na mesma rua da base da Unidade de Polícia Pacificadora (UPP). Testemunhas e familiares afirmam que o disparo foi feito por um policial militar. Ele chegou sem vida à Unidade de Pronto Atendimento (UPA) da região.
+
+## O que dizem a família e a PM
+
+O pastor Renato Alves, amigo da família, contou que os jovens soltavam bombinhas, brincadeira comum no fim de ano. O pai afirma que não houve operação nem tentativa de invasão. Segundo O Globo, parentes dizem que o policial teria confundido o estouro com tiros.
+
+A Polícia Militar confirmou que o adolescente foi baleado, informou que apura as circunstâncias e que colabora com a Polícia Civil. A corporação não esclareceu se o tiro saiu da arma de um agente.
+
+## Protesto na rua
+
+Depois da morte, moradores cercaram a base da UPP e atravessaram um ônibus na Estrada Miguel Salazar Mendes de Moraes, uma das principais vias da região. A direção da UPA relatou que um homem que se apresentou como parente quebrou a porta da recepção e equipamentos. A PM diz que a situação foi controlada e que o policiamento segue reforçado.
+
+## O que muda agora
+
+A Delegacia de Homicídios da Capital investiga o caso, ouve testemunhas e vai periciar a arma recolhida. Um dos policiais envolvidos já prestou depoimento, com conteúdo não divulgado. A emissora perguntou à PM se os agentes usavam câmeras corporais e se as imagens da base foram entregues, e não teve resposta.
+
+:::quadro Quem está apurando
+- **Delegacia de Homicídios da Capital:** investiga a morte.
+- **Ministério Público do Rio:** abriu investigação própria.
+- **Gaesp:** grupo do MP que controla a atividade policial, acionou a perícia.
+:::

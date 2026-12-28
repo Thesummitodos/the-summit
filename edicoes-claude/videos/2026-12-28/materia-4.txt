@@ -1,0 +1,47 @@
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STJ
+titulo: Foto íntima vazada é crime mesmo sem nudez total, decide STJ
+linha_fina: Quinta Turma restabeleceu a condenação de um homem que o tribunal do Paraná havia absolvido porque a vítima usava toalha e camisola
+autor: Redação The Summit
+foto: Fachada do Superior Tribunal de Justiça | Imagem: a definir
+busca_foto: Superior Tribunal de Justiça | STJ Brasília fachada
+numeros:
+- 218-C | Artigo do Código Penal
+- 2a 9m | Pena fixada em primeira instância
+- 13.718 | Lei de 2018 sobre crimes sexuais
+- 5ª | Turma do STJ que decidiu
+citacao: A humilhação suportada por quem tem imagem íntima divulgada contra a sua vontade permanece a mesma, esteja ela inteiramente despida ou parcialmente coberta. | Ministro Ribeiro Dantas
+resumo: Compartilhar foto íntima de alguém sem permissão pode ser crime mesmo que a pessoa não esteja totalmente nua. Foi o que decidiu a Quinta Turma do STJ. A vítima aparecia com roupas íntimas, toalha ou camisola, em pose de conotação sexual, e o Tribunal de Justiça do Paraná tinha absolvido o acusado. // Por unanimidade, os ministros restabeleceram a condenação. Para o relator, Ribeiro Dantas, a humilhação é a mesma com o corpo inteiro ou parcialmente coberto. A regra está no artigo 218-C do Código Penal. Se aconteceu com você, guarde as provas.
+em_uma_linha: Para o STJ, nudez parcial divulgada sem consentimento também entra no crime do artigo 218-C.
+chamada_insta: Vazar foto íntima é crime mesmo se a vítima não estiver nua, decide o STJ
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Quem repassa foto íntima de outra pessoa deveria ser punido?
+fontes:
+- STJ: notícia oficial sobre o julgamento da Quinta Turma
+---
+Quem divulga sem consentimento a foto de uma pessoa parcialmente nua, de roupa íntima e em pose sexual, comete crime. A tese é da Quinta Turma do Superior Tribunal de Justiça (STJ), que restabeleceu, por unanimidade, a condenação de um acusado.
+
+## O caso
+
+Em primeira instância, a pena foi de dois anos e nove meses de reclusão. Depois, o Tribunal de Justiça do Paraná absolveu o réu desse crime: as imagens mostravam a vítima enrolada em uma toalha e usando uma camisola, e os desembargadores entenderam que isso não era cena de nudez.
+
+O STJ discordou. Para o relator, ministro Ribeiro Dantas, nudez tem graus e inclui partes do corpo reservadas à intimidade. Exigir a ausência completa de roupa cria uma condição que a lei não escreveu. O ministro também disse que pornografia não depende de nudez integral.
+
+## Por que isso importa
+
+Segundo o relator, a interpretação contrária esvaziaria a proteção em casos como o de quem expõe a companheira ou ex para humilhá-la. O que se protege é a intimidade, a vida privada, a honra e a imagem de quem aparece.
+
+:::quadro O que diz a lei
+- **Artigo 218-C do Código Penal:** trata da divulgação sem consentimento de cena de sexo, nudez ou pornografia.
+- **Lei 13.718/2018:** atualizou os crimes de natureza sexual.
+- **Entendimento da Quinta Turma:** nudez parcial também conta.
+:::
+
+## O que fazer agora
+
+Se uma imagem sua circulou, guarde prints com data, nome do perfil e link antes que apaguem. Não repasse o arquivo. Leve o material a uma delegacia e, se precisar de orientação jurídica, procure a Defensoria Pública ou um advogado.
+
+## O que muda agora
+
+A decisão vale para o caso julgado e mostra como a Quinta Turma lê o artigo. Vítimas em situação parecida ganham um precedente para apresentar.

@@ -1,0 +1,46 @@
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Rio
+titulo: Calor no Rio e 25 mil imóveis da capital sem luz no 5º dia
+linha_fina: A Justiça mandou a Light religar a energia em até 24 horas, com multa diária de R$ 500 mil. No domingo, ainda havia gente no escuro
+autor: Redação The Summit
+foto: Rua do Rio de Janeiro sem energia | Imagem: a definir
+busca_foto: Light energia Rio de Janeiro | Poste de energia Rio de Janeiro | Calor no Rio de Janeiro
+numeros:
+- 25.799 | Sem luz na capital no domingo
+- 30.519 | Sem luz em todo o estado
+- 500 mil | Multa diária em reais na liminar
+- 24h | Prazo para religar a energia
+resumo: O Rio chegou ao quinto dia de calor extremo com gente sem energia. Às 11h37 de domingo (27), eram 25.799 unidades sem luz na capital, segundo o painel da Light. No estado, 30.519. A cidade está no nível máximo de alerta para o calor desde quarta (23). // Na sexta (25), a Defensoria Pública conseguiu uma liminar que manda a empresa religar a energia em até 24 horas, sob multa diária de R$ 500 mil. A Light diz que pôs 1,4 mil profissionais nas ruas e mobilizou 200 geradores.
+em_uma_linha: Há uma ordem judicial com prazo de 24 horas, e ainda havia milhares de imóveis sem luz no domingo.
+chamada_insta: Mais de 40 graus, cinco dias de calor e 25 mil imóveis do Rio sem luz
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Quem fica dias sem luz deveria ser indenizado?
+fontes:
+- O São Gonçalo: painel de ocorrências, liminar da Defensoria e posição da Light
+---
+Milhares de moradores do Rio atravessam o calor extremo sem energia em casa. Segundo o painel de ocorrências da Light, 25.799 unidades consumidoras estavam sem fornecimento na capital às 11h37 de domingo (27). Somando todo o estado, eram 30.519 residências ou empresas. A cidade está no nível máximo de alerta para o calor desde quarta-feira (23), com temperaturas acima de 40°C.
+
+## Como chegamos aqui
+
+A Defensoria Pública, por meio do Núcleo de Defesa dos Direitos Humanos, levou o caso à Justiça com números da própria concessionária: mais de 44 mil unidades sem luz no dia 24. Na manhã de Natal, ainda eram 22.074 na capital, com interrupções que passavam de quatro dias. Na sexta (25) saiu a liminar, uma decisão provisória.
+
+Para a Defensoria, ficar sem energia nesse calor compromete a refrigeração, a conservação de comida e remédios, o abastecimento de água e aparelhos médicos essenciais à vida.
+
+## O outro lado
+
+A Light afirma que reforçou as equipes, com 1,4 mil profissionais nas ruas para atender um momento de eventos climáticos extremos e atípicos. Também diz ter mobilizado 200 geradores para uso em contingência.
+
+## O que isso muda pra você
+
+Se a sua casa está sem luz, a liminar trata do restabelecimento em até 24 horas. Anote a data e a hora em que a energia caiu, guarde os protocolos de atendimento e registre fotos de alimentos ou remédios perdidos. A Defensoria Pública é o caminho para quem precisa de orientação.
+
+:::quadro O que a liminar determina
+- **Prazo:** religar a energia em até 24 horas.
+- **Multa:** R$ 500 mil por dia de descumprimento.
+- **Autor do pedido:** Defensoria Pública do Rio.
+:::
+
+## O que muda agora
+
+A multa vale em caso de descumprimento. O próximo passo é ver se o número de imóveis sem luz cai e se a Justiça será acionada para cobrar a penalidade.
