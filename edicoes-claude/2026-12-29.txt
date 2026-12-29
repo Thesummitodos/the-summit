@@ -1,0 +1,279 @@
+=== EDIÇÃO ===
+numero: 33
+data: 29/12/2026
+dia_coberto: segunda-feira, 28 de dezembro
+capa_destaque: 46 mil
+capa_manchete: Calor, bueiros em chamas e Zona Sul sem luz outra vez
+capa_foto: Rua de Copacabana durante falta de energia | Imagem: a definir
+abertura_titulo: calor sem luz
+abertura: bom dia. o rio teve cerca de 46 mil pontos sem energia em plena onda de calor, e em teresópolis uma idosa espera há cinco meses por uma biópsia. tem ainda ipva de ferrari, imposto novo e troca de presente.
+chamadas:
+- Rio | Leme e Copacabana ficam no escuro em pleno calorão
+- Saúde | Em Teresópolis, biópsia não sai nem com ordem judicial
+- IPVA | Ferrari a gasolina paga mais que a híbrida mais cara
+- Imposto | Cigarro, bebida e carro têm cobrança nova em março
+---
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Energia
+titulo: Leme e Copacabana ficam sem luz em pleno calorão
+linha_fina: No Leme, idosa de 97 anos enfrentou o calor no 10º andar sem ventilador nem elevador. A Light culpa a sobrecarga
+autor: Redação The Summit
+foto: Rua de Copacabana sem energia elétrica | Imagem: a definir
+busca_foto: Copacabana Rio de Janeiro rua | Leme Rio de Janeiro | Light energia elétrica Rio
+numeros:
+- 46 mil | Pontos sem luz no estado, até 21h
+- 140% | Ocorrências acima da média
+- 83% | Defeitos ligados à sobrecarga
+- 350 | Geradores mobilizados pela Light
+citacao: A onda de calor está causando sobrecarga no sistema e, consequentemente, danos em equipamentos. | Light, em nota
+resumo: Moradores do Leme, de Copacabana e de outros bairros ficaram sem luz no meio de uma onda de calor. No Leme, uma idosa de 97 anos, acamada, ficou no 10º andar sem ventilador nem elevador. Comércios fecharam e houve relatos de explosões em bueiros. Na segunda (28), a Light liderava o ranking nacional de clientes sem energia. // A empresa culpa o calor e o consumo recorde. Os moradores dizem que é o terceiro verão seguido com o problema. Se você teve prejuízo, a Light orienta pedir ressarcimento nos canais de atendimento. Guarde fotos, notas e protocolos.
+em_uma_linha: Ficou sem luz e perdeu comida ou aparelho? Peça o ressarcimento à Light e guarde o protocolo.
+chamada_insta: Aos 97 anos, no 10º andar, sem luz nem ventilador em pleno calorão no Leme
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: A Light deveria pagar o prejuízo de quem ficou sem luz sem precisar pedir?
+fontes:
+- G1 Rio: falta de energia na Zona Sul, relatos de moradores e nota da Light (29/12/2026)
+- Aneel: painel de monitoramento de unidades sem energia, citado pelo G1
+---
+Moradores do Leme, de Copacabana e de outros bairros da Zona Sul do Rio ficaram sem luz na segunda-feira (28), no meio de uma onda de calor. Houve relatos de explosões e incêndios em bueiros na Rua Princesa Isabel, que divide Leme e Copacabana, e em Ipanema. Lojas fecharam e comerciantes tiveram prejuízo.
+
+No Leme, uma idosa de 97 anos, acamada depois de um AVC, estava no 10º andar sem ventilador, ar-condicionado ou elevador. A cuidadora levou a cama para perto da varanda para aliviar o calor.
+
+## O tamanho do apagão
+Até as 21h de segunda, eram cerca de 46 mil pontos sem energia no estado, segundo a Aneel, a agência que regula o setor. A Light liderava o ranking nacional de clientes no escuro.
+
+## O que diz a Light
+A empresa afirma que o calor sobrecarregou a rede, com recorde de consumo e ocorrências 140% acima da média. Também cita ligações clandestinas e furto de cabos. Diz ter 2 mil profissionais na rua e cerca de 350 geradores, com reforço em Copacabana e Ipanema.
+
+## Filme repetido
+Em 2025, na mesma época, a região passou quatro dias às escuras. Na ocasião, a Light culpou o roubo de cabos e disse ter renovado mais de três quilômetros de rede. Moradores afirmam que este é o terceiro verão seguido com o problema.
+
+:::quadro Ficou sem luz? Faça isso
+- **Registre:** ligue para a Light ou use os canais dela e anote o protocolo.
+- **Guarde provas:** fotos, vídeos, notas fiscais e a hora em que a luz caiu.
+- **Peça ressarcimento:** a própria Light orienta quem teve prejuízo a fazer o pedido.
+- **Sem resposta:** procure o Procon Carioca.
+:::
+
+## O que muda agora
+A Light diz que trabalha para religar tudo o quanto antes e pede uso consciente dos aparelhos de refrigeração. A empresa também promete renovar a rede de alta tensão em toda a sua área, num plano de investimentos de R$ 10 bilhões, começando por Ilha do Governador, Cachambi e Grande Tijuca.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Saúde
+titulo: Teresópolis: idosa espera biópsia há cinco meses
+linha_fina: Família de Erli Rodrigues, de 77 anos, diz que ordem da Justiça para o exame no Hospital Federal de Ipanema não foi cumprida
+autor: Redação The Summit
+foto: Fachada do Hospital Federal de Ipanema | Imagem: a definir
+busca_foto: Hospital Federal de Ipanema | Teresópolis hospital | Teresópolis Rio de Janeiro
+numeros:
+- 5 meses | De espera pela biópsia
+- 77 anos | Idade de Erli Rodrigues
+- 40 kg | Peso perdido, segundo a família
+- R$ 15 mil | Custo do exame particular
+citacao: Minha mãe está dentro de casa, morrendo. Tudo que ela come, ela vomita. | Tathiana Mendes, filha de Erli, ao G1
+resumo: Erli Mendes Rodrigues, de 77 anos, moradora de Teresópolis, espera há cerca de cinco meses uma biópsia considerada urgente pelos médicos. Há suspeita de câncer. A família diz que há decisão judicial para o exame no Hospital Federal de Ipanema e que ela não foi cumprida. // Segundo as filhas, Erli perdeu cerca de 40 quilos. O hospital teria informado que não tinha os equipamentos. Sem resposta, a família tenta arrecadar R$ 15 mil para pagar o exame particular. O G1 procurou o Hospital Federal de Ipanema e aguarda um posicionamento sobre o caso.
+em_uma_linha: Ter uma decisão judicial na mão não garantiu o exame. A família diz que a espera continua.
+chamada_insta: Ela tem 77 anos, ordem da Justiça e espera há cinco meses por uma biópsia
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Hospital que descumpre ordem judicial deveria pagar o exame particular?
+fontes:
+- G1 Região Serrana: relato da família, documento judicial e pedidos de resposta (28/12/2026)
+- Família de Erli Mendes Rodrigues: entrevista e determinação judicial apresentada ao G1
+---
+Em Teresópolis, na Região Serrana, Erli Mendes Rodrigues, de 77 anos, espera há cerca de cinco meses uma biópsia considerada urgente pelos médicos. Há suspeita de câncer, com lesões em diferentes órgãos.
+
+A família mostrou ao G1 uma determinação judicial para o exame no Hospital Federal de Ipanema, no Rio. Segundo as filhas, ele não foi feito.
+
+## O que a família conta
+Os primeiros exames apontaram alterações nas glândulas suprarrenais e no fígado. Depois de várias viagens ao Rio, a família diz ter ouvido que Erli estava apta para a biópsia, mas que o hospital não tinha os equipamentos necessários.
+
+No Natal, ela passou mal, com forte sangramento na urina. Foi atendida na UPA de Teresópolis e no Hospital das Clínicas da cidade, onde uma tomografia achou uma nova lesão, na bexiga. A filha Tathiana relata que, ao buscar ajuda de novo, ouviu que o quadro era crônico e não havia critério para internação.
+
+As filhas dizem que a mãe foi de cerca de 84 para 44 quilos. Elas pedem, além do exame, assistência médica e suporte nutricional.
+
+## O outro lado
+O G1 procurou o Hospital Federal de Ipanema para saber por que a biópsia não foi feita e se há previsão, e ainda aguarda resposta. Também pediu esclarecimentos à Prefeitura de Teresópolis sobre os atendimentos.
+
+:::quadro Se a ordem judicial não sair do papel
+- **Avise a Justiça:** procure quem entrou com a ação, advogado ou Defensoria Pública, e informe o descumprimento.
+- **Documente:** guarde laudos, encaminhamentos e a data de cada ida ao hospital.
+- **Piora do quadro:** peça o registro por escrito do atendimento e leve junto.
+:::
+
+## O que muda agora
+Sem data na rede pública, a família organizou uma vaquinha para pagar o exame particular, estimado em R$ 15 mil. Falta o hospital explicar a demora e dizer quando vai cumprir a decisão. Em outubro, o G1 contou um caso parecido na cidade: a transferência saiu no mesmo dia da reportagem.
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seu bolso · IPVA
+titulo: IPVA no Rio: a híbrida mais cara paga menos
+linha_fina: Ferrari de R$ 19 milhões a gasolina pode pagar quase R$ 221 mil a mais que uma híbrida de R$ 36 milhões
+autor: Redação The Summit
+foto: Carro esportivo Ferrari | Imagem: a definir
+busca_foto: Ferrari Daytona SP3 | LaFerrari | Ferrari carro
+numeros:
+- R$ 770 mil | IPVA da Daytona sem desconto
+- 4% | Alíquota do V12 a gasolina
+- 1,5% | Alíquota para carro híbrido
+- 3% | Desconto na cota única
+resumo: Em 2027, o IPVA de uma Ferrari Daytona SP3 no Rio pode chegar a R$ 770 mil. A LaFerrari, avaliada em quase o dobro, pagaria cerca de R$ 550 mil. O motivo é a alíquota: 4% para o motor a gasolina e 1,5% para o híbrido, que junta combustão e eletricidade. // Para o seu carro, vale olhar as isenções. Veículos fabricados até 2011 não pagam. Há benefício para pessoas com deficiência, inclusive autistas. Quem paga em cota única tem 3% de desconto. A guia sai no início de janeiro, no site oficial da Fazenda.
+em_uma_linha: Antes de pagar, veja se você é isento e gere a guia só no endereço oficial da Fazenda.
+chamada_insta: Ferrari de R$ 36 milhões paga menos IPVA no Rio que uma de R$ 19 milhões
+pergunta_insta: Isso é justo?
+pergunta_leitor: Híbrido de luxo deveria pagar IPVA menor que carro a gasolina?
+fontes:
+- O Globo Rio: simulação do IPVA 2027, isenções e formas de pagamento (28/12/2026)
+- Secretaria de Fazenda do Rio: tabela de valores venais e orientações, citadas pelo Globo
+---
+No Rio, uma Ferrari de R$ 36,7 milhões pode pagar menos IPVA em 2027 do que outra de R$ 19,3 milhões. A conta é do Globo, com a tabela de valores da Secretaria estadual de Fazenda.
+
+A Daytona SP3 de 2024, com motor V12 a gasolina, paga 4%. São R$ 770.843,56, o maior imposto entre os modelos listados. Em cota única, cai para R$ 747.718,25, mais que 12 Renault Kwid somados.
+
+## Por que a mais cara paga menos
+A LaFerrari de 2016 combina motor a combustão com outro elétrico. Como é híbrida, a alíquota é de 1,5%, o que dá R$ 550.034,93. A diferença passa de R$ 220 mil. A tabela não informa quantos desses carros estão emplacados no estado nem quanto foi cobrado dos donos.
+
+## O que isso muda pra você
+Carros com mais de 15 anos são isentos. Em 2027, isso vale para os fabricados até 2011. Para pessoas com deficiência, inclusive autistas, a Lei estadual 11.419/2026 elevou para 25 mil Ufir-RJ o valor máximo do veículo com isenção.
+
+:::quadro Como pagar sem cair em golpe
+- **Guia:** nos primeiros dias de janeiro, em ipva2027.fazenda.rj.gov.br, com o número do Renavam.
+- **Pix:** confira o CNPJ 42.498.675/0001-52 e o nome da Secretaria de Fazenda.
+- **Parcelas:** até três, sem desconto. A primeira vence junto com a cota única.
+- **Isenção PcD:** o pedido pode ser feito pelo SEI-RJ.
+:::
+
+## O que muda agora
+A guia fica disponível nos primeiros dias de janeiro. Digite o endereço no navegador, em vez de clicar em link recebido por mensagem. Quem tem dinheiro em caixa economiza 3% na cota única. Quem não tem pode dividir em três vezes.
+
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Impostos
+titulo: Imposto do pecado começa em março: veja o que muda
+linha_fina: Cigarro, bebida, refrigerante e carro entram na nova cobrança. O preço final pode subir, ficar parado ou até cair
+autor: Redação The Summit
+foto: Prateleira de bebidas em supermercado | Imagem: a definir
+busca_foto: supermarket beverages shelf | cigarros maço | refrigerante supermercado
+numeros:
+- 1º/3/27 | Início da cobrança
+- 66,7% | Do cigarro, sobre 15% do preço
+- R$ 3,50 | Valor fixo a cada 20 cigarros
+- 6,3% | Alíquota-base dos carros
+citacao: O consumidor poderá encontrar produtos mais caros, outros com preços relativamente estáveis e, eventualmente, produtos com redução de preços. | Celso Guigem, Grupo Crowe Macro
+resumo: O Imposto Seletivo, o imposto do pecado, começa em 1º de março de 2027. Ele foi criado pela reforma tributária para encarecer o que faz mal à saúde ou ao meio ambiente, como cigarro, bebida alcoólica e refrigerante. Carros de passeio também entram. // Isso não quer dizer que tudo vai subir. O novo imposto toma como referência o IPI, e outras cobranças mudam junto. Na cerveja, a alíquota vai de 3,9% de IPI para 4,2% de Seletivo. As empresas podem repassar, absorver parte ou segurar o preço.
+em_uma_linha: Alíquota maior não significa preço maior na mesma proporção. Compare na prateleira.
+chamada_insta: Cigarro, bebida, refrigerante e carro entram no imposto do pecado em março
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Imposto maior em bebida e cigarro é cuidado com a saúde ou só arrecadação?
+fontes:
+- G1: regras da Lei nº 15.588/2026, alíquotas e adiamento (28/12/2026)
+- Lei nº 15.588/2026 e decisão do ministro Dias Toffoli, citadas pelo G1
+---
+O Imposto Seletivo, apelidado de imposto do pecado, começa a ser cobrado em 1º de março de 2027. Criado pela reforma tributária e regulamentado pela Lei nº 15.588/2026, ele mira produtos considerados ruins para a saúde ou o meio ambiente.
+
+A cobrança estava prevista para 2 de fevereiro. Ficou para março depois que o ministro Dias Toffoli, do Supremo Tribunal Federal (STF), homologou um acordo pedido por empresas. O plenário ainda vai analisar a decisão.
+
+## Quem entra na conta
+Cigarros terão alíquota de 66,7% sobre 15% do preço, mais R$ 3,50 a cada 20 unidades. Carros de passeio partem de 6,3%, percentual que pode subir ou descer conforme segurança, potência e eficiência. Nas bebidas alcoólicas, a taxa varia com o tipo e o teor. Refrigerantes também entram.
+
+Veículos para pessoas com deficiência, de taxistas e caminhões acima de 3,5 toneladas ficam isentos.
+
+## Vai ficar mais caro
+Depende. As alíquotas de 2027 usam como referência o IPI, o imposto sobre produtos industrializados. Na cerveja, por exemplo, sai um IPI de 3,9% e entra um Seletivo de 4,2%. Isso não significa alta de 4,2% no preço. Outros tributos mudam ao mesmo tempo, e o Seletivo entra na base de cálculo deles.
+
+:::quadro Calendário do imposto
+- **Janeiro e fevereiro:** testes do novo sistema.
+- **1º de março:** começa a cobrança do Seletivo.
+- **Até 31 de maio:** governo manda ao Congresso as taxas de 2028.
+:::
+
+## O que muda agora
+Não há motivo para estocar só por causa da manchete. Segundo o especialista Celso Guigem, fabricantes podem absorver parte ou todo o aumento, principalmente onde há muita concorrência. Vale comparar preços antes e depois de março.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Consumidor
+titulo: Presente não serviu: quando a loja é obrigada a trocar
+linha_fina: Compra pela internet dá sete dias para desistir. Na loja física, sem defeito, a troca depende do que foi prometido
+autor: Redação The Summit
+foto: Consumidores em loja de roupas | Imagem: a definir
+busca_foto: loja de roupas consumidor | shopping loja Brasil | clothing store customer
+numeros:
+- 7 dias | Para desistir da compra online
+- 30 dias | Para a loja resolver o defeito
+- 30 dias | Reclamar de item não durável
+- 90 dias | Reclamar de item durável
+citacao: Não existe previsão legal do direito ao arrependimento por simples mudança de ideia. | Procon-SP, sobre compras em loja física
+resumo: Ganhou um presente que não serviu? Nas compras pela internet ou fora da loja, dá para desistir em até sete dias, sem explicar o motivo, e receber de volta tudo o que foi pago, até o frete. // Na loja física, se o produto não tem defeito, ela não é obrigada a trocar. Mas, se prometeu a troca, tem de cumprir. Com defeito, o fornecedor tem em regra 30 dias para resolver. Depois disso, você escolhe entre outro produto, o dinheiro de volta ou desconto. Guarde a nota fiscal e os registros.
+em_uma_linha: Sem defeito, vale a regra que a loja anunciou. Com defeito, vale o Código do Consumidor.
+chamada_insta: A loja não é obrigada a trocar seu presente só porque você não gostou
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Loja física deveria ser obrigada a trocar presente sem defeito?
+fontes:
+- Procon-SP: orientações sobre troca e direito de arrependimento após o Natal
+- Código de Defesa do Consumidor: prazos e direitos, citados pelo Procon-SP
+---
+Depois do Natal, a fila da troca aparece. Só que a loja nem sempre é obrigada a aceitar. O Procon-SP explica que a regra muda conforme o lugar da compra e a existência de defeito.
+
+## Comprou pela internet
+Em compras fora da loja, você tem até sete dias para desistir, sem justificar. O prazo conta da assinatura do contrato ou do recebimento, conforme o caso. A devolução é integral, com frete, sem multa. A desistência precisa ser formalizada nos canais da empresa.
+
+## Comprou na loja
+Tamanho, cor, modelo ou gosto não garantem troca se o produto está em ordem. Muitas lojas oferecem a possibilidade por cortesia. Quando anunciam, precisam cumprir e informar antes o prazo e as exigências, como nota fiscal, etiqueta e produto sem uso.
+
+## Veio com defeito
+O fornecedor tem, em regra, até 30 dias para resolver. Se não resolver, você escolhe: outro produto da mesma espécie, dinheiro de volta ou abatimento no preço. Em produto essencial, ou quando o defeito é grave a ponto de desvalorizar o item, dá para exigir isso na hora.
+
+:::quadro O que fazer agora
+1. Junte nota fiscal, comprovante e anúncio. Online, salve e-mails e conversas.
+2. Faça o pedido à loja por um canal que deixe registro.
+3. Sem solução, procure o Procon da sua cidade ou estado. Para moradores de São Paulo: www.procon.sp.gov.br ou (11) 3824-7000.
+:::
+
+## O que muda agora
+O relógio já está correndo. Os prazos para reclamar de defeito fácil de ver são de 30 dias para produtos não duráveis e 90 para duráveis. Se o defeito for oculto, a contagem começa quando ele aparece. E, na próxima compra, peça a condição de troca por escrito.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: 2027 chega com inflação alta e economia lenta
+linha_fina: O Focus piorou a previsão de preços e de crescimento. O corte de juros esperado não resolve o seu mês agora
+chamada_insta: 2027 chega com inflação alta e economia lenta
+numeros:
+- 5,38% | Inflação prevista para 2027
+- 0,60% | PIB previsto para 2027
+- 13,75% | Selic, ao ano
+- 8,5% | Juro real, já tirada a inflação
+em_uma_linha: Entre no ano devendo o mínimo possível, porque o alívio do juro ainda é só previsão.
+resumo: O Boletim Focus de segunda (28), pesquisa do Banco Central com o mercado, subiu a inflação prevista para 2027, para 5,38%. A previsão de crescimento caiu de 0,67% para 0,60%. Para os juros, o mercado espera Selic de 12,75% no ano que vem. // Hoje a Selic está em 13,75% e o juro real perto de 8,5%. Cartão, cheque especial e financiamento seguem pesados. Antes de parcelar em janeiro, faça a conta do que já vence: imposto do carro, material escolar e as compras de dezembro.
+fontes:
+- Banco Central: Boletim Focus e Selic
+- IBGE: IPCA em 12 meses
+- Agência Brasil: previsões do Focus divulgadas em 28/12
+- Estadão: projeção de recessão técnica (28/12)
+---
+Vamos direto ao ponto. O mercado começou a última semana do ano esperando um 2027 mais apertado. O Boletim Focus, pesquisa do Banco Central com economistas, saiu ontem (28) com mais inflação e menos crescimento. Isso mexe no seu bolso mais do que parece, porque essas previsões pesam nos preços, nos contratos e no custo do crédito.
+
+## Preço sobe, economia anda pouco
+Para 2026, a previsão de inflação foi a 5,21%, e a do PIB, a 1,67%. Para 2027, a inflação esperada é de 5,38% e o crescimento, de só 0,60%, ante 0,67% na semana anterior. Traduzindo: preços ainda subindo com força e menos folga para aumento ou emprego novo. Segundo o Estadão, o mercado já vê uma recessão técnica no fim deste ano, ou seja, dois trimestres seguidos de economia encolhendo.
+
+## O juro continua pesado
+A Selic está em 13,75% ao ano. O mercado agora vê 12,75% em 2027, abaixo dos 13% da semana anterior. É uma boa notícia pequena, e ainda é previsão. Com a inflação em 4,82% em 12 meses, o juro real, o que sobra depois da inflação, fica perto de 8,5%. Na prática, cartão parcelado, cheque especial e financiamento continuam caros. Mesmo que o corte venha, ele demora a aparecer na sua fatura. Quem deve hoje paga o juro de hoje.
+
+## O que isso muda pra você
+Faça a conta antes de janeiro. Some o que já vence: fatura das festas, imposto do carro, escola. Se ainda sobrou um pedaço do 13º, guarde para essas contas. Se houver dívida cara, ela vem primeiro. Se der para adiar a compra grande parcelada, adie. E não conte com dinheiro que ainda não caiu. Com réveillon e férias pela frente, defina um teto de gasto antes de sair de casa.
+
+:::quadro Para acompanhar
+- **Segunda (4/1), 8h30:** o Banco Central divulga o novo Boletim Focus.
+:::
+
+Minha leitura: Entre no ano devendo o mínimo possível, porque o alívio do juro ainda é só previsão.
+
+=== AGENDA ===
+---
+- **Quinta (31), Copacabana:** carros particulares não entram no bairro a partir das 19h; ônibus e táxis, só até as 21h
+- **Início de janeiro, IPVA no Rio:** a guia de 2027 fica disponível em ipva2027.fazenda.rj.gov.br
+- **1º de março, imposto do pecado:** começa a cobrança sobre cigarro, bebida, refrigerante e carro
