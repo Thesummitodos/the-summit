@@ -1,0 +1,41 @@
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seu bolso · IPVA
+titulo: IPVA no Rio: a híbrida mais cara paga menos
+linha_fina: Ferrari de R$ 19 milhões a gasolina pode pagar quase R$ 221 mil a mais que uma híbrida de R$ 36 milhões
+autor: Redação The Summit
+foto: Carro esportivo Ferrari | Imagem: a definir
+busca_foto: Ferrari Daytona SP3 | LaFerrari | Ferrari carro
+numeros:
+- R$ 770 mil | IPVA da Daytona sem desconto
+- 4% | Alíquota do V12 a gasolina
+- 1,5% | Alíquota para carro híbrido
+- 3% | Desconto na cota única
+resumo: Em 2027, o IPVA de uma Ferrari Daytona SP3 no Rio pode chegar a R$ 770 mil. A LaFerrari, avaliada em quase o dobro, pagaria cerca de R$ 550 mil. O motivo é a alíquota: 4% para o motor a gasolina e 1,5% para o híbrido, que junta combustão e eletricidade. // Para o seu carro, vale olhar as isenções. Veículos fabricados até 2011 não pagam. Há benefício para pessoas com deficiência, inclusive autistas. Quem paga em cota única tem 3% de desconto. A guia sai no início de janeiro, no site oficial da Fazenda.
+em_uma_linha: Antes de pagar, veja se você é isento e gere a guia só no endereço oficial da Fazenda.
+chamada_insta: Ferrari de R$ 36 milhões paga menos IPVA no Rio que uma de R$ 19 milhões
+pergunta_insta: Isso é justo?
+pergunta_leitor: Híbrido de luxo deveria pagar IPVA menor que carro a gasolina?
+fontes:
+- O Globo Rio: simulação do IPVA 2027, isenções e formas de pagamento (28/12/2026)
+- Secretaria de Fazenda do Rio: tabela de valores venais e orientações, citadas pelo Globo
+---
+No Rio, uma Ferrari de R$ 36,7 milhões pode pagar menos IPVA em 2027 do que outra de R$ 19,3 milhões. A conta é do Globo, com a tabela de valores da Secretaria estadual de Fazenda.
+
+A Daytona SP3 de 2024, com motor V12 a gasolina, paga 4%. São R$ 770.843,56, o maior imposto entre os modelos listados. Em cota única, cai para R$ 747.718,25, mais que 12 Renault Kwid somados.
+
+## Por que a mais cara paga menos
+A LaFerrari de 2016 combina motor a combustão com outro elétrico. Como é híbrida, a alíquota é de 1,5%, o que dá R$ 550.034,93. A diferença passa de R$ 220 mil. A tabela não informa quantos desses carros estão emplacados no estado nem quanto foi cobrado dos donos.
+
+## O que isso muda pra você
+Carros com mais de 15 anos são isentos. Em 2027, isso vale para os fabricados até 2011. Para pessoas com deficiência, inclusive autistas, a Lei estadual 11.419/2026 elevou para 25 mil Ufir-RJ o valor máximo do veículo com isenção.
+
+:::quadro Como pagar sem cair em golpe
+- **Guia:** nos primeiros dias de janeiro, em ipva2027.fazenda.rj.gov.br, com o número do Renavam.
+- **Pix:** confira o CNPJ 42.498.675/0001-52 e o nome da Secretaria de Fazenda.
+- **Parcelas:** até três, sem desconto. A primeira vence junto com a cota única.
+- **Isenção PcD:** o pedido pode ser feito pelo SEI-RJ.
+:::
+
+## O que muda agora
+A guia fica disponível nos primeiros dias de janeiro. Digite o endereço no navegador, em vez de clicar em link recebido por mensagem. Quem tem dinheiro em caixa economiza 3% na cota única. Quem não tem pode dividir em três vezes.

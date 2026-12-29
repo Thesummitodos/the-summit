@@ -1,0 +1,42 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Consumidor
+titulo: Presente não serviu: quando a loja é obrigada a trocar
+linha_fina: Compra pela internet dá sete dias para desistir. Na loja física, sem defeito, a troca depende do que foi prometido
+autor: Redação The Summit
+foto: Consumidores em loja de roupas | Imagem: a definir
+busca_foto: loja de roupas consumidor | shopping loja Brasil | clothing store customer
+numeros:
+- 7 dias | Para desistir da compra online
+- 30 dias | Para a loja resolver o defeito
+- 30 dias | Reclamar de item não durável
+- 90 dias | Reclamar de item durável
+citacao: Não existe previsão legal do direito ao arrependimento por simples mudança de ideia. | Procon-SP, sobre compras em loja física
+resumo: Ganhou um presente que não serviu? Nas compras pela internet ou fora da loja, dá para desistir em até sete dias, sem explicar o motivo, e receber de volta tudo o que foi pago, até o frete. // Na loja física, se o produto não tem defeito, ela não é obrigada a trocar. Mas, se prometeu a troca, tem de cumprir. Com defeito, o fornecedor tem em regra 30 dias para resolver. Depois disso, você escolhe entre outro produto, o dinheiro de volta ou desconto. Guarde a nota fiscal e os registros.
+em_uma_linha: Sem defeito, vale a regra que a loja anunciou. Com defeito, vale o Código do Consumidor.
+chamada_insta: A loja não é obrigada a trocar seu presente só porque você não gostou
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Loja física deveria ser obrigada a trocar presente sem defeito?
+fontes:
+- Procon-SP: orientações sobre troca e direito de arrependimento após o Natal
+- Código de Defesa do Consumidor: prazos e direitos, citados pelo Procon-SP
+---
+Depois do Natal, a fila da troca aparece. Só que a loja nem sempre é obrigada a aceitar. O Procon-SP explica que a regra muda conforme o lugar da compra e a existência de defeito.
+
+## Comprou pela internet
+Em compras fora da loja, você tem até sete dias para desistir, sem justificar. O prazo conta da assinatura do contrato ou do recebimento, conforme o caso. A devolução é integral, com frete, sem multa. A desistência precisa ser formalizada nos canais da empresa.
+
+## Comprou na loja
+Tamanho, cor, modelo ou gosto não garantem troca se o produto está em ordem. Muitas lojas oferecem a possibilidade por cortesia. Quando anunciam, precisam cumprir e informar antes o prazo e as exigências, como nota fiscal, etiqueta e produto sem uso.
+
+## Veio com defeito
+O fornecedor tem, em regra, até 30 dias para resolver. Se não resolver, você escolhe: outro produto da mesma espécie, dinheiro de volta ou abatimento no preço. Em produto essencial, ou quando o defeito é grave a ponto de desvalorizar o item, dá para exigir isso na hora.
+
+:::quadro O que fazer agora
+1. Junte nota fiscal, comprovante e anúncio. Online, salve e-mails e conversas.
+2. Faça o pedido à loja por um canal que deixe registro.
+3. Sem solução, procure o Procon da sua cidade ou estado. Para moradores de São Paulo: www.procon.sp.gov.br ou (11) 3824-7000.
+:::
+
+## O que muda agora
+O relógio já está correndo. Os prazos para reclamar de defeito fácil de ver são de 30 dias para produtos não duráveis e 90 para duráveis. Se o defeito for oculto, a contagem começa quando ele aparece. E, na próxima compra, peça a condição de troca por escrito.

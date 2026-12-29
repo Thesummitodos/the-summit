@@ -1,0 +1,47 @@
+[
+ {
+  "n": 1,
+  "titulo": "Leme e Copacabana ficam sem luz em pleno calorão",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Energia",
+  "hype": 5.5,
+  "veiculos": 16,
+  "hypeInfo": "rio 4, serviço 0, exclusiva 0 (google 16 em \"Leme Copacabana\", radar 0), bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "Teresópolis: idosa espera biópsia há cinco meses",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Saúde",
+  "hype": 3,
+  "veiculos": 2,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 2 (google 2 em \"Teresópolis idosa\", radar 0), bolso 0, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "IPVA no Rio: a híbrida mais cara paga menos",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seu bolso · IPVA",
+  "hype": 2.5,
+  "veiculos": 4,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 1 (google 4 em \"IPVA híbrida cara paga\", radar 0), bolso 1, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "Imposto do pecado começa em março: veja o que muda",
+  "secao": "Brasil",
+  "etiqueta": "Seu bolso · Impostos",
+  "hype": 1,
+  "veiculos": 32,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 30 em \"Imposto pecado março veja\", radar 1), bolso 1, ordem 0"
+ },
+ {
+  "n": 5,
+  "titulo": "Presente não serviu: quando a loja é obrigada a trocar",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Consumidor",
+  "hype": 3,
+  "veiculos": 10,
+  "hypeInfo": "rio 0, serviço 2, exclusiva 0 (google 10 em \"Presente serviu quando loja\", radar 0), bolso 1, ordem 0"
+ }
+]

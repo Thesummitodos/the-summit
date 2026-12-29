@@ -1,0 +1,43 @@
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Seu bolso · Impostos
+titulo: Imposto do pecado começa em março: veja o que muda
+linha_fina: Cigarro, bebida, refrigerante e carro entram na nova cobrança. O preço final pode subir, ficar parado ou até cair
+autor: Redação The Summit
+foto: Prateleira de bebidas em supermercado | Imagem: a definir
+busca_foto: supermarket beverages shelf | cigarros maço | refrigerante supermercado
+numeros:
+- 1º/3/27 | Início da cobrança
+- 66,7% | Do cigarro, sobre 15% do preço
+- R$ 3,50 | Valor fixo a cada 20 cigarros
+- 6,3% | Alíquota-base dos carros
+citacao: O consumidor poderá encontrar produtos mais caros, outros com preços relativamente estáveis e, eventualmente, produtos com redução de preços. | Celso Guigem, Grupo Crowe Macro
+resumo: O Imposto Seletivo, o imposto do pecado, começa em 1º de março de 2027. Ele foi criado pela reforma tributária para encarecer o que faz mal à saúde ou ao meio ambiente, como cigarro, bebida alcoólica e refrigerante. Carros de passeio também entram. // Isso não quer dizer que tudo vai subir. O novo imposto toma como referência o IPI, e outras cobranças mudam junto. Na cerveja, a alíquota vai de 3,9% de IPI para 4,2% de Seletivo. As empresas podem repassar, absorver parte ou segurar o preço.
+em_uma_linha: Alíquota maior não significa preço maior na mesma proporção. Compare na prateleira.
+chamada_insta: Cigarro, bebida, refrigerante e carro entram no imposto do pecado em março
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Imposto maior em bebida e cigarro é cuidado com a saúde ou só arrecadação?
+fontes:
+- G1: regras da Lei nº 15.588/2026, alíquotas e adiamento (28/12/2026)
+- Lei nº 15.588/2026 e decisão do ministro Dias Toffoli, citadas pelo G1
+---
+O Imposto Seletivo, apelidado de imposto do pecado, começa a ser cobrado em 1º de março de 2027. Criado pela reforma tributária e regulamentado pela Lei nº 15.588/2026, ele mira produtos considerados ruins para a saúde ou o meio ambiente.
+
+A cobrança estava prevista para 2 de fevereiro. Ficou para março depois que o ministro Dias Toffoli, do Supremo Tribunal Federal (STF), homologou um acordo pedido por empresas. O plenário ainda vai analisar a decisão.
+
+## Quem entra na conta
+Cigarros terão alíquota de 66,7% sobre 15% do preço, mais R$ 3,50 a cada 20 unidades. Carros de passeio partem de 6,3%, percentual que pode subir ou descer conforme segurança, potência e eficiência. Nas bebidas alcoólicas, a taxa varia com o tipo e o teor. Refrigerantes também entram.
+
+Veículos para pessoas com deficiência, de taxistas e caminhões acima de 3,5 toneladas ficam isentos.
+
+## Vai ficar mais caro
+Depende. As alíquotas de 2027 usam como referência o IPI, o imposto sobre produtos industrializados. Na cerveja, por exemplo, sai um IPI de 3,9% e entra um Seletivo de 4,2%. Isso não significa alta de 4,2% no preço. Outros tributos mudam ao mesmo tempo, e o Seletivo entra na base de cálculo deles.
+
+:::quadro Calendário do imposto
+- **Janeiro e fevereiro:** testes do novo sistema.
+- **1º de março:** começa a cobrança do Seletivo.
+- **Até 31 de maio:** governo manda ao Congresso as taxas de 2028.
+:::
+
+## O que muda agora
+Não há motivo para estocar só por causa da manchete. Segundo o especialista Celso Guigem, fabricantes podem absorver parte ou todo o aumento, principalmente onde há muita concorrência. Vale comparar preços antes e depois de março.

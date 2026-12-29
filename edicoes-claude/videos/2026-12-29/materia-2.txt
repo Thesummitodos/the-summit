@@ -1,0 +1,45 @@
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Saúde
+titulo: Teresópolis: idosa espera biópsia há cinco meses
+linha_fina: Família de Erli Rodrigues, de 77 anos, diz que ordem da Justiça para o exame no Hospital Federal de Ipanema não foi cumprida
+autor: Redação The Summit
+foto: Fachada do Hospital Federal de Ipanema | Imagem: a definir
+busca_foto: Hospital Federal de Ipanema | Teresópolis hospital | Teresópolis Rio de Janeiro
+numeros:
+- 5 meses | De espera pela biópsia
+- 77 anos | Idade de Erli Rodrigues
+- 40 kg | Peso perdido, segundo a família
+- R$ 15 mil | Custo do exame particular
+citacao: Minha mãe está dentro de casa, morrendo. Tudo que ela come, ela vomita. | Tathiana Mendes, filha de Erli, ao G1
+resumo: Erli Mendes Rodrigues, de 77 anos, moradora de Teresópolis, espera há cerca de cinco meses uma biópsia considerada urgente pelos médicos. Há suspeita de câncer. A família diz que há decisão judicial para o exame no Hospital Federal de Ipanema e que ela não foi cumprida. // Segundo as filhas, Erli perdeu cerca de 40 quilos. O hospital teria informado que não tinha os equipamentos. Sem resposta, a família tenta arrecadar R$ 15 mil para pagar o exame particular. O G1 procurou o Hospital Federal de Ipanema e aguarda um posicionamento sobre o caso.
+em_uma_linha: Ter uma decisão judicial na mão não garantiu o exame. A família diz que a espera continua.
+chamada_insta: Ela tem 77 anos, ordem da Justiça e espera há cinco meses por uma biópsia
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Hospital que descumpre ordem judicial deveria pagar o exame particular?
+fontes:
+- G1 Região Serrana: relato da família, documento judicial e pedidos de resposta (28/12/2026)
+- Família de Erli Mendes Rodrigues: entrevista e determinação judicial apresentada ao G1
+---
+Em Teresópolis, na Região Serrana, Erli Mendes Rodrigues, de 77 anos, espera há cerca de cinco meses uma biópsia considerada urgente pelos médicos. Há suspeita de câncer, com lesões em diferentes órgãos.
+
+A família mostrou ao G1 uma determinação judicial para o exame no Hospital Federal de Ipanema, no Rio. Segundo as filhas, ele não foi feito.
+
+## O que a família conta
+Os primeiros exames apontaram alterações nas glândulas suprarrenais e no fígado. Depois de várias viagens ao Rio, a família diz ter ouvido que Erli estava apta para a biópsia, mas que o hospital não tinha os equipamentos necessários.
+
+No Natal, ela passou mal, com forte sangramento na urina. Foi atendida na UPA de Teresópolis e no Hospital das Clínicas da cidade, onde uma tomografia achou uma nova lesão, na bexiga. A filha Tathiana relata que, ao buscar ajuda de novo, ouviu que o quadro era crônico e não havia critério para internação.
+
+As filhas dizem que a mãe foi de cerca de 84 para 44 quilos. Elas pedem, além do exame, assistência médica e suporte nutricional.
+
+## O outro lado
+O G1 procurou o Hospital Federal de Ipanema para saber por que a biópsia não foi feita e se há previsão, e ainda aguarda resposta. Também pediu esclarecimentos à Prefeitura de Teresópolis sobre os atendimentos.
+
+:::quadro Se a ordem judicial não sair do papel
+- **Avise a Justiça:** procure quem entrou com a ação, advogado ou Defensoria Pública, e informe o descumprimento.
+- **Documente:** guarde laudos, encaminhamentos e a data de cada ida ao hospital.
+- **Piora do quadro:** peça o registro por escrito do atendimento e leve junto.
+:::
+
+## O que muda agora
+Sem data na rede pública, a família organizou uma vaquinha para pagar o exame particular, estimado em R$ 15 mil. Falta o hospital explicar a demora e dizer quando vai cumprir a decisão. Em outubro, o G1 contou um caso parecido na cidade: a transferência saiu no mesmo dia da reportagem.
