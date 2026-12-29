@@ -1,0 +1,1218 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 33
+data: 29/12/2026
+dia_coberto: segunda-feira, 28 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6691 | -0,15% sobre 24/12/2026 | Banco Central, 28/12/2026 |
+| Dólar comercial | R$ 5,6780 | +0,00% | Yahoo Finanças (teste), 01h57 |
+| Ibovespa | 166.997 pontos | +0,01% | Yahoo Finanças (teste), 18h18 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Mundo ===
+Título: Ataque dos EUA a Cuba atinge instalação militar e estaleiro naval
+Deram: G1, Folha, Estadão, Vatican News, Valor, JOTA, CNN Brasil, BBC Brasil, Agência Brasil, Poder360 (10 veículos)
+Polêmica: 🔥🔥🔥 (critica, reage, protesto, ataca, ataque)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: A operação militar iniciada durante a madrugada teve como alvo o porto de Havana, deixando uma pessoa ferida. Trump: “Sucesso total”. Díaz-Canel: ataque “injustificado”; Cuba “não adquiriu nem desenvolveu armas ofensivas” para atacar o território norte-americano e não o fará “no futuro”. Entre as primeiras reações estão as do Irã e da Rússia, que falam de “agressão”. Para o Brasil, “atacar Cuba significa atacar a soberania de toda a América Latina”. A Santa Sé acompanha com atenção a situação. Leia tudo
+Links: Vatican News: https://www.vaticannews.va/pt/mundo/news/2026-12/ataque-eua-cuba.html | Agência Brasil: https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/embaixador-apela-para-paises-deterem-guerra-de-trump-contra-cuba | G1: https://g1.globo.com/mundo/noticia/2026/12/28/trump-anuncia-ataque-militar-dos-eua-contra-cuba.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/amorim-diz-que-ataque-dos-eua-viola-carta-da-onu-e-que-ilha-nao-e-venezuela.shtml
+
+--- Texto da reportagem (Vatican News) ---
+Um ataque “de precisão”. Foi assim que Donald Trump descreveu a ação realizada na madrugada desta segunda-feira pelas Forças Armadas dos Estados Unidos contra Cuba, “para eliminar seu programa de drones e mísseis ofensivos”, escreveu o presidente estadunidense em uma publicação em suas redes sociais, referindo-se a “um programa de grande envergadura”. A operação, ordenada pelo próprio Trump, resultou na destruição da “instalação militar” e do “estaleiro naval” no porto de Havana, onde — segundo Washington — “o regime cubano construía, montava e testava diversos drones de ataque, tanto anfíbios quanto aéreos, capazes de ameaçar diretamente os Estados Unidos”.
+
+O presidente estadunidense — que no momento da ação militar se encontrava com o secretário de Estado, de origem cubana, Marco Rubio, na residência de Mar-a-Lago, na Flórida — classificou o ataque como um “sucesso total”. Garantiu que, após o ocorrido, as autoridades cubanas estão dispostas “a dialogar”, mas, ao mesmo tempo, ameaçou realizar um ataque “ainda mais poderoso e severo” em caso de reação por parte de Havana. Em seguida, declarou que “os Estados Unidos estão prontos, dispostos e em condições de ajudar” a ilha caribenha a “tornar-se livre, feliz e próspera”. No mesmo tom foram as declarações de Rubio, que dirigiu seu pensamento ao povo cubano, até agora — segundo afirmou — “condenado à opressão e à pobreza”.
+
+De acordo com o jornal The New York Times , o ataque teria ocorrido também após meses de pressão de Washington sobre os dirigentes de Havana para que partissem para o exílio, uma opção que — segundo o jornal — teria sido descartada por considerarem pouco crível a ameaça dos Estados Unidos.
+
+Nos últimos dois dias, porém, a tensão havia aumentado vertiginosamente, quando o navio de guerra Hershel “Woody” Williams , com soldados e helicópteros a bordo, teria sido avistado a 12 quilômetros da costa cubana e os voos de monitoramento dos Estados Unidos sobre a ilha teriam se intensificado, com os fuzileiros navais prontos para exercícios em Guantánamo. As Forças Armadas dos Estados Unidos também teriam transferido 19 aviões-tanque de diversas bases dos Estados Unidos para a Flórida, a pouca distância de Cuba.
+
+Apenas no domingo, aliás, um expressivo número de parlamentares de ambos os partidos no Congresso havia se manifestado contra uma ação militar na ilha, por não considerar Cuba “uma ameaça à segurança dos Estados Unidos”.
+
+Por sua vez, o presidente cubano, Miguel Díaz-Canel, em uma publicação nas redes sociais, falou de um ataque “limitado” e “injustificado” por parte dos Estados Unidos, que deixou um ferido e causou danos às infraestruturas atingidas, esclarecendo que seu país “não adquiriu nem desenvolveu armas ofensivas” para atacar o território estadunidense e não o fará “no futuro”.
+
+Pouco antes, o ministro das Relações Exteriores de Havana, Bruno Rodríguez Parrilla, havia apresentado a primeira reação oficial do governo, denunciando “uma agressão contra Cuba” e ressaltando o “legítimo direito” da nação de “defender seu povo, sua soberania e sua independência”.
+
+O Irã, por meio do porta-voz do Ministério das Relações Exteriores, Esma&iuml;l Bagha&iuml;, condenou o que definiu como “a agressão militar” dos Estados Unidos contra Cuba. De Moscou, Yuri Ushakov, assessor do presidente da Federação Russa para a política externa, definiu o ataque como um “ato de agressão injustificado”.
+
+A embaixada da Federação Russa na ilha caribenha, em uma nota, informou que acompanha “com atenção” os desdobramentos da situação, recomendando aos cidadãos russos que “evitem as áreas próximas a instalações militares ou governamentais”, mantenham “uma reserva de alimentos e água potável” e se certifiquem de “que seus telefones permaneçam carregados”.
+
+No Brasil, José Guimarães, ministro das Relações Institucionais do governo do presidente Luiz Inácio Lula da Silva, declarou que “atacar Cuba significa atacar a soberania de toda a América Latina”.
+
+Em um país que atravessa uma grave crise econômica, energética e humanitária, marcada por apagões prolongados, forte escassez de alimentos e medicamentos, contração do PIB e pobreza que atinge cerca de 90% da população, em um contexto de sanções norte-americanas ainda mais endurecidas neste ano, o arcebispo de Santiago de Cuba, dom Juan Gabriel Díaz Ruiz, havia exortado, na homilia da Missa do dia de Natal, a não deixar “espaço” à angústia, ao desespero, ao medo e ao desânimo, rezando pela “alegria profunda que brota do Senhor” e que se realiza “também em meio e até mesmo por meio das situações difíceis, dos sofrimentos e das incertezas” da vida cotidiana.
+
+Já nos últimos meses, Leão XIV havia dirigido seu pensamento ao povo cubano, após receber “com grande preocupação” notícias sobre o aumento das tensões entre Cuba e os Estados Unidos, “dois países vizinhos”, como afirmou no Angelus de 1&deg; de fevereiro.
+
+O Papa uniu-se, então, à mensagem dos bispos locais, “convidando todos os responsáveis a promover um diálogo sincero e eficaz, para evitar a violência e toda ação” que pudesse aumentar o sofrimento da população.
+
+--- Texto da reportagem (Agência Brasil) ---
+O embaixador de Cuba no Brasil, Víctor Manuel Cairo Palomo, apelou, nesta segunda-feira (28), para que a Organização das Nações Unidas (ONU) e os países mais influentes do mundo atuem para deter a guerra do presidente dos Estados Unidos (EUA), Donald Trump, contra Cuba.
+
+“A comunidade internacional tem o dever de pôr fim a esse crime contra Cuba”, disse o diplomata, destacando a importância do Brics e do Conselho de Segurança da ONU para barrar uma guerra no Caribe.
+
+“A comunidade internacional, em especial os países do Brics, do Conselho de Segurança e outros muito influentes, pode desempenhar um papel fundamental em deter os planos de guerra contra Cuba”, afirmou Víctor Palomo.
+
+Em coletiva de imprensa, em Brasília, o diplomata cubano chamou a justificativa dos EUA de que Cuba seria uma ameaça à segurança dos norte-americanos de “mentira”.
+
+“Convocamos a sociedade civil e os movimentos sociais e políticos a condenar a agressão contra Cuba. Cabe aos líderes, aos povos, às pessoas de bem do mundo evitar esta guerra e utilizar tudo o que estiver ao seu alcance para que o governo dos EUA ponha fim ao castigo coletivo e ao genocídio contra o povo cubano”, destacou.
+
+O embaixador cubano Víctor Palomo ainda agradeceu a posição do governo brasileiro que condenou a agressão militar de Washington contra a ilha caribenha.
+
+“Reitero meu agradecimento ao governo brasileiro com um posicionamento muito forte de condena à agressão contra o povo”, disse.
+
+O diplomata Palomo conversou, por telefone, com o assessor especial da presidência da República do Brasil, embaixador Celso Amorim, que lhe informou que o Brasil solicitará uma reunião de emergência do Conselho de Segurança da ONU para discutir a agressão dos EUA contra Cuba.
+
+Para o diplomata cubano em Brasília, os EUA atuam como um “Estado delinquente” que viola o direito internacional utilizando a força militar e o poder econômico.
+
+“Não é possível aceitar que o país queira impor ao resto do mundo suas condições porque hoje é Cuba, e amanhã? Quem pode ser amanhã?”.
+
+O embaixador Víctor Palomo classificou o bombardeio dos EUA de “agressão injustificada”, alegando que o país caribenho não poderia ser uma ameaça à segurança da principal potência do planeta.
+
+“Os Estados Unidos são a maior potência global do ponto de vista nuclear. Como um país pequeno como Cuba pode ser uma ameaça para os EUA? É uma mentira”, argumentou.
+
+O representante de Havana alertou que o expansionismo dos EUA terá consequências para toda América Latina e o mundo, não apenas para Cuba e citou a agressão à Venezuela, ao Irã e as ameaças contra outros países.
+
+“A ameaça de agressão ao Panamá, com o canal de Panamá, a Groenlândia, pelo território de Groenlândia, tudo isso forma parte do expansionismo do EUA. Os pretextos são muitos”, acrescentou.
+
+Após bombardear um estaleiro em Havana, o presidente dos EUA, Donald Trump, afirmou, sem apresentar provas, que Cuba estaria desenvolvendo um programa de armas e drones que colocariam em risco a segurança dos norte-americanos.
+
+Em resposta ao ataque, Cuba rompeu relações diplomáticas com a Casa Branca e pediu reunião de emergência da ONU para discutir a agressão dos EUA contra a ilha, classificando as justificativas de Trump como “falsas”.
+
+Cuba sofre um bloqueio econômico dos EUA há quase sete décadas. Com o início do segundo mandato do presidente Donald Trump, o bloqueio ficou mais restrito com as ameaças aos países que fornecerem petróleo à ilha. O endurecimento do bloqueio tem deteriorado as condições da população de quase nove milhões de pessoas.
+
+=== NOTÍCIA 2 · editoria sugerida: Direito ===
+Título: Moraes nega visita de Silas Malafaia a Bolsonaro em prisão domiciliar
+Deram: G1, Estadão, Folha, Valor, Agência Brasil (5 veículos)
+Polêmica: 🔥🔥🔥 (redução de pena, critica, ataque, veta)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), negou nesta segunda-feira (28) pedido do pastor Silas Malafaia (foto) para visitar o ex-presidente Jair Bolsonaro na prisão domiciliar. O ministro decidiu vetar a visita por entender que o encontro teria “finalidade política”. Notícias relacionadas: Moraes nega redução de pena ao ex-deputado Daniel Silveira. Moraes reduz pena de mais 47 condenados pelos ataques de 8 de janeiro. Fachin propõe mudar regimento para conter guerra de liminares no STF. Moraes explicou que Bolsonaro está com os direitos políticos suspensos em virtude...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/moraes-nega-visita-de-silas-malafaia-bolsonaro-em-prisao-domiciliar | G1: https://g1.globo.com/politica/noticia/2026/12/28/moraes-ve-finalidade-politica-e-veta-visita-de-silas-malafaia-a-jair-bolsonaro.ghtml | Estadão: https://www.estadao.com.br/politica/moraes-ve-finalidade-politica-e-nao-autoriza-visita-de-malafaia-a-bolsonaro-na-prisao-domiciliar-nprp/ | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/moraes-rejeita-visita-de-malafaia-a-bolsonaro-apos-pastor-criticar-filhos-do-ex-presidente.shtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), negou nesta segunda-feira (28) pedido do pastor Silas Malafaia (foto) para visitar o ex-presidente Jair Bolsonaro na prisão domiciliar.
+
+O ministro decidiu vetar a visita por entender que o encontro teria “finalidade política”.
+
+Moraes explicou que Bolsonaro está com os direitos políticos suspensos em virtude da condenação definitiva na ação penal da trama golpista e não pode realizar atividade político-partidária.
+
+“Na presente hipótese, a defesa não apresentou fundamentos específicos para as visitas. Contudo, é fato notório que a reunião com Silas Malafaia envolve disputa no âmbito do espectro político vinculado ao sentenciado, conforme fartamente noticiado pela imprensa”, justificou.
+
+No ano passado, Bolsonaro foi condenado pelo Supremo a 27 anos e três meses de prisão pelos crimes de organização criminosa armada, tentativa de abolição violenta do Estado Democrático de Direito, golpe de Estado, dano qualificado pela violência e grave ameaça e deterioração de patrimônio tombado.
+
+Atualmente, o ex-presidente cumpre prisão domiciliar por razões de saúde.
+
+Pelas redes sociais, Silas Malafaia criticou a decisão de Moraes e reiterou apoio ao ex-presidente.
+
+“Meu amigo Bolsonaro, conte sempre com as minhas orações e o meu apoio, independente se posso ou não visitá-lo”, afirmou.
+
+--- Texto da reportagem (G1) ---
+O ministro Alexandre de Moraes, do STF, barrou a visita do pastor Silas Malafaia a Jair Bolsonaro. O ex-presidente cumpre prisão domiciliar.
+
+Moraes argumentou que o encontro teria finalidade política. Ele destacou que Bolsonaro está com direitos políticos suspensos por condenação de 27 anos e 3 meses.
+
+O ministro afirmou que o pedido contraria a Constituição. Segundo ele, a solicitação pretendia autorizar Bolsonaro a exercer direitos políticos e realizar atividade partidária.
+
+Na mesma decisão, Moraes autorizou que o ex-presidente receba, nesta terça-feira (29), a visita do padre Paulo Marcelo, que atua em Pirenópolis (GO).
+
+O ministro Alexandre de Moraes , do Supremo Tribunal Federal ( STF ), barrou uma visita do pastor Silas Malafaia ao ex-presidente Jair Bolsonaro , que está em prisão domiciliar.
+
+Moraes entendeu que o encontro teria finalidade política e destacou que Bolsonaro está com os direitos políticos suspensos em razão da condenação a 27 anos e três meses de prisão por liderar atos golpistas .
+
+O ministro afirmou que a defesa não apresentou fundamentos específicos para justificar a visita. E acrescentou que é fato notório que o encontro com Malafaia teria como pano de fundo disputas no segmento político ao qual Bolsonaro está vinculado.
+
+“Não há, portanto, qualquer dúvida sobre a finalidade política da reunião solicitada com o pastor Silas Malafaia”, escreveu o ministro.
+
+Segundo Moraes, o pedido contraria regra prevista na Constituição Federal, “pois pretende que se autorize o sentenciado, mesmo durante a execução de sua pena privativa de liberdade imposta em decisão transitada em julgado, a exercer parcialmente seus direitos políticos, realizando flagrante atividade político-partidária, com reuniões e articulações para diretamente atuar na coordenação decisória de seu campo político”.
+
+Na mesma decisão, Moraes autorizou que Bolsonaro receba, nesta terça-feira (29), a visita do padre Paulo Marcelo, que atua em Pirenópolis (GO).
+
+Silas Malafaia e Jair Bolsonaro em imagem de junho de 2025 — Foto: Gabriel Silva/Estadão Conteúdo
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO: Corretor descola de toboágua durante descida de 41 metros: ‘Sensação de morte’
+
+Gustavo Scarpa desabafa e explica por que não se apresentou ao Atlético-MG
+
+Maiara compartilha cliques se refrescando em Goiás e ganha elogios após noivado
+
+Onda de calor ganha força em SP nesta terça; Sul tem risco de temporais
+
+Gilmar Mendes cobra explicações sobre suspeita de penduricalhos no Tribunal de Contas do DF
+
+Minas Gerais lidera lista de cidades suscetíveis a enxurradas e inundações
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Brasil condena ataque dos EUA a Cuba e manifesta preocupação com consequências humanitárias da ofensiva de Trump
+Deram: G1, Folha, BBC Brasil, Valor, InfoMoney (5 veículos)
+Polêmica: 🔥🔥 (ataque, derruba)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: Brasil condena ataque dos EUA a Cuba e manifesta preocupação com consequências humanitárias O governo brasileiro condenou "nos mais veementes termos", nesta segunda-feira (28), os ataques militares realizados pelos Estados Unidos contra Cuba. Em nota oficial divulgada pelo Ministério das Relações Exteriores, o Brasil classificou a ofensiva ordenada pelo presidente norte-americano Donald Trump como uma "flagrante violação do direito internacional e da Carta das Nações Unidas" e manifestou grave preocupação com as consequências humanitárias da ação. No comunicado, a diplomacia do Brasil disse...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/28/nota-itamaraty-ataque-dos-eua-a-cuba.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/russia-chama-ataque-a-cuba-de-pretexto-para-derrubar-regime-e-china-condena-ofensiva-dos-eua.shtml | BBC Brasil: https://www.bbc.com/portuguese/articles/cqkggy1kdkmjo?at_medium=RSS&at_campaign=rss | Valor: https://valor.globo.com/brasil/noticia/2026/12/28/brasil-canada-e-mexico-expressam-profunda-preocupacao-com-situacao-em-cuba.ghtml
+
+--- Texto da reportagem (G1) ---
+O governo brasileiro condenou os ataques militares dos EUA contra Cuba. O Itamaraty classificou a ação de Donald Trump como violação do direito internacional.
+
+Em nota, o Brasil manifestou preocupação com as consequências humanitárias e cobrou o fim do embargo à ilha. O país pediu a imediata cessação das hostilidades.
+
+O assessor Celso Amorim classificou a ofensiva norte-americana como a 'pior possível'. Ele alertou que a ação viola o direito internacional e pode gerar consequências graves.
+
+Nesta segunda, Trump anunciou o ataque contra alvos militares no Porto de Havana. O presidente dos EUA ameaçou realizar ataques mais severos caso Cuba responda.
+
+Brasil condena ataque dos EUA a Cuba e manifesta preocupação com consequências humanitárias
+
+O governo brasileiro condenou "nos mais veementes termos", nesta segunda-feira (28), os ataques militares realizados pelos Estados Unidos contra Cuba .
+
+Em nota oficial divulgada pelo Ministério das Relações Exteriores, o Brasil classificou a ofensiva ordenada pelo presidente norte-americano Donald Trump como uma "flagrante violação do direito internacional e da Carta das Nações Unidas" e manifestou grave preocupação com as consequências humanitárias da ação.
+
+No comunicado, a diplomacia do Brasil disse que o país tem compromisso com os princípios da soberania, da integridade territorial e da autodeterminação dos povos. E rejeitou qualquer tentativa de ingerência em assuntos internos por meio da força.
+
+O Itamaraty também destacou que a operação militar agrava os efeitos do embargo imposto à ilha e voltou a cobrar o fim das sanções.
+
+"O Brasil também está gravemente preocupado com as consequências humanitárias desses ataques, que agravam ainda mais os efeitos devastadores do bloqueio unilateral e ilegal imposto a Cuba . Reiteramos nosso apelo pelo imediato levantamento do bloqueio econômico, comercial e financeiro contra Cuba, em conformidade com as resoluções pertinentes da Assembleia Geral das Nações Unidas", diz trecho da nota.
+
+O governo brasileiro afirmou que a América Latina e o Caribe são uma "zona de paz" e pediu a "imediata cessação das hostilidades" e a busca por uma solução pacífica por meio do diálogo e da diplomacia.
+
+No documento, o governo ainda prestou solidariedade ao povo cubano e defendeu o direito da sociedade de determinar o próprio destino político, econômico e social sem interferências externas.
+
+Mais cedo, nesta segunda-feira, o assessor especial da Presidência para Assuntos Internacionais, Celso Amorim, já havia se manifestado sobre o episódio.
+
+Em declaração ao g1 , Amorim classificou a ofensiva norte-americana como a "pior possível" , afirmou que a ação viola o direito internacional e alertou que o ataque pode gerar "consequências graves".
+
+Em nota, o presidente da Câmara, Hugo Motta (Republicanos-PB) também condenou o que chamou de ataques militares "injustificados".
+
+"A Câmara dos Deputados reafirma seu compromisso com o direito internacional, o respeito à soberania das nações e à autodeterminação dos povos, em consonância com os princípios da Constituição Federal. A América Latina e o Caribe devem permanecer uma zona de paz, onde as controvérsias sejam resolvidas pelo diálogo", afirmou Motta.
+
+Donald Trump anunciou uma operação militar contra Cuba e declarou que as Forças Armadas americanas e o Comando Sul destruíram uma instalação militar e um estaleiro naval no Porto de Havana.
+
+De acordo com o presidente dos EUA, o alvo do chamado "ataque de precisão" era um programa cubano de drones e mísseis ofensivos, que poderiam ameaçar o território, navios, rotas marítimas e aeronaves norte-americanas.
+
+Trump classificou a operação como "completamente bem-sucedida" e ameaçou realizar ataques ainda mais severos caso o governo cubano responda com ações ofensivas.
+
+A Embaixada de Cuba no Brasil classificou o ataque dos Estados Unidos contra o país como "um ato de agressão injustificado" e uma "violação flagrante do Direito Internacional e da Carta das Nações Unidas".
+
+Em nota oficial, a representação diplomática afirmou que a ação fere a soberania e a integridade territorial cubana e contraria os princípios fundamentais da paz e da segurança internacionais.
+
+A Embaixada disse ainda que Cuba não representa ameaça aos Estados Unidos ou a outras nações, e disse acreditar que tanto o povo norte-americano quanto a comunidade internacional "condenarão esse ato criminoso".
+
+Coluna de fumaça sobre uma base da Marinha cubana em Havana, capital de Cuba, em 28 de dezembro de 2026, após os EUA anunciarem ataque aéreo contra o país. — Foto: Adalberto Roque/AFP
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO: Corretor descola de toboágua durante descida de 41 metros: ‘Sensação de morte’
+
+Gustavo Scarpa desabafa e explica por que não se apresentou ao Atlético-MG
+
+Maiara compartilha cliques se refrescando em Goiás e ganha elogios após noivado
+
+Onda de calor ganha força em SP nesta terça; Sul tem risco de temporais
+
+Gilmar Mendes cobra explicações sobre suspeita de penduricalhos no Tribunal de Contas do DF
+
+Minas Gerais lidera lista de cidades suscetíveis a enxurradas e inundações
+
+--- Texto da reportagem (Folha) ---
+Formado em Ciências Sociais e mestre em Demografia pela Universidade Estadual de Campinas (Unicamp), foi trainee da Folha em 2018 e redator da Primeira Página . No jornal desde 2019, foi enviado especial à fronteira Brasil-Venezuela após ação dos EUA em Caracas, em 2026, e realizou coberturas na índia e em Israel . Repórter durante a pandemia da Covid-19 , coeditou a cobertura da morte de Pelé e foi redator nas comemorações dos 100 anos da Folha . \r\n", "image": "https://f.i.uol.com.br/fotografia/2022/03/25/1648260700623e765c1e93e_1648260700_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/guilherme-botacini.shtml"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885821456803006", "articlePublishTime": "2026-12-28T09:04:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Guilherme Botacini", "categories": "Mundo", "hierarchy": "/mundo/", "section": "Mundo", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+A Rússia e a China condenaram o ataque dos Estados Unidos a Cuba nesta segunda-feira (28) e classificaram o ato de violação do direito internacional .
+
+"A Federação Russa condena veementemente o uso ilegal, premeditado e inteiramente injustificado da força contra um Estado-membro soberano e independente da ONU , em violação aos princípios e às normas fundamentais do direito internacional", afirmou o ministério das Relações Exteriores de Moscou em nota.
+
+A Rússia afirmou ainda que a "responsabilidade pelas consequências adversas da crise recai integralmente sobre a Casa Branca, que ignora abertamente as graves implicações de medidas tão imprudentes para os próprios norte-americanos e para a região como um todo."
+
+A nota chama também o ataque a uma instalação militar em Havana de pretexto. "As intenções dos EUA são claras e foram declaradas abertamente: desmantelar o atual sistema político legítimo de Cuba, que se recusou a se curvar aos ditames da força e do hegemonismo", afirma a chancelaria de Moscou.
+
+Já a China se manifestou brevemente por meio de um porta-voz. "Os EUA voltaram a usar a força contra um Estado soberano. Trata-se de uma grave violação do direito internacional, da soberania de Cuba e dos propósitos e princípios da Carta das Nações Unidas", diz o porta-voz da chancelaria.
+
+"Esse ato ameaça a paz e a segurança na América Latina , na região do Caribe e além. A China condena veementemente esse ato. Instamos os EUA a interromper imediatamente suas operações militares, o bloqueio e as sanções, bem como outras formas de coerção e pressão contra Cuba. A China trabalhará com a comunidade internacional para apoiar firmemente Cuba na defesa de sua soberania e segurança nacionais", afirmou.
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Troca de presentes? Procon-SP orienta consumidores sobre direitos após compras no Natal
+Deram: Procon-SP (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (procon, consumidor). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: notícias & releases Troca de presentes? Procon-SP orienta consumidores sobre direitos após compras no Natal Compras online permitem desistência em até sete dias; nas lojas físicas, a troca de presentes depende das condições oferecidas pelo estabelecimento Publicado em Depois do Natal, aumentam as dúvidas dos consumidores sobre a possibilidade de desistir de uma compra ou […]
+Links: Procon-SP: https://www.procon.sp.gov.br/troca-de-presentes-procon-sp-orienta-consumidores-sobre-direitos-apos-compras-no-natal/
+
+--- Texto da reportagem (Procon-SP) ---
+Rua Conselheiro Furtado, n.º 503 - Liberdade São Paulo/SP - CEP: 01511-000 Atendimento das 9h às 17h (necessário agendamento)
+
+Rua Conselheiro Furtado, n.º 503 - Liberdade São Paulo/SP - CEP: 01511-000 Atendimento das 9h às 17h (necessário agendamento)
+
+Depois do Natal, aumentam as dúvidas dos consumidores sobre a possibilidade de desistir de uma compra ou trocar produtos que não agradaram, não serviram ou foram adquiridos para presentear alguém. O Procon-SP orienta que existem diferenças entre o direito de arrependimento e a troca de produtos, com regras específicas conforme a modalidade da compra e a existência de problemas na mercadoria.
+
+Nas compras realizadas fora do estabelecimento comercial, o consumidor tem direito de arrependimento e pode desistir da aquisição em até sete dias, sem precisar apresentar justificativa – afinal, não teve acesso direto ao produto em mãos. O prazo começa a contar da assinatura do contrato ou do recebimento do produto, conforme o caso. Nessas situações, o consumidor tem direito à devolução integral dos valores pagos, inclusive eventuais despesas com frete, sem cobrança de multa ou encargos. A desistência deve ser formalizada nos canais de atendimento do fornecedor.
+
+Já nas compras presenciais, realizadas em lojas físicas, não existe previsão legal do direito ao arrependimento por simples mudança de ideia. Se o produto não apresentar problemas, o estabelecimento não é obrigado a aceitar a devolução ou realizar a troca por motivos como tamanho inadequado, cor, modelo ou preferência pessoal.
+
+No entanto, muitas lojas oferecem essa possibilidade como forma de bom relacionamento com os clientes. Assim, uma vez anunciadas, as condições devem ser respeitadas. O consumidor precisa ser informado previamente sobre o prazo para a troca e eventuais exigências, como apresentação da nota fiscal ou etiqueta, conservação do produto sem sinais de uso e disponibilidade de estoque.
+
+É comum, após as festas de fim de ano, que consumidores procurem as lojas para trocar roupas, calçados, acessórios e outros presentes que não serviram ou não agradaram a quem recebeu. Quando não há vício no produto, a troca depende da política comercial do estabelecimento.
+
+Por isso, o Procon-SP recomenda que, antes de comprar um presente, o consumidor consulte se a loja realiza trocas e solicite o registro das condições na nota fiscal, no comprovante de compra ou em outro documento.
+
+Quando o produto apresenta algum vício, os direitos do consumidor são garantidos pelo Código de Defesa do Consumidor. O fornecedor tem, em regra, até 30 dias para solucionar o problema. Se isso não ocorrer nesse prazo, o consumidor poderá escolher entre a substituição por outro produto da mesma espécie, a restituição do valor pago ou o abatimento proporcional do preço.
+
+Em situações específicas, como no caso de produtos essenciais ou quando a extensão do defeito comprometer as características do produto ou diminuir seu valor, o consumidor pode exigir imediatamente uma dessas alternativas.
+
+Os prazos para reclamar de problemas aparentes ou de fácil constatação são de 30 dias para produtos não duráveis e 90 dias para produtos duráveis. Nos casos de vícios ocultos, que não podem ser identificados imediatamente, a contagem começa quando o problema fica evidenciado.
+
+O Procon-SP recomenda que os consumidores guardem notas fiscais, comprovantes de pagamento, anúncios e demais documentos relacionados à compra. Nas aquisições pela internet, também é importante salvar as confirmações dos pedidos, e-mails e registros das conversas com o fornecedor.
+
+Antes de realizar uma compra, especialmente quando se trata de presentes, é importante verificar as condições de troca e os prazos oferecidos pelo estabelecimento. Em caso de problemas ou dúvidas sobre os direitos previstos no Código de Defesa do Consumidor, os consumidores paulistas podem consultar os canais de atendimento do Procon-SP pelo site www.procon.sp.gov.br.
+
+O Procon-SP tem como missão principal equilibrar e harmonizar as relações entre consumidores e fornecedores. Tendo por objetivo elaborar e executar a política de proteção e defesa dos consumidores do Estado de São Paulo.
+
+Rua Conselheiro Furtado, n.º 503 - Liberdade - São Paulo/SP - CEP: 01511-000 Horários de Atendimento: de segunda a sexta das 9h às 17h | Telefone: (11) 3824-7000
+
+Agosto Agosto Agosto Setembro Setembro Setembro Setembro Outubro Outubro Outubro Outubro Novembro Novembro Novembro Novembro Dezembro Dezembro Dezembro Dezembro × Selecione a Consulta de Protocolo que deseja realizar: CONSUMIDOR FORNECEDOR × FAQ FORNECEDORES
+
+1. O estabelecimento que aceita vale-refeição pode restringir data e horário para que o cartão seja utilizado?
+
+Não. A Lei Estadual 15.060, de 01.07.2013, proíbe a restrição de dia, data ou horário para os estabelecimentos que aceitam o pagamento através de vale-refeição.
+
+Caso o uso do cartão não seja permitido em dia, data ou horário informado pelo estabelecimento, o consumidor poderá apresentar a questão para apreciação do setor de fiscalização do órgão de defesa do consumidor da sua cidade.
+
+É permitida a reprodução parcial ou total deste material desde que citada a fonte.
+
+Muitos dos problemas que os consumidores apresentam com alimentos podem ser evitados se este observar alguns cuidados na compra de alimentos.
+
+Alimentos perecíveis como carnes, iogurtes, queijos e outros produtos que necessitem de refrigeração devem ser adquiridos por último e levados à refrigeração o mais breve possível. Utilizar bolsas ou caixas térmicas para acondicionar os produtos durante o transporte é uma boa opção.
+
+Preste atenção às condições gerais de higiene do estabelecimento: as instalações e os utensílios devem estar limpos e os funcionários que manipulam os alimentos devem estar devidamente uniformizados com proteção no cabelo, usando luvas e não estar fumando.
+
+=== NOTÍCIA 5 · editoria sugerida: Rio de Janeiro ===
+Título: IPVA de uma Ferrari no RJ pode passar de R$ 770 mil em 2027, mais que o valor de 12 Kwids
+Deram: O Globo Rio (1 veículo)
+Polêmica: 🔥 (mais caro)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, isenção, quem tem direito, idosa, motorista, categoria). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Some o valor de 12 Renault Kwid Zen 2 fabricados em 2026. Acrescente R$ 238,25. O resultado, R$ 747.718,25, é quanto custaria pagar à vista o IPVA de uma única Ferrari Daytona SP3 de 2024 no estado do Rio em 2027. VÍDEO: Câmera de segurança registra homem ateando fogo em loja no Méier; incêndio matou dois bombeiros Da régua ao algoritmo: em 130 anos, identificação facial no Estado do Rio saiu das fichas de papel para o computador Na tabela de valores venais da Secretaria de Estado de Fazenda do Rio, cada Kwid é avaliado em R$ 62.290. Juntos, os 12 somam R$ 747.480. Sem o desconto de 3% para a...
+Links: O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/28/ipva-de-uma-ferrari-no-rj-pode-passar-de-r-770-mil-em-2027-mais-que-o-valor-de-12-kwids.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+Some o valor de 12 Renault Kwid Zen 2 fabricados em 2026. Acrescente R$ 238,25. O resultado, R$ 747.718,25, é quanto custaria pagar à vista o IPVA de uma única Ferrari Daytona SP3 de 2024 no estado do Rio em 2027.
+
+VÍDEO: Câmera de segurança registra homem ateando fogo em loja no Méier; incêndio matou dois bombeiros Da régua ao algoritmo: em 130 anos, identificação facial no Estado do Rio saiu das fichas de papel para o computador
+
+Na tabela de valores venais da Secretaria de Estado de Fazenda do Rio, cada Kwid é avaliado em R$ 62.290. Juntos, os 12 somam R$ 747.480. Sem o desconto de 3% para a cota única, o imposto sobre a Ferrari chegaria a R$ 770.843,56, o mais alto entre os modelos da tabela.
+
+A Daytona SP3, avaliada em R$ 19.271.089, custa pouco mais da metade de outra Ferrari da lista. A LaFerrari de 2016 tem valor venal de R$ 36.668.995, o maior da tabela. Ainda assim, seu IPVA ficaria em cerca de R$ 550 mil, quase R$ 221 mil a menos.
+
+Novas formas de morar: No Rio, onde um em cada cinco idosos vive sozinho, novas formas de moradia aliam economia, companhia e autonomia
+
+A diferença está na motorização. Com um V12 a gasolina, a Daytona SP3 tem alíquota de 4%. Já a LaFerrari combina um motor a combustão com outro elétrico. Como híbrida, tem alíquota de 1,5%.
+
+Quer fazer a mesma conta para o seu carro? Na calculadora do GLOBO, digite o valor venal indicado na tabela da Fazenda para a versão e o ano de fabricação do veículo. Em seguida, escolha a categoria que corresponde à motorização do carro.
+
+Os dez carros estão em ordem decrescente de valor venal. Para cada versão, foi escolhido o ano de fabricação com a maior avaliação. As estimativas de IPVA não incluem o desconto de 3% para pagamento à vista.
+
+A Ferrari LaFerrari de 2016 tem o maior valor venal da lista, de R$ 36.668.995. A alíquota de 1,5% para híbridos deixaria o IPVA em R$ 550.034,93. A Ferrari Daytona SP3 de 2024 é avaliada em R$ 19.271.089. Com alíquota de 4%, o imposto chegaria a R$ 770.843,56, o mais alto entre os dez modelos. Para o Aston Martin Valhalla de 2026, a alíquota de 1,5% sobre o valor venal de R$ 13.659.937 resultaria em IPVA de R$ 204.899,06. O Porsche 918 Spyder de 2015 vale R$ 12.381.485 na tabela da Fazenda. Com alíquota de 1,5%, o imposto seria de R$ 185.722,28. O McLaren P1 Coupé de 2014 tem valor venal de R$ 11.767.514. A alíquota de 1,5% levaria o IPVA a R$ 176.512,71. O Ford GT de 2020, avaliado em R$ 10.004.972, teria o terceiro maior IPVA da lista. Com alíquota de 4%, a conta ficaria em R$ 400.198,88. A Lamborghini Aventador SVJ Roadster de 2022 tem valor venal de R$ 9.623.571. Com a alíquota de 4%, o IPVA seria de R$ 384.942,84. Para a Ferrari 812 Competizione de 2024, a alíquota de 4% sobre a avaliação de R$ 8.738.362 resultaria em imposto de R$ 349.534,48. A Lamborghini Aventador SVJ de 2021 é avaliada em R$ 8.534.843. Com alíquota de 4%, o IPVA chegaria a R$ 341.393,72. A Lamborghini Aventador Ultimae Roadster de 2022 vale R$ 8.277.554 na tabela estadual. Com a alíquota de 4%, o imposto ficaria em R$ 331.102,16.
+
+A tabela da Fazenda serve de referência para o cálculo do IPVA. Ela não informa quantos exemplares de cada versão estão emplacados no estado nem quanto foi efetivamente cobrado dos donos.
+
+Réveillon no Rio 2027: o que você precisa saber para se planejar para a virada do ano em Copacabana
+
+Quem pagar em cota única até o vencimento terá desconto de 3%. Também é possível dividir o imposto em três parcelas, sem desconto. A primeira vence na mesma data da cota única.
+
+Nos primeiros dias de janeiro, o motorista poderá emitir o Documento de Arrecadação do Estado do Rio de Janeiro (Darj). A Fazenda orienta a digitar ipva2027.fazenda.rj.gov.br no navegador, para evitar páginas falsas. No portal, basta escolher “Emissão DARJ IPVA” e informar o número do Registro Nacional de Veículos Automotores (Renavam).
+
+O pagamento pode ser feito por Pix em qualquer instituição financeira ou por código de barras no Bradesco, Itaú, Santander e Sicoob. Antes de confirmar o Pix, confira o CNPJ 42.498.675/0001-52 e o nome do favorecido, “SEFAZ RJ – SECRETARIA DE ESTADO DE FAZENDA DO RJ”.
+
+No Rio, veículos com mais de 15 anos de fabricação estão isentos do IPVA. Em 2027, a regra alcança os fabricados até 2011.
+
+A Lei estadual 11.419/2026 elevou para 25 mil Ufir-RJ o limite de valor venal dos veículos novos ou usados para a isenção de pessoas com deficiência, inclusive autistas. O pedido pode ser feito pelo Sistema Eletrônico de Informações (SEI-RJ).
+
+Aos 84 anos, atriz escolheu um imóvel menor na Barra da Tijuca por praticidade
+
+Pela regra da CLT, data é o tempo-limite para depósito da remuneração dos trabalhadores. Sábado entra no cálculo
+
+Depois de visita aos filhos do ex-presidente nos Estados Unidos, dirigente do partido procura forma de ajudar a financiar atividades no exterior
+
+Economista considera crescimento dos atrasos 'assustador', mas diretor do Banco Central afirma que aumento 'não tem sido exponencial'
+
+Raiz mais escura e mechas em tons de bege compõem a proposta, que valoriza a luminosidade dos fios sem abrir mão de um efeito natural. A referência também aparece entre as tendências apontadas pelo Pinterest para o próximo ano
+
+Por que o Vale do Silício está tendo dificuldades para vender sua utopia da inteligência artificial
+
+Influenciadora embarcou em jatinho particular com integrantes de sua equipe e familiares do ex-marido, Zé Felipe, para curtir festival em Japaratinga
+
+Por outro lado, EUA somente recebeu endosso integral dos presidentes da Argentina, Javier Milei, e da Colômbia, Abelardo de La Espriella
+
+Plataforma terá 15 dias para fornecer dados pessoais e registros de acesso dos autores das publicações, segundo decisão da Vara Cível da Pavuna
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 6 · editoria sugerida: Brasil ===
+Título: 'Imposto do pecado': veja quando começa a cobrança e quais produtos serão taxados
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (encarece)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, consumidor, motorista, categoria). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: 'Imposto do Pecado' passa a valer em fevereiro O governo federal sancionou, no dia 16 de dezembro, a Lei nº 15.588/2026, que define as regras de cobrança do Imposto Seletivo, conhecido como "imposto do pecado". Criado pela reforma tributária, o imposto busca encarecer produtos e serviços considerados prejudiciais à saúde ou ao meio ambiente, como cigarros, bebidas alcoólicas e refrigerantes, para desestimular seu consumo. 📱 Favorite o g1 no Google e acompanhe as principais notícias do dia Inicialmente prevista para 2 de fevereiro de 2027, a cobrança foi adiada para 1º de março. O ministro...
+Links: G1: https://g1.globo.com/economia/noticia/2026/12/28/imposto-do-pecado-veja-quando-comeca-a-cobranca-e-quais-produtos-serao-taxados.ghtml
+
+--- Texto da reportagem (G1) ---
+O governo federal publicou na última quarta-feira (16) a Lei nº 15.588/2026, regulamentando o Imposto Seletivo. O texto foi sancionado na terça-feira (15) pelo vice-presidente Geraldo Alckmin.
+
+A cobrança do tributo começará em 2 de fevereiro de 2027. O objetivo é desestimular o consumo de produtos como bebidas alcoólicas, cigarros e refrigerantes.
+
+As alíquotas iniciais de 2027 terão como referência o IPI. O governo federal enviará ao Congresso novas taxas para 2028 até 31 de maio de 2027.
+
+Cigarros e cigarrilhas terão alíquota de 66,7% sobre 15% do preço. Será somado um valor fixo de R$ 3,50 a cada 20 unidades.
+
+Carros de passeio terão alíquota-base de 6,3%. Veículos para pessoas com deficiência, taxistas e caminhões acima de 3,5 toneladas estarão isentos da cobrança.
+
+O governo federal sancionou, no dia 16 de dezembro, a Lei nº 15.588/2026 , que define as regras de cobrança do Imposto Seletivo, conhecido como "imposto do pecado".
+
+Criado pela reforma tributária, o imposto busca encarecer produtos e serviços considerados prejudiciais à saúde ou ao meio ambiente , como cigarros, bebidas alcoólicas e refrigerantes, para desestimular seu consumo.
+
+Inicialmente prevista para 2 de fevereiro de 2027, a cobrança foi adiada para 1º de março. O ministro Dias Toffoli, do Supremo Tribunal Federal ( STF ), homologou no dia 21 o acordo para adiar o início da reforma tributária .
+
+A medida atende a um pedido de entidades empresariais, que solicitaram mais tempo para se adaptar às novas regras. A decisão tem efeito imediato, mas ainda será analisada pelo plenário do Supremo.
+
+No caso das bebidas alcoólicas , as alíquotas variam conforme o tipo e as características da bebida, incluindo o teor alcoólico. Já para os veículos , o percentual poderá aumentar ou diminuir conforme critérios de sustentabilidade, eficiência energética, potência e segurança.
+
+O imposto será cobrado uma única vez sobre cada bem ou serviço, sem acumular a tributação nas diferentes etapas de produção e comercialização.
+
+Mesmo que o Imposto Seletivo tenha sido estruturado para manter uma cobrança semelhante à do IPI, o total de impostos que incidem sobre um produto poderá aumentar ou diminuir em razão das demais mudanças previstas na reforma tributária.
+
+Isso porque, a partir de 2027, outros tributos também passarão por mudanças. Para calcular o impacto da reforma, será necessário comparar as cobranças nos dois sistemas.
+
+Além disso, o valor cobrado pelo Imposto Seletivo fará parte da base de cálculo da CBS e do IBS, além do ICMS durante o período de transição da reforma tributária.
+
+Na prática, isso significa que o valor do Imposto Seletivo também será considerado no cálculo desses outros tributos.
+
+O Imposto Seletivo não substituirá o ICMS, que continuará sendo cobrado normalmente em 2027 e 2028. A partir de 2029, o tributo estadual será reduzido gradualmente até ser extinto em 2033, quando será integralmente substituído pelo IBS.
+
+Para determinar se a carga tributária de um produto aumentará ou diminuirá, será necessário considerar fatores como:
+
+A categoria em que o produto se enquadra para fins de tributação; O local de origem e de destino da mercadoria; O regime tributário da empresa; Os benefícios fiscais disponíveis; Os custos de aquisição das mercadorias; Os créditos tributários que poderão ser usados para abater impostos.
+
+Segundo Celso Guigem, diretor de impostos do Grupo Crowe Macro, embora o Imposto Seletivo tenha como objetivo desestimular o consumo de produtos considerados prejudiciais à saúde ou ao meio ambiente, a cobrança fará parte de um processo mais amplo de substituição de tributos.
+
+“É importante lembrar que muitos desses produtos já possuem uma carga tributária elevada no sistema atual, especialmente em razão da incidência do Imposto sobre Produtos Industrializados (IPI), do PIS, da Cofins e do ICMS”, afirma Guigem.
+
+"O próprio governo federal estruturou as alíquotas iniciais do Imposto Seletivo buscando preservar, em termos médios, a carga tributária atualmente existente em relação ao IPI."
+
+Uma cerveja atualmente sujeita a uma alíquota básica de IPI de 3,9%, por exemplo, passará a ter uma alíquota de Imposto Seletivo de 4,2%.
+
+Segundo o especialista, isso não significa que o preço da cerveja aumentará 4,2%, nem que a diferença de 0,3 ponto percentual entre as alíquotas será repassada diretamente ao consumidor.
+
+Isso porque, além das alíquotas, a reforma tributária altera a forma como os impostos são calculados e cobrados.
+
+O valor sobre o qual o imposto será calculado; Os descontos de impostos que as empresas poderão aproveitar ao longo da cadeia de produção; Os custos de produção e comercialização; A capacidade das empresas de repassar eventuais aumentos ao consumidor.
+
+“O consumidor poderá encontrar produtos mais caros, outros com preços relativamente estáveis e, eventualmente, produtos com redução de preços, mesmo entre aqueles sujeitos ao Imposto Seletivo”, diz.
+
+Além disso, segundo Guigem, os fabricantes poderão assumir parte ou até a totalidade de um eventual aumento dos impostos, sem repassá-lo ao consumidor. Isso porque a definição dos preços depende de uma série de fatores econômicos e comerciais, não apenas da tributação.
+
+"As empresas poderão optar por absorver integralmente ou parcialmente um eventual aumento da carga tributária, especialmente em mercados altamente competitivos ou em segmentos nos quais o consumidor apresenta maior sensibilidade aos preços.”
+
+O Imposto Seletivo começará a ser cobrado em 1º de março de 2027, conforme decisão do ministro Dias Toffoli.
+
+O adiamento também contempla a Contribuição sobre Bens e Serviços (CBS) e as novas alíquotas do Imposto sobre Bens e Serviços (IBS), previstas na reforma tributária .
+
+Com a mudança, janeiro e fevereiro serão destinados aos testes do novo sistema tributário. Até 28 de fevereiro, impostos como PIS, Cofins, IPI e IOF-Seguros continuarão em vigor.
+
+=== NOTÍCIA 7 · editoria sugerida: Brasil ===
+Título: IA aumenta riscos cibernéticos para instituições financeiras. O que isso significa para os clientes?
+Deram: Valor (1 veículo)
+Polêmica: 🔥🔥 (fraude, ataque)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (indenização, consumidor, cliente, segurado, categoria). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: À medida que a IA torna mais fácil para hackers identificarem vulnerabilidades e realizarem ataques, as instituições financeiras enfrentam uma pressão crescente para proteger seus clientes, no que especialistas do setor descrevem como uma batalha quase contínua. Para os consumidores nos EUA, o que está em jogo inclui dados pessoais sensíveis, acesso a serviços financeiros digitais e, potencialmente, seu próprio dinheiro — embora existam múltiplas camadas de proteção para resguardar esses recursos. Leia também: Polícia da Índia prende casal após onda de ataques cibernéticos a bancos Por que há...
+Links: Valor: https://valor.globo.com/financas/noticia/2026/12/28/ia-aumenta-riscos-ciberneticos-para-instituicoes-financeiras-o-que-isso-significa-para-os-clientes.ghtml
+
+--- Texto da reportagem (Valor) ---
+À medida que a IA torna mais fácil para hackers identificarem vulnerabilidades e realizarem ataques, as instituições financeiras enfrentam uma pressão crescente para proteger seus clientes, no que especialistas do setor descrevem como uma batalha quase contínua.
+
+Para os consumidores nos EUA, o que está em jogo inclui dados pessoais sensíveis, acesso a serviços financeiros digitais e, potencialmente, seu próprio dinheiro — embora existam múltiplas camadas de proteção para resguardar esses recursos.
+
+O rápido desenvolvimento da inteligência artificial forneceu aos hackers ferramentas para identificar e explorar fraquezas em softwares e sistemas computacionais. Sistemas mais antigos, especialmente aqueles que não passam por atualizações há anos, podem ser particularmente vulneráveis.
+
+Dados da corretora de seguros Aon mostram que, nos EUA, as solicitações de indenização por incidentes cibernéticos cresceram 51% no segundo trimestre e 50% no terceiro trimestre, em comparação com o mesmo período do ano anterior.
+
+Somente em dezembro, as seguradoras Allstate, MetLife e Athene estiveram entre as instituições financeiras que relataram incidentes de cibersegurança. A Principal Financial, uma das maiores gestoras de planos de aposentadoria, sofreu uma interrupção que durou quase duas semanas, prejudicando o acesso às contas de aposentadoria de clientes de empresas como American Express e McCormick.
+
+"Os eventos recentes são, sem dúvida, preocupantes, pois informações financeiras pessoais são um assunto sério — em alguns casos, quase tão importantes quanto a sua segurança física", afirmou Adam Rust, diretor de serviços financeiros da Consumer Federation of America.
+
+Os CEOs da Allstate e da Principal Financial declararam, separadamente, que a IA ajudou agentes mal-intencionados a realizar ataques que forçaram as empresas a tirar alguns de seus serviços do ar.
+
+A IA também representa ameaças de longo prazo à criptografia que as instituições financeiras utilizam para proteger dados sensíveis de clientes e seus ativos, gerando preocupações de que hackers possam, eventualmente, conseguir quebrá-la.
+
+Segundo o Google Trends, as buscas pelo termo "proteger conta bancária" nos EUA aumentaram mais de 5.000% nos últimos três meses, em comparação com o ano anterior e com o período de três meses imediatamente precedente.
+
+Como um ataque a uma instituição financeira pode afetar os consumidores?
+
+Dependendo da instituição financeira alvo, hackers podem roubar informações pessoais e financeiras, incluindo nomes de clientes, endereços, dados de identificação — como números de Seguro Social (Social Security numbers) — e informações de conta.
+
+"Todos os 50 Estados americanos possuem leis que exigem que as empresas notifiquem os usuários caso as informações mantidas sobre eles sejam expostas em um vazamento de dados", afirmou Caroline Kraczon Orkun, advogada do Electronic Privacy Information Center.
+
+Os clientes também podem enfrentar transtornos caso uma empresa precise tirar seus sistemas do ar após um ataque. No caso de um banco, isso pode afetar a capacidade dos clientes de transferir dinheiro, realizar pagamentos e executar tarefas rotineiras, como consultar saldos ou compensar cheques.
+
+Analistas do BofA Global Research observaram, em um relatório de 11 de dezembro, que os bancos estão "relativamente bem posicionados", graças a décadas de investimento em cibersegurança, capacidades de recuperação consolidadas e, possivelmente, a coordenação setorial mais robusta do país.
+
+"No entanto, a velocidade e a escala dos ataques estão forçando o setor a repensar suas defesas e os custos associados a elas", acrescentaram.
+
+Os consumidores podem adotar medidas para reduzir sua exposição a ataques cibernéticos e fraudes financeiras, mesmo enquanto as instituições financeiras reforçam suas próprias defesas.
+
+Especialistas recomendam o uso de autenticação multifator, que exige uma etapa de verificação adicional — como uma chave de acesso (“passkey”) — ao acessar contas. Os consumidores também devem ficar atentos a comunicações não solicitadas e monitorar suas contas regularmente por meio de alertas de transações.
+
+Os depósitos dos clientes estão protegidos mesmo se um banco sofrer um ataque cibernético?
+
+Os bancos americanos investiram bilhões de dólares em cibersegurança, implementando múltiplas camadas de defesa contra ameaças, incluindo sistemas de detecção de fraudes e proteções contra “phishing” e ataques de engenharia social. O sistema financeiro pode se beneficiar "por meio da união de recursos, especialmente entre os bancos de menor porte, para tentar implementar as mudanças necessárias", afirmou Evan LeFlore, diretor de IA, inovação e oportunidade econômica na Better Markets.
+
+A Lei de Transferência Eletrônica de Fundos (Electronic Fund Transfer Act) é uma legislação federal que protege os consumidores ao realizarem transferências eletrônicas de dinheiro, incluindo aquelas feitas por meio de cartões de débito, caixas eletrônicos e saques automáticos de contas bancárias.
+
+A lei permite que os consumidores contestem erros e limita sua responsabilidade em casos de transferências não autorizadas ou perda/roubo de cartões, desde que o ocorrido seja comunicado dentro dos prazos estabelecidos.
+
+O dinheiro dos americanos está seguro, apesar do aumento dos riscos cibernéticos decorrentes de modelos sofisticados de IA, informaram reguladores financeiros dos EUA ao Congresso este mês.
+
+Um ataque cibernético, via de regra, não ameaça a solvência de um banco nem coloca, automaticamente, em risco os depósitos dos clientes que contam com proteção (seguro).
+
+Caso hackers realizem transferências eletrônicas não autorizadas a partir de contas de clientes, os bancos devem seguir regulamentações que definem como investigar essas ocorrências e reembolsar os clientes.
+
+=== NOTÍCIA 8 · editoria sugerida: Brasil ===
+Título: Número 2 do Planejamento é cotado para nova assessoria econômica do Planalto, diz fonte
+Deram: Valor (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (isenção, professora, universidade, unicamp). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Atual número dois do Ministério do Planejamento, Guilherme Mello pode ocupar a assessoria especial para temas econômicos que o presidente Luiz Inácio Lula da Silva avalia criar no Palácio do Planalto. A informação foi antecipada pelo jornal O Estado de S. Paulo e confirmada pelo Valor. O Valor também apurou que, se a nova estrutura for mesmo concretizada, Uallace Moreira, atual secretário de Desenvolvimento Industrial, Inovação, Comércio e Serviços do Ministério do Desenvolvimento, Indústria, Comércio e Serviços (Mdic), é um cotado para ocupar a vaga deixada por Mello - caso o atual titular do...
+Links: Valor: https://valor.globo.com/politica/noticia/2026/12/28/nmero-2-do-planejamento-cotado-para-nova-assessoria-econmica-do-planalto-diz-fonte.ghtml
+
+--- Texto da reportagem (Valor) ---
+Atual número dois do Ministério do Planejamento, Guilherme Mello pode ocupar a assessoria especial para temas econômicos que o presidente Luiz Inácio Lula da Silva avalia criar no Palácio do Planalto. A informação foi antecipada pelo jornal O Estado de S. Paulo e confirmada pelo Valor .
+
+O Valor também apurou que, se a nova estrutura for mesmo concretizada, Uallace Moreira, atual secretário de Desenvolvimento Industrial, Inovação, Comércio e Serviços do Ministério do Desenvolvimento, Indústria, Comércio e Serviços (Mdic), é um cotado para ocupar a vaga deixada por Mello - caso o atual titular do Planejamento, Bruno Moretti, seja confirmado no cargo.
+
+Segundo fonte a par do assunto, essa movimentação ainda não está definida. Depende da decisão de Lula em criar a nova estrutura no Planalto e da definição do ministro do Planejamento.
+
+Além disso, existe a pressão de entidades da indústria pela manutenção de Moreira no Mdic, onde comanda a Nova Indústria Brasil. Isso, por sua vez, depende da definição do novo titular daquele ministério.
+
+Doutor em Economia pela Unicamp, Mello foi secretário de Política Econômica do Ministério da Fazenda na gestão do ex-ministro Fernando Haddad, de janeiro de 2023 a abril de 2026. Participou de discussões de programas emblemáticos da atual gestão, como a reforma do Imposto de Renda da Pessoa Física (IRPF), que estabeleceu o limite de isenção em R$ 5 mil, e o Desenrola.
+
+Em fevereiro deste ano, ainda ministro da Fazenda, Haddad sugeriu a Lula o nome de Mello para ocupar uma diretoria do Banco Central. O movimento foi mal-recebido pelo mercado, que vê nele um perfil heterodoxo e desenvolvimentista. A indicação não chegou a ser formalizada.
+
+Mello mudou-se para a secretaria-executiva do Ministério do Planejamento quando a pasta passou a ser comandada por Bruno Moretti. Atuou na formulação dos dois pacotes de ajuste fiscal que ficaram conhecidos como "Plano Moretti" 1 e 2.
+
+Ligado ao PT, Mello foi acionado quando alas do partido no Congresso chamaram de "estelionato eleitoral" as medidas de ajuste fiscal lançadas logo após a vitória de Lula nas urnas. Coube a ele reunir-se com a bancada para dar explicações.
+
+Mello foi coordenador do programa econômico de Haddad na campanha presidencial de 2018. Em 2022, foi um dos formuladores do programa de Lula e atuou como porta-voz econômico do petista. Na transição, foi coordenador do grupo técnico de economia.
+
+Uallace Moreira é o responsável pela política industrial do governo. No momento, está envolvido nas discussões sobre a formação de um fundo privado de investimentos estruturantes que operará no próximo mandato. Uma prioridade de Lula é elevar os investimentos do país dos atuais 16,8% do Produto Interno Bruto (PIB) para mais de 20% do PIB.
+
+Em entrevista recente ao Valor , disse que a estratégia de investimentos deve ser combinada com uma política de defesa comercial para evitar que a concorrência desleal com produtos importados comprometa a transformação da estrutura produtiva brasileira.
+
+O fundo deverá alavancar investimentos públicos, mas também poderá financiar investimentos privados com oferta de linhas de crédito a juros reduzidos, operadas por bancos públicos.
+
+Segundo currículo publicado na página do Mdic, Moreira é mestre e doutor em Desenvolvimento Econômico pela Unicamp, foi consultor do Banco Interamericano de Desenvolvimento (BID), pesquisador visitante do Korea Institute for International Economic Policy e pesquisador convidado do Russian Institute for Strategic Studies. Foi também consultor da Comissão Econômica para a América Latina e o Caribe (Cepal) e professor-adjunto na Universidade Federal da Bahia.
+
+Nesta terça-feira, o papel fechou cotado a R$ 0,82 e, neste ano, acumula baixa de 79,7%
+
+Para o órgão, o fato de o texto equiparar investigados a políticos e proteger empresas pode enfraquecer a fiscalização bancária no país
+
+Texto de carta de apoio foi fechado com o presidente Luiz Inácio Lula da Silva
+
+O embaixador de Cuba no Brasil, Víctor Cairo, afirmou ter recebido apoio do presidente Lula após o ataque americano a alvos no país
+
+Futuro ministro das Cidades disse que Lula terá de conciliar o cumprimento dos compromissos assumidos na campanha com o equilíbrio das contas públicas
+
+=== NOTÍCIA 9 · editoria sugerida: Economia e Mercados ===
+Título: Filipinas prorrogam proibição de importação de carne suína, mas permitem isenções limitadas
+Deram: G1 (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (isenção, consumidor, cliente, categoria). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Filipinas lideram compra de carne suína, mas são 22º destino das exportações do agro A proibição de importação de carne suína nas Filipinas foi ampliada por mais 30 dias e permanecerá em vigor até 25 de fevereiro, anuncio o Ministério da Agricultura nesta segunda-feira (28). O Departamento de Agricultura das Filipinas também informou, em comunicado, que permitirá que processadores de carne qualificados importem volumes limitados de carne suína para garantir que os suprimentos sejam suficientes para suas operações. 🗒️Tem alguma sugestão de reportagem? Envie para o g1 A isenção abrangerá até...
+Links: G1: https://g1.globo.com/economia/agronegocios/noticia/2026/12/28/filipinas-prorrogam-proibicao-de-importacao-de-carne-suina-mas-permitem-isencoes-limitadas.ghtml
+
+--- Texto da reportagem (G1) ---
+O governo das Filipinas prorrogou a proibição de importação de carne suína até 25 de fevereiro nesta segunda-feira (28). Processadores locais qualificados terão isenções para volumes limitados.
+
+A isenção permitirá a importação de até 9.100 toneladas do produto. As remessas são restritas ao processamento e não poderão ser vendidas diretamente aos consumidores.
+
+As Filipinas compraram 349,6 mil toneladas de carne suína brasileira de janeiro a novembro. A ABPA informou que acompanha as atualizações das medidas adotadas no país.
+
+O governo busca equilíbrio entre proteger criadores locais e garantir matéria-prima. A prorrogação dará tempo para analisar pedidos de aumento de tarifas sobre a carne importada.
+
+A restrição original de 60 dias começou em novembro. A medida ocorreu após produtores locais perderem 27,9 bilhões de pesos nos primeiros 7 meses de 2026.
+
+Filipinas lideram compra de carne suína, mas são 22º destino das exportações do agro
+
+A proibição de importação de carne suína nas Filipinas foi ampliada por mais 30 dias e permanecerá em vigor até 25 de fevereiro , anuncio o Ministério da Agricultura nesta segunda-feira (28).
+
+O Departamento de Agricultura das Filipinas também informou, em comunicado, que permitirá que processadores de carne qualificados importem volumes limitados de carne suína para garantir que os suprimentos sejam suficientes para suas operações.
+
+A isenção abrangerá até 9.100 toneladas de importações de carne suína entre 26 de dezembro e 25 de fevereiro, com as remessas restritas ao processamento e sem permissão para venda direta aos consumidores.
+
+As Filipinas são o principal cliente do produto brasileiro . De janeiro a novembro, o país comprou 349,6 mil toneladas de carne suína do Brasil, ou quase um quarto do total exportado pela indústria brasileira, segundo dados da associação Associação Brasileira de Proteína Animal (ABPA).
+
+A ABPA afirmou em nota que acompanha as atualizações das medidas adotadas pelo governo das Filipinas, "em especial a autorização, em caráter excepcional, para a importação de carne suína pelas indústrias processadoras locais".
+
+A ABPA disse esperar que "esse processo avance, de forma a contribuir para a manutenção da oferta no mercado interno e para a segurança alimentar da população filipina, evitando eventuais pressões inflacionárias no país".
+
+O secretário da Agricultura das Filipinas, Francisco Tiu Laurel, afirmou que o governo precisava encontrar um equilíbrio entre proteger os criadores de suínos locais e garantir que seus processadores de alimentos tivessem matéria-prima suficiente.
+
+A prorrogação também dará à Comissão Tarifária mais tempo para analisar as petições do setor para aumentar as tarifas sobre a carne suína importada e reclassificar a carne das bochechas do porco em uma categoria tarifária mais elevada.
+
+O ministério havia imposto uma restrição original de 60 dias em novembro , alegando que os produtores locais haviam perdido 27,9 bilhões de pesos (US$435,52 milhões) nos primeiros sete meses de 2026.
+
+Do brinde ao churrasco do dia 1º: qual espumante servir no Ano-Novo Mutilados, dopados e vendidos por até R$ 50 mil: o que acontece com os galos de rinha depois do resgate
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO: Corretor descola de toboágua durante descida de 41 metros: ‘Sensação de morte’
+
+Gustavo Scarpa desabafa e explica por que não se apresentou ao Atlético-MG
+
+Maiara compartilha cliques se refrescando em Goiás e ganha elogios após noivado
+
+Onda de calor ganha força em SP nesta terça; Sul tem risco de temporais
+
+Gilmar Mendes cobra explicações sobre suspeita de penduricalhos no Tribunal de Contas do DF
+
+Minas Gerais lidera lista de cidades suscetíveis a enxurradas e inundações
+
+=== NOTÍCIA 10 · editoria sugerida: Rio de Janeiro ===
+Título: Professores de Rio Bonito denunciam atraso no pagamento do 13º salário
+Deram: O São Gonçalo (1 veículo)
+Polêmica: 🔥 (ataque)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (pena de, professora, rede municipal). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Professores da rede municipal de Rio Bonito afirmam que ainda não receberam o 13º salário, cujo pagamento estava previsto para o dia 19 de dezembro. O atraso tem gerado preocupação entre os profissionais, que aguardam uma definição da Prefeitura sobre quando o benefício será depositado.Em comunicado divulgado na quinta-feira (24), a administração municipal informou que os recursos destinados ao pagamento dos profissionais da Educação já estão na conta bancária da Prefeitura. Segundo a nota, problemas administrativos e operacionais relacionados à atualização de assinaturas e à regularização dos...
+Links: O São Gonçalo: https://www.osaogoncalo.com.br/rio-bonito/181385/professores-de-rio-bonito-denunciam-atraso-no-pagamento-do-13-salario
+
+--- Texto da reportagem (O São Gonçalo) ---
+Professores da rede municipal de Rio Bonito afirmam que ainda não receberam o 13º salário, cujo pagamento estava previsto para o dia 19 de dezembro. O atraso tem gerado preocupação entre os profissionais, que aguardam uma definição da Prefeitura sobre quando o benefício será depositado.
+
+Em comunicado divulgado na quinta-feira (24), a administração municipal informou que os recursos destinados ao pagamento dos profissionais da Educação já estão na conta bancária da Prefeitura. Segundo a nota, problemas administrativos e operacionais relacionados à atualização de assinaturas e à regularização dos acessos bancários impedem a conclusão das transferências.
+
+A administração municipal explicou que os procedimentos se tornaram necessários após a morte do então prefeito, Marcos Abrahão , e afirmou que trabalha para solucionar as pendências com prioridade. Apesar disso, não foi apresentada uma previsão para o depósito.
+
+Um profissional ouvido pela reportagem, que pediu anonimato por receio de possíveis consequências no ambiente de trabalho, relatou que os servidores já haviam enfrentado atrasos salariais antes do atentado contra o ex-prefeito. Na ocasião, os vencimentos teriam sido depositados com cerca de sete a oito dias de atraso, inclusive para os funcionários concursados. Depois disso, os pagamentos voltaram a ocorrer dentro do prazo habitual.
+
+Ao comentar a justificativa apresentada pela administração municipal, a fonte demonstrou desconfiança em relação à explicação.
+
+“Sinceramente, eu não acredito nessa justificativa, porque o atraso já vinha de antes do atentado. E outra coisa, a cidade tem vice-prefeito justamente para continuar funcionando numa situação dessas. A gente só quer saber quando vai receber, porque salário atrasado bagunça a vida de todo mundo. Conta não espera”, declarou.
+
+A falta do pagamento também comprometeu o planejamento financeiro dos profissionais durante as festas de fim de ano. Um dos relatos recebidos pela reportagem descreve as dificuldades para organizar as despesas diante da ausência do dinheiro esperado.
+
+“O Natal nós até passamos de forma mais simples. O problema é que salário atrasado não atrasa só a festa, atrasa a vida inteira da gente”, contou um profissional.
+
+A situação também afeta o pagamento de despesas básicas, como contas de consumo, alimentação e medicamentos.
+
+“Conta de luz não quer saber se a Prefeitura teve problema. Mercado, remédio e boleto também não esperam. Nós ficamos escolhendo o que pagar primeiro e torcendo para não virar uma bola de neve”, relatou.
+
+Sobre possíveis mobilizações caso o pagamento continue pendente, os profissionais ouvidos não apresentaram informações sobre iniciativas organizadas. Um dos relatos aponta que o assunto permanece sem discussão no grupo de comunicação acompanhado pela fonte.
+
+“Não estamos sabendo, pois são grupos diferentes e, no nosso, tudo ficou em silêncio”, afirmou.
+
+Na nota, a administração municipal reconheceu a preocupação dos servidores e afirmou que trabalha para regularizar os acessos bancários e concluir as transferências o mais breve possível.
+
+Apesar de informar que os recursos destinados ao 13º salário já estão disponíveis na conta bancária, a Prefeitura não estabeleceu um prazo para a efetivação dos pagamentos.
+
+A reportagem também buscou informações sobre a possibilidade de o atraso atingir outras categorias de servidores municipais, como porteiros, merendeiras e motoristas. Até o momento, não há confirmação sobre a extensão do problema.
+
+=== NOTÍCIA 11 · editoria sugerida: Religião ===
+Título: Réveillon no Rio 2027: guia completo para quem vai passar a virada em Copacabana
+Deram: O Globo Rio, G1 Rio (2 veículos)
+Polêmica: 🔥🔥 (cortes, desvio)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, cliente, passageira, bairro). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Com expectativa de receber mais de 2,5 milhões de pessoas, Copacabana se prepara para mais uma grande festa de réveillon. Para organizar a chegada do público, garantir a segurança e oferecer atendimento a quem precisar, a prefeitura montou uma operação especial de transporte, trânsito, segurança e saúde. Com mudanças na circulação de veículos, bloqueios, pontos de revista e serviços de apoio, é importante se programar antes de sair de casa. Confira o guia para aproveitar a virada do ano do início ao fim: saiba como chegar e sair de Copacabana, onde estarão os palcos e quais artistas vão se...
+Links: O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/28/reveillon-no-rio-2027-guia-completo-para-quem-vai-passar-a-virada-em-copacabana.ghtml | G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/29/reveillon-2027-em-copacabana-como-chegar-onde-ver-os-shows-o-que-e-proibido-e-tudo-sobre-a-festa.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+Com expectativa de receber mais de 2,5 milhões de pessoas, Copacabana se prepara para mais uma grande festa de réveillon . Para organizar a chegada do público, garantir a segurança e oferecer atendimento a quem precisar, a prefeitura montou uma operação especial de transporte, trânsito, segurança e saúde. Com mudanças na circulação de veículos, bloqueios, pontos de revista e serviços de apoio, é importante se programar antes de sair de casa. Confira o guia para aproveitar a virada do ano do início ao fim: saiba como chegar e sair de Copacabana, onde estarão os palcos e quais artistas vão se apresentar, como será a queima de fogos, o que pode e o que não pode levar para a praia e onde estarão os pontos de revista para acessar a orla.
+
+Virada do ano em Copacabana: Rio espera 2,5 milhões de pessoas e terá espetáculo de drones inspirado em Harry Potter Metrô no réveillon do Rio: como comprar o bilhete e retirar a pulseira obrigatória para a volta
+
+A festa de réveillon do Rio terá mais de 70 atrações musicais distribuídas por 13 palcos espalhados pela cidade. Em Copacabana, serão três palcos com shows de diferentes estilos e artistas como Djavan, Simone Mendes, Gilsons, BK e Monobloco, além de atrações da música gospel, como Maria Marçal e o pastor Cláudio Duarte.
+
+Réveillon em Copacabana: veja o que será proibido levar para a festa da virada
+
+DJ Afrolai DJ JP Djavan Simone Mendes Xande de Pilares Revelação com participação especial de Ferrugem Pedro Sampaio G.R.E.S. Unidos do Viradouro Corte Real do Carnaval David Brazil
+
+DJ So Lyma Baile Sinfônico com Orquestra Petrobras Sinfônica Monobloco Gilsons BK + Participação (TBC) Yan G.R.E.S. Beija-Flor de Nilópolis Milton Cunha
+
+DJ Marcelo Araújo Alex Lúcio Pastor Claudio Duarte Marcados Pagode Gospel Maria Marçal Samuel Eleotério
+
+A queima de fogos em Copacabana terá 12 minutos de duração, com 24 mil disparos a partir de 19 balsas. O espetáculo será acompanhado por uma trilha sonora assinada pelo DJ e produtor musical Gabriel Repow, sincronizada com os efeitos pirotécnicos. Segundo a organização do evento, além da tradicional queima de fogos, quem estiver na orla também poderá assistir a um espetáculo de aproximadamente dez minutos com 2.027 drones, em homenagem à cidade.
+
+Refúgios naturais: conheça as praias e cachoeiras fora do óbvio para aproveitar o verão
+
+O MetrôRio preparou uma operação especial para a festa da virada. Durante o esquema, o embarque no sistema metroviário só será permitido mediante a apresentação do passaporte especial, que inclui um QR Code e uma pulseira para o retorno. A exigência valerá a partir das 19h do dia 31 de dezembro, respeitando a faixa de horário escolhida na compra, e também no retorno, até as 5h de 1º de janeiro. O passaporte custa R$ 15,80 e dá direito a viagens de ida e volta.
+
+A venda é realizada exclusivamente pelo aplicativo ou pelo site oficial da concessionária (https://www.metrorio.com.br/reveillon ). A comercialização será encerrada às 18h do dia 31, mas poderá terminar antes caso os passaportes se esgotem.
+
+Assim como no ano passado, o Metrô Rio vai adotar a pulseira de retorno, que será entregue ao passageiro assim que ele validar o bilhete especial nas catracas, no trajeto de ida. Segundo o MetrôRio, a medida tem como objetivo agilizar o embarque e melhorar o fluxo de passageiros na volta da festa.
+
+Na compra do passaporte, os passageiros poderão escolher entre cinco faixas de horário para embarque:
+
+Na ida para Copacabana, os bilhetes especiais serão aceitos em todas as estações, exceto na Cardeal Arcoverde/Copacabana. O Metrô Rio pede para que os clientes cheguem às estações somente na faixa horária de embarque do bilhete adquirido.
+
+Já na volta, entre a meia-noite e as 5h do dia 1º de janeiro, não haverá horário fixo para embarque. O acesso será permitido mediante a apresentação da pulseira de retorno, entregue ao passageiro após a validação do bilhete com QR Code na viagem de ida.
+
+Segundo o MetrôRio, o uso da pulseira de retorno será obrigatório para o embarque após a festa em Copacabana. Mesmo quem não utilizar o QR Code na viagem de ida e pretender embarcar no metrô depois da meia-noite deverá retirar a pulseira antecipadamente. A retirada poderá ser feita no dia 31, das 13h às 22h, nas estações que estarão abertas para embarque durante a operação especial e aceitarão as pulseiras. São elas:
+
+Cardeal Arcoverde/Copacabana Siqueira Campos/Copacabana Cantagalo/Copacabana General Osório/Ipanema Jardim Oceânico/Barra da Tijuca
+
+No dia 31, a partir das 19h, não serão aceitos os cartões do MetrôRio, Riocard Mais e Jaé, nem pagamento por aproximação (NFC). Ou seja, esses cartões poderão ser utilizados somente até as 18h59 e voltarão a valer a partir das 7h do dia primeiro de janeiro, com a reabertura para embarques no sistema metroviário, que neste dia funcionará em horário de feriado, das 7h às 23h.
+
+A concessionária recomenda que os passageiros deem preferência à estação Siqueira Campos/Copacabana para ida e volta do evento.
+
+No dia 31, os trens circularão com horários fixos durante todo o período de operação comercial. A estação Central do Brasil será fechada às 21h15 e reabrirá à 0h30 do dia 1º de janeiro, já com embarque permitido.
+
+As composições que partem da Central do Brasil com destino aos ramais Santa Cruz, Japeri, Saracuruna e Belford Roxo terão partidas de hora em hora. Confira os horários:
+
+Santa Cruz (parador): 1h30, 2h30, 3h30, 4h20, 5h e 5h40 Japeri (parador): 1h, 2h, 3h, 3h55, 4h40 e 5h20 Saracuruna (parador): 1h, 2h, 3h, 4h e 4h40 Belford Roxo (parador): 1h20, 2h20, 3h20, 4h20 e 5h05
+
+A Secretaria Municipal de Transportes (SMTR) preparou uma operação especial de ônibus para facilitar a chegada do público a Copacabana e o retorno dos passageiros, com concentração dos embarques na região do Terminal Enseada de Botafogo, seguindo o modelo adotado nos anos anteriores.
+
+--- Texto da reportagem (G1 Rio) ---
+A Praia de Copacabana projeta receber mais de 2,5 milhões de pessoas no Réveillon 2027. A festa terá shows, queima de fogos e apresentação de drones.
+
+O acesso de carros particulares a Copacabana será bloqueado às 19h de quinta-feira (31). Ônibus e táxis entram no bairro até as 21h.
+
+O embarque no metrô exige passaporte especial de R$ 15,80 a partir das 19h de quinta-feira (31). O retorno após a meia-noite exige pulseira.
+
+Agentes farão revistas em 17 pontos de acesso à praia. Garrafas de vidro, caixas de som e guarda-chuvas são itens proibidos no evento.
+
+A festa terá 3 palcos de shows e queima de fogos por 12 minutos. O evento contará com 4 postos de atendimento médico.
+
+A Praia de Copacabana, na Zona Sul do Rio, se prepara para receber mais de 2,5 milhões de pessoas na festa de réveillon que marcará a chegada de 2027, e o g1 preparou um guia com tudo o que você precisa saber para curtir a virada.
+
+A programação terá shows de artistas como Djavan , Simone Mendes, Xande de Pilares , Gilsons e Pedro Sampaio, além de uma queima de fogos de 12 minutos e um espetáculo com 2.027 drones.
+
+Para receber o público, a prefeitura montou uma operação especial de trânsito, transporte, segurança e saúde. O acesso de carros particulares a Copacabana será bloqueado a partir das 19h de quinta-feira (31), enquanto ônibus e táxis poderão entrar no bairro até as 21h.
+
+Quem pretende usar o metrô durante a operação especial precisará comprar um passaporte de ida e volta, que custa R$ 15,80. Já o acesso à praia será controlado por 17 pontos de revista, onde agentes vão fiscalizar a entrada de objetos proibidos, como garrafas de vidro, caixas de som e guarda-chuvas.
+
+Veja abaixo as principais informações: como chegar e voltar para casa, onde assistir aos shows, o que pode levar para a praia e quais ruas estarão fechadas.
+
+Mudanças no trânsito de Copacabana e Leme para o Réveillon 2027 já começaram
+
+O transporte público terá uma operação especial na noite de 31 de dezembro. O metrô funcionará com bilhetes específicos para a festa, enquanto linhas de ônibus terão itinerários modificados.
+
+A recomendação é planejar o deslocamento com antecedência, principalmente porque o acesso de veículos ao bairro será restringido ao longo da noite.
+
+A partir das 19h do dia 31, o embarque no MetrôRio será permitido apenas com o passaporte especial de réveillon .
+
+O bilhete custa R$ 15,80 e inclui viagens de ida e volta. A compra deve ser feita pelo aplicativo ou pelo site https://www.metrorio.com.br/reveillon .
+
+Na compra, o passageiro deverá escolher um dos cinco horários de embarque :
+
+Das 19h às 20h; Das 20h às 21h; Das 21h às 22h; Das 22h às 23h; Das 23h à meia-noite.
+
+Os passaportes estarão disponíveis até as 18h do dia 31, desde que não se esgotem antes .
+
+Na ida, o bilhete poderá ser utilizado nas estações do sistema, com exceção da Cardeal Arcoverde, em Copacabana.
+
+A concessionária recomenda que os passageiros utilizem preferencialmente a estação Siqueira Campos , tanto para chegar quanto para sair da festa.
+
+O passageiro que utilizar o passaporte especial na ida receberá a pulseira ao passar pela catraca.
+
+Quem não utilizar o metrô para chegar à festa, mas quiser voltar por ele, também precisará retirar a pulseira antecipadamente.
+
+A distribuição será feita no dia 31, das 13h às 22h, nas seguintes estações:
+
+Cardeal Arcoverde/Copacabana; Siqueira Campos/Copacabana; Cantagalo/Copacabana; General Osório/Ipanema; Jardim Oceânico/Barra da Tijuca.
+
+Entre meia-noite e 5h do dia 1º de janeiro, não haverá horário fixo para o retorno . O embarque dependerá da apresentação da pulseira .
+
+Durante a operação especial, não serão aceitos cartões comuns do MetrôRio, Riocard Mais, Jaé ou pagamento por aproximação.
+
+Essas modalidades voltarão a ser aceitas às 7h do dia 1º , quando o metrô retomará a operação regular de feriado, das 7h às 23h.
+
+A prefeitura preparou uma operação especial para facilitar o deslocamento até Copacabana e a saída do público depois da festa.
+
+Entre 18h e 21h do dia 31, 19 linhas municipais , além de linhas intermunicipais , terão itinerários especiais.
+
+Nesse período, os ônibus poderão circular pela Avenida Prado Júnior e pela Avenida Nossa Senhora de Copacabana, com desembarque na Avenida Princesa Isabel .
+
+Os veículos participantes serão identificados com a palavra "Réveillon" nos letreiros .
+
+Depois das 21h, os embarques serão concentrados na região do Terminal Enseada de Botafogo .
+
+A operação de retorno será organizada por grupos de destinos, com embarques no Terminal Enseada de Botafogo e em pontos da Praia de Botafogo.
+
+232: Lins de Vasconcelos 238: Água Santa 265: Marechal Hermes 457: Abolição 474: Méier, via Jacaré 483: Penha 324: Ribeira 328: Bananal
+
+363: Vila Valqueire 368: Riocentro 383: Realengo 388: Cesarão, via Santa Cruz 397: Terminal Campo Grande
+
+550: Cidade de Deus 553: Recreio dos Bandeirantes 554: Vargem Grande 2338: Campo Grande, via Magarça
+
+As linhas intermunicipais participantes da operação especial serão definidas pelo Detro-RJ.
+
+A estação Central do Brasil fechará às 21h15 do dia 31 e reabrirá à 0h30, já permitindo embarques .
+
+Os trens partirão da Central para quatro ramais, com horários programados:
+
+Santa Cruz: 1h30, 2h30, 3h30, 4h20, 5h e 5h40. Japeri: 1h, 2h, 3h, 3h55, 4h40 e 5h20. Saracuruna: 1h, 2h, 3h, 4h e 4h40. Belford Roxo: 1h20, 2h20, 3h20, 4h20 e 5h05.
+
+Acessos para a Av. Atlântica são bloqueados a partir da 0h de quinta-feira (31) — Foto: Arte / g1
+
+As restrições de trânsito começarão antes da noite da virada. A CET-Rio preparou bloqueios em Copacabana, Leme, Ipanema, Lagoa, Botafogo e Flamengo.
+
+Começam as proibições de estacionamento em vias de Copacabana e de outros bairros da Zona Sul.
+
+A Avenida Atlântica será fechada ao trânsito. Começam as restrições de acesso ao bairro para ônibus de fretamento, caminhões e veículos urbanos de carga.
+
+Serão implantadas áreas de lazer nas avenidas Delfim Moreira e Vieira Souto.
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Família denuncia falta de atendimento a idosa de 77 anos com suspeita de câncer em Teresópolis
+Deram: G1 Região Serrana (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: outros · teresópolis, denuncia). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Aos 77 anos, Erli Mendes Rodrigues aguarda há cinco meses por uma biópsia para investigar lesões em diferentes órgãos Acervo Pessoal Família denuncia falta de atendimento a idosa de 77 anos com suspeita de câncer em Teresópolis, Região Serrana do Rio. Erli Mendes Rodrigues apresenta lesões em diferentes órgãos e aguarda há cerca de cinco meses a realização de uma biópsia considerada urgente pelos médicos. Em entrevista ao g1 nesta segunda-feira (28), as filhas da paciente relataram que, apesar de uma determinação judicial para a realização do exame no Hospital Federal de Ipanema, no Rio de...
+Links: G1 Região Serrana: https://g1.globo.com/rj/regiao-serrana/noticia/2026/12/28/familia-denuncia-falta-de-atendimento-a-idosa-de-77-anos-com-suspeita-de-cancer-em-teresopolis.ghtml
+
+--- Texto da reportagem (G1 Região Serrana) ---
+Uma família de Teresópolis denuncia a dificuldade para conseguir atendimento para Erli Mendes Rodrigues, de 77 anos. Com suspeita de câncer, ela aguarda biópsia há 5 meses.
+
+Em entrevista nesta segunda-feira (28), as filhas relataram que uma decisão judicial para realizar o exame no Rio de Janeiro não foi cumprida.
+
+Após o quadro se agravar, a família tenta arrecadar R$ 15 mil nas redes sociais para pagar o exame particular.
+
+Aos 77 anos, Erli Mendes Rodrigues aguarda há cinco meses por uma biópsia para investigar lesões em diferentes órgãos — Foto: Acervo Pessoal
+
+Família denuncia falta de atendimento a idosa de 77 anos com suspeita de câncer em Teresópolis , Região Serrana do Rio. Erli Mendes Rodrigues apresenta lesões em diferentes órgãos e aguarda há cerca de cinco meses a realização de uma biópsia considerada urgente pelos médicos.
+
+Em entrevista ao g1 nesta segunda-feira (28), as filhas da paciente relataram que, apesar de uma determinação judicial para a realização do exame no Hospital Federal de Ipanema, no Rio de Janeiro, o procedimento ainda não foi feito.
+
+Segundo a família, Erli perdeu cerca de 40 kg durante o período em que aguarda o diagnóstico. Antes, pesava aproximadamente 84 kg e, atualmente, está com 44 kg. As filhas afirmam que a mãe apresenta dificuldades para se alimentar, vomita após as refeições e teve episódios de sangramento pela urina.
+
+As filhas Tathiana Mendes Rodrigues Custódio, copeira no Hospital das Clínicas de Teresópolis Costantino Ottaviano (HCTCO), e Fabiana Mendes Rodrigues, assistente administrativa, acompanham a busca por atendimento e tratamento para a mãe.
+
+Segundo Tathiana, os primeiros exames identificaram alterações nas glândulas suprarrenais e no fígado. Diante dos resultados, os médicos solicitaram uma biópsia de urgência para investigar as lesões e definir o tratamento adequado.
+
+A família afirma que recebeu encaminhamento para o Hospital Federal de Ipanema e precisou realizar diversas viagens até o Rio de Janeiro na tentativa de conseguir o procedimento.
+
+Na última avaliação, segundo Tathiana, os profissionais informaram que Erli estava apta a realizar a biópsia, mas que a unidade não tinha os equipamentos necessários para fazer o exame.
+
+Durante o período do Natal, Erli passou mal e apresentou sangramento intenso pela urina, segundo as filhas.
+
+A idosa foi levada à Unidade de Pronto Atendimento (UPA) de Teresópolis e, posteriormente, encaminhada ao Hospital das Clínicas de Teresópolis Costantino Ottaviano (HCTCO), onde passou por exames.
+
+De acordo com a família, uma tomografia identificou uma nova lesão na bexiga, que não havia sido observada nos exames anteriores.
+
+Tathiana relatou que procurou atendimento mais uma vez, mas recebeu a informação de que o quadro da mãe era considerado crônico e que não havia critérios para internação.
+
+"Minha mãe está dentro de casa, morrendo. Tudo que ela come, ela vomita. Minha mãe perdeu mais de 40 quilos e ninguém faz nada", desabafou.
+
+As filhas afirmam que, além da biópsia, buscam assistência médica, suporte nutricional e acompanhamento adequado para a mãe.
+
+Sem conseguir a realização da biópsia pela rede pública, as filhas decidiram buscar atendimento particular.
+
+Segundo a família, o procedimento pode custar aproximadamente R$ 15 mil. Como não têm condições financeiras de pagar pelo exame, os familiares organizaram uma vaquinha nas redes sociais para arrecadar o valor.
+
+Uma das filhas afirma que a família teme que Erli não consiga esperar por mais tempo até a realização do procedimento pelo Sistema Único de Saúde (SUS).
+
+"Eu não posso ficar esperando o SUS fazer alguma coisa. A gente não quer deixar ela morrer dentro de casa", afirmou.
+
+A família apresentou à reportagem um documento com uma determinação judicial para a realização da biópsia no Hospital Federal de Ipanema.
+
+Segundo as filhas, mesmo após a apresentação da decisão, o procedimento não foi realizado.
+
+Uma das familiares contou que procurou pessoalmente a unidade hospitalar para informar sobre o agravamento do estado de saúde da mãe, mas não conseguiu uma solução.
+
+O g1 procurou o Hospital Federal de Ipanema para esclarecer por que a biópsia ainda não foi realizada, se existe algum impedimento técnico ou médico e se há previsão para o cumprimento da determinação judicial.
+
+A situação de Erli lembra outro caso acompanhado pelo g1 em Teresópolis.
+
+Em outubro de 2026, a reportagem mostrou a luta da família de Odete Martins, de 64 anos, que enfrentava dificuldades para conseguir atendimento e um diagnóstico para a doença.
+
+Na época, as filhas relataram que Odete não conseguia se alimentar e havia chegado a pesar apenas 40 kg. Segundo a família, ela já tinha passado diversas vezes pela UPA, sem conseguir uma solução para o problema de saúde.
+
+"A gente está cansado de vir aqui e não ter uma solução. Minha mãe era uma mulher que tinha um corpo normal, está com 40 kg apenas. Ela está pele e osso e a gente não tem uma solução", afirmou Marisa Silva, filha de Odete.
+
+Outra filha, Estefani da Silva, também relatou as dificuldades enfrentadas pela família para cuidar da mãe em casa.
+
+"A gente não consegue cuidar da minha mãe em casa, não tem como ela se alimentar. Tudo que ela come por via oral, ela vomita e a gente não consegue cuidar dela", contou.
+
+Após a publicação da reportagem, Odete conseguiu uma transferência hospitalar no mesmo dia.
+
+Assim como no caso de Odete, a família de Erli procurou a imprensa para relatar as dificuldades enfrentadas na busca por atendimento médico.
+
+O g1 procurou o Hospital Federal de Ipanema e aguarda um posicionamento oficial sobre o caso.
+
+A reportagem também solicitou esclarecimentos à Prefeitura de Teresópolis sobre os atendimentos realizados na UPA e no Hospital das Clínicas de Teresópolis Costantino Ottaviano (HCTCO).
+
+=== NOTÍCIA 13 · editoria sugerida: Rio de Janeiro ===
+Título: Suspeito de integrar a ‘Gangue do Ouro’ é preso em praia de Niterói
+Deram: G1 Rio (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: crime · niterói, preso). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Suspeito de integrar a ‘Gangue do Ouro’ é preso na Praia de Itaipu Um homem suspeito de integrar a chamada “Gangue do Ouro” foi preso neste domingo (27), na Praia de Itaipu, em Niterói, na Região Metropolitana do Rio. Segundo a Polícia Civil, João Pedro Oliveira de Souza dos Santos, o Trem da Mentos, é investigado por participar de uma sequência de roubos que terminou com a morte de um idoso de 75 anos em São Gonçalo, em setembro. João Pedro foi baleado durante a abordagem policial na areia. Ele foi socorrido e levado para o Hospital Estadual Azevedo Lima, onde permanecia internado sob...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/28/homem-e-preso-na-praia-de-itaipu.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+João Pedro dos Santos foi preso neste domingo (27) na Praia de Itaipu, em Niterói. Ele é suspeito de integrar a Gangue do Ouro.
+
+O investigado participou de roubos em setembro que causaram a morte de um idoso de 75 anos. Ele foi identificado por câmeras conduzindo uma moto.
+
+Durante a abordagem, João Pedro lutou com os policiais e tentou pegar a arma de um agente. Ele foi baleado e internado sob custódia.
+
+O suspeito já havia escapado de abordagem anterior no dia 4 de dezembro. Ele possui passagens por roubo, tráfico e receptação.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO: Corretor descola de toboágua durante descida de 41 metros: ‘Sensação de morte’
+
+Gustavo Scarpa desabafa e explica por que não se apresentou ao Atlético-MG
+
+Maiara compartilha cliques se refrescando em Goiás e ganha elogios após noivado
+
+Onda de calor ganha força em SP nesta terça; Sul tem risco de temporais
+
+Gilmar Mendes cobra explicações sobre suspeita de penduricalhos no Tribunal de Contas do DF
+
+Minas Gerais lidera lista de cidades suscetíveis a enxurradas e inundações
+
+=== NOTÍCIA 14 · editoria sugerida: Rio de Janeiro ===
+Título: Um ano depois, apagão se repete em Copacabana; no 10º andar, idosa de 97 anos enfrenta calor sem ventilação no Leme
+Deram: G1 Rio (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: saneamento · copacabana, leme, apagão). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Sem luz em dias de calor extremo: moradores passam sufoco em casa e comércio tem prejuízo A falta de energia vivida por moradores de Copacabana e outros bairros da Zona Sul acontece exatamente na mesma época do ano em que, em 2025, a região passou quatro dias às escuras. Desta vez, relatos de explosões e incêndios em bueiros foram registrados na Rua Princesa Isabel, que divide Copacabana e Leme, e também em Ipanema. A falta de luz provocou o fechamento de estabelecimentos comerciais, prejuízos para comerciantes e transtornos para moradores. No ano passado, a Light atribuiu as interrupções ao...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/29/um-ano-depois-falta-de-energia-se-repete-em-copacabana-no-10o-andar-idosa-de-97-anos-enfrenta-calor-sem-ventilacao-no-leme.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Moradores de Copacabana e outros bairros da Zona Sul enfrentam falta de energia. O apagão se repete no mesmo período em que a região ficou sem luz em 2025.
+
+O problema provocou o fechamento do comércio e relatos de explosões em bueiros. No Leme, uma idosa de 97 anos enfrentou o calor sem ventilador ou elevador.
+
+Nesta segunda-feira (28), a Light liderava o ranking nacional de consumidores sem energia. A Aneel registrou cerca de 46 mil pontos sem fornecimento de luz no estado.
+
+A concessionária informou que a onda de calor causou sobrecarga no sistema. O volume de ocorrências ficou 140% acima da média e registrou recorde histórico de consumo.
+
+Para conter os danos, a empresa mobilizou 2 mil profissionais e geradores. A Light orienta que clientes com prejuízos solicitem o ressarcimento nos canais de atendimento.
+
+Sem luz em dias de calor extremo: moradores passam sufoco em casa e comércio tem prejuízo
+
+A falta de energia vivida por moradores de Copacabana e outros bairros da Zona Sul acontece exatamente na mesma época do ano em que, em 2025, a região passou quatro dias às escuras .
+
+Desta vez, relatos de explosões e incêndios em bueiros foram registrados na Rua Princesa Isabel, que divide Copacabana e Leme, e também em Ipanema. A falta de luz provocou o fechamento de estabelecimentos comerciais, prejuízos para comerciantes e transtornos para moradores.
+
+No ano passado, a Light atribuiu as interrupções ao roubo de cabos e informou, na ocasião, que havia renovado mais de três quilômetros da rede elétrica. Agora, moradores voltam a reclamar da falta de energia e da ausência de previsão para a normalização do serviço.
+
+Segundo moradores, este é o terceiro verão consecutivo em que isso acontece na alta temporada, quando o calor é maior – com aumento de consumo de energia para ar-condicionado – e a região está lotada turistas para o verão e o réveillon.
+
+Acamada após AVC, aos 97 anos, Natália está no 10º andar de prédio sem energia no Leme — Foto: Felipe Azevedo/TV Globo
+
+No Leme, a falta de luz também preocupa quem tem familiares idosos. Em um prédio de 12 andares, dona Estela não conseguia contato com a irmã, Natália, de 97 anos , que mora no décimo andar. Sem energia, as câmeras de monitoramento e os meios de comunicação estavam fora do ar.
+
+A equipe de reportagem do RJ2 conseguiu chegar ao apartamento da idosa. Dona Natália sofreu um AVC e, sem ventilador ou ar-condicionado, teve a cama colocada perto da varanda pela cuidadora, na tentativa de amenizar o calor .
+
+Sem energia, o elevador também estava sem funcionar, dificultando a circulação de moradores no edifício.
+
+Na tarde desta segunda-feira (28), a Light liderava o ranking nacional de concessionárias com o maior número de unidades consumidoras sem energia elétrica , segundo o painel de monitoramento da Agência Nacional de Energia Elétrica (Aneel).
+
+Até as 21h, eram cerca de 46 mil pontos sem fornecimento . A falta de luz atingia bairros de diferentes regiões do Rio e também outros municípios do estado.
+
+"A Light está empenhando todos os esforços para restabelecer o fornecimento de energia elétrica no menor tempo possível. A onda de calor que atinge o Rio de Janeiro , que levou o Centro de Operações Rio (COR) a decretar o nível 5 pela primeira vez desde a criação do protocolo, está causando sobrecarga no sistema e, consequentemente, danos em equipamentos. Nesses últimos dias, a Light registrou o recorde histórico de consumo de energia e o volume de ocorrências está 140% acima da média.
+
+Em apenas 12 dias, a área de concessão da Light enfrentou eventos climáticos extremos, com volume de chuvas quatro vezes superior à média histórica em oito municípios do sul do Vale do Paraíba e temperaturas máximas cerca de 6°C acima da média histórica nas cinco regionais da concessionária.
+
+Regiões com alta incidência de ligações clandestinas e de furto de cabos apresentam desafios adicionais para a operação, registrando quatro vezes mais problemas que outras áreas. Essas irregularidades sobrecarregam a rede, comprometem a qualidade do fornecimento e provocam interrupções no serviço. Durante essa onda de calor, a sobrecarga foi responsável por 83% das ocorrências com defeito na rede elétrica.
+
+Ao todo, 2 mil profissionais trabalham dia e noite para minimizar os impactos para a população, com cerca de 350 geradores mobilizados. Desse total, 50 serão instalados em Copacabana e os outros 50, em Ipanema. O foco da concessionária é restabelecer o fornecimento no menor tempo possível, uma vez que a adaptação da infraestrutura existente às novas realidades impostas pela crise climática, pois exige altos investimentos e obras estruturantes em diferentes regiões do estado.
+
+A Light iniciou o programa pela renovação e adaptação da rede de alta tensão nas regiões da Ilha do Governador, Cachambi e Grande Tijuca. Nos próximos anos, toda a área de concessão será atendida, conforme prevê o plano de investimentos da companhia, que soma R$ 10 bilhões.
+
+Enquanto isso, a concessionária pede que a população use equipamentos de refrigeração de forma consciente, desligando quando deixar o cômodo ou a residência, a fim de evitar novas quedas de energia.
+
+A Light orienta os clientes que tiveram prejuízos em decorrência das interrupções no fornecimento de energia a entrar em contato com os canais de atendimento da concessionária para solicitar o ressarcimento."
+
+Calor 5 no Rio: alerta chegou na quarta-feira (23), mas cidade seguia assim até a noite de segunda — Foto: Reprodução/TV Globo
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO: Corretor descola de toboágua durante descida de 41 metros: ‘Sensação de morte’
+
+Gustavo Scarpa desabafa e explica por que não se apresentou ao Atlético-MG
+
+Maiara compartilha cliques se refrescando em Goiás e ganha elogios após noivado
+
+Onda de calor ganha força em SP nesta terça; Sul tem risco de temporais
+
+Gilmar Mendes cobra explicações sobre suspeita de penduricalhos no Tribunal de Contas do DF
+
+=== NOTÍCIA 15 · editoria sugerida: Rio de Janeiro ===
+Título: Rodoviários fazem paralisação por atraso de salários; 8 linhas de ônibus foram afetadas no Rio
+Deram: G1 Rio (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: transporte · paralisação). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Rodoviários fazem paralisação por atraso de salários Funcionários da Viação Nossa Senhora de Lourdes fizeram uma paralisação nesta segunda-feira (28) por causa de atrasos no pagamento dos salários. Oito linhas de ônibus que atendem bairros das zonas Norte e Central do Rio foram afetadas pela interrupção do serviço. O movimento terminou no início da tarde. A prefeitura considerou a greve como ‘injustificável’ (veja detalhes abaixo). Segundo o Rio Ônibus, sindicato que representa as empresas do setor, a paralisação é um reflexo dos atrasos nos repasses de subsídios municipais pela Prefeitura do...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/28/rodoviarios-fazem-paralisacao-nesta-segunda-feira.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Funcionários da Viação Nossa Senhora de Lourdes fazem paralisação nesta segunda-feira (28). O ato por atraso de salários afeta 8 linhas de ônibus no Rio.
+
+O sindicato Rio Ônibus afirma que a paralisação reflete atrasos nos repasses de subsídios pela prefeitura. Em dezembro, faltam repassar R$ 48 milhões de R$ 70 milhões.
+
+Além disso, R$ 300 milhões de acordos judiciais seguem atrasados desde 2025. O sindicato diz que os atrasos comprometem obrigações básicas das empresas.
+
+A Prefeitura do Rio afirmou que considera injustificável o atraso no pagamento dos salários dos rodoviários sob a alegação de falta de repasses do subsídio municipal, já que as obrigações trabalhistas são de responsabilidade das empresas.
+
+Funcionários da Viação Nossa Senhora de Lourdes fizeram uma paralisação nesta segunda-feira (28) por causa de atrasos no pagamento dos salários . Oito linhas de ônibus que atendem bairros das zonas Norte e Central do Rio foram afetadas pela interrupção do serviço. O movimento terminou no início da tarde.
+
+A prefeitura considerou a greve como ‘injustificável’ (veja detalhes abaixo) .
+
+Segundo o Rio Ônibus, sindicato que representa as empresas do setor, a paralisação é um reflexo dos atrasos nos repasses de subsídios municipais pela Prefeitura do Rio .
+
+A entidade afirma que, somente em dezembro, o município deixou de repassar R$ 48 milhões dos R$ 70 milhões previstos para o subsídio referente a novembro. Os pagamentos estavam programados para os dias 7 e 21 deste mês.
+
+Ainda de acordo com o sindicato, cerca de R$ 300 milhões previstos em acordos judiciais permanecem sem pagamento desde o início de 2025 .
+
+O Rio Ônibus afirma que vem alertando sobre os sucessivos descumprimentos dos compromissos financeiros por parte da prefeitura e que a situação começa a afetar diretamente a operação do transporte público.
+
+Rodoviários fazem paralisação por atraso de salários — Foto: Reprodução / TV Globo
+
+Segundo a entidade, os atrasos comprometem o equilíbrio financeiro das empresas, dificultando a manutenção dos veículos, a renovação da frota e o cumprimento de obrigações básicas, como o pagamento dos salários dos rodoviários.
+
+312 — (Olaria x Candelária); 313 — (Penha x Tiradentes); 621 — (Penha x Saens Peña); 622 — (Penha x Saens Peña); 623 — (Penha x Saens Peña); 625 — (Olaria x Saens Peña); 628 — (Penha x Nova América) e, 679 — (Grotão x Méier).
+
+A Secretaria Municipal de Transportes (SMTR) afirmou que considera injustificável o atraso no pagamento dos salários dos rodoviários sob a alegação de falta de repasses do subsídio municipal , já que as obrigações trabalhistas são de responsabilidade das empresas.
+
+Segundo a pasta, os consórcios receberam R$ 1,8 bilhão entre janeiro e novembro , sendo R$ 1,2 bilhão em receitas tarifárias e R$ 600 milhões em subsídios municipais. Desse valor, R$ 95 milhões foram pagos além do previsto , por determinação judicial.
+
+A secretaria informou ainda que equipes estão na região para orientar os passageiros afetados pela paralisação. Como alternativas, recomenda o uso de outras linhas municipais, BRT, trem e metrô .
+
+Funcionários da Viação Nossa Senhora de Lourdes interromperam as atividades; 8 linhas de ônibus são afetadas — Foto: Reprodução/TV Globo
+
+🟩O g1 Rio está no GloboPop , o novo aplicativo de vídeos curtos verticais da Globo, disponível gratuitamente no seu celular. Lá no app, você pode seguir o palco do g1 Rio para não perder nenhum detalhe. Baixe o GloboPop .
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+VÍDEO: Corretor descola de toboágua durante descida de 41 metros: ‘Sensação de morte’
+
+Gustavo Scarpa desabafa e explica por que não se apresentou ao Atlético-MG
+
+Maiara compartilha cliques se refrescando em Goiás e ganha elogios após noivado
+
+Onda de calor ganha força em SP nesta terça; Sul tem risco de temporais
+
+Gilmar Mendes cobra explicações sobre suspeita de penduricalhos no Tribunal de Contas do DF
+
+Minas Gerais lidera lista de cidades suscetíveis a enxurradas e inundações
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Sem sessão marcada.
+Câmara:
+- Sem evento principal.
