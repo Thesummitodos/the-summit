@@ -1,0 +1,1148 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 34
+data: 30/12/2026
+dia_coberto: terça-feira, 29 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6797 | +0,19% sobre 28/12/2026 | Banco Central, 29/12/2026 |
+| Dólar comercial | R$ 5,6613 | -0,22% | Yahoo Finanças (teste), 04h30 |
+| Ibovespa | 168.225 pontos | +0,74% | Yahoo Finanças (teste), 18h18 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Mundo ===
+Título: Lula telefona para presidente de Cuba e presta solidariedade
+Deram: G1, BBC Brasil, Valor, Poder360, Agência Brasil, Folha, InfoMoney, CNN Brasil (8 veículos)
+Polêmica: 🔥🔥 (critica, ataca, ataque)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O presidente Luiz Inácio Lula da Silva telefonou nesta terça-feira (29) para o presidente de Cuba, Miguel Díaz-Canel, para prestar solidariedade após os ataques dos Estados Unidos a Havana. De acordo com o Palácio do Planalto, Lula criticou a omissão do Conselho de Segurança da Organização das Nações Unidas (ONU) e condenou o uso do poder econômico e bélico contra a soberania da ilha caribenha. Notícias relacionadas: Justificativa dos EUA para atacar Cuba é ficção, diz Brasil na ONU. ONU: Cuba defende socialismo e acusa EUA de ameaçarem a América Latina. Na ONU, potências globais questionam...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/lula-telefona-para-presidente-de-cuba-e-presta-solidariedade | G1: https://g1.globo.com/mundo/noticia/2026/12/29/ilegal-e-irresponsavel-trump-fora-da-lei-imprensa-internacional-repercute-ataque-a-cuba.ghtml | BBC Brasil: https://www.bbc.com/portuguese/articles/cmvgge379gp8o?at_medium=RSS&at_campaign=rss | Valor: https://valor.globo.com/mundo/noticia/2026/12/29/putin-telefona-para-o-presidente-de-cuba-e-expressa-solidariedade-ante-ataque-ilegal-dos-eua.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O presidente Luiz Inácio Lula da Silva telefonou nesta terça-feira (29) para o presidente de Cuba, Miguel Díaz-Canel, para prestar solidariedade após os ataques dos Estados Unidos a Havana.
+
+De acordo com o Palácio do Planalto, Lula criticou a omissão do Conselho de Segurança da Organização das Nações Unidas (ONU) e condenou o uso do poder econômico e bélico contra a soberania da ilha caribenha.
+
+O presidente também defendeu que os países da América Latina e o Caribe "permaneçam como zona de paz e cooperação".
+
+Durante a conversa, o presidente de Cuba citou a carta enviada por Lula à ONU para condenar os ataques e agradeceu o apoio do governo brasileiro.
+
+Na madrugada de segunda-feira (28), os Estados Unidos bombardearam Havana, capital do país. Os ataques começaram às 3h no horário de Cuba, 4h no horário de Brasília.
+
+Para justificar os ataques, o presidente Donald Trump afirmou que o alvo eram instalações militares e que “todas as armas ofensivas foram eliminadas e destruídas”.
+
+Cuba nega que tenha armas ofensivas e que ofereça perigo ao país vizinho .
+
+O Conselho de Segurança das Nações Unidas realizou nesta terça-feira (29) uma reunião de emergência sobre o tema. Com exceção do próprio Estados Unidos (EUA), os demais membros permanentes do Conselho de Segurança das Nações Unidas (ONU) – China, Rússia, França e Reino Unido - questionaram a agressão militar americana contra Cuba e apontaram que a ação do governo Donald Trump violou o direito internacional.
+
+--- Texto da reportagem (G1) ---
+O ataque dos Estados Unidos a instalações militares no porto de Havana, capital de Cuba , foi tema de editoriais dos principais jornais do mundo.
+
+✅ Siga o canal de notícias internacionais do g1 no WhatsApp AO VIVO: tudo sobre o ataque dos EUA contra Cuba
+
+As críticas à ação do governo Trump foram predominantes. O jornal americano The New York Times e o britânico The Guardian usaram o termo "ilegal" para definir a operação militar.
+
+O jornal "The New York Times" chamou em editorial publicado nesta segunda-feira (28) que o ataque dos EUA contra Cuba de ilegal e irresponsável. "Assim como as operações anteriores na Venezuela e no Irã, esta é ilegal e carece de uma justificativa razoável", afirmou o jornal.
+
+"Trump não buscou a aprovação do Congresso, muito menos a obteve, e tampouco apresentou ao povo americano uma explicação convincente para atacar outro país. Sua política externa caótica e irresponsável continua prejudicando os interesses nacionais dos Estados Unidos".
+
+Editorial do jornal The Guardian sobre o ataque a Cuba — Foto: Reprodução/The Guardian
+
+O jornal britânico "The Guardian" ressaltou que o ataque a Cuba é "o terceiro ato de guerra imprudente e ilegal" que Donald Trump lançou contra outro país em menos de 12 meses. Segundo a opinião do jornal, a ofensiva e as ameaças do presidente dos EUA "são mais uma prova do perigo representado por um governo que desrespeita imprudentemente o direito internacional".
+
+"Sem apresentar nenhuma prova concreta, Trump afirmou que Havana representava uma ameaça direta aos Estados Unidos e que estava agindo para 'eliminar seu programa de drones e mísseis ofensivos'. Políticos e analistas se mostram céticos quanto à capacidade militar de Cuba e ainda mais quanto à possibilidade de o país lançar uma ofensiva contra os Estados Unidos", diz o jornal.
+
+Editorial do jornal WP sobre o ataque dos EUA a Cuba — Foto: Reprodução/WP
+
+O jornal "The Washington Post" afirmou que "bombardear uma ditadura comunista é mais fácil do que garantir a liberdade de seu povo" e alertou para os riscos de uma operação fracassada em Cuba.
+
+"Uma condução equivocada da situação em Cuba poderia proporcionar uma vitória política à esquerda latino-americana. Uma intervenção americana malsucedida permitiria que os socialistas da região escapassem de um acerto de contas há muito necessário com os fracassos do castrismo, atribuindo a miséria da ilha ao imperialismo americano", afirmou o editorial.
+
+Editorial do El País sobre o ataque dos EUA a Cuba — Foto: Reprodução/El País
+
+O jornal espanhol "El País" afirmou que com o ataque a Cuba, "os EUA voltam a se atribuir o direito de intervir em um país soberano à margem do direito internacional". O periódico ressaltou que o governo americano não apresentou nenhuma prova de que a ilha represente uma ameaça iminente à sua segurança que justificasse o uso da força.
+
+"O ataque representa uma escalada com consequências gravíssimas para Cuba e para toda a América Latina", afirma a publicação, que faz um alerta: "A agressão americana corre o risco de oferecer ao regime mais um argumento para adiar as reformas políticas e justificar a repressão a qualquer manifestação de dissidência interna".
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Acidente com lanchas deixa três mortos e goleiro do Santos desaparecido em Búzios, no RJ
+
+Cristiano Ronaldo se afasta de Vitinha em premiação e reacende rumores de tensão
+
+Onda de calor: banhistas morrem após choque térmico no mar; veja riscos
+
+=== NOTÍCIA 2 · editoria sugerida: Brasil ===
+Título: Justificativa dos EUA para atacar Cuba é ficção, diz Brasil na ONU
+Deram: G1, Folha, Valor, Agência Brasil, CNN Brasil (5 veículos)
+Polêmica: 🔥🔥🔥 (critica, ataca, ataque, veta, abuso)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O governo brasileiro classificou a justificativa dos Estados Unidos (EUA) para atacar Cuba de “ficção”, durante reunião do Conselho de Segurança das Nações Unidas (ONU) realizada nesta terça-feira (29). No discurso, o embaixador do Brasil Sérgio França Danese reforçou a posição do país de condenar “veementemente” a agressão militar dos EUA contra Cuba, “em flagrante violação do direito internacional”. Notícias relacionadas: ONU: Cuba defende socialismo e acusa EUA de ameaçarem a América Latina. Na ONU, potências globais questionam agressão dos EUA contra Cuba. Em carta conjunta, Brasil, Canadá...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/justificativa-dos-eua-para-atacar-cuba-e-ficcao-diz-brasil-na-onu | G1: https://g1.globo.com/mundo/noticia/2026/12/29/o-que-o-inedito-ataque-direto-dos-eua-a-cuba-representa-para-o-brasil-e-a-america-latina.ghtml | Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/justificativa-dos-eua-para-ataque-a-cuba-e-ficcao-diz-brasil-na-onu.shtml | Valor: https://valor.globo.com/mundo/noticia/2026/12/29/na-onu-brasil-chama-de-fico-justificativa-dos-eua-contra-cuba-e-critica-interferncia-ampla-na-regio.ghtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O governo brasileiro classificou a justificativa dos Estados Unidos (EUA) para atacar Cuba de “ficção”, durante reunião do Conselho de Segurança das Nações Unidas (ONU) realizada nesta terça-feira (29).
+
+No discurso, o embaixador do Brasil Sérgio França Danese reforçou a posição do país de condenar “veementemente” a agressão militar dos EUA contra Cuba, “em flagrante violação do direito internacional”.
+
+“A alegação de um país de que se sente ameaçado não justifica uma agressão militar. Os firmes princípios do direito internacional não admitem exceções baseadas em interesses geopolíticos, preferências ideológicas ou ambições econômicas. A justificativa para a ação militar de ontem nos parece, no mínimo, uma ficção”, afirmou.
+
+A maioria dos países da região presentes na reunião de hoje do Conselho de Segurança da ONU criticou a ação dos EUA e pediu o fim das hostilidades, como México, Uruguai, Belize, Barbados e Panamá, além do secretário-geral da ONU, António Guterres. Por outro lado, Colômbia e Argentina saíram em favor da ação do governo de Donald Trump contra Cuba.
+
+Para o representante do Brasil no Conselho de Segurança da ONU, o ataque a Cuba representa uma “grave afronta” à soberania da ilha . Ele lembrou outras ações militares ilegais cometidas por Washington nas Américas nos últimos anos.
+
+“A prática repetida de atos ilegais não cria leis nem uma ordem estável; tolerar tais atos expõe toda a comunidade internacional a um futuro de instabilidade e arbitrariedade”, destacou Sérgio Danese.
+
+Presente na reunião, o representante dos EUA, embaixador Mike Waltz, voltou a justificar a agressão a Cuba com o argumento de “proteger o território americano de uma crescente ameaça militar ofensiva a apenas 145 quilômetros do meu estado natal, a Flórida”.
+
+Para o Brasil, Cuba não representa ameaça à comunidade internacional. O embaixador Sérgio Danese lembrou outras alegações falsas apresentadas no conselho ao longo da história, “incluindo armas de destruição em massa”.
+
+Em 2003, para justificar a invasão e ocupação do Iraque, os EUA alegaram que o governo de Saddam Hussein teria armas de destruição em massa. Tal arsenal nunca foi encontrado.
+
+O diplomata brasileiro ainda mencionou a carta escrita pelo presidente Luiz Inácio Lula da Silva ao Conselho de Segurança pedindo que o órgão proteja a paz mundial.
+
+“[O presidente Lula alertou] que a paralisia do Conselho de Segurança, causada em parte pelo abuso da prerrogativa de veto, beneficia apenas aqueles que desejam dividir o mundo em esferas de influência. Quantos conflitos mais a comunidade internacional pode suportar?”, questionou Sérgio França Danese.
+
+O Brasil ainda lembrou na reunião que a América Latina e o Caribe fizeram um compromisso de ser uma região de paz. Em 2014, os 33 países da Comunidade de Estados Latino-Americanos e Caribenhos (Celac) assinaram acordo que proclamou a região como “Zona de Paz”.
+
+“Intervenções militares em nossa região evocam capítulos dolorosos de nossa história. O Brasil tem defendido, de forma resoluta, e continuará a defender a paz e a não intervenção em nossa região e em todo o mundo”, concluiu o embaixador Sérgio França Danese.
+
+A reunião de emergência do Conselho de Segurança da ONU desta terça-feira foi convocada a pedido de Cuba e com apoio da China e da Rússia para discutir o ataque de Washington contra Havana nessa segunda-feira (28).
+
+Potências como França, Reino Unido, China e Rússia questionaram a agressão dos EUA contra a ilha caribenha.
+
+O governo de Cuba , por sua vez, destacou na mesma reunião que defenderá o país, o sistema socialista e o legado da Revolução de 1959 contra as ameaças e agressões dos EUA.
+
+--- Texto da reportagem (G1) ---
+O presidente Donald Trump anunciou nesta segunda-feira (28) um ataque militar direto contra Cuba. A operação destruiu uma instalação militar e um estaleiro naval em Havana.
+
+A ação é o primeiro ataque militar direto dos EUA ao país desde 1959. O ato reflete a "Doutrina Donroe", diretriz de intervenção na América Latina.
+
+O Brasil, o México e o Uruguai condenaram a ofensiva nesta segunda-feira (28). Especialistas alertam que a medida abre precedentes para potências como Rússia e China.
+
+Cuba classificou o ataque como violação do direito internacional. Trump advertiu que a ilha sofrerá ação mais potente caso realize qualquer movimento ofensivo contra os EUA.
+
+Departamento de Estado divulga alertas para embaixadas americanas por causa de protestos contra ataque a Cuba nos próximos dias
+
+Ao anunciar, nesta segunda-feira (28), que os Estados Unidos lançaram um ataque militar contra Cuba , o presidente Donald Trump deu um passo que seus antecessores na Casa Branca evitaram por quase sete décadas.
+
+Nas redes sociais, Trump afirmou que se tratou de um "ataque de precisão contra Cuba para eliminar seu programa ofensivo de drones e mísseis".
+
+E assegurou que a operação — que destruiu uma instalação militar e o estaleiro naval no porto de Havana — foi bem-sucedida.
+
+Para além das dificuldades de verificar, de forma independente, o que foi dito por Trump, fica claro que suas palavras transcendem a questão meramente militar. Elas refletem sua orientação intervencionista — através de ações diretas ou indiretas — na América Latina e no Caribe, no que alguns vêm chamando de "Doutrina Donroe".
+
+Trata-se de uma referência à Doutrina Monroe, diretriz que há mais de 200 anos vem apoiando governos dos EUA a se colocarem como tutores da região. Com adaptações feitas por Donald Trump à doutrina durante sua gestão, ela ganhou o "D" da sua inicial e vem sendo chamada de "Doutrina Donroe".
+
+Em entrevista coletiva sobre o ataque a Cuba, Trump fez uma referência direta a essa orientação em sua política externa, que também afeta o Brasil.
+
+"[Cuba] Era uma ameaça direta à nossa pátria, à luz dos princípios da nossa Doutrina Monroe renovada e fortalecida. Os Estados Unidos garantirão que a América jamais seja ameaçada em nosso próprio hemisfério — que nunca venhamos a ser ameaçados, nem sequer cheguemos perto de ser ameaçados. Isso inclui não apenas Cuba, mas também outros lugares", afirmou o republicano.
+
+Desde a Revolução Cubana de 1959 — e o início da inimizade entre os dois países, pouco tempo depois —, nenhum presidente dos EUA realizou uma ação militar direta contra Cuba, como Trump acaba de fazer.
+
+"O ataque é uma continuação da política de hostilidade aplicada desde o governo Eisenhower [presidente dos EUA entre 1953 até 1961]. Contudo, trata-se do primeiro ataque militar direto por parte dos EUA, o que representa uma escalada significativa", explica William LeoGrande, especialista na relação entre os dois países na American University, à BBC News Mundo (serviço em espanhol da BBC).
+
+Trump durante entrevista à imprensa em Mar-a-Lago após ataque dos EUA contra Cuba. — Foto: Eric Lee / Reuters
+
+O ataque desta segunda-feira mostra, mais uma vez, que Trump está decidido a usar o poderio militar dos EUA para alcançar certos objetivos no Hemisfério Ocidental.
+
+Ele já havia feito isso há quase um ano, quando, em 3 de janeiro, ordenou uma operação militar na Venezuela para capturar o presidente Nicolás Maduro e colocar em seu lugar a vice-presidente Delcy Rodríguez, hoje aliada de Washington.
+
+Embora tenha alegado motivos de segurança ao anunciar o ataque a Cuba, Trump também mencionou o objetivo de mudar o governo socialista da ilha.
+
+"Foi, e continua sendo, uma ditadura brutal que não se deve permitir que perdure", afirmou. "Os Estados Unidos estão preparados, dispostos e são capazes de ajudar Cuba a ser livre, feliz e próspera".
+
+Uma mudança política em Cuba é algo que Washington busca há mais de seis décadas, de diferentes formas — desde complôs para assassinar Fidel Castro, envolvendo a CIA (Agência Central de Inteligência), até um embargo comercial que se tornou mais rigoroso com o passar do tempo.
+
+Há meses, o governo Trump bloqueia o envio de petróleo e combustível de outros países para Cuba, asfixiando ainda mais uma economia que já estava em crise devido a problemas internos.
+
+No entanto, nada disso parece ter criado fissuras no governo comandado pelo Partido Comunista Cubano.
+
+Além disso, alguns especialistas descartam a possibilidade de que a operação militar dos EUA desta segunda-feira, por si só, altere o status quo na ilha.
+
+"Este ataque isolado e de alcance limitado parece ter como único objetivo a intimidação. Ele não vai mudar o regime cubano", argumenta LeoGrande.
+
+"É possível, inclusive, que isso reforce o nacionalismo dos cubanos e leve a população a se unir em torno dele".
+
+Em entrevista à BBC News Brasil em 2025, o professor de ciência política Carlos Gustavo Poggio afirmou que a Doutrina Monroe "nunca esteve tão viva".
+
+"Ainda mais vendo uma Casa Branca [sob o governo Trump] cuja cabeça está no século 19", disse o especialista.
+
+A "Doutrina Donroe" também se manifestou recentemente em disputas sobre o Canal do Panamá, sobre o qual os EUA vêm recuperando poder, rivalizando com a influência da China — embora a gestão do canal continue oficialmente nas mãos do país centro-americano.
+
+A relação entre Brasil e Estados Unidos também viveu capítulos turbulentos e inéditos durante o governo Trump, incluindo a imposição de fortes tarifas comerciais sob o argumento de que o ex-presidente Jair Bolsonaro estaria vivendo uma "caça às bruxas" no Brasil ao responder a ações no Supremo Tribunal Federal (STF).
+
+O ministro do STF Alexandre de Moraes, relator de ações contra Bolsonaro, acabou punido sob a Lei Magnitsky. Meses depois, após negociações, a sanção foi retirada.
+
+=== NOTÍCIA 3 · editoria sugerida: Rio de Janeiro ===
+Título: Acidente com lanchas deixa pelo menos dois mortos em Búzios (RJ)
+Deram: G1 Rio, O São Gonçalo, Busca: consumidor e direito no Rio, G1 Região dos Lagos, Agência Brasil, InfoMoney, Valor (7 veículos)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: Duas lanchas naufragaram nesta terça-feira (29) na Praia dos Ossos, em Armação dos Búzios, na Região dos Lagos, no estado do Rio de Janeiro. Segundo o Corpo de Bombeiros, pelo menos duas pessoas morreram e uma está desaparecida. Em nota oficial nas redes sociais, o Santos Futebol Clube disse que o desaparecido é o goleiro Diógenes Vinicius, de 25 anos, que assumiu a vaga de titular na equipe no final do Campeonato Brasileiro deste ano. O clube disse estar acompanhando o caso e aguardar informações oficiais das buscas. Também afirmou estar em contato com autoridades e ter se colocado à...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/geral/noticia/2026-12/acidente-com-lanchas-deixa-pelo-menos-dois-mortos-em-buzios-rj | G1 Rio: https://g1.globo.com/rj/regiao-dos-lagos/noticia/2026/12/29/acidente-entre-duas-lanchas-deixa-desaparecidos-em-buzios-no-rj.ghtml | O São Gonçalo: https://www.osaogoncalo.com.br/geral/181429/acidente-entre-duas-lanchas-deixa-3-mortos-e-desaparecidos-no-mar-de-buzios-goleiro-do-santos-esta-entre-vitimas | Busca: consumidor e direito no Rio: https://news.google.com/rss/articles/CBMizAFBVV95cUxNUEVJVWtrdHZCaFdIcDlVel9iUVliLVpBYk1CYTRDaXR5T1pNUUJGclo5ZndsM1FBd0FsWHVaTWNCTkNsR0NhN29fY3JILXcwdHo5TmF0SGJXa3BPakU4NlE3djVnQ25TQ2R3Z1lrdHRfSmM5UUhJN0ktWHNSVHd2MnFhTDh1M0NpZHZ5VS1jMkcxTWppbm4xMUZldnBOV28tYm10ODFfbmFydnBxQWVjbmxmMkZtT180cS1rSWl3UzlXWmEtUjJSM2RrSWPSAdIBQVVfeXFMUEFTbGE5ZDdEelB1NGVlYmpYeTIySkFkRTA4NjVuVXNVaUhpQWxtZXdGZGhCbGRvbnhvOFYxRUVyX1FKc1BYS2lDb3ZrcUJSV1RNWFpHMkxocVhxRWVORjA5VV9yMFc3emV4cGIxNllQbE5UVnNOX3F0NkJQUGZhVEE5QTFlRTk3MGh2V005bmhIWGp3NDRER1huQzkxSzQ1QmtNSlFoTG1LVmFrTzloLUR1UXhnMWNILUY5Q19VZWtYUEstZEpQcmItQVJVZUZZWk5n?oc=5
+
+--- Texto da reportagem (Agência Brasil) ---
+Duas lanchas naufragaram nesta terça-feira (29) na Praia dos Ossos, em Armação dos Búzios, na Região dos Lagos, no estado do Rio de Janeiro. Segundo o Corpo de Bombeiros, pelo menos duas pessoas morreram e uma está desaparecida.
+
+Em nota oficial nas redes sociais, o Santos Futebol Clube disse que o desaparecido é o goleiro Diógenes Vinicius, de 25 anos, que assumiu a vaga de titular na equipe no final do Campeonato Brasileiro deste ano.
+
+O clube disse estar acompanhando o caso e aguardar informações oficiais das buscas. Também afirmou estar em contato com autoridades e ter se colocado à disposição da família para prestar apoio.
+
+O Corpo de Bombeiros disse ter contabilizado, até o momento, 25 pessoas envolvidas no acidente . A maioria apresentou ferimentos leves e foi conduzida para atendimento médico por ambulâncias da corporação e da Prefeitura de Búzios, e por embarcações civis.
+
+Os militares do quartel de Búzios realizam buscas na região para localizar Diógenes Vinicius, com apoio do quartel de Cabo Frio, município vizinho.
+
+--- Texto da reportagem (G1 Rio) ---
+Por Ariane Ludmila Marques, Karen Reis, Carlos Henrique Silva, Rafael Nascimento , g1 — Armação dos Búzios
+
+Um acidente entre 2 lanchas deixou 3 mortos e o goleiro Diógenes, do Santos, desaparecido nesta terça-feira (29) em Armação dos Búzios.
+
+Segundo o delegado Lauro Coelho Ferreira Neto, fortes ondas atingiram as lanchas e lançaram os passageiros ao mar. As embarcações não afundaram.
+
+O Corpo de Bombeiros foi acionado às 18h15 para buscas na Praia dos Ossos. Militares de Búzios e Cabo Frio atuam no local.
+
+Acidente de lancha deixa mortos e goleiro do Santos desaparecido em Búzios, no RJ
+
+Uma ocorrência envolvendo lanchas deixou três mortos e o goleiro do Santos Diógenes Vinicius da Silva, de 25 anos, desaparecido nesta terça-feira (29), em Armação dos Búzios, na Região dos Lagos do Rio de Janeiro.
+
+As vítimas são duas mulheres e um bebê de 11 meses. As três mortes foram confirmadas pelo Hospital Municipal Dr. Rodolpho Perissè e pelo delegado Lauro Coelho Ferreira Neto, da 127ª DP (Búzios).
+
+De acordo com o delegado, as vítimas eram a mãe e o filho do jogador, além de uma babá. A mãe foi identificada como Vilma Maria Silva, e a babá, como Kátia Regina Nunes. O bebê, filho de Diogenes, era Miguel Vinicius.
+
+Diógenes Vinicius da Silva publicou fotos nas redes sociais com os amigos na lancha antes do acidente — Foto: Reprodução/Redes Sociais
+
+O condutor da lancha foi preso em flagrante pela Polícia Civil . Segundo o delegado, testemunhas relataram que ele não teria prestado socorro às vítimas e que não havia coletes salva-vidas suficientes para todos os ocupantes.
+
+O homem foi localizado posteriormente, mas a identidade não foi informada.
+
+Quem é Diógenes, goleiro do Santos FC que desapareceu em Búzios Santos se manifesta após desaparecimento de goleiro Praia dos Ossos: conheça local de acidente que deixou mortos em Búzios Piloto de lancha é preso após acidente
+
+Até o momento, há divergências nas informações sobre as circunstâncias do acidente e o número de pessoas envolvidas .
+
+Em nota, o Corpo de Bombeiros informou que a ocorrência envolveu o naufrágio de duas lanchas e contabilizou 25 vítimas. Já a Polícia Civil informou que uma lancha com 14 passageiros tombou entre as praias de João Fernandes e dos Ossos.
+
+Segundo o delegado, a família do goleiro teria alugado duas lanchas e dividido os passageiros entre as embarcações. Uma delas tombou após ser atingida por uma onda, lançando os ocupantes ao mar. O delegado descartou uma colisão entre as lanchas.
+
+Inicialmente, o Corpo de Bombeiros havia confirmado duas mortes e um desaparecimento, mas atualizou para três vítimas e um desaparecido na noite desta terça-feira.
+
+A corporação informou ainda que a maioria das 25 vítimas contabilizadas apresentava ferimentos leves. Os resgatados foram transportados por ambulâncias do município e embarcações civis.
+
+Militares dos quartéis de Búzios e Cabo Frio realizam buscas na região para localizar o desaparecido.
+
+Acidente entre duas lanchas deixa dois mortos e goleiro desaparecido em Búzios, no RJ
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Ações do Magazine Luiza tombam quase 20% após empresa negar negociações com gigante chinesa
+
+Cristiano Ronaldo se afasta de Vitinha em premiação e reacende rumores de tensão
+
+Onda de calor: banhistas morrem após choque térmico no mar; veja riscos
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Troca de presentes? Procon-SP orienta consumidores sobre direitos após compras no Natal
+Deram: Procon-SP (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (procon, consumidor). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: notícias & releases Troca de presentes? Procon-SP orienta consumidores sobre direitos após compras no Natal Compras online permitem desistência em até sete dias; nas lojas físicas, a troca de presentes depende das condições oferecidas pelo estabelecimento Publicado em Depois do Natal, aumentam as dúvidas dos consumidores sobre a possibilidade de desistir de uma compra ou […]
+Links: Procon-SP: https://www.procon.sp.gov.br/troca-de-presentes-procon-sp-orienta-consumidores-sobre-direitos-apos-compras-no-natal/
+
+--- Texto da reportagem (Procon-SP) ---
+Rua Conselheiro Furtado, n.º 503 - Liberdade São Paulo/SP - CEP: 01511-000 Atendimento das 9h às 17h (necessário agendamento)
+
+Rua Conselheiro Furtado, n.º 503 - Liberdade São Paulo/SP - CEP: 01511-000 Atendimento das 9h às 17h (necessário agendamento)
+
+Depois do Natal, aumentam as dúvidas dos consumidores sobre a possibilidade de desistir de uma compra ou trocar produtos que não agradaram, não serviram ou foram adquiridos para presentear alguém. O Procon-SP orienta que existem diferenças entre o direito de arrependimento e a troca de produtos, com regras específicas conforme a modalidade da compra e a existência de problemas na mercadoria.
+
+Nas compras realizadas fora do estabelecimento comercial, o consumidor tem direito de arrependimento e pode desistir da aquisição em até sete dias, sem precisar apresentar justificativa – afinal, não teve acesso direto ao produto em mãos. O prazo começa a contar da assinatura do contrato ou do recebimento do produto, conforme o caso. Nessas situações, o consumidor tem direito à devolução integral dos valores pagos, inclusive eventuais despesas com frete, sem cobrança de multa ou encargos. A desistência deve ser formalizada nos canais de atendimento do fornecedor.
+
+Já nas compras presenciais, realizadas em lojas físicas, não existe previsão legal do direito ao arrependimento por simples mudança de ideia. Se o produto não apresentar problemas, o estabelecimento não é obrigado a aceitar a devolução ou realizar a troca por motivos como tamanho inadequado, cor, modelo ou preferência pessoal.
+
+No entanto, muitas lojas oferecem essa possibilidade como forma de bom relacionamento com os clientes. Assim, uma vez anunciadas, as condições devem ser respeitadas. O consumidor precisa ser informado previamente sobre o prazo para a troca e eventuais exigências, como apresentação da nota fiscal ou etiqueta, conservação do produto sem sinais de uso e disponibilidade de estoque.
+
+É comum, após as festas de fim de ano, que consumidores procurem as lojas para trocar roupas, calçados, acessórios e outros presentes que não serviram ou não agradaram a quem recebeu. Quando não há vício no produto, a troca depende da política comercial do estabelecimento.
+
+Por isso, o Procon-SP recomenda que, antes de comprar um presente, o consumidor consulte se a loja realiza trocas e solicite o registro das condições na nota fiscal, no comprovante de compra ou em outro documento.
+
+Quando o produto apresenta algum vício, os direitos do consumidor são garantidos pelo Código de Defesa do Consumidor. O fornecedor tem, em regra, até 30 dias para solucionar o problema. Se isso não ocorrer nesse prazo, o consumidor poderá escolher entre a substituição por outro produto da mesma espécie, a restituição do valor pago ou o abatimento proporcional do preço.
+
+Em situações específicas, como no caso de produtos essenciais ou quando a extensão do defeito comprometer as características do produto ou diminuir seu valor, o consumidor pode exigir imediatamente uma dessas alternativas.
+
+Os prazos para reclamar de problemas aparentes ou de fácil constatação são de 30 dias para produtos não duráveis e 90 dias para produtos duráveis. Nos casos de vícios ocultos, que não podem ser identificados imediatamente, a contagem começa quando o problema fica evidenciado.
+
+O Procon-SP recomenda que os consumidores guardem notas fiscais, comprovantes de pagamento, anúncios e demais documentos relacionados à compra. Nas aquisições pela internet, também é importante salvar as confirmações dos pedidos, e-mails e registros das conversas com o fornecedor.
+
+Antes de realizar uma compra, especialmente quando se trata de presentes, é importante verificar as condições de troca e os prazos oferecidos pelo estabelecimento. Em caso de problemas ou dúvidas sobre os direitos previstos no Código de Defesa do Consumidor, os consumidores paulistas podem consultar os canais de atendimento do Procon-SP pelo site www.procon.sp.gov.br.
+
+O Procon-SP tem como missão principal equilibrar e harmonizar as relações entre consumidores e fornecedores. Tendo por objetivo elaborar e executar a política de proteção e defesa dos consumidores do Estado de São Paulo.
+
+Rua Conselheiro Furtado, n.º 503 - Liberdade - São Paulo/SP - CEP: 01511-000 Horários de Atendimento: de segunda a sexta das 9h às 17h | Telefone: (11) 3824-7000
+
+Agosto Agosto Agosto Setembro Setembro Setembro Setembro Outubro Outubro Outubro Outubro Novembro Novembro Novembro Novembro Dezembro Dezembro Dezembro Dezembro × Selecione a Consulta de Protocolo que deseja realizar: CONSUMIDOR FORNECEDOR × FAQ FORNECEDORES
+
+1. O estabelecimento que aceita vale-refeição pode restringir data e horário para que o cartão seja utilizado?
+
+Não. A Lei Estadual 15.060, de 01.07.2013, proíbe a restrição de dia, data ou horário para os estabelecimentos que aceitam o pagamento através de vale-refeição.
+
+Caso o uso do cartão não seja permitido em dia, data ou horário informado pelo estabelecimento, o consumidor poderá apresentar a questão para apreciação do setor de fiscalização do órgão de defesa do consumidor da sua cidade.
+
+É permitida a reprodução parcial ou total deste material desde que citada a fonte.
+
+Muitos dos problemas que os consumidores apresentam com alimentos podem ser evitados se este observar alguns cuidados na compra de alimentos.
+
+Alimentos perecíveis como carnes, iogurtes, queijos e outros produtos que necessitem de refrigeração devem ser adquiridos por último e levados à refrigeração o mais breve possível. Utilizar bolsas ou caixas térmicas para acondicionar os produtos durante o transporte é uma boa opção.
+
+Preste atenção às condições gerais de higiene do estabelecimento: as instalações e os utensílios devem estar limpos e os funcionários que manipulam os alimentos devem estar devidamente uniformizados com proteção no cabelo, usando luvas e não estar fumando.
+
+=== NOTÍCIA 5 · editoria sugerida: Brasil ===
+Título: Licença-paternidade de 10 dias começa a valer nesta sexta; veja quando chega a 20
+Deram: G1 (1 veículo)
+Polêmica: 🔥 (violência contra a mulher)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, nova regra, indenização, trabalhadora, criança, mãe, segurado, hospital). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Licença-paternidade ampliada: veja o que muda A lei que amplia a licença-paternidade no Brasil, sancionada pelo presidente Luiz Inácio Lula da Silva (PT) em março, começa a valer nesta sexta-feira (1º). Com a mudança, pais de recém-nascidos, de crianças adotadas ou sob guarda judicial para fins de adoção terão direito a 10 dias de licença, em vez dos cinco atuais, sem redução salarial. 🗒️ Tem alguma sugestão de reportagem? Mande para o g1 A legislação também estabelece novas garantias trabalhistas, amplia o acesso ao benefício e prevê o aumento gradual do período de afastamento, que chegará a...
+Links: G1: https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/29/licenca-paternidade-de-10-dias-comeca-a-valer-nesta-sexta-veja-quando-chega-a-20.ghtml
+
+--- Texto da reportagem (G1) ---
+A nova lei que amplia a licença-paternidade entra em vigor nesta sexta-feira (1). O período inicial de afastamento sobe para 10 dias e chegará a 20 em 2029.
+
+O texto cria o salário-paternidade pago pelo INSS como reembolso às empresas. A nova regra também estende o direito a trabalhadores fora do regime da CLT.
+
+O trabalhador terá estabilidade no emprego desde o início da licença até 30 dias após o retorno. O benefício poderá ser suspenso em casos de violência doméstica.
+
+Para casais homoafetivos, um dos integrantes poderá ter direito à licença-maternidade e o outro à licença-paternidade. Empresas do programa Empresa Cidadã podem somar mais 15 dias.
+
+A lei que amplia a licença-paternidade no Brasil, sancionada pelo presidente Luiz Inácio Lula da Silva (PT) em março , começa a valer nesta sexta-feira (1º).
+
+Com a mudança, pais de recém-nascidos, de crianças adotadas ou sob guarda judicial para fins de adoção terão direito a 10 dias de licença, em vez dos cinco atuais, sem redução salarial.
+
+A legislação também estabelece novas garantias trabalhistas, amplia o acesso ao benefício e prevê o aumento gradual do período de afastamento, que chegará a 20 dias em 2029. (veja abaixo como vai funcionar)
+
+A ampliação da licença-paternidade estava em discussão no Congresso Nacional havia mais de uma década. A sanção da lei encerrou uma espera de 38 anos pela regulamentação de um direito previsto na Constituição Federal de 1988.
+
+O texto também criou o chamado salário-paternidade, incorporando o benefício às regras da Previdência Social e ampliando o acesso dos trabalhadores ao afastamento remunerado.
+
+10 dias: a partir de 1º de janeiro de 2027; 15 dias: a partir de 1º de janeiro de 2028; 20 dias: a partir de 1º de janeiro de 2029.
+
+A ampliação gradual tem como objetivo dar tempo para que as empresas e o sistema previdenciário se adaptem às novas regras.
+
+Outra mudança importante é a garantia de estabilidade no emprego . O trabalhador não poderá ser demitido arbitrariamente ou sem justa causa desde o início da licença-paternidade até um mês após o fim do afastamento.
+
+Quem paga durante a fase de transição? Quem terá direito à licença-paternidade ampliada? Em que situações o benefício pode ser negado? Como fica em casais homoafetivos? O trabalhador terá estabilidade? Como fica o Programa Empresa Cidadã?
+
+Uma das principais mudanças da nova lei é a criação do salário-paternidade, que será um benefício previdenciário, assim como o salário-maternidade.
+
+Na prática, a empresa continuará pagando o salário do trabalhador durante o afastamento e receberá posteriormente o reembolso do Instituto Nacional do Seguro Social (INSS). O empregado terá direito à remuneração integral ou a um valor equivalente à média dos últimos seis salários de contribuição.
+
+O trabalhador também poderá emendar a licença-paternidade com as férias, mas não poderá dividir o período de afastamento.
+
+A nova lei também amplia o acesso ao benefício. Além dos empregados com carteira assinada, terão direito:
+
+Trabalhadores autônomos; Empregados domésticos; Microempreendedores individuais (MEIs); Demais segurados do INSS.
+
+Antes da mudança, o direito estava concentrado principalmente nos trabalhadores contratados pelo regime da Consolidação das Leis do Trabalho (CLT).
+
+Pela nova lei, o benefício poderá ser negado ou suspenso em casos de violência doméstica ou familiar e de abandono material, que ocorre quando o pai deixa de prestar assistência financeira à criança.
+
+O salário-paternidade também poderá ser suspenso se o trabalhador continuar exercendo suas atividades profissionais durante a licença.
+
+A lei também prevê situações em que o período de licença poderá ser ampliado ou o início do afastamento, adiado:
+
+Falecimento da mãe: o pai ou companheiro terá direito ao período equivalente ao da licença-maternidade, que varia de 120 a 180 dias. Criança com deficiência : se o recém-nascido, a criança ou o adolescente adotado tiver deficiência, a licença-paternidade será ampliada em um terço. O período de afastamento poderá chegar a cerca de 13, 20 ou 27 dias, conforme a etapa de implementação da nova lei. Adoção ou guarda unilateral: se o pai adotar a criança sozinho ou obtiver a guarda sem a participação da mãe ou de um companheiro, terá direito a um período de afastamento equivalente ao da licença-maternidade. Parto antecipado: a licença-paternidade também será garantida e ampliada nesses casos, independentemente do motivo da antecipação do parto. Internação da mãe ou do recém-nascido: o início da licença poderá ser adiado. Nesse caso, o período de afastamento começará a contar após a alta hospitalar da mãe ou da criança. Ausência do nome da mãe no registro civil : se o nome da mãe não constar no registro de nascimento, o pai terá direito a 120 dias de licença, período equivalente ao da licença-maternidade, além da estabilidade no emprego prevista nesses casos.
+
+O Supremo Tribunal Federal (STF) já reconheceu, em casos específicos, o direito à licença-maternidade para integrantes de casais homoafetivos. A aplicação das regras a casais formados por dois homens, porém, ainda depende da análise de cada caso.
+
+Segundo a nova legislação, um dos integrantes do casal poderá ter direito a um período de afastamento e a um benefício equivalentes à licença-maternidade e ao salário-maternidade.
+
+O texto também estabelece que, nos casos de adoção por casais homoafetivos, um dos integrantes poderá usufruir do período equivalente ao da licença-maternidade, enquanto o outro terá direito ao período referente à licença-paternidade.
+
+Assim como ocorre com as trabalhadoras grávidas, a nova lei estabelece uma proteção contra a demissão sem justa causa.
+
+O trabalhador não poderá ser demitido arbitrariamente ou sem justa causa durante a licença nem nos 30 dias seguintes ao retorno ao trabalho.
+
+=== NOTÍCIA 6 · editoria sugerida: Rio de Janeiro ===
+Título: Após ter luz restabelecida, Ipanema sofre novo apagão e 9 mil clientes ficam sem energia
+Deram: G1 Rio, Busca: consumidor e direito no Rio (2 veículos)
+Polêmica: 🔥 (critica)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (multa de, pena de, procon, moradora, consumidor, cliente, bairro). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Prédio sem energia em Ipanema Lucio Rodrigues/TV Globo Cerca de 9 mil clientes voltaram a ficar sem luz em Ipanema, na Zona Sul do Rio, no fim da tarde desta terça-feira (29). Moradores relatam ter havido uma nova explosão em um bueiro no bairro. A energia havia sido restabelecida por volta das 13h45, depois de mais de 24 horas de interrupção. Na ocasião, o número de clientes afetados no bairro caiu de aproximadamente 9 mil para 153, segundo o painel de ocorrências da Light. Com a nova explosão, o fornecimento foi novamente interrompido. O novo apagão ocorreu horas depois de a Justiça do Rio...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/29/apos-ter-luz-restabelecida-ipanema-sofre-novo-apagao.ghtml | Busca: consumidor e direito no Rio: https://news.google.com/rss/articles/CBMitwFBVV95cUxOVTRySm5Jc25LOC11Y1ZfSVNhMWZyUEtYM04yTS1BX1VtNDdtVXRFakktMk5qWFZoNDhuM1Q5WXd4RkM4VjU1d0RzbjRQbWpReFdGN2FMS2twWmFCSFNmazZLVmxUN0hWLXBldlcwZVAxUDBwTlpnakxzWk44TWxCb1VYcnowVmtKWEptdW94enZhaGZORE8tck5BTW1wVzhfa2JxYTZNc0ttTGlEOVJEeHRzaFRmb03SAcYBQVVfeXFMUGhKeFVFWDlBUVEtczJxSlpKVDk0OGI0SjcxSHRzMm1BNFZoMUJrUjRfaWVrRmhObTJxWUJLS2tuQzVSM3RYdnowdkFBVmhoWnM4cHNscVgtUjc5OHVNcU1uMlByMkZ4RjJVTFpfanhTOXZIbDItdk1iekdzY1dFUlg5OHIzRzBybXcxTGVvbFBQTHE0cFIwOEFTVGFhLXFLZm1UWEdIbVV5OWJxMFlEVEgwcXBYRFh1OUZyRUNnVDBVOU50S3Rn?oc=5
+
+--- Texto da reportagem (G1 Rio) ---
+Cerca de 9 mil clientes voltaram a ficar sem luz em Ipanema nesta terça-feira (29). O novo apagão ocorreu após a explosão de um bueiro, segundo moradores.
+
+A Justiça determinou que a Light restabeleça a energia na região em até 4 horas. A pena pelo descumprimento é de R$ 5 mil por hora.
+
+O diretor de operações, Rodrigo Brandão, reconheceu falhas da Light. Ele citou a falta de investimentos para preparar o sistema para o calor extremo.
+
+A concessionária prometeu ampliar geradores e substituir transformadores. O prefeito Eduardo Cavaliere anunciou que recorrerá à Justiça para exigir investimentos das concessionárias.
+
+O Procon-RJ abriu investigação após as queixas contra a Light aumentarem 172%. A empresa informou que planeja investir R$ 10 bilhões para modernizar a rede.
+
+Cerca de 9 mil clientes voltaram a ficar sem luz em Ipanema, na Zona Sul do Rio, no fim da tarde desta terça-feira (29). Moradores relatam ter havido uma nova explosão em um bueiro no bairro.
+
+A energia havia sido restabelecida por volta das 13h45, depois de mais de 24 horas de interrupção. Na ocasião, o número de clientes afetados no bairro caiu de aproximadamente 9 mil para 153, segundo o painel de ocorrências da Light. Com a nova explosão, o fornecimento foi novamente interrompido.
+
+O novo apagão ocorreu horas depois de a Justiça do Rio determinar que a Light restabelecesse o fornecimento de energia em Copacabana, Leme e trechos de Ipanema no prazo de quatro horas, sob pena de multa de R$ 5 mil por hora de atraso.
+
+A liminar, concedida às 12h21, atende a uma ação civil pública da Defensoria Pública. O prazo começa a contar a partir da intimação da concessionária.
+
+A situação também era crítica em Copacabana , onde mais de 12 mil clientes continuavam sem energia no fim da tarde.
+
+Os dois bairros, muito procurados por turistas no verão e no réveillon, são os mais afetados entre os 130 que têm ao menos uma ocorrência de falta de energia.
+
+A Light informou que restabeleceu totalmente o fornecimento de energia para o Leme às 18h50.
+
+Os apagões atingem diferentes regiões da cidade desde o Natal, em meio a uma onda de calor extremo. O Rio permaneceu por seis dias consecutivos no nível 5 do protocolo de calor da prefeitura, o mais alto da escala, antes de retornar ao nível 4 na manhã desta terça.
+
+Copacabana: 13.046 clientes sem energia Ipanema: 9.217 Centro: 1.113 Campo Grande: 994 Bangu: 874 Tijuca: 639 Santa Cruz: 619 Pilares: 603 Gávea: 499 Botafogo: 454 Guaratiba: 450 Rocinha: 407 Recreio dos Bandeirantes: 396 Taquara: 346 Itanhangá: 312 Cosmos: 303 Flamengo: 302 Praça Seca: 269 Pavuna: 250 Jacarepaguá: 233
+
+Durante uma reunião com representantes de comunidades afetadas, a Light reconheceu que falhou no planejamento da rede elétrica para enfrentar as temperaturas extremas.
+
+"Infelizmente, nós não fizemos, e aí foi falha da companhia, não importa quem é da gestão. Estou falando da companhia, os investimentos para preparar o sistema para essa onda de calor extremo", afirmou Rodrigo Brandão, diretor de operações da concessionária.
+
+A empresa prometeu ampliar o número de geradores e substituir mil transformadores. Segundo a Light, cerca de 2 mil profissionais trabalham para restabelecer o fornecimento, com aproximadamente 350 geradores mobilizados, dos quais 50 serão instalados em Copacabana e outros 50 em Ipanema.
+
+A concessionária atribuiu as interrupções à sobrecarga provocada pelo calor e informou que o volume de ocorrências está 140% acima da média.
+
+Na mesma reunião, realizada na Cidade Nova, a diretora de Comunicação e Sustentabilidade da Light, Giovanna Curty, pediu que os consumidores utilizassem aparelhos de refrigeração de forma consciente para evitar novas sobrecargas.
+
+A recomendação provocou vaias dos participantes, que cobravam soluções para os apagões. O prefeito Eduardo Cavaliere também anunciou que recorreria à Justiça para exigir investimentos das concessionárias de energia e água.
+
+Esta é a segunda decisão judicial contra a Light em menos de uma semana. Na sexta-feira (25), a Justiça já havia determinado o restabelecimento do fornecimento em todo o município do Rio no prazo de 24 horas, sob pena de multa diária de R$ 500 mil.
+
+Segundo a Defensoria Pública, o prazo terminou sem que o serviço fosse integralmente normalizado. A nova ação destaca os riscos da falta de energia durante o calor extremo, incluindo a interrupção do abastecimento de água em prédios, a paralisação de elevadores e os prejuízos à conservação de alimentos e medicamentos.
+
+A crise também provocou uma disparada nas reclamações contra a concessionária. Segundo o Procon-RJ, as queixas aumentaram 172% em relação à média habitual. Entre os dias 23 e 27 de dezembro, foram registradas 668 reclamações, sendo 503 apenas na capital.
+
+O órgão e a Secretaria Estadual de Defesa do Consumidor abriram procedimentos para investigar as interrupções e deram prazo de 48 horas, a partir da notificação, para que a empresa apresente explicações e medidas para evitar novos apagões.
+
+O Ministério Público do Rio de Janeiro (MPRJ) convocou uma reunião com a Light e órgãos de fiscalização para esta quarta-feira (30), às 11h, para discutir medidas emergenciais de restabelecimento da energia nos bairros mais afetados pelos apagões durante a onda de calor e ações para evitar novas interrupções.
+
+O encontro faz parte de uma investigação sobre falhas na prestação do serviço da concessionária na capital. Também foram convocados representantes da Agência Nacional de Energia Elétrica (Aneel), da Defensoria Pública, de comissões da Alerj e da Delegacia do Consumidor (Decon).
+
+Atualmente, o MPRJ conduz 22 inquéritos civis relacionados a problemas no fornecimento de energia elétrica no estado. Desde novembro, também foram registradas quatro novas notícias de fato sobre interrupções no serviço.
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: Abono Salarial PIS/Pasep 2026: prazo para saque termina hoje; veja como receber
+Deram: G1, Folha (2 veículos)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, quem tem direito, trabalhadora, servidora). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Mais de 276 mil trabalhadores ainda não sacaram o abono salarial; veja como receber O prazo para sacar o abono salarial PIS/Pasep termina nesta quarta-feira (30). O abono é pago a trabalhadores da iniciativa privada e servidores públicos que cumprem os requisitos do programa. 💵 O pagamento é feito pela Caixa Econômica Federal, no caso do Programa de Integração Social (PIS), e pelo Banco do Brasil, para quem tem direito ao Programa de Formação do Patrimônio do Servidor Público (Pasep). 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 Em geral, têm direito ao abono os trabalhadores que...
+Links: G1: https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/abono-salarial-pispasep-2026-prazo-para-saque-termina-hoje-veja-como-receber.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/prazo-do-pispasep-termina-nesta-quarta-com-239-mil-saques-pendentes-veja-como-consultar-e-receber.shtml
+
+--- Texto da reportagem (G1) ---
+R$ 263,3 milhões do abono PIS/Pasep de 2026 estão disponíveis para mais de 265 mil trabalhadores. O prazo final para o saque termina em 30 de dezembro.
+
+O benefício é pago pela Caixa e Banco do Brasil. Têm direito trabalhadores ativos por 30 dias em 2024 com média salarial de até 2 salários mínimos.
+
+Após o prazo de 30 de dezembro, os valores serão devolvidos ao FAT. A recuperação posterior exigirá solicitação de pagamento ao Ministério do Trabalho.
+
+Em novembro, o governo liberou lote extra de R$ 156,54 milhões. Até o mês passado, foram pagos 26,5 milhões de benefícios, atingindo 98,97% do previsto.
+
+Mais de 276 mil trabalhadores ainda não sacaram o abono salarial; veja como receber
+
+O prazo para sacar o abono salarial PIS / Pasep termina nesta quarta-feira (30). O abono é pago a trabalhadores da iniciativa privada e servidores públicos que cumprem os requisitos do programa.
+
+💵 O pagamento é feito pela Caixa Econômica Federal , no caso do Programa de Integração Social (PIS), e pelo Banco do Brasil , para quem tem direito ao Programa de Formação do Patrimônio do Servidor Público (Pasep).
+
+Em geral, têm direito ao abono os trabalhadores que trabalharam por pelo menos 30 dias no ano-base e receberam, em média, até dois salários mínimos por mês. (veja os requisitos abaixo)
+
+Os trabalhadores podem consultar o banco responsável pelo pagamento, a data de liberação e os valores disponíveis, inclusive de anos anteriores, pelo aplicativo Carteira de Trabalho Digital ou pelo portal gov.br . (veja como consultar abaixo)
+
+Depois de hoje, os valores que não forem sacados serão devolvidos ao Fundo de Amparo ao Trabalhador (FAT), conforme as regras do programa.
+
+Ainda será possível receber o dinheiro, mas o trabalhador precisará solicitar o pagamento pelos canais do Ministério do Trabalho .
+
+Até o mês passado, foram pagos 26,5 milhões de benefícios, que somaram R$ 33,1 bilhões . O volume corresponde a 98,97% do total de pagamentos previstos para o calendário deste ano.
+
+O abono salarial de 2026 é referente ao ano-base 2024. Para receber o benefício, o trabalhador precisa cumprir os seguintes requisitos:
+
+Estar cadastrado no PIS/Pasep há pelo menos cinco anos , contados a partir do primeiro vínculo com empregador contribuinte; Ter recebido remuneração média mensal de até R$ 2.766 em 2024 ; Ter trabalhado por pelo menos 30 dias , consecutivos ou não, durante 2024; Ter os dados informados corretamente pelo empregador no e-Social.
+
+O trabalhador pode verificar se tem direito ao benefício, consultar o valor disponível e conferir a situação do pagamento por dois canais:
+
+Quem pediu revisão do benefício por meio de recurso administrativo terá os pagamentos emitidos no dia 15 de cada mês ou no primeiro dia útil seguinte.
+
+As informações sobre os recursos podem ser consultadas a partir do dia 5 nos canais digitais do governo federal.
+
+O pagamento é feito pela Caixa Econômica Federal ou pelo Banco do Brasil , dependendo do vínculo do trabalhador.
+
+O dinheiro é depositado prioritariamente em conta-corrente, poupança ou conta digital do trabalhador, caso ele tenha uma dessas modalidades no banco.
+
+Outra possibilidade é o recebimento pelo aplicativo Caixa TEM, por meio de uma Conta Poupança Social Digital aberta automaticamente pela instituição.
+
+Agências da Caixa; Casas lotéricas; Terminais de autoatendimento; Correspondentes Caixa Aqui; Outros canais disponibilizados pelo banco. Pasep (Banco do Brasil)
+
+Quem não é correntista do Banco do Brasil pode receber por transferência bancária (TED), PIX ou atendimento presencial nas agências. A opção presencial está disponível para trabalhadores que não têm chave PIX.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Acidente com lanchas deixa três mortos e goleiro do Santos desaparecido em Búzios, no RJ
+
+Cristiano Ronaldo se afasta de Vitinha em premiação e reacende rumores de tensão
+
+Onda de calor: banhistas morrem após choque térmico no mar; veja riscos
+
+--- Texto da reportagem (Folha) ---
+Participante da 70ª turma do Programa de Treinamento em Jornalismo Diário. Natural de Porto Velho (RO), formado em Jornalismo pela Unesp (Universidade Estadual de São Paulo) \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/03/27/177464004569c6dbadb9749_1774640045_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/guilherme-matos.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2023/10/10/169695210765256f2b22feb_1696952107_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Gabriel Cabral - 5.out.23" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885942273734946", "articlePublishTime": "2026-12-30T04:00:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Guilherme Matos", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O prazo para sacar o abono salarial do PIS/Pasep de 2026 termina nesta quarta-feira (30), com 239.683 saques ainda pendentes. Segundo o MTE (Ministério do Trabalho e Emprego), cerca de R$ 263,3 milhões estão disponíveis na Caixa Econômica Federal e no Banco do Brasil .
+
+Ao todo, foram 26,9 milhões de ordens de pagamento emitidas, no valor de R$ 33,42 bilhões. Até 21 de dezembro, 99,11% deles já foram sacados, o que corresponde a R$ 33,16 bilhões. A conta considera os abonos do ano-base 2024 e revisões de anos anteriores.
+
+Quem perder a data não fica sem o dinheiro. O trabalhador ainda pode buscar a regularização do pagamento em até cinco anos, contados da data em que o valor foi liberado pela primeira vez (veja mais detalhes abaixo).
+
+Pode receber o abono quem trabalhou por pelo menos 30 dias em 2024, ano-base do pagamento, e teve remuneração média de até R$ 2.766 por mês naquele ano. Os dias de trabalho não precisam ser consecutivos.
+
+Também é necessário estar cadastrado no PIS/Pasep há no mínimo cinco anos, contados a partir do primeiro vínculo com um empregador contribuinte. Além disso, a empresa ou o órgão público precisa ter informado corretamente os dados do trabalhador no eSocial.
+
+O valor varia de R$ 136 a R$ 1.621, de acordo com o período trabalhado em 2024. Quanto mais tempo de serviço no ano-base, maior o benefício.
+
+O banco responsável pelo pagamento depende do tipo de vínculo do trabalhador. Quem atua na iniciativa privada é vinculado ao PIS e recebe pela Caixa Econômica Federal. Já os servidores públicos são vinculados ao Pasep, pago pelo Banco do Brasil.
+
+Na Caixa, o dinheiro é depositado, de preferência, em conta-corrente, poupança ou Conta Digital. O valor também pode ser liberado em uma poupança social digital, movimentada pelo aplicativo Caixa Tem. Quem não tem conta no banco pode sacar em agências, lotéricas, terminais de autoatendimento e correspondentes Caixa Aqui.
+
+=== NOTÍCIA 8 · editoria sugerida: Rio de Janeiro ===
+Título: Justiça dá 4 h para Light religar luz em Copacabana, Leme e Ipanema
+Deram: G1 Rio, Busca: consumidor e direito no Rio, Busca: órgãos do Rio (3 veículos)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (multa de, pena de, paciente, moradora, idosa, consumidor, cliente, bairro). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Moradores do Rio mostram efeitos de falta de energia A Justiça do Rio determinou, nesta terça-feira (29), que a Light restabeleça o fornecimento de energia elétrica em Copacabana, Leme e trechos de Ipanema, na Zona Sul da cidade, no prazo de quatro horas. A decisão prevê multa de R$ 5 mil por hora de atraso, contada após o fim do prazo, que começa a valer a partir da intimação da concessionária. A liminar foi concedida às 12h21, em resposta a uma ação civil pública apresentada pelo Núcleo de Defesa do Consumidor (Nudecon) da Defensoria Pública do Rio de Janeiro. A concessionária informou que...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/29/justica-da-prazo-para-light-restabelecer-energia-em-copacabana-leme-e-ipanema-sob-pena-de-multa.ghtml | Busca: consumidor e direito no Rio: https://news.google.com/rss/articles/CBMi8AFBVV95cUxPNmk3WjFDZ3JoU09OSXJadk9KTzI5d3p5T0hQQ2UzOFZ5LXRYQ3JHdDhkanExMWU1M2daNUFNVldnTE5fbTZxMHN2Y2RKRkNxeE5wX0Y5YjQtRVRXRWM0eFVRM1lpOEhOMWhDenBCc2V0SE84SG1BQktmNWJ6d0tJejNiRWlpd3Bwa1NvMHBQc0doeHlsU1otRnVrZGdZMzlQbUZEUTAtTUVJWDJMeGdoZUI0UGt1OTVyOURfSlpNM05qYWVfQVVNVlRjcGtreVp1QXVIdHRSY256TzVFUmVodjNxZDI0bEVuOW1TMGZTOHrSAf8BQVVfeXFMTThuS05rSVhnNUpmQ2lzYnhud1FQZjZQYkIyLUhuc085US1LTnV6ak9ja0NKc0Q3NG5ZOS02ZldfX0FfblgweGJ6SU82ZGd5SktqSTBQbWF5OXdiemdQSVBaOFNTN0dPaWZFSVIyTElHOUxYNnhCWVl3MDVwVGo4RndOa1JDZkgxMjRkVmNkdUJCek8wUHRMbi1LaHhXckxkZlBKYWV4Rlp1QXRuRm93cU5RLWxwRmdBUXNtYUdjVlBMWVl0cDJCckozNW1ncTRLVmRWV1JwN3VhaVhlUVBSTDNTa3BJLU9TMGJhY0dIYnU0ZHNfdEtYNk0wVGhOM1FR?oc=5 | Busca: órgãos do Rio: https://news.google.com/rss/articles/CBMiekFVX3lxTFA2YnZlYU10SThZX29hbVJYWVRzUWxlWGN6eGhYc2d1V044S0o2TWJpZDJ2ckVUbW9UV3puUTNJdjZUbTFTd3lNel9SMk4xNVpoNkl5LWhseDJyWXJfVlFuVVFtTUx5WnRrNmVhNXJPR1ZhaUlPZlhQa0p3?oc=5
+
+--- Texto da reportagem (G1 Rio) ---
+A Justiça do Rio determinou nesta terça-feira (29) o restabelecimento da energia em Copacabana, Leme e Ipanema em 4 horas. A multa é de R$ 5 mil por hora.
+
+A liminar atende a uma ação da Defensoria Pública do Rio. O apagão começou na segunda-feira (28) após explosões de bueiros que afetaram 20 mil clientes nos bairros.
+
+A Light chegou a restabelecer o serviço em Ipanema, mas nova explosão de bueiro causou interrupção de volta.
+
+Esta é a segunda liminar contra a concessionária em menos de uma semana. Na sexta-feira (25) a Justiça ordenou a normalização do serviço sob multa diária.
+
+A Light declarou que a onda de calor causou sobrecarga no sistema. A empresa mobilizou 2 mil profissionais e orientou o uso consciente de aparelhos de refrigeração.
+
+A Justiça do Rio determinou, nesta terça-feira (29), que a Light restabeleça o fornecimento de energia elétrica em Copacabana, Leme e trechos de Ipanema, na Zona Sul da cidade, no prazo de quatro horas. A decisão prevê multa de R$ 5 mil por hora de atraso, contada após o fim do prazo, que começa a valer a partir da intimação da concessionária.
+
+A liminar foi concedida às 12h21, em resposta a uma ação civil pública apresentada pelo Núcleo de Defesa do Consumidor (Nudecon) da Defensoria Pública do Rio de Janeiro . A concessionária informou que se manifestará nos autos do processo.
+
+Mais cedo, em entrevista ao Bom Dia Rio, o prefeito Eduardo Cavaliere disse que iria à Justiça cobrar investimentos da Light.
+
+"Para garantir o investimento imediato nessas regiões onde se mostrar que precisa de mudança estrutural, do investimento da Light. Nesse caso, eu destacaria várias regiões da Zona Norte com falta de luz, e a gente precisa desse investimento imediatamente", disse.
+
+Por volta das 13h45, segundo a Light e moradores do bairro, a energia foi restabelecida em Ipanema . A atualização também consta no painel de ocorrências da Light: antes, havia cerca de 9 mil clientes sem energia no bairro; a partir do horário, o número caiu para 153 clientes .
+
+No fim da tarde, porém, outra explosão em um bueiro provocou nova interrupção . Novamente, 9 mil clientes foram afetados.
+
+Os bairros de Copacabana e Ipanema foram atingidos por um apagão após explosões de bueiros registradas.
+
+A ocorrência de Copacabana seguia sem solução até as 15h desta terça, deixando mais de 11 mil clientes sem luz .
+
+A interrupção deixou milhares de consumidores sem energia em meio a uma onda de calor extremo, que levou a cidade ao nível 5 do protocolo de calor da prefeitura, o mais alto da escala, por seis dias seguidos, até a manhã desta terça, quando voltou ao nível 4.
+
+Quase 40 mil clientes chegaram a ficar sem energia no início da tarde desta segunda-feira no Rio, de acordo com o painel de ocorrências da própria Light. À tarde, o número caiu para 27 mil .
+
+Um dos bueiros explodiu na Av. Princesa Isabel, entre Copacabana e Leme, e deixou 11,5 mil clientes sem luz — Foto: Reprodução/ TV Globo
+
+Esta é a segunda liminar obtida pela Defensoria Pública contra a Light em menos de uma semana.
+
+Na sexta-feira (25), o Núcleo de Defesa dos Direitos Humanos já havia conseguido uma decisão que obrigava a concessionária a restabelecer o fornecimento de energia às unidades consumidoras afetadas por interrupções em todo o município do Rio.
+
+Na ocasião, a Justiça estabeleceu prazo de 24 horas para a normalização do serviço, sob pena de multa diária de R$ 500 mil.
+
+A Light foi intimada dessa primeira decisão às 5h22 de sábado (26). No entanto, segundo a Defensoria, o prazo terminou sem que o fornecimento fosse integralmente restabelecido.
+
+Diante da persistência dos apagões e das novas ocorrências na Zona Sul, o Nudecon apresentou outra ação, desta vez concentrada nos bairros de Copacabana, Leme e Ipanema.
+
+Na ação, a Defensoria destacou os riscos da interrupção do fornecimento de energia durante o período de temperaturas extremas.
+
+Além da impossibilidade de usar ventiladores e aparelhos de ar-condicionado, moradores de prédios que dependem de bombas elétricas podem ficar sem abastecimento de água.
+
+A paralisação de elevadores também prejudica pessoas idosas e com mobilidade reduzida, que podem ficar impedidas de sair de casa.
+
+A falta de luz ainda compromete a conservação de alimentos e medicamentos e afeta pacientes que dependem de equipamentos elétricos.
+
+Os apagões também provocaram prejuízos ao comércio, à rede hoteleira, a bares e restaurantes da região, segundo a Defensoria.
+
+Antes de recorrer à Justiça, o Nudecon abriu um procedimento para apurar as interrupções e enviou um ofício à Light, dando prazo de duas horas para que a empresa prestasse esclarecimentos e adotasse medidas emergenciais.
+
+Segundo a Defensoria, a concessionária não havia respondido à solicitação até o ajuizamento da ação.
+
+A nova decisão estabelece prazo de quatro horas para o restabelecimento do serviço, contado a partir da intimação da Light.
+
+O material divulgado pela Defensoria não informa se a concessionária já foi intimada da nova decisão nem se o fornecimento foi normalizado nas áreas atingidas.
+
+A reportagem aguarda posicionamento da Light sobre essa nova decisão, e a concessionária informou que irá se manifestar nos autos do processo. Leia abaixo a nota da concessionária sobre as quedas de energia no Rio.
+
+" A Light está empenhando todos os esforços para restabelecer o fornecimento de energia elétrica no menor tempo possível. A onda de calor que atinge o Rio de Janeiro, que levou o Centro de Operações Rio (COR) a decretar o nível 5 pela primeira vez desde a criação do protocolo, está causando sobrecarga no sistema e, consequentemente, danos em equipamentos. Nesses últimos dias, a Light registrou o recorde histórico de consumo de energia e o volume de ocorrências está 140% acima da média.
+
+=== NOTÍCIA 9 · editoria sugerida: Brasil ===
+Título: Rossano Maranhão substituirá Tarciana Medeiros no comando do BB
+Deram: Valor (1 veículo)
+Polêmica: 🔥🔥 (racismo, ataque)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, família, professora, universidade). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Primeira mulher a comandar o Banco do Brasil em mais de 200 anos de história, Tarciana Medeiros vai deixar a instituição em breve. O presidente Luiz Inácio Lula da Silva (PT) vai substituí-la por Rossano Maranhão, que já liderou o banco entre 2004 e 2006. Assolado pela crise no agronegócio, o BB atravessa uma fase difícil e está tendo de adotar uma série de medidas para preservar seu capital. Leia também: Ações do BB disparam com mudança no comando do banco no foco Lula avisou Tarciana sobre a troca em reunião na Granja do Torto na segunda-feira. A convocação foi feita de última hora, sem...
+Links: Valor: https://valor.globo.com/financas/noticia/2026/12/29/lula-define-novo-presidente-do-bb-e-sinaliza-reorganizao-dos-bancos-pblicos.ghtml
+
+--- Texto da reportagem (Valor) ---
+Primeira mulher a comandar o Banco do Brasil em mais de 200 anos de história, Tarciana Medeiros vai deixar a instituição em breve. O presidente Luiz Inácio Lula da Silva (PT) vai substituí-la por Rossano Maranhão, que já liderou o banco entre 2004 e 2006. Assolado pela crise no agronegócio, o BB atravessa uma fase difícil e está tendo de adotar uma série de medidas para preservar seu capital.
+
+Lula avisou Tarciana sobre a troca em reunião na Granja do Torto na segunda-feira. A convocação foi feita de última hora, sem constar na agenda de nenhum dos dois.
+
+Em fato relevante nesta terça-feira, o BB confirmou que a União nomeou Maranhão para substituir Medeiros , mas explicou que a indicação ainda vai passar pelos trâmites de governança e, enquanto isso, ela segue no cargo. “A presente indicação será submetida à apreciação prévia dos órgãos de governança, em estrita observância ao rito previsto na Política Específica de Indicação e Sucessão da Companhia e aos marcos legais e regulatórios aplicáveis às sociedades de economia mista e instituições financeiras de capital aberto. Nesse ínterim, a atual presidente permanecerá no cargo até a investidura do indicado.”
+
+No comunicado, o BB diz que o ofício da Presidência da República registrou “os mais sinceros agradecimentos” a Medeiros pelos relevantes serviços prestados à frente da instituição nos últimos quatro anos. “Destacou também que sua gestão foi pautada pela firmeza técnica, visão estratégica, comprometimento com a solidez institucional e elevado senso de responsabilidade pública, deixando um legado de excelência que fortalece o papel do banco no desenvolvimento econômico e social do país.”
+
+O economista Rossano Maranhão Pinto já havia comandado o BB no primeiro governo Lula. Funcionário de carreira do banco, onde ingressou em 1976, ele tem um perfil técnico e é bastante respeitado no mercado , tendo passado pelo Safra e pelo ASA após deixar o comando do banco público.
+
+Nascido em São Luís (MA) em 1957, se mudou ainda jovem para Brasília e se formou na Associação de Ensino Unificado do Distrito Federal (AEUDF). Depois fez mestrado em Economia Política pela Universidade de Brasília (UnB) e mestrado em Ciências Econômicas pela University of Illinois. Também tem pós-graduação em Administração Financeira pelo ICAT-AEUDF. Foi professor de economia do Instituto Brasileiro de Mercado de Capitais (Ibmec) e da Universidade Católica de Brasília.
+
+Após deixar o comando do BB, Maranhão trabalhou por mais de 13 anos com a família Safra. Presidiu o Banco Safra e, quando Alberto Safra rompeu com a família e saiu para criar a gestora de recursos ASA Asset, hoje ASA, Maranhão foi junto. Saiu de lá em 2021 e desde então vinha se dedicando a projetos de consultoria e administração de bens. Ele é casado com a arquiteta Soraya Maranhão e pai de três filhos.
+
+“O Rossano é um cara sensacional, com visão, foco estratégico, deve ajudar a recuperar o BB. Quando trabalhamos juntos na sua primeira gestão, o lema dele é que o banco deveria competir de igual para igual com os privados”, diz um ex-funcionário de alto escalão do BB. “Ele é um ótimo profissional. Fiquei um pouco surpreso por ele ter aceitado esse desafio de novo, mas se fez isso é porque tem confiança que terá autonomia”, comenta outro ex-colega. “Se Joseph Safra confiou nele, qualquer outra pessoa pode confiar”, aponta um terceiro, referindo-se ao período em que ele comandou o banco da família Safra.
+
+Medeiros também é funcionária de carreira do BB e assumiu o banco no início do atual mandato de Lula, anunciada juntamente com Rita Serrano, que presidiu a Caixa mas ficou menos de um ano no cargo. Medeiros sempre ressaltou que é nordestina, negra e homossexual, e procurou ampliar a diversidade no BB. Nas últimas semanas, postou em suas redes sociais uma série de ataques racistas e homofóbicos que vem recebendo e teve apoio de diversas lideranças femininas, inclusive da primeira-dama, Janja Lula da Silva.
+
+Apesar de ter permanecido quatro anos no cargo — bem mais que a média recente dos seus antecessores —, ela sai em um momento de resultados bem ruins. O lucro líquido ajustado do terceiro trimestre caiu 66,5% na comparação anual, para R$ 1,27 bilhão, em meio à forte alta da inadimplência e das provisões no agronegócio, registrando o pior resultado trimestral em mais de três décadas.
+
+Com a queda no lucro e o aumento das provisões — que devem continuar pressionadas no curto prazo —, os índices de capital do BB entraram no foco dos investidores. O vice-presidente financeiro, Geovanne Tobias, reconheceu que as “preocupações com capital são legítimas”, mas afirmou que a instituição já vinha monitorando a situação e adotando medidas para enfrentá-la. Segundo ele, o banco tem mais de 15 ações mapeadas, que envolvem questões regulatórias e societárias.
+
+Entre essas medidas, o BB reduziu a distribuição de dividendos, prevê crescimento nominal zero nas despesas em 2027, renegociou o cronograma para pagar ao Tesouro os empréstimos que recebeu em 2015, tem direcionado recursos para linhas mais seguras, pode fazer o IPOs de algumas subsidiárias, conta com a nova lei de renegociações de dívidas do agro e também será beneficiado pela mudança nas regras de ativos fiscais diferidos (DTAs, na sigla em inglês). Uma estimativa prévia do próprio BB indica que a nova regra para os DTAs pode ter um impacto positivo de até 200 pontos-base no seu capital.
+
+Para analistas, não existe uma solução única, e a recuperação do BB será lenta. O BTG diz que em 2027 o banco deveria focar em eficiência operacional, com corte de custos e o freio no crédito. O banco estima que a carteira do BB deve encolher no próximo ano e que seria possível reduzir a folha de pagamentos em 2,5 mil funcionários.
+
+=== NOTÍCIA 10 · editoria sugerida: Rio de Janeiro ===
+Título: Falta de luz fecha bares no Rio, provoca prejuízo milionário e preocupa hotéis às vésperas do réveillon
+Deram: G1 Rio (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (procon, moradora, consumidor, cliente, condomínio, síndica, bairro, hospital, sindicato). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Plano de verão da Light considera normal cenário com até 43 mil clientes sem energia Os apagões que atingem diferentes bairros do Rio de Janeiro nos últimos dias deixaram ao menos 50 bares, restaurantes e quiosques sem energia elétrica na Zona Sul da cidade, segundo levantamento preliminar do Sindicato de Bares e Restaurantes do Rio de Janeiro (SindRio). A falta de luz tem provocado o fechamento de estabelecimentos, perdas de mercadorias e prejuízos financeiros em um dos períodos de maior movimento do ano, às vésperas do réveillon. 📱Baixe o app do g1 para ver notícias do RJ em tempo real e de...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/30/falta-de-luz-fecha-bares-no-rio-provoca-prejuizo-milionario.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Apagões na Zona Sul do Rio deixaram mais de 50 estabelecimentos sem energia. A falta de luz provoca prejuízos às vésperas do réveillon.
+
+Mais de 30 mil clientes continuavam sem energia nesta terça-feira (29). O empresário Antônio Rodrigues estima um prejuízo de R$ 1,5 milhão.
+
+A Justiça determinou nesta terça-feira (29) que a Light restabeleça a energia. A Aneel apura as responsabilidades pelas interrupções.
+
+Plano de verão da Light considera normal cenário com até 43 mil clientes sem energia
+
+Os apagões que atingem diferentes bairros do Rio de Janeiro nos últimos dias deixaram ao menos 50 bares, restaurantes e quiosques sem energia elétrica na Zona Sul da cidade , segundo levantamento preliminar do Sindicato de Bares e Restaurantes do Rio de Janeiro (SindRio). A falta de luz tem provocado o fechamento de estabelecimentos, perdas de mercadorias e prejuízos financeiros em um dos períodos de maior movimento do ano, às vésperas do réveillon.
+
+O setor hoteleiro também relata transtornos e prejuízos. Segundo o presidente do HotéisRIO, Alfredo Lopes, a procura por geradores disparou e já há dificuldades para encontrar equipamentos disponíveis para locação , em meio à preocupação com o atendimento aos turistas que chegam à cidade para as festas de fim de ano.
+
+Na orla de Ipanema, Copacabana e Leme, 23 quiosques estão sem energia , segundo a concessionária Orla Rio. No Leme, o comércio do bairro permanece praticamente todo fechado, de acordo com o SindRio.
+
+O presidente do sindicato, Fernando Blower, afirmou que os prejuízos vão além da interrupção das vendas, já que muitos estabelecimentos também estão perdendo alimentos armazenados em geladeiras e freezers.
+
+"Além da perda de faturamento, que por si só já é um problema, a perda do estoque de perecíveis dobra o prejuízo dos estabelecimentos", afirmou Blower.
+
+A crise ocorre em meio a uma onda de calor extremo, que tem provocado sucessivas interrupções no fornecimento de energia elétrica em diferentes regiões da cidade desde o Natal.
+
+Às 17h desta terça-feira (29), mais de 30 mil clientes continuavam sem energia no Rio , segundo o painel de ocorrências da Light. Na segunda-feira (28), o número chegou a ultrapassar 40 mil.
+
+Copacabana, Ipanema e Leblon concentram mais da metade dos casos de falta de luz no Rio, segundo dados da Light — Foto: Reprodução/ TV Globo
+
+O empresário Antônio Rodrigues, dono da rede Belmonte e de dezenas de bares e restaurantes espalhados pelo Rio, estima prejuízo de pelo menos R$ 1,5 milhão em decorrência da falta de energia elétrica.
+
+Somente em Ipanema, Rodrigues possui seis estabelecimentos, entre eles o Belmonte da Avenida Vieira Souto, a Padaria Ipanema, na Praça Nossa Senhora da Paz, e o restaurante Paz e Amor, na Rua Garcia d'Ávila.
+
+A falta de energia compromete o funcionamento dos estabelecimentos e a conservação de produtos perecíveis, ampliando as perdas em um período de grande movimento turístico.
+
+Para o presidente do SindRio, os prejuízos também ameaçam a saúde financeira dos negócios.
+
+"Esses prejuízos comprometem completamente a viabilidade financeira de quem está de portas fechadas", afirmou Fernando Blower.
+
+O sindicato alerta ainda para os impactos dos apagões sobre a imagem turística do Rio, especialmente às vésperas do réveillon.
+
+Fim do ano vira um tormento no Rio de Janeiro, com falta de luz e calor escaldante
+
+O presidente do HotéisRIO, Alfredo Lopes, afirmou que a crise no fornecimento de energia elétrica está prejudicando a rede hoteleira e o turismo na cidade.
+
+Segundo ele, a situação é especialmente preocupante por ocorrer em um período de grande movimentação de visitantes.
+
+"Às vésperas do Réveillon, a situação é especialmente preocupante. A procura por geradores disparou e não há equipamentos disponíveis para locação. É um quadro caótico para uma cidade acostumada a receber grandes eventos e um volume significativo de turistas", afirmou.
+
+O HotéisRIO informou, no entanto, que ainda não possui um levantamento atualizado sobre o número de hotéis afetados ou os prejuízos financeiros provocados pelos apagões.
+
+Lopes também criticou as explicações apresentadas pela Light para as interrupções e cobrou investimentos na infraestrutura elétrica.
+
+"A explicação de que os apagões decorrem apenas da sobrecarga da rede não é suficiente. Já no ano passado houve desligamentos em vários locais e, ao longo deste ano, foram registrados problemas em algumas das câmaras subterrâneas onde ficam os transformadores. Isso aponta para a necessidade de mais investimentos e manutenção", declarou.
+
+"A procura por geradores disparou e não há equipamentos disponíveis para locação. É um quadro caótico para uma cidade acostumada a receber grandes eventos e um volume significativo de turistas".
+
+Diante das instabilidades no fornecimento de energia, a Rede Windsor informou que reforçou sua estrutura operacional.
+
+Segundo a rede, embora suas unidades já contem com geradores próprios, foram alugados equipamentos adicionais para garantir o funcionamento das instalações e dos serviços oferecidos aos hóspedes.
+
+A empresa afirmou que a medida busca assegurar o conforto e a segurança dos clientes durante o período de instabilidade no abastecimento.
+
+Além dos prejuízos ao comércio e à hotelaria, os apagões também têm provocado transtornos para moradores de edifícios residenciais.
+
+Na Zona Sul, em um condomínio na Rua Visconde de Pirajá, em Ipanema, a síndica Simone Otto relatou que os moradores estão sem energia desde segunda-feira (28).
+
+Segundo ela, a interrupção também comprometeu o abastecimento de água, já que as bombas elétricas responsáveis por levar água aos reservatórios deixaram de funcionar.
+
+Prédio sem energia em Ipanema nesta segunda-feira (28) — Foto: Lucio Rodrigues/TV Globo
+
+O condomínio possui 44 unidades residenciais, algumas delas utilizadas para aluguel por temporada.
+
+=== NOTÍCIA 11 · editoria sugerida: Economia e Mercados ===
+Título: Aumento no faturamento, perdão das dívidas e mais: veja tudo o que muda para o MEI em 2027
+Deram: G1 (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, trabalhadora, consumidor, cliente, categoria). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: O MEI deve fazer a declaração Anual do Simples Nacional (DASN-SIMEI) Divulgação/Sebrae O ano de 2027 trará mudanças para os microempreendedores individuais (MEIs). A partir de 1º de janeiro, entram em vigor novas regras que aumentam o limite anual de faturamento da categoria, permitem a contratação de mais funcionários em determinadas atividades e preveem o perdão de algumas dívidas com o governo federal. 🗒️ Tem alguma sugestão de reportagem? Mande para o g1 As medidas fazem parte do Prospera MEI, pacote lançado pelo governo federal para reduzir o endividamento, estimular o crescimento dos...
+Links: G1: https://g1.globo.com/empreendedorismo/noticia/2026/12/30/tudo-o-que-muda-para-o-mei-em-2027.ghtml
+
+--- Texto da reportagem (G1) ---
+A partir de 1º de janeiro de 2027, novas regras para os microempreendedores individuais (MEIs) preveem aumento do limite de faturamento, perdão de dívidas e ampliação das possibilidades de contratação.
+
+O limite anual de faturamento passará de R$ 81 mil para R$ 110 mil. Em alguns setores, será permitida a contratação de até dois empregados.
+
+O perdão de dívidas abrangerá débitos previdenciários federais vencidos até 13 de outubro de 2026.
+
+Outras medidas incluem o PixMEI, benefício de até R$ 5 mil ainda em elaboração, e o Desenrola 3.0, que prevê renegociação de dívidas bancárias com desconto mínimo de 90%.
+
+O MEI deve fazer a declaração Anual do Simples Nacional (DASN-SIMEI) — Foto: Divulgação/Sebrae
+
+O ano de 2027 trará mudanças para os microempreendedores individuais (MEIs).
+
+A partir de 1º de janeiro, entram em vigor novas regras que aumentam o limite anual de faturamento da categoria, permitem a contratação de mais funcionários em determinadas atividades e preveem o perdão de algumas dívidas com o governo federal.
+
+As medidas fazem parte do Prospera MEI , pacote lançado pelo governo federal para reduzir o endividamento, estimular o crescimento dos pequenos negócios e ampliar as oportunidades de venda de produtos e serviços ao poder público.
+
+Segundo o Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte, o Brasil tem cerca de 17,6 milhões de MEIs cadastrados.
+
+🤝 Perdão de dívidas: cancelamento de débitos previdenciários federais com vencimento até 13 de outubro de 2026; 💸 Aumento do limite de faturamento: o teto anual passa de R$ 81 mil para R$ 110 mil em 2027 e R$ 140 mil em 2028; 👷🏼 Contratação de funcionários: possibilidade de manter até dois empregados em determinadas atividades previstas em lei; ✅ Compras públicas: ampliação das oportunidades de participação em licitações exclusivas.
+
+O perdão das dívidas poderá beneficiar mais de 3,6 milhões de microempreendedores, segundo estimativas do governo federal.
+
+Além das mudanças previstas em lei, o governo prepara um programa de incentivo financeiro que poderá oferecer até R$ 5 mil aos microempreendedores para investir em seus negócios.
+
+Chamado PixMEI , o programa prevê a concessão de recursos que não precisarão ser devolvidos. A iniciativa, porém, ainda está em fase de elaboração.
+
+A seguir, o g1 explica o que muda para os microempreendedores individuais em 2027.
+
+Perdão de dívidas Aumento do teto de faturamento Contratação de funcionários Pix de até R$ 5 mil Emissão de notas fiscais Renegociação de dívidas no Desenrola 3.0 Oportunidades de vender ao governo Prazos de opção pelo Simples Nacional
+
+Uma das principais medidas do pacote é o perdão de dívidas federais dos microempreendedores individuais.
+
+Pelas regras da nova lei, as dívidas do MEI referentes às contribuições ao INSS, com vencimento até 13 de outubro de 2026, serão integralmente perdoadas .
+
+O perdão inclui o valor original da dívida, os juros, as multas e os encargos legais. A medida vale tanto para débitos inscritos na Dívida Ativa da União, cobrados pela Procuradoria-Geral da Fazenda Nacional (PGFN), quanto para aqueles ainda administrados pela Receita Federal.
+
+O benefício também vale para as dívidas previstas na lei que já tenham sido parceladas ou negociadas.
+
+O perdão, porém, não abrange todos os tributos pagos pelo MEI. Os débitos referentes ao Imposto sobre Circulação de Mercadorias e Serviços (ICMS), de competência estadual, e ao Imposto sobre Serviços (ISS), de competência municipal, continuarão sendo cobrados normalmente.
+
+Para manter o benefício, o empreendedor deverá cumprir algumas condições:
+
+Manter em dia as contribuições previdenciárias pagas pelo Documento de Arrecadação do Simples Nacional (DAS), referentes aos meses de janeiro a junho de 2027, com vencimentos entre fevereiro e julho; Desistir de eventuais ações judiciais que questionem as dívidas abrangidas pelo perdão e renunciar às reivindicações relacionadas a esses débitos.
+
+A Receita Federal informou que as dívidas serão canceladas automaticamente, sem que o empreendedor precise solicitar o benefício. A exceção são os casos em que a dívida é questionada na Justiça. Nessas situações, será necessário solicitar o cancelamento da dívida e comprovar a desistência da ação judicial.
+
+Valores já pagos não serão devolvidos . A lei também estabelece que o encerramento de processos judiciais relacionados exclusivamente às dívidas perdoadas não resultará na cobrança de honorários advocatícios do beneficiário.
+
+Se o MEI deixar de pagar em dia as contribuições previdenciárias nos seis primeiros meses de vigência da lei, poderá perder o benefício. Nesse caso, a dívida voltará a ser cobrada, descontados os valores eventualmente pagos.
+
+Segundo a Receita Federal, a exigência de manter as contribuições em dia não vale para quem já encerrou o MEI ou deixou de se enquadrar na categoria.
+
+Atualmente, para permanecer enquadrado como MEI, o empreendedor pode faturar até R$ 81 mil por ano.
+
+Já em 2027, o limite de faturamento será cerca de 35,8% maior que o atual.
+
+Para quem abrir um MEI durante 2027, o limite será proporcional ao número de meses de atividade, considerando R$ 9.166,67 por mês. O teto se refere ao faturamento bruto do negócio, e não ao lucro do empreendedor.
+
+O limite atual está em vigor desde 2018 e é considerado defasado por representantes do setor. Segundo eles, muitos empreendedores acabam restringindo as próprias vendas para evitar a saída do regime do MEI.
+
+A mudança permitirá que pequenos negócios aumentem o faturamento sem precisar migrar tão rapidamente para outras categorias empresariais , que costumam ter mais obrigações tributárias e burocráticas.
+
+Durante a tramitação da proposta na Câmara, o relator do projeto, deputado Rubens Pereira Júnior (PT-MA), afirmou que muitos profissionais acabam recusando oportunidades de trabalho para não ultrapassar o limite de faturamento.
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Protesto na Cidade de Deus tem barricadas em chamas e carreta atravessada em via; trânsito é interditado
+Deram: G1 Rio (1 veículo)
+Polêmica: 🔥 (protesto)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: transporte · cidade de deus, protesto, interdit). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Protesto na Cidade de Deus tem barricadas em chamas e carreta atravessada em via Uma manifestação na Cidade de Deus, em Jacarepaguá, na Zona Sudoeste do Rio, provocou a interdição de 2 importantes vias da região na manhã desta terça-feira (29). Manifestantes colocaram barricadas em chamas, lixo e até uma carreta atravessada na pista para impedir a passagem de veículos. O ato é contra a morte de Daniel dos Santos, de 16 anos, morto após ser baleado na Cidade de Deus, na noite de sábado (26). ✅ Clique aqui para seguir o canal do g1 RJ no WhatsApp Enquanto o velório acontecia, manifestantes...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/29/protesto-cidade-de-deus.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Uma manifestação na Cidade de Deus interditou duas vias na Zona Sudoeste do Rio nesta terça-feira (29). Manifestantes usaram lixo, barricadas em chamas e uma carreta.
+
+O bloqueio ocorreu na Estrada Marechal Miguel Salazar Mendes de Moraes e na Rua Edgard Werneck. As vias ligam Jacarepaguá, Taquara e Barra da Tijuca.
+
+Devido aos bloqueios, 10 linhas de ônibus pararam de circular na região. A Polícia Militar reforçou o policiamento na localidade, enquanto a Linha Amarela operava normalmente.
+
+Protesto na Cidade de Deus tem barricadas em chamas e carreta atravessada em via
+
+Uma manifestação na Cidade de Deus, em Jacarepaguá, na Zona Sudoeste do Rio, provocou a interdição de 2 importantes vias da região na manhã desta terça-feira (29). Manifestantes colocaram barricadas em chamas, lixo e até uma carreta atravessada na pista para impedir a passagem de veículos.
+
+O ato é contra a morte de Daniel dos Santos, de 16 anos, morto após ser baleado na Cidade de Deus , na noite de sábado (26).
+
+Enquanto o velório acontecia, manifestantes faziam um protesto na comunidade. Houve confronto entre o grupo e policiais militares.
+
+Imagens do Globocop mostraram uma carreta parcialmente atravessada na Estrada Marechal Miguel Salazar Mendes de Moraes , além de outro veículo usado para bloquear a passagem. Pelo menos 3 barricadas em chamas foram identificadas na comunidade.
+
+Uma carreta e uma van foram atravessadas na Estrada Marechal Miguel Salazar Mendes de Moraes — Foto: Reprodução / TV Globo
+
+O trânsito também foi interrompido na Rua Edgard Werneck. As duas vias são importantes ligações entre a região de Jacarepaguá, a Taquara e a Barra da Tijuca.
+
+Por causa dos bloqueios, 10 linhas deixaram de circular pelo interior da Cidade de Deus.
+
+348 – (Riocentro x Candelária); 353 – (Gardênia Azul x Term. Gentileza); 368 – (Riocentro x Candelária); 550 – (Cidade de Deus x Gávea); 600 – (Taquara x Saens Peña); 611 – (Riocentro x Del Castilho); 691 – (Méier x Terminal Alvorada); 861 – (Curicica x Rio das Pedras); 900 – (Merck x Downtown) e, 990 – (Merck x Joatinga).
+
+Apesar das interdições, o trânsito na Linha Amarela seguia sem alterações no momento em que as imagens foram registradas.
+
+Daniel dos Santos, de 16 anos, foi morto na Cidade de Deus — Foto: Reprodução/TV Globo
+
+Moradores apontam um policial militar como responsável pelo disparo contra Daniel e afirmam que o jovem não tinha envolvimento com atividades criminosas.
+
+As circunstâncias da morte são investigadas pela Delegacia de Homicídios da Capital (DHC) e pela Corregedoria da Polícia Militar.
+
+O adolescente foi sepultado na tarde de segunda-feira (28), no Cemitério do Pechincha , em Jacarepaguá.
+
+🟩O g1 Rio está no GloboPop , o novo aplicativo de vídeos curtos verticais da Globo, disponível gratuitamente no seu celular. Lá no app, você pode seguir o palco do g1 Rio para não perder nenhum detalhe. Baixe o GloboPop .
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Acidente com lanchas deixa três mortos e goleiro do Santos desaparecido em Búzios, no RJ
+
+Cristiano Ronaldo se afasta de Vitinha em premiação e reacende rumores de tensão
+
+Onda de calor: banhistas morrem após choque térmico no mar; veja riscos
+
+=== NOTÍCIA 13 · editoria sugerida: Rio de Janeiro ===
+Título: Moradores de Maravista cobram solução da Enel após uma semana de quedas de energia em Niterói
+Deram: O São Gonçalo (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: saneamento · niterói, cobram). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Calor escaldante, sem água gelada, comida estragando, crianças e idosos em casa sem luz. Essa é a realidade dos moradores da Rua Professor Jurenil Andrade Costa, no bairro de Maravista, em Itaipu, na Região Oceânica de Niterói. O problema ocorre há cerca de uma semana. Equipes da concessionária Enel Rio estiveram no local, mas ainda sem solução definitiva ao caso.Os relatos indicam que as casas estão recebendo energia elétrica em apenas uma fase e o fornecimento ainda apresenta instabilidade, com quedas constantes.Leia também:Academia é interditada em Icaraí por falta de ar-condicionadoPolícia...
+Links: O São Gonçalo: https://www.osaogoncalo.com.br/niteroi/181405/moradores-de-maravista-cobram-solucao-da-enel-apos-uma-semana-de-quedas-de-energia-em-niteroi
+
+--- Texto da reportagem (O São Gonçalo) ---
+Calor escaldante, sem água gelada, comida estragando, crianças e idosos em casa sem luz. Essa é a realidade dos moradores da Rua Professor Jurenil Andrade Costa, no bairro de Maravista, em Itaipu, na Região Oceânica de Niterói. O problema ocorre há cerca de uma semana. Equipes da concessionária Enel Rio estiveram no local, mas ainda sem solução definitiva ao caso.
+
+Os relatos indicam que as casas estão recebendo energia elétrica em apenas uma fase e o fornecimento ainda apresenta instabilidade, com quedas constantes.
+
+Polícia faz operação contra suspeitos de furtar R$ 53 mil de conta bancária no Rio
+
+“O problema começou no dia 23. Antes desse dia também ocorreram picos de luz, mas era esporádico, não frequente. A questão é que desde a quarta-feira a gente tem tido muito problema com a meia fase. Normalmente, o problema ocorre no horário de pico, mais para o final do dia e início da noite. No período da manhã continuamos com o problema e no meio da tarde ou na noite seguinte, a luz é restabelecida, fica um tempo e volta o problema novamente”, explicou o engenheiro civil, Bruno Aschi, de 37 anos, que mora no local há um ano.
+
+Ainda de acordo com o morador, o cômodo mais afetado é a cozinha, o que gera sérios prejuízos para o armazenamento de alimentos. A dificuldade leva os moradores a recorrerem a soluções improvisadas, como o uso de protetores de produtos eletrônicos.
+
+“Na minha casa, a meia fase está acontecendo na cozinha. Minha geladeira funciona com à meia fase, e eu fico com medo de desligar porque pode estragar os alimentos; ao mesmo tempo, manter ligada causa a preocupação de queimar o aparelho, porque está funcionando com a voltagem errada, principalmente por conta dos picos de energia”, disse o engenheiro.
+
+Eles já perderam frutas, carnes e outros itens. Para agravar ainda mais a situação, a filha de Bruno tem uma condição em que a alimentação fresca é fundamental para a saúde.
+
+“Minha filha tem dermatite atópica, então fazemos comida em casa para ela. A comida dela estava pronta para esse período de férias e tivemos que jogar fora uma panela de arroz, feijão, algumas carnes que estavam prontas, mas que não estavam congeladas”, explicou.
+
+Moradora no bairro há quatro anos, Débora Aranha, 40, conta que equipes da Enel Rio estiveram no local, mas não solucionaram o problema, que vem prejudicando, inclusive, sua rotina de trabalho.
+
+“A Enel dá prazos e não cumpre. Carros e caminhões vêm à rua, religam a luz por algumas horas e, novamente, durante a noite, a luz acaba. Não deu para passar um Natal agradável. Sem luz, com calor e com uma idosa que tem Alzheimer e possui home care 24 horas. Foi sufocante”, relatou a autônoma.
+
+O relato de Débora é corroborado por um print de uma conversa entre Bruno e a concessionária Enel Rio, que prometeu restabelecer o serviço por volta das 3h24 do último domingo (27), o que segundo os moradores, não ocorreu.
+
+Na madrugada desta terça-feira (29), a rede elétrica chegou a apenas 99W. A oscilação afetou até mesmo a iluminação pública, que ficou piscando.
+
+Cansados do descaso que vêm sofrendo, os moradores estão se organizando para entrar na Justiça com uma ação coletiva contra a concessionária.
+
+Procurada, a Enel Rio não respondeu ao contato da reportagem. O espaço segue aberto para maiores esclarecimentos.
+
+=== NOTÍCIA 14 · editoria sugerida: Rio de Janeiro ===
+Título: Sem atendimento na rede pública, família faz vaquinha e idosa de 77 anos realiza biópsia em rede particular de Teresópolis
+Deram: G1 Região Serrana (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: outros · teresópolis, sem atendimento). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Procedimento foi realizado nesta segunda-feira (28), no Hospital das Clínicas de Teresópolis. Família aguarda resultado do exame, previsto para sair em 20 dias. Acervo pessoal Erli Mendes Rodrigues, de 77 anos, conseguiu realizar uma biópsia nesta segunda-feira (28), no Hospital das Clínicas de Costantino Ottaviano (HCTCO), em Teresópolis, na Região Serrana do Rio. O procedimento foi feito na rede particular, após as filhas arrecadarem dinheiro por meio de uma vaquinha na internet para custear o exame e após denúncia por falta de atendimento. Agora, a família aguarda o resultado da biópsia,...
+Links: G1 Região Serrana: https://g1.globo.com/rj/regiao-serrana/noticia/2026/12/29/apos-denuncia-de-falta-de-atendimento-familia-faz-vaquinha-e-idosa-de-77-anos-consegue-realizar-biopsia-em-rede-particular-de-teresopolis.ghtml
+
+--- Texto da reportagem (G1 Região Serrana) ---
+Erli Mendes Rodrigues, de 77 anos, fez uma biópsia nesta segunda-feira (28) na rede particular. O procedimento foi custeado por vaquinha após denúncia de falta de atendimento.
+
+A família aguarda o resultado do exame, estimado em 20 dias. Segundo as filhas, a Secretaria Municipal de Saúde não entrou em contato após a exibição da denúncia.
+
+O Hospital Federal de Ipanema informou que tentou antecipar o procedimento agendado para janeiro. A unidade se colocou à disposição para continuar o acompanhamento após o resultado.
+
+Procedimento foi realizado nesta segunda-feira (28), no Hospital das Clínicas de Teresópolis. Família aguarda resultado do exame, previsto para sair em 20 dias. — Foto: Acervo pessoal
+
+Erli Mendes Rodrigues, de 77 anos, conseguiu realizar uma biópsia nesta segunda-feira (28), no Hospital das Clínicas de Costantino Ottaviano (HCTCO), em Teresópolis , na Região Serrana do Rio. O procedimento foi feito na rede particular, após as filhas arrecadarem dinheiro por meio de uma vaquinha na internet para custear o exame e após denúncia por falta de atendimento.
+
+Agora, a família aguarda o resultado da biópsia, que tem prazo estimado de 20 dias. O exame é considerado importante para esclarecer o diagnóstico e orientar o tratamento da idosa.
+
+Segundo os familiares, desde a exibição da reportagem nesta segunda-feira, nenhum representante ou funcionário da Secretaria Municipal de Saúde entrou em contato para oferecer ajuda ou informações sobre o caso.
+
+Enquanto aguardam o resultado, as filhas continuam buscando atendimento e auxílio na rede particular, utilizando recursos próprios e contando com o apoio de amigos e de pessoas que contribuíram com a vaquinha organizada para ajudar Erli.
+
+Em nota, o Hospital Federal de Ipanema informou que a paciente foi atendida no dia 18 de dezembro e que, na ocasião, foi solicitada uma biópsia guiada por imagem, com previsão de agendamento para janeiro, conforme a ordem da fila e a gravidade do caso.
+
+Segundo a unidade, após ser informada sobre o agravamento do quadro clínico, a equipe entrou em contato com a família para antecipar o procedimento, mas foi comunicada que o exame já havia sido realizado em outro serviço.
+
+O hospital afirmou ainda que permanece à disposição para agendar o retorno médico e dar continuidade ao acompanhamento da paciente assim que o resultado da biópsia estiver disponível.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Acidente com lanchas deixa três mortos e goleiro do Santos desaparecido em Búzios, no RJ
+
+Cristiano Ronaldo se afasta de Vitinha em premiação e reacende rumores de tensão
+
+Onda de calor: banhistas morrem após choque térmico no mar; veja riscos
+
+=== NOTÍCIA 15 · editoria sugerida: Rio de Janeiro ===
+Título: Homem é preso por tráfico de drogas em Barra Mansa
+Deram: G1 Sul do Rio e Costa Verde (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: crime · barra mansa, preso, tráfico). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Homem é preso por tráfico de drogas em Barra Mansa Divulgação/Operação Segurança Presente Um homem foi preso por tráfico de drogas na segunda-feira (28) em Barra Mansa (RJ). O caso aconteceu no bairro Estamparia. Segundo a Operação Segurança Presente, os agentes estavam em patrulhamento no trecho quando viram dois homens que, ao perceberem a aproximação dos policiais, tentaram fugir. Um deles conseguiu fugir, enquanto o outro arremessou uma bolsa em um terreno com mata alta. Ainda de acordo com a corporação, durante a abordagem, os policiais encontraram o suspeito com uma cápsula de cocaína....
+Links: G1 Sul do Rio e Costa Verde: https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/29/homem-e-preso-por-trafico-de-drogas-em-barra-mansa.ghtml
+
+--- Texto da reportagem (G1 Sul do Rio e Costa Verde) ---
+Um homem foi preso por tráfico de drogas nesta segunda-feira (28) no bairro Estamparia, em Barra Mansa.
+
+Durante patrulhamento da Operação Segurança Presente, 2 homens tentaram fugir ao notar os agentes. 1 escapou, mas o outro arremessou uma bolsa na mata.
+
+Os policiais encontraram 1 cápsula de cocaína com o suspeito. Nas buscas, foram apreendidas anotações do tráfico, 11 papelotes de maconha e 48 cápsulas de cocaína.
+
+O homem detido e o material apreendido foram levados para a delegacia de Barra Mansa. Ele permanece à disposição da Justiça e não teve a identidade divulgada.
+
+Homem é preso por tráfico de drogas em Barra Mansa — Foto: Divulgação/Operação Segurança Presente
+
+Um homem foi preso por tráfico de drogas na segunda-feira (28) em Barra Mansa (RJ). O caso aconteceu no bairro Estamparia.
+
+Segundo a Operação Segurança Presente, os agentes estavam em patrulhamento no trecho quando viram dois homens que, ao perceberem a aproximação dos policiais, tentaram fugir. Um deles conseguiu fugir, enquanto o outro arremessou uma bolsa em um terreno com mata alta.
+
+Ainda de acordo com a corporação, durante a abordagem, os policiais encontraram o suspeito com uma cápsula de cocaína. Nas buscas pela área, duas sacolas com entorpecentes foram apreendidas. Ao todo, foram apreendidos anotações para o tráfico, 11 papelotes de maconha e 48 cápsulas de cocaína.
+
+O suspeito e o material apreendido foram encaminhados para a delegacia de Barra Mansa, que está responsável pelo caso. Ele está à disposição da Justiça e não teve a identidade divulgada.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Acidente com lanchas deixa três mortos e goleiro do Santos desaparecido em Búzios, no RJ
+
+Cristiano Ronaldo se afasta de Vitinha em premiação e reacende rumores de tensão
+
+Onda de calor: banhistas morrem após choque térmico no mar; veja riscos
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Sem sessão marcada.
+Câmara:
+- Sem evento principal.
