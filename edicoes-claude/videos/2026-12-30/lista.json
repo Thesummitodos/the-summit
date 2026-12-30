@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "titulo": "Ipanema volta ao escuro após ordem contra a Light",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Energia",
+  "hype": 3.5,
+  "veiculos": 2,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 2 (google 0 em \"(falhou)\", radar 1), bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "Abono do PIS/Pasep: hoje é o último dia do saque",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Abono",
+  "hype": 2,
+  "veiculos": 26,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 24 em \"Abono PIS Pasep último\", radar 1), bolso 1, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "Licença-paternidade vai a 10 dias na sexta",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · Trabalho",
+  "hype": 0.5,
+  "veiculos": 74,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 72 em \"Licença paternidade 10 dias\", radar 1), bolso 0, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "MEI: dívida com o INSS será perdoada em 2027",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · MEI",
+  "hype": 1,
+  "veiculos": 12,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 10 em \"MEI dívida INSS será\", radar 1), bolso 1, ordem 0"
+ }
+]

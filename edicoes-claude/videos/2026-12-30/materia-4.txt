@@ -1,0 +1,41 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · MEI
+titulo: MEI: dívida com o INSS será perdoada em 2027
+linha_fina: Teto de faturamento sobe para R$ 110 mil. Quem já pagou a dívida não recebe o dinheiro de volta
+autor: Redação The Summit
+foto: Microempreendedora trabalhando em pequeno negócio | Imagem: a definir
+busca_foto: microempreendedor individual loja | small business owner Brazil | Sebrae
+numeros:
+- R$ 110 mil | Teto de faturamento em 2027
+- 3,6 mi | MEIs que o perdão pode alcançar
+- 2 | Empregados em algumas atividades
+- 6 meses | De DAS em dia para manter o perdão
+resumo: A partir de 1º de janeiro, o MEI poderá faturar até R$ 110 mil por ano, ante R$ 81 mil hoje. Dívidas com o INSS vencidas até 13 de outubro de 2026 serão perdoadas, com juros e multas. O governo estima que mais de 3,6 milhões podem se beneficiar. // Para manter o perdão, é preciso pagar em dia as contribuições de janeiro a junho de 2027. Quem já quitou não recebe de volta, e dívidas de ICMS e ISS continuam. O cancelamento é automático, menos para quem questiona a dívida na Justiça.
+em_uma_linha: Pague o DAS em dia de janeiro a junho, ou a dívida perdoada pode voltar.
+chamada_insta: MEI terá dívida do INSS perdoada. Quem já pagou não recebe nada de volta
+pergunta_insta: Isso é justo?
+pergunta_leitor: Perdoar a dívida de quem atrasou é justo com quem pagou em dia?
+fontes:
+- G1: novas regras do MEI, perdão de dívidas e condições (30/12/2026)
+- Receita Federal e Ministério do Empreendedorismo: informações citadas pelo G1
+---
+Os microempreendedores individuais, os MEIs, começam 2027 com regras novas. O limite de faturamento passa de R$ 81 mil para R$ 110 mil por ano e vai a R$ 140 mil em 2028. Em determinadas atividades, será possível ter até dois empregados.
+
+## O que diz a lei
+Serão canceladas as dívidas de contribuição ao INSS vencidas até 13 de outubro de 2026, incluindo juros, multas e encargos, mesmo as já parceladas. Ficam de fora o ICMS, imposto estadual, e o ISS, municipal. Valores já pagos não voltam.
+
+Há uma condição: manter em dia o DAS, a guia mensal do MEI, nas contribuições de janeiro a junho de 2027, que vencem de fevereiro a julho. Se atrasar, a cobrança pode voltar. A exigência não vale para quem já encerrou o MEI ou saiu da categoria.
+
+## O que ainda não vale
+O governo prepara o PixMEI, um incentivo de até R$ 5 mil para investir no negócio, mas ele ainda está em elaboração. Não conte com esse dinheiro. O pacote também cita o Desenrola 3.0, para renegociar dívidas com bancos com desconto mínimo de 90%.
+
+:::quadro O que fazer agora
+- **Sem ação na Justiça:** o cancelamento é automático, não precisa pedir.
+- **Com ação:** peça o cancelamento e comprove que desistiu do processo.
+- **De janeiro a junho:** programe o pagamento do DAS.
+- **Vai abrir MEI em 2027:** o teto é proporcional, de R$ 9.166,67 por mês de atividade.
+:::
+
+## O que muda agora
+As regras entram em vigor na sexta-feira (1º). O teto vale para o faturamento bruto, tudo o que entra, e não para o lucro. Antes de vender mais ou contratar, confira se a sua atividade está entre as que permitem o segundo empregado.
