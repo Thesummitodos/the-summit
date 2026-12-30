@@ -1,0 +1,230 @@
+=== EDIÇÃO ===
+numero: 34
+data: 30/12/2026
+dia_coberto: terça-feira, 29 de dezembro
+capa_destaque: 9 mil
+capa_manchete: Ipanema volta ao escuro horas após a Justiça mandar a Light agir
+capa_foto: Prédio sem energia em Ipanema | Imagem: a definir
+abertura_titulo: prazo correndo
+abertura: bom dia. ipanema voltou a ficar sem luz no dia em que a justiça deu quatro horas para a light agir. hoje também vence o saque do abono, e 2027 chega com regra nova para pais e meis.
+chamadas:
+- Rio | Ipanema fica sem luz de novo após ordem da Justiça
+- Abono | PIS/Pasep: o prazo para sacar acaba hoje
+- Trabalho | Licença-paternidade sobe para 10 dias na sexta
+- MEI | Dívida do INSS perdoada, sem devolução a quem pagou
+---
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Energia
+titulo: Ipanema volta ao escuro após ordem contra a Light
+linha_fina: Justiça deu quatro horas para religar Copacabana, Leme e trechos de Ipanema. No fim da tarde, novo apagão atingiu 9 mil clientes
+autor: Redação The Summit
+foto: Prédio sem energia em Ipanema | Imagem: a definir
+busca_foto: Ipanema Rio de Janeiro rua | Copacabana Rio de Janeiro prédios | Light energia Rio
+numeros:
+- 4 horas | Prazo para religar a luz
+- R$ 5 mil | Multa por hora de atraso
+- 172% | Alta das queixas no Procon-RJ
+- 50 | Bares e quiosques sem luz, no mínimo
+citacao: Infelizmente, nós não fizemos, e aí foi falha da companhia, não importa quem é da gestão. | Rodrigo Brandão, diretor de operações da Light
+resumo: Ipanema voltou a ficar sem luz na terça (29), com cerca de 9 mil clientes afetados. Horas antes, a Justiça tinha dado quatro horas, a contar da intimação, para a Light religar Copacabana, Leme e trechos do bairro, sob multa de R$ 5 mil por hora. // No comércio, ao menos 50 bares, restaurantes e quiosques da Zona Sul ficaram sem energia. A Light culpa a sobrecarga causada pelo calor extremo, e um diretor da empresa admitiu que faltou investimento na rede. Se você teve prejuízo, guarde fotos, notas e protocolos e reclame no Procon-RJ.
+em_uma_linha: Ficou sem luz? Anote o protocolo, guarde provas do prejuízo e reclame.
+chamada_insta: A Justiça mandou religar em 4 horas. No fim da tarde, Ipanema apagou de novo
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: A Light deveria indenizar quem ficou sem luz sem a pessoa precisar pedir?
+fontes:
+- G1 Rio: novo apagão em Ipanema, liminar, Procon-RJ e prejuízos no comércio (29 e 30/12/2026)
+- Defensoria Pública do Rio: ação civil pública e prazos, citados pelo G1
+- SindRio: levantamento preliminar sobre bares e restaurantes
+---
+Moradores de Ipanema, na Zona Sul do Rio, voltaram a ficar sem luz no fim da tarde de terça-feira (29), depois de mais um relato de explosão em bueiro. Foram cerca de 9 mil clientes. A energia tinha voltado às 13h45, após mais de 24 horas de interrupção. Em Copacabana, mais de 12 mil seguiam no escuro. A Light informou ter religado todo o Leme às 18h50.
+
+## A ordem da Justiça
+Às 12h21, saiu uma liminar, decisão provisória, para a Light restabelecer a energia em Copacabana, Leme e trechos de Ipanema em quatro horas, contadas da intimação. É a segunda em menos de uma semana. A primeira, do dia 25, dava 24 horas para a cidade toda, e a Defensoria diz que o prazo terminou sem solução completa.
+
+## A conta no comércio
+O sindicato de bares e restaurantes, o SindRio, contou ao menos 50 estabelecimentos sem energia. O dono da rede Belmonte estima prejuízo de pelo menos R$ 1,5 milhão.
+
+## O que diz a Light
+A empresa atribui os apagões à sobrecarga causada pelo calor e promete mais geradores e a troca de mil transformadores. Seu diretor de operações reconheceu que faltou investimento para preparar a rede.
+
+:::quadro Seus direitos e o que fazer
+- **O que vale:** a liminar, pedida pela Defensoria, prevê multa de R$ 5 mil por hora de atraso.
+- **Registre:** avise a Light e anote o protocolo.
+- **Prove:** fotografe alimentos perdidos e aparelhos, e guarde notas.
+- **Reclame:** procure o Procon-RJ. A Defensoria, pelo núcleo do consumidor, move a ação.
+:::
+
+## O que muda agora
+O Ministério Público do Rio marcou reunião para hoje, às 11h, com Light, Aneel (a agência do setor), Defensoria e outros órgãos. O Procon-RJ e a Secretaria de Defesa do Consumidor deram 48 horas, a partir da notificação, para a empresa se explicar.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Abono
+titulo: Abono do PIS/Pasep: hoje é o último dia do saque
+linha_fina: São R$ 263,3 milhões ainda parados na Caixa e no Banco do Brasil. O valor por pessoa vai de R$ 136 a R$ 1.621
+autor: Redação The Summit
+foto: Agência da Caixa Econômica Federal | Imagem: a definir
+busca_foto: Caixa Econômica Federal agência | Carteira de Trabalho Digital | Banco do Brasil agência
+numeros:
+- R$ 263 mi | Ainda à espera de saque
+- R$ 1.621 | Valor máximo do abono
+- R$ 2.766 | Teto da média salarial em 2024
+- 5 anos | Prazo para regularizar, diz a Folha
+resumo: Termina hoje (30) o prazo para sacar o abono do PIS/Pasep de 2026. Há R$ 263,3 milhões ainda parados, à espera dos trabalhadores. Tem direito quem trabalhou ao menos 30 dias em 2024, ganhou em média até R$ 2.766 por mês e está cadastrado no programa há cinco anos ou mais. // O valor vai de R$ 136 a R$ 1.621. Consulte no aplicativo Carteira de Trabalho Digital ou no portal gov.br. Trabalhador da iniciativa privada recebe pela Caixa; servidor, pelo Banco do Brasil. Perdeu a data? Será preciso pedir o pagamento ao Ministério do Trabalho.
+em_uma_linha: Abra hoje a Carteira de Trabalho Digital e veja se tem dinheiro esperando por você.
+chamada_insta: Tem R$ 263 milhões de abono parados, e o prazo para sacar acaba hoje
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você já conferiu se tem abono para receber?
+fontes:
+- G1: prazo, requisitos e consulta do abono (30/12/2026)
+- Folha: saques pendentes, valores e regularização (30/12/2026)
+- Ministério do Trabalho e Emprego: dados citados pelos dois veículos
+---
+Quem tem direito ao abono salarial do PIS/Pasep e ainda não pegou o dinheiro precisa correr. O prazo termina nesta quarta-feira (30). Segundo o Ministério do Trabalho, há cerca de R$ 263,3 milhões disponíveis. A Folha fala em 239.683 saques pendentes; o G1 cita mais de 265 mil trabalhadores.
+
+## Quem tem direito
+O pagamento deste ano se refere a 2024. É preciso ter trabalhado pelo menos 30 dias naquele ano, seguidos ou não, com remuneração média de até R$ 2.766 por mês. Também é necessário estar cadastrado no PIS/Pasep há cinco anos ou mais e ter os dados informados corretamente pelo empregador no eSocial, o sistema de registro trabalhista do governo. O valor varia de R$ 136 a R$ 1.621, conforme o tempo trabalhado.
+
+## Onde o dinheiro está
+Quem é da iniciativa privada recebe o PIS pela Caixa, em conta que já exista ou no aplicativo Caixa Tem. Sem conta, dá para sacar em agências, lotéricas e terminais. Servidor público recebe o Pasep pelo Banco do Brasil, em conta, por Pix, transferência ou na agência.
+
+:::quadro O que fazer hoje
+1. Abra a Carteira de Trabalho Digital ou o portal gov.br.
+2. Confira o banco, o valor e a situação do pagamento.
+3. Saque ou movimente o dinheiro pelos canais da Caixa ou do Banco do Brasil.
+:::
+
+## O que muda agora
+Depois de hoje, o que não for sacado volta para o Fundo de Amparo ao Trabalhador. O dinheiro não está perdido, mas você vai precisar pedir o pagamento pelos canais do Ministério do Trabalho. Segundo a Folha, dá para regularizar em até cinco anos, contados da primeira liberação do valor.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Trabalho
+titulo: Licença-paternidade vai a 10 dias na sexta
+linha_fina: Prazo dobra em 1º de janeiro e chega a 20 dias em 2029. Autônomos, domésticos e MEIs também passam a ter direito
+autor: Redação The Summit
+foto: Pai segurando um bebê recém-nascido | Imagem: a definir
+busca_foto: father holding newborn baby | pai com bebê | licença-paternidade
+numeros:
+- 10 dias | Licença a partir de 2027
+- 20 dias | Licença a partir de 2029
+- 30 dias | Estabilidade após a volta
+- 38 anos | De espera pela regulamentação
+resumo: A partir desta sexta (1º), a licença-paternidade sobe de cinco para 10 dias, sem redução de salário. Serão 15 dias em 2028 e 20 em 2029. Vale para nascimento, adoção e guarda para adoção. O direito alcança também autônomos, empregados domésticos, MEIs e outros segurados do INSS. // O pai não pode ser demitido sem justa causa do início da licença até um mês depois da volta. O benefício pode ser negado em casos de violência doméstica ou abandono material. Vai ter filho? Fale com o RH da empresa e confira as regras que valem no seu caso.
+em_uma_linha: O pai ganha mais dias em casa e proteção contra demissão sem justa causa.
+chamada_insta: Pai passa a ter 10 dias de licença na sexta, e não pode ser demitido na volta
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: 10 dias de licença para o pai é pouco, suficiente ou demais?
+fontes:
+- G1: regras, prazos e exceções da nova licença-paternidade (29/12/2026)
+- Lei que amplia a licença-paternidade, sancionada em março, conforme o G1
+---
+Pais de recém-nascidos, de crianças adotadas ou sob guarda para adoção passam a ter 10 dias de licença a partir desta sexta-feira (1º), o dobro dos cinco atuais, sem redução salarial. A lei foi sancionada em março e regulamenta um direito previsto na Constituição de 1988.
+
+## O que diz a lei
+O afastamento vai a 15 dias em 2028 e a 20 em 2029. A empresa paga o salário e depois é reembolsada pelo INSS, o Instituto Nacional do Seguro Social, no novo salário-paternidade. Além de quem tem carteira assinada, entram autônomos, domésticos, microempreendedores individuais e demais segurados.
+
+O trabalhador não pode ser demitido sem justa causa desde o começo da licença até um mês depois do fim. Dá para emendar com as férias, mas não para dividir o período.
+
+## Quando muda
+A licença aumenta em um terço se a criança tiver deficiência. Se a mãe ou o bebê ficar internado, o começo pode ser adiado para depois da alta. Se a mãe morrer, o pai tem período igual ao da licença-maternidade, de 120 a 180 dias.
+
+O benefício pode ser negado ou suspenso em caso de violência doméstica ou familiar e de abandono material. Também pode ser suspenso se o pai continuar trabalhando durante a licença.
+
+:::quadro O que fazer agora
+- **Vai ter filho:** avise o RH e pergunte como pedir o afastamento.
+- **Empresa Cidadã:** veja se a sua participa, porque pode somar 15 dias.
+- **Autônomo ou MEI:** confira sua situação de segurado no INSS.
+:::
+
+## O que muda agora
+A primeira fase começa em 1º de janeiro de 2027 e dura até a próxima ampliação, um ano depois. Em casais homoafetivos, um integrante poderá ter período equivalente à licença-maternidade e o outro, à paternidade. Para casais de dois homens, a aplicação ainda depende da análise de cada caso.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · MEI
+titulo: MEI: dívida com o INSS será perdoada em 2027
+linha_fina: Teto de faturamento sobe para R$ 110 mil. Quem já pagou a dívida não recebe o dinheiro de volta
+autor: Redação The Summit
+foto: Microempreendedora trabalhando em pequeno negócio | Imagem: a definir
+busca_foto: microempreendedor individual loja | small business owner Brazil | Sebrae
+numeros:
+- R$ 110 mil | Teto de faturamento em 2027
+- 3,6 mi | MEIs que o perdão pode alcançar
+- 2 | Empregados em algumas atividades
+- 6 meses | De DAS em dia para manter o perdão
+resumo: A partir de 1º de janeiro, o MEI poderá faturar até R$ 110 mil por ano, ante R$ 81 mil hoje. Dívidas com o INSS vencidas até 13 de outubro de 2026 serão perdoadas, com juros e multas. O governo estima que mais de 3,6 milhões podem se beneficiar. // Para manter o perdão, é preciso pagar em dia as contribuições de janeiro a junho de 2027. Quem já quitou não recebe de volta, e dívidas de ICMS e ISS continuam. O cancelamento é automático, menos para quem questiona a dívida na Justiça.
+em_uma_linha: Pague o DAS em dia de janeiro a junho, ou a dívida perdoada pode voltar.
+chamada_insta: MEI terá dívida do INSS perdoada. Quem já pagou não recebe nada de volta
+pergunta_insta: Isso é justo?
+pergunta_leitor: Perdoar a dívida de quem atrasou é justo com quem pagou em dia?
+fontes:
+- G1: novas regras do MEI, perdão de dívidas e condições (30/12/2026)
+- Receita Federal e Ministério do Empreendedorismo: informações citadas pelo G1
+---
+Os microempreendedores individuais, os MEIs, começam 2027 com regras novas. O limite de faturamento passa de R$ 81 mil para R$ 110 mil por ano e vai a R$ 140 mil em 2028. Em determinadas atividades, será possível ter até dois empregados.
+
+## O que diz a lei
+Serão canceladas as dívidas de contribuição ao INSS vencidas até 13 de outubro de 2026, incluindo juros, multas e encargos, mesmo as já parceladas. Ficam de fora o ICMS, imposto estadual, e o ISS, municipal. Valores já pagos não voltam.
+
+Há uma condição: manter em dia o DAS, a guia mensal do MEI, nas contribuições de janeiro a junho de 2027, que vencem de fevereiro a julho. Se atrasar, a cobrança pode voltar. A exigência não vale para quem já encerrou o MEI ou saiu da categoria.
+
+## O que ainda não vale
+O governo prepara o PixMEI, um incentivo de até R$ 5 mil para investir no negócio, mas ele ainda está em elaboração. Não conte com esse dinheiro. O pacote também cita o Desenrola 3.0, para renegociar dívidas com bancos com desconto mínimo de 90%.
+
+:::quadro O que fazer agora
+- **Sem ação na Justiça:** o cancelamento é automático, não precisa pedir.
+- **Com ação:** peça o cancelamento e comprove que desistiu do processo.
+- **De janeiro a junho:** programe o pagamento do DAS.
+- **Vai abrir MEI em 2027:** o teto é proporcional, de R$ 9.166,67 por mês de atividade.
+:::
+
+## O que muda agora
+As regras entram em vigor na sexta-feira (1º). O teto vale para o faturamento bruto, tudo o que entra, e não para o lucro. Antes de vender mais ou contratar, confira se a sua atividade está entre as que permitem o segundo empregado.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: O índice do aluguel fechou 2026 em 6,73%
+linha_fina: O IGP-M saiu de queda em 2025 para alta acima da inflação oficial. Quem aluga precisa olhar o contrato
+chamada_insta: O índice do aluguel fechou 2026 em 6,73%
+numeros:
+- 6,73% | IGP-M acumulado em 2026
+- 0,43% | IGP-M de dezembro
+- -1,05% | IGP-M em 2025
+- 4,82% | IPCA em 12 meses até novembro
+em_uma_linha: Antes de aceitar o reajuste, veja o índice do seu contrato e negocie. Silêncio costuma sair caro.
+resumo: O IGP-M, índice conhecido como inflação do aluguel, subiu 0,43% em dezembro e fechou 2026 em 6,73%, segundo a Fundação Getulio Vargas. Em 2025, ele tinha caído 1,05%. A alta do mês foi menor que a de novembro, mas acima do que o mercado esperava. // Num aluguel de R$ 2.000, um reajuste de 6,73% soma R$ 134,60 por mês. Pelo IPCA, de 4,82%, seriam R$ 96,40. Veja qual índice está no contrato e em que mês ele é corrigido. Depois, converse com o dono antes de aceitar.
+fontes:
+- Agência Brasil: IGP-M de dezembro, acumulado do ano e desemprego
+- Folha e G1: dados da Fundação Getulio Vargas sobre o IGP-M
+- IBGE: IPCA em 12 meses e Pnad Contínua
+- Banco Central: Boletim Focus de 24/12
+---
+Vamos direto ao ponto. O IGP-M, índice usado para reajustar contratos de aluguel, fechou 2026 em 6,73%, segundo a Fundação Getulio Vargas. Para quem mora de aluguel, o ano novo pode chegar com boleto maior.
+
+## Uma virada em um ano
+Em 2025, o índice caiu 1,05%. Agora subiu bem, acima dos 4,82% do IPCA, a inflação oficial, nos 12 meses até novembro. Em dezembro, a alta foi de 0,43%, menor que o 1,24% de novembro. Segundo a Folha, porém, a desaceleração foi menor do que o esperado. Na prática, o índice que pesa em muito contrato correu na frente da inflação que mede o custo de vida.
+
+## A conta no boleto
+Faça a conta: num aluguel de R$ 2.000, um reajuste de 6,73% leva o valor a R$ 2.134,60. São R$ 134,60 a mais por mês. Com 4,82%, ficaria em R$ 2.096,40. A diferença parece pequena, mas se repete todo mês.
+
+## O que isso muda pra você
+Traduzindo: o índice do ano não vale automaticamente para todo mundo. Abra o contrato e veja qual índice foi combinado e em que mês vem o reajuste. Se for o IGP-M, converse antes. Pesquise quanto custam imóveis parecidos no bairro e leve isso para a mesa. Bom pagador tem argumento. O desemprego em 5%, o menor da série do IBGE, é boa notícia, mas não paga o aumento sozinho. Coloque o novo valor no orçamento antes de assumir outra parcela.
+
+E 2027 não promete trégua nos preços. No Boletim Focus de 24 de dezembro, pesquisa do Banco Central com o mercado, a inflação prevista para o ano que vem subiu para 5,38%. É previsão, não certeza, mas pede uma folga nas contas.
+
+:::quadro Para acompanhar
+- **Segunda (4/1), 8h30:** o Banco Central divulga o Boletim Focus, com as previsões para a inflação.
+:::
+
+Minha leitura: Antes de aceitar o reajuste, veja o índice do seu contrato e negocie. Silêncio costuma sair caro.
+
+=== AGENDA ===
+---
+- **Hoje (30), abono do PIS/Pasep:** último dia para sacar o pagamento de 2026
+- **Hoje (30), 11h, apagões no Rio:** Ministério Público reúne Light, Aneel e Defensoria
+- **Sexta (1º), regras novas:** começam a valer a licença-paternidade de 10 dias e as mudanças do MEI
