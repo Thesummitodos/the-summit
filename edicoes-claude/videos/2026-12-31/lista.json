@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "titulo": "Copacabana no escuro: como cobrar da Light o prejuízo",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Apagão no Rio",
+  "hype": 5,
+  "veiculos": 5,
+  "hypeInfo": "rio 3, serviço 0, exclusiva 0.5 (google 5 em \"Copacabana escuro cobrar Light\", radar 0), bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "Moraes nega redução e mantém pena de 27 anos de Bolsonaro",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · STF",
+  "hype": 3,
+  "veiculos": 105,
+  "hypeInfo": "rio 0, serviço 2, exclusiva 0 (google 91 em \"Moraes nega redução mantém\", radar 7), bolso 0, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "Perdeu o prazo do PIS/Pasep? Ainda dá para pedir o abono",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Abono salarial",
+  "hype": 1.5,
+  "veiculos": 30,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 24 em \"Perdeu prazo PIS Pasep\", radar 3), bolso 1, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "Presente não serviu: quando a loja é obrigada a trocar",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · Consumidor",
+  "hype": 4,
+  "veiculos": 2,
+  "hypeInfo": "rio 0, serviço 2, exclusiva 2 (google 2 em \"Presente serviu\", radar 0), bolso 0, ordem 0"
+ }
+]

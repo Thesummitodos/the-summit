@@ -1,0 +1,45 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Abono salarial
+titulo: Perdeu o prazo do PIS/Pasep? Ainda dá para pedir o abono
+linha_fina: O saque normal acabou na quarta (30) com milhares de trabalhadores sem retirar o dinheiro
+autor: Redação The Summit
+foto: Carteira de Trabalho Digital no celular | Imagem: a definir
+busca_foto: Carteira de Trabalho | Caixa Econômica Federal agência | Banco do Brasil agência
+numeros:
+- R$ 263 mi | disponíveis no último dia do prazo
+- R$ 1.621 | valor máximo do abono
+- R$ 2.766 | teto da média salarial em 2024
+- 5 anos | para buscar o pagamento
+resumo: O prazo para sacar o abono PIS/Pasep de 2026 terminou na quarta-feira, dia 30, dia que começou com cerca de R$ 263 milhões ainda parados. Trabalhadores da iniciativa privada e servidores que tinham direito e não retiraram o dinheiro não perdem o valor de vez. // Agora é preciso pedir o pagamento pelos canais do Ministério do Trabalho. Segundo a Folha, há até cinco anos para regularizar, contados da primeira liberação. Teve direito quem trabalhou ao menos 30 dias em 2024, com média de até R$ 2.766 por mês. O abono vai de R$ 136 a R$ 1.621.
+em_uma_linha: O prazo do saque acabou, mas quem tinha direito ainda pode pedir o abono ao Ministério do Trabalho.
+chamada_insta: Perdeu o saque do PIS/Pasep? O dinheiro ainda pode ser seu
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você já deixou de sacar algum benefício por falta de aviso?
+fontes:
+- G1: valores disponíveis, requisitos e consulta
+- Folha: saques pendentes, prazo de cinco anos e valores do abono
+---
+Se você trabalhou com carteira ou no serviço público em 2024, vale conferir. O prazo para sacar o abono salarial PIS/Pasep de 2026 acabou na quarta-feira (30), e no último dia ainda havia cerca de R$ 263,3 milhões disponíveis.
+
+Os números sobre quem ficou para trás divergem. A Folha fala em 239.683 saques pendentes. O G1 cita mais de 265 mil trabalhadores e, em outro trecho, mais de 276 mil.
+
+## Quem tem direito
+É preciso estar cadastrado no PIS/Pasep há pelo menos cinco anos, ter trabalhado no mínimo 30 dias em 2024, seguidos ou não, e ter recebido em média até R$ 2.766 por mês. O empregador também precisa ter informado os dados corretamente no eSocial, o sistema do governo para dados trabalhistas.
+
+## O que isso muda pra você
+O dinheiro não sacado volta para o Fundo de Amparo ao Trabalhador, o FAT. Você ainda pode receber, só que agora precisa pedir. O valor vai de R$ 136 a R$ 1.621, conforme o tempo trabalhado em 2024.
+
+:::quadro O que diz a regra
+- **Prazo:** até cinco anos, contados da primeira liberação do valor, segundo a Folha.
+- **Valor:** proporcional ao tempo trabalhado no ano-base.
+:::
+
+:::quadro O que fazer agora
+- **Consulte:** aplicativo Carteira de Trabalho Digital ou portal gov.br.
+- **Peça o pagamento:** pelos canais do Ministério do Trabalho.
+- **Quem paga:** o PIS sai pela Caixa; o Pasep, pelo Banco do Brasil.
+:::
+
+## O que muda agora
+O calendário regular está encerrado. Quem pediu revisão do benefício por recurso administrativo tem o pagamento emitido no dia 15 de cada mês, ou no primeiro dia útil seguinte.
