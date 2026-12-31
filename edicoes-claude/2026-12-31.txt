@@ -1,0 +1,242 @@
+=== EDIÇÃO ===
+numero: 35
+data: 31/12/2026
+dia_coberto: quarta-feira, 30 de dezembro
+capa_destaque: 73 bairros
+capa_manchete: Apagão no Rio: quem paga a comida estragada e o aparelho queimado
+capa_foto: Rua de Copacabana sem energia elétrica | Imagem: a definir
+abertura_titulo: conta no escuro
+abertura: bom dia. a light promete indenizar quem teve prejuízo com o apagão, moraes mantém a pena de bolsonaro e ainda dá para pedir o abono esquecido.
+chamadas:
+- Rio | Apagão da Light: como pedir o dinheiro do prejuízo
+- Direito | Moraes mantém os 27 anos e 3 meses de Bolsonaro
+- Seu bolso | Perdeu o prazo do PIS/Pasep? Ainda dá para pedir
+- Seus direitos | Presente não serviu: quando a loja é obrigada a trocar
+---
+
+=== MATÉRIA ===
+secao: Rio de Janeiro
+etiqueta: Seus direitos · Apagão no Rio
+titulo: Copacabana no escuro: como cobrar da Light o prejuízo
+linha_fina: Apagões atingiram 73 bairros do Rio. Dá para pedir dinheiro de volta por aparelho queimado, comida e remédio perdidos
+autor: Redação The Summit
+foto: Rua de Copacabana durante o apagão | Imagem: a definir
+busca_foto: Copacabana apagão | Copacabana Rio de Janeiro noite | Light Rio de Janeiro
+numeros:
+- 73 | bairros sem luz na terça (29)
+- 32,7 mil | clientes sem luz na manhã de quarta
+- 668 | queixas no Procon-RJ em 5 dias
+- 5 anos | prazo para pedir ressarcimento
+citacao: A situação está caótica. Não temos luz nem água. Não tem nem como tomar banho. | Lana Mara, moradora de Copacabana
+resumo: Moradores de Copacabana, da Rocinha, de Jacarepaguá, de Madureira e de outros bairros do Rio passaram dias com apagões em plena onda de calor. A Light reconheceu falha no planejamento. Quem teve aparelho queimado ou perdeu comida e remédio pode pedir ressarcimento à empresa. // O pedido vai pela Agência Virtual, pelo telefone 0800 021 0196 ou nas agências. Até 90 dias depois do dano, a Light não pode exigir nota fiscal do aparelho. O prazo máximo é de cinco anos. Guarde o protocolo, fotografe o que estragou e anote quanto tempo ficou sem luz.
+em_uma_linha: Quem teve prejuízo no apagão pode cobrar a Light, e guardar as provas agora faz diferença.
+chamada_insta: Dias sem luz e a comida no lixo: veja como cobrar o prejuízo da Light
+pergunta_insta: Quem paga essa conta?
+pergunta_leitor: A Light deveria pagar também dano moral a quem ficou sem luz?
+fontes:
+- G1 Rio: pedido de ressarcimento, prazos, canais e queixas no Procon-RJ
+- O Globo Rio: bairros afetados, relatos de moradores, decisão judicial e incêndio em bueiro
+---
+Copacabana, na Zona Sul do Rio, chega ao réveillon depois de dias de apagão. Na noite de terça-feira (29), 24,7 mil clientes da Light estavam sem energia, em 73 bairros, da Rocinha a Madureira. Na quarta (30), o dia começou com 32,7 mil sem luz, e um bueiro da empresa pegou fogo na Avenida Nossa Senhora de Copacabana, sem registro de feridos.
+
+Sem luz, muita gente ficou também sem água. Um salão de beleza de Copacabana calculava um rombo de R$ 16 mil.
+
+## O que a Light diz
+A empresa admitiu falta de investimento e falha no planejamento para a onda de calor. Também atribui as interrupções ao calor sem precedentes e ao furto de cabos e de energia. Promete seguir as regras de ressarcimento e instalar unidades móveis nos locais mais afetados.
+
+## A cobrança na Justiça
+Em ação da prefeitura, a Justiça fixou prazos para religar a energia, sob pena de multa, com prioridade para hospitais, quem depende de aparelho para viver, instituições de idosos e escolas em atividade. A Defensoria Pública entrou com duas ações e incluiu pedidos de indenização.
+
+:::quadro O que diz a regra
+- **Prazo:** pelas regras da Aneel, a agência de energia elétrica, são até cinco anos para pedir ressarcimento por aparelho danificado.
+- **Nota fiscal:** em pedidos feitos até 90 dias após o dano, a Light não pode exigir.
+:::
+
+:::quadro O que fazer agora
+- **Peça à Light:** Agência Virtual, 0800 021 0196 ou agência. Guarde o protocolo.
+- **Junte provas:** foto do que estragou, laudo, orçamento, receita do remédio e horário do apagão.
+- **Se não resolver:** Procon, Secretaria de Defesa do Consumidor, Defensoria ou Aneel (telefone 167, depois da ouvidoria).
+:::
+
+## O que muda agora
+A Secretaria de Defesa do Consumidor e o Procon-RJ abriram procedimentos para investigar a Light, e a Aneel cobrou explicações com urgência. As ações da Defensoria seguem na Justiça.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STF
+titulo: Moraes nega redução e mantém pena de 27 anos de Bolsonaro
+linha_fina: Para o ministro, o desconto da Lei da Dosimetria não vale para quem liderou a trama golpista. A defesa vai recorrer
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes no Supremo Tribunal Federal | Imagem: a definir
+busca_foto: Alexandre de Moraes | Jair Bolsonaro | Supremo Tribunal Federal
+numeros:
+- 27a 3m | pena mantida de Bolsonaro
+- 26 | condenados com penas mantidas
+- 9 | votos no STF a favor da lei
+- 1/6 | da pena para progredir de regime
+citacao: O sentenciado não foi somente um 'executor' na Praça dos Três Poderes no dia 8 de janeiro de 2023, mas sim o líder máximo da organização criminosa. | Alexandre de Moraes
+resumo: O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou reduzir a pena de 27 anos e três meses de Jair Bolsonaro com base na Lei da Dosimetria. Também manteve as penas de outros condenados pela trama golpista, num total de 26. // Para o ministro, Bolsonaro liderou o grupo, não agiu em meio a uma multidão e cometeu os crimes em momentos diferentes. Réus comuns do 8 de janeiro já tiveram penas reduzidas. Novas regras de progressão de regime podem antecipar a ida ao semiaberto. A defesa disse receber a decisão com indignada surpresa e vai recorrer.
+em_uma_linha: A nova lei reduz pena de parte dos condenados, mas, para Moraes, não a de quem comandou.
+chamada_insta: Pena menor para quem invadiu, pena mantida para quem liderou: o que decidiu Moraes
+pergunta_insta: Isso é justo?
+pergunta_leitor: Quem liderou deve ter regra mais dura que quem executou?
+fontes:
+- G1: fundamentos da decisão e julgamento da Lei da Dosimetria
+- Valor: decisão sobre o núcleo crucial e notas das defesas
+- Folha: regra sobre soma de penas e reação da defesa de Bolsonaro
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), manteve na quarta-feira (30) a pena de 27 anos e três meses de Jair Bolsonaro. Ele negou a redução pedida com base na Lei da Dosimetria, aprovada neste ano pelo Congresso, e fez o mesmo com outros condenados pela trama golpista.
+
+## Por que ele negou
+A lei impede, em certos casos, somar as penas de golpe de Estado e de abolição violenta do Estado Democrático de Direito. Também prevê desconto para quem agiu em meio a uma multidão. Para Moraes, nada disso se aplica: os crimes ocorreram em contextos diferentes, e Bolsonaro liderou o grupo, usando a estrutura do Estado.
+
+## Quem já conseguiu
+Nas últimas semanas, o ministro reduziu penas de réus comuns do 8 de janeiro de 2023, quando as sedes dos Três Poderes foram invadidas. O STF concluiu no dia 15 o julgamento sobre a lei, com nove votos pela constitucionalidade.
+
+## O outro lado
+A defesa de Bolsonaro diz que ele cumpre os requisitos, como outros condenados beneficiados, e que a decisão ignorou uma lei votada pelo Congresso. A defesa do general Augusto Heleno afirma que a lei mais benéfica ao réu deve retroagir, por determinação da Constituição.
+
+:::quadro O que ainda pode mudar
+- **Semiaberto:** um sexto da pena passa a bastar para progredir de regime nesses crimes.
+- **Prisão domiciliar:** trabalho, estudo e leitura podem descontar dias da pena.
+:::
+
+## O que muda agora
+A pena continua a mesma, mas cabe recurso. As defesas de Bolsonaro, Heleno e do ex-ministro Anderson Torres avisaram que vão recorrer. A de Heleno quer levar o caso ao colegiado do Supremo.
+
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Abono salarial
+titulo: Perdeu o prazo do PIS/Pasep? Ainda dá para pedir o abono
+linha_fina: O saque normal acabou na quarta (30) com milhares de trabalhadores sem retirar o dinheiro
+autor: Redação The Summit
+foto: Carteira de Trabalho Digital no celular | Imagem: a definir
+busca_foto: Carteira de Trabalho | Caixa Econômica Federal agência | Banco do Brasil agência
+numeros:
+- R$ 263 mi | disponíveis no último dia do prazo
+- R$ 1.621 | valor máximo do abono
+- R$ 2.766 | teto da média salarial em 2024
+- 5 anos | para buscar o pagamento
+resumo: O prazo para sacar o abono PIS/Pasep de 2026 terminou na quarta-feira, dia 30, dia que começou com cerca de R$ 263 milhões ainda parados. Trabalhadores da iniciativa privada e servidores que tinham direito e não retiraram o dinheiro não perdem o valor de vez. // Agora é preciso pedir o pagamento pelos canais do Ministério do Trabalho. Segundo a Folha, há até cinco anos para regularizar, contados da primeira liberação. Teve direito quem trabalhou ao menos 30 dias em 2024, com média de até R$ 2.766 por mês. O abono vai de R$ 136 a R$ 1.621.
+em_uma_linha: O prazo do saque acabou, mas quem tinha direito ainda pode pedir o abono ao Ministério do Trabalho.
+chamada_insta: Perdeu o saque do PIS/Pasep? O dinheiro ainda pode ser seu
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: Você já deixou de sacar algum benefício por falta de aviso?
+fontes:
+- G1: valores disponíveis, requisitos e consulta
+- Folha: saques pendentes, prazo de cinco anos e valores do abono
+---
+Se você trabalhou com carteira ou no serviço público em 2024, vale conferir. O prazo para sacar o abono salarial PIS/Pasep de 2026 acabou na quarta-feira (30), e no último dia ainda havia cerca de R$ 263,3 milhões disponíveis.
+
+Os números sobre quem ficou para trás divergem. A Folha fala em 239.683 saques pendentes. O G1 cita mais de 265 mil trabalhadores e, em outro trecho, mais de 276 mil.
+
+## Quem tem direito
+É preciso estar cadastrado no PIS/Pasep há pelo menos cinco anos, ter trabalhado no mínimo 30 dias em 2024, seguidos ou não, e ter recebido em média até R$ 2.766 por mês. O empregador também precisa ter informado os dados corretamente no eSocial, o sistema do governo para dados trabalhistas.
+
+## O que isso muda pra você
+O dinheiro não sacado volta para o Fundo de Amparo ao Trabalhador, o FAT. Você ainda pode receber, só que agora precisa pedir. O valor vai de R$ 136 a R$ 1.621, conforme o tempo trabalhado em 2024.
+
+:::quadro O que diz a regra
+- **Prazo:** até cinco anos, contados da primeira liberação do valor, segundo a Folha.
+- **Valor:** proporcional ao tempo trabalhado no ano-base.
+:::
+
+:::quadro O que fazer agora
+- **Consulte:** aplicativo Carteira de Trabalho Digital ou portal gov.br.
+- **Peça o pagamento:** pelos canais do Ministério do Trabalho.
+- **Quem paga:** o PIS sai pela Caixa; o Pasep, pelo Banco do Brasil.
+:::
+
+## O que muda agora
+O calendário regular está encerrado. Quem pediu revisão do benefício por recurso administrativo tem o pagamento emitido no dia 15 de cada mês, ou no primeiro dia útil seguinte.
+
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · Consumidor
+titulo: Presente não serviu: quando a loja é obrigada a trocar
+linha_fina: Compra pela internet dá sete dias para desistir. Na loja física, a troca por tamanho ou cor depende da política da casa
+autor: Redação The Summit
+foto: Pessoas com sacolas em uma loja depois do Natal | Imagem: a definir
+busca_foto: loja de roupas | shopping sacolas de compras | compras de Natal loja
+numeros:
+- 7 dias | para desistir de compra online
+- 30 dias | para a loja resolver o defeito
+- 30 dias | para reclamar de não durável
+- 90 dias | para reclamar de bem durável
+resumo: Ganhou um presente que não serviu? A loja física não é obrigada a trocar por tamanho, cor ou gosto quando o produto não tem problema. Mas, se ela prometeu a troca, precisa cumprir as condições que anunciou, como prazo, etiqueta e nota fiscal. // Na compra feita pela internet ou fora da loja, há sete dias para desistir sem explicar o motivo, com devolução de tudo, inclusive o frete. Com defeito, o fornecedor tem em regra 30 dias para resolver. Se não resolver, você escolhe: produto novo, dinheiro de volta ou desconto.
+em_uma_linha: Troca por gosto depende da loja; defeito e arrependimento na compra online são direitos.
+chamada_insta: Presente não serviu e a loja se recusa a trocar. Ela pode fazer isso?
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Loja física deveria ser obrigada a trocar presente?
+fontes:
+- Procon-SP: orientação sobre trocas e desistência após o Natal
+- Código de Defesa do Consumidor: regras citadas na orientação do Procon-SP
+---
+Quem compra ou ganha presente de Natal precisa separar três situações: arrependimento, troca e defeito. A orientação é do Procon-SP, órgão de defesa do consumidor de São Paulo.
+
+## Compra pela internet
+Vale o direito de arrependimento para compras feitas fora da loja. São sete dias, contados da assinatura do contrato ou do recebimento do produto. Não precisa justificar. A devolução é integral, com frete, sem multa. A desistência deve ser registrada nos canais de atendimento do vendedor.
+
+## Compra na loja física
+Mudar de ideia não dá direito à troca. Tamanho, cor e modelo entram nessa conta. Muitas lojas trocam para agradar o cliente e, quando anunciam isso, têm de cumprir. As exigências precisam ser informadas antes.
+
+## Produto com defeito
+O fornecedor tem, em regra, até 30 dias para resolver. Passado o prazo, você escolhe entre outro produto igual, o dinheiro de volta ou abatimento no preço. Em produtos essenciais, ou quando o defeito é grave, dá para exigir isso na hora.
+
+:::quadro O que diz a lei
+- **Código de Defesa do Consumidor:** 30 dias para reclamar de problema aparente em produto não durável e 90 dias em durável.
+- **Defeito escondido:** o prazo começa quando o problema aparece.
+:::
+
+:::quadro O que fazer agora
+- **Guarde:** nota fiscal, comprovante, anúncio, e-mails e conversas.
+- **Reclame:** em São Paulo, procon.sp.gov.br ou (11) 3824-7000. Em outros estados, procure o Procon local.
+:::
+
+## O que muda agora
+Antes de ir à loja, confira o prazo de troca na nota ou no comprovante. Na compra online, os sete dias já podem estar correndo.
+
+=== MATÉRIA ===
+secao: Coluna
+etiqueta: Seu bolso · Economia
+autor: Henrique Neves
+revisada: sim
+titulo: A casa própria ficou um pouco mais barata para alguns
+linha_fina: O corte de juros no Minha Casa, Minha Vida vale só para parte da Faixa 3. Antes de comemorar, veja se é o seu caso
+chamada_insta: Minha Casa, Minha Vida tem juro menor, mas só para alguns
+numeros:
+- 7,50% | Juro novo para não cotista
+- 8,16% | Juro anterior para não cotista
+- R$ 7.600 | Renda familiar máxima da Faixa 3
+- 13,75% | Selic, ao ano
+em_uma_linha: O corte ajuda de verdade quem se encaixa. Para o resto, o crédito continua caro, e pressa custa dinheiro.
+resumo: O Conselho Monetário Nacional cortou na quarta (30) os juros do Minha Casa, Minha Vida para parte das famílias da Faixa 3, em financiamentos com dinheiro do Fundo Social. Para quem não é cotista do FGTS, a taxa nominal vai de 8,16% para 7,50% ao ano. // Só entra quem tem renda familiar entre R$ 5.000,01 e R$ 7.600 e usa essa fonte de recurso. Com a Selic em 13,75% e juro real perto de 8,5%, o restante do crédito segue pesado. Antes de assinar, peça a simulação e confira a taxa.
+fontes:
+- Valor: decisão do CMN, faixa de renda e taxas
+- CNN Brasil: taxa nominal de até 7% ao ano na Faixa 3
+- Banco Central: Selic e Boletim Focus
+---
+Vamos direto ao ponto. Na quarta (30), o Conselho Monetário Nacional (CMN) reduziu o juro do Minha Casa, Minha Vida para uma parte das famílias. Vale para a Faixa 3, com renda bruta de R$ 5.000,01 a R$ 7.600 por mês, em financiamentos com recursos do Fundo Social.
+
+## O tamanho do corte
+Segundo o Valor, para quem não é cotista do FGTS a taxa nominal, aquela antes de descontar a inflação, passa de 8,16% para 7,50% ao ano. A CNN Brasil informa que a taxa cai para até 7%. Traduzindo: num financiamento longo, uma diferença que parece pequena pesa na soma das parcelas.
+
+Atenção ao detalhe: o corte não é para todo o programa nem para toda a Faixa 3. Ele depende de onde sai o dinheiro do seu financiamento. Quem entra por outra fonte de recursos não deve contar com a taxa nova só porque a renda bate.
+
+## Fora do programa
+A Selic, o juro básico, está em 13,75% ao ano. Com a inflação em 4,82%, o juro real, o que sobra depois da inflação, fica em 8,5%. O mercado até baixou a previsão da Selic em 2027, de 13% para 12,75%, mas previsão não paga boleto. Na prática, parcelamento com juros e cheque especial seguem caros, e dívida cara come qualquer economia na parcela da casa.
+
+## O que isso muda pra você
+Se a sua família está nessa faixa e procura imóvel, peça uma nova simulação e pergunte se o financiamento usa o Fundo Social. Veja se a parcela cabe no mês. Se você já estava negociando, confirme qual taxa vai para o contrato antes de assinar.
+
+:::quadro Para acompanhar
+- **Segunda (4), 8h30:** o Banco Central divulga o Boletim Focus, com as previsões para juros e inflação.
+:::
+
+Minha leitura: o corte ajuda de verdade quem se encaixa. Para o resto, o crédito continua caro, e pressa custa dinheiro.
+
+=== AGENDA ===
+---
+- **Segunda (4), 8h30:** o Banco Central divulga o Boletim Focus, com as previsões para juros e inflação.
+- **Terça (5):** posse do presidente Lula para o quarto mandato, com 41 ministérios.
+- **Apagão no Rio:** até 90 dias após o dano, o pedido à Light dispensa nota fiscal do aparelho.
