@@ -1,0 +1,257 @@
+# REEL DE MASSINHA (pedido do Henrique, 31/12/2026): 1 por dia, da notícia mais importante da edição, no lugar dos Reels
+# dos vídeos. Tudo na nuvem, sem placa de vídeo: o agente (.claude/agents/massinha-reel.md) escreve o roteiro, várias
+# máquinas renderizam um pedaço cada e a última monta e põe na fila do Instagram (12h; instagram.yml publica).
+name: Reel de massinha
+
+on:
+  workflow_run:
+    workflows: ['Edição automática do dia']
+    types: [completed]
+  schedule:
+    - cron: '50 11 * * 1-5' # 8h50: 2ª tentativa, se a da madrugada falhou
+  workflow_dispatch:
+    inputs:
+      data:
+        description: 'Data da edição (AAAA-MM-DD). Vazio = hoje'
+        required: false
+      modo:
+        description: 'previa = só monta (baixar em Artifacts); tudo = põe na fila do Instagram'
+        required: false
+        default: previa
+      reescrever:
+        description: 'sim = roteiro novo'
+        required: false
+        default: 'nao'
+  push:
+    branches: [massinha-nuvem] # ramo de teste: sempre prévia
+
+permissions:
+  contents: write
+
+concurrency:
+  group: massinha-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MASSINHA_CPU: '1'
+  BLENDER: '5.2.6'
+
+jobs:
+  roteiro:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs:
+      dia: ${{ steps.dia.outputs.dia }}
+      modo: ${{ steps.dia.outputs.modo }}
+      pular: ${{ steps.dia.outputs.pular }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Qual dia
+        id: dia
+        env:
+          ROBO_GIST_ID: ${{ secrets.ROBO_GIST_ID }}
+          ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
+          DATA: ${{ inputs.data }}
+          MODO: ${{ inputs.modo }}
+        run: |
+          D="$DATA"; M="${MODO:-tudo}"; P=nao
+          [ -n "$D" ] || D=$(TZ=America/Sao_Paulo date +%F)
+          if [ "${{ github.event_name }}" = push ]; then M=previa; D=$(cat bot/massinha/TESTE); fi
+          [[ "$D" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Data inválida"; exit 1; }
+          if [ ! -f "edicoes-claude/$D.txt" ]; then echo "Sem edição em $D."; P=sim; fi
+          if [ $P = nao ] && [ "$M" = tudo ]; then
+            [ -f "content/edicoes/$D.md" ] || { echo "A edição $D ainda não está no site."; P=sim; }
+            JA=$(node bot/massinha/postar.mjs ja "$D")
+            [ "$JA" = nao ] || { echo "O Reel de $D já está na fila ou no ar."; P=sim; }
+          fi
+          echo "Edição $D, modo $M, pular $P"
+          { echo "dia=$D"; echo "modo=$M"; echo "pular=$P"; } >> "$GITHUB_OUTPUT"
+      - name: Blender guardado
+        if: steps.dia.outputs.pular != 'sim'
+        id: bl
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-5.2.6
+      - name: Blender
+        if: steps.dia.outputs.pular != 'sim'
+        run: |
+          if [ ! -x ~/blender/blender ]; then
+            mkdir -p ~/blender
+            curl -sSfL "https://download.blender.org/release/Blender${BLENDER%.*}/blender-$BLENDER-linux-x64.tar.xz" | tar xJ -C ~/blender --strip-components=1
+          fi
+          echo "$HOME/blender" >> "$GITHUB_PATH"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 > /dev/null
+          ~/blender/blender --version | head -1
+      - name: Roteiro (agente do Claude)
+        if: steps.dia.outputs.pular != 'sim'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN || secrets.CLAUDE_CODE__OAUTH_TOKEN }}
+          D: ${{ steps.dia.outputs.dia }}
+          REESCREVER: ${{ inputs.reescrever }}
+        run: |
+          P="edicoes-claude/massinha/$D"; mkdir -p "$P"
+          [ "$REESCREVER" = sim ] && rm -f "$P/roteiro.json"
+          node bot/video/videos.mjs preparar "$D" || true
+          if [ ! -s "$P/roteiro.json" ] || ! bash bot/massinha/confere.sh "$P"; then
+            export CLAUDE_CODE_OAUTH_TOKEN="$(printf %s "$CLAUDE_CODE_OAUTH_TOKEN" | tr -d '[:space:]')"
+            npm install -g @anthropic-ai/claude-code > /dev/null
+            for rodada in 1 2; do
+              claude -p "Você é o agente do Reel de massinha do The Summit: leia .claude/agents/massinha-reel.md e siga à risca. Edição de $D. Matérias e lista.json em edicoes-claude/videos/$D/. PASTA = $P (escreva $P/roteiro.json; se já existir com problemas, corrija). Confira com: bash bot/massinha/confere.sh $P e olhe os rascunhos. Grave cedo e depois melhore." \
+                --permission-mode acceptEdits --max-turns 120 --output-format text \
+                --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(ls:*),Bash(cat:*),Bash(bash bot/massinha/confere.sh:*)" 2>&1 | tail -n 15 || true
+              bash bot/massinha/confere.sh "$P" && break
+              [ $rodada = 1 ] || exit 1
+            done
+          fi
+          git config user.name "Robô The Summit"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$P/roteiro.json"
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Roteiro do Reel de massinha de $D (automático)"
+            git stash -u -q || true
+            for i in 1 2 3 4 5; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; git rebase --abort 2>/dev/null; sleep $((i*5)); done
+            git stash pop -q || true
+          fi
+      - name: Voz, legendas e trilha
+        if: steps.dia.outputs.pular != 'sim'
+        run: |
+          pip install --quiet edge-tts numpy
+          P="edicoes-claude/massinha/${{ steps.dia.outputs.dia }}"; mkdir -p filme; cp "$P/roteiro.json" filme/; cp -r "$P/rasc" filme/ 2>/dev/null || true
+          python3 bot/massinha/narra.py filme && python3 bot/massinha/sinc.py filme
+      - uses: actions/upload-artifact@v4
+        if: steps.dia.outputs.pular != 'sim'
+        with:
+          name: filme
+          path: filme
+          retention-days: 5
+
+  render:
+    needs: roteiro
+    if: needs.roteiro.outputs.pular != 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bot/massinha
+      - uses: actions/download-artifact@v4
+        with:
+          name: filme
+          path: filme
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-5.2.6
+      - name: Blender
+        run: |
+          if [ ! -x ~/blender/blender ]; then
+            mkdir -p ~/blender
+            curl -sSfL "https://download.blender.org/release/Blender${BLENDER%.*}/blender-$BLENDER-linux-x64.tar.xz" | tar xJ -C ~/blender --strip-components=1
+          fi
+          echo "$HOME/blender" >> "$GITHUB_PATH"
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 > /dev/null
+      - name: Renderizar este pedaço
+        run: |
+          python3 bot/massinha/fatia.py filme ${{ matrix.k }} 14 > pedaco.txt; cut -c1-120 pedaco.txt
+          while read -r cena quadros; do
+            for t in 1 2; do
+              blender -b --factory-startup --python-exit-code 1 --python bot/massinha/motor/filme.py -- final filme/roteiro.json quadros "$cena" "$quadros" > log.txt 2>&1 < /dev/null && { grep -E "CENA|AVISO" log.txt; break; }
+              tail -20 log.txt; [ $t = 1 ] || exit 1
+            done
+          done < pedaco.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quadros-${{ matrix.k }}
+          path: quadros
+          retention-days: 1
+
+  montar:
+    needs: [roteiro, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: instagram-montar
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bot
+      - uses: actions/download-artifact@v4
+        with:
+          name: filme
+          path: filme
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: quadros-*
+          path: filme/quadros
+          merge-multiple: true
+      - name: Montar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          python3 bot/massinha/monta.py filme filme/massinha.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -of csv filme/massinha.mp4
+          # confere: sem tela preta e com som
+          ffmpeg -hide_banner -i filme/massinha.mp4 -vf blackdetect=d=0.2 -af volumedetect -f null - 2> confere.txt; grep -E "black_start|mean_volume" confere.txt
+          ! grep -q black_start confere.txt
+          ffmpeg -v error -i filme/massinha.mp4 -vf "fps=1/2.5,scale=216:-1,tile=8x3" -frames:v 1 filme/folha.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: massinha-${{ needs.roteiro.outputs.dia }}
+          path: |
+            filme/massinha.mp4
+            filme/folha.jpg
+            filme/roteiro.json
+          retention-days: 14
+
+  # mesmo grupo do instagram.yml: a fila é mexida um de cada vez
+  fila:
+    needs: [roteiro, montar]
+    if: needs.roteiro.outputs.modo == 'tudo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: instagram
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bot
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: massinha-${{ needs.roteiro.outputs.dia }}
+          path: filme
+      - name: Mandar à Meta e pôr na fila das 12h
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_ID: ${{ secrets.INSTAGRAM_ID }}
+          ROBO_GIST_ID: ${{ secrets.ROBO_GIST_ID }}
+          ROBO_GIST_TOKEN: ${{ secrets.ROBO_GIST_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: node bot/massinha/postar.mjs fila "${{ needs.roteiro.outputs.dia }}" filme
+
+  avisar:
+    needs: [roteiro, render, montar, fila]
+    if: failure() && needs.roteiro.outputs.modo == 'tudo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bot
+      - name: Avisar que não saiu
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node bot/massinha/postar.mjs erro "${{ needs.roteiro.outputs.dia }}"

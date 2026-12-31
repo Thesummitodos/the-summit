@@ -24,3 +24,5 @@ minuto/saida/
 minuto/trilha-minuto.wav
 bot/video/saida/
 videos-saida/
+edicoes-claude/massinha/*/rasc/
+__pycache__/
