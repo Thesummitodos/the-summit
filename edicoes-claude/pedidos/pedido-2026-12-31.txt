@@ -1,0 +1,1093 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 35
+data: 31/12/2026
+dia_coberto: quarta-feira, 30 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6768 | -0,05% sobre 29/12/2026 | Banco Central, 30/12/2026 |
+| Dólar comercial | R$ 5,7164 | +0,19% | Yahoo Finanças (teste), 01h59 |
+| Ibovespa | 168.104 pontos | -0,07% | Yahoo Finanças (teste), 18h20 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Direito ===
+Título: Lei da Dosimetria: Moraes decide manter penas de Bolsonaro e mais 25 condenados da trama golpista
+Deram: G1, Folha, Estadão, JOTA, CNN Brasil, BBC Brasil, Valor, O São Gonçalo (8 veículos)
+Polêmica: 🔥🔥🔥 (anistia, critica, revolta, ataca, ataque)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: Alexandre de Moraes em sessão plenária do STF - 10/12/2026 Sophia Santos/STF O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), manteve nesta quarta-feira (30) as penas de 26 condenados de quatro núcleos da chamada trama golpista. Moraes decidiu que o ex-presidente Jair Bolsonaro, aliados e militares não serão beneficiados por parte da Lei da Dosimetria que permite a redução das penas. A lei beneficia condenados por crimes contra o Estado Democrático de Direito e foi validada pelo Supremo em dezembro. LEIA TAMBÉM: Dosimetria: Moraes nega pedido de Bolsonaro e mantém pena de 27...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/30/lei-da-dosimetria-moraes-decide-manter-penas-de-condenados-da-trama-golpista.ghtml | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/moraes-mantem-pena-de-27-anos-e-3-meses-de-bolsonaro-na-trama-golpista.shtml | Estadão: https://www.estadao.com.br/politica/blog-do-fausto-macedo/moraes-nega-reducao-da-pena-de-bolsonaro-com-base-na-lei-da-dosimetria/ | JOTA: https://www.jota.info/stf/do-supremo/moraes-rejeita-reduzir-pena-de-jair-bolsonaro-apos-lei-da-dosimetria
+
+--- Texto da reportagem (G1) ---
+Alexandre de Moraes em sessão plenária do STF - 10/12/2026 — Foto: Sophia Santos/STF
+
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal ( STF ), manteve nesta quarta-feira (30) as penas de 26 condenados de quatro núcleos da chamada trama golpista. Moraes decidiu que o ex-presidente Jair Bolsonaro, aliados e militares não serão beneficiados por parte da Lei da Dosimetria que permite a redução das penas.
+
+A lei beneficia condenados por crimes contra o Estado Democrático de Direito e foi validada pelo Supremo em dezembro.
+
+Moraes entendeu que Bolsonaro não pode ser beneficiado pela Lei da Dosimetria porque:
+
+exerceu papel de liderança dos atos golpistas; os crimes de golpe de Estado e abolição violenta do Estado Democrático de Direito foram cometido em contextos diferentes; as ações não foram executadas em contexto de multidão.
+
+Na decisão, o ministro afirmou que os crimes foram cometidos em momentos diferentes pela organização criminosa:
+
+Primeiro foram desenvolvidas ações para manter o grupo político no poder, independentemente do resultado das eleições - o que configura a tentativa de abolição do Estado Democrático de Direito; Depois, os criminosos com a finalidade de impedir a posse e, posteriormente, depor o governo legitimamente eleito ou constituído - caracterizando o golpe de Estado.
+
+O relator também destacou que as ações porque foram condenados não se envolvem no contexto de multidão.
+
+"Para a incidência da causa especial de diminuição de pena, a conduta do sentenciado deve ter sido consumada no âmbito dos crimes de multidão ou de autoria coletiva e sob a influência do tumulto, da sugestão coletiva, o que não ocorreu em relação ao sentenciado Jair Messias Bolsonaro".
+
+Moraes destacou ainda que a própria Lei da Dosimetria diferenciou os líderes e financiadores dos atos golpistas dos "executores". Por essa razão, ainda de acordo com o ministro, a legislação beneficia apenas quem a praticou crime em "contexto de multidão".
+
+"O sentenciado Jair Bolsonaro, na condição de Presidente da República, exerceu a liderança da organização criminosa armada e utilizou-se da estrutura do Estado, de modo estável e permanente para prática de crimes contra a democracia e o Estado de Direito".
+
+O ministro não afastou totalmente a aplicação da lei da dosimetria e afirmou que os condenados poderão eventualmente ser beneficiados com duas novas regras:
+
+a que estabelece o cumprimento de um sexto da pena como requisito temporal para a progressão de regime nos crimes contra o Estado Democrático de Direito; a permissão para que condenados em prisão domiciliar obtenham a remição da pena por atividades como trabalho, estudo e leitura.
+
+O STF concluiu no último dia 15 o julgamento que abriu brecha para diminuir as penas do ex-presidente Jair Bolsonaro e dos 454 condenados por atos golpistas. Foram nove votos pela constitucionalidade da Lei da Dosimetria.
+
+Cabe ao ministro Alexandre de Moraes, que é relator das ações penais relacionadas à trama golpista e aos atos de 8 de janeiro, verificar quais benefícios poderão ser concedidos aos condenados, conforme os critérios definidos pelo plenário.
+
+Em três meses de julgamentos ao longo de 2025, a Primeira Turma do STF condenou 29 réus e absolveu dois acusados por participação na chamada trama golpista. Bolsonaro foi considerado o líder da organização criminosa e recebeu a maior punição, 27 anos e três meses de prisão.
+
+Foi a primeira vez que um ex-presidente foi condenado e preso por atentar contra a democracia. Assim como, também pela primeira vez na história, militares de alta patente foram condenados e presos por golpe de Estado.
+
+A Primeira Turma entendeu que ficou comprovado, a partir da atuação de uma organização criminosa, que Bolsonaro:
+
+agiu para minar a confiança da sociedade nas urnas eletrônicas; pressionou militares para aderirem à ruptura institucional; usou a máquina pública contra adversários, num esquema que envolveu espionagem ilegal e disseminou dados falsos, além de ter atacado o judiciário; traçou planos golpistas que previam até a prisão e morte de autoridades.
+
+Esses atos, no entendimento do Supremo, culminaram nos ataques golpistas de 8 de janeiro de 2023 às sedes dos Três Poderes em Brasília.
+
+tentativa de abolição violenta do Estado Democrático de Direito; golpe de Estado; participação em organização criminosa armada; dano qualificado; e deterioração de patrimônio tombado.
+
+Ao longo de 2025, a Primeira Turma do STF julgou quatro núcleos de réus:
+
+Núcleo crucial : considerado o responsável pelo planejamento e articulação dos atos golpistas; Núcleo 2 : segundo o STF, seus integrantes atuaram no gerenciamento das principais ações golpistas da organização; Núcleo 3 : segundo a Corte, esse grupo atuou para a ruptura institucional, com planos e ações para monitorar e até assassinar autoridades como o presidente Lula e o vice, Geraldo Alckmin; Núcleo 4 : núcleo da desinformação desempenhou ações essenciais para articular a tentativa de golpe, elaborando e disseminando informações falsas, além de atacarem autoridades para tentar provocar uma ruptura institucional.
+
+Fazem parte do núcleo crucial: Jair Bolsonaro, ex-presidente da República; Alexandre Ramagem, ex-diretor da Abin; Almir Garnier, ex-comandante da Marinha; Anderson Torres, ex-ministro da Justiça; Augusto Heleno, ex-ministro do GSI; Mauro Cid, ex-ajudante de ordens da Presidência; Paulo Sérgio Nogueira, ex-ministro da Defesa; Braga Netto, ex-ministro da Casa Civil de Bolsonaro.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Viúva de Diógenes relata acidente de lancha em Búzios: 'Não pulamos, fomos arremessados'
+
+Corinthians anuncia saída de Duda Sampaio por valor recorde; meia defenderá clube dos EUA
+
+Lula anuncia João Campos, Rafael Fonteles, Jorge Viana, Freixo e outros ministros
+
+Marina Silva rebate Lula após ficar fora do ministério: 'Não posso concordar que estou cansada'
+
+--- Texto da reportagem (Folha) ---
+Jornalista formada pelo Centro Universitário de Brasília e pós-graduanda em Política e Sociedade pela UERJ. Com passagens por Poder360, CNN, JOTA e O Tempo. \r\n", "image": "", "sameAs": ["https://www1.folha.uol.com.br/autores/anna-julia-lopes.shtml","https://www.linkedin.com/in/annajulialopes/"], "workLocation": { "@type": "Place", "name": "Brasília" } },{ "@type": "Person", "name": "Aguirre Talento", "description": " Foi repórter da Folha entre 2011 e 2016, quando atuou como correspondente em Belém, Fortaleza e repórter em Brasília. Na capital federal, cobriu a Operação Lava Jato e todas as grandes investigações em andamento no período, passando por diversos veículos da imprensa nacional. Retornou à Folha em 2026, para atuar como repórter especial dedicado à cobertura investigativa. Baiano de Salvador, é jornalista formado pela Universidade Federal da Bahia e autor do livro "O Fim da Lava Jato", publicado pela editora Globo Livros. \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/12/18/17976329376b25b3a96118a_1797632937_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/aguirre-talento.shtml","http://x.com/aguirretalento","http://instagram.com/aguirretalentojornalista"], "workLocation": { "@type": "Place", "name": "Brasília" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1886025227311497", "articlePublishTime": "2026-12-30T15:06:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "articleUpdateTime": "2026-12-30T20:04:00Z", "author": "Anna Júlia Lopes,Aguirre Talento", "categories": "Poder", "hierarchy": "/poder/", "section": "Poder", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O ministro do STF (Supremo Tribunal Federal) Alexandre de Moraes, relator da trama golpista, decidiu nesta quarta-feira (30) manter a pena do ex-presidente Jair Bolsonaro , condenado a 27 anos e três meses de prisão por tentativa de golpe de Estado.
+
+Na decisão, Moraes rejeitou a aplicação da norma prevista na Lei da Dosimetria que determina que as penas por golpe de Estado e abolição violenta do Estado democrático de Direito não sejam somadas quando os crimes ocorrerem no mesmo contexto. Cabe recurso.
+
+No caso de Bolsonaro, o magistrado considerou que os crimes foram cometidos em contextos diferentes, e, por isso, as penas deveriam continuar a ser somadas.
+
+O ministro também rejeitou a aplicação da regra e manteve integralmente a pena de outros condenados do núcleo crucial da trama golpista que ocuparam cargos de alto escalão no governo Bolsonaro.
+
+Em publicação no X (ex-Twitter), o advogado Paulo Cunha Bueno, que integra a equipe de defesa de Bolsonaro, afirmou que o ex-presidente pretende recorrer da decisão de Moraes.
+
+Na postagem, Bueno afirmou que a defesa recebeu com "indignada surpresa" o entendimento do ministro e destacou que Bolsonaro preenchia os requisitos legais para o novo cálculo da pena. O advogado disse ainda que a decisão remete a uma lógica citada na obra "A Revolução dos Bichos", do autor britânico George Orwell, de que "todos são iguais, mas uns são mais iguais que os outros".
+
+=== NOTÍCIA 2 · editoria sugerida: Rio de Janeiro ===
+Título: 'Trágico': morte de Diógenes, goleiro do Santos, repercute na imprensa mundial
+Deram: G1 Região dos Lagos, O Globo Rio, G1 Rio, O São Gonçalo, G1, Busca: órgãos do Rio, CNN Brasil, G1 Região Serrana (8 veículos)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: Corpo do goleiro Diógenes é encontrado no mar de Búzios A morte do jogador de futebol Diógenes, goleiro do Santos Futebol Clube, confirmada por autoridades do Rio de Janeiro nesta quarta-feira (30), repercutiu na imprensa internacional. ✅ Siga o canal de notícias internacionais do g1 no WhatsApp O site argentino Infobae também informou que encontraram o corpo de Diógenes sem vida "após uma intensa busca das equipes de resgate". "O futebol brasileiro está de luto por causa da trágica morte do goleiro do Santos. Ele foi protagonista de um acidente de lanchas na Praia dos Ossos, na Armação dos...
+Links: G1 Região dos Lagos: https://g1.globo.com/rj/regiao-dos-lagos/noticia/2026/12/30/defesa-de-marinheiro-preso-diz-que-lancha-envolvida-em-acidente-com-tres-mortos-em-buzios-estava-regular-video-mostra-prisao.ghtml | O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/30/o-que-se-sabe-sobre-o-acidente-de-lancha-que-deixou-ao-menos-tres-mortos-em-buzios.ghtml | G1 Rio: https://g1.globo.com/rj/regiao-dos-lagos/noticia/2026/12/30/video-mostra-lancha-em-que-estava-goleiro-do-santos-momentos-antes-do-acidente-em-buzios.ghtml | O São Gonçalo: https://www.osaogoncalo.com.br/geral/181430/buscas-por-goleiro-do-santos-sao-retomadas-apos-acidente-em-buzios
+
+--- Texto da reportagem (G1 Região dos Lagos) ---
+A defesa do marinheiro preso após acidente com quatro mortes em Búzios declarou que a lancha estava regular.
+
+O advogado do piloto informou que as vítimas que morreram estavam na embarcação. Segundo ele, havia 13 passageiros a bordo, número dentro da capacidade permitida.
+
+O delegado determinou a prisão do condutor após relatos de testemunhas sobre fuga sem prestar socorro. Depoimentos também indicaram a falta de coletes de segurança na embarcação.
+
+Defesa diz que lancha envolvida em acidente com três mortos em Búzios estava regular
+
+A defesa do piloto de uma das lanchas envolvidas no acidente que matou quatro pessoas em Armação dos Búzios (RJ), disse que a embarcação estava com documentação regular. O corpo do goleiro do Santos, Diógenes Vinicius da Silva, de 25 anos, foi encontrado nesta quarta-feira (30) .
+
+O advogado Syllas Cabral afirmou ainda que, "a princípio, o marinheiro cumpriu as normas marítimas e prestou socorro às vítimas", diferentemente do que testemunhas relataram à Polícia Civil.
+
+Ao g1 , ele explicou, na madrugada desta quarta-feira (30), que o marinheiro permanecia preso enquanto a polícia analisava os fatos. O nome do condutor da lancha não foi divulgado pelas autoridades. Um vídeo mostra o momento da prisão (veja acima).
+
+"Nesse momento, ele se encontra acautelado [preso]. A Polícia Judiciária está fazendo a análise dos fatos e tem 24 horas para concluir essas investigações preliminares e lavrar ou não o auto de prisão em flagrante."
+
+Sobre a participação do condutor da lancha no socorro às vítimas, o advogado afirmou que "isso vai ser desdobrado no transcorrer da investigação".
+
+Os mortos no acidente, ocorrido na terça-feira (29), são o goleiro do Santos, Diógenes Vinicius da Silva, de 25 anos, a mãe dele, Vilma Maria Silva, de 46 anos, o filho de 11 meses do jogador, Miguel, e a babá da criança, Kátia Regina Nunes.
+
+As buscas pelo atleta, que estava desaparecido após cair no mar, foram encerradas na manhã desta quarta-feira (30), após o corpo ser encontrado.
+
+Momento em que piloto da lancha envolvida em acidente com três mortos foi detido em Búzios, no RJ — Foto: Reprodução Folha de Búzios
+
+Cabral informou que, inicialmente, havia 13 pessoas na embarcação conduzida por seu cliente, quantidade que, segundo ele, estava dentro da capacidade permitida. O advogado também afirmou que, conforme as informações disponíveis, as vítimas que morreram estavam nessa lancha.
+
+A Polícia Civil, por sua vez, informou que a embarcação transportava 14 passageiros. O número exato de ocupantes da lancha ainda não foi esclarecido.
+
+Maria Clara Coutinho, esposa de Diógenes Vinicius, sobreviveu ao acidente e está em estado de choque, de acordo com a polícia.
+
+O advogado disse que é necessário aguardar os depoimentos das testemunhas para esclarecer os detalhes do acidente. Ele também afirmou que tanto o marinheiro quanto a embarcação estavam em situação regular.
+
+Vídeo mostra lancha com goleiro Diógenes, do Santos, momentos antes de acidente
+
+De acordo com o delegado Lauro Coelho Ferreira Neto, responsável pela investigação, testemunhas relataram que o piloto também caiu na água quando a lancha tombou, mas conseguiu nadar e se afastou das outras pessoas sem prestar socorro.
+
+"O que sabemos é que, quando aconteceu o tombamento, as pessoas foram lançadas ao mar, inclusive o piloto. Por saber nadar muito bem, ele se afastou do grupo e não prestou nenhum tipo de socorro. É o que as testemunhas relataram", afirmou.
+
+O delegado também disse que, segundo os relatos colhidos pela polícia, havia passageiros sem coletes salva-vidas.
+
+Para ele, o condutor tinha a responsabilidade de orientar os ocupantes sobre os procedimentos de segurança e zelar pela integridade das pessoas transportadas.
+
+"Entendo que, por ele ser o responsável pela embarcação, deveria zelar pela integridade dos ocupantes e orientá-los sobre os protocolos de segurança. Estamos apurando melhor isso. O que sabemos inicialmente é que ele não teria dado esse suporte, teria fugido e foi capturado pouco depois", declarou.
+
+Ao ser questionado pela polícia sobre a falta de assistência, o piloto afirmou que tentou socorrer as vítimas, mas não conseguiu.
+
+Apesar da justificativa, o delegado determinou a prisão em flagrante do condutor.
+
+Em nota divulgada pela Prefeitura de Búzios, a Polícia Civil informou que não houve colisão entre as lanchas e que o marinheiro foi preso pela suspeita de homicídio doloso (com dolo eventual).
+
+Nota da Polícia Civil sobre acidente em Búzios, no RJ — Foto: Reprodução/Prefeitura de Búzios/Instagram
+
+INFOGRÁFICO: goleiro do Santos, mãe, filho de 11 meses e babá da criança morrem em acidente com lancha em Búzios — Foto: Arte g1
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Viúva de Diógenes relata acidente de lancha em Búzios: 'Não pulamos, fomos arremessados'
+
+Corinthians anuncia saída de Duda Sampaio por valor recorde; meia defenderá clube dos EUA
+
+Lula anuncia João Campos, Rafael Fonteles, Jorge Viana, Freixo e outros ministros
+
+Marina Silva rebate Lula após ficar fora do ministério: 'Não posso concordar que estou cansada'
+
+São Silvestre sob calorão: os sinais de alerta que corredores não devem ignorar
+
+Diógenes desapareceu na data da morte de Pelé e será sepultado no mesmo cemitério
+
+--- Texto da reportagem (O Globo Rio) ---
+Um acidente com duas embarcações em Armação dos Búzios, na Região dos Lagos do Rio, deixou ontem ao menos três mortos, duas mulheres e uma criança de 11 meses. A Polícia Civil informou que uma lancha com 13 passageiros virou entre as praias de João Fernandes e dos Ossos. Um deles é o goleiro do Santos, Diógenes Vinicius da Silva, de 25 anos, que estava desaparecido até o fim da noite de ontem. O piloto de um dos barcos foi preso.
+
+Veja mais: Vídeo mostra buscas com câmera térmica por goleiro do Santos desaparecido após acidente de lancha em Búzios VÍDEO: Câmera flagra lancha com goleiro Diógenes, do Santos, momentos antes do acidente em Búzios
+
+Segundo o delegado Lauro Coelho Ferreira Neto, da 127ª DP (Búzios), a família do atleta teria alugado duas lanchas, totalizando 28 passageiros divididos entre as embarcações. Uma delas teria tombado após ser atingida por uma onda, lançando os ocupantes ao mar. Segundo a GloboNews, os três mortos confirmados pelo Hospital Municipal Dr. Rodolpho Perissè e pela Polícia Civil são Miguel, o filho de 11 meses do goleiro do Santos; Vilma, a mãe do atleta; e Katia, a babá do bebê. Os outros passageiros sofreram ferimentos leves.
+
+O delegado de Búzios afirmou ao site G1 que testemunhas relataram que o condutor preso não teria prestado socorro às vítimas e que não havia coletes salva-vidas suficientes para todos os ocupantes.
+
+O titular da delegacia já colheu relatos dos sobreviventes e aguarda o resultado de uma perícia no barco que virou. Segundo ele, não houve colisão entre as lanchas.
+
+O Corpo de Bombeiros do balneário informou que a maioria das vítimas do acidente foi removida por embarcações civis, que estavam nas proximidades, e apresentavam ferimentos leves. O goleiro era o único desaparecido.
+
+Em nota, o Santos afirmou que acompanha o caso com atenção e aguarda informações oficiais do Corpo de Bombeiros sobre as buscas pelo goleiro Diógenes.
+
+Cria da base do Peixe, o atleta assumiu a titularidade da equipe na reta final desta temporada. Ele chegou ao Santos para o time sub-20, em 2020. A sua estreia na equipe profissional foi em 2024.
+
+Antes, o goleiro santista, que nasceu em Itapecerica da Serra, em São Paulo, foi da categoria de base do Taboão da Serra e do Internacional.
+
+Na temporada 2026, Diógenes disputou 15 partidas com a camisa do alvinegro.
+
+MC Marsha passou a virada de 2025 para 2026 com o marido e a filha nas areias de Copacabana e hoje sobe ao palco principal com Pedro Sampaio
+
+Ana Castela, Léo Santana e a banda Calcinha Preta estão entre os artistas que mais vão faturar
+
+De viagens internacionais a celebrações em família e apresentações nos palcos, artistas compartilham simpatias, rituais e planos para receber o novo ano
+
+Veterinária reúne orientações práticas para reduzir o impacto dos ruídos e evitar riscos à saúde dos animais durante o Natal e o Réveillon
+
+Tradição chinesa associa tonalidades a elementos da natureza e atribui a elas significados como prosperidade, crescimento e equilíbrio; entenda por que o vermelho divide opiniões
+
+Dirigentes de partidos que ajudaram a aprovar a dosimetria consideram assunto encerrado no Congresso, enquanto PL volta a defender anistia
+
+Avanço da IA permite mais velocidade aos hackers e facilita a detecção de falhas, o que terá impactos graves no mundo real
+
+Escalada das tensões geopolíticas no Oriente Médio, a disparada dos preços do petróleo e a deterioração das expectativas de inflação frustraram as projeções de juros mais baixos no fim deste ano
+
+Catherine Pollard, veterana da ONU natural da Guiana, assumirá o cargo de secretária-geral interinamente até 28 de fevereiro
+
+Ambientalista fica fora depois de acumular quatro anos de desgaste no governo
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 3 · editoria sugerida: Brasil ===
+Título: Lula diz que buscará posto para Marina Silva a nível internacional
+Deram: Valor, G1, Agência Brasil, Folha, Estadão (5 veículos)
+Polêmica: 🔥🔥 (rebate, reage)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O presidente Luiz Inácio Lula da Silva disse nesta quarta-feira (30) que irá buscar um posto para que a ex-ministra do Meio Ambiente Marina Silva represente o Brasil a nível internacional. “Acho que a Marina é uma das pessoas mais respeitadas no mundo na questão ambiental”, disse Lula durante live semanal ao lado do deputado André Janones (Rede-MG). Notícias relacionadas: Lula anuncia mais 21 nomes para compor ministério; veja lista completa. “Quero escarafunchar uma coisa importante em nível internacional para que a Marina possa representar o Brasil”. A fala de Lula ocorreu após o anúncio de...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/lula-diz-que-buscara-posto-para-marina-silva-nivel-internacional | Valor: https://valor.globo.com/politica/noticia/2026/12/30/lula-escanteia-marina-e-ex-ministra-ficar-fora-do-governo-apesar-da-presso-internacional.ghtml | G1: https://g1.globo.com/politica/noticia/2026/12/30/lula-deixa-marina-silva-de-fora-do-governo-diz-que-nao-conversou-com-ex-ministra-e-volta-a-falar-em-criar-autoridade-climatica.ghtml | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/marina-rebate-lula-apos-ficar-fora-do-novo-governo-e-nega-estar-cansada.shtml
+
+--- Texto da reportagem (Agência Brasil) ---
+O presidente Luiz Inácio Lula da Silva disse nesta quarta-feira (30) que irá buscar um posto para que a ex-ministra do Meio Ambiente Marina Silva represente o Brasil a nível internacional.
+
+“Acho que a Marina é uma das pessoas mais respeitadas no mundo na questão ambiental”, disse Lula durante live semanal ao lado do deputado André Janones (Rede-MG).
+
+“Quero escarafunchar uma coisa importante em nível internacional para que a Marina possa representar o Brasil”.
+
+A fala de Lula ocorreu após o anúncio de mais 21 nomes para compor o primeiro escalão do seu quarto mandato , que começa em 5 de janeiro, quando ele toma posse. Ao todo, foram confirmados 41 ministérios.
+
+Uma campanha para que Marina Silva continuasse como ministra do Meio Ambiente chegou a ser promovida em redes sociais pela base eleitoral do presidente, mas o nome dela acabou ficando de fora. Para comandar a pasta, Lula acabou escolhendo o engenheiro florestal Jorge Viana, ex-governador e ex-senador do Acre, mesmo estado de Marina.
+
+Ao comentar a indicação, o presidente afirmou que em todos os seus governos convidou Marina para ser ministra, mas que dessa vez ele achou que “ela está cansada” do cargo.
+
+Lula garantiu que vai chamar Marina para conversar sobre a Autoridade Climática Nacional, para cuidar do tema, uma das principais bandeiras da ex-ministra. “Vamos ver o que é possível fazer”, afirmou o presidente.
+
+Com o anúncio desta quarta-feira (30), ficam confirmados 41 ministérios no quarto mandato de Lula.
+
+Secretaria de Projetos Estratégicos para o Desenvolvimento e Soberania da Presidência da República Miriam Belchior
+
+Secretaria de Comunicação Social da Presidência da República Reginaldo Lopes
+
+Secretaria de Relações Institucionais da Presidência da República Isnaldo Bulhões
+
+Gabinete de Segurança Institucional General Tomás Miguel Miné Ribeiro Paiva
+
+Ministério do Desenvolvimento Agrário e Agricultura Familiar Fernanda Machiavelli
+
+Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome Gleisi Hoffmann
+
+Ministério do Desenvolvimento, Indústria, Comércio e Serviços Aguinaldo Ribeiro
+
+Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte Luciana Santos
+
+Ministério da Integração e Desenvolvimento Regional Pedro Lucas Fernandes
+
+--- Texto da reportagem (Valor) ---
+O presidente Luiz Inácio Lula da Silva anunciou o ex-senador Jorge Viana (PT) para comandar o Ministério do Meio Ambiente , apesar da pressão de ambientalistas, grupos da sociedade civil e de artistas para que a ex-ministra Marina Silva (Rede) voltasse para a pasta. Lula não conversou com Marina nem ofereceu outro cargo para a aliada, e a ex-ministra ficará fora do próximo mandato do presidente.
+
+Um dirigente do PT disse ao Valor , em conversa reservada, que o simbolismo da morte do cacique Raoni , uma liderança indígena de reconhecimento internacional, e muito próxima de Marina Silva, no dia 14 de dezembro de 2026, elevou ainda mais a pressão pela recondução dela ao comando do ministério. Mesmo assim, Lula não optou por nomeá-la.
+
+Segundo aliados de Marina, Lula não teve nenhum contato com a ex-ministra nem fez sondagens, por meio de emissários, para negociar um novo cargo para a aliada a partir de 2027 na gestão federal. Apesar de rumores de que o presidente poderia criar a Autoridade Climática no quarto mandato e nomear Marina, a ex-ministra já afirmou que não assumirá essa função – e não foi convidada para esse cargo.
+
+Em live nesta quarta-feira (30), Lula afirmou que tentará indicar Marina para um cargo internacional. “Toda vez que sou presidente, eu convido a Marina para ser ministra, mas ela está cansada porque ministra, apanha muito”, justificou. Ele disse, no entanto, ainda não ter conversado com a ex-ministra sobre o assunto.
+
+O plano, disse Lula, é tentar indicá-la a um órgão global. “Quero ter uma inserção a nível internacional nessa questão climática”, disse. “Quero conversar com ela para pensar em algo a nível internacional.”
+
+“Quero discutir isso da Autoridade Climática”, disse Lula, sobre o cargo que ele promete criar desde 2023 e para o qual a ex-ministra chegou a ser cotada. Mas não deu mais detalhes.
+
+A Autoridade Climática é um órgão federal em debate no governo, que seria criado para coordenar ações transversais, entre os ministérios, para prevenir e responder a eventos climáticos extremos, mas que ainda não saiu do papel. Marina tem defendido que esse órgão tem de ser comandado por um técnico e não por alguém com um perfil político como o dela, e que a autoridade deve ser subordinada ao Ministério do Meio Ambiente.
+
+Marina, segundo aliados, ficou incomodada com a forma como o presidente tem tratado a montagem do Ministério do Meio Ambiente, sem consultá-la nem ouvi-la sobre o futuro da pasta e suas próximas atribuições no quarto mandato. Interlocutores da ex-ministra reclamam da falta de transparência e de diálogo do presidente com a aliada. Marina está em Brasília e não foi chamada por Lula para uma conversa.
+
+A ex-ministra deixou a pasta para disputar o Senado, na chapa liderada por Fernando Haddad (PT) ao governo de São Paulo, e não foi eleita.
+
+Um eventual retorno de Marina ao comando do Ministério do Meio Ambiente enfrentaria muitas resistências, sobretudo dentro do Congresso e de setores do governo que querem flexibilizar procedimentos do licenciamento ambiental e permitir a exploração de petróleo na Margem Equatorial. A ex-ministra sabia que poderia ficar fora do governo, mas esperava por uma conversa com Lula e tinha a expectativa de ter sido ouvida.
+
+Marina é contra a exploração de petróleo na Margem Equatorial, mas, enquanto esteve no governo, afirmou que a decisão deve ser tomada a partir de critérios técnicos e ambientais rigorosos. Já o ex-senador e ex-governador Jorge Viana defende a exploração de petróleo na Margem Equatorial como um vetor econômico estratégico e “inevitável” para o Brasil.
+
+A ex-ministra e Jorge Viana eram do mesmo grupo político no Acre, mas se distanciaram por divergências em temas como o Código Florestal e a exploração do petróleo na Margem Equatorial.
+
+Na atual gestão, Viana presidiu a Agência Brasileira de Promoção de Exportações e Investimentos (ApexBrasil). O petista, ex-senador, ex-governador do Acre e aliado antigo de Lula, é visto como um político com mais trânsito no Congresso do que Marina, sobretudo nas bancadas conservadoras, e com mais diálogo com empresários, e que poderia “destravar” e acelerar licenças ambientais.
+
+Nas últimas semanas, artistas, personalidades, políticos e lideranças de grupos da sociedade civil fizeram uma campanha nas redes sociais para que Marina volte ao Ministério do Meio Ambiente. Aliados da ex-senadora avaliam que o presidente enfrentará um desgaste político nacional e internacional ao escantear a aliada.
+
+'Desafio maior para a política ambiental do quarto mandato do presidente Lula é o governo ganhar de si mesmo e não perder de si mesmo', escreveu a ex-ministra
+
+A ordem trata de sete precatórios emitidos pela 1ª Vara Federal Cível e Agrária da Seção Judiciária de Mato Grosso
+
+Do Centrão, são pelo menos onze indicações: três nomes do MDB, dois do PP, dois do União Brasil, dois do PSD e dois do Republicanos
+
+Claudio Cajado (PP-BA) intensificou sua interlocução com a equipe econômica do governo Lula a partir da relatoria do projeto de lei que criou o novo arcabouço fiscal, em 2023
+
+A pasta é uma das mais cobiçadas por partidos do Centrão por deter um grande orçamento, capilaridade e apelo eleitoral
+
+Lula fez valer sua determinação em destravar pendências ambientais de grandes obras e de prioridades de seu quarto mandato
+
+Engenheiro florestal de formação, ele assumirá a pasta do Meio Ambiente enfrentando a desaprovação ao seu nome de ambientalistas e de parcela expressiva de eleitores de Lula
+
+Natural de Campina Grande (PB), o parlamentar é de uma família tradicional da política do Estado da Paraíba
+
+No Ministério da Educação, o governador torna-se um nome nacional, mas de forma mais periférica em relação ao quadro de hipóteses dentro do partido para a sucessão do presidente em 2030
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Troca de presentes? Procon-SP orienta consumidores sobre direitos após compras no Natal
+Deram: Procon-SP (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (procon, consumidor). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: notícias & releases Troca de presentes? Procon-SP orienta consumidores sobre direitos após compras no Natal Compras online permitem desistência em até sete dias; nas lojas físicas, a troca de presentes depende das condições oferecidas pelo estabelecimento Publicado em Depois do Natal, aumentam as dúvidas dos consumidores sobre a possibilidade de desistir de uma compra ou […]
+Links: Procon-SP: https://www.procon.sp.gov.br/troca-de-presentes-procon-sp-orienta-consumidores-sobre-direitos-apos-compras-no-natal/
+
+--- Texto da reportagem (Procon-SP) ---
+Rua Conselheiro Furtado, n.º 503 - Liberdade São Paulo/SP - CEP: 01511-000 Atendimento das 9h às 17h (necessário agendamento)
+
+Rua Conselheiro Furtado, n.º 503 - Liberdade São Paulo/SP - CEP: 01511-000 Atendimento das 9h às 17h (necessário agendamento)
+
+Depois do Natal, aumentam as dúvidas dos consumidores sobre a possibilidade de desistir de uma compra ou trocar produtos que não agradaram, não serviram ou foram adquiridos para presentear alguém. O Procon-SP orienta que existem diferenças entre o direito de arrependimento e a troca de produtos, com regras específicas conforme a modalidade da compra e a existência de problemas na mercadoria.
+
+Nas compras realizadas fora do estabelecimento comercial, o consumidor tem direito de arrependimento e pode desistir da aquisição em até sete dias, sem precisar apresentar justificativa – afinal, não teve acesso direto ao produto em mãos. O prazo começa a contar da assinatura do contrato ou do recebimento do produto, conforme o caso. Nessas situações, o consumidor tem direito à devolução integral dos valores pagos, inclusive eventuais despesas com frete, sem cobrança de multa ou encargos. A desistência deve ser formalizada nos canais de atendimento do fornecedor.
+
+Já nas compras presenciais, realizadas em lojas físicas, não existe previsão legal do direito ao arrependimento por simples mudança de ideia. Se o produto não apresentar problemas, o estabelecimento não é obrigado a aceitar a devolução ou realizar a troca por motivos como tamanho inadequado, cor, modelo ou preferência pessoal.
+
+No entanto, muitas lojas oferecem essa possibilidade como forma de bom relacionamento com os clientes. Assim, uma vez anunciadas, as condições devem ser respeitadas. O consumidor precisa ser informado previamente sobre o prazo para a troca e eventuais exigências, como apresentação da nota fiscal ou etiqueta, conservação do produto sem sinais de uso e disponibilidade de estoque.
+
+É comum, após as festas de fim de ano, que consumidores procurem as lojas para trocar roupas, calçados, acessórios e outros presentes que não serviram ou não agradaram a quem recebeu. Quando não há vício no produto, a troca depende da política comercial do estabelecimento.
+
+Por isso, o Procon-SP recomenda que, antes de comprar um presente, o consumidor consulte se a loja realiza trocas e solicite o registro das condições na nota fiscal, no comprovante de compra ou em outro documento.
+
+Quando o produto apresenta algum vício, os direitos do consumidor são garantidos pelo Código de Defesa do Consumidor. O fornecedor tem, em regra, até 30 dias para solucionar o problema. Se isso não ocorrer nesse prazo, o consumidor poderá escolher entre a substituição por outro produto da mesma espécie, a restituição do valor pago ou o abatimento proporcional do preço.
+
+Em situações específicas, como no caso de produtos essenciais ou quando a extensão do defeito comprometer as características do produto ou diminuir seu valor, o consumidor pode exigir imediatamente uma dessas alternativas.
+
+Os prazos para reclamar de problemas aparentes ou de fácil constatação são de 30 dias para produtos não duráveis e 90 dias para produtos duráveis. Nos casos de vícios ocultos, que não podem ser identificados imediatamente, a contagem começa quando o problema fica evidenciado.
+
+O Procon-SP recomenda que os consumidores guardem notas fiscais, comprovantes de pagamento, anúncios e demais documentos relacionados à compra. Nas aquisições pela internet, também é importante salvar as confirmações dos pedidos, e-mails e registros das conversas com o fornecedor.
+
+Antes de realizar uma compra, especialmente quando se trata de presentes, é importante verificar as condições de troca e os prazos oferecidos pelo estabelecimento. Em caso de problemas ou dúvidas sobre os direitos previstos no Código de Defesa do Consumidor, os consumidores paulistas podem consultar os canais de atendimento do Procon-SP pelo site www.procon.sp.gov.br.
+
+O Procon-SP tem como missão principal equilibrar e harmonizar as relações entre consumidores e fornecedores. Tendo por objetivo elaborar e executar a política de proteção e defesa dos consumidores do Estado de São Paulo.
+
+Rua Conselheiro Furtado, n.º 503 - Liberdade - São Paulo/SP - CEP: 01511-000 Horários de Atendimento: de segunda a sexta das 9h às 17h | Telefone: (11) 3824-7000
+
+Agosto Agosto Agosto Setembro Setembro Setembro Setembro Outubro Outubro Outubro Outubro Novembro Novembro Novembro Novembro Dezembro Dezembro Dezembro Dezembro × Selecione a Consulta de Protocolo que deseja realizar: CONSUMIDOR FORNECEDOR × FAQ FORNECEDORES
+
+1. O estabelecimento que aceita vale-refeição pode restringir data e horário para que o cartão seja utilizado?
+
+Não. A Lei Estadual 15.060, de 01.07.2013, proíbe a restrição de dia, data ou horário para os estabelecimentos que aceitam o pagamento através de vale-refeição.
+
+Caso o uso do cartão não seja permitido em dia, data ou horário informado pelo estabelecimento, o consumidor poderá apresentar a questão para apreciação do setor de fiscalização do órgão de defesa do consumidor da sua cidade.
+
+É permitida a reprodução parcial ou total deste material desde que citada a fonte.
+
+Muitos dos problemas que os consumidores apresentam com alimentos podem ser evitados se este observar alguns cuidados na compra de alimentos.
+
+Alimentos perecíveis como carnes, iogurtes, queijos e outros produtos que necessitem de refrigeração devem ser adquiridos por último e levados à refrigeração o mais breve possível. Utilizar bolsas ou caixas térmicas para acondicionar os produtos durante o transporte é uma boa opção.
+
+Preste atenção às condições gerais de higiene do estabelecimento: as instalações e os utensílios devem estar limpos e os funcionários que manipulam os alimentos devem estar devidamente uniformizados com proteção no cabelo, usando luvas e não estar fumando.
+
+=== NOTÍCIA 5 · editoria sugerida: Direito ===
+Título: De Marielle a Henry Borel: relembre 9 julgamentos que marcaram 2026 no Rio
+Deram: G1 Rio (1 veículo)
+Polêmica: 🔥🔥🔥 (racismo, xenofobia, feminicídio, soltura, anistia, corrupção, indigna, ataca)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (condenada a pagar, indenização, multa de, pena de, estudante, mãe, família, motorista, bairro, escola). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: O ano de 2026 foi marcado por julgamentos de crimes que chocaram o Rio de Janeiro e mobilizaram o país. Alguns deles chegaram a um desfecho na Justiça após anos de investigações, depoimentos e cobranças de familiares das vítimas. O g1 relembra nove casos que tiveram decisões judiciais de grande repercussão ao longo do ano. ✅Clique aqui para seguir o canal do g1 RJ no WhatsApp Caso Marielle Franco STF condena irmãos Brazão a 76 anos e 3 meses de prisão pelo assassinato de Marielle e Anderson Quase 8 anos depois dos assassinatos da vereadora Marielle Franco (PSOL) e do motorista Anderson Gomes,...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/30/de-marielle-a-henry-borel-relembre-9-julgamentos-que-marcaram-2026-no-rio.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+O ano de 2026 foi marcado por decisões judiciais de grande repercussão sobre crimes que chocaram o Rio de Janeiro. O g1 relembrou 9 desses casos.
+
+Em fevereiro, os irmãos Brazão foram condenados a 76 anos de prisão cada pelo caso Marielle. Policiais acusados pela morte de Thiago Flausino foram absolvidos.
+
+Cíntia Cabral foi condenada em março por envenenamento. Em seguida, ocorreram decisões sobre o caso Moïse, o voo Air France e a morte de Henry Borel.
+
+Em outubro, 4 homens foram condenados por estupro em Copacabana. Dezembro teve as condenações pelos crimes contra Alana Rosa e o ator Jeff Machado.
+
+O ano de 2026 foi marcado por julgamentos de crimes que chocaram o Rio de Janeiro e mobilizaram o país. Alguns deles chegaram a um desfecho na Justiça após anos de investigações, depoimentos e cobranças de familiares das vítimas.
+
+O g1 relembra nove casos que tiveram decisões judiciais de grande repercussão ao longo do ano.
+
+STF condena irmãos Brazão a 76 anos e 3 meses de prisão pelo assassinato de Marielle e Anderson
+
+Quase 8 anos depois dos assassinatos da vereadora Marielle Franco (PSOL) e do motorista Anderson Gomes, a Primeira Turma do Supremo Tribunal Federal (STF) condenou, por unanimidade, os irmãos Domingos e Chiquinho Brazão a 76 anos e 3 meses de prisão, cada um, por mandar matar a parlamentar . O julgamento terminou em 25 de fevereiro.
+
+Outros três réus também foram condenados: o ex-policial militar Ronald Paulo de Alves Pereira, a 56 anos de prisão; o ex-chefe da Polícia Civil Rivaldo Barbosa, a 18 anos; e o ex-assessor do Tribunal de Contas do Estado Robson Calixto Fonseca, a 9 anos. Rivaldo foi condenado por corrupção passiva e obstrução à Justiça, e não pelos homicídios.
+
+Segundo a Procuradoria-Geral da República (PGR), a atuação parlamentar de Marielle contrariava interesses políticos e econômicos dos irmãos Brazão, ligados a esquemas de grilagem de terras e loteamentos irregulares em áreas dominadas por milicianos.
+
+Julgamento dos réus confessos do caso Marielle Franco e Anderson Gomes — Foto: Carlos Elias Junior/Estadão Conteúdo
+
+Os assassinatos ocorreram em 14 de março de 2018. A assessora Fernanda Chaves sobreviveu ao atentado. Os executores do crime, Ronnie Lessa e Élcio de Queiroz , foram condenados em 2024. Em julho deste ano, o ministro Alexandre de Moraes determinou o início do cumprimento definitivo das penas dos cinco réus julgados pelo STF.
+
+Thiago Menezes Flausino tinha 13 anos quando foi morto — Foto: Reprodução/TV Globo
+
+Em 11 de fevereiro, o Tribunal do Júri do Rio absolveu os policiais militares Aslan Wagner Ribeiro de Faria e Diego Pereira Leal da acusação de homicídio qualificado contra Thiago Menezes Flausino, de 13 anos. Eles também foram absolvidos da tentativa de homicídio de Marcos Vinicius de Sousa Queiroz.
+
+O julgamento durou dois dias. Apesar de reconhecerem que os disparos dos policiais provocaram a morte do adolescente, os jurados decidiram pela absolvição dos agentes. A Justiça determinou a expedição dos alvarás de soltura dos dois PMs.
+
+Thiago foi morto em 7 de agosto de 2023, na Cidade de Deus. Durante o processo, a defesa dos policiais sustentou que houve um confronto e que os agentes agiram em legítima defesa. O Ministério Público contestou essa versão com base em depoimentos e provas periciais.
+
+A absolvição provocou indignação entre familiares e organizações de defesa dos direitos humanos, como a Anistia Internacional. A Defensoria Pública do Rio, que representou a família de Thiago no julgamento, anunciou que contestaria a decisão.
+
+PMs são absolvidos por morte de adolescente de 13 anos na Cidade de Deus
+
+Tribunal do Júri condena Cintia Mariano a 49 anos de prisão por envenenar enteados — Foto: Reprodução/Redes sociais TJRJ
+
+Cíntia Mariano Dias Cabral foi condenada, em 5 de março, a 49 anos, 6 meses e 20 dias de prisão, em regime fechado, pelo assassinato da enteada Fernanda Carvalho Cabral , de 22 anos, e pela tentativa de homicídio contra o irmão dela, Bruno Carvalho Cabral, que tinha 16 anos na época dos crimes.
+
+Os jurados reconheceram as qualificadoras de emprego de veneno e motivo fútil. De acordo com o Ministério Público, os crimes foram motivados pelo ciúme que Cíntia tinha da relação do companheiro com os filhos.
+
+Em março de 2022, Fernanda foi internada com sintomas de intoxicação e morreu 13 dias depois. Dois meses mais tarde, Bruno apresentou sintomas semelhantes, mas sobreviveu. O segundo episódio levantou suspeitas sobre as circunstâncias da morte da irmã.
+
+Durante o julgamento, que durou cerca de 16 horas, a defesa questionou os laudos periciais apresentados pela acusação e a consistência das provas contra Cíntia. Após a condenação, os advogados anunciaram que recorreriam da decisão.
+
+Moise em foto montagem com suspeitos — Foto: Reprodução e REUTERS/Alexandre Loureiro
+
+O último dos três acusados pelo assassinato do congolês Moïse Kabagambe foi condenado em 15 de abril. Brendon Alexander Luz da Silva, conhecido como Tota , recebeu uma pena de 18 anos e 8 meses de prisão, em regime fechado, por homicídio triplamente qualificado.
+
+Os outros dois réus pelo assassinato, Fábio Pirineus da Silva e Aleson Cristiano de Oliveira Fonseca, haviam sido condenados em março de 2025 a penas de 19 anos, 6 meses e 20 dias e 23 anos, 7 meses e 10 dias de prisão, respectivamente.
+
+Moïse foi espancado até a morte em 24 de janeiro de 2022, em um quiosque na Praia da Barra da Tijuca. Segundo as investigações, o congolês, que vivia no Brasil como refugiado, foi agredido após cobrar o pagamento por dias de trabalho no estabelecimento.
+
+O assassinato teve repercussão internacional e motivou manifestações contra o racismo e a xenofobia. A família de Moïse, representada pela Defensoria Pública, acompanhou o julgamento do último réu e manifestou alívio após a condenação.
+
+Vídeo mostra condenado por morte de Moïse tirando foto com vítima imobilizada
+
+=== NOTÍCIA 6 · editoria sugerida: Rio de Janeiro ===
+Título: Colônias de férias, mostras imersivas e mais: o que fazer com as crianças no Rio
+Deram: O Globo Rio (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, o que fazer, aluna, moradora, criança, família, escola). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: A agenda de programação infantil para a semana do Réveillon reúne peças de teatro, atividades em museus, colônias de férias, mostras imersivas e mais. Confira o que fazer com as crianças nesta semana no Rio, de 31 de dezembro a 6 de janeiro. Atenção: com o período de festas, recomendamos que cheque o horário de funcionamento das atrações. Percy Jackson no teatro: musical protagonizado por João Lucas estreia no Rio em janeiro; veja como comprar Teatro ‘Minions em férias’. No espetáculo com músicas e personagens, as criaturinhas amarelas decidem aproveitar seus dias de folga na praia. Teatro dos...
+Links: O Globo Rio: https://oglobo.globo.com/rioshow/infantil/guia/colonias-de-ferias-mostras-imersivas-e-mais-o-que-fazer-com-as-criancas-no-rio.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+A agenda de programação infantil para a semana do Réveillon reúne peças de teatro, atividades em museus, colônias de férias, mostras imersivas e mais. Confira o que fazer com as crianças nesta semana no Rio, de 31 de dezembro a 6 de janeiro. Atenção: com o período de festas, recomendamos que cheque o horário de funcionamento das atrações.
+
+Percy Jackson no teatro: musical protagonizado por João Lucas estreia no Rio em janeiro; veja como comprar
+
+‘Minions em férias’. No espetáculo com músicas e personagens, as criaturinhas amarelas decidem aproveitar seus dias de folga na praia. Teatro dos 4, Shopping da Gávea. Sáb, às 16h. Dom, às 15h. R$ 57,50 (meia). Assinante O GLOBO tem desconto.
+
+Casa Museu Eva Klabin. A programação “Férias no Museu” começa na quarta (6), com oficinas Bolhamania (às 10h) e de invenções sonoras (às 15h). Retirada de senhas 10 minutos antes de cada sessão. Av. Epitácio Pessoa 2.480, Lagoa. Qua a dom, das 14h às 18h (oficinas às 10h e às 15h). Até 31 de janeiro.
+
+CCBB Educativo – Lugar de Encontros. Programação com oficinas inspiradas nas exposições em cartaz, contação de histórias e experiências para bebês e crianças. CCBB, Centro. Horário especial até 3 de janeiro: sáb e dom, das 9h às 20h.
+
+=== NOTÍCIA 7 · editoria sugerida: Economia e Mercados ===
+Título: Abono Salarial PIS/Pasep 2026: prazo para saque termina hoje; veja como receber
+Deram: G1, Folha (2 veículos)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, quem tem direito, trabalhadora, servidora). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Mais de 276 mil trabalhadores ainda não sacaram o abono salarial; veja como receber O prazo para sacar o abono salarial PIS/Pasep termina nesta quarta-feira (30). O abono é pago a trabalhadores da iniciativa privada e servidores públicos que cumprem os requisitos do programa. 💵 O pagamento é feito pela Caixa Econômica Federal, no caso do Programa de Integração Social (PIS), e pelo Banco do Brasil, para quem tem direito ao Programa de Formação do Patrimônio do Servidor Público (Pasep). 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 Em geral, têm direito ao abono os trabalhadores que...
+Links: G1: https://g1.globo.com/trabalho-e-carreira/noticia/2026/12/30/abono-salarial-pispasep-2026-prazo-para-saque-termina-hoje-veja-como-receber.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/prazo-do-pispasep-termina-nesta-quarta-com-239-mil-saques-pendentes-veja-como-consultar-e-receber.shtml
+
+--- Texto da reportagem (G1) ---
+R$ 263,3 milhões do abono PIS/Pasep de 2026 estão disponíveis para mais de 265 mil trabalhadores. O prazo final para o saque termina em 30 de dezembro.
+
+O benefício é pago pela Caixa e Banco do Brasil. Têm direito trabalhadores ativos por 30 dias em 2024 com média salarial de até 2 salários mínimos.
+
+Após o prazo de 30 de dezembro, os valores serão devolvidos ao FAT. A recuperação posterior exigirá solicitação de pagamento ao Ministério do Trabalho.
+
+Em novembro, o governo liberou lote extra de R$ 156,54 milhões. Até o mês passado, foram pagos 26,5 milhões de benefícios, atingindo 98,97% do previsto.
+
+Mais de 276 mil trabalhadores ainda não sacaram o abono salarial; veja como receber
+
+O prazo para sacar o abono salarial PIS / Pasep termina nesta quarta-feira (30). O abono é pago a trabalhadores da iniciativa privada e servidores públicos que cumprem os requisitos do programa.
+
+💵 O pagamento é feito pela Caixa Econômica Federal , no caso do Programa de Integração Social (PIS), e pelo Banco do Brasil , para quem tem direito ao Programa de Formação do Patrimônio do Servidor Público (Pasep).
+
+Em geral, têm direito ao abono os trabalhadores que trabalharam por pelo menos 30 dias no ano-base e receberam, em média, até dois salários mínimos por mês. (veja os requisitos abaixo)
+
+Os trabalhadores podem consultar o banco responsável pelo pagamento, a data de liberação e os valores disponíveis, inclusive de anos anteriores, pelo aplicativo Carteira de Trabalho Digital ou pelo portal gov.br . (veja como consultar abaixo)
+
+Depois de hoje, os valores que não forem sacados serão devolvidos ao Fundo de Amparo ao Trabalhador (FAT), conforme as regras do programa.
+
+Ainda será possível receber o dinheiro, mas o trabalhador precisará solicitar o pagamento pelos canais do Ministério do Trabalho .
+
+Até o mês passado, foram pagos 26,5 milhões de benefícios, que somaram R$ 33,1 bilhões . O volume corresponde a 98,97% do total de pagamentos previstos para o calendário deste ano.
+
+O abono salarial de 2026 é referente ao ano-base 2024. Para receber o benefício, o trabalhador precisa cumprir os seguintes requisitos:
+
+Estar cadastrado no PIS/Pasep há pelo menos cinco anos , contados a partir do primeiro vínculo com empregador contribuinte; Ter recebido remuneração média mensal de até R$ 2.766 em 2024 ; Ter trabalhado por pelo menos 30 dias , consecutivos ou não, durante 2024; Ter os dados informados corretamente pelo empregador no e-Social.
+
+O trabalhador pode verificar se tem direito ao benefício, consultar o valor disponível e conferir a situação do pagamento por dois canais:
+
+Quem pediu revisão do benefício por meio de recurso administrativo terá os pagamentos emitidos no dia 15 de cada mês ou no primeiro dia útil seguinte.
+
+As informações sobre os recursos podem ser consultadas a partir do dia 5 nos canais digitais do governo federal.
+
+O pagamento é feito pela Caixa Econômica Federal ou pelo Banco do Brasil , dependendo do vínculo do trabalhador.
+
+O dinheiro é depositado prioritariamente em conta-corrente, poupança ou conta digital do trabalhador, caso ele tenha uma dessas modalidades no banco.
+
+Outra possibilidade é o recebimento pelo aplicativo Caixa TEM, por meio de uma Conta Poupança Social Digital aberta automaticamente pela instituição.
+
+Agências da Caixa; Casas lotéricas; Terminais de autoatendimento; Correspondentes Caixa Aqui; Outros canais disponibilizados pelo banco. Pasep (Banco do Brasil)
+
+Quem não é correntista do Banco do Brasil pode receber por transferência bancária (TED), PIX ou atendimento presencial nas agências. A opção presencial está disponível para trabalhadores que não têm chave PIX.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Viúva de Diógenes relata acidente de lancha em Búzios: 'Não pulamos, fomos arremessados'
+
+Corinthians anuncia saída de Duda Sampaio por valor recorde; meia defenderá clube dos EUA
+
+Lula anuncia João Campos, Rafael Fonteles, Jorge Viana, Freixo e outros ministros
+
+Marina Silva rebate Lula após ficar fora do ministério: 'Não posso concordar que estou cansada'
+
+São Silvestre sob calorão: os sinais de alerta que corredores não devem ignorar
+
+Diógenes desapareceu na data da morte de Pelé e será sepultado no mesmo cemitério
+
+--- Texto da reportagem (Folha) ---
+Participante da 70ª turma do Programa de Treinamento em Jornalismo Diário. Natural de Porto Velho (RO), formado em Jornalismo pela Unesp (Universidade Estadual de São Paulo) \r\n", "image": "https://f.i.uol.com.br/fotografia/2026/03/27/177464004569c6dbadb9749_1774640045_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/guilherme-matos.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } { "@context": "https://schema.org/", "@type": "ImageObject", "contentUrl": "https://f.i.uol.com.br/fotografia/2023/10/10/169695210765256f2b22feb_1696952107_3x2_md.jpg", "creditText": "Folhapress", "creator": { "@type": "Person", "name": "Gabriel Cabral - 5.out.23" }, "license": "https://folhapress.folha.com.br/paginas/afolhapress/termos-e-condicoes-de-uso/", "acquireLicensePage": "https://folhapress.folha.com.br/" } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1885942273734946", "articlePublishTime": "2026-12-30T04:00:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Guilherme Matos", "categories": "Mercado", "hierarchy": "/mercado/", "section": "Mercado", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O prazo para sacar o abono salarial do PIS/Pasep de 2026 termina nesta quarta-feira (30), com 239.683 saques ainda pendentes. Segundo o MTE (Ministério do Trabalho e Emprego), cerca de R$ 263,3 milhões estão disponíveis na Caixa Econômica Federal e no Banco do Brasil .
+
+Ao todo, foram 26,9 milhões de ordens de pagamento emitidas, no valor de R$ 33,42 bilhões. Até 21 de dezembro, 99,11% deles já foram sacados, o que corresponde a R$ 33,16 bilhões. A conta considera os abonos do ano-base 2024 e revisões de anos anteriores.
+
+Quem perder a data não fica sem o dinheiro. O trabalhador ainda pode buscar a regularização do pagamento em até cinco anos, contados da data em que o valor foi liberado pela primeira vez (veja mais detalhes abaixo).
+
+Pode receber o abono quem trabalhou por pelo menos 30 dias em 2024, ano-base do pagamento, e teve remuneração média de até R$ 2.766 por mês naquele ano. Os dias de trabalho não precisam ser consecutivos.
+
+Também é necessário estar cadastrado no PIS/Pasep há no mínimo cinco anos, contados a partir do primeiro vínculo com um empregador contribuinte. Além disso, a empresa ou o órgão público precisa ter informado corretamente os dados do trabalhador no eSocial.
+
+O valor varia de R$ 136 a R$ 1.621, de acordo com o período trabalhado em 2024. Quanto mais tempo de serviço no ano-base, maior o benefício.
+
+O banco responsável pelo pagamento depende do tipo de vínculo do trabalhador. Quem atua na iniciativa privada é vinculado ao PIS e recebe pela Caixa Econômica Federal. Já os servidores públicos são vinculados ao Pasep, pago pelo Banco do Brasil.
+
+Na Caixa, o dinheiro é depositado, de preferência, em conta-corrente, poupança ou Conta Digital. O valor também pode ser liberado em uma poupança social digital, movimentada pelo aplicativo Caixa Tem. Quem não tem conta no banco pode sacar em agências, lotéricas, terminais de autoatendimento e correspondentes Caixa Aqui.
+
+=== NOTÍCIA 8 · editoria sugerida: Rio de Janeiro ===
+Título: Light diz que pagará indenizações por prejuízos pela falta de luz; veja como pedir
+Deram: G1 Rio, Busca: consumidor e direito no Rio (2 veículos)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (como pedir, indenização, procon, moradora, consumidor, cliente). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Light diz que vai pagar indenizações por prejuízos pela falta de luz Moradores que tiveram eletrodomésticos danificados ou perderam alimentos e medicamentos durante os apagões no Rio podem solicitar ressarcimento à Light. A orientação do Procon é registrar o pedido diretamente com a concessionária e guardar os protocolos de atendimento. "Se (o cliente) não conseguir resolver diretamente com a concessionária, procure a secretaria de estado de defesa do consumidor que vai garantir os seus direitos e ajudar nessa solução", afirmou Rogério Pimenta, secretário estadual de Defesa do Consumidor....
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/31/light-diz-que-pagara-indenizacoes-por-prejuizos-pela-falta-de-luz-veja-como-pedir.ghtml | Busca: consumidor e direito no Rio: https://news.google.com/rss/articles/CBMi3gFBVV95cUxOOW02c1IyX2RkUE9pdHdGNWN3ei1PaHZBakxqOXc1UUhSNXJGNkxUNGxjQ2dUbmhOSGRidWZldDJYcVhBTHRJRXdybXV1cG81ZDNPWEFqOWxlUTNYblRON2pta0FvU0lmZmhfVkR0SFNQQk5FbW9hTnE3VVBRdzRrb3Y2d2RyVnJ1V3JET2RWendCd21yUExvZzZlMDhHOEpLNHRPMDZfMjBlS1hmcXA1RjVkaWxDb2psNFdFTFczOU52M2VsXzdabTdWZ0FTaG5GSmFsclFuNWtubkIyMXfSAewBQVVfeXFMT2V4QWd6ZFRDRjcxRHdieW1tbmc1MFdTWXB0dllmVno4NjZmY3ZtSnpfWW43UmVlMjNaV0FRZjNvYzZXbVFZbFRaWi1EcmxUemk3UW05N0g0Z3dJU3BCWXJmT29JaTFWUXFEZzNwREJMU3RpZ3Nxa1FwbTVNYk0zMDJwd1BRX1N4SV9kM2kwZElRZjdCRG1uVy11Q2xOR3dsWmZYNEkzQlFkZ2dfVE1XYzYxa1lQak5QenVBMDNicHd0czhwRmRNb0d6Qy1iZW5nUUgzbDBmT2pCSjVFb200MjZGZ3JjRk5sYV9HSWE?oc=5
+
+--- Texto da reportagem (G1 Rio) ---
+Moradores prejudicados pelos apagões no Rio podem solicitar ressarcimento à Light por eletrodomésticos danificados ou perda de alimentos. O pedido é feito nos canais oficiais da concessionária.
+
+A concessionária instalará unidades móveis de atendimento para receber as demandas. A empresa garantiu ter recursos para pagar as indenizações previstas pelas regras do setor elétrico.
+
+A Defensoria Pública ajuizou 2 ações civis públicas contra a Light. Além disso, órgãos de defesa do consumidor abriram procedimentos para investigar falhas no fornecimento de energia.
+
+A Light reconheceu nesta terça-feira (29) que falhou no planejamento para enfrentar a onda de calor. A empresa admitiu falta de investimentos adequados para o sistema.
+
+Mais de 30 mil clientes estavam sem energia elétrica às 17h desta terça-feira (29). Copacabana foi um dos bairros mais afetados com o desabastecimento.
+
+Moradores que tiveram eletrodomésticos danificados ou perderam alimentos e medicamentos durante os apagões no Rio podem solicitar ressarcimento à Light.
+
+A orientação do Procon é registrar o pedido diretamente com a concessionária e guardar os protocolos de atendimento.
+
+"Se (o cliente) não conseguir resolver diretamente com a concessionária, procure a secretaria de estado de defesa do consumidor que vai garantir os seus direitos e ajudar nessa solução", afirmou Rogério Pimenta, secretário estadual de Defesa do Consumidor.
+
+Procurada, a Light afirmou que seguirá as regras de ressarcimento e indenização e anunciou a instalação de unidades móveis de atendimento nos locais mais afetados ( leia mais no texto abaixo ).
+
+Rio vive crise no fornecimento de energia; Light admitiu que não estava preparada para calor extremo — Foto: Reprodução/ TV Globo
+
+Site: Agência Virtual da Light Telefone: 0800 021 0196 Presencial: Nas agências comerciais da concessionária.
+
+Pelas regras da Agência Nacional de Energia Elétrica (Aneel), o consumidor tem até cinco anos para pedir ressarcimento por eletrodomésticos danificados por quedas ou oscilações de energia.
+
+Até 90 dias após o dano: a Light não pode exigir nota fiscal ou comprovante de compra do aparelho. Depois de 90 dias: a concessionária pode solicitar documentos que comprovem a compra do equipamento. Prazo máximo: o consumidor tem até cinco anos para fazer o pedido.
+
+Plano de verão da Light considera normal cenário com até 43 mil clientes sem energia
+
+O vice-presidente da Light, Vinícius Roriz, afirmou à TV Globo que a concessionária seguirá as regras de ressarcimento e indenização e anunciou a instalação de unidades móveis de atendimento próximas aos locais mais afetados pelos apagões.
+
+“A gente vai colocar unidades de atendimento móveis próximo aos locais que tiveram mais problemas exatamente para receber esse tipo de demanda, tratar e dar o devido retorno ao consumidor", disse Roriz.
+
+Questionado se a empresa tem recursos suficientes para pagar as indenizações, após ter passado por uma recuperação judicial, Roriz afirmou que a Light continuará realizando os pagamentos previstos nas regras do setor elétrico.
+
+“Recurso a gente busca se o que for determinado. A gente faz já há muitos anos, sempre que tem um algum evento que alguém tem um prejuízo, entra, passa pelo processo e no final aí é indenizado”, pontuou.
+
+O prazo para solicitar ressarcimento por danos elétricos é de até cinco anos. Pedidos feitos em até 90 dias seguem um procedimento simplificado.
+
+Data e horário aproximados da ocorrência; Marca, modelo e tempo de uso do aparelho; Descrição do defeito apresentado.
+
+Também é recomendado guardar notas fiscais, laudos técnicos e orçamentos de conserto .
+
+Fotografar os alimentos e medicamentos danificados antes do descarte; Guardar comprovantes de compra, quando disponíveis; Registrar o período em que o imóvel ficou sem energia; Guardar receitas médicas e documentos que comprovem a necessidade de refrigeração dos medicamentos; Reunir comprovantes de despesas e outros documentos que demonstrem os prejuízos.
+
+Procon e Secretaria Estadual de Defesa do Consumidor: para registrar reclamações e buscar uma solução; Defensoria Pública: para avaliar a possibilidade de pedir indenização; Aneel: para registrar reclamação após recorrer aos canais da concessionária e à ouvidoria. O atendimento é feito pelo telefone 167 ou pelo aplicativo Aneel Consumidor
+
+A Defensoria Pública do Rio de Janeiro ajuizou duas ações civis públicas contra a Light durante os apagões que atingiram a cidade desde o Natal.
+
+Além de conseguir decisões judiciais para o restabelecimento do fornecimento de energia, o órgão incluiu pedidos de indenização pelos prejuízos sofridos pelos consumidores.
+
+"Nossa ação já tem esse pedido inclusive de ressarcimento de todos os danos materiais devidamente comprovados, e danos morais que são evidentes, tendo em vista que se trata de um serviço publico essencial", afirmou a subcoordenadora do Núcleo de Defesa do Consumidor da Defensoria Pública do Rio, Tathiane Campos Soares.
+
+A defensora orientou que os moradores guardem comprovantes e registrem os prejuízos para fundamentar eventuais pedidos de indenização.
+
+As reclamações contra a Light aumentaram 172% em relação à média habitual, segundo levantamento do Procon-RJ. Entre os dias 23 e 27 de dezembro, foram registradas 668 queixas contra a concessionária, sendo 503 apenas na capital fluminense, o equivalente a 75,3% do total.
+
+Diante do aumento das reclamações, a Secretaria de Estado de Defesa do Consumidor (Sedcon) e o Procon-RJ abriram, na segunda (28) e nesta terça-feira (29), dois procedimentos investigatórios preliminares para apurar possíveis falhas no fornecimento de energia, as condições da infraestrutura elétrica e a capacidade da Light de atender à demanda durante o verão.
+
+=== NOTÍCIA 9 · editoria sugerida: Rio de Janeiro ===
+Título: Tormenta prolongada: falta de energia persiste em mais de 70 bairros e prejudica o abastecimento de água no Rio
+Deram: O Globo Rio (1 veículo)
+Polêmica: 🔥 (rombo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (pena de, moradora, idosa, consumidor, cliente, bairro, escola). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Depois de dias de caos provocados pelos apagões no Rio, o cenário de ontem à noite revelava que o pesadelo vivido por milhares de cariocas e turistas estava longe do fim. Em meio aos preparativos para o réveillon, festa pela qual a cidade é mundialmente famosa, 24,7 mil clientes da Light continuavam sem energia elétrica perto das 19h30. As interrupções no fornecimento ainda atingiam 73 bairros, de Copacabana à Rocinha, na Zona Sul, a Jacarepaguá e ao Recreio dos Bandeirantes, na Zona Sudoeste, e Pilares e Madureira, na Zona Norte. Para mais 600 desses consumidores, era uma tormenta que já se...
+Links: O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/30/tormenta-prolongada-falta-de-energia-persiste-em-mais-de-70-bairros-e-prejudica-o-abastecimento-de-agua-no-rio.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+Depois de dias de caos provocados pelos apagões no Rio, o cenário de ontem à noite revelava que o pesadelo vivido por milhares de cariocas e turistas estava longe do fim. Em meio aos preparativos para o réveillon, festa pela qual a cidade é mundialmente famosa, 24,7 mil clientes da Light continuavam sem energia elétrica perto das 19h30. As interrupções no fornecimento ainda atingiam 73 bairros, de Copacabana à Rocinha, na Zona Sul, a Jacarepaguá e ao Recreio dos Bandeirantes, na Zona Sudoeste, e Pilares e Madureira, na Zona Norte. Para mais 600 desses consumidores, era uma tormenta que já se prolongava por mais de 48 horas, numa semana com termômetros beirando os 40 graus.
+
+Apagão: Com previsão de calor de quase 40ºC, Rio ainda tem 38 mil cientes da Light sem luz Falta de energia no Rio: lotados para o réveillon, hotéis da Zona Sul recorrem a geradores e temem perda de reservas
+
+As consequências podiam ser vistas por toda a capital, com pessoas sem água, porque o abastecimento acabou prejudicado pela falta de eletricidade, e enfrentando noites em claro devido ao calor. Na Zona Sul, que concentra a maior parte dos clientes afetados, os moradores de um edifício da Avenida Prado Júnior, em Copacabana, viraram a madrugada sentados na portaria: era insuportável ficar dentro de casa, sem ventilador ou ar-condicionado.
+
+— A situação está caótica. Não temos luz nem água. Não tem nem como tomar banho — lamentou a moradora Lana Mara ontem, àquela altura há mais de 24 horas às escuras. — Achei que não passaríamos por isso de novo. Mais uma vez, no entanto, estamos sem energia, sem conseguir dormir no período mais quente do ano — acrescentou ela, ao lembrar que a região já havia sofrido com um apagão no verão passado.
+
+Atração internacional: Festas privadas em hotéis, museus e arenas atraem onda de gringos e esticam o réveillon no Rio; confira
+
+Na mesma avenida, O GLOBO acompanhou o sofrimento de uma idosa, Dona Zezé, para subir cinco andares de escada para chegar em casa, com o caminho iluminado apenas pela lanterna do celular. Perto dali, na Avenida Nossa Senhora de Copacabana, o morador Jean Gomes recorria ao que podia para superar os transtornos:
+
+— Para me refrescar, eu ando até o Shopping RioSul para ficar um pouco no ar-condicionado. Para recarregar o celular, tenho que ir a um bar, mas as tomadas estão disputadas. Já para pegar água, só comprando em algum comércio. Está complicado.
+
+Observatório do Turismo: Chineses, australianos e russos entram no ranking dos estrangeiros que mais visitam o Rio
+
+A Light voltou a justificar ontem que as interrupções no fornecimento são provocadas por uma onda de calor sem precedentes na história e que acentua problemas em regiões de elevado furto de cabos e de energia. Segundo o painel de ocorrências da própria concessionária, mais de 140 bairros chegaram a ser afetados nos últimos dias.
+
+Em resposta, após ação civil pública proposta pela prefeitura do Rio, a Justiça do Rio determinou ontem medidas à concessionária, sob pena de multas. Entre elas, estabeleceu prazos para retomada do fornecimento em postos municipais de saúde e nas demais unidades consumidoras, priorizando hospitais, pessoas dependentes de equipamentos de suporte à vida, instituições de idosos e escolas em atividade. Além disso, fixou que a instalação de geradores deve ocorrer sem cobrança adicional quando comprovada a impossibilidade de religação da energia nos prazos estipulados.
+
+'Homem-Aranha' do crime: vítima relata invasão de apartamento em 2009 por homem apontado como responsável por incêndio no Méier
+
+“A falta de energia impede a ventilação e a refrigeração de ambientes, atingindo, ainda, a conservação de alimentos, medicamentos e até vacinas. A falta de energia prejudica também a funcionalidade de bombas de água, afetando diretamente o fornecimento de água tão relevante para o período de extremo calor. Ainda, atinge diretamente o funcionamento de equipamentos médicos das unidades de saúde, que atenderiam, entre outros, justamente o atendimento de quem adoece em razão do calor”, diz trecho da decisão judicial.
+
+A Agência Nacional de Energia Elétrica (Aneel), por sua vez, cobrou da Light explicações, “com a máxima urgência”. O pedido está em ofício assinado no fim da tarde de ontem, dirigido ao diretor de Distribuição da empresa, Rodrigo Brandão.
+
+Virada no Rio: Réveillon em Copacabana terá momento de reflexão sobre o meio ambiente
+
+Nesse cenário, em Ipanema, na Zona Sul, a energia chegou a ser restabelecida perto das 13h45. Mas um novo apagão atingiu cerca de 9 mil clientes no fim da tarde. Já na maior parte do Leme, a luz voltou pouco antes das 19h. Houve até comemoração dos banhistas que anoiteciam na praia. Nas ruas internas do bairro, porém, chamava atenção a chegada de um comboio de caminhões carregadores de geradores.
+
+Para o comércio, as perdas financeiras já estavam consolidadas. Conforme noticiado pelo blog do Ancelmo Gois, a rede Belmonte de bares e restaurantes calculou um prejuízo de ao menos R$ 1,5 milhão. Já no salão de beleza de Eduarda Rodrigues, em Copacabana, o rombo nas contas chegava a R$ 16 mil.
+
+— Já é o segundo ano consecutivo que ficamos sem luz no meio do verão, no calor. Tive que devolver o dinheiro dos clientes que pagam um sinal de 50% antecipadamente. Isso afeta demais a gente, pois estamos no melhor período do ano para quem trabalha com beleza — dizia ela.
+
+No mesmo bairro, funcionários da Drogaria Boa Saúde manifestavam uma preocupação extra com o armazenamento de canetas emagrecedoras, que podem custar até R$ 1 mil cada e precisam ser mantidas sob refrigeração para não perder a validade.
+
+MC Marsha passou a virada de 2025 para 2026 com o marido e a filha nas areias de Copacabana e hoje sobe ao palco principal com Pedro Sampaio
+
+Ana Castela, Léo Santana e a banda Calcinha Preta estão entre os artistas que mais vão faturar
+
+=== NOTÍCIA 10 · editoria sugerida: Rio de Janeiro ===
+Título: Três pessoas são presas suspeitas de maus-tratos contra criança em Volta Redonda
+Deram: G1 Sul do Rio e Costa Verde (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (obrigada a, criança, bairro). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Deam de Volta Redonda,RJ Jeniffer Marcato/TV Rio Sul Dois homens, de 42 e 22 anos, e uma mulher, de 47 anos, foram presos em flagrante suspeitos de maus-tratos contra uma criança, de 10 anos, na terça-feira (29), no bairro Vila Americana, em Volta Redonda (RJ). Segundo a Polícia Civil, a denúncia foi feita por um familiar da vítima, que relatou episódios de agressões físicas e castigos abusivos. Ainda de acordo com a corporação, a criança teria sido agredida com chineladas e empurrada pelo irmão, o que fez com que ela caísse de uma escada. No dia seguinte, o padrasto teria colocado molho de...
+Links: G1 Sul do Rio e Costa Verde: https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/30/tres-pessoas-sao-presas-suspeitas-de-maus-tratos-contra-crianca-em-volta-redonda.ghtml
+
+--- Texto da reportagem (G1 Sul do Rio e Costa Verde) ---
+Dois homens e uma mulher foram presos suspeitos de maus-tratos contra uma criança de 10 anos. O caso ocorreu na terça-feira (29), em Volta Redonda.
+
+A denúncia foi feita por um familiar da vítima. Ela teria sofrido agressões do irmão e punição com molho de pimenta na boca pelo padrasto.
+
+Os suspeitos foram autuados em flagrante após depoimento na delegacia. A criança foi levada para exame de corpo de delito e encaminhada ao Conselho Tutelar.
+
+Dois homens, de 42 e 22 anos, e uma mulher, de 47 anos, foram presos em flagrante suspeitos de maus-tratos contra uma criança, de 10 anos, na terça-feira (29), no bairro Vila Americana, em Volta Redonda (RJ).
+
+Segundo a Polícia Civil , a denúncia foi feita por um familiar da vítima, que relatou episódios de agressões físicas e castigos abusivos.
+
+Ainda de acordo com a corporação, a criança teria sido agredida com chineladas e empurrada pelo irmão, o que fez com que ela caísse de uma escada. No dia seguinte, o padrasto teria colocado molho de pimenta na boca da menina como forma de punição e a obrigado a permanecer de joelhos.
+
+A Polícia Civil também informou que os três suspeitos foram levados à Delegacia Especializada de Atendimento à Mulher (DEAM), onde parte das condutas relatadas foi confirmada em depoimento.
+
+A criança foi encaminhada ao Instituto Médico Legal (IML) para realizar exame de corpo de delito. Ela também passou por escuta especializada e foi encaminhada para acompanhamento do Conselho Tutelar.
+
+Os três suspeitos foram autuados em flagrante pelo crime de maus-tratos. Eles permaneceram presos e à disposição da Justiça.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Viúva de Diógenes relata acidente de lancha em Búzios: 'Não pulamos, fomos arremessados'
+
+Corinthians anuncia saída de Duda Sampaio por valor recorde; meia defenderá clube dos EUA
+
+Lula anuncia João Campos, Rafael Fonteles, Jorge Viana, Freixo e outros ministros
+
+Marina Silva rebate Lula após ficar fora do ministério: 'Não posso concordar que estou cansada'
+
+São Silvestre sob calorão: os sinais de alerta que corredores não devem ignorar
+
+Diógenes desapareceu na data da morte de Pelé e será sepultado no mesmo cemitério
+
+=== NOTÍCIA 11 · editoria sugerida: Direito ===
+Título: Moraes rejeita pedido de Jair Bolsonaro e mantém pena do ex-presidente em 27 anos e 3 meses
+Deram: Valor (1 veículo)
+Polêmica: 🔥🔥 (redução de pena, indigna)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, pena de). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: O ministro Alexandre de Moraes, do Supremo Tribunal Federal (STF), rejeitou nesta quarta-feira (30) o pedido para reduzir, com base na Lei da Dosimetria, a pena de 27 anos e três meses imposta ao ex-presidente Jair Bolsonaro. Moraes também negou o benefício aos demais integrantes do chamado núcleo "crucial" da trama golpista, que inclui ex-ministros e militares condenados por elaborarem um plano para reverter o resultado das eleições de 2022. Os pedidos foram apresentados com base na Lei da Dosimetria, aprovada neste ano pelo Congresso Nacional e que alterou as penas para as pessoas condenadas...
+Links: Valor: https://valor.globo.com/politica/noticia/2026/12/30/stf-moraes-mantm-pena-de-jair-bolsonaro.ghtml
+
+--- Texto da reportagem (Valor) ---
+O ministro Alexandre de Moraes , do Supremo Tribunal Federal (STF), rejeitou nesta quarta-feira (30) o pedido para reduzir, com base na Lei da Dosimetria , a pena de 27 anos e três meses imposta ao ex-presidente Jair Bolsonaro . Moraes também negou o benefício aos demais integrantes do chamado núcleo "crucial" da trama golpista, que inclui ex-ministros e militares condenados por elaborarem um plano para reverter o resultado das eleições de 2022.
+
+Os pedidos foram apresentados com base na Lei da Dosimetria, aprovada neste ano pelo Congresso Nacional e que alterou as penas para as pessoas condenadas por atos contra o Estado Democrático de Direito.
+
+Nas últimas semanas, Moraes deu decisões diminuindo as penas de réus comuns condenados por golpe que participaram dos atos de 8 de janeiro de 2023, quando as sedes dos Poderes foram invadidas e depredadas.
+
+Ele, no entanto, não tinha começado a analisar as solicitações dos réus do chamado “núcleo crucial” da trama golpista, que inclui Bolsonaro. Isso mudou nesta quarta. Além do ex-presidente, foram mantidas as penas de outros integrantes do governo passado, como Augusto Heleno, Walter Braga Netto e Alexandre Ramagem.
+
+Moraes entendeu que Bolsonaro não cumpre os requisitos da Lei da Dosimetria porque exerceu papel de liderança na trama golpista, não agiu em contexto de multidão - como os participantes dos atos de 8 de janeiro -, e cometeu os crimes de golpe de Estado e abolição violenta do Estado Democrático de Direito em contextos diferentes.
+
+O ministro, porém, aplicou ao caso as novas regras de progressão de regime, que podem antecipar a ida do ex-presidente ao semiaberto. Argumentação semelhante foi usada quanto aos demais integrantes da trama golpista.
+
+“O sentenciado não foi somente um ‘executor’ na Praça dos Três Poderes no dia 8 de janeiro de 2023, mas sim o líder máximo da organização criminosa. Dessa maneira, no presente caso concreto, ausentes os requisitos legais exigidos pela Lei 15.402/2026, deixo de aplicar a causa especial de diminuição de pena”, disse o ministro na decisão.
+
+Alexandre de Moraes também rejeitou reduzir as penas impostas ao ex-ministro da Casa Civil Walter Braga Netto, o ex-ministro-chefe do Gabinete de Segurança Institucional (GSI) no governo de Jair Bolsonaro Augusto Heleno e o ex-comandante da Marinha Almir Garnier. O ministro também rejeitou o pedido do ex-diretor da Abin Alexandre Ramagem e outros condenados do núcleo crucial da trama golpista.
+
+Ao analisar os casos de Braga Netto, Heleno, Garnier e Ramagem, Moraes adotou entendimento semelhante para rejeitar os pedidos de redução de pena, mas aplicou aos casos as novas regras de progressão de regime, que podem antecipar a ida dos condenados ao semiaberto.
+
+Moraes entendeu que Braga Netto, Heleno, Garnier e Ramagem não cumpriram os requisitos da lei porque exerceram papéis de liderança na trama golpista, não agiram em contexto de multidão e cometeram os crimes de golpe de Estado e abolição violenta do Estado Democrático de Direito em contextos diferentes.
+
+Moraes rejeitou ainda o pedido do ex-ministro da Defesa Paulo Sérgio Nogueira, para reduzir sua pena. Assim como os demais militares de alta patente condenados pela trama golpista, Moraes entendeu que ele exerceu papel de liderança e que as regras para atenuar as penas de condenados por crimes contra o Estado Democrático de Direito não se aplicam ao caso dele.
+
+"Na presente hipótese, portanto, os fatos pelos quais o réu foi condenado não preenchem ambos os requisitos legais, pois suas diversas condutas não foram praticadas em 'contexto de multidão', bem como o sentenciado não foi somente um 'executor' na Praça dos Três Poderes no dia 8 de janeiro de 2023, mas sim um dos integrantes principais do 'Núcleo Central da Organização Criminosa', com reconhecida liderança nos meios militares", assinalou Moraes na decisão que analisou a situação de Braga Netto.
+
+O ex-ministro da Justiça Anderson Torres também teve seu pedido de redução de pena rejeitado por Moraes nesta quarta. Com isso, na prática, Moraes entendeu que os condenados do núcleo crucial da trama golpista que seguem cumprindo pena em regime fechado não devem ter suas condenações reduzidas de imediato.
+
+Foi a primeira vez que Moraes analisou pedidos de redução de pena com base na nova lei feito por réus do chamado "núcleo crucial" da trama golpista.
+
+A defesa de Bolsonaro, feita pelos advogados Paulo Cunha Bueno e Celso Vilardi, criticou a manutenção da pena. Em publicação no X, Bueno afirmou que recebeu "com indignada surpresa" a decisão. Também informou que irá recorrer.
+
+"A defesa recebeu, ao apagar das luzes do ano, com indignada surpresa tal decisão, visto que o presidente Bolsonaro preenchia — a exemplo de tantos outros condenados que tiveram os benefícios reconhecidos em seu favor, pelo mesmo Ministro relator —, os requisitos legais que imporiam o redimensionamento de sua condenação com a consequente mitigação das penas impostas."
+
+"A defesa irá recorrer da decisão que, à evidência, fez tábula rasa de uma lei debatida, votada e aprovada no Congresso Nacional, tendo, ainda, sido submetida ao escrutínio da constitucionalidade na própria Suprema Corte", prosseguiu.
+
+As defesas de Augusto Heleno e Anderson Torres informaram que vão recorrer das decisões de Moraes. Em nota, a defesa de Heleno afirmou que "discorda frontalmente" do entendimento de Moraes. "A lei mais benéfica retroage por mandamento constitucional. O próprio acórdão reconhece uma única estrutura criminosa em sequência contínua de atos, e a lei alcança crimes do mesmo contexto, ainda que com desígnios autônomos, vedada interpretação restritiva contra o réu", diz a nota assinada pelo advogado Matheus Milanez.
+
+"Por isso, a defesa interporá agravo interno, para que o colegiado reconheça o direito do general à lei penal mais benéfica", segue a nota.
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Em meio à crise de energia no Rio, Copacabana tem incêndio em bueiro da Light
+Deram: O Globo Rio (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: saneamento · copacabana, light, incêndio). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: A crise de energia persiste no Rio. O dia começou nesta quarta-feira com 32,7 mil clientes da Light sem luz na cidade, data em que o calorão também se fez presente. E em Copacabana, na Zona Sul, em meio a esse cenário, um bueiro da companhia em chamas assustou quem passava pela Avenida Nossa Senhora de Copacabana, uma das principais do bairro, no fim da manhã. Apagão: A menos de 48 horas do réveillon, 37,3 mil clientes da Light estão sem luz no Rio Falta de energia: MPRJ cobra medidas emergenciais da Light para solucionar apagões em bairros e ameaça ações judiciais De acordo com a Light, a...
+Links: O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/30/em-meio-a-crise-de-energia-no-rio-copacabana-tem-incendio-em-bueiro-da-light.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+A crise de energia persiste no Rio. O dia começou nesta quarta-feira com 32,7 mil clientes da Light sem luz na cidade , data em que o calorão também se fez presente. E em Copacabana, na Zona Sul, em meio a esse cenário, um bueiro da companhia em chamas assustou quem passava pela Avenida Nossa Senhora de Copacabana, uma das principais do bairro, no fim da manhã.
+
+Apagão : A menos de 48 horas do réveillon, 37,3 mil clientes da Light estão sem luz no Rio Falta de energia: MPRJ cobra medidas emergenciais da Light para solucionar apagões em bairros e ameaça ações judiciais
+
+De acordo com a Light, a ocorrência — que se deu entre as avenidas Prado Júnior e Princesa Isabel — foi provocada por um "defeito em um cabo de baixa tensão da rede subterrânea", problema já resolvido, sem registro de feridos.
+
+A companhia pontua, no entanto, que não se tratou de uma explosão, já que, neste mês, nenhuma situação dessas foi registrado na cidade. "A Light realiza vistorias diariamente, durante todo o ano, em sua área de concessão", informa a concessionária por meio de nota, pontuando que "reforçou o número de equipes em campo para atender às ocorrências e atuar na melhoria da qualidade do fornecimento diante da onda de calor que atinge o Rio".
+
+Na véspera, O GLOBO flagrou o momento em que uma equipe da Light chegou à Rua Ministro Viveiros de Castro, em Copacabana, quando muita fumaça saía de um bueiro.
+
+MC Marsha passou a virada de 2025 para 2026 com o marido e a filha nas areias de Copacabana e hoje sobe ao palco principal com Pedro Sampaio
+
+Ana Castela, Léo Santana e a banda Calcinha Preta estão entre os artistas que mais vão faturar
+
+De viagens internacionais a celebrações em família e apresentações nos palcos, artistas compartilham simpatias, rituais e planos para receber o novo ano
+
+Veterinária reúne orientações práticas para reduzir o impacto dos ruídos e evitar riscos à saúde dos animais durante o Natal e o Réveillon
+
+Tradição chinesa associa tonalidades a elementos da natureza e atribui a elas significados como prosperidade, crescimento e equilíbrio; entenda por que o vermelho divide opiniões
+
+Dirigentes de partidos que ajudaram a aprovar a dosimetria consideram assunto encerrado no Congresso, enquanto PL volta a defender anistia
+
+Avanço da IA permite mais velocidade aos hackers e facilita a detecção de falhas, o que terá impactos graves no mundo real
+
+Escalada das tensões geopolíticas no Oriente Médio, a disparada dos preços do petróleo e a deterioração das expectativas de inflação frustraram as projeções de juros mais baixos no fim deste ano
+
+Catherine Pollard, veterana da ONU natural da Guiana, assumirá o cargo de secretária-geral interinamente até 28 de fevereiro
+
+Ambientalista fica fora depois de acumular quatro anos de desgaste no governo
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 13 · editoria sugerida: Rio de Janeiro ===
+Título: Receita Federal e PF apreendem mais de 10 kg de cocaína no Aeroporto do Galeão
+Deram: O São Gonçalo (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: crime · galeão, apreend). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Uma ação conjunta da Receita Federal e da Polícia Federal resultou na apreensão de 10,634 kg de cocaína, na madrugada desta quarta-feira (30), no Aeroporto Internacional do Galeão, no Rio de Janeiro.A droga foi encontrada na bagagem de um passageiro de 71 anos, de nacionalidade chinesa, que faria conexão em Dubai, com destino final ao Vietnã.Leia também: Réveillon sem fogos: Polícia Civil prende chefe do tráfico da César Maia durante viagem em Rio das OstrasPM reforça policiamento nas rodovias estaduais durante o RéveillonA mala foi selecionada por meio de análise de risco da Receita Federal e...
+Links: O São Gonçalo: https://www.osaogoncalo.com.br/seguranca-publica/181440/receita-federal-e-pf-apreendem-mais-de-10-kg-de-cocaina-no-aeroporto-do-galeao
+
+--- Texto da reportagem (O São Gonçalo) ---
+Uma ação conjunta da Receita Federal e da Polícia Federal resultou na apreensão de 10,634 kg de cocaína, na madrugada desta quarta-feira (30), no Aeroporto Internacional do Galeão, no Rio de Janeiro.
+
+A droga foi encontrada na bagagem de um passageiro de 71 anos, de nacionalidade chinesa, que faria conexão em Dubai, com destino final ao Vietnã.
+
+Réveillon sem fogos: Polícia Civil prende chefe do tráfico da César Maia durante viagem em Rio das Ostras
+
+A mala foi selecionada por meio de análise de risco da Receita Federal e submetida à inspeção por aparelho de raio-X, com a atuação de servidores dos dois órgãos, que identificaram indícios de material suspeito.
+
+Na presença do passageiro, a bagagem foi aberta e os agentes localizaram embalagens tubulares contendo uma substância suspeita, apresentada como material destinado à fabricação de corantes para roupas. Uma amostra foi submetida a narcoteste preliminar, que confirmou a presença de cocaína.
+
+A Polícia Federal ficou responsável pelos procedimentos legais e judiciais cabíveis.
+
+=== NOTÍCIA 14 · editoria sugerida: Rio de Janeiro ===
+Título: Uma pessoa morre e sete são hospitalizadas durante onda de calor em Itaboraí
+Deram: O São Gonçalo (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: saude · itaboraí, morre). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Uma idosa de 83 anos morreu devido ao calor durante o período de altas temperaturas em Itaboraí. A vítima morava no bairro de Marambaia e estava acamada. A informação foi confirmada pela Prefeitura do município, por meio da Secretaria Municipal de Saúde (SEMSA).A causa da morte foi diagnosticada como golpe de calor, quando o corpo superaquece a um nível extremo e não consegue mais se resfriar, levando à falência dos órgãos vitais.Leia também: Corpo de goleiro do Santos é encontrado após acidente com lancha em BúziosRéveillon sem fogos: Polícia Civil prende chefe do tráfico da César Maia...
+Links: O São Gonçalo: https://www.osaogoncalo.com.br/itaborai/181439/uma-pessoa-morre-e-sete-sao-hospitalizadas-durante-onda-de-calor-em-itaborai
+
+--- Texto da reportagem (O São Gonçalo) ---
+Uma idosa de 83 anos morreu devido ao calor durante o período de altas temperaturas em Itaboraí. A vítima morava no bairro de Marambaia e estava acamada. A informação foi confirmada pela Prefeitura do município, por meio da Secretaria Municipal de Saúde (SEMSA).
+
+A causa da morte foi diagnosticada como golpe de calor, quando o corpo superaquece a um nível extremo e não consegue mais se resfriar, levando à falência dos órgãos vitais.
+
+Corpo de goleiro do Santos é encontrado após acidente com lancha em Búzios
+
+Réveillon sem fogos: Polícia Civil prende chefe do tráfico da César Maia durante viagem em Rio das Ostras
+
+Além da morte, outros sete pacientes deram entrada no hospital municipal com sintomas relacionados à exposição ao calor intenso durante o último fim de semana. Segundo a Prefeitura de Itaboraí, os casos seguem sendo acompanhados pelas equipes de saúde.
+
+O aumento das temperaturas também tem provocado maior demanda nos serviços funerários. De acordo com a Secretaria Municipal de Desenvolvimento Social (SEMDS), houve crescimento no número de remoções de pessoas que morreram em casa.
+
+Itaboraí possui quatro cemitérios municipais: São João Batista, Itambi, Sambaetiba e Porto das Caixas. Atualmente, o cemitério São João Batista, no Centro do município, funciona em sua capacidade máxima, com uma média de nove sepultamentos por dia.
+
+Em nota, a prefeitura informou que com a demanda concentrada na unidade, famílias que optarem exclusivamente pelo local podem precisar aguardar até dois dias para realizar o sepultamento. A prefeitura, porém, afirma que não há superlotação no sistema funerário municipal, já que os outros três cemitérios continuam funcionando normalmente.
+
+A Secretaria Municipal de Saúde recomenda que a população mantenha a hidratação, evite exposição direta ao sol entre 10h e 16h e dê preferência a ambientes ventilados ou refrigerados.
+
+A orientação é reforçar os cuidados com idosos, crianças, gestantes, pessoas acamadas e pacientes com doenças crônicas. Tontura, fraqueza, dor de cabeça, náuseas e confusão mental estão entre os sinais de alerta. Caso os sintomas apareçam, a recomendação é procurar uma unidade de saúde.
+
+=== NOTÍCIA 15 · editoria sugerida: Rio de Janeiro ===
+Título: Família procura homem desaparecido em Quatis
+Deram: G1 Sul do Rio e Costa Verde (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: outros · itatiaia, desaparecid). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Família procura homem desaparecido em Quatis Reprodução/Redes Sociais Uma família de Quatis (RJ) está em busca de André de Souza Nascimento que desapareceu no dia 26 de dezembro deste ano. Segundo familiares, André saiu de casa e não retornou. Desde então, ele não fez mais contato, o que tem preocupado parentes e amigos. De acordo com a família, ao homem foi visto pela última vez na noite de sábado (26) no bairro Jardim Independência, em Quatis. Vídeos em alta no g1 ✅Clique aqui e entre no canal do g1 no WhatsApp O caso foi registrado na delegacia de Porto Real (RJ), que está responsável pelas...
+Links: G1 Sul do Rio e Costa Verde: https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/30/familia-procura-homem-desaparecido-em-quatis.ghtml
+
+--- Texto da reportagem (G1 Sul do Rio e Costa Verde) ---
+Uma família de Quatis busca por André de Souza Nascimento, desaparecido desde o dia 26 de dezembro. Ele saiu de casa e não retornou.
+
+O homem foi visto pela última vez no sábado (26) à noite, no bairro Jardim Independência. Desde então, ele não fez contato.
+
+O caso foi registrado na delegacia de Porto Real. A família realiza buscas e pede informações pelo telefone 24 99988-0108.
+
+Família procura homem desaparecido em Quatis — Foto: Reprodução/Redes Sociais
+
+Uma família de Quatis (RJ) está em busca de André de Souza Nascimento que desapareceu no dia 26 de dezembro deste ano.
+
+Segundo familiares, André saiu de casa e não retornou. Desde então, ele não fez mais contato, o que tem preocupado parentes e amigos.
+
+De acordo com a família, ao homem foi visto pela última vez na noite de sábado (26) no bairro Jardim Independência, em Quatis.
+
+O caso foi registrado na delegacia de Porto Real (RJ), que está responsável pelas investigações.
+
+Além da atuação da Polícia Civil, a família também realiza buscas por conta própria e pede que qualquer informação que possa ajudar a localizar André seja comunicada pelo telefone 24 99988-0108.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Viúva de Diógenes relata acidente de lancha em Búzios: 'Não pulamos, fomos arremessados'
+
+Corinthians anuncia saída de Duda Sampaio por valor recorde; meia defenderá clube dos EUA
+
+Lula anuncia João Campos, Rafael Fonteles, Jorge Viana, Freixo e outros ministros
+
+Marina Silva rebate Lula após ficar fora do ministério: 'Não posso concordar que estou cansada'
+
+São Silvestre sob calorão: os sinais de alerta que corredores não devem ignorar
+
+Diógenes desapareceu na data da morte de Pelé e será sepultado no mesmo cemitério
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Sem sessão marcada.
+Câmara:
+- Sem evento principal.
