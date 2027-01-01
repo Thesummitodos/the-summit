@@ -1,0 +1,45 @@
+=== MATÉRIA ===
+secao: Direito
+etiqueta: Seus direitos · STF
+titulo: Fachin quer lei para padronizar o salário dos juízes
+linha_fina: Na mensagem de fim de ano, o presidente do Supremo cobra regras claras de remuneração, ética e mais decisões em grupo
+autor: Redação The Summit
+foto: O ministro Edson Fachin, presidente do STF | Imagem: a definir
+busca_foto: Edson Fachin | Supremo Tribunal Federal | STF plenário
+numeros:
+- 2027 | ano das metas listadas por Fachin
+- 28 dez | proposta para mudar o regimento
+- 4 | ministros citados no caso Master
+- 3 | ministros na comissão de análise
+citacao: A confiança da sociedade no Poder Judiciário depende da conduta de seus integrantes. | Edson Fachin, presidente do STF
+resumo: O presidente do Supremo, Edson Fachin, defendeu uma lei federal com regras claras e uniformes para o salário dos magistrados, para que o teto constitucional seja cumprido. Na mensagem de fim de ano, ele disse que a confiança no Judiciário depende da conduta dos juízes. // O recado vem em meio à crise aberta pelas investigações do Banco Master e à briga de liminares entre ministros. Fachin também propôs impedir que um ministro derrube a decisão individual de um colega. A proposta ainda será analisada antes de ir a voto.
+em_uma_linha: Salário de juiz é dinheiro público, e o próprio chefe do STF pede uma regra mais clara.
+chamada_insta: Quanto um juiz pode ganhar? O chefe do STF quer uma lei para fechar a regra
+pergunta_insta: Quem paga essa conta?
+pergunta_leitor: Juiz deveria ter um teto de salário sem nenhuma exceção?
+fontes:
+- G1: mensagem de fim de ano, contexto da crise e proposta de mudança no regimento
+- Valor: pontos sobre remuneração, ética e reforma do Judiciário
+---
+O presidente do Supremo Tribunal Federal (STF), Edson Fachin, fechou 2026 com um recado para dentro de casa. Na mensagem de fim de ano, divulgada na quinta (31), ele defendeu uma lei federal com regras "claras e uniformes" para o salário dos magistrados, de olho no cumprimento do teto constitucional, o limite de quanto se pode receber no serviço público.
+
+Para ele, a ética precisa estar no centro, e a independência do juiz anda junto com integridade, transparência e prestação de contas.
+
+## Por que agora
+O STF vive uma crise depois que investigações sobre o Banco Master revelaram supostos contatos do banqueiro Daniel Vorcaro com os ministros Alexandre de Moraes, Dias Toffoli, Kassio Nunes Marques e André Mendonça. Os ministros negam irregularidades.
+
+Houve também uma briga de liminares, decisões provisórias que um ministro toma sozinho. A mais recente envolveu a diplomação de Deltan Dallagnol (Novo-PR).
+
+## O que ele propõe no Supremo
+Na segunda (28), Fachin enviou aos colegas uma proposta para impedir que um ministro derrube a decisão individual de outro. O decano, Gilmar Mendes, também criticou o excesso de decisões solitárias e apresentou sua própria ideia.
+
+Na lista para 2027 estão ainda reduzir a demora dos processos, proteger mulheres da violência e combater a corrupção.
+
+:::quadro O que ainda está no papel
+- **Salários:** a lei defendida por Fachin ainda precisa ser construída.
+- **Regimento:** a proposta passa pelos ministros e por uma comissão de três antes do voto.
+- **Reforma:** para Fachin, deve ser feita com o Judiciário, em diálogo com os outros Poderes.
+:::
+
+## O que muda agora
+Por enquanto, nada no contracheque. Segundo a presidência do STF, os estudos feitos em 2026 vão embasar medidas em 2027, e o desafio é transformar proposta em prazo, meta e responsável.

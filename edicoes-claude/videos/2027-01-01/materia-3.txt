@@ -1,0 +1,48 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · Aposentadoria
+titulo: INSS: ficou mais difícil se aposentar a partir de hoje
+linha_fina: A regra dos pontos e a idade mínima sobem nesta sexta para quem está na transição da reforma de 2019
+autor: Redação The Summit
+foto: Agência da Previdência Social | Imagem: a definir
+busca_foto: Aposentadoria INSS agência | Previdência Social Brasil | INSS
+numeros:
+- 94 | pontos exigidos das mulheres
+- 104 | pontos exigidos dos homens
+- 60 anos | idade mínima para mulheres
+- 65 anos | idade mínima para homens
+citacao: Essas mudanças não representam uma nova reforma, mas a aplicação do calendário estabelecido em 2019. | Joseane Zanardi, advogada previdenciária
+resumo: As regras de transição do INSS ficaram mais duras nesta sexta (1º). Na regra dos pontos, que soma idade e tempo de contribuição, agora são 94 para mulheres e 104 para homens. Na idade mínima progressiva, 60 anos para elas e 65 para eles. // Não é uma nova reforma: é o calendário aprovado em 2019. Quem completou todos os requisitos até 31 de dezembro de 2026 mantém o direito, mesmo pedindo depois. Antes de decidir, simule no Meu INSS e confira se todos os seus empregos e salários aparecem no cadastro.
+em_uma_linha: Quem está perto de se aposentar precisa refazer a conta com os novos números.
+chamada_insta: A régua do INSS subiu hoje: agora são 94 pontos para mulher e 104 para homem
+pergunta_insta: Isso mexe nos seus direitos?
+pergunta_leitor: Você acha que vai conseguir se aposentar? Sim ou não?
+fontes:
+- Valor: novas exigências, direito adquirido e orientações sobre o Meu INSS
+- Folha: quem é atingido pela mudança
+---
+Se você já trabalhava quando a reforma da Previdência saiu, em novembro de 2019, e ainda não se aposentou, atenção: a régua subiu nesta sexta (1º).
+
+Na regra dos pontos, que soma sua idade com o tempo de contribuição, agora são necessários 94 pontos para mulheres e 104 para homens. Além disso, é preciso ter no mínimo 30 anos de contribuição, no caso delas, e 35, no deles.
+
+## A outra porta
+Na idade mínima progressiva, são 60 anos para mulheres e 65 para homens, com os mesmos 30 e 35 anos de contribuição. Em relação a 2026, a pontuação subiu um ponto e a idade, seis meses. Para os homens, a idade chegou ao limite dessa regra.
+
+As regras de pedágio, de 50% e 100%, têm critérios próprios, previstos na própria reforma.
+
+## Quem não é afetado
+Quem cumpriu todos os requisitos até 31 de dezembro de 2026 tem direito adquirido. Pode fazer o pedido em 2027 ou depois, nas condições antigas.
+
+:::quadro O que diz a lei
+- **Norma:** Emenda Constitucional 103, de 2019, a reforma da Previdência.
+- **Direito adquirido:** vale para quem fechou os requisitos antes da virada.
+:::
+
+:::quadro O que fazer agora
+- **Simule:** no aplicativo ou site Meu INSS, em "Simular Aposentadoria".
+- **Confira o CNIS:** é o cadastro com seus vínculos e contribuições.
+- **Procure falhas:** emprego antigo fora da lista ou salário faltando mudam o resultado.
+:::
+
+## O que muda agora
+Não dê a simulação como resposta final. Ela usa os dados do cadastro, e um erro ali pode esconder a regra a que você tem direito.

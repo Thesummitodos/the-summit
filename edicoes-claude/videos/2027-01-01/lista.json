@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "titulo": "São Conrado lidera o tempo sem luz na área da Light",
+  "secao": "Rio de Janeiro",
+  "etiqueta": "Seus direitos · Apagão no Rio",
+  "hype": 6,
+  "veiculos": 5,
+  "hypeInfo": "rio 4, serviço 0, exclusiva 0.5 (google 1 em \"Conrado lidera\", radar 2), bolso 0, ordem 1.5"
+ },
+ {
+  "n": 2,
+  "titulo": "Fachin quer lei para padronizar o salário dos juízes",
+  "secao": "Direito",
+  "etiqueta": "Seus direitos · STF",
+  "hype": 1.5,
+  "veiculos": 5,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0.5 (google 5 em \"Fachin padronizar salário juízes\", radar 0), bolso 0, ordem 1"
+ },
+ {
+  "n": 3,
+  "titulo": "INSS: ficou mais difícil se aposentar a partir de hoje",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · Aposentadoria",
+  "hype": 1.5,
+  "veiculos": 15,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 13 em \"INSS ficou\", radar 1), bolso 1, ordem 0.5"
+ },
+ {
+  "n": 4,
+  "titulo": "MEI: dívida com o INSS começa a ser perdoada hoje",
+  "secao": "Economia e Mercados",
+  "etiqueta": "Seu bolso · MEI",
+  "hype": 1,
+  "veiculos": 11,
+  "hypeInfo": "rio 0, serviço 0, exclusiva 0 (google 9 em \"MEI dívida INSS perdoada\", radar 1), bolso 1, ordem 0"
+ }
+]

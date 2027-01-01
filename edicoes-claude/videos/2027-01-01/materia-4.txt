@@ -1,0 +1,44 @@
+=== MATÉRIA ===
+secao: Economia e Mercados
+etiqueta: Seu bolso · MEI
+titulo: MEI: dívida com o INSS começa a ser perdoada hoje
+linha_fina: A baixa é automática e de graça, e o teto de faturamento sobe de R$ 81 mil para R$ 110 mil
+autor: Redação The Summit
+foto: Microempreendedora trabalhando em seu pequeno negócio | Imagem: a definir
+busca_foto: Microempreendedor individual | Sebrae MEI | vendedor ambulante Brasil
+numeros:
+- 4 mi | contribuintes podem ser atendidos
+- R$110 mil | novo teto anual do MEI
+- 1573 | código da dívida no extrato
+- 10 jan | data para conferir a baixa
+resumo: Começa nesta sexta (1º) o perdão automático das dívidas de Previdência de microempreendedores individuais com a União. Entram débitos vencidos até 13 de outubro de 2026, com multa e juros. Cerca de 4 milhões de contribuintes podem ser beneficiados, segundo a PGFN. // Não precisa pedir nem pagar nada. Espere até 10 de janeiro e consulte o Portal Regularize: o código 1573 indica a dívida que será extinta. Desconfie de quem cobrar para liberar o perdão. O teto do MEI também subiu hoje, de R$ 81 mil para R$ 110 mil por ano.
+em_uma_linha: O perdão é automático: ninguém precisa pagar taxa para ter a dívida apagada.
+chamada_insta: Dívida do MEI com o INSS será apagada de graça: cuidado com quem cobrar
+pergunta_insta: Isso vai pesar no seu bolso?
+pergunta_leitor: O perdão da dívida do MEI é justo com quem pagou em dia?
+fontes:
+- Agência Brasil: perdão das dívidas, novo teto e orientações da PGFN
+- G1: MEI e as novas regras de IBS e CBS no Simples Nacional
+---
+O microempreendedor individual (MEI) que ficou devendo a Previdência começa 2027 com uma boa notícia. A partir desta sexta (1º), as dívidas com a União vencidas até 13 de outubro de 2026 começam a ser canceladas, incluindo multas, juros e encargos.
+
+A Procuradoria-Geral da Fazenda Nacional (PGFN) estima que cerca de 4 milhões de contribuintes podem ser beneficiados. Dos R$ 12,57 bilhões que os MEIs devem, uns R$ 11 bilhões são considerados de difícil ou impossível recuperação.
+
+## O teto também subiu
+O limite de faturamento para ser MEI passou de R$ 81 mil para R$ 110 mil por ano, ou R$ 9.166,67 por mês para quem trabalha os 12 meses. Em 2028, vai a R$ 140 mil.
+
+E o MEI fica de fora da escolha que outras empresas do Simples precisam fazer sobre como pagar os novos tributos da reforma, o IBS e a CBS.
+
+:::quadro O que diz a lei
+- **Norma:** Lei Complementar 238, de 21 de outubro de 2026.
+- **O que entra:** dívida previdenciária de MEI, inscrita ou não na Dívida Ativa.
+:::
+
+:::quadro O que fazer agora
+- **Espere:** os sistemas podem levar alguns dias. Confira a partir de 10 de janeiro.
+- **Consulte:** no Portal Regularize, da PGFN, procure o código 1573 no extrato. Dívida ainda não inscrita fica com a Receita Federal.
+- **Não pague ninguém:** não precisa de advogado, contador ou intermediário.
+:::
+
+## O que muda agora
+A PGFN e a Receita começam a implementar a baixa nos sistemas nesta sexta. O governo espera reduzir a inadimplência, reabrir o acesso ao crédito e manter os pequenos negócios formalizados.
