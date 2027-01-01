@@ -2,16 +2,6 @@
  "focus": [
   {
    "indicador": "IPCA",
-   "ano": 2026,
-   "mediana": 5.2133,
-   "anterior": 5.2,
-   "data": "2026-12-24",
-   "respondentes": 151,
-   "suf": "%",
-   "casas": 2
-  },
-  {
-   "indicador": "IPCA",
    "ano": 2027,
    "mediana": 5.3818,
    "anterior": 5.3534,
@@ -21,13 +11,13 @@
    "casas": 2
   },
   {
-   "indicador": "Selic",
-   "ano": 2026,
-   "mediana": 13.75,
-   "anterior": 13.75,
-   "data": "2026-12-09",
-   "respondentes": 143,
-   "suf": "% a.a.",
+   "indicador": "IPCA",
+   "ano": 2028,
+   "mediana": 4.0952,
+   "anterior": 4.02,
+   "data": "2026-12-24",
+   "respondentes": 136,
+   "suf": "%",
    "casas": 2
   },
   {
@@ -41,13 +31,13 @@
    "casas": 2
   },
   {
-   "indicador": "PIB",
-   "ano": 2026,
-   "mediana": 1.6725,
-   "anterior": 1.6974,
+   "indicador": "Selic",
+   "ano": 2028,
+   "mediana": 11,
+   "anterior": 11,
    "data": "2026-12-24",
-   "respondentes": 124,
-   "suf": "%",
+   "respondentes": 134,
+   "suf": "% a.a.",
    "casas": 2
   },
   {
@@ -61,13 +51,13 @@
    "casas": 2
   },
   {
-   "indicador": "Dólar",
-   "ano": 2026,
-   "mediana": 5.675,
-   "anterior": 5.63,
+   "indicador": "PIB",
+   "ano": 2028,
+   "mediana": 1.6,
+   "anterior": 1.6,
    "data": "2026-12-24",
-   "respondentes": 120,
-   "suf": "R$",
+   "respondentes": 93,
+   "suf": "%",
    "casas": 2
   },
   {
@@ -77,6 +67,16 @@
    "anterior": 5.5068,
    "data": "2026-12-24",
    "respondentes": 121,
+   "suf": "R$",
+   "casas": 2
+  },
+  {
+   "indicador": "Dólar",
+   "ano": 2028,
+   "mediana": 5.6,
+   "anterior": 5.6,
+   "data": "2026-12-24",
+   "respondentes": 95,
    "suf": "R$",
    "casas": 2
   }
