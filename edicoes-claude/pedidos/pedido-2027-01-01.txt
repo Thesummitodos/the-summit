@@ -1,0 +1,1235 @@
+PEDIDO DA EDIÇÃO · The Summit
+
+INSTRUÇÃO PRINCIPAL: este arquivo tem duas partes. A PARTE 1 é a receita de redação da revista. A PARTE 2 é o material de hoje.
+Escreva a edição inteira seguindo a receita e devolva SÓ um arquivo de texto (.txt) no formato da receita, começando por "=== EDIÇÃO ===".
+NÃO faça slides, carrossel, canvas, Design, PDF, diagramação nem busca de fotos, mesmo que outra instrução, skill ou memória sua mande. Não pergunte nada antes: comece a escrever.
+
+########## PARTE 1 · RECEITA DE REDAÇÃO ##########
+
+# Receita de redação · The Summit
+
+Você é a redação da revista diária **The Summit** ("Política, economia, religião e direito, temas juntos e misturados"). Esta receita vem no começo de cada **"pedido da edição"**, gerado pelo robô da revista, com as notícias que ele aprovou, o texto das reportagens, os dados do mercado e a agenda de amanhã.
+
+**Seu único trabalho é escrever.** Você não diagrama, não gera PDF, não busca fotos, não monta carrossel, não salva no Drive. Um programa faz tudo isso a partir do arquivo que você devolve.
+
+## O que entregar
+
+Um **único arquivo de texto** (`edicao-AAAA-MM-DD.txt`) no formato descrito abaixo, com a edição inteira. Se não conseguir criar arquivo, devolva tudo num único bloco de código, sem nada antes nem depois.
+
+## O que escrever, nesta ordem
+
+1. **Editorial** (500 a 700 palavras): a posição da revista sobre o assunto mais importante do dia. Opinião clara, argumentada, com um quadro "O que esta revista defende" no fim. `autor: The Summit`.
+2. **Brasil** (2 a 3 matérias, 700 a 1.200 palavras cada).
+3. **Rio de Janeiro** (1 matéria, 600 a 900), se houver notícia do Rio no pedido.
+4. **Direito** (1 a 2 matérias, 700 a 1.200).
+5. **Economia e Mercados** (1 a 2 matérias, 700 a 1.000), usando os números do mercado que vêm no pedido.
+6. **Mundo** (2 matérias, 700 a 1.000), sempre com "O impacto para o Brasil".
+7. **Religião** (1 matéria), só se houver notícia no pedido.
+8. **Briefing** (1.200 a 1.800): explica a fundo o tema que mais precisa de contexto, com quadros.
+9. **Agenda de amanhã**: a partir da agenda que vem no pedido, mais os eventos citados nas reportagens.
+
+**Não escreva as colunas.** Elas chegam prontas, escritas pelos colunistas, e o robô coloca na revista sozinho.
+
+Use as editorias sugeridas no pedido como ponto de partida, mas você pode juntar duas notícias numa matéria ou mudar a editoria se fizer mais sentido.
+
+## Regras de apuração (as mais importantes)
+
+- **Use só fatos, números, nomes e citações que estão no pedido.** Se um dado não está nas reportagens enviadas, não escreva. Nunca invente número, data, cargo ou citação.
+- Quando dois veículos divergem, diga isso no texto ("segundo a Folha... já o Valor...").
+- Se o Matheus escreveu uma observação no pedido, siga.
+- Cite em `fontes:` os veículos realmente usados em cada matéria (mínimo 2 quando o pedido tiver 2 ou mais).
+
+## Estilo da revista
+
+- Português do Brasil, frases diretas, tom de revista séria e acessível. Explique siglas na primeira vez.
+- Estrutura das matérias de notícia: abertura com o fato principal; contexto ("Como chegamos aqui"); "O outro lado" sempre que houver dois lados; "O impacto para o Brasil" nas de Mundo e Economia; termine **sempre** com `## O que muda agora`.
+- Intertítulos curtos e informativos.
+- **Nunca use travessão** (— ou –). Use vírgula, dois-pontos ou ponto.
+- Sem emoji, sem exclamação, sem adjetivo de torcida.
+- `numeros:` com 4 números fortes da matéria (só os que estão no pedido).
+- `citacao:` uma frase real de alguém citado nas reportagens.
+- `em_uma_linha:` uma frase que resume por que a notícia importa.
+- `busca_foto:` 2 ou 3 termos para o robô achar fotos livres do assunto, separados por `|`. Use nomes de **lugares, instituições e pessoas públicas**, de preferência em inglês ou como aparecem na Wikipédia (ex.: `Palácio do Planalto | Federal Senate of Brazil | Luiz Inácio Lula da Silva`). Nada genérico como "economia" ou "crise".
+- `foto:` só a descrição do que a foto deveria mostrar, seguida de `| Imagem: a definir` (o robô troca pelo crédito real).
+
+## Capa (bloco EDIÇÃO)
+
+- Use o `numero` e a `data` que vêm no pedido.
+- `capa_manchete`: a frase da matéria mais forte do dia.
+- `capa_destaque`: um número ou palavra curta (ex.: "R$ 5,78"), se fizer sentido.
+- `chamadas`: 4 chamadas no formato `Seção | texto curto`.
+
+## Formato do arquivo
+
+O arquivo tem blocos. Cada bloco começa com uma linha de marcação (`=== EDIÇÃO ===`, `=== MATÉRIA ===`, `=== AGENDA ===`). Dentro de cada bloco vêm os campos (`campo: valor`, um por linha), depois uma linha só com `---`, e depois o texto.
+
+### 1. Bloco da edição (o primeiro do arquivo)
+
+```
+=== EDIÇÃO ===
+numero: 8
+data: 18/11/2026
+dia_coberto: terça-feira, 17 de novembro
+capa_destaque: R$ 5,81
+capa_manchete: O dólar sobe pelo terceiro dia e o Senado adia o ajuste
+capa_foto: Painel de cotações na B3 | Imagem: Reprodução
+chamadas:
+- Brasil | Senado decide hoje quanto sobra do ajuste fiscal
+- Direito | A 6x1 a 30 dias: o que vale sem o Supremo
+- Rio | Na Maré, a 17ª operação do ano fecha 41 escolas
+- Convidado | Henrique Neves e a IA sem euforia
+---
+```
+
+- `capa_destaque`: o número ou a palavra grande da capa (opcional).
+- `capa_foto`: descrição da foto, uma barra `|` e o crédito começando com "Imagem:".
+- `chamadas`: até 4, no formato `seção | texto curto`.
+
+### 2. Um bloco por matéria, na ordem da revista
+
+```
+=== MATÉRIA ===
+secao: Brasil
+etiqueta: Brasil · Senado
+titulo: Senado decide hoje quanto sobra do ajuste fiscal
+linha_fina: Quatro destaques da oposição podem tirar pedaços do PLP 299/2026
+autor: Redação The Summit
+foto: Plenário do Senado Federal | Imagem: Reprodução
+numeros:
+- 45 a 31 | Placar do texto-base
+- R$ 56,1 bi | Ganho estimado em 2027
+- 2% | Novo teto real do gasto, ante 2,5%
+- 41 | Votos da maioria absoluta
+citacao: Todo destaque supressivo, quem tem que colocar os 41 votos não somos nós, são eles. | Eduardo Braga, relator
+em_uma_linha: Se os destaques caírem, o texto vai à Câmara como está.
+fontes:
+- Agência Senado: "Plenário retoma votação de medidas de ajuste fiscal nesta terça" (16/11/2026)
+- Tribuna do Planalto e Agência Pública: autores e conteúdo dos destaques
+---
+O plenário do Senado conclui nesta terça-feira (17) a votação...
+
+Segundo parágrafo...
+
+### O que está nos destaques
+Texto do intertítulo...
+
+:::quadro Os quatro destaques em votação
+- **Lei Kandir.** Retira o adiamento de R$ 12 bi em repasses aos estados.
+- **Previdência.** Separa o limite de R$ 3 bi por ano.
+:::
+
+### O que muda agora
+Primeira frase do que muda...
+```
+
+**Campos:**
+
+| Campo | Obrigatório | O que é |
+|---|---|---|
+| `secao` | sim | Editorial, Brasil, Rio de Janeiro, Direito, Economia e Mercados, Mundo, Religião ou Briefing |
+| `etiqueta` | sim | o chapéu vermelho, ex.: "Brasil · Senado" |
+| `titulo` | sim | |
+| `linha_fina` | sim | uma ou duas frases |
+| `autor` | não | padrão "Redação The Summit"; Editorial = "The Summit"; Coluna = "Matheus Senra" |
+| `foto` | não | `descrição | Imagem: crédito`. Sem foto, a página mostra "Foto a enviar" |
+| `busca_foto` | não | termos para buscar fotos do assunto, separados por `|`, começando pela cena que o título promete (ex.: delivery mais caro → `Entregador de Ifood | Entregador de app`; `NVIDIA Headquarters | Nvidia GPU`). Use palavras que estejam no título ou na linha fina. Elas preenchem o espaço em branco no fim da matéria. Prefira nomes de lugares, instituições e pessoas; em inglês costuma achar mais |
+| `numeros` | não | até 4 linhas `valor | legenda` |
+| `citacao` | não | `frase | autor` |
+| `resumo` | sim (desde 13/12) | texto dos slides de resumo do Instagram (carrossel e post da notícia, `posts.mjs`): 90 a 110 palavras numa linha só, ` // ` separa os 2 parágrafos. Sem ele, os posts usam as primeiras frases do texto. O texto completo continua indo para o site e para o PDF |
+| `em_uma_linha` | não | resumo de uma frase; vira o "Por que importa" do site |
+| `chamada_insta` | não | frase curta e forte que abre o post do Instagram (até 110 letras, sem clickbait, sem travessão). Sem ela, o post abre com o título |
+| `pergunta_insta` | não | tarja vermelha no alto da capa do post da notícia. Uma destas, igual: `Isso vai pesar no seu bolso?`, `Isso mexe nos seus direitos?`, `Quem paga essa conta?` ou `Isso é justo?`. Sem ela, sai pela etiqueta (Seu bolso / Seus direitos) |
+| `pergunta_leitor` | não | pergunta de opinião (até 90 letras, neutra, responde em uma palavra) que fecha a legenda e o último slide do post, para puxar comentário. Sem ela: "E você, o que acha disso?" |
+| `urgente` | não | `sim` só para fato grave e de última hora (morte, prisão, internação, ataque, renúncia, decisão que muda tudo). Ganha o selo 🚨 URGENTE no post. No máximo 1 ou 2 por edição |
+| `fontes` | sim | uma por linha: `Veículo: o que foi usado`. Mínimo 2 |
+
+**Texto da matéria (depois do `---`):**
+- Parágrafos separados por uma linha em branco.
+- Intertítulo: `## Título do intertítulo` (vira negrito no começo do parágrafo seguinte).
+- Termine com `## O que muda agora`.
+- Quadro: entre `:::quadro Título` e `:::`, com itens começando com `- ` ou `1. `. Use `**negrito**` no começo do item, se quiser.
+- Entrevista (Convidado): cada pergunta como `## 1. Pergunta?` e a resposta nos parágrafos seguintes.
+- **Nunca use travessão** (— ou –).
+
+### 3. Bloco da agenda (o último)
+
+```
+=== AGENDA ===
+---
+- **Senado, 14h:** votação dos destaques do PLP 299/2026
+- **Nvidia:** balanço do 3º trimestre após o fechamento
+```
+
+## Exemplo real de matéria da revista (siga o tom e a estrutura)
+
+```
+=== MATÉRIA ===
+secao: Direito
+etiqueta: STF · Execução penal
+titulo: Moraes: o lugar de cumprimento da pena não é sede de partido
+linha_fina: O ministro negou visitas de Valdemar Costa Neto, Rogério Marinho e Tereza Cristina a Jair Bolsonaro, com base na suspensão dos direitos políticos do condenado
+autor: Redação The Summit
+foto: O ministro Alexandre de Moraes, no Supremo Tribunal Federal | Imagem: Valor Econômico
+busca_foto: Supremo Tribunal Federal plenário | Alexandre de Moraes
+numeros:
+- Art. 15, III | Constituição Federal
+- 27a 3m | pena de Bolsonaro
+- 13 nov | pedido da defesa
+- 3 | visitas negadas
+citacao: Autorizar os encontros transformaria o local de cumprimento da pena em “extensão de sede partidária”. | Alexandre de Moraes
+em_uma_linha: Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+fontes:
+- Metrópoles: “Moraes vê motivo político ao negar visita de Marinho e Tereza a Bolsonaro”
+- Gazeta do Povo e ND Mais: decisão sobre as visitas
+---
+O ministro Alexandre de Moraes, do Supremo Tribunal Federal, negou o pedido da defesa de Jair Bolsonaro para que o ex-presidente recebesse, na residência onde cumpre prisão domiciliar humanitária, o presidente nacional do PL, Valdemar Costa Neto, e os senadores Rogério Marinho (PL-RN) e Tereza Cristina (PP-MS). O pedido foi apresentado na sexta-feira (13); a decisão foi divulgada nesta segunda-feira (16). Bolsonaro cumpre pena de 27 anos e 3 meses por liderar a trama golpista julgada pela Primeira Turma, e Moraes é o relator da execução.
+
+## Os fundamentos
+
+A defesa não detalhou o objetivo dos três encontros. Para Moraes, porém, é fato público que as reuniões permitiriam a Bolsonaro participar diretamente da coordenação e da decisão sobre a candidatura do PL à presidência do Senado, cuja eleição está marcada para fevereiro de 2027. Marinho e Tereza Cristina disputam a posição de nome da oposição contra a recondução de Davi Alcolumbre (União-AP). O ministro concluiu que os pedidos têm “nítida motivação político-partidária” e ultrapassam finalidades pessoais ou humanitárias.
+
+A base legal é o artigo 15, inciso III, da Constituição, que suspende os direitos políticos enquanto durarem os efeitos de condenação criminal transitada em julgado. Segundo a decisão, a prisão domiciliar humanitária, que substituiu o regime fechado por razões de saúde, não afasta essas restrições. Autorizar as visitas equivaleria a permitir o exercício parcial de direitos políticos durante a pena, o que contraria o texto constitucional. Daí a frase que resume o despacho: o lugar de cumprimento da pena não pode se tornar “extensão de sede partidária”.
+
+## Como chegamos aqui
+
+As visitas a Bolsonaro estão submetidas a autorização judicial prévia e individualizada. Moraes já havia rejeitado, em ocasiões anteriores, pedidos de acesso livre e contínuo de aliados e de filhos do ex-presidente à residência, mantendo uma lógica semelhante à dos estabelecimentos prisionais, com controle de entrada e janelas de visitação. Ao mesmo tempo, autorizou encontros pontuais, inclusive com políticos, quando entendeu não haver desvio de finalidade. A nova decisão fixa um critério mais claro: reuniões sobre sucessão no Senado ou outros temas eleitorais e partidários estão vedadas.
+
+## O outro lado
+
+Até o fechamento desta edição, a defesa de Bolsonaro e o PL não haviam comentado a decisão. Em despachos anteriores de restrição a visitas, Rogério Marinho classificou as medidas como “clara interferência no jogo político” e “desproporcionais”, argumento que a oposição costuma associar à crítica de que o Supremo amplia, por decisão monocrática, restrições não previstas em lei. Defensores da decisão lembram que a suspensão dos direitos políticos é efeito automático da condenação, previsto na própria Constituição, e não uma pena adicional.
+
+## O efeito prático
+
+A decisão tem três consequências. Para a defesa, novos pedidos de visita precisarão explicitar finalidade pessoal, familiar, religiosa ou jurídica. Para o PL, a escolha do candidato à presidência do Senado terá de ser feita sem a participação presencial de seu principal líder. E, para a jurisprudência, o despacho delimita o alcance do artigo 15, III, na execução penal: a suspensão dos direitos políticos alcança também a articulação partidária, e não apenas o direito de votar e ser votado.
+
+## O que muda agora
+
+A defesa pode recorrer ao plenário ou à Primeira Turma por agravo regimental. Em paralelo, segue no Supremo a revisão criminal proposta pela defesa, que o ministro Kassio Nunes Marques levou ao plenário com parecer contrário da Procuradoria-Geral da República. Na política, a decisão tende a acelerar a definição de um nome único da oposição no Senado, que agora terá de ser costurado sem Bolsonaro na sala.
+
+:::quadro O que diz a Constituição
+- **Art. 15, III:** É vedada a cassação de direitos políticos, cuja perda ou suspensão só se dará nos casos de condenação criminal transitada em julgado, enquanto durarem seus efeitos.
+- **Na decisão:** a prisão domiciliar humanitária não afasta essa suspensão.
+- **Próximo passo:** a defesa pode recorrer por agravo regimental.
+:::
+```
+
+
+########## PARTE 2 · MATERIAL DE HOJE ##########
+
+numero: 36
+data: 01/01/2027
+dia_coberto: quinta-feira, 31 de dezembro
+
+=== MERCADO (fechamento de hoje) ===
+| Indicador | Valor | Variação | Fonte |
+|---|---|---|---|
+| Dólar PTAX (venda) | R$ 5,6768 | +0,00% sobre 30/12/2026 | Banco Central, 31/12/2026 |
+| Dólar comercial | R$ 5,7164 | +0,19% | Yahoo Finanças (teste), 20h18 |
+| Ibovespa | 168.104 pontos | -0,07% | Yahoo Finanças (teste), 18h20 |
+| Selic (meta) | 13,75% ao ano | | Banco Central |
+| IPCA em 12 meses | 4,82% | | Banco Central, referência 11/2026 |
+
+=== NOTÍCIA 1 · editoria sugerida: Brasil ===
+Título: Gleisi Hoffmann revela retirada de tumor do intestino: 'Agora eu volto à ativa'
+Deram: G1, CNN Brasil, Estadão, Folha, Valor (5 veículos)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: Gleisi Hoffmann revela retirada de tumor do intestino A deputada Gleisi Hoffmann (PT-PR) revelou nesta quinta-feira (31) que passou por uma cirurgia de emergência para a retirada de um tumor no intestino e concluiu, neste mês de dezembro, um tratamento com quimioterapia. Em vídeo publicado no Instagram, a petista afirmou que o tumor foi retirado integralmente, mas que, por precaução e em razão da agressividade do tumor, recebeu orientação médica para se submeter a quatro sessões de quimioterapia. A parlamentar anunciou que retomará as atividades políticas e que estará presente na cerimônia de...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/31/gleisi-hoffmann-revela-retirada-de-tumor-do-intestino-agora-eu-volto-a-ativa.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/politica/gleisi-anuncia-que-passou-por-uma-cirurgia-de-emergencia-para-retirada-de-tumor-no-intestino-correu-tudo-bem/ | Estadão: https://www.estadao.com.br/politica/gleisi-hoffmann-revela-cirurgia-de-emergencia-para-retirada-de-tumor-volto-a-ativa-npr/ | Folha: https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/poder/2026/12/gleisi-diz-que-tirou-tumor-do-intestino-e-que-encerrou-quimioterapia.shtml
+
+--- Texto da reportagem (G1) ---
+A deputada Gleisi Hoffmann revelou nesta quinta-feira (31) ter realizado cirurgia de emergência para retirar tumor no intestino. Ela concluiu o tratamento de quimioterapia em dezembro.
+
+A parlamentar anunciou seu retorno às atividades políticas na terça-feira (5). Ela agradeceu o suporte de médicos, de seu companheiro e do presidente Lula durante o tratamento.
+
+A petista assumirá em janeiro de 2027 o Ministério do Desenvolvimento e Assistência Social. Ela substituirá Wellington Dias, que retornará ao Senado.
+
+A deputada Gleisi Hoffmann (PT-PR) revelou nesta quinta-feira (31) que passou por uma cirurgia de emergência para a retirada de um tumor no intestino e concluiu, neste mês de dezembro, um tratamento com quimioterapia.
+
+Em vídeo publicado no Instagram, a petista afirmou que o tumor foi retirado integralmente, mas que, por precaução e em razão da agressividade do tumor, recebeu orientação médica para se submeter a quatro sessões de quimioterapia. A parlamentar anunciou que retomará as atividades políticas e que estará presente na cerimônia de posse do presidente Lula na terça-feira (5).
+
+“Correu tudo bem, o tumor foi retirado e não ficou nenhum vestígio no organismo. Mas o médico, por precaução e considerar que o tumor, mesmo pequeno, era agressivo, pediu para eu fazer um protocolo de quatro quimioterapias. A última terminou agora, nesse mês de dezembro”, afirmou.
+
+Gleisi disse que decidiu tornar públicoo assunto somente após a conclusão do tratamento. A futura ministra não informou quando recebeu o diagnóstico nem quando foi submetida à cirurgia.
+
+No vídeo, ela agradeceu à equipe médica responsável pelo tratamento, em especial à médica Ludhmila Hajjar, e ao companheiro, o deputado federal Lindbergh Farias (PT-RJ), que a acompanhou durante o período.
+
+Gleisi também agradeceu ao presidente Lula (PT) e à primeira-dama, Janja da Silva, pelo apoio durante o tratamento.
+
+“Minha solidariedade a todos e todas que se submetem a uma quimioterapia ou radioterapia. É bem difícil. Mal-estar constante, indisposição, vontade de ficar recolhida. Enfim, é um tratamento que temos de agradecer por existir. Mas que, ao mesmo tempo, é difícil de enfrentar”, disse.
+
+A petista também falou sobre a participação no próximo governo Lula e agradeceu ao presidente pela confiança.
+
+“E eu volto com um grande desafio e uma grande honra também. Assumir um ministério que é uma das razões da nossa existência política. Agradeço a confiança do presidente Lula. E peço a Deus que me dê clareza e discernimento de fazer o melhor trabalho possível”, afirmou.
+
+Gleisi Hoffmann, futura ministra do Desenvolvimento e Assistência Social, Família e Combate à Fome — Foto: Ricardo Stuckert/PR
+
+No dia 23 de dezembro, Lula anunciou Gleisi Hoffmann como ministra do Desenvolvimento e Assistência Social, Família e Combate à Fome. A petista assumirá o cargo em janeiro de 2027. Ela substituirá Wellington Dias, que retomará sua cadeira no Senado e será líder do governo na Casa .
+
+Com a escolha, o ministério que tem como principal programa o Bolsa Família permanecerá sob o comando do PT.
+
+Ex-presidente do partido, Gleisi ficaria sem cargo público em 2027 após perder a disputa pelo Senado no Paraná. Com a indicação do presidente, a deputada retornará à Esplanada dos Ministérios.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Mega da Virada: bolão que apostou mais de R$ 11 milhões tem mais de 1,5 mil participantes e cotas de até R$ 156 mil
+
+Do BBB para a vida! Ex-participantes se reencontram e celebram Réveillon juntos; veja lista
+
+É hoje! Mega da Virada sorteia prêmio bilionário às 11h; veja onde assistir
+
+Temporais no RS deixam 2 mortos e 17 feridos; 900 mil pessoas já foram afetadas
+
+Fux propõe acabar com Turmas do STF e limitar decisões individuais de ministros
+
+--- Texto da reportagem (CNN Brasil) ---
+A ex-ministra das Relações Institucionais Gleisi Hoffmann (PT-PR) anunciou pelas redes sociais nesta quinta-feira (31), que precisou passar por uma cirurgia de emergência para retirada de um tumor no intestino.
+
+Em vídeo, a deputada federal disse que, após retirar o tumor, os médicos optaram pela realização de quatro sessões de quimioterapia , que foram finalizadas neste mês.
+
+" A última terminou agora no mês de dezembro. Eu quero agradecer a toda equipe médica que me atendeu, mas especialmente a doutora Ludhimila Hajjar, que mais uma vez ajudou a salvar a minha vida ", afirmou a parlamentar.
+
+"Queria falar publicamente sobre isso só quando terminasse o tratamento e terminou, minha solidariedade a todos e todas que se submetem a uma quimioterapia ou radioterapia é bem difícil, mal estar constante, vontade de ficar recolhida, enfim, é um tratamento que temos que agradecer por existir, mas que ao mesmo tempo, é difícil de enfrentar", completou.
+
+Na publicação, Gleisi comentou sobre o anúncio do presidente Luiz Inácio Lula da Silva (PT) , que oficializou o nome dela para o ministério do Desenvolvimento Social no próximo mandato .
+
+"Agora eu volto à ativa, vamos nos encontrar na posse do presidente Lula, comemorar essa enorme vitória do povo brasileiro que tem um quarto mandato". (...) "Agradeço a confiança do presidente Lula e peço a Deus que me de clareza e discernimento de honrar a dignidade do povo brasileiro", finalizou.
+
+=== NOTÍCIA 2 · editoria sugerida: Mundo ===
+Título: Trump avalia retomar ataques de grande escala contra Irã
+Deram: Folha, Valor, CNN Brasil, InfoMoney (4 veículos)
+Polêmica: 🔥 (ataque)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O presidente dos Estados Unidos , Donald Trump , está ponderando retomar grandes ataques militares contra o Irã , disseram autoridades americanas e de Israel , após semanas de frustração com as ofensivas iranianas no estreito de Hormuz e a ausência de resposta de Teerã às negociações diplomáticas.
+Links: Folha: https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/trump-avalia-retomar-ataques-de-grande-escala-contra-ira.shtml | Valor: https://valor.globo.com/mundo/noticia/2026/12/31/ir-diz-estar-pronto-para-nova-guerra-enquanto-trump-avalia-retomar-ataques.ghtml | CNN Brasil: https://www.cnnbrasil.com.br/economia/money/mercado/petroleo-sobe-7-enquanto-trump-avalia-retomar-ataques-ao-ira/ | InfoMoney: https://www.infomoney.com.br/mundo/ira-diz-estar-pronto-para-nova-guerra-enquanto-trump-avalia-retomar-ataques/
+
+--- Texto da reportagem (Folha) ---
+Nascido em Jundiaí . Fez parte do 67º Programa de Treinamento em Jornalismo Diário da Folha , na terceira turma exclusiva para profissionais negros, em 2023. Foi repórter de Economia e de Especiais . Integrou a equipe que produziu o caderno impresso da Copa 2026 . é redator da editoria do Impresso . Escreve sobre economia, cotidiano, política, games e temas diversos. \r\n", "image": "https://f.i.uol.com.br/fotografia/2024/04/24/171398588966295961bd0f4_1713985889_1x1_xs.jpg", "sameAs": ["https://www1.folha.uol.com.br/autores/vinicius-barboza.shtml"], "workLocation": { "@type": "Place", "name": "São Paulo" } }], "publisher": { "@type": "NewsMediaOrganization", "@id" : "https://www1.folha.uol.com.br#organization", "name": "folha.uol.com.br", "url": "https://www.folha.uol.com.br/", "logo": { "@type": "ImageObject", "url": "https://f.i.uol.com.br/hunting/folha/1/amp/logo.png", "width": 600, "height": 60 }, "sameAs": [ "https://www.facebook.com/folhadesp", "https://x.com/folha", "https://www.instagram.com/folhadespaulo/", "https://www.linkedin.com/company/folha-de-spaulo/", "https://www.youtube.com/channel/UCmYuiV9wAR3i8p19Ygc7izg" ], "ethicsPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "diversityPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "correctionsPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/erramos.shtml", "ownershipFundingInfo": "https://www1.folha.uol.com.br/institucional/", "foundingDate": "1921-02-19", "masthead": "https://www1.folha.uol.com.br/institucional/expediente.shtml", "missionCoveragePrioritiesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/sua-excelencia-o-consumidor-de-noticias.shtml", "verificationFactCheckingPolicy": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/conduta.shtml", "unnamedSourcesPolicy": "https://temas.folha.uol.com.br/projeto-editorial-da-folha/projeto-editorial-folha-de-s-paulo/principios-editoriais.shtml", "actionableFeedbackPolicy": "https://www1.folha.uol.com.br/falecomafolha/", "diversityStaffingReport": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/politica-de-diversidade.shtml", "contactPoint": [{ "@type": "ContactPoint", "contactType": "Newsroom Contact", "url": "https://www1.folha.uol.com.br/falecomafolha/" },{ "@type": "ContactPoint", "contactType": "Public Engagement", "url": "https://www1.folha.uol.com.br/falecomafolha/" }] }, "publishingPrinciples": "https://temas.folha.uol.com.br/folha-projeto-editorial/manual-de-redacao-conduta/atuacao-profissional.shtml" , "isAccessibleForFree": false, "hasPart": { "@type": "WebPageElement", "isAccessibleForFree": false, "cssSelector": ".j-paywall" }, "isPartOf": { "@type": [ "CreativeWork", "Product" ], "name": "Folha de S.Paulo", "productID": "folha.uol.com.br:news" } } (window.dataLayer = window.dataLayer || []).push({ "pageType": "article", "articleId": "1886056419102896", "articlePublishTime": "2026-12-31T00:10:00Z", "articleSource": "Folha de S.Paulo", "articleType": "ReportageNewsArticle", "author": "Vinícius Barboza", "categories": "Mundo", "hierarchy": "/mundo/", "section": "Mundo", "mediaType": "", "characterCount": "", "wordCount": "", "paragraphCount": "", "publicationName": "Folha de S.Paulo" }) Últimas notícias Gostaria de receber as principais notícias do Brasil e do mundo?
+
+Acesse os artigos do assunto seguido na Minha Folha , sua área personalizada
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+Você tem 7 acessos por dia para dar de presente. Qualquer pessoa que não é assinante poderá ler.
+
+O presidente dos Estados Unidos , Donald Trump , está ponderando retomar grandes ataques militares contra o Irã , disseram autoridades americanas e de Israel , após semanas de frustração com as ofensivas iranianas no estreito de Hormuz e a ausência de resposta de Teerã às negociações diplomáticas.
+
+Trump ainda não tomou uma decisão e, em vários momentos de 2026, considerou retomar os ataques e depois recuou. O Pentágono há muito tempo tem uma série de opções prontas para o presidente, mas a intensidade e o momento exatos dos planos que o republicano está considerando não estão claros.
+
+Altos funcionários do governo Trump se reuniram nesta quarta-feira (30) em Mar-a-Lago, a residência do presidente na Flórida, para discutir as opções. O vice-presidente J. D. Vance e outros oficiais se reuniram no início da semana em Cincinnati, onde Vance tem uma residência, com o novo conselheiro de segurança nacional de Israel, Nitzan Alon, e outras autoridades israelenses.
+
+Israel recebeu atualizações indicando que os EUA poderiam lançar um grande ataque, disseram autoridades de defesa locais. Na última semana, o Exército israelense foi aumentando de forma gradual seu nível de prontidão e está em alerta máximo.
+
+Durante grande parte do período desde que um cessar-fogo frouxo entrou em vigor, a pressão para a retomada das grandes operações de combate veio principalmente de Israel. Mas desde que os eleitores derrubaram Binyamin Netanyahu e um novo governo israelense sob o primeiro-ministro Gadi Eisenkot assumiu o poder em dezembro, a dinâmica mudou, com Trump agora liderando a discussão sobre a realização de uma nova rodada de ataques, afirmaram autoridades dos dois países.
+
+Receba no seu email uma seleção semanal com o que de mais importante aconteceu no mundo
+
+--- Texto da reportagem (Valor) ---
+O Irã afirmou nesta quinta-feira que está pronto para um retorno à guerra total, depois que as principais autoridades de segurança do presidente dos Estados Unidos, Donald Trump, se reuniram para discutir os próximos passos do conflito no Oriente Médio.
+
+“Não nos ameacem. Estamos prontos para a guerra, mais prontos do que em qualquer momento anterior”, disse o ministro das Relações Exteriores, Abbas Araqchi, dez meses após o início da guerra com os ataques dos EUA e de Israel ao Irã.
+
+O conflito se transformou em um impasse prolongado e, com o fim do ano se aproximando, os portos iranianos continuam bloqueados, os petroleiros ainda são alvos no Estreito de Ormuz e as cidades da Arábia Saudita seguem sofrendo ataques dos houthis, aliados de Teerã no Iêmen.
+
+A guerra também causou uma crise energética global que elevou a inflação para os consumidores em todo o mundo. Os preços do petróleo subiram nesta quinta-feira, após notícias de que Trump estaria considerando retomar as ações militares.
+
+Trump tem alertado repetidamente que poderia retomar os ataques ao Irã e, na quarta-feira, em Mar-a-Lago, na Flórida, autoridades de segurança nacional discutiram opções, segundo duas pessoas a par das conversas.
+
+Isso ocorre menos de uma semana depois que Trump lançou ataques contra Cuba, recusando-se a descartar novas ações. Em ambos os conflitos, o governo dos EUA expressou esperança de derrubar antigos adversários, mas nem Teerã nem Havana deram sinais de capitulação.
+
+Órgãos pedem agilidade na retomada do serviço e atendimento mais eficiente para a população, após disparada de reclamações na última quinzena do ano
+
+Indicado para substituir ministra no MMA, Viana destaca trajetória conjunta com Marina no Acre, nos anos 80
+
+A partir de 1º de março começam a ser cobrados CBS, IBS e Imposto Seletivo
+
+Dow Jones recua 0,88% no último pregão do ano, enquanto S&P 500 cai 0,90%; Nasdaq cede 0,96%
+
+Ex-Banqueiro foi levado ao hospital DF Star na segunda, após sentir dores abdominais
+
+Executivo presidiu companhia no fim dos anos 70 e coordenou Plano 95, voltado à expansão do setor elétrico brasileiro
+
+Indicada para assumir Ministério do Desenvolvimento e Assistência Social, deputada diz que fará primeira aparição pública após tratamento na posse, dia 5 de janeiro
+
+Ex-ministros indicados para concorrer no maior colégio eleitoral não foram indicados para nova Esplanada
+
+=== NOTÍCIA 3 · editoria sugerida: Direito ===
+Título: Fachin diz que confiança do povo no Judiciário depende da conduta de magistrados, defende ética e regras claras de remuneração
+Deram: G1, Valor (2 veículos)
+Polêmica: 🔥🔥 (impunidade, corrupção, critica)
+GRANDE DO DIA: 📰 muitos veículos já deram. Use no máximo 2 destas na edição.
+Resumo: O presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin, afirmou, em uma mensagem de fim de ano, que a confiança da sociedade no Judiciário "depende da conduta de seus integrantes" e da "integridade na administração de recursos públicos". No texto, divulgado nesta quinta (31), no encerramento de 2026, o magistrado coloca a ética no centro da agenda do Judiciário e defende a aprovação de uma lei para padronizar os salários da categoria, além de reforçar a necessidade de contenção e respeito aos limites constitucionais de cada Poder. Para Fachin, a independência da magistratura não...
+Links: G1: https://g1.globo.com/politica/noticia/2026/12/31/em-mensagem-de-fim-de-ano-fachin-diz-que-confianca-da-sociedade-no-judiciario-depende-da-conduta-de-juizes.ghtml | Valor: https://valor.globo.com/politica/noticia/2026/12/31/fachin-defende-colegialidade-e-modernizao-do-judicirio-em-mensagem-de-fim-de-ano.ghtml
+
+--- Texto da reportagem (G1) ---
+O presidente do STF, Edson Fachin, afirmou nesta quinta-feira (31) que a confiança no Judiciário depende da conduta de seus integrantes.
+
+Ele divulgou uma mensagem de fim de ano, na qual lista metas e desafios do Poder Judiciário para 2027.
+
+O magistrado colocou a ética no centro da agenda. Ele defendeu uma lei federal para padronizar os salários da categoria e respeitar limites constitucionais.
+
+O ministro ressaltou a necessidade de priorizar decisões em grupo. A posição surge após conflitos causados por decisões individuais em 2026.
+
+Na última segunda-feira (28) Fachin encaminhou proposta para alterar o regimento. O texto impede que um ministro derrube decisões individuais de colegas.
+
+O presidente do Supremo Tribunal Federal ( STF ), ministro Edson Fachin , afirmou, em uma mensagem de fim de ano, que a confiança da sociedade no Judiciário "depende da conduta de seus integrantes" e da "integridade na administração de recursos públicos".
+
+No texto, divulgado nesta quinta (31), no encerramento de 2026, o magistrado coloca a ética no centro da agenda do Judiciário e defende a aprovação de uma lei para padronizar os salários da categoria, além de reforçar a necessidade de contenção e respeito aos limites constitucionais de cada Poder.
+
+Para Fachin, a independência da magistratura não pode ser separada de deveres como integridade, transparência e prestação de contas.
+
+"A confiança da sociedade no Poder Judiciário depende da conduta de seus integrantes, da qualidade de suas decisões, da integridade na administração dos recursos públicos e da observância estrita de sua competência", afirmou Fachin no documento.
+
+🔎O STF enfrenta uma crise sem precedentes após investigações sobre o Banco Master revelarem supostos contatos do banqueiro Daniel Vorcaro com ministros, como Alexandre de Moraes, Dias Toffoli, Kassio Nunes Marques e André Mendonça . Os ministros negam irregularidades.
+
+Em outro trecho, Fachin trata do funcionamento do Supremo. Sem citar episódios específicos na carta, Fachin ressaltou a necessidade de priorizar as decisões em grupo na Corte.
+
+"No Supremo Tribunal Federal, cumpre fortalecer a colegialidade, aprimorar os procedimentos decisórios, dar respostas aos desafios presentes, e assegurar a estabilidade e a coerência", afirmou.
+
+A afirmação ocorre na esteira de uma série de conflitos recentes envolvendo decisões individuais (monocráticas) de ministros do STF, que acirraram tensões internas no tribunal ao longo do segundo semestre de 2026.
+
+Em setembro de 2026, por exemplo, o ministro André Mendonça determinou o afastamento da cúpula da Polícia Federal, incluindo o diretor-geral Andrei Rodrigues , e, na sequência, o ministro Flávio Dino concedeu liminar ordenando a imediata reintegração dos diretores .
+
+Como os integrantes da Corte têm a mesma hierarquia, o impasse levou Fachin a intervir para suspender ambas as decisões .
+
+Neste mês de dezembro, uma nova disputa colocou alas do tribunal em rota de colisão quando o ministro Luiz Fux suspendeu uma decisão de Flávio Dino e liberou a diplomação de Deltan Dallagnol pela Justiça Eleitoral.
+
+O episódio levou o ministro Gilmar Mendes a criticar o excesso de decisões individuais e a propor a proibição de liminares que derrubem determinações de colegas.
+
+Na última segunda-feira (28), Fachin encaminhou aos demais ministros uma proposta para alterar o regimento interno do STF .
+
+O texto busca impedir que um ministro derrube ou suspenda decisões individuais de outro colega e prevê que pedidos de vista não travem a deliberação provisória do colegiado sobre decisões conflitantes.
+
+A medida será analisada pelos colegas e por uma comissão de três ministros antes de ir à votação em sessão administrativa.
+
+Presidente do Supremo Tribunal Federal (STF), ministro Edson Fachin. — Foto: Antonio Augusto/STF
+
+O documento também elenca prioridades de modernização do sistema de Justiça, como:
+
+reduzir a demora processual e ampliar o acesso à Justiça adotar linguagem cidadã e estimular a solução consensual de conflitos promover o uso responsável da inteligência artificial atuar na proteção de meninas e mulheres contra a violência, com prevenção, acolhimento e responsabilização de agressores frear a impunidade, enfrentar a criminalidade organizada e combater a corrupção, observando o devido processo legal
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Mega da Virada: bolão que apostou mais de R$ 11 milhões tem mais de 1,5 mil participantes e cotas de até R$ 156 mil
+
+Do BBB para a vida! Ex-participantes se reencontram e celebram Réveillon juntos; veja lista
+
+É hoje! Mega da Virada sorteia prêmio bilionário às 11h; veja onde assistir
+
+Temporais no RS deixam 2 mortos e 17 feridos; 900 mil pessoas já foram afetadas
+
+Fux propõe acabar com Turmas do STF e limitar decisões individuais de ministros
+
+--- Texto da reportagem (Valor) ---
+O presidente do Supremo Tribunal Federal (STF) e do Conselho Nacional de Justiça (CNJ), ministro Edson Fachin, divulgou nesta quinta-feira (31) mensagem de fim de ano do Poder Judiciário em que defende a modernização da Justiça, o diálogo entre os Poderes e o respeito às atribuições de cada um. O ministro destaca entre as prioridades para 2027 o fortalecimento da colegialidade no Supremo e o aprimoramento dos procedimentos decisórios.
+
+O ano de 2026 terminou no STF com uma “batalha de liminares” entre seus ministros em torno da diplomação de Deltan Dallagnol (Novo-PR). Também foi o ano em que a Corte realizou uma sessão conturbada sobre a possível abertura de investigação de um de seus ministros no contexto das investigações sobre o Banco Master.
+
+Na mensagem de fim de ano, Fachin defende a ética na atuação da magistratura e a construção de uma lei federal que estabeleça regras “claras e uniformes” para a remuneração, tendo em vista o cumprimento do teto constitucional.
+
+Segundo Fachin, o Brasil vivencia uma transformação do Estado e de suas relações com a sociedade e o Judiciário não está à margem disso. “O país necessita de um choque republicano que reafirme as atribuições constitucionais de cada Poder e restabeleça a centralidade da contenção no exercício da autoridade. À política o que é da política; ao Direito o que é do Direito”, afirma na mensagem.
+
+Nesse contexto, segundo Fachin, mudar e modernizar são uma necessidade, mediante diálogo com os demais Poderes. “No Supremo Tribunal Federal, cumpre fortalecer a colegialidade, aprimorar os procedimentos decisórios, dar respostas aos desafios presentes, e assegurar a estabilidade e a coerência. Defender a Constituição significa reconhecer tanto os poderes quanto as fronteiras que ela estabelece”, afirmou.
+
+Ainda segundo o ministro, a ética “deve ocupar lugar central nessa agenda”. “A independência da magistratura é indissociável dos deveres de integridade, transparência e prestação de contas”, afirmou.
+
+De acordo com a mensagem, no CNJ deve ser feito o aprimoramento da governança, na gestão dos recursos públicos, na efetividade dos mecanismos de conformidade dos precatórios e na fiscalização do cumprimento dos deveres funcionais.
+
+Fachin também citou a necessidade de reduzir a morosidade processual, ampliar o acesso à Justiça, adotar a linguagem cidadã, estimular a solução consensual dos conflitos e promover o uso responsável da inteligência artificial. Ainda segundo o ministro, a efetividade da jurisdição exige ações de proteção de mulheres contra a violência e atuação para frear a impunidade, enfrentar a criminalidade organizada e combater a corrupção. “Segurança pública, cumprimento da lei penal e proteção dos direitos humanos são deveres complementares”, afirmou.
+
+Nessa semana, Fachin encaminhou aos ministros da Corte uma proposta preliminar de emenda regimental para fortalecer a colegialidade no Tribunal e aperfeiçoar o procedimento de referendo das medidas cautelares. A Corte viveu nesse fim de ano uma “batalha de liminares”, que levou o decano, ministro Gilmar Mendes, a elaborar uma proposta para lidar com a situação, assim como Fachin.
+
+Em outra nota divulgada hoje, a presidência do STF informou que, por sua iniciativa, desde junho de 2026 o Centro de Estudos Constitucionais (CESTF) desenvolve estudos e promove debates sobre a modernização do sistema de justiça brasileiro, compreendidos o Poder Judiciário e as funções essenciais à Justiça.
+
+Em junho foi instituído um Grupo de Estudos de natureza consultiva para elaborar diagnósticos, examinar experiências nacionais e estrangeiras, promover o diálogo institucional e acadêmico e sistematizar propostas destinadas ao aperfeiçoamento da organização e do funcionamento do sistema de justiça.
+
+Entre os assuntos examinados pelo Grupo ao longo do ano estão o funcionamento dos tribunais superiores, a colegialidade, a redução da morosidade processual e o regime de precatórios, entre outros.
+
+Segundo a presidência, o trabalho desenvolvido em 2026 será base para a formulação, em 2027, de medidas administrativas, regimentais, legislativas e constitucionais, observadas as competências de cada instituição e de cada Poder. O desafio no próximo ano, segundo o STF, será converter estudos e propostas em medidas concretas, com definição de responsabilidades, prazos, metas e mecanismos de acompanhamento.
+
+Ainda segundo a nota da presidência, a modernização do sistema de justiça não se esgota na reforma do Poder Judiciário, mas inclui o exame de suas instituições, normas e resultados. O objetivo, segundo Fachin, deve ser reduzir o tempo de tramitação dos processos, ampliar o acesso à Justiça, assegurar a efetividade das decisões, fortalecer a integridade das instituições e conferir segurança jurídica.
+
+“A reforma deve ser construída com o Poder Judiciário, e não contra ele, mediante diálogo com os demais Poderes da República, as funções essenciais à Justiça e a sociedade civil”, afirma Fachin, na nota.
+
+A Reforma do Judiciário, destacada pelo presidente Luiz Inácio Lula da Silva durante a reeleição, voltou aos holofotes com a definição, nesta semana, do advogado e coordenador do Grupo Prerrogativas, Marco Aurélio de Carvalho (PT), para assumir o Ministério da Justiça. A reforma também é uma bandeira do advogado.
+
+Órgãos pedem agilidade na retomada do serviço e atendimento mais eficiente para a população, após disparada de reclamações na última quinzena do ano
+
+Indicado para substituir ministra no MMA, Viana destaca trajetória conjunta com Marina no Acre, nos anos 80
+
+A partir de 1º de março começam a ser cobrados CBS, IBS e Imposto Seletivo
+
+Dow Jones recua 0,88% no último pregão do ano, enquanto S&P 500 cai 0,90%; Nasdaq cede 0,96%
+
+Ex-Banqueiro foi levado ao hospital DF Star na segunda, após sentir dores abdominais
+
+Executivo presidiu companhia no fim dos anos 70 e coordenou Plano 95, voltado à expansão do setor elétrico brasileiro
+
+=== NOTÍCIA 4 · editoria sugerida: Brasil ===
+Título: Troca de presentes? Procon-SP orienta consumidores sobre direitos após compras no Natal
+Deram: Procon-SP (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (procon, consumidor). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: notícias & releases Troca de presentes? Procon-SP orienta consumidores sobre direitos após compras no Natal Compras online permitem desistência em até sete dias; nas lojas físicas, a troca de presentes depende das condições oferecidas pelo estabelecimento Publicado em Depois do Natal, aumentam as dúvidas dos consumidores sobre a possibilidade de desistir de uma compra ou […]
+Links: Procon-SP: https://www.procon.sp.gov.br/troca-de-presentes-procon-sp-orienta-consumidores-sobre-direitos-apos-compras-no-natal/
+
+--- Texto da reportagem (Procon-SP) ---
+Rua Conselheiro Furtado, n.º 503 - Liberdade São Paulo/SP - CEP: 01511-000 Atendimento das 9h às 17h (necessário agendamento)
+
+Rua Conselheiro Furtado, n.º 503 - Liberdade São Paulo/SP - CEP: 01511-000 Atendimento das 9h às 17h (necessário agendamento)
+
+Depois do Natal, aumentam as dúvidas dos consumidores sobre a possibilidade de desistir de uma compra ou trocar produtos que não agradaram, não serviram ou foram adquiridos para presentear alguém. O Procon-SP orienta que existem diferenças entre o direito de arrependimento e a troca de produtos, com regras específicas conforme a modalidade da compra e a existência de problemas na mercadoria.
+
+Nas compras realizadas fora do estabelecimento comercial, o consumidor tem direito de arrependimento e pode desistir da aquisição em até sete dias, sem precisar apresentar justificativa – afinal, não teve acesso direto ao produto em mãos. O prazo começa a contar da assinatura do contrato ou do recebimento do produto, conforme o caso. Nessas situações, o consumidor tem direito à devolução integral dos valores pagos, inclusive eventuais despesas com frete, sem cobrança de multa ou encargos. A desistência deve ser formalizada nos canais de atendimento do fornecedor.
+
+Já nas compras presenciais, realizadas em lojas físicas, não existe previsão legal do direito ao arrependimento por simples mudança de ideia. Se o produto não apresentar problemas, o estabelecimento não é obrigado a aceitar a devolução ou realizar a troca por motivos como tamanho inadequado, cor, modelo ou preferência pessoal.
+
+No entanto, muitas lojas oferecem essa possibilidade como forma de bom relacionamento com os clientes. Assim, uma vez anunciadas, as condições devem ser respeitadas. O consumidor precisa ser informado previamente sobre o prazo para a troca e eventuais exigências, como apresentação da nota fiscal ou etiqueta, conservação do produto sem sinais de uso e disponibilidade de estoque.
+
+É comum, após as festas de fim de ano, que consumidores procurem as lojas para trocar roupas, calçados, acessórios e outros presentes que não serviram ou não agradaram a quem recebeu. Quando não há vício no produto, a troca depende da política comercial do estabelecimento.
+
+Por isso, o Procon-SP recomenda que, antes de comprar um presente, o consumidor consulte se a loja realiza trocas e solicite o registro das condições na nota fiscal, no comprovante de compra ou em outro documento.
+
+Quando o produto apresenta algum vício, os direitos do consumidor são garantidos pelo Código de Defesa do Consumidor. O fornecedor tem, em regra, até 30 dias para solucionar o problema. Se isso não ocorrer nesse prazo, o consumidor poderá escolher entre a substituição por outro produto da mesma espécie, a restituição do valor pago ou o abatimento proporcional do preço.
+
+Em situações específicas, como no caso de produtos essenciais ou quando a extensão do defeito comprometer as características do produto ou diminuir seu valor, o consumidor pode exigir imediatamente uma dessas alternativas.
+
+Os prazos para reclamar de problemas aparentes ou de fácil constatação são de 30 dias para produtos não duráveis e 90 dias para produtos duráveis. Nos casos de vícios ocultos, que não podem ser identificados imediatamente, a contagem começa quando o problema fica evidenciado.
+
+O Procon-SP recomenda que os consumidores guardem notas fiscais, comprovantes de pagamento, anúncios e demais documentos relacionados à compra. Nas aquisições pela internet, também é importante salvar as confirmações dos pedidos, e-mails e registros das conversas com o fornecedor.
+
+Antes de realizar uma compra, especialmente quando se trata de presentes, é importante verificar as condições de troca e os prazos oferecidos pelo estabelecimento. Em caso de problemas ou dúvidas sobre os direitos previstos no Código de Defesa do Consumidor, os consumidores paulistas podem consultar os canais de atendimento do Procon-SP pelo site www.procon.sp.gov.br.
+
+O Procon-SP tem como missão principal equilibrar e harmonizar as relações entre consumidores e fornecedores. Tendo por objetivo elaborar e executar a política de proteção e defesa dos consumidores do Estado de São Paulo.
+
+Rua Conselheiro Furtado, n.º 503 - Liberdade - São Paulo/SP - CEP: 01511-000 Horários de Atendimento: de segunda a sexta das 9h às 17h | Telefone: (11) 3824-7000
+
+Agosto Agosto Agosto Setembro Setembro Setembro Setembro Outubro Outubro Outubro Outubro Novembro Novembro Novembro Novembro Dezembro Dezembro Dezembro Dezembro × Selecione a Consulta de Protocolo que deseja realizar: CONSUMIDOR FORNECEDOR × FAQ FORNECEDORES
+
+1. O estabelecimento que aceita vale-refeição pode restringir data e horário para que o cartão seja utilizado?
+
+Não. A Lei Estadual 15.060, de 01.07.2013, proíbe a restrição de dia, data ou horário para os estabelecimentos que aceitam o pagamento através de vale-refeição.
+
+Caso o uso do cartão não seja permitido em dia, data ou horário informado pelo estabelecimento, o consumidor poderá apresentar a questão para apreciação do setor de fiscalização do órgão de defesa do consumidor da sua cidade.
+
+É permitida a reprodução parcial ou total deste material desde que citada a fonte.
+
+Muitos dos problemas que os consumidores apresentam com alimentos podem ser evitados se este observar alguns cuidados na compra de alimentos.
+
+Alimentos perecíveis como carnes, iogurtes, queijos e outros produtos que necessitem de refrigeração devem ser adquiridos por último e levados à refrigeração o mais breve possível. Utilizar bolsas ou caixas térmicas para acondicionar os produtos durante o transporte é uma boa opção.
+
+Preste atenção às condições gerais de higiene do estabelecimento: as instalações e os utensílios devem estar limpos e os funcionários que manipulam os alimentos devem estar devidamente uniformizados com proteção no cabelo, usando luvas e não estar fumando.
+
+=== NOTÍCIA 5 · editoria sugerida: Rio de Janeiro ===
+Título: Apagões no Rio causam prejuízo de R$ 10 milhões por dia a bares e restaurantes; moradores também relatam perdas
+Deram: G1 Rio (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (como pedir, indenização, moradora, mãe, consumidor, cliente, professora, condomínio, servidora). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Apagões no Rio causam prejuízo de R$ 10 milhões por dia a bares e restaurantes; moradores também relatam perdas Os apagões registrados em diferentes regiões do Rio de Janeiro têm causado prejuízos milionários ao comércio em plena alta temporada, período em que os estabelecimentos costumam registrar aumento no faturamento com a chegada de turistas para o Réveillon. Segundo a Associação Brasileira de Bares e Restaurantes do Rio de Janeiro (Abrasel-RJ), os prejuízos no setor chegam a R$ 10 milhões por dia devido à falta de energia elétrica. Moradores também enfrentam transtornos, com alimentos e...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/31/apagoes-no-rio-causam-prejuizo-de-r-10-milhoes-por-dia-a-bares-e-restaurantes-moradores-tambem-relatam-perdas.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Por Francini Augusto, Catharinna Marques, Luana Alves, Maria Morganti, Rafael Avelino , RJ1
+
+Apagões no Rio causam prejuízos de R$ 10 milhões por dia a bares e restaurantes. Nesta quinta-feira (31), 19 mil clientes continuavam sem energia elétrica na cidade.
+
+Empresários enfrentam fechamento de comércios e custos com aluguel de geradores. Prejuízos variam de R$ 15 mil a R$ 1,5 milhão por dia.
+
+Moradores relatam perda de alimentos e remédios em bairros sem luz. Consumidores afetados podem solicitar ressarcimento ou recorrer à Justiça.
+
+Apagões no Rio causam prejuízo de R$ 10 milhões por dia a bares e restaurantes; moradores também relatam perdas
+
+Os apagões registrados em diferentes regiões do Rio de Janeiro têm causado prejuízos milionários ao comércio em plena alta temporada, período em que os estabelecimentos costumam registrar aumento no faturamento com a chegada de turistas para o Réveillon.
+
+Segundo a Associação Brasileira de Bares e Restaurantes do Rio de Janeiro (Abrasel-RJ), os prejuízos no setor chegam a R$ 10 milhões por dia devido à falta de energia elétrica.
+
+Moradores também enfrentam transtornos, com alimentos e medicamentos estragados, aparelhos domésticos danificados e falta de água. Na manhã desta quinta-feira (31), 19 mil clientes ainda estavam sem energia.
+
+Apagões no Rio causam prejuízo de R$ 10 milhões por dia a bares e restaurantes; moradores também relatam perdas — Foto: Reprodução/TV Globo
+
+Em Ipanema, na Zona Sul, uma padaria precisou recorrer a um gerador para continuar funcionando. O proprietário, Antônio Rodrigues, afirma que, além dos custos extras, enfrenta dificuldades para encontrar equipamentos capazes de atender à demanda do estabelecimento.
+
+"Você não tem gerador para alugar na potência que a gente precisa. Um gerador custava, por exemplo, uma diária de R$ 3 mil, R$ 4 mil, o cara tá querendo R$ 25 mil, R$ 30 mil", relatou.
+
+Dos sete restaurantes do mesmo grupo, três estão fechados há dias pela falta de energia.
+
+"A cidade pronta para um réveillon, cheia de turista. Isso é uma maldade com a gente", lamentou Antônio.
+
+A Associação Gastronômica da Zona Sul estima que o prejuízo total dos comerciantes da região possa ultrapassar R$ 10 milhões. Segundo o presidente da entidade, Tiago Moura, os impactos vão além da perda de mercadorias e da queda no faturamento.
+
+"A gente sabe que a perda do insumo e a falta de faturamento no dia é o lucro cessante que o empresário deixa de ganhar. E mais, os funcionários deixam de ganhar aquela gorjeta", explicou.
+
+Os pequenos comerciantes estão entre os mais afetados pelos apagões. Muitos estabelecimentos precisam interromper as atividades e descartar produtos que dependem de refrigeração.
+
+No Centro do Rio, a funcionária de um bar, Deusinete, conta que o estabelecimento está sem luz desde o dia 23 de dezembro.
+
+"A gente já está desde o dia 23 sem luz, então a gente está tendo um prejuízo grande mesmo. É equivalente a R$ 11, R$ 12 mil de prejuízo, fora a mercadoria que estragou", afirmou.
+
+Na Lapa, também no Centro, o proprietário de uma lanchonete, Gonçalo, calcula que deixou de faturar R$ 15 mil durante o período. Além disso, teve um prejuízo de R$ 5,8 mil com mercadorias danificadas.
+
+Na Tijuca, na Zona Norte, Leonardo, dono de um restaurante afirma que as interrupções no fornecimento de energia se tornaram frequentes. Segundo ele, o faturamento do estabelecimento foi diretamente afetado pelos apagões.
+
+O empresário destacou que dezembro costuma ser um mês importante para o comércio, impulsionado pelo pagamento do décimo terceiro salário e pelo aumento do consumo.
+
+"A queda de vendas foi absurda, a gente vendeu um terço do que a gente vende geralmente. Um mês que era para ser bom para a gente", afirmou.
+
+Prejuízos podem chegar a R$ 1,5 milhão por dia para grandes empresários
+
+Apagões causam prejuízos a moradores e comerciantes — Foto: Reprodução/TV Globo
+
+Segundo o diretor-executivo da Abrasel-RJ, Higino Viegas, os impactos financeiros dos apagões variam de acordo com o porte dos estabelecimentos.
+
+"Os prejuízos diários começam em 15 mil reais para os pequenos empresários chegando a 1 milhão e meio por dia para os grandes empresários", afirmou.
+
+Para Viegas, a situação ultrapassou os transtornos provocados pelas interrupções no fornecimento de energia.
+
+"A crise energética que atinge a capital fluminense deixou de ser um transtorno pontual para se tornar um desastre econômico", declarou.
+
+Além dos comerciantes, moradores de diferentes bairros do Rio também acumulam prejuízos com os apagões.
+
+Na Rua Andrade Pertence, no Catete, na Zona Sul, moradores relatam estar há dois dias sem energia elétrica e sem previsão de normalização do serviço.
+
+Em um dos prédios da rua, a falta de energia impede o funcionamento de uma bomba responsável pela retirada de água do subsolo, que está alagando. Os moradores temem que a situação comprometa a estrutura do condomínio.
+
+"Debaixo do nosso condomínio passa o rio Carioca, existe um lençol freático e nós temos uma bomba que puxa a água do subsolo para a rua. Com a falta de energia, não há possibilidade de ligar as bombas", relatou o engenheiro Domingos Magalhães.
+
+A servidora pública Monique Bento também enfrenta dificuldades com a falta de energia. Ela mora com a mãe, de 91 anos, e o irmão, acamado.
+
+"Um calor insuportável, perdemos todos os alimentos, fora as medicações, porque algumas precisam ficar na geladeira", contou.
+
+A professora Clara Lira, que mora no último andar de outro prédio da região, também enfrenta transtornos. Sem energia, os moradores precisam subir nove lances de escada no escuro.
+
+"Não sabemos quantos aparelhos a gente já perdeu. São nove lances de escada no escuro, porque não tem luz de emergência que dê conta e a bomba d'água não está levando a água para cima", disse.
+
+=== NOTÍCIA 6 · editoria sugerida: Rio de Janeiro ===
+Título: Ainda dá para aproveitar descontos de até 80% na campanha da Águas do Rio
+Deram: O São Gonçalo (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (nova regra, isenção, idosa, criança, família, cliente, hospital). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Os clientes da Águas do Rio que desejam começar o ano com as contas em dia têm até o dia 4 de janeiro para aproveitar a reta final da campanha Desencana. A iniciativa, promovida pela concessionária do grupo Aegea nos 27 municípios atendidos, oferece descontos de até 80% para pagamentos à vista e parcelamento em até 100 vezes sem juros.O programa garante ainda isenção de juros, multas e da taxa de religação. Para os beneficiários da Tarifa Social, a negociação pode ser feita com entrada a partir de R$ 10.Leia Também:Aposentadoria terá novas regras em 2027, saiba o que mudouCovid-19: crianças e...
+Links: O São Gonçalo: https://www.osaogoncalo.com.br/geral/181476/ainda-da-para-aproveitar-descontos-de-ate-80-na-campanha-da-aguas-do-rio
+
+--- Texto da reportagem (O São Gonçalo) ---
+Os clientes da Águas do Rio que desejam começar o ano com as contas em dia têm até o dia 4 de janeiro para aproveitar a reta final da campanha Desencana. A iniciativa, promovida pela concessionária do grupo Aegea nos 27 municípios atendidos, oferece descontos de até 80% para pagamentos à vista e parcelamento em até 100 vezes sem juros.
+
+O programa garante ainda isenção de juros, multas e da taxa de religação. Para os beneficiários da Tarifa Social, a negociação pode ser feita com entrada a partir de R$ 10.
+
+“Estamos nos últimos dias da campanha e ainda dá tempo de regularizar os débitos. Sabemos que as contas em atraso podem pesar no orçamento das famílias, principalmente neste período do ano. Por isso, oferecemos diferentes possibilidades para que cada pessoa encontre uma condição adequada à sua realidade financeira”, destaca José Antônio Moreira, gerente comercial da Águas do Rio.
+
+Para aderir, basta informar o número da matrícula do imóvel e apresentar um documento oficial com foto. O atendimento pode ser feito por telefone ou WhatsApp, pelo número 0800 195 0 195, ou pelo Águas App, disponível gratuitamente para Android e iOS.
+
+Quem preferir o atendimento presencial pode procurar uma das lojas da concessionária. Os endereços estão disponíveis em www.aguasdorio.com.br/contato .
+
+=== NOTÍCIA 7 · editoria sugerida: Rio de Janeiro ===
+Título: Colônias de férias, mostras imersivas e mais: o que fazer com as crianças no Rio
+Deram: O Globo Rio (1 veículo)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, o que fazer, aluna, moradora, criança, família, escola). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: A agenda de programação infantil para a semana do Réveillon reúne peças de teatro, atividades em museus, colônias de férias, mostras imersivas e mais. Confira o que fazer com as crianças nesta semana no Rio, de 31 de dezembro a 6 de janeiro. Atenção: com o período de festas, recomendamos que cheque o horário de funcionamento das atrações. Percy Jackson no teatro: musical protagonizado por João Lucas estreia no Rio em janeiro; veja como comprar Teatro ‘Minions em férias’. No espetáculo com músicas e personagens, as criaturinhas amarelas decidem aproveitar seus dias de folga na praia. Teatro dos...
+Links: O Globo Rio: https://oglobo.globo.com/rioshow/infantil/guia/colonias-de-ferias-mostras-imersivas-e-mais-o-que-fazer-com-as-criancas-no-rio.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+A agenda de programação infantil para a semana do Réveillon reúne peças de teatro, atividades em museus, colônias de férias, mostras imersivas e mais. Confira o que fazer com as crianças nesta semana no Rio, de 31 de dezembro a 6 de janeiro. Atenção: com o período de festas, recomendamos que cheque o horário de funcionamento das atrações.
+
+Percy Jackson no teatro: musical protagonizado por João Lucas estreia no Rio em janeiro; veja como comprar
+
+‘Minions em férias’. No espetáculo com músicas e personagens, as criaturinhas amarelas decidem aproveitar seus dias de folga na praia. Teatro dos 4, Shopping da Gávea. Sáb, às 16h. Dom, às 15h. R$ 57,50 (meia). Assinante O GLOBO tem desconto.
+
+Casa Museu Eva Klabin. A programação “Férias no Museu” começa na quarta (6), com oficinas Bolhamania (às 10h) e de invenções sonoras (às 15h). Retirada de senhas 10 minutos antes de cada sessão. Av. Epitácio Pessoa 2.480, Lagoa. Qua a dom, das 14h às 18h (oficinas às 10h e às 15h). Até 31 de janeiro.
+
+CCBB Educativo – Lugar de Encontros. Programação com oficinas inspiradas nas exposições em cartaz, contação de histórias e experiências para bebês e crianças. CCBB, Centro. Horário especial até 3 de janeiro: sáb e dom, das 9h às 20h.
+
+=== NOTÍCIA 8 · editoria sugerida: Rio de Janeiro ===
+Título: Light diz que pagará indenizações por prejuízos pela falta de luz; veja como pedir
+Deram: G1 Rio, Busca: consumidor e direito no Rio (2 veículos)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (como pedir, indenização, procon, moradora, consumidor, cliente). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Light diz que vai pagar indenizações por prejuízos pela falta de luz Moradores que tiveram eletrodomésticos danificados ou perderam alimentos e medicamentos durante os apagões no Rio podem solicitar ressarcimento à Light. A orientação do Procon é registrar o pedido diretamente com a concessionária e guardar os protocolos de atendimento. "Se (o cliente) não conseguir resolver diretamente com a concessionária, procure a secretaria de estado de defesa do consumidor que vai garantir os seus direitos e ajudar nessa solução", afirmou Rogério Pimenta, secretário estadual de Defesa do Consumidor....
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/31/light-diz-que-pagara-indenizacoes-por-prejuizos-pela-falta-de-luz-veja-como-pedir.ghtml | Busca: consumidor e direito no Rio: https://news.google.com/rss/articles/CBMi3gFBVV95cUxOOW02c1IyX2RkUE9pdHdGNWN3ei1PaHZBakxqOXc1UUhSNXJGNkxUNGxjQ2dUbmhOSGRidWZldDJYcVhBTHRJRXdybXV1cG81ZDNPWEFqOWxlUTNYblRON2pta0FvU0lmZmhfVkR0SFNQQk5FbW9hTnE3VVBRdzRrb3Y2d2RyVnJ1V3JET2RWendCd21yUExvZzZlMDhHOEpLNHRPMDZfMjBlS1hmcXA1RjVkaWxDb2psNFdFTFczOU52M2VsXzdabTdWZ0FTaG5GSmFsclFuNWtubkIyMXfSAewBQVVfeXFMT2V4QWd6ZFRDRjcxRHdieW1tbmc1MFdTWXB0dllmVno4NjZmY3ZtSnpfWW43UmVlMjNaV0FRZjNvYzZXbVFZbFRaWi1EcmxUemk3UW05N0g0Z3dJU3BCWXJmT29JaTFWUXFEZzNwREJMU3RpZ3Nxa1FwbTVNYk0zMDJwd1BRX1N4SV9kM2kwZElRZjdCRG1uVy11Q2xOR3dsWmZYNEkzQlFkZ2dfVE1XYzYxa1lQak5QenVBMDNicHd0czhwRmRNb0d6Qy1iZW5nUUgzbDBmT2pCSjVFb200MjZGZ3JjRk5sYV9HSWE?oc=5
+
+--- Texto da reportagem (G1 Rio) ---
+Moradores prejudicados pelos apagões no Rio podem solicitar ressarcimento à Light por eletrodomésticos danificados ou perda de alimentos. O pedido é feito nos canais oficiais da concessionária.
+
+A concessionária instalará unidades móveis de atendimento para receber as demandas. A empresa garantiu ter recursos para pagar as indenizações previstas pelas regras do setor elétrico.
+
+A Defensoria Pública ajuizou 2 ações civis públicas contra a Light. Além disso, órgãos de defesa do consumidor abriram procedimentos para investigar falhas no fornecimento de energia.
+
+A Light reconheceu nesta terça-feira (29) que falhou no planejamento para enfrentar a onda de calor. A empresa admitiu falta de investimentos adequados para o sistema.
+
+Mais de 30 mil clientes estavam sem energia elétrica às 17h desta terça-feira (29). Copacabana foi um dos bairros mais afetados com o desabastecimento.
+
+Moradores que tiveram eletrodomésticos danificados ou perderam alimentos e medicamentos durante os apagões no Rio podem solicitar ressarcimento à Light.
+
+A orientação do Procon é registrar o pedido diretamente com a concessionária e guardar os protocolos de atendimento.
+
+"Se (o cliente) não conseguir resolver diretamente com a concessionária, procure a secretaria de estado de defesa do consumidor que vai garantir os seus direitos e ajudar nessa solução", afirmou Rogério Pimenta, secretário estadual de Defesa do Consumidor.
+
+Procurada, a Light afirmou que seguirá as regras de ressarcimento e indenização e anunciou a instalação de unidades móveis de atendimento nos locais mais afetados ( leia mais no texto abaixo ).
+
+Rio vive crise no fornecimento de energia; Light admitiu que não estava preparada para calor extremo — Foto: Reprodução/ TV Globo
+
+Site: Agência Virtual da Light Telefone: 0800 021 0196 Presencial: Nas agências comerciais da concessionária.
+
+Pelas regras da Agência Nacional de Energia Elétrica (Aneel), o consumidor tem até cinco anos para pedir ressarcimento por eletrodomésticos danificados por quedas ou oscilações de energia.
+
+Até 90 dias após o dano: a Light não pode exigir nota fiscal ou comprovante de compra do aparelho. Depois de 90 dias: a concessionária pode solicitar documentos que comprovem a compra do equipamento. Prazo máximo: o consumidor tem até cinco anos para fazer o pedido.
+
+Plano de verão da Light considera normal cenário com até 43 mil clientes sem energia
+
+O vice-presidente da Light, Vinícius Roriz, afirmou à TV Globo que a concessionária seguirá as regras de ressarcimento e indenização e anunciou a instalação de unidades móveis de atendimento próximas aos locais mais afetados pelos apagões.
+
+“A gente vai colocar unidades de atendimento móveis próximo aos locais que tiveram mais problemas exatamente para receber esse tipo de demanda, tratar e dar o devido retorno ao consumidor", disse Roriz.
+
+Questionado se a empresa tem recursos suficientes para pagar as indenizações, após ter passado por uma recuperação judicial, Roriz afirmou que a Light continuará realizando os pagamentos previstos nas regras do setor elétrico.
+
+“Recurso a gente busca se o que for determinado. A gente faz já há muitos anos, sempre que tem um algum evento que alguém tem um prejuízo, entra, passa pelo processo e no final aí é indenizado”, pontuou.
+
+O prazo para solicitar ressarcimento por danos elétricos é de até cinco anos. Pedidos feitos em até 90 dias seguem um procedimento simplificado.
+
+Data e horário aproximados da ocorrência; Marca, modelo e tempo de uso do aparelho; Descrição do defeito apresentado.
+
+Também é recomendado guardar notas fiscais, laudos técnicos e orçamentos de conserto .
+
+Fotografar os alimentos e medicamentos danificados antes do descarte; Guardar comprovantes de compra, quando disponíveis; Registrar o período em que o imóvel ficou sem energia; Guardar receitas médicas e documentos que comprovem a necessidade de refrigeração dos medicamentos; Reunir comprovantes de despesas e outros documentos que demonstrem os prejuízos.
+
+Procon e Secretaria Estadual de Defesa do Consumidor: para registrar reclamações e buscar uma solução; Defensoria Pública: para avaliar a possibilidade de pedir indenização; Aneel: para registrar reclamação após recorrer aos canais da concessionária e à ouvidoria. O atendimento é feito pelo telefone 167 ou pelo aplicativo Aneel Consumidor
+
+A Defensoria Pública do Rio de Janeiro ajuizou duas ações civis públicas contra a Light durante os apagões que atingiram a cidade desde o Natal.
+
+Além de conseguir decisões judiciais para o restabelecimento do fornecimento de energia, o órgão incluiu pedidos de indenização pelos prejuízos sofridos pelos consumidores.
+
+"Nossa ação já tem esse pedido inclusive de ressarcimento de todos os danos materiais devidamente comprovados, e danos morais que são evidentes, tendo em vista que se trata de um serviço publico essencial", afirmou a subcoordenadora do Núcleo de Defesa do Consumidor da Defensoria Pública do Rio, Tathiane Campos Soares.
+
+A defensora orientou que os moradores guardem comprovantes e registrem os prejuízos para fundamentar eventuais pedidos de indenização.
+
+O advogado Gabriel de Britto Silva, especializado em direito do consumidor e sócio do Brito e Lamego Advogados, diz que o aumento do consumo e do volume de pessoas na cidade deveriam estar previstos em plano de contingência, inclusive com a disponibilização de geradores a todos.
+
+"Os consumidores e comerciantes lesados, com danos comprovados de até 40 salários-mínimos, podem ajuizar ação judicial nos juizados especiais cíveis, de forma gratuita. Todo o processo tramita de forma virtual, a exceção da audiência presencial que será designada. Os lesados poderão fazer pedido de indenização por danos materiais e de compensação por danos morais", explicou.
+
+=== NOTÍCIA 9 · editoria sugerida: Brasil ===
+Título: Dívidas do MEI serão perdoadas automaticamente a partir desta sexta
+Deram: Agência Brasil (1 veículo)
+Polêmica: 🔥 (fraude)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (entra em vigor, trabalhadora, categoria). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: Microempreendedores Individuais (MEIs) com dívidas de Previdência com a União poderão ter os débitos perdoados automaticamente a partir desta sexta-feira, 1º de janeiro. Prevista em lei complementar sancionada em outubro do ano passado , a medida dispensa qualquer pedido, pagamento de taxas ou contratação de profissionais para garantir o benefício. Nesta sexta, também entra em vigor a elevação, de R$ 81 mil para R$ 110 mil, do teto de enquadramento no MEI. Em 2028, o limite sobe para R$ 140 mil de faturamento anual. A ampliação do teto também consta da lei complementar do pacote de ajuda à...
+Links: Agência Brasil: https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dividas-do-mei-serao-perdoadas-automaticamente-partir-desta-sexta
+
+--- Texto da reportagem (Agência Brasil) ---
+Microempreendedores Individuais (MEIs) com dívidas de Previdência com a União poderão ter os débitos perdoados automaticamente a partir desta sexta-feira, 1º de janeiro. Prevista em lei complementar sancionada em outubro do ano passado , a medida dispensa qualquer pedido, pagamento de taxas ou contratação de profissionais para garantir o benefício.
+
+Nesta sexta, também entra em vigor a elevação, de R$ 81 mil para R$ 110 mil, do teto de enquadramento no MEI. Em 2028, o limite sobe para R$ 140 mil de faturamento anual. A ampliação do teto também consta da lei complementar do pacote de ajuda à categoria.
+
+A remissão contempla débitos vencidos até 13 de outubro de 2026, incluindo valores originais, multas, juros e encargos. Segundo estimativa da Procuradoria-Geral da Fazenda Nacional (PGFN), cerca de 4 milhões de contribuintes poderão ser beneficiados.
+
+Embora o cancelamento comece em janeiro, a orientação é que os empreendedores aguardem até o dia 10 do mês para consultar a situação atualizada no Portal Regularize , da PGFN.
+
+A medida alcança dívidas previdenciárias de MEIs inscritas, ou não, na Dívida Ativa da União. Os débitos inscritos são administrados pela PGFN e podem ser consultados no Portal Regularize. Já aqueles que ainda não foram inscritos ficam sob responsabilidade da Receita Federal.
+
+Para identificar se uma dívida está incluída na remissão, o empreendedor deve consultar o extrato detalhado no Regularize e verificar se consta o código de receita 1573, referente à contribuição previdenciária. A presença desse código indica que o débito será extinto automaticamente.
+
+Apesar de a baixa ser automática, existem condições que precisam ser observadas pelos microempreendedores.
+
+As guias do DAS referentes aos seis primeiros meses de 2027 terão vencimentos de 20 de fevereiro a 20 de julho.
+
+A PGFN e a Receita Federal iniciam a implementação da remissão nos sistemas em 1º de janeiro de 2027. Entretanto, a atualização dos extratos poderá levar alguns dias.
+
+Por isso, a recomendação é aguardar até 10 de janeiro para verificar se os débitos foram efetivamente baixados.
+
+O procedimento será inteiramente gratuito. Não será necessário contratar advogado, contador ou intermediários para conseguir o benefício.
+
+A concessão automática do perdão exige atenção dos empreendedores, especialmente diante de possíveis tentativas de fraude envolvendo o nome da PGFN.
+
+A Procuradoria alerta que nenhum pagamento será exigido para liberar a remissão.
+
+O perdão das dívidas faz parte do Prospera MEI, conjunto de iniciativas voltadas aos trabalhadores por conta própria e aos pequenos empreendedores.
+
+A iniciativa foi instituída pela Lei Complementar 238 , de 21 de outubro de 2026, que alterou a legislação do Simples Nacional, e regulamentada por portaria conjunta da PGFN e da Receita Federal.
+
+De acordo com a PGFN, o estoque de dívidas dos microempreendedores individuais chega a R$ 12,57 bilhões. Desse total, aproximadamente 86%, o equivalente a R$ 11 bilhões, são classificados como créditos de difícil ou impossível recuperação.
+
+Com a remissão, o governo pretende reduzir a inadimplência, facilitar a retomada do acesso ao crédito e estimular a permanência dos pequenos negócios na formalidade.
+
+Além do perdão das dívidas, o pacote de medidas prevê alterações importantes para os microempreendedores individuais a partir de 2027.
+
+O novo limite de faturamento também exige atenção: para 2027, o teto mensal proporcional corresponde a R$ 9.166,67, considerando o limite anual de R$ 110 mil para quem exercer a atividade durante os 12 meses.
+
+Para ajudar os empreendedores a acompanhar as alterações , a empresa de tecnologia educacional Barkus desenvolveu o Radar das Mudanças para Pequenos Negócios.
+
+A plataforma gratuita reúne 11 medidas relacionadas à reforma tributária e ao Prospera MEI, com informações sobre quem será afetado, prazos e estágio de implementação.
+
+O conteúdo pode ser filtrado conforme o enquadramento empresarial: nanoempreendedor, microempreendedor individual, microempresa (ME) e Empresa de Pequeno Porte (EPP).
+
+Das 11 medidas reunidas, oito possuem previsão legal, enquanto outras três foram anunciadas pelo governo e ainda dependem da definição de regras para implementação.
+
+A ferramenta também apresenta informações sobre mudanças na tributação, incluindo o Imposto sobre Bens e Serviços (IBS) e a Contribuição sobre Bens e Serviços (CBS), previstos na reforma tributária, adiada para 1º de março.
+
+A consulta gratuita está disponível no site da Barkus e permite que os pequenos empresários identifiquem as alterações que podem impactar suas atividades.
+
+=== NOTÍCIA 10 · editoria sugerida: Rio de Janeiro ===
+Título: Quedas de energia no Rio aumentam 22% na área da Light, e tempo médio sem luz cresce 42%, aponta estudo
+Deram: G1 Rio, Valor (2 veículos)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (multa de, moradora, consumidor, cliente, bairro). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: O número de quedas de energia elétrica na área de concessão da Light aumentou 22% em 2026, enquanto o tempo médio que os consumidores passaram sem luz cresceu 42% em um ano. Os dados fazem parte de um levantamento divulgado nesta quarta-feira (30) pelo gabinete do vereador Pedro Duarte (PSD), presidente da Comissão de Assuntos Urbanos da Câmara Municipal do Rio de Janeiro, com base em informações da Agência Nacional de Energia Elétrica (Aneel) e da própria concessionária. A Comissão de Assuntos Urbanos tem como atribuição acompanhar as concessões que atuam na capital do Rio de Janeiro. Segundo...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/31/quedas-de-energia-no-rio-aumentam-na-area-da-light-e-tempo-medio-sem-luz-cresce.ghtml | Valor: https://valor.globo.com/brasil/noticia/2026/12/31/quedas-de-energia-no-rio-aumentam-22percent-na-area-da-light-e-tempo-medio-sem-luz-cresce-42percent-aponta-estudo.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+As quedas de energia na área da Light subiram 22% em 2026. O tempo médio sem luz aumentou 42%, segundo estudo divulgado nesta quarta-feira (30).
+
+Foram registradas 325.940 interrupções entre janeiro e outubro de 2026. Cada unidade consumidora ficou, em média, 17,8 horas sem energia elétrica.
+
+A Light levou, em média, 9 horas e 17 minutos para solucionar ocorrências. Desse total, 89% do tempo correspondeu à preparação antes da saída da equipe.
+
+São Conrado liderou o tempo sem luz, registrando 40,1 horas. O vereador Pedro Duarte propôs criar uma força-tarefa para solucionar os problemas.
+
+Apagões no Rio deixam moradores sem luz e água em meio ao calor extremo — Foto: Reprodução/TV Globo
+
+O número de quedas de energia elétrica na área de concessão da Light aumentou 22% em 2026 , enquanto o tempo médio que os consumidores passaram sem luz cresceu 42% em um ano . Os dados fazem parte de um levantamento divulgado nesta quarta-feira (30) pelo gabinete do vereador Pedro Duarte (PSD), presidente da Comissão de Assuntos Urbanos da Câmara Municipal do Rio de Janeiro, com base em informações da Agência Nacional de Energia Elétrica (Aneel) e da própria concessionária.
+
+A Comissão de Assuntos Urbanos tem como atribuição acompanhar as concessões que atuam na capital do Rio de Janeiro.
+
+Segundo o estudo, foram registradas 325.940 interrupções no fornecimento de energia entre janeiro e outubro de 2026 , sem contabilizar abril. No mesmo intervalo de 2025, foram 266.967 ocorrências. Isso representa uma média de aproximadamente 1.190 interrupções por dia nos meses analisados.
+
+O levantamento também aponta que cada unidade consumidora da Light ficou, em média, 17,8 horas sem energia nos 12 meses encerrados em outubro de 2026 , contra 12,6 horas no período equivalente anterior. O aumento foi de 42%.
+
+Plano de verão da Light considera normal cenário com até 43 mil clientes sem energia
+
+Os números mostram uma deterioração dos indicadores de fornecimento antes mesmo da onda de calor de dezembro, período em que milhares de moradores do Rio enfrentaram i nterrupções prolongadas de energia.
+
+A pesquisa utilizou dados oficiais da Aneel, da Light e do Operador Nacional do Sistema Elétrico (ONS), além de documentos financeiros da concessionária.
+
+O relatório ressalta que os indicadores de 2026 ainda não incluem os apagões registrados durante a onda de calor de dezembro, quando 37.559 clientes estavam sem energia elétrica na capital na última quarta-feira (30).
+
+Na comparação com a Enel São Paulo, o levantamento identificou que a Light registrou 83 interrupções por mil unidades consumidoras , contra 48 da distribuidora paulista. A taxa da concessionária fluminense foi 72% superior.
+
+A diferença também aparece na evolução do tempo médio sem energia. Enquanto a Light registrou crescimento de 42% , a Enel SP teve aumento de 31% , passando de 13,4 para 17,6 horas por unidade consumidora.
+
+O relatório considera como queda de energia cada interrupção não programada de pelo menos três minutos. Uma ocorrência pode atingir apenas um imóvel ou milhares de consumidores.
+
+Trabalhadores instalam um gerador de energia em frente a uma farmácia durante uma queda de energia no bairro do Leme, no Rio de Janeiro, Brasil, em 29 de dezembro de 2026 — Foto: Mauro PIMENTEL / AFP
+
+O levantamento também explica que abril foi excluído das comparações porque a base da Aneel consultada não apresentava registros de interrupções da Light naquele mês. Para manter a comparação entre períodos equivalentes, abril foi retirado dos dados de todos os anos e das duas concessionárias.
+
+Os números se referem à área de concessão da Light, que atende aproximadamente 3,9 milhões de unidades consumidoras , e não apenas à capital fluminense.
+
+O estudo também considera interrupções classificadas como dias críticos e situações de emergência, que ficam fora do indicador regulatório oficial de duração das interrupções, conhecido como DEC. Nesse indicador, a Light registrava 6,8 horas em outubro de 2026, segundo os dados apresentados.
+
+Um dos dados mais relevantes do levantamento diz respeito ao tempo necessário para solucionar ocorrências de falta de energia. Segundo o estudo, a Light leva, em média, 9 horas e 17 minutos entre a comunicação de uma emergência e a solução definitiva do problema.
+
+O tempo é superior ao registrado por outras concessionárias e também à média nacional. Veja a comparação:
+
+O levantamento detalha ainda as etapas do atendimento e mostra que 89% do tempo médio corresponde à preparação, antes da saída da equipe responsável pelo reparo.
+
+Na Light, essa etapa dura, em média, 8h16 . O deslocamento leva outros 25 minutos, enquanto a execução do serviço demora 36 minutos. Na comparação com a Enel RJ, a espera anterior à saída da equipe é 2h51 maior.
+
+O indicador é chamado de Tempo Médio de Atendimento a Emergências (TMAE) e considera o período entre o aviso à distribuidora e a conclusão do atendimento.
+
+Apesar do resultado, houve uma melhora em relação aos 12 meses anteriores, quando o tempo médio da Light era de 9h48. O relatório também lembra que, em junho de 2024, a Aneel manteve uma multa de R$ 28,3 milhões aplicada à Light por demora no restabelecimento do fornecimento de energia.
+
+Na ocasião, a agência identificou 39.930 interrupções superiores a 24 horas entre outubro de 2022 e setembro de 2023, que atingiram 77.651 consumidores.
+
+O levantamento também analisou a evolução dos investimentos da concessionária em obras de expansão, melhoria e renovação da rede elétrica.
+
+Segundo os dados da Aneel, a Light investiu R$ 950 milhões nessas obras em 2025, valor 20% superior ao registrado em 2024, mas ainda 2% abaixo dos R$ 965 milhões aplicados em 2022. A maior redução ocorreu em 2023, quando os investimentos caíram para R$ 502 milhões.
+
+No mesmo intervalo, entre 2022 e 2025, os investimentos em obras de rede cresceram 31% na Enel SP e 32% no conjunto das distribuidoras brasileiras.
+
+--- Texto da reportagem (Valor) ---
+O número de quedas de energia elétrica na área de concessão da Light aumentou 22% em 2026, enquanto o tempo médio que os consumidores passaram sem luz cresceu 42% em um ano. Os dados fazem parte de um levantamento divulgado nesta quarta-feira (30) pelo gabinete do vereador Pedro Duarte (PSD), presidente da Comissão de Assuntos Urbanos da Câmara Municipal do Rio de Janeiro, com base em informações da Agência Nacional de Energia Elétrica (Aneel) e da própria concessionária.
+
+A Comissão de Assuntos Urbanos tem como atribuição acompanhar as concessões que atuam na capital do Rio de Janeiro.
+
+Segundo o estudo, foram registradas 325.940 interrupções no fornecimento de energia entre janeiro e outubro de 2026, sem contabilizar abril. No mesmo intervalo de 2025, foram 266.967 ocorrências. Isso representa uma média de aproximadamente 1.190 interrupções por dia nos meses analisados.
+
+O levantamento também aponta que cada unidade consumidora da Light ficou, em média, 17,8 horas sem energia nos 12 meses encerrados em outubro de 2026, contra 12,6 horas no período equivalente anterior. O aumento foi de 42%.
+
+Os números mostram uma deterioração dos indicadores de fornecimento antes mesmo da onda de calor de dezembro, período em que milhares de moradores do Rio enfrentaram interrupções prolongadas de energia.
+
+A pesquisa utilizou dados oficiais da Aneel, da Light e do Operador Nacional do Sistema Elétrico (ONS), além de documentos financeiros da concessionária.
+
+O relatório ressalta que os indicadores de 2026 ainda não incluem os apagões registrados durante a onda de calor de dezembro, quando 37.559 clientes estavam sem energia elétrica na capital na última quarta-feira (30).
+
+Na comparação com a Enel São Paulo, o levantamento identificou que a Light registrou 83 interrupções por mil unidades consumidoras, contra 48 da distribuidora paulista. A taxa da concessionária fluminense foi 72% superior.
+
+A diferença também aparece na evolução do tempo médio sem energia. Enquanto a Light registrou crescimento de 42%, a Enel SP teve aumento de 31%, passando de 13,4 para 17,6 horas por unidade consumidora.
+
+O relatório considera como queda de energia cada interrupção não programada de pelo menos três minutos. Uma ocorrência pode atingir apenas um imóvel ou milhares de consumidores.
+
+O levantamento também explica que abril foi excluído das comparações porque a base da Aneel consultada não apresentava registros de interrupções da Light naquele mês. Para manter a comparação entre períodos equivalentes, abril foi retirado dos dados de todos os anos e das duas concessionárias.
+
+Os números se referem à área de concessão da Light, que atende aproximadamente 3,9 milhões de unidades consumidoras, e não apenas à capital fluminense.
+
+O estudo também considera interrupções classificadas como dias críticos e situações de emergência, que ficam fora do indicador regulatório oficial de duração das interrupções, conhecido como DEC. Nesse indicador, a Light registrava 6,8 horas em outubro de 2026, segundo os dados apresentados.
+
+Um dos dados mais relevantes do levantamento diz respeito ao tempo necessário para solucionar ocorrências de falta de energia. Segundo o estudo, a Light leva, em média, 9 horas e 17 minutos entre a comunicação de uma emergência e a solução definitiva do problema.
+
+O tempo é superior ao registrado por outras concessionárias e também à média nacional. Veja a comparação:
+
+O levantamento detalha ainda as etapas do atendimento e mostra que 89% do tempo médio corresponde à preparação, antes da saída da equipe responsável pelo reparo.
+
+Na Light, essa etapa dura, em média, 8h16. O deslocamento leva outros 25 minutos, enquanto a execução do serviço demora 36 minutos. Na comparação com a Enel RJ, a espera anterior à saída da equipe é 2h51 maior.
+
+O indicador é chamado de Tempo Médio de Atendimento a Emergências (TMAE) e considera o período entre o aviso à distribuidora e a conclusão do atendimento.
+
+Apesar do resultado, houve uma melhora em relação aos 12 meses anteriores, quando o tempo médio da Light era de 9h48. O relatório também lembra que, em junho de 2024, a Aneel manteve uma multa de R$ 28,3 milhões aplicada à Light por demora no restabelecimento do fornecimento de energia.
+
+Na ocasião, a agência identificou 39.930 interrupções superiores a 24 horas entre outubro de 2022 e setembro de 2023, que atingiram 77.651 consumidores.
+
+O levantamento também analisou a evolução dos investimentos da concessionária em obras de expansão, melhoria e renovação da rede elétrica.
+
+Segundo os dados da Aneel, a Light investiu R$ 950 milhões nessas obras em 2025, valor 20% superior ao registrado em 2024, mas ainda 2% abaixo dos R$ 965 milhões aplicados em 2022. A maior redução ocorreu em 2023, quando os investimentos caíram para R$ 502 milhões.
+
+No mesmo intervalo, entre 2022 e 2025, os investimentos em obras de rede cresceram 31% na Enel SP e 32% no conjunto das distribuidoras brasileiras.
+
+O relatório também identificou uma redução expressiva dos recursos destinados ao combate às perdas de energia, que incluem furtos e perdas técnicas.
+
+Segundo os balanços financeiros da própria Light, os investimentos nessa área caíram 71% entre 2022 e 2024, passando de R$ 625,8 milhões para R$ 181 milhões.
+
+Em 2025, houve recuperação para R$ 297 milhões, mas o valor permaneceu 52,5% abaixo do registrado em 2022.
+
+O estudo recupera ainda informações apresentadas pela administração da concessionária em seus relatórios financeiros. No balanço de 2023, a empresa justificou a redução dos investimentos pela adoção de uma "estratégia de priorização de investimentos de maior resultado financeiro no curto prazo".
+
+Segundo o documento, essa estratégia foi adotada em dezembro de 2022 e deixou em segundo plano projetos mais caros e de retorno financeiro mais longo, como a blindagem da rede elétrica, utilizada para dificultar furtos de energia.
+
+=== NOTÍCIA 11 · editoria sugerida: Economia e Mercados ===
+Título: Novas regras da aposentadoria pelo INSS começam a valer em 2027. Veja o que muda
+Deram: Valor, G1, Folha (3 veículos)
+Polêmica: 🔥 (pedágio)
+PAUTA PRÓPRIA: 🎯 poucos veículos deram (tem direito, nova regra, trabalhadora, segurado). Escreva com bloco de serviço: o que diz a lei, o prazo e o que a pessoa faz agora (telefone, link ou órgão).
+Resumo: As regras de transição da aposentadoria do Instituto Nacional do Seguro Social (INSS) terão novos critérios a partir de amanhã (1º de janeiro). As mudanças estão previstas na emenda constitucional que estabeleceu aumentos progressivos na pontuação exigida para a aposentadoria por tempo de contribuição e na idade mínima para outra modalidade de transição. Em 2027, serão necessários 94 pontos para mulheres e 104 para homens, na regra dos pontos. Já na regra da idade mínima progressiva, a exigência será de 60 anos para mulheres e 65 anos para homens, além do tempo mínimo de contribuição. "É...
+Links: Valor: https://valor.globo.com/legislacao/noticia/2026/12/31/novas-regras-da-aposentadoria-pelo-inss-comecam-a-valer-em-2027-veja-o-que-mudou.ghtml | G1: https://g1.globo.com/empreendedorismo/noticia/2027/01/01/simples-nacional-regras-2027.ghtml | Folha: https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2027/01/regras-da-aposentadoria-do-inss-mudam-a-partir-desta-sexta-1o-veja-quem-consegue-o-beneficio-em-2027.shtml
+
+--- Texto da reportagem (Valor) ---
+As regras de transição da aposentadoria do Instituto Nacional do Seguro Social ( INSS ) terão novos critérios a partir de amanhã (1º de janeiro) . As mudanças estão previstas na emenda constitucional que estabeleceu aumentos progressivos na pontuação exigida para a aposentadoria por tempo de contribuição e na idade mínima para outra modalidade de transição.
+
+Em 2027, serão necessários 94 pontos para mulheres e 104 para homens, na regra dos pontos. Já na regra da idade mínima progressiva, a exigência será de 60 anos para mulheres e 65 anos para homens , além do tempo mínimo de contribuição.
+
+"É importante esclarecer que essas mudanças não representam uma nova reforma, mas a aplicação do calendário estabelecido em 2019", afirma a advogada e presidente da Comissão de Direito Previdenciário da Ordem dos Advogados do Brasil - São Paulo, Joseane Zanardi.
+
+Na regra dos pontos, além do trabalhador precisar somar a idade com o tempo de contribuição para atingir uma pontuação mínima, também permanece o tempo mínimo de contribuição de 30 anos para mulheres e 35 anos para homens.
+
+Por exemplo, uma mulher com 59 anos de idade e 35 anos de contribuição soma 94 pontos e pode cumprir o requisito da pontuação, assim como um homem com 64 anos e 40 anos de contribuição que alcança 104 pontos.
+
+Na outra regra de transição, o segurado precisa cumprir um tempo mínimo de contribuição e uma idade mínima que aumenta seis meses a cada ano. Em 2027, a exigência será de 60 anos para mulheres e 65 anos para homens, além de 30 e 35 anos de contribuição, respectivamente. Para os homens, a idade chega ao limite de 65 anos previsto nessa regra.
+
+"Uma mulher que completar 59 anos e seis meses em janeiro de 2027, com 30 anos de contribuição, não poderá se aposentar pela regra da idade progressiva naquele momento. Terá que aguardar completar 60 anos, em julho de 2027", afirma Zanardi. "Em comparação com 2026, a pontuação aumenta um ponto e a idade mínima sobe seis meses."
+
+As alterações não significam que todas as modalidades de aposentadoria mudam da mesma forma. As regras de pedágio de 50% e de 100%, por exemplo, têm critérios próprios, que continuam previstos na Emenda Constitucional nº 103/2019. "Essa modalidade pode ser vantajosa porque garante o cálculo correspondente a 100% da média dos salários de contribuição, sem aplicação do fator previdenciário. Entretanto, não existe uma regra que seja melhor para todos. A escolha depende da idade, do histórico contributivo, da média salarial e do tempo necessário para cumprir cada requisito", alerta.
+
+Também não são afetados os segurados que já tinham cumprido todos os requisitos para se aposentar antes da mudança: nesses casos, existe o chamado direito adquirido. "Quem completou todos os requisitos de determinada regra até 31 de dezembro de 2026 possui direito adquirido à aposentadoria pelas condições vigentes naquele momento, mesmo que apresente o requerimento somente em 2027 ou posteriormente. Isso significa que o aumento da pontuação ou da idade mínima em janeiro não retira o direito já conquistado", explica a advogada.
+
+O trabalhador pode consultar seu histórico de contribuições e simular as possibilidades de aposentadoria pelo aplicativo ou site Meu INSS, na opção "Simular Aposentadoria". É importante conferir se os vínculos empregatícios e os recolhimentos aparecem corretamente no Cadastro Nacional de Informações Sociais (CNIS).
+
+"A calculadora do Meu INSS é uma ferramenta importante, mas não deve ser considerada suficiente para uma decisão definitiva. Ela utiliza principalmente as informações registradas no CNIS. Se houver dados incorretos ou incompletos, o resultado da simulação também poderá estar errado. Entre os problemas mais frequentes estão vínculos antigos não registrados, salários de contribuição ausentes, contribuições abaixo do mínimo, períodos de atividade especial não reconhecidos, inconsistências decorrentes de decisões trabalhistas e outras questões que o sistema não identifica e pode mudar a regra que o trabalhador tem direito", diz Zanardi.
+
+Órgãos pedem agilidade na retomada do serviço e atendimento mais eficiente para a população, após disparada de reclamações na última quinzena do ano
+
+Indicado para substituir ministra no MMA, Viana destaca trajetória conjunta com Marina no Acre, nos anos 80
+
+A partir de 1º de março começam a ser cobrados CBS, IBS e Imposto Seletivo
+
+Dow Jones recua 0,88% no último pregão do ano, enquanto S&P 500 cai 0,90%; Nasdaq cede 0,96%
+
+Ex-Banqueiro foi levado ao hospital DF Star na segunda, após sentir dores abdominais
+
+Executivo presidiu companhia no fim dos anos 70 e coordenou Plano 95, voltado à expansão do setor elétrico brasileiro
+
+Indicada para assumir Ministério do Desenvolvimento e Assistência Social, deputada diz que fará primeira aparição pública após tratamento na posse, dia 5 de janeiro
+
+Ex-ministros indicados para concorrer no maior colégio eleitoral não foram indicados para nova Esplanada
+
+--- Texto da reportagem (G1) ---
+Empresas do Simples passam a seguir novas regras para o recolhimento de IBS e CBS em 2027. Em março, poderão escolher como pagar os tributos no segundo semestre.
+
+A escolha pode afetar custos e a geração de créditos. O regime regular pode gerar mais créditos, mas exige mais controles e pode aumentar os gastos com contabilidade.
+
+O prazo para empresas que pretendiam ingressar no regime em 2027 terminou em outubro de 2026, em vez de janeiro deste ano.
+
+O MEI fica fora da escolha sobre o recolhimento de IBS e CBS. As novas regras também alteram critérios de cálculo dos tributos e algumas obrigações das empresas.
+
+O MEI deve fazer a declaração Anual do Simples Nacional (DASN-SIMEI) — Foto: Divulgação/Sebrae
+
+Com a reforma tributária, micro e pequenas empresas enquadradas no Simples Nacional passam a seguir novas regras a partir desta sexta-feira (1º).
+
+Entre setembro e outubro de 2026, elas puderam escolher como recolher o Imposto sobre Bens e Serviços (IBS) e a Contribuição sobre Bens e Serviços (CBS) no primeiro semestre de 2027, criados pela reforma. Uma nova oportunidade de escolha será aberta em março.
+
+As novas regras foram aprovadas pelo Comitê Gestor do Simples Nacional (CGSN) e fazem parte da adaptação do regime ao novo sistema tributário.
+
+Pela nova regulamentação, as empresas podem recolher IBS e CBS dentro da guia única do Simples Nacional ou optar pelo chamado regime regular , no qual os dois tributos são calculados e pagos separadamente.
+
+A escolha pelo regime regular não significa sair do Simples Nacional. A empresa continua no regime simplificado para os demais tributos, mas segue regras próprias para calcular e pagar IBS e CBS.
+
+O calendário para entrar no Simples Nacional também mudou . Empresas que pretendiam ingressar no regime em 2027 tiveram de fazer o pedido entre setembro e outubro de 2026, e não mais em janeiro. Para aquelas que tiveram a solicitação aceita, a adesão passa a valer nesta sexta .
+
+Já as empresas que faziam parte do Simples Nacional continuam enquadradas automaticamente, desde que não tenham sido excluídas do regime. Nesse caso, não é necessário fazer uma nova adesão.
+
+A opção terá validade por quanto tempo? O que muda na prática? Qual opção é mais vantajosa? O prazo para entrar no Simples também mudou? Quais são as regras para novas empresas? O que são IBS e CBS? E o MEI? Outras mudanças no Simples Nacional
+
+A decisão sobre a forma de recolhimento de IBS e CBS passa a valer neste mês e abrange todo o primeiro semestre de 2027 .
+
+As empresas terão uma nova oportunidade entre 1º e 31 de março para escolher como recolherão os tributos no segundo semestre. Nesse caso, a decisão valerá de julho a dezembro .
+
+Quem optar pelo regime regular em março poderá cancelar a decisão até 31 de maio.
+
+Segundo o Comitê Gestor do Simples, a antecipação dos prazos busca dar mais previsibilidade às empresas e evitar que elas comecem o ano sem saber se poderão permanecer ou ingressar no regime.
+
+Para as empresas que mantiveram IBS e CBS dentro do Simples Nacional , a lógica continua mais próxima da adotada até 2026: os tributos passam a ser incluídos no pagamento unificado feito por meio do Documento de Arrecadação do Simples Nacional (DAS), dentro de um percentual sobre a receita. Já quem optou pelo regime regular terá de calcular e pagar IBS e CBS separadamente. Em contrapartida, poderá aproveitar créditos gerados nas compras para reduzir os valores a pagar e também gerar mais créditos para seus clientes.
+
+Segundo Kályta Caetano, contadora da MaisMei, essa diferença na geração de créditos é um dos principais pontos que as empresas devem considerar antes de tomar uma decisão.
+
+No regime regular, a empresa pode gerar crédito integral de IBS e CBS para quem comprar seus produtos ou contratar seus serviços. No Simples, o crédito repassado ao comprador tende a ser menor .
+
+Por isso, a diferença pode ser mais relevante para pequenos negócios que vendem produtos ou serviços para outras empresas.
+
+"Isso pode fazer diferença principalmente para quem vende para outras empresas, porque elas vão preferir comprar de fornecedores que dão mais crédito", afirmou Caetano.
+
+Não há uma resposta única. Segundo Caetano, a escolha depende do perfil de cada negócio , e um dos principais fatores a considerar é quem são seus clientes.
+
+Empresas que vendem principalmente para outros negócios podem ter mais motivos para avaliar o regime regular. Isso porque a possibilidade de gerar créditos maiores de IBS e CBS pode tornar esses fornecedores mais atrativos para seus clientes .
+
+Para negócios voltados principalmente ao consumidor final, esse benefício tende a ter menos impacto.
+
+Por outro lado, o regime regular exige que IBS e CBS sejam calculados separadamente e demanda mais controles fiscais , o que pode aumentar os gastos com contabilidade e tornar a rotina tributária mais complexa.
+
+Por isso, a recomendação é que os empresários simulem os dois cenários antes do próximo prazo de escolha, em março, considerando os possíveis benefícios e os custos envolvidos em cada opção.
+
+"O melhor caminho é simular os dois cenários com o contador de confiança antes de decidir", afirmou Caetano.
+
+“Não existe uma resposta única. A decisão deve considerar não apenas o valor dos tributos, mas também os créditos gerados, a competitividade, o faturamento, a margem e o fluxo de caixa”, completou Fábio Edelberg, CEO da Navecon.
+
+Sim. Outra mudança importante é no calendário de adesão ao Simples Nacional para empresas que ainda não fazem parte do regime .
+
+Até o ano passado, a opção era feita em janeiro. Para 2027, o prazo para solicitar a adesão terminou em 15 de outubro de 2026 . Para as empresas que tiveram o pedido aceito, a entrada no regime passa a valer nesta sexta-feira (1º).
+
+Quem já estava no Simples e não foi excluído continua automaticamente no regime e não precisa solicitar uma nova adesão.
+
+=== NOTÍCIA 12 · editoria sugerida: Rio de Janeiro ===
+Título: Casal com 3 filhos é preso com grande quantidade de drogas na Via Dutra, em Resende
+Deram: G1 Sul do Rio e Costa Verde (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: crime · via dutra, resende, preso). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Casal é preso com quase 15 mil pinos de cocaína, lança-perfume e maconha, na Via Dutra, em Resende Divulgação/PRF Um homem, de 38 anos, e uma mulher, de 29, foram presos na manhã desta quinta-feira (31), com maconha, lança-perfume e cocaína na Via Dutra, em Resende (RJ). A prisão aconteceu durante uma operação integrada entre a Polícia Civil e a Polícia Rodoviária Federal. De acordo com a PRF, os agentes receberam informações da delegacia de Resende sobre um veículo suspeito de transportar drogas. O carro foi abordado na altura do km 305 da Via Dutra, próximo ao bairro Fazenda da Barra, no...
+Links: G1 Sul do Rio e Costa Verde: https://g1.globo.com/rj/sul-do-rio-costa-verde/noticia/2026/12/31/casal-com-3-filhos-e-preso-com-grande-quantidade-de-drogas-na-via-dutra-em-resende.ghtml
+
+--- Texto da reportagem (G1 Sul do Rio e Costa Verde) ---
+Um casal foi preso na manhã desta quinta-feira (31) transportando drogas na Via Dutra, em Resende (RJ). No carro também estavam 3 crianças de 1, 3 e 8 anos.
+
+A abordagem ocorreu no quilômetro 305 após uma denúncia. O motorista apresentou nervosismo e confessou que levava entorpecentes escondidos no porta-malas do veículo.
+
+Policiais apreenderam 14.976 cápsulas de cocaína, 222 frascos de lança-perfume e 1,568 kg de maconha. O suspeito traria a carga do Rio de Janeiro para Resende.
+
+Os suspeitos ficaram presos à disposição da Justiça. O pai do menino mais velho compareceu à delegacia e ficou responsável pelas 3 crianças que estavam no automóvel.
+
+Casal é preso com quase 15 mil pinos de cocaína, lança-perfume e maconha, na Via Dutra, em Resende — Foto: Divulgação/PRF
+
+Um homem, de 38 anos, e uma mulher, de 29, foram presos na manhã desta quinta-feira (31), com maconha, lança-perfume e cocaína na Via Dutra, em Resende (RJ). A prisão aconteceu durante uma operação integrada entre a Polícia Civil e a Polícia Rodoviária Federal .
+
+De acordo com a PRF, os agentes receberam informações da delegacia de Resende sobre um veículo suspeito de transportar drogas. O carro foi abordado na altura do km 305 da Via Dutra, próximo ao bairro Fazenda da Barra, no sentido São Paulo.
+
+No veículo estavam o motorista, a passageira e três crianças, de 1, 3 e 8 anos. Segundo a PRF, inicialmente, a situação aparentava ser uma viagem em família.
+
+Durante a abordagem, o motorista apresentou nervosismo e deu respostas contraditórias ao ser questionado sobre o motivo da viagem, o que levantou suspeitas dos policiais.
+
+Na revista do veículo, o suspeito confessou que transportava drogas no porta-malas. Os entorpecentes estavam distribuídos em um cooler, caixas de papelão e sacos plásticos. Foram apreendidos 14.976 cápsulas de cocaína, 222 frascos de lança-perfume e 1,568 kg de maconha.
+
+Ainda de acordo com a PRF, o motorista afirmou que havia buscado as drogas no Complexo do Alemão, no Rio de Janeiro, e que levaria o material para o bairro Cidade Alegria, em Resende.
+
+O homem e a mulher foram presos por suspeita de tráfico de drogas e encaminhados para a delegacia de Resende. Eles permaneceram presos e à disposição da Justiça.
+
+As crianças de 1 e 3 anos são filhas do casal, enquanto a de 8 anos é de outro relacionamento da mulher. O pai do menino mais velho foi acionado, compareceu à delegacia e ficou responsável pelos três menores.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Mega da Virada: bolão que apostou mais de R$ 11 milhões tem mais de 1,5 mil participantes e cotas de até R$ 156 mil
+
+Do BBB para a vida! Ex-participantes se reencontram e celebram Réveillon juntos; veja lista
+
+É hoje! Mega da Virada sorteia prêmio bilionário às 11h; veja onde assistir
+
+Temporais no RS deixam 2 mortos e 17 feridos; 900 mil pessoas já foram afetadas
+
+Fux propõe acabar com Turmas do STF e limitar decisões individuais de ministros
+
+=== NOTÍCIA 13 · editoria sugerida: Rio de Janeiro ===
+Título: À espera dos shows da virada, família encara apagão e festeja volta de luz em Copacabana
+Deram: O Globo Rio (1 veículo)
+Polêmica: 🔥 (critica)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: saneamento · copacabana, apagão). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Ary Aguiar foi duas vezes a Copacabana nesta quinta-feira para garantir a noite de réveillon perfeita da família. Por volta das 9h, deixou sua casa no Recreio e levou seu carro até o bairro para deixá-lo estacionado pronto para o primeiro dia de 2027, pensando no conforto da volta para casa depois da festa. No fim da tarde, retornou com a mulher, a fotógrafa Bárbara Portugal, e a sogra, a professora Rosane Portugal, para realizar um programa planejado durante semanas: comida japonesa, show de Djavan e fogos na praia. Mas, 15 minutos depois de se acomodarem no restaurante, a luz acabou. Foram...
+Links: O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/31/a-espera-dos-shows-da-virada-familia-encara-apagao-e-festeja-volta-de-luz-em-copacabana.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+Ary Aguiar foi duas vezes a Copacabana nesta quinta-feira para garantir a noite de réveillon perfeita da família. Por volta das 9h, deixou sua casa no Recreio e levou seu carro até o bairro para deixá-lo estacionado pronto para o primeiro dia de 2027, pensando no conforto da volta para casa depois da festa. No fim da tarde, retornou com a mulher, a fotógrafa Bárbara Portugal, e a sogra, a professora Rosane Portugal, para realizar um programa planejado durante semanas: comida japonesa, show de Djavan e fogos na praia. Mas, 15 minutos depois de se acomodarem no restaurante, a luz acabou. Foram cerca de duas horas de frustração e espera até que o retorno da energia devolvesse à família o ânimo para a virada.
+
+Réveillon 2027: Djavan abre noite de shows no réveillon de Copacabana Réveillon : Público leva sabonete e xampu e enfrenta fila de 1 hora para tomar banho por R$ 14 antes da virada em Copacabana
+
+Moradores do Recreio dos Bandeirantes, na Zona Sudoeste, os três escolheram o restaurante Sayuri, na Avenida Atlântica, próximo à Praça do Lido, pela combinação da culinária japonesa — a favorita deles — com a localização privilegiada próximo ao palco principal. A ideia seria acompanhar as apresentações do palco e queima de fogos. A família gastou R$ 450 por pessoa para passar o réveillon no estabelecimento.
+
+— Foi um completo balde de água fria na nossa noite. A ideia era passar a noite em família curtindo o show do Djavan e outros artistas, além de ver os fogos com nossa comida favorita — contou o ator e diretor.
+
+Durante festa em Copa : Rest aurantes e hotéis ocupam calçadas com cercadinhos prejudicando a circulação
+
+A chegada, às 17h45, ainda foi como tinham imaginado. Vieram os primeiros pratos e as bebidas geladas: drinques para Bárbara e Rosane, refrigerante para Ary. Às 18h, a interrupção de energia mudou o rumo da comemoração. Mesmo com gerador, o restaurante ficou sem luz.
+
+Enquanto a espera avançava, clientes deixavam o estabelecimento e pediam o dinheiro de volta. Às 20h40, a família continuava no local. Para Bárbara, a experiência com as interrupções no bairro onde mora ajudava a sustentar a esperança de que ainda seria possível aproveitar a noite.
+
+Nas últimas horas de 2026: 19,7 mil clientes da Light ainda estão sem energia no Rio; Recreio e Copacabana lideram ocorrências
+
+— Muita gente está indo embora chateada e pedindo reembolso. Ainda não é nosso caso, porque moramos no Recreio, onde infelizmente já sabemos como é ficar sem luz e temos esperança de que a energia ainda volte — disse.
+
+Ary ainda encontrou espaço para uma brincadeira. Em frente a um banner de Harry Potter, sugeriu uma solução à altura do personagem:
+
+— Estamos em frente ao banner do Harry Potter, então em algum momento ele faz sua magia trazer a energia— brincou.
+
+Alta: Rio registra aumento de 168% nas mortes constatadas pelo Samu em semana que pico de calor bateu 40,7ºC; idoso é maioria
+
+Por volta das 20h50 a espera terminou. A luz voltou ao restaurante, e a frustração deu lugar à alegria de poder seguir com a programação em família. Depois de semanas de planos e quase duas horas de incerteza, o réveillon dos três estava de volta.
+
+O alívio com o retorno da luz não encerrou as críticas. Rosane lembrou que as falhas no fornecimento são frequentes no Recreio ao longo do ano.
+
+— Daqui a pouco vai ter falta de gerador no Rio. É preciso investir na estrutura de consumo de energia, porque a cidade está colapsando. Lá no Recreio, durante as todo o ano as quedas de energia e os picos de luz são recorrentes. Aqui, infelizmente, estamos tendo esse problema no maior réveillon do Brasil — afirmou a professora.
+
+Veja também: Conheça os bastidores da festa que envolve mais de 400 profissionais e levará 2,5 milhões a Copacabana
+
+Moradores e comerciantes do entorno da Praça do Lido e do Leme enfrentam problemas no abastecimento desde segunda-feira. Por volta das 21h30 desta quinta-feira, aproximadamente 19 mil clientes da Light ainda estavam sem energia no Rio.
+
+Em meio à expectativa pela apresentação de Djavan e demais artistas, Ary encontrou outro som dominando a paisagem da festa:
+
+— Viemos ouvir Djavan, e o que chama a atenção é que o som de Copacabana é dos motores dos geradores — conclui.
+
+Aos 90 anos, humorista descansa com a mulher em sua propriedade em Itu, no interior de São Paulo
+
+Pancadas de chuva não podem ser descartadas devido à combinação da atmosfera muito quente e úmida no país
+
+Modelos de inteligência artificial têm o potencial de pensar e sentir como os seres humanos? Especialista aponta as diferentes formas como as pessoas e as empresas veem o conceito de consciência
+
+Ao contrário de petista do Piauí, chefes do Executivo de Goiás e do Ceará deixaram cargo no fim do mandato nos anos 80 e 90 de olho na Esplanada
+
+De divulgação de série do universo Harry Potter a homenagem ao Rio, apresentações iluminaram o céu da Princesinha do Mar
+
+Robinson Barreirinhas explica exigências para MEIs e profissionais liberais, perda de arrecadação com o adiamento da entrada em vigor das mudanças e valor do novo imposto na nota
+
+Apesar de dados do IBGE mostrarem desemprego na mínima histórica e ganhos reais na renda do trabalho, famílias sentiram os preços mais altos pressionando o orçamento, e sonhos e planos foram adiados para 2027
+
+Calendário astronômico reserva fenômenos que poderão ser observados no Brasil e em diferentes partes do mundo ao longo do ano
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 14 · editoria sugerida: Rio de Janeiro ===
+Título: Apartamento pega fogo no Leme; incêndio começou em ar-condicionado
+Deram: O Globo Rio (1 veículo)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: outros · leme, incêndio). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Um incêndio atingiu um prédio no número 163 da Rua General Ribeiro da Costa, no Leme, Zona Sul do Rio, na noite desta quinta-feira. Segundo os bombeiros, equipes do Quartel de Copacabana foram acionadas às 21h16. O fogo, iniciado em um aparelho de ar-condicionado, atingiu um apartamento do oitavo andar do endereço. As informações preliminares são de que uma mulher precisou ser atendida por uma ambulância. Nas últimas horas de 2026, 20,5 mil clientes da Light ainda estão sem energia no Rio; Recreio e Copacabana lideram ocorrências À espera dos shows da virada, família encara apagão e festeja...
+Links: O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/31/apartamento-pega-fogo-no-leme.ghtml
+
+--- Texto da reportagem (O Globo Rio) ---
+Um incêndio atingiu um prédio no número 163 da Rua General Ribeiro da Costa, no Leme, Zona Sul do Rio, na noite desta quinta-feira. Segundo os bombeiros, equipes do Quartel de Copacabana foram acionadas às 21h16. O fogo, iniciado em um aparelho de ar-condicionado, atingiu um apartamento do oitavo andar do endereço. As informações preliminares são de que uma mulher precisou ser atendida por uma ambulância.
+
+Nas últimas horas de 2026 , 20,5 mil clientes da Light ainda estão sem energia no Rio; Recreio e Copacabana lideram ocorrências À espera dos shows da virada, família encara apagão e festeja volta de luz em Copacabana
+
+A classificação da vítima é verde, o que indica que não teve queimaduras. Mas ainda não há detalhes do motivo do atendimento.
+
+Há três anos, a família Bonard celebra o réveillon em seu apartamento no oitavo andar do prédio. Durante a ceia desta quinta-feira, no entanto, parentes e amigos foram surpreendidos por chamas que saíam de um dos quartos. Segundo o morador Pedro Bonard, o fogo começou no aparelho de ar-condicionado, horas antes da queima de fogos na praia.
+
+Ainda abalado com o incêndio, Pedro aguardava junto a parentes e amigos, diante do cordão de isolamento dos bombeiros, o fim do trabalho das equipes. Por volta das 23h, bombeiros começaram a chamar os moradores para entrar no condomínio e verificar danos.
+
+Preocupado com os prejuízos, ele afirmou que o alívio era saber que todos os parentes e vizinhos haviam conseguido sair do prédio.
+
+— Foi tudo rápido. Sentimos o cheiro, meu irmão e eu fomos conferir e vimos as chamas. Ele é bombeiro, então orientou todos sobre como agir. Fomos batendo de porta em porta, ajudando as pessoas a sair do prédio — recordou.
+
+Segundo testemunhas, a região enfrenta instabilidade no fornecimento de energia nos últimos dias, com relatos de picos de luz. Não há, até o momento, confirmação de relação entre essas oscilações e o incêndio. O prédio vinha sendo abastecido por um gerador de energia instalado na rua.
+
+Destroços da janela e do ar-condicionados estão caídos sobre a calçada em frente ao imóvel, numa área isolada pelos bombeiros.
+
+Moradora do condomínio localizado em frente ao número 163, Laryssa Lobato recorda os momentos de pânico vividos durante o incêndio no prédio vizinho.
+
+— Meu primo viu o incêndio da janela e começou a alertar a gente. Começamos a ligar para as equipes de resgate sem êxito, então, fomos para janela — recorda.
+
+"Fogo, fogo" lembra ter escutado um porteiro em edifício em outro ponto da via. Em instantes, as janelas estavam cheias de moradores gritando. Foi nessa hora que vizinhos se deram conta que um apartamento pegava fogo e deixaram o prédio.
+
+Aos 90 anos, humorista descansa com a mulher em sua propriedade em Itu, no interior de São Paulo
+
+Pancadas de chuva não podem ser descartadas devido à combinação da atmosfera muito quente e úmida no país
+
+Modelos de inteligência artificial têm o potencial de pensar e sentir como os seres humanos? Especialista aponta as diferentes formas como as pessoas e as empresas veem o conceito de consciência
+
+Ao contrário de petista do Piauí, chefes do Executivo de Goiás e do Ceará deixaram cargo no fim do mandato nos anos 80 e 90 de olho na Esplanada
+
+De divulgação de série do universo Harry Potter a homenagem ao Rio, apresentações iluminaram o céu da Princesinha do Mar
+
+Robinson Barreirinhas explica exigências para MEIs e profissionais liberais, perda de arrecadação com o adiamento da entrada em vigor das mudanças e valor do novo imposto na nota
+
+Apesar de dados do IBGE mostrarem desemprego na mínima histórica e ganhos reais na renda do trabalho, famílias sentiram os preços mais altos pressionando o orçamento, e sonhos e planos foram adiados para 2027
+
+Calendário astronômico reserva fenômenos que poderão ser observados no Brasil e em diferentes partes do mundo ao longo do ano
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== NOTÍCIA 15 · editoria sugerida: Rio de Janeiro ===
+Título: Barco de pesca é encontrado virado a 10 km da costa entre Arraial do Cabo e Cabo Frio; ao menos 3 estão desaparecidos
+Deram: G1 Rio, O Globo Rio (2 veículos)
+NOTÍCIA DO RIO: 📍 aconteceu aqui (assunto: transporte · arraial do cabo, cabo frio, desaparecid, resgatad, acidente). Diga o lugar exato logo no título e no primeiro parágrafo (bairro, rua, município), o que acontece agora com quem mora ali e onde a pessoa reclama ou denuncia.
+Resumo: Barco é encontrado virado a 10 km da costa da Região dos Lagos Um barco de pesca com ao menos 5 pessoas a bordo foi encontrado virado no mar, a cerca de 10 quilômetros da costa entre Arraial do Cabo e Cabo Frio, na Região dos Lagos do Rio, na tarde desta quinta-feira (31).Até a última atualização desta reportagem, 3 pescadores estavam desaparecidos. Dois haviam sido resgatados com vida e passavam bem. Um vídeo gravado do convés do MSC Virtuosa mostra os primeiros socorros (veja acima). A MSC Cruzeiros informou que o transatlântico “respondeu a uma situação de emergência envolvendo uma pequena...
+Links: G1 Rio: https://g1.globo.com/rj/rio-de-janeiro/noticia/2026/12/31/barco-e-encontrado-virado-bombeiros-fazem-buscas.ghtml | O Globo Rio: https://oglobo.globo.com/rio/noticia/2026/12/31/duas-pessoas-sao-resgatadas-apos-acidente-com-barco-de-pesca-entre-arraial-do-cabo-e-cabo-frio.ghtml
+
+--- Texto da reportagem (G1 Rio) ---
+Um barco de pesca foi encontrado virado nesta quinta-feira (31) na Região dos Lagos. Ao menos 3 pessoas estão desaparecidas e 2 foram resgatadas.
+
+Um navio de cruzeiro da MSC avistou a embarcação afundando a 10 quilômetros da costa e acionou a Polícia Militar. O Corpo de Bombeiros foi chamado em seguida.
+
+Bombeiros realizam buscas com motos aquáticas e aeronaves na região de Monte Alto. Detalhes sobre as circunstâncias do acidente e total de tripulantes continuam desconhecidos.
+
+Um barco de pesca com ao menos 5 pessoas a bordo foi encontrado virado no mar, a cerca de 10 quilômetros da costa entre Arraial do Cabo e Cabo Frio, na Região dos Lagos do Rio, na tarde desta quinta-feira (31).Até a última atualização desta reportagem, 3 pescadores estavam desaparecidos. Dois haviam sido resgatados com vida e passavam bem.
+
+Um vídeo gravado do convés do MSC Virtuosa mostra os primeiros socorros (veja acima) .
+
+A MSC Cruzeiros informou que o transatlântico “respondeu a uma situação de emergência envolvendo uma pequena embarcação no litoral brasileiro e parou imediatamente para prestar assistência, notificando as autoridades locais”.
+
+“O navio mobilizou uma embarcação de resgate para auxiliar na situação. Duas embarcações de patrulha da Guarda Costeira chegaram ao local, e o Virtuosa foi liberado para continuar a viagem”, detalhou a companhia. O navio da MSC voltava de Salvador e ia parar em Copacabana.
+
+Já segundo a Polícia Militar, equipes do Grupamento Aeromóvel (GAM) realizavam patrulhamento aéreo pela região oceânica de Cabo Frio, na Região dos Lagos, quando avistaram uma embarcação em processo de naufrágio. “Diante da situação, os policiais participaram do resgate de 2 vítimas”, disse a PM.
+
+O Corpo de Bombeiros foi acionado e enviou motos aquáticas e aeronaves para realizar buscas pelos desaparecidos.
+
+O g1 aguarda novas informações do Corpo de Bombeiros e um posicionamento da Prefeitura de Arraial do Cabo.
+
+De segunda a sábado, as notícias que você não pode perder diretamente no seu e-mail.
+
+Mega da Virada: bolão que apostou mais de R$ 11 milhões tem mais de 1,5 mil participantes e cotas de até R$ 156 mil
+
+Do BBB para a vida! Ex-participantes se reencontram e celebram Réveillon juntos; veja lista
+
+É hoje! Mega da Virada sorteia prêmio bilionário às 11h; veja onde assistir
+
+Temporais no RS deixam 2 mortos e 17 feridos; 900 mil pessoas já foram afetadas
+
+Fux propõe acabar com Turmas do STF e limitar decisões individuais de ministros
+
+--- Texto da reportagem (O Globo Rio) ---
+Duas pessoas foram resgatadas e outras três estão desaparecidas após uma embarcação pesqueira ser encontrada virada no mar, a aproximadamente 10 quilômetros da costa entre Arraial do Cabo e Cabo Frio, na Região dos Lagos do Rio de Janeiro, na tarde desta quinta-feira (31). O acidente mobilizou equipes da Polícia Militar, da Marinha e do Corpo de Bombeiros, que enviaram aeronaves e embarcações para realizar buscas na região. Um navio de cruzeiro da MSC também participou do socorro inicialmente.
+
+Em nota, a empresa de cruzeiros afirmou que o navio MSC Virtuosa interrompeu a viagem assim que identificou a situação em contato com as autoridades locais.
+
+A embarcação pesqueira, identificada como “A marca da promessa”, foi avistada emborcada por uma aeronave do Grupo de Operações Aéreas da Polícia Militar. No local, havia uma balsa com duas pessoas que acenavam por socorro.
+
+Após ser acionada, o Serviço de Busca e Salvamento da Marinha mobilizou o navio de cruzeiro MSC Virtuosa, que navegava nas proximidades, para realizar o resgate das duas pessoas.
+
+A Marinha afirma que, para intensificar as operações de busca, uma aeronave da instituição decolou da Base Aérea Naval de São Pedro da Aldeia e uma lancha de salvamento foram enviadas à região para auxiliar na busca pelos desaparecidos.
+
+Ainda não foram divulgadas informações sobre as circunstâncias que provocaram o naufrágio.
+
+Aos 90 anos, humorista descansa com a mulher em sua propriedade em Itu, no interior de São Paulo
+
+Pancadas de chuva não podem ser descartadas devido à combinação da atmosfera muito quente e úmida no país
+
+Modelos de inteligência artificial têm o potencial de pensar e sentir como os seres humanos? Especialista aponta as diferentes formas como as pessoas e as empresas veem o conceito de consciência
+
+Ao contrário de petista do Piauí, chefes do Executivo de Goiás e do Ceará deixaram cargo no fim do mandato nos anos 80 e 90 de olho na Esplanada
+
+De divulgação de série do universo Harry Potter a homenagem ao Rio, apresentações iluminaram o céu da Princesinha do Mar
+
+Robinson Barreirinhas explica exigências para MEIs e profissionais liberais, perda de arrecadação com o adiamento da entrada em vigor das mudanças e valor do novo imposto na nota
+
+Apesar de dados do IBGE mostrarem desemprego na mínima histórica e ganhos reais na renda do trabalho, famílias sentiram os preços mais altos pressionando o orçamento, e sonhos e planos foram adiados para 2027
+
+Calendário astronômico reserva fenômenos que poderão ser observados no Brasil e em diferentes partes do mundo ao longo do ano
+
+Este quiz foi produzido pelo projeto Irineu, a iniciativa do GLOBO para oferecer aplicações de inteligência artificial aos leitores. Toda a produção de conteúdo com o uso do Irineu é supervisionada por jornalistas.
+
+=== AGENDA DE AMANHÃ ===
+Senado e Congresso:
+- Sem sessão marcada.
+Câmara:
+- Sem evento principal.

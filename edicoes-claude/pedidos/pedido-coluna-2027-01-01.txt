@@ -1,0 +1,100 @@
+PEDIDO DA COLUNA DE ECONOMIA · sexta-feira, 01/01/2027
+Dados para a coluna de economia de Henrique Neves na edição do dia. Siga coluna/INSTRUCOES-EDITAL.md.
+
+=== MERCADO (por volta das 04h30) ===
+Dólar: R$ 5,716 ▲ +0,76%
+Euro: R$ 6,016 ▼ -0,14%
+Ibovespa: 168.104 pts ▼ -0,07%
+S&P 500: 7.266 pts ▼ -0,90%
+Petróleo Brent: US$ 90,26 ▲ +0,12%
+Selic: 13,75% ao ano
+IPCA 12 meses: 4,82% (até 11/2026)
+Juro real (Selic descontada a inflação de 12 meses): 8,5%
+
+=== BOLETIM FOCUS (24/12/2026; seta = mudança em 1 semana) ===
+IPCA 2027: 5,38% ↑ · 2028: 4,10% ↑
+Selic 2027: 12,75% ↓ · 2028: 11,00%
+PIB 2027: 0,60% ↓ · 2028: 1,60%
+Dólar 2027: R$ 5,55 ↑ · 2028: R$ 5,60
+Mudanças relevantes: o mercado subiu a previsão de IPCA para 2028 de 4,02% para 4,10% em uma semana (Focus)
+
+=== NOTÍCIAS MAIS REPERCUTIDAS (da mais para a menos repercutida) ===
+
+1. Petróleo dispara na última sessão do ano, fecha em US$ 90 e acumula alta de 48% em 2026  [6 veículos: CNN Brasil, Valor, Poder360, Folha, Exame, Estadão]
+   - CNN Brasil: "Petróleo dispara na última sessão do ano, fecha em US$ 90 e acumula alta de 48% em 2026" — Guerra no Oriente Médio e interrupção do fluxo de cargas pelo Estreito de Ormuz gerou gargalo na principal região fornecedora da commodity no mundo
+     https://www.cnnbrasil.com.br/economia/money/mercado/petroleo-dispara-na-ultima-sessao-do-ano-fecha-em-us-90-e-acumula-alta-de-48-em-2026/
+   - Valor: "Petróleo dispara com Trump avaliando novos ataques ao Irã e Brent sobe 48% no ano" — Os preços do petróleo dispararam no último pregão do ano, após o The Wall Street Journal noticiar que o presidente Donald Trump está considerando novos ataques contra o Irã, citando autoridades dos Estados Unidos. Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+     https://valor.globo.com/financas/noticia/2026/12/31/petrleo-dispara-com-trump-avaliando-novos-ataques-ao-ir-e-brent-sobe-48-pontos-percentuais-no-ano.ghtml
+   - Poder360: "Petróleo sobe 6,6% após notícia de que Trump avalia ataques ao Irã"
+     https://news.google.com/rss/articles/CBMiswFBVV95cUxQZzNDM3IzLUpvVWcxcDQ4UU5RQWt6SE96NHJQUHh5RWlsdVo2Nk1FOWFaQTR0b2p0WU0yOGVHZU52RkprNnBHWGxpR3JFV2NvWjQteTFJSmMtS3VkRHI4Wml0aWpOOW9kRldwZGNmSzdUbERBQUFfM3RzQ1lGTjVROGVvMHp5QnpIV1h0OU5DUzgwR0lNYlpqU1NvN1pXU20xY3V4aEVrc08tclhLVE56V2QxYw?oc=5
+   - Folha: "Petróleo dispara com notícia de que Trump avalia novos ataques ao Irã" — O petróleo opera em forte alta na manhã desta quinta-feira (31), em meio a informações de que Donald Trump , presidente dos Estados Unidos , estaria considerando novos ataques ao Irã . Leia mais (12/31/2026 - 09h46)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/petroleo-dispara-com-noticia-de-que-trump-avalia-novos-ataques-ao-ira.shtml
+   - Exame: "Bolsas dos EUA ampliam perdas no último pregão de 2026 com disparada do petróleo" — Tensões entre Estados Unidos e Irã pressionam Wall Street; S&P 500 reduz ganhos acumulados no ano para 5,6%
+     https://exame.com/invest/mercados/bolsas-eua-hoje-31-12-2026/
+
+2. Governo mantém desoneração do etanol até o fim de janeiro, mas reduz benefício da gasolina em R$ 0,10 por litro  [7 veículos: Agência Brasil, Estadão, Valor, Folha, Poder360, Money Times, G1]
+   - Agência Brasil: "Desoneração da gasolina é prorrogada até 31 de janeiro, com novo valor" — O governo prorrogou até 31 de janeiro a desoneração dos tributos federais sobre a gasolina. De acordo com decreto publicado no Diário Oficial da União , o desconto teve redução de R$ 0,10 por litro. O abatimento, que antes era de R$ 0,89 por litro de gasolina A (combustível comercializado pelas refinarias e utilizado na composição da gasolina vendida nos postos), passa a ser agora de R$ 0,79 por l
+     https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-da-gasolina-e-prorrogada-ate-31-de-janeiro-com-novo-valor
+   - Estadão: "Governo prorroga desoneração da gasolina até 31 de janeiro, mas reduz desconto em R$ 0,10"
+     https://www.estadao.com.br/economia/desconto-por-litro-da-gasolina-cai-r-010-em-janeiro/
+   - Valor: "Governo federal prorroga desoneração da gasolina até 31 de janeiro" — O governo federal decidiu prorrogar até 31 de janeiro a desoneração dos tributos federais sobre a gasolina, mas houve uma redução no desconto, que agora passa a ser R$ 0,79 por litro - antes era de R$ 0,89. O benefício para o álcool também foi estendido, sem alterações. A decisão foi comunicada pelo Ministério da Fazenda nesta quinta-feira (31). Segundo a pasta, é esperado que o impacto fiscal des
+     https://valor.globo.com/brasil/noticia/2026/12/31/governo-federal-prorroga-desoneracao-da-gasolina-ate-31-de-janeiro.ghtml
+   - Folha: "Governo prorroga desoneração da gasolina até 31 de janeiro com custo de R$ 1,8 bi" — O governo federal prorrogou até 31 de janeiro de 2027 a desoneração dos tributos federais sobre a gasolina , mas reduziu o benefício. O desconto cai de R$ 0,89 para R$ 0,79 por litro a partir desta sexta-feira (1º). A informação foi divulgada nesta quinta-feira (31) pelo Ministério da Fazenda. Leia mais (12/31/2026 - 09h03)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/governo-prorroga-desoneracao-da-gasolina-ate-31-de-janeiro-com-custo-de-r-18-bi.shtml
+   - Poder360: "Desoneração da gasolina vai até 31 de janeiro, com novo corte"
+     https://news.google.com/rss/articles/CBMipwFBVV95cUxOZjd1MFdZWjlUbUg2WGhkMWUtUjgwOTJjcmVleTNXSThTZndGUDdJNHlWb2FVLW53QldqRnBYV1dwR1VoQUVtcFRvWndUSWNfTlZkQVlQclFNaGZFQXBNU0dpQlhsUnBRTlBCa3A4cG9fY3p4OU9Lb3BMd3V4MjNuZDhEZTc5NGFPdGEtTG1NZUpUSEQ3cVBLV015eVRXY3N3UnZXZUFzbw?oc=5
+
+3. China anuncia que tomará medidas contra EUA após proibição de carros chineses até 2042  [4 veículos: G1, BBC Brasil, Valor, InvestNews]
+   - G1: "China anuncia que tomará medidas contra EUA após proibição de carros chineses até 2042" — A China afirmou nesta sexta-feira (1º) que vai retaliar os Estados Unidos após o presidente Donald Trump sancionar uma lei que proíbe a venda de carros chineses no mercado americano pelo menos até 2042. 🗒️Tem alguma sugestão de reportagem? Envie para o g1 Um porta-voz do Ministério do Comércio chinês declarou que Pequim se opõe firmemente à legislação e prometeu adotar medidas em resposta à decis
+     https://g1.globo.com/carros/noticia/2027/01/01/china-anuncia-que-tomara-medidas-contra-eua-apos-proibicao-de-carros-chineses-ate-2042.ghtml
+   - BBC Brasil: "Por que Trump assinou lei que proíbe venda de carros chineses nos EUA até 2042" — A medida, uma das ações mais drásticas do governo Washington em relação à indústria automobilística em décadas, surge na sequência de preocupações com segurança nacional e empregos.
+     https://www.bbc.com/portuguese/articles/cmjeewkpkdd2o?at_medium=RSS&at_campaign=rss
+   - Valor: "Trump sanciona lei que proíbe carros chineses nos EUA ao menos até 2042" — A proibição dos Estados Unidos aos veículos elétricos chineses agora é oficial. O presidente, Donald Trump, sancionou ontem o projeto de lei que barra automóveis chineses de todos os tipos no país até pelo menos 2042. Matéria exclusiva para assinantes. Para ter acesso completo, acesse o link da matéria e faça o seu cadastro.
+     https://valor.globo.com/empresas/noticia/2026/12/31/trump-sanciona-lei-que-probe-carros-chineses-nos-eua-ao-menos-at-2042.ghtml
+   - InvestNews: "Trump sanciona lei que proíbe entrada de carros chineses no mercado americano"
+     https://news.google.com/rss/articles/CBMiswFBVV95cUxPeGVyRTQ3bVpJWlcxV0NUZjNVME9LN3QtRzR1NnN2OXFiTkw2Q2Y0LW5rcWtFemxxbVpLaHlPSW5RZ0tiNGZtMS1HcFBLdHpPX180Z0xFamZWdU1ZRlBtS3M3X3VkS3Q4dE9sbzdqaXZCb212dDJmRUdCWWZPVVlWcTY4cjh1WEE4M0xvLTBpZTVOZDFBUm1oUE85QkZ5UGh5azhMMlZxVUNjSnRLV0I3RW96d9IBuAFBVV95cUxQS1ZRN1lHdk1LemtGOWNFZnlTRFlWckNBZFZZcEExNlRXWWNvNV9ZVXdWY0hBUjFOTUxYYUVFU2FHSG80bmc5czZYX2RDNGdiVENUaEk1Q3VucjF1bXBqLVY1dkRydlgzU0tISGFPQUxZOGpQLXp2WU52MHlFazNaQ2tTMFZCdlV3OVJNVkhFbjdvcFNyTFpZaHUzb3ZOSFdWTHVXbDFJeFVNQmxfSHN1cHNoYm50NTVv?oc=5
+
+4. Ouro sobe no último pregão do ano, mas caminha para pior desempenho anual desde 2013  [4 veículos: Valor, InfoMoney, Exame, Poder360]
+   - Valor: "Ouro sobe no último pregão do ano, mas tem pior desempenho anual desde 2013" — Os preços dos contratos futuros do ouro subira non último pregão do ano, favorecidos pela demanda por ativos seguros após relatos de que o presidente americano, Donald Trump, avalia novos ataques contra o Irã, e por um movimento de recuperação após atingirem mínimas de um mês na véspera. No ano, porém, o metal precioso registrou seu pior desempenho desde 2013, ao exibir queda de 17,13%. Na Comex,
+     https://valor.globo.com/financas/noticia/2026/12/31/ouro-sobe-no-ultimo-pregao-do-ano-mas-tem-pior-desempenho-anual-desde-2013.ghtml
+   - InfoMoney: "Ouro fecha dia em alta, mas encerra 2026 como o pior ano desde 2013" — Para 2027, o World Gold Council (WGC) avalia que o ouro deve oscilar em torno dos níveis atuais The post Ouro fecha dia em alta, mas encerra 2026 como o pior ano desde 2013 appeared first on InfoMoney .
+     https://www.infomoney.com.br/mercados/ouro-fecha-dia-em-alta-mas-encerra-2026-como-o-pior-ano-desde-2013/
+   - Exame: "Bolsas dos EUA fecham último pregão de 2026 em queda; S&P 500 sobe 6,1% no ano" — Dow Jones e Nasdaq também acumulam ganhos no ano, apesar do recuo de Wall Street pressionada por juros e petróleo
+     https://exame.com/invest/mercados/bolsas-dos-eua-fecham-ultimo-pregao-de-2026-em-queda-sp-500-sobe-61-no-ano/
+   - Poder360: "Ibovespa fecha 2026 com alta de 4,33% e dólar encerra a R$ 5,73"
+     https://news.google.com/rss/articles/CBMipgFBVV95cUxOQ0NwTXBRY0ppZ1d4QjMwR3JlX2RnUF9Jd0tUMnBScm5HZXF6Z2ZXM0hzZ1dSVXZDV3I2U2prSmdiUlVnczIzMnd4eHhLWnBTQUVpQnZyTGJtOWU1azNTN3NiWDQyV1lFNmdaRTJCYk9id2ZIVHlxTS1PMGFUMzFVNEVBSVpZWHBnNlFGRkxLZTF1UHJ3b01VeEhMUXZBNTNsRUpmTUtR?oc=5
+
+5. Regras da aposentadoria do INSS mudam a partir desta sexta (1º); veja quem consegue o benefício em 2027  [3 veículos: Folha, G1, Valor]
+   - Folha: "Regras da aposentadoria do INSS mudam a partir desta sexta (1º); veja quem consegue o benefício em 2027" — As regras da aposentadoria do INSS (Instituto Nacional do Seguro Social) mudam a partir desta sexta-feira, 1º de janeiro de 2027 . A alteração atinge quem já estava no mercado de trabalho quando a reforma da Previdência foi publicada, em novembro de 2019. Leia mais (01/01/2027 - 04h00)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2027/01/regras-da-aposentadoria-do-inss-mudam-a-partir-desta-sexta-1o-veja-quem-consegue-o-beneficio-em-2027.shtml
+   - G1: "Aposentadoria fica mais difícil em 2027? Entenda as novas regras e como calcular o benefício" — Previdência Social Marco Favero/ Agencia RBS Quem pretende se aposentar em 2027 precisa ficar atento às mudanças nas regras do Instituto Nacional do Seguro Social (INSS). A partir de 1º de janeiro, algumas modalidades de aposentadoria passam a exigir idade mínima ou pontuação maior, conforme as regras de transição estabelecidas pela Reforma da Previdência de 2019. 🗒️ Tem alguma sugestão de report
+     https://g1.globo.com/trabalho-e-carreira/noticia/2027/01/01/aposentadoria-entenda-como-calcular.ghtml
+   - Valor: "Novas regras da aposentadoria pelo INSS começam a valer em 2027. Veja o que muda" — As regras de transição da aposentadoria do Instituto Nacional do Seguro Social (INSS) terão novos critérios a partir de amanhã (1º de janeiro). As mudanças estão previstas na emenda constitucional que estabeleceu aumentos progressivos na pontuação exigida para a aposentadoria por tempo de contribuição e na idade mínima para outra modalidade de transição. Em 2027, serão necessários 94 pontos para m
+     https://valor.globo.com/legislacao/noticia/2026/12/31/novas-regras-da-aposentadoria-pelo-inss-comecam-a-valer-em-2027-veja-o-que-mudou.ghtml
+
+6. Trump anuncia tarifa de importação de 15% sobre cobre refinado  [3 veículos: CNN Brasil, Money Times, Valor]
+   - CNN Brasil: "Trump impõe tarifas de 35% sobre automóveis do Canadá" — Medida ameaça custos para motoristas norte-americanos; primeiro-ministro canadense, Mark Carney, já havia prometido aplicar tarifas de retaliação
+     https://www.cnnbrasil.com.br/economia/money/macroeconomia/trump-impoe-tarifas-de-35-sobre-automoveis-do-canada/
+   - Money Times: "Trump impõe tarifa de 15% sobre importações de cobre refinado" — O presidente dos Estados Unidos, Donald Trump, impôs uma tarifa de 15% sobre as importações de cobre refinado a partir de 1º de janeiro, em uma tentativa de reduzir a dependência do país do abastecimento estrangeiro e expandir sua indústria doméstica de refino. A tarifa, que provocou uma disparada nos preços globais do metal, dobrará […]
+     https://www.moneytimes.com.br/trump-impoe-tarifa-de-15-sobre-importacoes-de-cobre-refinado/
+   - Valor: "Trump anuncia tarifa de importação de 15% sobre cobre refinado" — O presidente dos Estados Unidos, Donald Trump, impôs uma tarifa de 15% sobre as importações de cobre refinado a partir de 1º de janeiro, fazendo com que os preços globais do metal disparassem, enquanto a Casa Branca tenta reduzir a dependência do fornecimento estrangeiro e expandir a indústria de refino nacional. O anúncio, na noite de quarta-feira (30), das tarifas, que dobrarão após um ano, pôs
+     https://valor.globo.com/mundo/noticia/2026/12/31/trump-anuncia-tarifa-de-importao-de-15-pontos-percentuais-sobre-cobre-refinado.ghtml
+
+7. Aéreas dos Estados Unidos pedem que Trump não imponha tarifa de 10% sobre aeronaves brasileiras  [3 veículos: Poder360, Estadão, Folha]
+   - Poder360: "Aéreas dos EUA se manifestam contra tarifa para aviões brasileiros"
+     https://news.google.com/rss/articles/CBMitgFBVV95cUxObGJGQXdJYWh0WmR0LUZWeE5ONkRscks0WnVSN2hydldWRnByNHgtal91NFlkX09oX09KWUJMdndSMC1GcDdGQW5LUjl1OUE0dUpIbDdwRHItU2hJWDJDSHNLcll4ZHFHbVVZOTc2TFJkVmh3cTlPNUl2aXlreldRTGJ0MlpmT1UyTjNwLUw1Z24xUXdLUkV5NUZsdVdHUEVBbnF0NU5mcUt5N0wzOEJQcmR3LV81QQ?oc=5
+   - Estadão: "Aéreas dos Estados Unidos pedem que Trump não imponha tarifa de 10% sobre aeronaves brasileiras"
+     https://www.estadao.com.br/economia/negocios/aereas-dos-estados-unidos-pedem-que-trump-nao-imponha-tarifa-de-10-sobre-aeronaves-brasileiras/
+   - Folha: "Aéreas dos EUA pedem a Trump que não imponha tarifa de 10% sobre aviões brasileiros" — O setor de aviação dos Estados Unidos fez um apelo nesta quarta-feira (30) ao governo de Donald Trump para não impor tarifas de 10% sobre aeronaves brasileiras importadas , argumentando que isso acarretaria custos significativos para as companhias aéreas que aguardam a entrega de aeronaves Embraer E175. Leia mais (12/31/2026 - 08h45)
+     https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/aereas-dos-eua-pedem-a-trump-que-nao-imponha-tarifa-de-10-sobre-avioes-brasileiros.shtml
+
+8. Mega da Virada 2026: prazo para apostas regulares já acabou; bolões vão até as 9h de sexta  [2 veículos: G1, Money Times]
+   - G1: "Mega da Virada 2026: prazo para apostas regulares já acabou; bolões vão até as 9h de sexta" — Mega Sena da Virada Reprodução As apostas para o prêmio bilionário da Mega da Virada de 2026 se encerraram às 22h desta quinta (31). Já os Bolões Caixa poderão ser adquiridos, digitalmente, até às 9h do dia 1º de janeiro de 2027, data do sorteio, que está previsto para as 11h. Nesta quinta, tanto o app quanto o site da Caixa apresentaram instabilidades e ficaram fora do ar por alguns momentos dura
+     https://g1.globo.com/loterias/noticia/2026/12/31/mega-da-virada-2026-prazo-para-apostas-regulares-ja-acabou-boloes-vao-ate-as-9h-de-sexta.ghtml
+   - Money Times: "Mega da Virada 2026: prazo para apostar no prêmio de R$ 1 bilhão termina hoje" — Quinta-feira, 31 de dezembro de 2026. O ano termina hoje e quem está ansioso pela Mega da Virada de 2026 precisa ficar atento ao relógio. Tradicionalmente realizado na noite de réveillon, o concurso especial da Mega-Sena mudou de data e horário. Desta vez, o sorteio ocorrerá no primeiro dia de 2027. A mudança ocorre depois […]
+     https://www.moneytimes.com.br/mega-da-virada-prazo-para-apostar-rsgp/
+
+=== AGENDA (próximos 7 dias) ===
+- segunda-feira 04/01/2027 8h30: Banco Central divulga o Boletim Focus
+- quarta-feira 06/01/2027: IBGE divulga IPP (preços na porta da fábrica)
+- quinta-feira 07/01/2027: IBGE divulga Pesquisa Industrial Mensal: Produção Física - Brasil
