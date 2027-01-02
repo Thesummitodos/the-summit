@@ -2,28 +2,19 @@ name: Documentário no YouTube
 on:
   push:
     branches: [documentario-youtube]
-    paths: ['bot/documentario/info.json']
+    paths: ['bot/documentario/apagar.mjs']
 concurrency: documentario-youtube
 permissions:
-  contents: write
+  contents: read
 jobs:
-  enviar:
-    if: github.run_attempt == 1
+  apagar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - name: Baixar o vídeo do rascunho
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          V=$(node -p "JSON.parse(require('fs').readFileSync('bot/documentario/info.json')).versao")
-          gh release download "$V" -p '*.mp4' -p '*.sha256'
-          sha256sum -c *.sha256
-      - name: Enviar ao YouTube
+      - name: Apagar o vídeo
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: node bot/documentario/enviar.mjs
+        run: node bot/documentario/apagar.mjs
