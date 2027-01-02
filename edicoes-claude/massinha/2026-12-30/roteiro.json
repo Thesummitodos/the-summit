@@ -1,0 +1,43 @@
+{
+ "titulo": "MEI: perdão de dívida com o INSS",
+ "noticia": 4,
+ "fontes": [
+  "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/dividas-do-mei-serao-perdoadas-automaticamente-partir-desta-sexta",
+  "https://cardinot.com.br/noticias/economia/mei-perdao-dividas-teto-110-mil/"
+ ],
+ "legenda": "MEI com dívida no INSS? Tem perdão em 2027 🎉\n\nDívidas com o INSS vencidas até 13 de outubro de 2026 são canceladas automaticamente, com juros e multas. ICMS e ISS ficam de fora, e o que já foi pago não volta. Quem discute a dívida na Justiça precisa desistir da ação.\n\nPara não perder o perdão, quem continua MEI deve pagar em dia as contribuições de janeiro a junho de 2027. E o teto de faturamento passa de R$ 81 mil para R$ 110 mil por ano.\n\nLeia no site, link na bio.\nEncenação em massinha.\n\n#TheSummit #MEI #INSS #Empreendedorismo #SeuBolso",
+ "cenas": [
+  {"id": "c01", "cenario": "loja", "plano": "medio",
+   "pessoas": [{"quem": "comerciante", "objeto": "papel", "gesto": "comemora", "expressao": "feliz"}],
+   "balao": {"texto": "PERDOADA!", "quem": 0},
+   "fala": "É MEI e deve pro I N S S? | Essa dívida | pode sumir!",
+   "tela": "É MEI e deve pro INSS? | Essa dívida | pode sumir!"},
+  {"id": "c02", "cenario": "escritorio", "letreiro": "DÍVIDA COM O INSS",
+   "pessoas": [{"quem": "moca", "objeto": "celular", "gesto": "fala", "expressao": "feliz"}],
+   "chao": ["papelada"],
+   "fala": "O perdão vale | pro que venceu | até treze de outubro | de dois mil e vinte e seis, | com juros e multa.",
+   "tela": "O perdão vale | pro que venceu | até 13 de outubro | de 2026, | com juros e multa."},
+  {"id": "c03", "cenario": "sala", "balao": {"texto": "É AUTOMÁTICO!", "quem": 0},
+   "pessoas": [{"quem": "moco", "objeto": "celular", "gesto": "parado", "expressao": "feliz"}],
+   "fala": "E é automático: | não precisa pedir | nem pagar nada por isso.",
+   "tela": "E é automático: | não precisa pedir | nem pagar nada por isso."},
+  {"id": "c04", "cenario": "tribunal", "letreiro": "COM AÇÃO? DESISTA DELA",
+   "pessoas": [{"quem": "cuidadora", "objeto": "pasta", "gesto": "pensa", "expressao": "neutra"}],
+   "fala": "Só quem briga na Justiça | por essa dívida | precisa desistir da ação.",
+   "tela": "Só quem briga na Justiça | por essa dívida | precisa desistir da ação."},
+  {"id": "c05", "cenario": "feira", "letreiro": "PAGUE O DAS EM DIA",
+   "pessoas": [{"quem": "comerciante", "objeto": "dinheiro", "gesto": "aponta_cima", "expressao": "neutra"}],
+   "fala": "Mas atenção: | segue MEI? | Pague em dia | o boleto mensal | de janeiro a junho, | ou a cobrança pode voltar.",
+   "tela": "Mas atenção: | segue MEI? | Pague em dia | o boleto (DAS) | de janeiro a junho, | ou a cobrança pode voltar."},
+  {"id": "c06", "cenario": "rua", "letreiro": "ICMS E ISS CONTINUAM",
+   "pessoas": [{"quem": "motoboy", "objeto": "papel", "gesto": "dar_ombros", "expressao": "preocupada"}],
+   "fala": "Dívida de I C M S | e I S S continua. | E quem já pagou | não recebe de volta.",
+   "tela": "Dívida de ICMS | e ISS continua. | E quem já pagou | não recebe de volta."},
+  {"id": "c07", "cenario": "p_antes_agora", "letreiro": "R$ 81 MIL|R$ 110 MIL", "pessoas": [],
+   "fala": "E o MEI agora pode faturar mais: | de oitenta e um mil | pra cento e dez mil reais | por ano.",
+   "tela": "E o MEI pode faturar mais: | de R$ 81 mil | pra R$ 110 mil | por ano."},
+  {"id": "c08", "cenario": "p_final", "pessoas": [],
+   "fala": "Veja mais no site | do The Summit!",
+   "tela": "Veja mais no site | do The Summit!"}
+ ]
+}
